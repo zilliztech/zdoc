@@ -26,7 +26,7 @@ const {loadPages} = require('../cloudSdkFragments')
 const {generateReference} = require('../cloudSdkGen')
 const {createTranslationCache, sha256Hex, updateTranslationCache} = require('../../common/upstream/translation-stage')
 
-const META_DIR = path.join(__dirname, '..', 'meta')
+const {META_DIR} = require('./fixtures/minimalSdkFixture')
 const TOOLING_SHA = '0'.repeat(40)
 const GENERATED_AT = '2026-12-21T00:00:00.000Z'
 
@@ -368,7 +368,7 @@ test('cache reuse avoids model calls when the overlay is restored; invalid cache
                 translations: [{
                     key: pick.method,
                     sourceHash: sha256Hex(source.summary),
-                    text: 'bad',
+                    text: '`bad_token`',
                     provenance: 'translated',
                 }],
             })

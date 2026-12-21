@@ -1,1 +1,1 @@
-### Sort Query Results | PUBLIC
+### Sort Query Results

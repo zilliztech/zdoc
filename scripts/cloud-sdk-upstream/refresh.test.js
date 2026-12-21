@@ -111,8 +111,15 @@ test('resolveAgentStage: off never builds a client; a missing gateway degrades; 
         const replay = resolveAgentStage(parseArgs(['--apply', '--agent-decisions', decisionsPath]), 'apply')
         assert.match(replay.replayContent, /hub:x/)
         assert.equal(replay.agentClient, null, 'a replay makes no gateway call')
+        assert.equal(replay.replayPath, decisionsPath, 'the replay source path is carried so the artifact writer never overwrites it')
         const badLimit = parseArgs(['--apply', '--agent-max-items', 'lots'])
-        assert.throws(() => resolveAgentStage(badLimit, 'apply'), /CLOUD_SDK_AGENT_WIRING.*non-negative number/)
+        assert.throws(() => resolveAgentStage(badLimit, 'apply'), /CLOUD_SDK_AGENT_WIRING.*positive integer/)
+        assert.throws(
+            () => resolveAgentStage(parseArgs(['--apply', '--agent-max-items', '0']), 'apply'),
+            /CLOUD_SDK_AGENT_WIRING.*positive integer/,
+        )
+        const limits = resolveAgentStage(parseArgs(['--apply', '--agent-max-items', '7']), 'apply').limits
+        assert.deepEqual(limits, {maxItems: 7})
     } finally {
         for (const [name, value] of Object.entries(original)) process.env[name] = value
     }
@@ -127,6 +134,9 @@ test('the refresh workflow resolves the agent mode through the whitelisting step
     assert.equal(inputs.agent_mode.default, 'default')
     assert.equal(inputs.agent_model.type, 'string')
     assert.equal(inputs.agent_model.default, '')
+    assert.equal(inputs.agent_max_items.type, 'string')
+    assert.equal(inputs.agent_max_items.default, 'default')
+    assert.match(inputs.agent_max_items.description, /CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS/)
     assert.equal(workflow.jobs.refresh['timeout-minutes'], 45, 'the agent stage deadline rides beside the deterministic steps')
     const agent = byName('Resolve the agent stage mode')
     assert.equal(agent.id, 'agent')
@@ -134,8 +144,17 @@ test('the refresh workflow resolves the agent mode through the whitelisting step
     assert.equal(agent.env.AGENT_MODE_VAR, "${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MODE || '' }}")
     assert.match(agent.run, /case "\$mode" in/)
     assert.match(agent.run, /''\|off\|proposals\|apply\)/, 'the whole-value case glob whitelists the mode before anything echoes it')
+    const limits = byName('Resolve the agent item cap')
+    assert.equal(limits.id, 'agent_limits')
+    assert.equal(limits.env.AGENT_MAX_ITEMS_INPUT, "${{ inputs.agent_max_items || 'default' }}")
+    assert.equal(limits.env.AGENT_MAX_ITEMS_VAR, "${{ vars.CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS || '' }}")
+    assert.match(limits.run, /case "\$raw" in/)
+    assert.match(limits.run, /\*\[!0-9\]\*\)/, 'the whole-value digit case rejects non-integer and multi-line values')
+    assert.match(limits.run, /echo "max_items=\$raw" >> "\$GITHUB_OUTPUT"/)
+    assert.doesNotMatch(limits.run, /\$\{\{/, 'no GitHub expression is substituted inside the resolution script')
     const resolve = byName('Resolve and apply the pin bump')
     assert.equal(resolve.env.CLOUD_SDK_UPSTREAM_AGENT_MODE, '${{ steps.agent.outputs.mode }}')
+    assert.equal(resolve.env.CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS, '${{ steps.agent_limits.outputs.max_items }}')
     assert.equal(resolve.env.CLOUD_SDK_AGENT_MODEL, '${{ inputs.agent_model || vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}')
     assert.equal(resolve.env.CLOUD_SDK_AGENT_BASE_URL, '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}')
     assert.equal(
@@ -144,9 +163,63 @@ test('the refresh workflow resolves the agent mode through the whitelisting step
         'the gateway key rides the exact provisioned chain for the translation and agent stages',
     )
     assert.match(resolve.run, /--agent-mode "\$\{CLOUD_SDK_UPSTREAM_AGENT_MODE:-off\}"/)
+    assert.match(resolve.run, /if \[ -n "\$CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS" \]; then agent_args\+=\(--agent-max-items "\$CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS"\); fi/)
     assert.match(resolve.run, /--api-key-env AGENTIC_PROVIDER_API_KEY/)
     assert.match(resolve.run, /--agent-model "\$CLOUD_SDK_AGENT_MODEL"/)
     assert.match(resolve.run, /--agent-base-url "\$CLOUD_SDK_AGENT_BASE_URL"/)
+})
+
+test('the workflow agent item cap resolution validates safely and falls back to the lane default', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+    const step = workflow.jobs.refresh.steps.find(candidate => candidate.name === 'Resolve the agent item cap')
+    assert.equal(typeof step?.run, 'string', 'the item cap resolution step exists')
+    const runStep = env => {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-max-items-'))
+        try {
+            const output = path.join(root, 'github-output.txt')
+            fs.writeFileSync(output, '')
+            const result = spawnSync('bash', ['-e', '-c', step.run], {
+                cwd: root,
+                encoding: 'utf8',
+                env: {...process.env, GITHUB_OUTPUT: output, ...env},
+            })
+            return {status: result.status, stdout: result.stdout, stderr: result.stderr, output: fs.readFileSync(output, 'utf8')}
+        } finally {
+            fs.rmSync(root, {recursive: true, force: true})
+        }
+    }
+    const resolved = runStep({AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: '30'})
+    assert.equal(resolved.status, 0, resolved.stderr)
+    assert.equal(resolved.output, 'max_items=30\n')
+    assert.equal(resolved.stderr, '')
+
+    const overridden = runStep({AGENT_MAX_ITEMS_INPUT: '15', AGENT_MAX_ITEMS_VAR: '30'})
+    assert.equal(overridden.status, 0, overridden.stderr)
+    assert.equal(overridden.output, 'max_items=15\n', 'the dispatch input wins over the repository variable')
+
+    const normalized = runStep({AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: '007'})
+    assert.equal(normalized.output, 'max_items=7\n', 'leading zeros are normalized safely')
+
+    const unset = runStep({AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: ''})
+    assert.equal(unset.status, 0, unset.stderr)
+    assert.equal(unset.output, '', 'unset falls back to the lane default (60)')
+    assert.equal(unset.stderr, '')
+
+    for (const [label, env] of [
+        ['zero', {AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: '0'}],
+        ['zero with leading zeros', {AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: '000'}],
+        ['negative', {AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: '-5'}],
+        ['non-numeric', {AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: 'lots'}],
+        ['whitespace', {AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: ' 30 '}],
+        ['multi-line injection', {AGENT_MAX_ITEMS_INPUT: 'default', AGENT_MAX_ITEMS_VAR: '12\n::warning::forged-by-input'}],
+        ['invalid explicit input', {AGENT_MAX_ITEMS_INPUT: '10x', AGENT_MAX_ITEMS_VAR: '30'}],
+    ]) {
+        const result = runStep(env)
+        assert.equal(result.status, 0, `${label}: ${result.stderr}`)
+        assert.equal(result.output, '', `${label}: falls back to the lane default instead of emitting a value`)
+        assert.match(result.stderr, /::warning::CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS must be a positive integer; using the lane default \(60\)/, `${label}: warning`)
+        assert.doesNotMatch(result.output, /forged/, `${label}: the multi-line value never reaches GITHUB_OUTPUT`)
+    }
 })
 
 test('staging and translation modes parse, default safely and whitelist values', () => {

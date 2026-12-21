@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "billing.invoices",
+  "file": "services/billing/invoices.md",
+  "slug": "/cloud-sdk/services/billing/invoices",
+  "title": "invoices",
+  "order": 8,
+  "plane": "global",
+  "clientClass": "InvoicesClient",
+  "module": "zilliz_sdk.control.billing.invoices",
+  "summary": "Billing invoices sub-client.",
+  "nextChannel": "include"
+}

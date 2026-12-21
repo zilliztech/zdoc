@@ -1,1 +1,1 @@
-### Aggregate Query Results | PUBLIC
+### Aggregate Query Results

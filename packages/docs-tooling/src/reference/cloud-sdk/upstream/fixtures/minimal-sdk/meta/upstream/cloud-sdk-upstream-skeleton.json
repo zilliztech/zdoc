@@ -1,0 +1,969 @@
+{
+  "source": {
+    "repo": "zilliztech/zilliz-cloud",
+    "path": "vdc/zilliz-cloud-sdk",
+    "tag": "zilliz-sdk-v0.2.0",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "package": "zilliz-sdk",
+    "version": "0.2.0"
+  },
+  "client": {
+    "class": "ZillizCloudClient",
+    "module": "zilliz_sdk.client"
+  },
+  "services": [
+    {
+      "key": "acl",
+      "mount": "acl",
+      "root": true,
+      "plane": "global",
+      "client_class": "AclClient",
+      "module": "zilliz_sdk.control.acl",
+      "generated": false,
+      "nested": [],
+      "docstring": "Global ACL (RBAC) control-plane client.",
+      "methods": [
+        {
+          "name": "list_acl_groups",
+          "signature_class": "GeneratedAclClient",
+          "module": "zilliz_sdk.control._generated.global_plane.acl",
+          "generated": true,
+          "params": [
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "group_name",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "groups",
+            "count_field": "count"
+          },
+          "docstring": "List SCIM Groups (GET /v2/groups).",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/groups"
+          },
+          "iter_variant": null
+        },
+        {
+          "name": "add_acl_group_role",
+          "signature_class": "GeneratedAclClient",
+          "module": "zilliz_sdk.control._generated.global_plane.acl",
+          "generated": true,
+          "params": [
+            {
+              "name": "group_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "role_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "docstring": "Add a role to an ACL group.",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/groups/{group_name}/roles"
+          },
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    },
+    {
+      "key": "clusters",
+      "mount": "clusters",
+      "root": true,
+      "plane": "global",
+      "client_class": "ClustersClient",
+      "module": "zilliz_sdk.control.clusters",
+      "generated": false,
+      "nested": [],
+      "docstring": "Global cluster control-plane client.",
+      "methods": [
+        {
+          "name": "list_clusters",
+          "signature_class": "GeneratedClustersClient",
+          "module": "zilliz_sdk.control._generated.global_plane.clusters",
+          "generated": true,
+          "params": [
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "clusters",
+            "count_field": "count"
+          },
+          "docstring": "List clusters (GET /v2/clusters).",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/clusters"
+          },
+          "iter_variant": "iter_clusters"
+        },
+        {
+          "name": "iter_clusters",
+          "signature_class": "GeneratedClustersClient",
+          "module": "zilliz_sdk.control._generated.global_plane.clusters",
+          "generated": true,
+          "params": [
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "current_page",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "clusters",
+            "count_field": "count"
+          },
+          "docstring": "Iterate clusters page by page.",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/clusters"
+          },
+          "iter_variant": null
+        }
+      ]
+    },
+    {
+      "key": "notebooks",
+      "mount": "notebooks",
+      "root": true,
+      "plane": "region",
+      "client_class": "NotebooksClient",
+      "module": "zilliz_sdk.control.notebooks",
+      "generated": false,
+      "nested": [],
+      "docstring": "Region notebook control-plane client.",
+      "methods": [
+        {
+          "name": "clone",
+          "signature_class": "NotebooksClient",
+          "module": "zilliz_sdk.control.notebooks",
+          "generated": false,
+          "params": [
+            {
+              "name": "notebook_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "folder_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "to_root",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "docstring": "Clone a Notebook.\n\nOmit ``folder_id`` (and leave ``to_root=False``) to keep the source Notebook's folder.",
+          "returns": "Any",
+          "http": null,
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    },
+    {
+      "key": "billing",
+      "mount": "billing",
+      "root": true,
+      "plane": "global",
+      "client_class": "BillingClient",
+      "module": "zilliz_sdk.control.billing",
+      "generated": false,
+      "nested": [
+        "billing.invoices"
+      ],
+      "docstring": "Billing control-plane client.",
+      "methods": []
+    },
+    {
+      "key": "billing.invoices",
+      "mount": "billing.invoices",
+      "root": false,
+      "plane": "global",
+      "client_class": "InvoicesClient",
+      "module": "zilliz_sdk.control.billing.invoices",
+      "generated": false,
+      "nested": [],
+      "docstring": "Billing invoices sub-client.",
+      "methods": [
+        {
+          "name": "list_invoices",
+          "signature_class": "GeneratedInvoicesClient",
+          "module": "zilliz_sdk.control._generated.global_plane.billing.invoices",
+          "generated": true,
+          "params": [
+            {
+              "name": "invoice_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "docstring": "List invoices (GET /v2/invoices).",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/invoices"
+          },
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    },
+    {
+      "key": "milvus",
+      "mount": "milvus",
+      "root": true,
+      "plane": "data",
+      "client_class": "MilvusDataClient",
+      "module": "zilliz_sdk.data.milvus",
+      "generated": false,
+      "nested": [
+        "milvus.collections"
+      ],
+      "docstring": "Data-plane Milvus client.",
+      "methods": [
+        {
+          "name": "connect",
+          "signature_class": "MilvusDataClient",
+          "module": "zilliz_sdk.data.milvus",
+          "generated": false,
+          "params": [
+            {
+              "name": "endpoint",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            }
+          ],
+          "docstring": "Connect to a Milvus endpoint.",
+          "returns": "Any",
+          "http": null,
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    },
+    {
+      "key": "milvus.collections",
+      "mount": "milvus.collections",
+      "root": false,
+      "plane": "data",
+      "client_class": "CollectionsClient",
+      "module": "zilliz_sdk.data.milvus.collections",
+      "generated": false,
+      "nested": [],
+      "docstring": "Collection management sub-client.",
+      "methods": [
+        {
+          "name": "create",
+          "signature_class": "CollectionsClient",
+          "module": "zilliz_sdk.data.milvus.collections",
+          "generated": false,
+          "params": [
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "dimension",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "schema",
+              "variadic": false,
+              "annotation": "dict | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "docstring": "Create a collection.",
+          "returns": "Any",
+          "http": null,
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    },
+    {
+      "key": "alerts",
+      "mount": "alerts",
+      "root": true,
+      "plane": "global",
+      "client_class": "AlertsClient",
+      "module": "zilliz_sdk.control.alerts",
+      "generated": false,
+      "nested": [],
+      "docstring": "Alert rules control-plane client.",
+      "methods": [
+        {
+          "name": "list_alert_rules",
+          "signature_class": "GeneratedAlertsClient",
+          "module": "zilliz_sdk.control._generated.global_plane.alerts",
+          "generated": true,
+          "params": [
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "rules",
+            "count_field": "count"
+          },
+          "docstring": "List alert rules (GET /v2/alert-rules).",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/alert-rules"
+          },
+          "iter_variant": null
+        },
+        {
+          "name": "create_alert_rule",
+          "signature_class": "GeneratedAlertsClient",
+          "module": "zilliz_sdk.control._generated.global_plane.alerts",
+          "generated": true,
+          "params": [
+            {
+              "name": "rule_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "level",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "docstring": "Create an alert rule.",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/alert-rules"
+          },
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    },
+    {
+      "key": "models",
+      "mount": "models",
+      "root": true,
+      "plane": "global",
+      "client_class": "ModelsClient",
+      "module": "zilliz_sdk.control.models",
+      "generated": false,
+      "nested": [
+        "models.credentials"
+      ],
+      "docstring": "Models control-plane client.",
+      "methods": [
+        {
+          "name": "list_models",
+          "signature_class": "GeneratedModelsClient",
+          "module": "zilliz_sdk.control._generated.global_plane.models",
+          "generated": true,
+          "params": [
+            {
+              "name": "page_size",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": {
+            "mode": "page_number",
+            "page_param": "current_page",
+            "size_param": "page_size",
+            "items_field": "models",
+            "count_field": "count"
+          },
+          "docstring": "List models (GET /v2/models).",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/models"
+          },
+          "iter_variant": null
+        }
+      ]
+    },
+    {
+      "key": "models.credentials",
+      "mount": "models.credentials",
+      "root": false,
+      "plane": "global",
+      "client_class": "CredentialsClient",
+      "module": "zilliz_sdk.control.models.credentials",
+      "generated": false,
+      "nested": [],
+      "docstring": "Models credentials sub-client.",
+      "methods": [
+        {
+          "name": "create_credential",
+          "signature_class": "GeneratedCredentialsClient",
+          "module": "zilliz_sdk.control._generated.global_plane.models.credentials",
+          "generated": true,
+          "params": [
+            {
+              "name": "provider",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "docstring": "Create a model provider credential.",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/credentials"
+          },
+          "iter_variant": null,
+          "pagination": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-## Use regex | PUBLIC
+## Use regex

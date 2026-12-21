@@ -1,0 +1,28 @@
+{
+  "locale": "zh-CN",
+  "summaries": {
+    "/cloud-sdk": "中文摘要 0",
+    "/cloud-sdk/services/acl": "中文摘要 1",
+    "/cloud-sdk/services/acl/add_acl_group_role": "中文摘要 2",
+    "/cloud-sdk/services/acl/list_acl_groups": "中文摘要 3",
+    "/cloud-sdk/services/alerts": "中文摘要 4",
+    "/cloud-sdk/services/alerts/create_alert_rule": "中文摘要 5",
+    "/cloud-sdk/services/alerts/list_alert_rules": "中文摘要 6",
+    "/cloud-sdk/services/billing": "中文摘要 7",
+    "/cloud-sdk/services/billing/invoices": "中文摘要 8",
+    "/cloud-sdk/services/billing/invoices/list_invoices": "中文摘要 9",
+    "/cloud-sdk/services/clusters": "中文摘要 10",
+    "/cloud-sdk/services/clusters/iter_clusters": "中文摘要 11",
+    "/cloud-sdk/services/clusters/list_clusters": "中文摘要 12",
+    "/cloud-sdk/services/models": "中文摘要 13",
+    "/cloud-sdk/services/models/list_models": "中文摘要 14",
+    "/cloud-sdk/services/models/credentials": "中文摘要 15",
+    "/cloud-sdk/services/models/credentials/create_credential": "中文摘要 16",
+    "/cloud-sdk/services/notebooks": "中文摘要 17",
+    "/cloud-sdk/services/notebooks/clone": "中文摘要 18",
+    "/cloud-sdk/services/milvus": "中文摘要 19",
+    "/cloud-sdk/services/milvus/connect": "中文摘要 20",
+    "/cloud-sdk/services/milvus/collections": "中文摘要 21",
+    "/cloud-sdk/services/milvus/collections/create": "中文摘要 22"
+  }
+}

@@ -208,9 +208,25 @@ The gateway rides the exact provisioned chain of the REST refresh
 variable is a `::warning::` and a fully degraded stage — the pin bump still
 opens its PR. Re-dispatch cheaply by replaying a recorded run:
 `--agent-decisions tmp/cloud-sdk-upstream-refresh/agent-decisions.jsonl`
-re-validates the recorded decisions at zero cost. The per-run item cap (60,
-`--agent-max-items`) skips the
-whole stage with `over-item-cap` above the limit.
+re-validates the recorded decisions at zero cost and needs no gateway wiring;
+the replay input file is never overwritten.
+
+The per-run item cap defaults to 60 (`agent_max_items` dispatch input overrides
+the `CLOUD_SDK_UPSTREAM_AGENT_MAX_ITEMS` repository variable; an invalid,
+non-positive or multi-line value warns and falls back to the lane default). A
+candidate table larger than the cap never silently skips the whole stage:
+`process-partial-with-pending` processes the deterministic prefix in stable
+candidate order and lists every remaining candidate as `pending-over-cap` in
+`agent-report.json` and the PR body; `pending-only` is the explicit alternative
+policy. Long-term final outcomes (`accepted`/`rejected`/`deferred`/
+`needs_human`/`applied` with candidate id, input hash, actor, scope and
+reason/evidence) are appended to the canonical repository store
+`packages/docs-tooling/src/reference/cloud-sdk/meta/upstream/decisions.jsonl`
+and travel with the reviewed refresh PR. Raw `agent-candidates.json`,
+`agent-report.json`, `agent-decisions.jsonl` and
+`describe-triage.proposals.json` are short-term run artifacts only; they are
+never committed. `proposals` mode writes those artifacts and the PR body
+review section without touching page prose.
 
 To rehearse locally without touching `meta/` (free without gateway wiring; a
 PAID model run when wired — report the intent first):
@@ -237,9 +253,11 @@ including method pages; a legacy `methodSummaries` section is ignored per D8).
 `CLOUD_SDK_TRANSLATION_INCOMPLETE` when any page summary is missing.
 `fetch-docs.yml` runs `publish_cloud-sdk_zh-CN` (`source/cloud-sdk-zh-CN`), and
 the master→dev sync regenerates the zh pages, sidebar and derivation manifest
-alongside the English ones. A refresh that adds a page or method needs its
-zh summary in `meta/i18n/zh-CN.json` in the same PR; the refresh staging smoke
-gate itself stays English-only.
+alongside the English ones. A refresh that adds a page or method needs its zh
+summary in `meta/i18n/zh-CN.json` in the same PR; the refresh staging smoke
+generates both `en` and `zh-CN` and stage/apply fail closed on any pending
+summary key (`CLOUD_SDK_TRANSLATION_PENDING`), while `report` lists the exact
+pending keys.
 
 ## When the watchdog fails
 

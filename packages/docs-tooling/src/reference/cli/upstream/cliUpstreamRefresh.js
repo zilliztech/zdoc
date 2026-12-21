@@ -25,6 +25,7 @@ const {loadFragmentGroups} = require('../cliFragments')
 const {extractUpstreamSkeleton, loadCliUpstreamLock, readSkeletonFile, validateSkeleton} = require('./cliUpstream')
 const {buildUpstreamGapReport, renderGapReportMarkdown} = require('./cliUpstreamDiff')
 const {installCliMetaTree, reconcileCliFragments} = require('./cliFragmentReconcile')
+const {normalizeLaneTranslationMode, pickTranslationOptions} = require('../../common/upstream/lane-translation')
 const {
     GITHUB_API,
     compareVersions,
@@ -157,6 +158,9 @@ function writeRefreshReport(report, outDir) {
         fs.writeFileSync(path.join(outDir, 'gap-report.json'), `${JSON.stringify(report.gap, null, 2)}\n`)
         fs.writeFileSync(path.join(outDir, 'gap-report.md'), `${renderGapReportMarkdown(report.gap)}\n`)
     }
+    if (report.narrative?.translationPending) {
+        fs.writeFileSync(path.join(outDir, 'translation-pending.json'), `${JSON.stringify(report.narrative.translationPending, null, 2)}\n`)
+    }
     return report
 }
 
@@ -215,10 +219,15 @@ function renderRefreshReportMarkdown(report) {
         list('removed commands', removedCommands)
         list('seeded options', seededOptions)
         list('skipped hidden commands', skippedHiddenCommands)
-        lines.push(`- pending x-i18n keys (fail-closed; no translation was invented): ${pendingTranslations.length}`)
+        const translation = report.narrative.translation
+        lines.push(`- pending zh-CN x-i18n keys (shared translation stage; report lists pending, stage/apply/publish fail closed): ${pendingTranslations.length}`)
         list('pending translations', pendingTranslations)
-        lines.push(`- translations complete: ${translationsComplete ? 'yes' : 'no'}`)
-        if (generation) lines.push(`- generation smoke gate: ${generation.pages} English pages`)
+        lines.push(`- zh-CN translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        if (translation) lines.push(`- translation stage: mode ${translation.mode}${translation.complete ? ', complete' : ', pending'}`)
+        if (report.narrative.legacySeedTranslations?.length > 0) {
+            lines.push(`- ja-JP legacy seeds (provenance=seed, independent of the zh-CN gate): ${report.narrative.legacySeedTranslations.length}`)
+        }
+        if (generation) lines.push(`- generation smoke gate: ${generation.pages} English/zh pages`)
     }
     lines.push('')
     lines.push('### Review checklist')
@@ -226,7 +235,7 @@ function renderRefreshReportMarkdown(report) {
     lines.push('- [ ] the target tag is the intended release and the provenance PR is the version bump')
     lines.push('- [ ] `--verify-skeleton` reproduces the committed baseline at the new pin')
     lines.push('- [ ] seeded commands and options above are curated; hidden commands stay ledger-gated')
-    lines.push('- [ ] pending x-i18n keys listed above are filled by review; do not merge untranslated mechanical seeds')
+    lines.push('- [ ] pending zh-CN x-i18n keys listed above are completed by the shared translation stage; do not merge untranslated mechanical ja-JP seeds as zh-CN')
     lines.push('- [ ] `pnpm test:cli-upstream`, `pnpm test:cli-publication-contract` and the change-scoped union are green')
     return lines.join('\n')
 }
@@ -253,7 +262,17 @@ async function runRefresh({
     // test pins that shape); Date#toISOString carries milliseconds.
     now = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     outDir = null,
+    mode: explicitMode = null,
+    translation = {},
+    ...translationOptions
 }) {
+    const mode = explicitMode !== null && explicitMode !== undefined
+        ? normalizeLaneTranslationMode(explicitMode)
+        : (apply ? 'apply' : 'report')
+    const writesProduction = mode === 'apply'
+    const writesStaged = mode === 'stage'
+    const reportStage = mode === 'report' && explicitMode !== null && explicitMode !== undefined
+    const shouldStage = writesProduction || writesStaged || mode === 'publish' || reportStage
     const {lock, source} = loadCliUpstreamLock(lockPath)
     const tags = await listReleaseTags(fetchImpl, {repository: source.release.tagRepository, token: tokens.public || null})
     const target = targetVersion ? findReleaseTag(tags, targetVersion) : latestPublishedRelease(tags)
@@ -310,7 +329,7 @@ async function runRefresh({
 
     const report = {
         schemaVersion: '1.0',
-        status: apply ? 'applied' : 'refresh-available',
+        status: mode === 'apply' ? 'applied' : mode === 'stage' ? 'staged' : mode === 'publish' ? 'verified' : 'refresh-available',
         sourceId: source.id,
         from,
         to: {
@@ -324,7 +343,7 @@ async function runRefresh({
         gap,
     }
 
-    if (apply) {
+    if (shouldStage) {
         const nextLock = {schemaVersion: lock.schemaVersion, sources: [nextSource]}
         const metaRoot = fragmentsRoot ? path.resolve(fragmentsRoot, '..') : path.resolve(path.dirname(lockPath), '..')
         const canReconcile = Boolean(
@@ -332,35 +351,58 @@ async function runRefresh({
             && fs.existsSync(path.join(metaRoot, 'commands'))
             && fs.existsSync(path.join(metaRoot, 'categories.json')),
         )
+        const effectiveTranslation = {
+            ...translation,
+            ...pickTranslationOptions({...translationOptions, translation}),
+            ...(translationOptions.env ? {env: translationOptions.env} : {}),
+        }
+        const runTranslation = {
+            mode,
+            changedKeys: translationOptions.changedKeys ?? translation.changedKeys ?? [],
+            translation: effectiveTranslation,
+        }
         if (canReconcile) {
             const scratch = outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'cli-refresh-'))
             const stage = path.join(scratch, 'stage')
             const stagedMeta = path.join(stage, 'meta')
             try {
-                report.narrative = reconcileCliFragments({
+                report.narrative = await reconcileCliFragments({
                     metaRoot,
                     skeleton,
                     ledger,
                     version: target.versionText,
                     generatedAt: now(),
                     stageRoot: stagedMeta,
+                    translationMode: mode,
+                    translation: effectiveTranslation,
+                    changedKeys: runTranslation.changedKeys,
                 })
-                installCliMetaTree({from: stagedMeta, to: metaRoot, lockPath, lock: nextLock})
+                if (writesProduction) {
+                    installCliMetaTree({from: stagedMeta, to: metaRoot, lockPath, lock: nextLock})
+                } else if (mode === 'stage') {
+                    report.staged = {stageRoot: stagedMeta, commit: nextSource.pin.commit}
+                }
             } finally {
-                if (!outDir) fs.rmSync(scratch, {recursive: true, force: true})
+                if (!outDir && (writesProduction || writesStaged || reportStage)) fs.rmSync(scratch, {recursive: true, force: true})
             }
-        } else {
+        } else if (writesProduction) {
             // Skeleton first, lock second: if the second rename fails the tree has a
             // skeleton newer than the lock, which every verifier rejects loudly.
             writeJsonAtomic(skeletonPath, skeleton)
             writeJsonAtomic(lockPath, nextLock)
+        } else if (mode === 'publish') {
+            fail('CLI_UPSTREAM_META_TREE_REQUIRED', 'publish mode requires a real CLI meta tree to verify translation completeness')
         }
-        // Re-read through the same validators CI uses, so a write that the
-        // schema or the lock/skeleton pairing rejects fails the refresh run
-        // instead of the next build.
-        const verified = loadCliUpstreamLock(lockPath)
-        readSkeletonFile(skeletonPath, {source: verified.source})
-        report.applied = {lockPath, skeletonPath, commit: nextSource.pin.commit, fragments: canReconcile}
+        if (writesProduction) {
+            // Re-read through the same validators CI uses, so a write that the
+            // schema or the lock/skeleton pairing rejects fails the refresh run
+            // instead of the next build.
+            const verified = loadCliUpstreamLock(lockPath)
+            readSkeletonFile(skeletonPath, {source: verified.source})
+            report.applied = {lockPath, skeletonPath, commit: nextSource.pin.commit, fragments: canReconcile}
+        } else if (writesStaged && !canReconcile) {
+            fail('CLI_UPSTREAM_META_TREE_REQUIRED', 'stage mode requires a real CLI meta tree')
+        }
     }
 
     return writeRefreshReport(report, outDir)

@@ -1,1 +1,1 @@
-### Example 2: Set entity-level TTL | PUBLIC
+### Example 2: Set entity-level TTL
