@@ -261,7 +261,9 @@ navOrder-6 tie orders CLI before C++ by registry order.
 One page per client hub (root or nested — the pymilvus class-page analog) and one page per method (the pymilvus method-page analog): a client's hub renders the fully qualified class fence and a link index of its methods and sub-clients, and a method page carries the pymilvus anatomy — `## Request syntax` with one parameter per signature line, `**PARAMETERS:**` bullets (`- **name** (*type*) -`, `**[REQUIRED]**`, curated per-parameter description), the shared transport-parameters fragment, pagination/iteration lines, `**RETURN TYPE:**` and a curated `## Example`. Front
 matter is the CLI shape (`beta: true` — the package is 0.1.x Alpha;
 `sidebar_class_name: verbatim-label`). Method-page body: the summary line and
-the docstring body (upstream prose, parity-checked), the request-syntax
+the docstring body (upstream prose, parity-checked; the rendered English body
+may be replaced by a reviewed `meta/i18n/en.json` overlay entry without
+altering the mechanical fragment field), the request-syntax
 signature fence, the pymilvus parameter bullets, the shared
 `meta/fragments/transport-parameters.md` section included on every method
 page, the REST cross-reference when anchored
@@ -273,13 +275,37 @@ sidebar nests plane → client → method with `()` labels on method entries.
 
 ## Localization
 
+- **English curation overlay (PR-1, offline contract only):** reviewed English
+  prose revisions live in the optional `meta/i18n/en.json` overlay, validated
+  fail-closed by `contracts/cloud-sdk-english-overlay.schema.json`. It covers
+  `summaries` keyed by page slug, `docstrings` keyed by stable page identity
+  (`<mount>#<name>` for method pages, `<mount>` for client hubs) and
+  `paramDescriptions` keyed by method identity then visible parameter name —
+  never a flat prose key, examples, titles, sidebar labels or static labels.
+  Every entry carries `text`, a source hash (`sourceHash` or
+  `sourceDocstringSha256`) and `provenance: "reviewed"`; unknown fields, the
+  retired `methodSummaries` section, unknown identities, plumbing parameters,
+  stale source hashes and MDX hazards fail closed. The overlay never changes
+  fragment fields: the mechanical `docstring` body stays parity-checked against
+  the pinned skeleton, and parity validates the overlay in its own layer.
+  `cloudSdkFragments.loadEnglishOverlay`/`resolvePageProse` render reviewed
+  entries for `en` and fall back to the fragment/upstream values when an entry
+  (or the whole file) is absent, so the default tree stays byte-identical.
+  Shared transport prose remains single-sourced in
+  `meta/fragments/transport-parameters.md` (not duplicated into JSON). zh-CN
+  P3b translation from merged reviewed English, promotion of unreviewed
+  proposals and the polish agent are later PRs; PR-1 only establishes the
+  reviewed-English source/provenance layer. `meta/i18n/en.json` is already a
+  derivation input when present, so any overlay edit moves the manifest hash.
 - zh-CN (P3): `meta/i18n/zh-CN.json` overlay (`summaries` keyed by slug,
   covering every page including method pages; the retired
   `methodSummaries` section from old overlays is ignored, D8), registry
   `localizedSites: ['zh-CN']` + `chineseTranslation` source, `sidebar-overrides/zh-CN/cloud-sdk.json`,
   and the spec-generated exclusion lists include the fourth lane (`cloud-sdk`).
   Generation fails closed (`CLOUD_SDK_TRANSLATION_MISSING` /
-  `CLOUD_SDK_TRANSLATION_INCOMPLETE`) on a missing or partial overlay.
+  `CLOUD_SDK_TRANSLATION_INCOMPLETE`) on a missing or partial overlay. P3b
+  docstring/parameter/transport translation from the reviewed English source
+  is intentionally not enabled yet.
 - `cloudSdkUpstreamRefresh`'s staging smoke gate generates both `en` and
   `zh-CN`; missing or changed zh summary keys are completed in the same
   refresh/PR by the shared translation stage into the staged

@@ -8,6 +8,7 @@ const path = require('node:path')
 const test = require('node:test')
 
 const {generateReference, loadTransportParametersFragment, mdxSafeText, renderSignature, renderSidebar, SECTION_LABELS} = require('./cloudSdkGen')
+const {docstringSourceSha256, englishOverlayPath, loadPages, sha256Text} = require('./cloudSdkFragments')
 
 const {META_DIR} = require('./upstream/fixtures/minimalSdkFixture')
 const TRANSPORT_FRAGMENT = path.join(META_DIR, 'fragments', 'transport-parameters.md')
@@ -35,6 +36,29 @@ function generateInto() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-'))
   const result = generateReference({locales: ['en'], outputRoot: root, fragmentRoot: META_DIR, toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
   return {root, result}
+}
+
+function copyMeta() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-gen-meta-'))
+  fs.cpSync(META_DIR, root, {recursive: true})
+  return root
+}
+
+function writeEnglishOverlay(root, overlay) {
+  fs.mkdirSync(path.dirname(englishOverlayPath(root)), {recursive: true})
+  fs.writeFileSync(englishOverlayPath(root), JSON.stringify(overlay, null, 2))
+}
+
+function generateWith(root, outputRoot, locales = ['en']) {
+  return generateReference({
+    locales,
+    outputRoot,
+    fragmentRoot: root,
+    localeRoots: {'en': 'content/en/reference/cloud-sdk', 'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
+    sidebarLocales: locales,
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+  })
 }
 
 test('generates the landing, every client hub and every method page for en', () => {
@@ -518,6 +542,165 @@ test('a legacy methodSummaries section is tolerated and ignored', () => {
     const method = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk', methodPage.file), 'utf8')
     assert.ok(method.includes(`中文摘要 ${overlay.pages.indexOf(methodPage)}`))
     assert.ok(!method.includes('旧字段'))
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('an empty reviewed English overlay renders pages and sidebar byte-identically and enters the derivation manifest', () => {
+  const root = copyMeta()
+  try {
+    const outAbsent = path.join(root, 'out-absent')
+    const absent = generateWith(root, outAbsent, ['en', 'zh-CN'])
+    assert.equal(fs.existsSync(englishOverlayPath(root)), false)
+    assert.equal(absent.files.length, PAGE_COUNT * 2)
+    writeEnglishOverlay(root, {schemaVersion: '1.0', locale: 'en', summaries: {}, docstrings: {}, paramDescriptions: {}})
+    const outEmpty = path.join(root, 'out-empty')
+    const empty = generateWith(root, outEmpty, ['en', 'zh-CN'])
+    for (const file of absent.files) {
+      const relative = path.relative(outAbsent, file)
+      assert.equal(
+        fs.readFileSync(path.join(outEmpty, relative), 'utf8'),
+        fs.readFileSync(file, 'utf8'),
+        `${relative} stays byte-identical with an empty overlay`,
+      )
+    }
+    for (const locale of ['en', 'zh-CN']) {
+      assert.equal(
+        fs.readFileSync(empty.sidebars[locale], 'utf8'),
+        fs.readFileSync(absent.sidebars[locale], 'utf8'),
+        `${locale} sidebar stays byte-identical`,
+      )
+    }
+    const absentEnManifest = JSON.parse(fs.readFileSync(absent.manifests.en, 'utf8'))
+    const emptyEnManifest = JSON.parse(fs.readFileSync(empty.manifests.en, 'utf8'))
+    assert.equal(Object.hasOwn(absentEnManifest.fragmentHashes, 'i18n/en.json'), false)
+    assert.ok(emptyEnManifest.fragmentHashes['i18n/en.json'], 'curated English overlay is a derivation input when present')
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('a reviewed English overlay renders curated summaries, hub/method docstrings and parameter descriptions without touching mechanics or examples', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const landing = pages.find(page => page.kind === 'landing')
+    const hub = pages.find(page => page.kind === 'service' && page.mount === 'clusters')
+    const docstringMethod = pages.find(page => page.kind === 'method' && page.mount === 'notebooks' && page.name === 'clone')
+    const paramMethod = pages.find(page => page.kind === 'method' && page.mount === 'clusters' && page.name === 'list_clusters')
+    const param = paramMethod.params.find(candidate => candidate.name === 'page_size')
+    assert.ok(hub && docstringMethod && param)
+    writeEnglishOverlay(root, {
+      schemaVersion: '1.0',
+      locale: 'en',
+      summaries: {
+        [landing.slug]: {text: 'Curated landing summary for the Python SDK.', sourceHash: sha256Text(landing.summary), provenance: 'reviewed'},
+        [hub.slug]: {text: 'Curated cluster hub summary.', sourceHash: sha256Text(hub.summary), provenance: 'reviewed'},
+        [docstringMethod.slug]: {text: 'Curated clone summary.', sourceHash: sha256Text(docstringMethod.summary), provenance: 'reviewed'},
+      },
+      docstrings: {
+        [hub.mount]: {text: 'Curated hub intro prose before the client fence.', sourceDocstringSha256: sha256Text(hub.summary), provenance: 'reviewed'},
+        [`${docstringMethod.mount}#${docstringMethod.name}`]: {
+          text: 'Curated clone docstring body explaining folder behaviour.',
+          sourceDocstringSha256: docstringSourceSha256(docstringMethod.docstring),
+          provenance: 'reviewed',
+        },
+      },
+      paramDescriptions: {
+        [`${paramMethod.mount}#${paramMethod.name}`]: {
+          [param.name]: {text: 'Curated page_size description.', sourceHash: sha256Text(param.description), provenance: 'reviewed'},
+        },
+      },
+    })
+    const out = path.join(root, 'out')
+    generateWith(root, out, ['en'])
+    const contentRoot = path.join(out, 'content/en/reference/cloud-sdk')
+    const landingPage = fs.readFileSync(path.join(contentRoot, 'index.md'), 'utf8')
+    assert.ok(landingPage.includes('\nCurated landing summary for the Python SDK.\n'))
+    assert.match(landingPage, /^description: "Curated landing summary for the Python SDK\. \| Cloud"$/m)
+    assert.match(landingPage, /^# Zilliz SDK \(Python\)$/m, 'h1 stays the generator title')
+
+    const hubPage = fs.readFileSync(path.join(contentRoot, 'services/clusters.md'), 'utf8')
+    assert.ok(hubPage.includes('\nCurated cluster hub summary.\n'))
+    assert.match(hubPage, /^description: "Curated cluster hub summary\. \| Cloud"$/m)
+    assert.match(hubPage, /^title: "clusters \| Cloud"$/m)
+    assert.match(hubPage, /^sidebar_label: "clusters"$/m)
+    assert.ok(hubPage.includes('Curated hub intro prose before the client fence.\n\n## Client\\{#client}'))
+
+    const methodPage = fs.readFileSync(path.join(contentRoot, 'services/notebooks/clone.md'), 'utf8')
+    assert.ok(methodPage.includes('\nCurated clone summary.\n'))
+    assert.ok(methodPage.includes('Curated clone docstring body explaining folder behaviour.'))
+    assert.ok(!methodPage.includes("Omit ``folder_id``"), 'curated docstring replaces the rendered mechanical body')
+    assert.match(methodPage, /^title: "clone\(\) \| Cloud"$/m, 'method title is a name, not curated prose')
+    assert.match(methodPage, /^sidebar_label: "clone\(\)"$/m)
+    assert.match(methodPage, /^# clone\(\)$/m)
+    assert.match(methodPage, /```python\nclone\(\n    notebook_id: str,\n    name: str,/)
+    assert.ok(methodPage.includes('from zilliz_sdk import ZillizCloudClient'), 'example stays the fragment code asset')
+    const methodFragment = JSON.parse(fs.readFileSync(path.join(root, 'services/notebooks/clone.json'), 'utf8'))
+    assert.equal(methodFragment.docstring, docstringMethod.docstring, 'mechanical fragment docstring is never rewritten')
+
+    const paramPage = fs.readFileSync(path.join(contentRoot, 'services/clusters/list_clusters.md'), 'utf8')
+    assert.match(paramPage, /- \*\*page_size\*\* \(\*int \| None\*\) -\n\n\s+Curated page_size description\./)
+    assert.ok(!paramPage.includes('Number of items to return per page.'), 'curated param description replaces the rendered fragment description')
+    assert.match(paramPage, /\*\*RESTFUL API:\*\* Same operation in the RESTful API reference: \[RESTful API\]\(\/reference\/restful\) — `GET \/v2\/clusters`/)
+    assert.ok(paramPage.includes('**TRANSPORT PARAMETERS:**'))
+    assert.ok(paramPage.includes(fs.readFileSync(path.join(root, 'fragments/transport-parameters.md'), 'utf8').trim()), 'shared transport fragment stays single-sourced in markdown')
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('zh-CN pages stay byte-identical when a reviewed English overlay is present', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const landing = pages.find(page => page.kind === 'landing')
+    const hub = pages.find(page => page.kind === 'service')
+    const method = pages.find(page => page.kind === 'method' && typeof page.docstring === 'string')
+    const outBefore = path.join(root, 'out-before')
+    const before = generateWith(root, outBefore, ['zh-CN'])
+    writeEnglishOverlay(root, {
+      schemaVersion: '1.0',
+      locale: 'en',
+      summaries: {[landing.slug]: {text: 'Curated English landing summary.', sourceHash: sha256Text(landing.summary), provenance: 'reviewed'}},
+      docstrings: {
+        [`${method.mount}#${method.name}`]: {
+          text: 'Curated English method body.',
+          sourceDocstringSha256: docstringSourceSha256(method.docstring),
+          provenance: 'reviewed',
+        },
+      },
+      paramDescriptions: {},
+    })
+    const outAfter = path.join(root, 'out-after')
+    const after = generateWith(root, outAfter, ['zh-CN'])
+    for (const file of before.files) {
+      const relative = path.relative(outBefore, file)
+      assert.equal(fs.readFileSync(path.join(outAfter, relative), 'utf8'), fs.readFileSync(file, 'utf8'), `${relative} is unaffected`)
+    }
+    assert.equal(fs.readFileSync(after.sidebars['zh-CN'], 'utf8'), fs.readFileSync(before.sidebars['zh-CN'], 'utf8'))
+    const methodPage = fs.readFileSync(path.join(outAfter, 'content/zh-CN/reference/cloud-sdk', method.file), 'utf8')
+    assert.ok(!methodPage.includes('Curated English method body.'), 'P3b translation is not enabled in PR-1')
+    assert.ok(hub && fs.existsSync(path.join(outAfter, 'content/zh-CN/reference/cloud-sdk', hub.file)))
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('an invalid reviewed English overlay fails generation closed', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const hub = pages.find(page => page.kind === 'service')
+    const good = {text: 'Curated hub summary.', sourceHash: sha256Text(hub.summary), provenance: 'reviewed'}
+    const out = path.join(root, 'out')
+    writeEnglishOverlay(root, {schemaVersion: '1.0', locale: 'en', summaries: {[hub.slug]: {text: good.text, provenance: 'reviewed'}}})
+    assert.throws(() => generateWith(root, out, ['en']), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/)
+    writeEnglishOverlay(root, {schemaVersion: '1.0', locale: 'en', summaries: {[hub.slug]: {...good, sourceHash: '0'.repeat(64)}}})
+    assert.throws(() => generateWith(root, out, ['en']), /CLOUD_SDK_EN_OVERLAY_STALE/)
+    writeEnglishOverlay(root, {schemaVersion: '1.0', locale: 'en', summaries: {[hub.slug]: {...good, text: 'Broken </Tabs> tag.'}}})
+    assert.throws(() => generateWith(root, out, ['en']), /CLOUD_SDK_EN_OVERLAY_PROSE_INVALID/)
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }

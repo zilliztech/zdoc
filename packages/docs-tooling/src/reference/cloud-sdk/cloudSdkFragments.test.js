@@ -7,17 +7,24 @@ const path = require('node:path')
 const test = require('node:test')
 
 const {
+  ENGLISH_OVERLAY_FILE,
   LOCALES,
   LOCALE_ROOTS,
   assertInventoryMatches,
   buildInventory,
   docstringBody,
+  docstringSourceSha256,
+  englishOverlayPath,
   fragmentPathFor,
   loadCategories,
+  loadEnglishOverlay,
   loadPages,
   loadTranslations,
   readCloudSdkLandingGate,
   resolveNextChannel,
+  resolvePageProse,
+  resolveTransportParameters,
+  sha256Text,
 } = require('./cloudSdkFragments')
 
 const META_DIR = path.join(__dirname, 'meta')
@@ -183,6 +190,209 @@ test('a legacy methodSummaries section in an overlay is tolerated and ignored', 
     const overlay = loadTranslations(root, 'zh-CN')
     assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
     assert.deepEqual(overlay.methodSummaries, {'acl#legacy_only': '旧方法摘要'})
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+function writeEnglishOverlay(root, overlay) {
+  fs.mkdirSync(path.dirname(englishOverlayPath(root)), {recursive: true})
+  fs.writeFileSync(englishOverlayPath(root), JSON.stringify(overlay, null, 2))
+}
+
+function emptyEnglishOverlay(extra = {}) {
+  return {schemaVersion: '1.0', locale: 'en', summaries: {}, docstrings: {}, paramDescriptions: {}, ...extra}
+}
+
+function reviewedSummary(page, text = 'Curated summary.') {
+  return {text, sourceHash: sha256Text(page.summary), provenance: 'reviewed'}
+}
+
+function reviewedDocstring(page, text = 'Curated docstring body.') {
+  return {
+    text,
+    sourceDocstringSha256: page.kind === 'method' ? docstringSourceSha256(page.docstring) : sha256Text(page.summary),
+    provenance: 'reviewed',
+  }
+}
+
+function reviewedParam(param, text = 'Curated parameter description.') {
+  return {text, sourceHash: sha256Text(param.description ?? ''), provenance: 'reviewed'}
+}
+
+test('absent en.json keeps fragments-only resolver fallback', () => {
+  const {pages} = loadPages(META_DIR)
+  const landing = pages.find(page => page.kind === 'landing')
+  const method = pages.find(page => page.kind === 'method' && page.docstring)
+  const param = method.params.find(candidate => !candidate.plumbing && candidate.description)
+  assert.equal(fs.existsSync(englishOverlayPath(META_DIR)), false)
+  assert.equal(ENGLISH_OVERLAY_FILE, 'i18n/en.json')
+  assert.equal(loadEnglishOverlay(META_DIR), null)
+  assert.deepEqual(resolvePageProse(landing, 'en'), {
+    summary: landing.summary,
+    docstring: null,
+    paramDescriptions: {},
+    sources: {summary: 'seed', docstring: 'upstream'},
+  })
+  assert.deepEqual(resolvePageProse(method, 'en'), {
+    summary: method.summary,
+    docstring: method.docstring,
+    paramDescriptions: {},
+    sources: {summary: 'seed', docstring: 'upstream'},
+  })
+  // Parameter descriptions and the shared transport fragment keep their
+  // fragment fallback (the transport markdown is the single curated source).
+  assert.equal(method.params.find(candidate => candidate.name === param.name).description, param.description)
+  const transport = 'Shared transport prose.'
+  assert.equal(resolveTransportParameters({fragments: {transportParameters: transport}, locale: 'en'}), transport)
+  assert.throws(() => resolveTransportParameters({fragments: {transportParameters: '   '}}), /CLOUD_SDK_GEN_FRAGMENT_MISSING/)
+})
+
+test('a reviewed English overlay validates and resolves summary, method/hub docstring and parameter prose', () => {
+  const root = copyMeta(target => fs.rmSync(englishOverlayPath(target), {force: true}))
+  try {
+    const {pages} = loadPages(root)
+    const landing = pages.find(page => page.kind === 'landing')
+    const hub = pages.find(page => page.kind === 'service')
+    const method = pages.find(page => page.kind === 'method' && typeof page.docstring === 'string')
+    const singleLine = pages.find(page => page.kind === 'method' && page.docstring === null)
+    const paramPage = pages.find(page => page.kind === 'method' && page.params.some(candidate => !candidate.plumbing && candidate.description))
+    const param = paramPage.params.find(candidate => !candidate.plumbing && candidate.description)
+    const overlay = emptyEnglishOverlay({
+      summaries: {
+        [landing.slug]: reviewedSummary(landing, 'Curated landing summary.'),
+        [hub.slug]: reviewedSummary(hub, 'Curated hub summary.'),
+      },
+      docstrings: {
+        [hub.mount]: reviewedDocstring(hub, 'Curated hub intro prose.'),
+        [`${method.mount}#${method.name}`]: reviewedDocstring(method, 'Curated method docstring body.'),
+        [`${singleLine.mount}#${singleLine.name}`]: reviewedDocstring(singleLine, 'Curated extra paragraph for a single-line docstring.'),
+      },
+      paramDescriptions: {
+        [`${paramPage.mount}#${paramPage.name}`]: {
+          [param.name]: reviewedParam(param, 'Curated parameter description.'),
+        },
+      },
+    })
+    writeEnglishOverlay(root, overlay)
+    const loaded = loadEnglishOverlay(root, {pages})
+    assert.equal(loaded.locale, 'en')
+    assert.equal(loaded.summaries[landing.slug].text, 'Curated landing summary.')
+    assert.equal(loaded.docstrings[`${method.mount}#${method.name}`].provenance, 'reviewed')
+    assert.equal(loaded.paramDescriptions[`${paramPage.mount}#${paramPage.name}`][param.name].text, 'Curated parameter description.')
+
+    assert.deepEqual(resolvePageProse(landing, 'en', {englishOverlay: loaded}), {
+      summary: 'Curated landing summary.',
+      docstring: null,
+      paramDescriptions: {},
+      sources: {summary: 'reviewed', docstring: 'upstream'},
+    })
+    const hubProse = resolvePageProse(hub, 'en', {englishOverlay: loaded})
+    assert.equal(hubProse.summary, 'Curated hub summary.')
+    assert.equal(hubProse.docstring, 'Curated hub intro prose.')
+    assert.equal(hubProse.sources.docstring, 'reviewed')
+    const methodProse = resolvePageProse(method, 'en', {englishOverlay: loaded})
+    assert.equal(methodProse.summary, method.summary, 'absent summary entry falls back to the fragment')
+    assert.equal(methodProse.docstring, 'Curated method docstring body.')
+    assert.equal(methodProse.sources.docstring, 'reviewed')
+    assert.equal(resolvePageProse(singleLine, 'en', {englishOverlay: loaded}).docstring, 'Curated extra paragraph for a single-line docstring.')
+    const paramProse = resolvePageProse(paramPage, 'en', {englishOverlay: loaded})
+    assert.equal(paramProse.paramDescriptions[param.name], 'Curated parameter description.')
+
+    // zh-CN is unchanged by PR-1: summary comes from the legacy summary-only
+    // overlay, other prose stays on the fragment fallback until P3b.
+    const translations = loadTranslations(root, 'zh-CN')
+    const zhProse = resolvePageProse(method, 'zh-CN', {translations, englishOverlay: loaded})
+    assert.equal(zhProse.summary, translations.summaries[method.slug])
+    assert.equal(zhProse.docstring, method.docstring)
+    assert.deepEqual(zhProse.paramDescriptions, {})
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('English overlay schema rejects unknown fields, methodSummaries, examples and unreviewed entries', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const page = pages.find(candidate => candidate.kind === 'service')
+    const method = pages.find(candidate => candidate.kind === 'method')
+    const variants = [
+      ['unknown top-level field', emptyEnglishOverlay({extra: {}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['retired methodSummaries section', emptyEnglishOverlay({methodSummaries: {'acl#legacy': {text: 'x', sourceHash: sha256Text('x'), provenance: 'reviewed'}}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['examples are outside the prose overlay', emptyEnglishOverlay({examples: {[method.slug]: {text: 'x', sourceHash: sha256Text('x'), provenance: 'reviewed'}}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['transport parameters stay single-sourced in markdown', emptyEnglishOverlay({transportParameters: {text: 'x', sourceHash: sha256Text('x'), provenance: 'reviewed'}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['unknown entry field', emptyEnglishOverlay({summaries: {[page.slug]: {...reviewedSummary(page), extra: true}}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['missing sourceDocstringSha256', emptyEnglishOverlay({docstrings: {[`${method.mount}#${method.name}`]: {text: 'Body.', provenance: 'reviewed'}}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['agent_proposed is not a reviewed overlay entry', emptyEnglishOverlay({summaries: {[page.slug]: {...reviewedSummary(page), provenance: 'agent_proposed'}}}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+      ['wrong locale', emptyEnglishOverlay({locale: 'zh-CN'}), /CLOUD_SDK_EN_OVERLAY_SCHEMA_INVALID/],
+    ]
+    for (const [label, overlay, pattern] of variants) {
+      writeEnglishOverlay(root, overlay)
+      assert.throws(() => loadEnglishOverlay(root), pattern, label)
+    }
+    writeEnglishOverlay(root, {schemaVersion: '1.0', locale: 'en', summaries: {}})
+    assert.doesNotThrow(() => loadEnglishOverlay(root))
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('English overlay semantic validation fails closed on unknown identities, plumbing params and stale hashes', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const hub = pages.find(page => page.kind === 'service')
+    const landing = pages.find(page => page.kind === 'landing')
+    const method = pages.find(page => page.kind === 'method' && typeof page.docstring === 'string')
+    const paramPage = pages.find(page => page.kind === 'method' && page.params.some(candidate => !candidate.plumbing && candidate.description))
+    const param = paramPage.params.find(candidate => !candidate.plumbing && candidate.description)
+    const plumbingPage = pages.find(page => page.kind === 'method' && page.params.some(candidate => candidate.plumbing))
+    const plumbing = plumbingPage.params.find(candidate => candidate.plumbing)
+    const validSummary = emptyEnglishOverlay({summaries: {[hub.slug]: reviewedSummary(hub)}})
+    writeEnglishOverlay(root, validSummary)
+    assert.doesNotThrow(() => loadEnglishOverlay(root))
+
+    const cases = [
+      ['unknown summary slug', emptyEnglishOverlay({summaries: {'/cloud-sdk/services/invented': {text: 'x', sourceHash: sha256Text('x'), provenance: 'reviewed'}}}), /CLOUD_SDK_EN_OVERLAY_UNKNOWN_SLUG/],
+      ['unknown docstring page identity', emptyEnglishOverlay({docstrings: {'invented#method': {text: 'x', sourceDocstringSha256: sha256Text(''), provenance: 'reviewed'}}}), /CLOUD_SDK_EN_OVERLAY_UNKNOWN_DOCSTRING/],
+      ['landing docstring is generator-owned', emptyEnglishOverlay({docstrings: {index: {text: 'x', sourceDocstringSha256: sha256Text(landing.summary), provenance: 'reviewed'}}}), /CLOUD_SDK_EN_OVERLAY_UNKNOWN_DOCSTRING/],
+      ['unknown param method identity', emptyEnglishOverlay({paramDescriptions: {'invented#method': {x: {text: 'x', sourceHash: sha256Text(''), provenance: 'reviewed'}}}}), /CLOUD_SDK_EN_OVERLAY_UNKNOWN_PARAM/],
+      ['unknown parameter name', emptyEnglishOverlay({paramDescriptions: {[`${paramPage.mount}#${paramPage.name}`]: {invented_param: {text: 'x', sourceHash: sha256Text(''), provenance: 'reviewed'}}}}), /CLOUD_SDK_EN_OVERLAY_UNKNOWN_PARAM/],
+      ['plumbing parameter', emptyEnglishOverlay({paramDescriptions: {[`${plumbingPage.mount}#${plumbingPage.name}`]: {[plumbing.name]: {text: 'x', sourceHash: sha256Text(''), provenance: 'reviewed'}}}}), /CLOUD_SDK_EN_OVERLAY_PLUMBING_PARAM/],
+      ['stale summary source hash', emptyEnglishOverlay({summaries: {[hub.slug]: {...reviewedSummary(hub), sourceHash: '0'.repeat(64)}}}), /CLOUD_SDK_EN_OVERLAY_STALE/],
+      ['stale docstring source hash', emptyEnglishOverlay({docstrings: {[`${method.mount}#${method.name}`]: {...reviewedDocstring(method), sourceDocstringSha256: '0'.repeat(64)}}}), /CLOUD_SDK_EN_OVERLAY_STALE/],
+      ['stale param source hash', emptyEnglishOverlay({paramDescriptions: {[`${paramPage.mount}#${paramPage.name}`]: {[param.name]: {...reviewedParam(param), sourceHash: '0'.repeat(64)}}}}), /CLOUD_SDK_EN_OVERLAY_STALE/],
+    ]
+    for (const [label, overlay, pattern] of cases) {
+      writeEnglishOverlay(root, overlay)
+      assert.throws(() => loadEnglishOverlay(root), pattern, label)
+    }
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('curated prose MDX hazards fail closed while code spans and braces stay allowed', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const hub = pages.find(page => page.kind === 'service')
+    const valid = emptyEnglishOverlay({summaries: {[hub.slug]: reviewedSummary(hub, 'Use `{name}` and ``folder_id`` safely {groupId}.')}})
+    writeEnglishOverlay(root, valid)
+    assert.doesNotThrow(() => loadEnglishOverlay(root))
+    const hazards = [
+      'Raw <Tabs> JSX is not prose.',
+      'Broken `code span.',
+      '```js\nunterminated',
+      'import Secret from "./secret"',
+      'NUL\u0000character',
+      '   ',
+    ]
+    for (const text of hazards) {
+      writeEnglishOverlay(root, emptyEnglishOverlay({summaries: {[hub.slug]: reviewedSummary(hub, text)}}))
+      assert.throws(() => loadEnglishOverlay(root), /CLOUD_SDK_EN_OVERLAY_PROSE_INVALID/, text)
+    }
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }

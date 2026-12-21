@@ -14,9 +14,11 @@
 //
 // The mechanical method truth (params, HTTP triples, pagination, iter
 // pairing, returns, the docstring body) is gated against the pinned skeleton
-// by cloudSdkParity.js; the generator renders whatever the fragments carry.
-// P0 publishes English only; zh-CN is the P3 flip (overlay + registry
-// localizedSites), ja-JP stays deferred (D8).
+// by cloudSdkParity.js; the generator renders whatever the fragments carry,
+// with an optional reviewed English prose overlay (meta/i18n/en.json)
+// resolved render-time for narrative prose only. P0 publishes English only;
+// zh-CN is the P3 flip (overlay + registry localizedSites), ja-JP stays
+// deferred (D8).
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -28,11 +30,13 @@ const {
   PLANE_CATEGORIES,
   SUPPORTED_LOCALES,
   loadCategories,
+  loadEnglishOverlay,
   loadPages,
   loadTranslations,
   mountPath,
-  pageSummary,
   resolveNextChannel,
+  resolvePageProse,
+  resolveTransportParameters,
 } = require('./cloudSdkFragments')
 const {writeCloudSdkDerivationManifest} = require('./cloudSdkDerivationManifest')
 
@@ -195,13 +199,14 @@ function renderRestLine(method, locale) {
 // spaces. Plumbing kwargs stay out (the transport note covers them); the
 // upstream docstrings carry no parameter documentation, so a bullet without a
 // curated `description` simply has none — nothing is invented.
-function renderParameterList(method, locale) {
+function renderParameterList(method, locale, prose = null) {
   const visible = method.params.filter(param => !param.plumbing)
   if (visible.length === 0) return null
   const bullets = visible.map(param => {
     const lines = [`- **${param.name}**${param.annotation ? ` (*${param.annotation}*)` : ''} -`]
     if (param.required) lines.push('', '    **[REQUIRED]**')
-    if (param.description) lines.push('', `    ${mdxSafeText(param.description)}`)
+    const description = prose?.paramDescriptions?.[param.name] ?? param.description
+    if (description) lines.push('', `    ${mdxSafeText(description)}`)
     return lines.join('\n')
   })
   return [`**${SECTION_LABELS[locale].parameters}:**`, '', ...bullets].join('\n')
@@ -251,23 +256,31 @@ function renderExample(page, locale) {
   ].join('\n\n')
 }
 
-function renderMethodPage(page, locale, translations, fragments) {
+function renderMethodPage(page, locale, translations, fragments, options = {}) {
   const labels = SECTION_LABELS[locale]
-  const parts = []
   // The summary is the template's intro paragraph; the docstring body after
-  // the first line is additional upstream prose (mechanical, parity-checked);
-  // single-line docstrings render no extra paragraphs.
-  if (page.docstring) parts.push(mdxSafeText(page.docstring))
+  // the first line is additional prose (mechanical, parity-checked in the
+  // fragment; a reviewed English overlay may replace only the rendered body).
+  // Single-line docstrings render no extra paragraphs unless curated.
+  const prose = options.prose ?? resolvePageProse(page, locale, {
+    translations,
+    englishOverlay: options.englishOverlay ?? null,
+  })
+  const parts = []
+  if (prose.docstring) parts.push(mdxSafeText(prose.docstring))
   parts.push(sectionHeading(2, labels.requestSyntax, 'request-syntax'))
   parts.push(['```python', renderSignature(page), '```'].join('\n'))
   const restLine = renderRestLine(page, locale)
   if (restLine) parts.push(restLine)
-  const parameters = renderParameterList(page, locale)
+  const parameters = renderParameterList(page, locale, prose)
   if (parameters) parts.push(parameters)
   // The transport kwargs are documented once in a shared markdown fragment
   // (meta/fragments/transport-parameters.md) included on every method page;
-  // the signature shows which ones the method accepts.
-  const transportFragment = fragments?.transportParameters ?? loadTransportParametersFragment()
+  // the signature shows which ones the method accepts. The fragment is the
+  // curated English single source and is resolved through the shared resolver.
+  const transportFragment = fragments?.transportParameters !== undefined
+    ? resolveTransportParameters({fragments, locale})
+    : loadTransportParametersFragment()
   parts.push([`**${labels.transportParameters}:**`, mdxSafeText(transportFragment)].join('\n\n'))
   const pagination = renderPagination(page, locale)
   if (pagination) parts.push(pagination)
@@ -284,9 +297,12 @@ function renderMethodPage(page, locale, translations, fragments) {
 // sub-client hubs. Links are source-relative `.md` targets — the docs
 // resolver rewrites only `.md` links, and with `trailingSlash: false` a bare
 // `./<name>` from a hub permalink would land on a nonexistent route.
-function renderHubBody(page, pages, locale) {
+function renderHubBody(page, pages, locale, prose = null) {
   const labels = SECTION_LABELS[locale]
   const parts = []
+  // A reviewed English hub docstring renders as intro prose before the client
+  // section, mirroring the method page's summary -> docstring -> body order.
+  if (prose?.docstring) parts.push(mdxSafeText(prose.docstring))
   const clientLines = [
     `- ${labels.client}: \`${page.clientClass}\` — \`client.${page.mount}\``,
     `- ${labels.planeLabels[page.plane] ?? page.plane}`,
@@ -346,15 +362,16 @@ function frontMatterDescription(summary) {
   return `${first} | Cloud`
 }
 
-function renderPage(page, locale, translations, categories, pages, fragments) {
+function renderPage(page, locale, translations, categories, pages, fragments, englishOverlay = null) {
   if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_INVALID: ${locale}`)
-  const summary = mdxSafeText(pageSummary(page, locale, translations))
+  const prose = resolvePageProse(page, locale, {translations, englishOverlay})
+  const summary = mdxSafeText(prose.summary)
   const h1 = titleFor(page, locale)
   const body = page.kind === 'landing'
     ? renderLandingBody(pages, locale)
     : page.kind === 'service'
-      ? renderHubBody(page, pages, locale)
-      : renderMethodPage(page, locale, translations, fragments)
+      ? renderHubBody(page, pages, locale, prose)
+      : renderMethodPage(page, locale, translations, fragments, {prose})
   return environment.render(PAGE_TEMPLATE, {
     title: yamlString(`${h1} | Cloud`),
     slug: page.slug,
@@ -460,6 +477,9 @@ function generateReference(options) {
   const {pages} = loadPages(fragmentRoot)
   const categories = loadCategories(categoriesPath)
   const fragments = {transportParameters: loadTransportParametersFragment(fragmentRoot)}
+  // Optional reviewed English prose overlay (meta/i18n/en.json); absent keeps
+  // every rendered byte identical to the fragments-only fallback.
+  const englishOverlay = loadEnglishOverlay(fragmentRoot, {pages})
   for (const category of categories.categories) {
     const plane = category.dir === 'global-plane' ? 'global' : category.dir === 'region-plane' ? 'region' : 'data'
     if (!pages.some(page => page.kind === 'service' && page.plane === plane)) {
@@ -499,7 +519,7 @@ function generateReference(options) {
     for (const page of pages) {
       const target = path.join(root, page.file)
       fs.mkdirSync(path.dirname(target), {recursive: true})
-      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments))
+      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments, englishOverlay))
       files.push(target)
     }
   }
