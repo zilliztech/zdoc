@@ -836,6 +836,16 @@
       "fragment": "36-private-endpoint-operations-v2.json"
     },
     {
+      "opKey": "get /v2/projects/{projectId}/studio/access",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "3e8a1f2b0394100bd4d423911c9d178e69d2c270",
+      "firstSeenAt": "2026-12-21",
+      "classification": "deferred",
+      "reason": "New upstream operation GET /v2/projects/{projectId}/studio/access; absent from fragments and unattributed — placement/authoring is a human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-21"
+    },
+    {
       "opKey": "get /v2/roles",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "e64f3bd77c94971d2352ca61eb86d1a1f11bf2cb",
@@ -1326,6 +1336,16 @@
       "owner": "doc-team",
       "decidedAt": "2026-12-14",
       "fragment": "36-private-endpoint-operations-v2.json"
+    },
+    {
+      "opKey": "post /v2/projects/{projectId}/studio/compute-access-requests",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "3e8a1f2b0394100bd4d423911c9d178e69d2c270",
+      "firstSeenAt": "2026-12-21",
+      "classification": "deferred",
+      "reason": "New upstream operation POST /v2/projects/{projectId}/studio/compute-access-requests; absent from fragments and unattributed — placement/authoring is a human content decision.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-21"
     },
     {
       "opKey": "post /v2/roles",
