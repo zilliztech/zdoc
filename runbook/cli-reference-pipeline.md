@@ -1,6 +1,7 @@
 # CLI reference pipeline
 
-Operator reference for the generated zilliz-cli reference: the daily upstream
+Operator reference for the generated zilliz-cli reference (one of the
+cloud-only reference lanes: REST, CLI, Terraform, cloud-sdk): the daily upstream
 loop (`watchdog → dispatch → refresh → Draft PR`), how to read its evidence, how
 to stop it, and how to run one pin bump by hand. Product boundary, fragment
 contract, extractor, and generator details live in
@@ -92,10 +93,37 @@ before any paid stage. The gate refuses when an open refresh PR already exists.
 The resulting PR moves the command fragments, `fragment-inventory.json`,
 `cli-upstream-skeleton.json` and `cli-upstream-lock.json` together (lock last)
 and carries the gap report plus the narrative/pending-translation list, which
-is the triage input for review. Missing x-i18n keys are listed fail-closed;
-the refresh does not invent translations or start paid translation. Hidden
-commands stay ledger-gated, and a new command whose group has no existing
-category mapping fails closed.
+is the triage input for review. Hidden commands stay ledger-gated, and a new
+command whose group has no existing category mapping fails closed.
+
+Missing or changed zh-CN `x-i18n` keys are completed in the same refresh/PR by
+the shared translation stage into the staged fragments; existing reviewed
+values are kept, and `CLI_UPSTREAM_AGENT_*` does not control translation. The
+refresh CLI's `--mode report|stage|apply|publish` (and `--agent-mode`,
+`--agent-max-items`, `--agent-decisions` for local runs) maps to the lane
+contract: `report` lists pending keys in `translation-pending.json` without
+writing or calling a model, while `stage`/`apply`/`publish` fail closed while
+any zh-CN key remains pending. ja-JP legacy seeds stay independent
+(`provenance: seed`, never counted as reviewed zh-CN).
+
+### The optional prose-patch agent stage
+
+The refresh carries an optional, advisory prose-patch agent stage over the
+shared runtime/provider, default `off`: the workflow exposes `agent_mode` and
+`agent_max_items` inputs over repository variables
+`CLI_UPSTREAM_AGENT_MODE` and `CLI_UPSTREAM_AGENT_MAX_ITEMS` on the shared D6
+provider chain (`AGENTIC_PROVIDER_API_KEY`/`DEEPSEEK_API_KEY`,
+`REST_UPSTREAM_AGENT_MODEL`/`REST_UPSTREAM_AGENT_BASE_URL`). Only existing
+command summaries and option descriptions inside the isolated staged tree are
+writable; proposals write nothing, apply feeds the zh-CN translation stage,
+and every failure degrades per item. Short-term artifacts
+(`agent-candidates.json`, `agent-report.json`, `agent-decisions.jsonl`,
+`prose-patch.proposals.json`) stay in the 14-day refresh evidence; final
+applied/rejected decisions append to the canonical
+`packages/docs-tooling/src/reference/cli/meta/upstream/decisions.jsonl` store
+while legacy `ledger.json` remains read-only for dual-read (D3/D4). Replay a
+recorded run offline with `--agent-decisions <artifact>`; the input is never
+overwritten.
 
 ## When the watchdog fails
 
