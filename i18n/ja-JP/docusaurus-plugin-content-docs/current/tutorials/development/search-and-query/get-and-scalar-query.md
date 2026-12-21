@@ -501,7 +501,7 @@ curl --request POST \
 
 <a id="Sort-Query-Results"></a>
 
-### クエリ結果の並べ替え | PUBLIC\{#sort-query-results}
+### クエリ結果の並べ替え\{#sort-query-results}
 
 デフォルトでは、Query は結果を未指定の順序で返します。`order_by` パラメーターを使用すると、1 つ以上のスカラーフィールドで結果を並べ替えられます。`order_by` を使用する際は、以下の点に注意してください。
 
@@ -1130,7 +1130,7 @@ curl --request POST \
 
 </Tabs>
 
-### クエリ結果の集計 | PUBLIC\{#aggregate-query-results}
+### クエリ結果の集計\{#aggregate-query-results}
 
 クエリ結果を 1 つ以上のスカラーフィールドでグループ化し、グループごとに集計を計算できます。サポートされている集計演算子は `count`、`min`、`max`、`sum`、`avg` です。
 
@@ -2687,4 +2687,3 @@ QueryResp results = await client.QueryAsync(new QueryReq
 </TabItem>
 
 </Tabs>
-

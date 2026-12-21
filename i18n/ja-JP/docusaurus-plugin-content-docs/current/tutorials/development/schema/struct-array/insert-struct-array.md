@@ -1,7 +1,7 @@
 ---
 title: "StructArray フィールドへのデータの挿入 | Cloud"
 slug: /insert-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

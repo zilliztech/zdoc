@@ -1,7 +1,7 @@
 ---
 title: "StructArray の制限 | Cloud"
 slug: /struct-array-limits
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
@@ -146,7 +146,7 @@ StructArray フィールドは、デフォルトが 256 のコレクションレ
 要素単位で NULL を許容するベクトルサブフィールドは、通常のベクトルメトリクスを使用する要素レベルの検索のみをサポートします。要素単位で NULL を許容するベクトルサブフィールドでは、`MAX_SIM*` メトリクス、EmbeddingList インデックス、EmbeddingList 検索は拒否され、`AUTOINDEX` はそれらに `MAX_SIM*` メトリクスを選択しません。NULL のベクトルは検索に参加しません。要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドでは、スカラーインデックスはサポートされていません。
 
 
-サポートされているインデックスタイプとメトリクスタイプのマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
+For the supported index-type and metric-type matrix, see [Index StructArray Fields](./index-struct-array).
 
 ## 検索の制限\{#search-limits}
 
