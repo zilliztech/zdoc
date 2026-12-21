@@ -322,21 +322,63 @@ const MASTER_TOOLING_SYNC_CONTRACT = 'deploy/contracts/master-tooling-sync.json'
 // itself (the candidate checkouts the exact reviewed master version), so reference
 // validation must not require them to match the last declared fetch snapshot; the next
 // fetch publication re-anchors the manifest to whatever bytes are current by then.
-export function masterAuthoritativeSourcePaths(repositoryRoot: string): ReadonlySet<string> {
-  const contractPath = path.join(repositoryRoot, MASTER_TOOLING_SYNC_CONTRACT);
-  if (!existsSync(contractPath)) return new Set();
-  const contract: unknown = JSON.parse(readFileSync(contractPath, 'utf8'));
-  if (typeof contract !== 'object' || contract === null || !Array.isArray((contract as {masterAuthoritativePaths?: unknown}).masterAuthoritativePaths)) {
-    throw new Error('Master tooling sync contract is invalid: masterAuthoritativePaths must be an array');
-  }
-  const paths = new Set<string>();
-  for (const entry of (contract as {masterAuthoritativePaths: unknown[]}).masterAuthoritativePaths) {
+function contractPathList(contract: Record<string, unknown>, field: string): readonly string[] {
+  const value = contract[field];
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) throw new Error(`Master tooling sync contract is invalid: ${field} must be an array`);
+  const paths: string[] = [];
+  for (const entry of value) {
     if (typeof entry !== 'string' || entry === '' || entry.startsWith('/') || entry.split('/').some(segment => segment === '' || segment === '.' || segment === '..')) {
       throw new Error(`Master tooling sync contract path is invalid: ${String(entry)}`);
     }
-    paths.add(entry);
+    paths.push(entry);
   }
   return paths;
+}
+
+function readMasterToolingSyncContract(repositoryRoot: string): Record<string, unknown> | undefined {
+  const contractPath = path.join(repositoryRoot, MASTER_TOOLING_SYNC_CONTRACT);
+  if (!existsSync(contractPath)) return undefined;
+  const contract: unknown = JSON.parse(readFileSync(contractPath, 'utf8'));
+  if (typeof contract !== 'object' || contract === null || Array.isArray(contract)) {
+    throw new Error('Master tooling sync contract is invalid: expected an object');
+  }
+  return contract as Record<string, unknown>;
+}
+
+export function masterAuthoritativeSourcePaths(repositoryRoot: string): ReadonlySet<string> {
+  const contract = readMasterToolingSyncContract(repositoryRoot);
+  if (!contract) return new Set();
+  if (!Array.isArray(contract.masterAuthoritativePaths)) {
+    throw new Error('Master tooling sync contract is invalid: masterAuthoritativePaths must be an array');
+  }
+  return new Set(contractPathList(contract, 'masterAuthoritativePaths'));
+}
+
+function candidateDerivedPathAppliesToSite(entry: string, site: 'en' | 'zh-CN' | 'ja-JP'): boolean {
+  if (entry.startsWith('content/en/') || entry.startsWith('generated/en/')) return site !== 'zh-CN';
+  if (entry.startsWith('content/zh-CN/') || entry.startsWith('generated/zh-CN/')) return site === 'zh-CN';
+  if (entry.startsWith('i18n/ja-JP/') || entry.startsWith('generated/ja-JP/')) return site !== 'zh-CN';
+  return true;
+}
+
+/** Site builds and Reference validation run against the authoritative dev-owned
+ * publication state. A clean master/tooling checkout carries only stale leftovers
+ * and lacks the candidate-derived inputs regenerated on the master-to-dev sync
+ * candidate; report that state explicitly instead of failing later with a
+ * confusing content/retirement error (or producing a half-valid build). */
+export function assertDevOwnedPublicationState(repositoryRoot: string, site: 'en' | 'zh-CN' | 'ja-JP'): void {
+  const contract = readMasterToolingSyncContract(repositoryRoot);
+  if (!contract) return;
+  const candidateDerivedPaths = contractPathList(contract, 'candidateDerivedPaths')
+    .filter(entry => candidateDerivedPathAppliesToSite(entry, site));
+  const missing = candidateDerivedPaths.filter(entry => !existsSync(path.join(repositoryRoot, entry)));
+  if (missing.length === 0) return;
+  throw new Error(
+    `Reference validation requires dev-owned publication state, but this checkout is missing candidate-derived publication inputs: ${missing.join(', ')}. `
+    + 'A clean master/tooling checkout carries only stale dev-owned leftovers. '
+    + 'Validate and build on dev or on a master-to-dev sync candidate worktree (see README "Local development and builds").',
+  );
 }
 
 function repositoryFiles(repositoryRoot: string, relativeRoot: string): Map<string, string> {
