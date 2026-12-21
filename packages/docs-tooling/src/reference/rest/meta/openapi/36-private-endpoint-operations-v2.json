@@ -1186,13 +1186,13 @@
             "name": "gcpProjectId",
             "in": "query",
             "required": false,
-            "description": "The Google Cloud project ID. This parameter applies to Google Cloud regions.",
+            "description": "The Google Cloud project ID owning the Private Service Connect endpoint. Required only for GCP private endpoints.",
             "x-i18n": {
               "zh-CN": {
-                "description": "Google Cloud 项目 ID。该参数适用于 Google Cloud 地域。"
+                "description": "拥有 Private Service Connect 端点的 Google Cloud 项目 ID。仅 GCP Private Endpoint 必填。"
               },
               "ja-JP": {
-                "description": "Google Cloud プロジェクト ID。このパラメーターは Google Cloud リージョンに適用されます。"
+                "description": "Private Service Connect エンドポイントを所有する Google Cloud プロジェクト ID。GCP プライベートエンドポイントでは必須です。"
               }
             },
             "schema": {

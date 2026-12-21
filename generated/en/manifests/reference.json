@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "e4fbf870a231ff6b3c55e60150a3b3786fef1e9e",
+  "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
   "records": [
     {
       "manual": "cli",
@@ -9195,7 +9195,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2.mdx",
-      "sourceHash": "f98b03cb3cfc29444cd5d16e7dc070f2a77a606cd040a7e6c8f3443231e8f626"
+      "sourceHash": "92b54ad4e7a655fcd1473cea716d150a4d857b900cfbcdcbe034bc4b8c0876c3"
     },
     {
       "manual": "rest",
@@ -9400,7 +9400,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/private-endpoint-operations-v2/delete-private-endpoint-v2.mdx",
-      "sourceHash": "8f88a35ef529fa9eee75aa0bb7b8d65974d07e6f8aa47340e05fc56a64c18c61"
+      "sourceHash": "d3b77e0d2e1e01549bb66bf2f9cafb2edb417380b43b6b16d56f6f73d5baa0b8"
     },
     {
       "manual": "rest",
@@ -9576,6 +9576,21 @@
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/storage-integration-operations-v2/validate-storage-integration-v2.mdx",
       "sourceHash": "8931f8c486be855a224b9a2c28fe0902c64a91443785d647ed52583009b5db8a"
+    },
+    {
+      "manual": "rest",
+      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/studio-access-v2/check-studio-access-v2.mdx",
+      "sourceHash": "05f9eefb9e7abd51ab16df40b180ddfb3858b8b736874a8437a063a354298759"
+    },
+    {
+      "manual": "rest",
+      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/studio-access-v2/request-studio-compute-access-v2.mdx",
+      "sourceHash": "acd568c938cefde59d184c64c463183699fd30f14e2c632a78ee5bf8663987c3"
+    },
+    {
+      "manual": "rest",
+      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/studio-access-v2/studio-access-v2.mdx",
+      "sourceHash": "1cc9efccb6f17a4a9398fa8c7b7f4fd99a2e88636859c9eb57dc83f825ac1943"
     },
     {
       "manual": "rest",

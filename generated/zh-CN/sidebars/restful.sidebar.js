@@ -945,6 +945,25 @@ module.exports = [
                 "key": "doc:api/restful/restful/v2/control-plane/model-integrations-v2/validate-model-integration-v2"
               }
             ]
+          },
+          {
+            "type": "category",
+            "label": "Studio Access (V2)",
+            "key": "category:v2/control-plane-v2/studio-access-v2",
+            "items": [
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/studio-access-v2/check-studio-access-v2",
+                "label": "查询 Studio 准入状态 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/studio-access-v2/check-studio-access-v2"
+              },
+              {
+                "type": "doc",
+                "id": "api/restful/restful/v2/control-plane/studio-access-v2/request-studio-compute-access-v2",
+                "label": "申请 Studio 计算权限 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/studio-access-v2/request-studio-compute-access-v2"
+              }
+            ]
           }
         ]
       },

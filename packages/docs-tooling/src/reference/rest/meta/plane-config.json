@@ -43,7 +43,8 @@
       "model-integrations",
       "customer-managed-encryption-key",
       "/v2/customerManagedEncryptionKeys",
-      "/v2/apiKeys"
+      "/v2/apiKeys",
+      "studio-access"
     ],
     "milvus": []
   }
