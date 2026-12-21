@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "subscribe-by-adding-credit-card",
-  "master_sha": "1498e7bb78675ff141caefb004246ae4a32db4dd",
-  "dev_commit": "0515b57895869bcebbc85a56dbdcb6e3d808d9a0",
+  "master_sha": "988feb21462d9a2555890ceae18e30dea82eae3d",
+  "dev_commit": "bb3cad33d4a2f5525b12536535da9bb0734ac70a",
   "channel": null,
   "source_sha256": "22735c859d68b496507973a6fbae5034b14659afd8189da1b552ffd74826896b",
   "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
