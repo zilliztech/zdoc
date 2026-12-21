@@ -45,6 +45,11 @@ on:
         description: 'The adjudication comment id'
         required: true
         type: string
+      actor:
+        description: 'The human commenter login recorded as the canonical decision actor'
+        required: false
+        default: ''
+        type: string
     secrets:
       write_pat:
         description: 'PAT used to commit, push the candidate branch, and post the confirmation'
@@ -139,6 +144,7 @@ jobs:
           BASE_SHA: ${{ inputs.base_sha }}
           PR_NUMBER: ${{ inputs.pr_number }}
           COMMENT_ID: ${{ inputs.comment_id }}
+          ACTOR: ${{ inputs.actor }}
           SHARED_DOCS_UPDATE_PAT: ${{ secrets.write_pat }}
         run: |
           set -euo pipefail
@@ -153,6 +159,10 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           authorization=$(printf 'x-access-token:%s' "$SHARED_DOCS_UPDATE_PAT" | base64 | tr -d '\n')
+          actor_args=()
+          if [ -n "$ACTOR" ]; then
+            actor_args=(--actor "$ACTOR")
+          fi
           status=0
           GIT_CONFIG_COUNT=1 \
           GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
@@ -172,6 +182,7 @@ jobs:
             --out "$out" \
             --remote "https://github.com/$GITHUB_REPOSITORY.git" \
             --decided-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            "${actor_args[@]}" \
             --commit --push 2>&1 | tee "$RUNNER_TEMP/adjudicate.log" || status=$?
           if [ -f "$out/confirmation.md" ]; then
             GH_TOKEN="$SHARED_DOCS_UPDATE_PAT" gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$out/confirmation.md"

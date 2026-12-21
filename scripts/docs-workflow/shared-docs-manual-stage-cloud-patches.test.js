@@ -379,7 +379,7 @@ test('--stage writes only the accepted fragment and stages exactly that path', {
         ])
         assert.equal(result.report.accepted[0].already_matching, false)
         const snapshot = JSON.parse(await readFile(path.join(fixture.group, 'cloud-proposals-adjudication.json'), 'utf8'))
-        assert.equal(snapshot.schema_version, 1)
+        assert.equal(snapshot.schema_version, 2)
         assert.equal(snapshot.mode, 'shared-page')
         assert.equal(snapshot.staged, true)
         assert.equal(snapshot.pr_head, git(root, ['rev-parse', 'HEAD']))
@@ -582,6 +582,102 @@ test('report mode writes a snapshot with bodies and a defer default, without wri
         assert.doesNotMatch(template, /"action": "accept"/)
         // The snapshot is in the candidate commit set even though no content byte changed.
         assert.deepEqual(git(root, ['status', '--porcelain']).split('\n'), ['A  shared-docs/node/cloud-proposals-adjudication.json'])
+    } finally { await cleanup() }
+})
+
+test('schema v2 snapshot includes L1 pending additions from ledger + lane report and the template prefills them', async () => {
+    const { root, cleanup } = await temp('stage-cloud-manual-items-')
+    try {
+        const fixture = await writeFixture(root, {
+            manual: `${manualFor({ transforms: false })}\nexclude:\n  - Client/NewPage.md\n  - Client/Other.md\n`,
+        })
+        const outDir = path.join(root, 'out')
+        await mkdir(outDir, { recursive: true })
+        const manualPath = path.join(fixture.group, 'manual.yaml')
+        const ledgerPath = path.join(outDir, 'ledger.json')
+        const laneReportPath = path.join(outDir, 'report.json')
+        await writeFile(ledgerPath, `${JSON.stringify({
+            schema_version: 1,
+            entries: [{
+                file: 'Client/NewPage.md',
+                first_seen_pin: 'a'.repeat(40),
+                first_seen_at: '2026-12-20',
+                classification: 'deferred',
+                reason: 'Upstream addition staged behind an exclude entry.',
+                owner: 'shared-docs-manual-lane',
+                decided_at: '2026-12-20',
+                proposal: {
+                    action: 'adopt',
+                    reason: 'Public reference page.',
+                    metadata_draft: { description: 'Adds a page.', keywords: ['newPage'], sidebar_position: 2 },
+                },
+            }],
+        }, null, 2)}\n`)
+        await writeFile(laneReportPath, JSON.stringify({
+            schema_version: 1, kind: 'shared-manual-update', group: 'node', manual: 'node',
+            tracking: 'master', from: 'b'.repeat(40), to: 'c'.repeat(40),
+            added: ['Client/NewPage.md'], addedPending: ['Client/NewPage.md'],
+            removed: [], removedPublished: [], removedExcluded: [], changed: [],
+            counts: { added: 1, removed: 0, changed: 0, addedPending: 1, removedPublished: 0 },
+        }, null, 2))
+        const result = await stageCloudPatches({
+            sharedDocsPath: fixture.group,
+            repoPath: fixture.repo,
+            devPath: fixture.dev,
+            outDir,
+            ledgerPath,
+            laneReportPath,
+            stage: true,
+            candidate: true,
+            prHead: git(root, ['rev-parse', 'HEAD']),
+            buildRunner: acceptingBuild([]),
+        })
+        const snapshotPath = path.join(fixture.group, 'cloud-proposals-adjudication.json')
+        assert.equal(existsSync(snapshotPath), true)
+        const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.equal(snapshot.schema_version, 2)
+        assert.equal(snapshot.base_pin, 'b'.repeat(40))
+        assert.equal(snapshot.head_pin, 'c'.repeat(40))
+        assert.equal(snapshot.items.length, 0)
+        assert.equal(snapshot.manual_items.length, 1)
+        const item = snapshot.manual_items[0]
+        assert.equal(item.id, adjudication.manualItemId({ kind: 'adopt_new_page', page: 'Client/NewPage.md' }))
+        assert.equal(item.page, 'Client/NewPage.md')
+        assert.equal(item.kind, 'adopt_new_page')
+        assert.equal(item.recommended_action, 'accept')
+        assert.deepEqual(item.metadata_draft, { description: 'Adds a page.', keywords: ['newPage'], sidebar_position: 2 })
+        assert.equal(item.base_pin, 'b'.repeat(40))
+        assert.equal(item.head_pin, 'c'.repeat(40))
+        assert.equal(item.manual_sha256, adjudication.sha256Hex(await readFile(manualPath, 'utf8')))
+        assert.equal(result.report.adjudication.manual_items, 1)
+        const template = await readFile(path.join(outDir, 'adjudication-template.md'), 'utf8')
+        assert.match(template, /## Pending upstream additions — manual\.yaml/)
+        assert.match(template, new RegExp(`"id": "${item.id}",\\n\\s+"action": "accept"`))
+        // The builder never mutates manual.yaml: the exclusion still holds until adjudication.
+        assert.match(await readFile(manualPath, 'utf8'), /  - Client\/NewPage\.md/)
+        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n').sort(), ['A  shared-docs/node/cloud-proposals-adjudication.json'])
+
+        // An invalid metadata draft is not actionable and the template prefills defer.
+        await writeFile(ledgerPath, `${JSON.stringify({
+            schema_version: 1,
+            entries: [{
+                file: 'Client/NewPage.md',
+                first_seen_pin: 'a'.repeat(40), first_seen_at: '2026-12-20',
+                classification: 'deferred', reason: 'Pending.', owner: 'shared-docs-manual-lane', decided_at: '2026-12-20',
+                proposal: { action: 'adopt', reason: 'Draft rejected.', metadata_draft: { beta: 'BYOC' } },
+            }],
+        }, null, 2)}\n`)
+        await stageCloudPatches({
+            sharedDocsPath: fixture.group, repoPath: fixture.repo, devPath: fixture.dev, outDir,
+            ledgerPath, laneReportPath, stage: true, candidate: true,
+            prHead: git(root, ['rev-parse', 'HEAD']), buildRunner: acceptingBuild([]),
+        })
+        const rejected = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.equal(rejected.manual_items.length, 1)
+        assert.equal(rejected.manual_items[0].metadata_draft, undefined)
+        assert.match(rejected.manual_items[0].gate, /metadata_draft rejected/)
+        const rejectedTemplate = await readFile(path.join(outDir, 'adjudication-template.md'), 'utf8')
+        assert.match(rejectedTemplate, new RegExp(`"id": "${item.id}",\\n\\s+"action": "defer"`))
     } finally { await cleanup() }
 })
 

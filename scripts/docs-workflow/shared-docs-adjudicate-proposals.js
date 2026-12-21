@@ -58,6 +58,15 @@ const {
     readAdjudication,
     resolvePrHead,
 } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'cloud-adjudication-state'))
+const {
+    applyDecisions,
+    applyMetadataFields,
+} = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'decision-appliers.js'))
+const {
+    createSharedDocsDecisionRecord,
+} = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'decision-store.js'))
+const { recordSharedDocsDecision } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'shared-docs-decisions'))
+const { updateCandidateLedgerEntry } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'shared-docs-manual-adjudication'))
 
 const GROUP_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const COMMIT_HEX = /^[a-f0-9]{40}$/
@@ -72,7 +81,7 @@ const EXECUTOR_PREFIXES = [
 
 function usage() {
     return 'Usage: node scripts/docs-workflow/shared-docs-adjudicate-proposals.js gate --branch <ref> --comment-author <login> --comment-type <type> --head-repository <owner/repo> --repository <owner/repo> [--allowlist <list>]\n' +
-        '       node scripts/docs-workflow/shared-docs-adjudicate-proposals.js apply --group <g> --mode shared-page|cloud-pages --branch <ref> --head-sha <commit> --base-sha <commit> --comment-id <id> --comment-file <path> --workdir <pr-checkout> --upstream <clone> --dev <repo-root> --out <dir> [--sandbox <dir>] [--commit] [--push] [--remote <url>] [--decided-at <iso>]'
+        '       node scripts/docs-workflow/shared-docs-adjudicate-proposals.js apply --group <g> --mode shared-page|cloud-pages --branch <ref> --head-sha <commit> --base-sha <commit> --comment-id <id> --comment-file <path> --workdir <pr-checkout> --upstream <clone> --dev <repo-root> --out <dir> [--sandbox <dir>] [--commit] [--push] [--remote <url>] [--decided-at <iso>] [--actor <login>]'
 }
 
 function fail(message) {
@@ -308,6 +317,7 @@ async function adjudicateProposals({
     push = false,
     remote = 'origin',
     decidedAt = undefined,
+    actor = undefined,
     buildProver = undefined,
     gitEnv = process.env,
     env = process.env,
@@ -424,11 +434,90 @@ async function adjudicateProposals({
 
     const manualPath = path.join(groupDir, 'manual.yaml')
     let manualText = fs.readFileSync(manualPath, 'utf8')
+    const initialManualSha256 = adjudication.sha256Hex(manualText)
+    const ledgerPath = path.join(groupDir, 'ledger.json')
+    const ledgerRelative = path.relative(resolvedWorkdir, ledgerPath).split(path.sep).join('/')
+    const manualRelative = path.relative(resolvedWorkdir, manualPath).split(path.sep).join('/')
+    const canonicalPath = path.join(groupDir, 'decisions.jsonl')
+    const canonicalRelative = path.relative(resolvedWorkdir, canonicalPath).split(path.sep).join('/')
     const contentDir = path.join(groupDir, 'content')
     const touched = new Set()
     const outcomes = []
     const ledgerEntries = []
+    const canonicalRequests = []
     const createdNewPages = new Set()
+    const actorId = typeof actor === 'string' && actor.trim() ? actor.trim() : `adjudication:${commentId}`
+    const humanActor = { type: 'human', id: actorId }
+
+    const snapshotDecisionExtra = decision => ({
+        ...(decision.target.base_pin !== undefined ? { base_pin: decision.target.base_pin } : {}),
+        ...(decision.target.head_pin !== undefined ? { head_pin: decision.target.head_pin } : {}),
+    })
+
+    const restoreFile = (file, original) => {
+        if (original === undefined) fs.rmSync(file, { force: true })
+        else {
+            fs.mkdirSync(path.dirname(file), { recursive: true })
+            fs.writeFileSync(file, original)
+        }
+    }
+
+    const readOptional = file => (fs.existsSync(file) ? fs.readFileSync(file) : undefined)
+
+    const crossGroupPlacement = item => item.placement !== undefined && item.placement.group !== snapshot.group
+
+    const pendingOutcome = (decision, pendingReason, detail) => {
+        outcomes.push({
+            id: decision.target.id,
+            page: decision.target.page,
+            kind: decision.target.kind,
+            action: decision.action,
+            outcome: 'pending',
+            pending_reason: pendingReason,
+            ...(pendingReason === 'metadata_required' ? { needs_metadata: true } : {}),
+            detail,
+            ...(decision.target.matched_by ? { matched_by: decision.target.matched_by } : {}),
+        })
+    }
+
+    const readLedgerText = () => {
+        try {
+            return fs.readFileSync(ledgerPath, 'utf8')
+        } catch (error) {
+            if (error.code === 'ENOENT') return undefined
+            throw error
+        }
+    }
+
+    let canonicalHashCounter = 0
+    const canonicalInputHash = (decision, entry, metadata) => adjudication.sha256Hex(JSON.stringify({
+        format: 'shared-docs-adjudication',
+        group,
+        mode: snapshot.mode,
+        comment_id: String(commentId),
+        proposals_sha256: snapshot.proposals_sha256,
+        pr_head: head,
+        id: entry.id,
+        action: entry.action,
+        page: entry.page,
+        kind: entry.kind,
+        target_file: entry.target_file ?? null,
+        content_file: entry.content_file ?? null,
+        channel: entry.channel ?? null,
+        base_pin: entry.base_pin ?? null,
+        head_pin: entry.head_pin ?? null,
+        metadata: metadata ?? null,
+        ordinal: canonicalHashCounter++,
+    }))
+
+    const queueCanonicalDecision = (decision, entry, metadata = undefined) => {
+        canonicalRequests.push({
+            entry,
+            decisionKind: entry.kind,
+            metadata,
+            inputHash: canonicalInputHash(decision, entry, metadata),
+        })
+    }
 
     const prove = () => {
         if (buildProver !== undefined) {
@@ -449,8 +538,9 @@ async function adjudicateProposals({
     // Deterministic application order: snapshot items, then advisory entries, independent of the
     // order the reply lists them.
     const ordered = [
-        ...snapshot.items.map(item => ({ target: item, body: true })),
-        ...snapshot.advisory.map(entry => ({ target: entry, body: false })),
+        ...snapshot.items.map(item => ({ target: item, body: true, manual: false })),
+        ...(snapshot.manual_items ?? []).map(item => ({ target: item, body: false, manual: true })),
+        ...snapshot.advisory.map(entry => ({ target: entry, body: false, manual: false })),
     ]
     const decided = ordered.filter(entry => decisionsById.has(entry.target.id))
 
@@ -481,7 +571,9 @@ async function adjudicateProposals({
             })
             return
         }
-        ledgerEntries.push(entryFor(decision))
+        const entry = entryFor(decision)
+        ledgerEntries.push(entry)
+        queueCanonicalDecision(decision, entry)
         outcomes.push({
             id: decision.target.id, page: decision.target.page, kind: decision.target.kind,
             action: decision.action,
@@ -509,29 +601,43 @@ async function adjudicateProposals({
         }
         const target = path.join(contentDir, contentFile)
         const targetRelative = path.relative(resolvedWorkdir, target).split(path.sep).join('/')
-        const manualRelative = path.relative(resolvedWorkdir, manualPath).split(path.sep).join('/')
         const originalBody = fs.existsSync(target) ? fs.readFileSync(target) : undefined
-        let originalManual
+        const manualBefore = manualText
+        let nextManual = manualText
+        let manualChanged = false
+        if (item.metadata_draft !== undefined && !crossGroupPlacement(item)) {
+            try {
+                const edited = applyMetadataFields(nextManual, item.page, item.metadata_draft)
+                if (edited.error) return { outcome: 'failed', detail: `metadata_draft could not be applied: ${edited.error}` }
+                if (edited.text !== nextManual) {
+                    nextManual = edited.text
+                    manualChanged = true
+                }
+            } catch (error) {
+                return { outcome: 'failed', detail: `metadata_draft was rejected: ${error.message}` }
+            }
+        }
         if (newPage) {
-            const registered = adjudication.insertCloudPageRegistration(manualText, {
+            const registered = adjudication.insertCloudPageRegistration(nextManual, {
                 logical: item.page,
                 file: contentFile,
                 channel: decision.channel ?? 'next',
             })
             if ('error' in registered) return { outcome: 'failed', detail: registered.error }
-            originalManual = manualText
-            manualText = registered.text
+            nextManual = registered.text
+            manualChanged = true
         }
+        if (manualChanged) manualText = nextManual
         try {
             fs.mkdirSync(contentDir, { recursive: true })
             fs.writeFileSync(target, body)
-            if (newPage) fs.writeFileSync(manualPath, manualText)
+            if (manualChanged) fs.writeFileSync(manualPath, manualText)
             const proof = prove()
             if (!proof.ok) {
                 if (originalBody === undefined) fs.rmSync(target, { force: true })
                 else fs.writeFileSync(target, originalBody)
-                if (originalManual !== undefined) {
-                    manualText = originalManual
+                if (manualChanged) {
+                    manualText = manualBefore
                     fs.writeFileSync(manualPath, manualText)
                 }
                 return { outcome: 'failed', detail: `the build failed after this change: ${proof.diagnostic || `exit ${proof.status}`}` }
@@ -539,16 +645,16 @@ async function adjudicateProposals({
         } catch (error) {
             if (originalBody === undefined) fs.rmSync(target, { force: true })
             else fs.writeFileSync(target, originalBody)
-            if (originalManual !== undefined) {
-                manualText = originalManual
+            if (manualChanged) {
+                manualText = manualBefore
                 fs.writeFileSync(manualPath, manualText)
             }
             throw error
         }
         touched.add(targetRelative)
+        if (manualChanged) touched.add(manualRelative)
         if (newPage) {
             createdNewPages.add(contentFile)
-            touched.add(manualRelative)
             return { outcome: 'accepted', content_file: contentFile, channel: decision.channel ?? 'next' }
         }
         return { outcome: 'accepted' }
@@ -642,8 +748,315 @@ async function adjudicateProposals({
         return { outcome: 'removed', detail: baseBytes === undefined ? 'the file was created by this lane and is deleted' : 'restored from the pull request merge base' }
     }
 
-    for (const { target, body } of decided) {
+    const sharedApplierRecord = ({ kind, item, decision, outcome = 'accepted', details = {} }) => createSharedDocsDecisionRecord({
+        group,
+        kind,
+        page: item.page,
+        outcome,
+        actor: humanActor,
+        reason: decision.reason ?? `${decision.action} via PR adjudication`,
+        proposalId: item.id,
+        candidateId: item.page,
+        ...(item.input_sha256 !== undefined ? { inputHash: item.input_sha256 } : {}),
+        decidedAt: timestamp,
+        details: {
+            source: 'pr-adjudication',
+            comment_id: String(commentId),
+            ...details,
+        },
+    })
+
+    /**
+     * Apply one L1 manual item through the shared deterministic appliers. Accept requires a
+     * validated metadata_draft (H.4); without it the item stays pending with no write. Reject and
+     * defer keep the page excluded. Every mutation is followed by a full build proof and rolled
+     * back byte-for-byte when that proof fails.
+     */
+    const applyManualItem = decision => {
+        const item = decision.target
+        if (decision.action === 'accept') {
+            if (crossGroupPlacement(item)) {
+                pendingOutcome(decision, 'cross_group_placement', `placement suggestion targets ${item.placement.group}, not this pull request's group ${snapshot.group}; cross-group placement is advisory only and nothing was written`)
+                return
+            }
+            if (item.metadata_draft === undefined) {
+                pendingOutcome(decision, 'metadata_required', 'accept requires metadata_draft; the page stays excluded and pending for a later adjudication')
+                return
+            }
+            if (item.manual_sha256 !== undefined && item.manual_sha256 !== initialManualSha256) {
+                outcomes.push({
+                    id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: 'failed',
+                    detail: 'manual.yaml changed after the proposal was generated (sha256 mismatch); refusing to overwrite it',
+                })
+                return
+            }
+            const manualBefore = fs.readFileSync(manualPath)
+            const ledgerBefore = readOptional(ledgerPath)
+            let applier
+            try {
+                const record = sharedApplierRecord({
+                    kind: 'adopt_new_page',
+                    item,
+                    decision,
+                    details: {
+                        metadata: item.metadata_draft,
+                        ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
+                        ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
+                    },
+                })
+                applier = applyDecisions({ decisions: [record], groupDir, staged: true, validation: {} }).results[0]
+            } catch (error) {
+                restoreFile(manualPath, manualBefore)
+                restoreFile(ledgerPath, ledgerBefore)
+                manualText = manualBefore.toString('utf8')
+                outcomes.push({
+                    id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: 'failed',
+                    detail: `the shared applier refused the change: ${error.message}`,
+                })
+                return
+            }
+            if (applier.status === 'advisory' || applier.status === 'skipped' || applier.status === 'failed') {
+                restoreFile(manualPath, manualBefore)
+                restoreFile(ledgerPath, ledgerBefore)
+                manualText = manualBefore.toString('utf8')
+                outcomes.push({
+                    id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: 'failed',
+                    detail: `the shared applier did not apply the change: ${applier.reason ?? applier.status}`,
+                })
+                return
+            }
+            const ledgerNow = readLedgerText()
+            if (ledgerNow !== undefined) {
+                try {
+                    const updated = updateCandidateLedgerEntry({
+                        ledgerText: ledgerNow,
+                        page: item.page,
+                        classification: 'adopted',
+                        reason: decision.reason,
+                        decidedAt: timestamp,
+                    })
+                    if (updated.changed) fs.writeFileSync(ledgerPath, updated.text)
+                } catch (error) {
+                    restoreFile(manualPath, manualBefore)
+                    restoreFile(ledgerPath, ledgerBefore)
+                    manualText = manualBefore.toString('utf8')
+                    outcomes.push({
+                        id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: 'failed',
+                        detail: `the candidate ledger could not be updated: ${error.message}`,
+                    })
+                    return
+                }
+            }
+            const manualNow = fs.readFileSync(manualPath)
+            const ledgerAfter = readOptional(ledgerPath)
+            const manualChanged = !manualNow.equals(manualBefore)
+            const ledgerChanged = !Buffer.from(ledgerAfter ?? '').equals(Buffer.from(ledgerBefore ?? ''))
+            if (manualChanged || ledgerChanged) {
+                let proof
+                try {
+                    proof = prove()
+                } catch (error) {
+                    restoreFile(manualPath, manualBefore)
+                    restoreFile(ledgerPath, ledgerBefore)
+                    manualText = manualBefore.toString('utf8')
+                    throw error
+                }
+                if (!proof.ok) {
+                    restoreFile(manualPath, manualBefore)
+                    restoreFile(ledgerPath, ledgerBefore)
+                    manualText = manualBefore.toString('utf8')
+                    outcomes.push({
+                        id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: 'failed',
+                        detail: `the build failed after this change: ${proof.diagnostic || `exit ${proof.status}`}`,
+                    })
+                    return
+                }
+            }
+            manualText = manualNow.toString('utf8')
+            if (manualChanged) touched.add(manualRelative)
+            if (ledgerChanged) touched.add(ledgerRelative)
+            const entry = entryFor(decision, snapshotDecisionExtra(decision))
+            ledgerEntries.push(entry)
+            queueCanonicalDecision(decision, entry, item.metadata_draft)
+            outcomes.push({
+                id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: manualChanged ? 'accepted' : 'unchanged',
+                detail: manualChanged
+                    ? 'metadata_draft was written and the exclusion removed by the shared applier; build-proved'
+                    : 'the page was already adopted with this metadata; recorded the decision',
+            })
+            return
+        }
+
+        if (decision.action === 'reject') {
+            const manualBefore = fs.readFileSync(manualPath)
+            const ledgerBefore = readOptional(ledgerPath)
+            let applier
+            try {
+                const record = sharedApplierRecord({
+                    kind: 'exclude_page',
+                    item,
+                    decision,
+                    details: {
+                        ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
+                        ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
+                    },
+                })
+                applier = applyDecisions({ decisions: [record], groupDir, staged: true }).results[0]
+            } catch (error) {
+                restoreFile(manualPath, manualBefore)
+                restoreFile(ledgerPath, ledgerBefore)
+                manualText = manualBefore.toString('utf8')
+                outcomes.push({
+                    id: item.id, page: item.page, kind: item.kind, action: 'reject', outcome: 'failed',
+                    detail: `the shared applier refused the exclusion: ${error.message}`,
+                })
+                return
+            }
+            if (applier.status === 'advisory' || applier.status === 'skipped' || applier.status === 'failed') {
+                restoreFile(manualPath, manualBefore)
+                restoreFile(ledgerPath, ledgerBefore)
+                manualText = manualBefore.toString('utf8')
+                outcomes.push({
+                    id: item.id, page: item.page, kind: item.kind, action: 'reject', outcome: 'failed',
+                    detail: `the shared applier did not keep the exclusion: ${applier.reason ?? applier.status}`,
+                })
+                return
+            }
+            const ledgerNow = readLedgerText()
+            if (ledgerNow !== undefined) {
+                try {
+                    const updated = updateCandidateLedgerEntry({
+                        ledgerText: ledgerNow,
+                        page: item.page,
+                        classification: 'excluded',
+                        reason: decision.reason,
+                        decidedAt: timestamp,
+                    })
+                    if (updated.changed) fs.writeFileSync(ledgerPath, updated.text)
+                } catch (error) {
+                    restoreFile(manualPath, manualBefore)
+                    restoreFile(ledgerPath, ledgerBefore)
+                    manualText = manualBefore.toString('utf8')
+                    outcomes.push({
+                        id: item.id, page: item.page, kind: item.kind, action: 'reject', outcome: 'failed',
+                        detail: `the candidate ledger could not be updated: ${error.message}`,
+                    })
+                    return
+                }
+            }
+            const manualNow = fs.readFileSync(manualPath)
+            const ledgerAfter = readOptional(ledgerPath)
+            const manualChanged = !manualNow.equals(manualBefore)
+            const ledgerChanged = !Buffer.from(ledgerAfter ?? '').equals(Buffer.from(ledgerBefore ?? ''))
+            if (manualChanged) {
+                let proof
+                try {
+                    proof = prove()
+                } catch (error) {
+                    restoreFile(manualPath, manualBefore)
+                    restoreFile(ledgerPath, ledgerBefore)
+                    manualText = manualBefore.toString('utf8')
+                    throw error
+                }
+                if (!proof.ok) {
+                    restoreFile(manualPath, manualBefore)
+                    restoreFile(ledgerPath, ledgerBefore)
+                    manualText = manualBefore.toString('utf8')
+                    outcomes.push({
+                        id: item.id, page: item.page, kind: item.kind, action: 'reject', outcome: 'failed',
+                        detail: `the build failed after the exclusion: ${proof.diagnostic || `exit ${proof.status}`}`,
+                    })
+                    return
+                }
+            }
+            manualText = manualNow.toString('utf8')
+            if (manualChanged) touched.add(manualRelative)
+            if (ledgerChanged) touched.add(ledgerRelative)
+            const entry = entryFor(decision, snapshotDecisionExtra(decision))
+            ledgerEntries.push(entry)
+            queueCanonicalDecision(decision, entry)
+            outcomes.push({
+                id: item.id, page: item.page, kind: item.kind, action: 'reject', outcome: 'suppressed',
+                detail: 'kept excluded in manual.yaml and recorded a suppression so later runs stop proposing it',
+            })
+            return
+        }
+
+        // defer: keep the exclusion and record the source range for the next scheduled run.
+        try {
+            const record = sharedApplierRecord({ kind: 'defer_page', item, decision, details: snapshotDecisionExtra(decision) })
+            applyDecisions({ decisions: [record], groupDir, staged: true }).results[0]
+        } catch (error) {
+            outcomes.push({
+                id: item.id, page: item.page, kind: item.kind, action: 'defer', outcome: 'failed',
+                detail: `the shared applier refused the deferral: ${error.message}`,
+            })
+            return
+        }
+        const entry = entryFor(decision, snapshotDecisionExtra(decision))
+        ledgerEntries.push(entry)
+        queueCanonicalDecision(decision, entry)
+        const range = item.base_pin !== undefined || item.head_pin !== undefined
+            ? `${String(item.base_pin ?? '?').slice(0, 12)}..${String(item.head_pin ?? '?').slice(0, 12)}`
+            : 'the recorded source range'
+        outcomes.push({
+            id: item.id, page: item.page, kind: item.kind, action: 'defer', outcome: 'deferred',
+            detail: `kept excluded; source range ${range} preserved so the next scheduled lane run re-proposes it`,
+        })
+    }
+
+    const applyMetadataSuggestion = (decision, item) => {
+        if (crossGroupPlacement(item)) {
+            pendingOutcome(decision, 'cross_group_placement', `placement suggestion targets ${item.placement.group}, not this pull request's group ${snapshot.group}; cross-group placement is advisory only and nothing was written`)
+            return { tooPlacement: true }
+        }
+        if (item.metadata_draft === undefined) return { unchanged: true }
+        const manualBefore = fs.readFileSync(manualPath)
+        let edited
+        try {
+            edited = applyMetadataFields(manualText, item.page, item.metadata_draft)
+        } catch (error) {
+            outcomes.push({
+                id: item.id, page: item.page, kind: item.kind, action: 'accept', target_file: item.target_file, outcome: 'failed',
+                detail: `metadata_draft was rejected: ${error.message}`,
+            })
+            return { failed: true }
+        }
+        if (edited.error) {
+            outcomes.push({
+                id: item.id, page: item.page, kind: item.kind, action: 'accept', target_file: item.target_file, outcome: 'failed',
+                detail: `metadata_draft could not be applied: ${edited.error}`,
+            })
+            return { failed: true }
+        }
+        if (edited.text === manualText) return { unchanged: true }
+        const nextManual = edited.text
+        try {
+            fs.writeFileSync(manualPath, nextManual)
+            const proof = prove()
+            if (!proof.ok) {
+                restoreFile(manualPath, manualBefore)
+                outcomes.push({
+                    id: item.id, page: item.page, kind: item.kind, action: 'accept', target_file: item.target_file, outcome: 'failed',
+                    detail: `the build failed after this change: ${proof.diagnostic || `exit ${proof.status}`}`,
+                })
+                return { failed: true }
+            }
+        } catch (error) {
+            restoreFile(manualPath, manualBefore)
+            throw error
+        }
+        manualText = nextManual
+        touched.add(manualRelative)
+        return { changed: true }
+    }
+
+    for (const { target, body, manual: isManual } of decided) {
         const decision = decisionsById.get(target.id)
+        if (isManual) {
+            applyManualItem(decision)
+            continue
+        }
         if (!body) {
             applyAdvisory(decision)
             continue
@@ -651,14 +1064,24 @@ async function adjudicateProposals({
         const item = target
         const newPage = item.new_page === true
         if (decision.action === 'accept') {
+            if (crossGroupPlacement(item)) {
+                pendingOutcome(decision, 'cross_group_placement', `placement suggestion targets ${item.placement.group}, not this pull request's group ${snapshot.group}; cross-group placement is advisory only and nothing was written`)
+                continue
+            }
             if (snapshot.staged === true && !newPage) {
                 // Staging mode: the bytes are already in the PR and already build-proven. Accept
-                // is purely the record that a human looked at them.
-                ledgerEntries.push(entryFor(decision))
+                // records the review; an optional L2 metadata_draft is written and build-proved.
+                const metadataResult = applyMetadataSuggestion(decision, item)
+                if (metadataResult.tooPlacement || metadataResult.failed) continue
+                const entry = entryFor(decision)
+                ledgerEntries.push(entry)
+                queueCanonicalDecision(decision, entry, item.metadata_draft)
                 outcomes.push({
                     id: item.id, page: item.page, kind: item.kind, action: 'accept',
-                    target_file: item.target_file, outcome: 'unchanged',
-                    detail: 'the proposed bytes are already in this pull request',
+                    target_file: item.target_file, outcome: metadataResult.changed ? 'accepted' : 'unchanged',
+                    detail: metadataResult.changed
+                        ? 'metadata_draft was written and proved by a full build; the proposed bytes are already in this pull request'
+                        : 'the proposed bytes are already in this pull request',
                     ...(item.matched_by ? { matched_by: item.matched_by } : {}),
                     ...(item.preservation ? { preservation: item.preservation } : {}),
                 })
@@ -673,10 +1096,12 @@ async function adjudicateProposals({
                 })
                 continue
             }
-            ledgerEntries.push(entryFor(decision, {
+            const entry = entryFor(decision, {
                 ...(landed.content_file ? { content_file: landed.content_file } : {}),
                 ...(landed.channel ? { channel: landed.channel } : {}),
-            }))
+            })
+            ledgerEntries.push(entry)
+            queueCanonicalDecision(decision, entry, item.metadata_draft)
             outcomes.push({
                 id: item.id, page: item.page, kind: item.kind, action: 'accept',
                 target_file: item.target_file,
@@ -698,10 +1123,12 @@ async function adjudicateProposals({
         // accept in this pull request landed this item's body. Restoring the old bytes would
         // otherwise fail the content-sha precondition for a file the proposal never touched.
         if (snapshot.staged === false && !previouslyAccepted) {
-            ledgerEntries.push(entryFor(decision, {
+            const entry = entryFor(decision, {
                 ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
                 ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
-            }))
+            })
+            ledgerEntries.push(entry)
+            queueCanonicalDecision(decision, entry)
             outcomes.push({
                 id: item.id, page: item.page, kind: item.kind, action: decision.action,
                 target_file: item.target_file, outcome: decision.action === 'defer' ? 'deferred' : 'unchanged',
@@ -719,10 +1146,12 @@ async function adjudicateProposals({
             })
             continue
         }
-        ledgerEntries.push(entryFor(decision, {
+        const entry = entryFor(decision, {
             ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
             ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
-        }))
+        })
+        ledgerEntries.push(entry)
+        queueCanonicalDecision(decision, entry)
         outcomes.push({
             id: item.id, page: item.page, kind: item.kind, action: decision.action,
             target_file: item.target_file,
@@ -731,6 +1160,53 @@ async function adjudicateProposals({
             ...(item.matched_by ? { matched_by: item.matched_by } : {}),
             ...(item.preservation ? { preservation: item.preservation } : {}),
         })
+    }
+
+    // Canonical long-term decisions (H.7): every recorded human adjudication also lands in
+    // shared-docs/<group>/decisions.jsonl. The legacy snapshot ledger below stays append-only for
+    // compatibility; exact duplicate records are a no-op and conflicts fail closed.
+    for (const request of canonicalRequests) {
+        const entry = request.entry
+        const outcome = entry.action === 'accept' ? 'accepted' : entry.action === 'reject' ? 'rejected' : 'deferred'
+        let result
+        try {
+            result = recordSharedDocsDecision({
+                groupDir,
+                group,
+                kind: entry.kind,
+                page: entry.page,
+                ...(entry.target_file !== undefined ? { targetFile: entry.target_file } : {}),
+                ...(entry.content_file !== undefined ? { file: entry.content_file } : {}),
+                ...(entry.channel !== undefined ? { channel: entry.channel } : {}),
+                ...(request.metadata !== undefined ? { metadata: request.metadata } : {}),
+                outcome,
+                actor: humanActor,
+                reason: entry.reason ?? entry.action,
+                proposalId: entry.id,
+                candidateId: entry.content_file ?? entry.target_file ?? entry.page,
+                inputHash: request.inputHash,
+                decidedAt: timestamp,
+                evidence: [{ source: 'adjudication-comment', ref: `comment:${commentId}` }],
+                details: {
+                    action: entry.action,
+                    ...(request.decisionKind !== entry.kind ? { proposal_kind: request.decisionKind } : {}),
+                    ...(entry.base_pin !== undefined ? { base_pin: entry.base_pin } : {}),
+                    ...(entry.head_pin !== undefined ? { head_pin: entry.head_pin } : {}),
+                    legacy: {
+                        format: 'shared-docs-adjudication',
+                        mode: snapshot.mode,
+                        comment_id: String(commentId),
+                        proposals_sha256: snapshot.proposals_sha256,
+                        pr_head: head,
+                        ...(entry.base_pin !== undefined ? { base_pin: entry.base_pin } : {}),
+                        ...(entry.head_pin !== undefined ? { head_pin: entry.head_pin } : {}),
+                    },
+                },
+            })
+        } catch (error) {
+            fail(`the canonical decision record could not be written: ${error.message}`)
+        }
+        if (result.appended || result.written) touched.add(canonicalRelative)
     }
 
     // Append the ledger and rewrite the snapshot's head binding for the commit this command is
@@ -909,6 +1385,7 @@ async function runApply(args) {
         push: args.has('push'),
         remote: args.get('remote') ?? 'origin',
         decidedAt: args.get('decided-at') ?? undefined,
+        actor: args.get('actor') ?? undefined,
     })
     process.stdout.write(`${JSON.stringify({ status: result.status, report: result.report })}\n`)
     return result
@@ -925,7 +1402,7 @@ async function main() {
     const known = new Set([
         'branch', 'comment-author', 'comment-type', 'head-repository', 'repository', 'allowlist',
         'group', 'mode', 'head-sha', 'base-sha', 'comment-id', 'comment-file', 'workdir',
-        'upstream', 'dev', 'sandbox', 'out', 'commit', 'push', 'remote', 'decided-at',
+        'upstream', 'dev', 'sandbox', 'out', 'commit', 'push', 'remote', 'decided-at', 'actor',
     ])
     const args = parseArgs(argv.slice(1))
     for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
