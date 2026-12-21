@@ -47,6 +47,17 @@ test('the committed lock is the default target and the defaults match the lane t
         'translation-model': undefined,
         'translation-base-url': undefined,
         'translation-api-key-env': undefined,
+        'p3b-translation': undefined,
+        'translation-max-items': undefined,
+        'translation-budget-usd': undefined,
+        'translation-deadline-ms': undefined,
+        'translation-max-concurrency': undefined,
+        'translation-retry-attempts': undefined,
+        'translation-retry-delay-ms': undefined,
+        'translation-overflow': undefined,
+        'translation-replay': undefined,
+        'translation-pilot-sections': undefined,
+        'translation-pilot-page-slugs': undefined,
         help: false,
     })
     assert.equal(parseArgs(['--apply']).apply, true, 'the lane is read-only unless --apply is passed')
@@ -224,8 +235,97 @@ test('the workflow agent item cap resolution validates safely and falls back to 
     }
 })
 
-test('staging and translation modes parse, default safely and whitelist values', () => {
-    assert.equal(resolveRefreshMode(parseArgs([])), 'report')
+
+test('the refresh workflow P3b translation steps validate the switch, limits and pilot scope safely (PR-8)', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW, 'utf8'))
+    const steps = workflow.jobs.refresh.steps
+    const byName = name => steps.find(step => step.name === name)
+    const inputs = workflow.on.workflow_dispatch.inputs
+    assert.deepEqual(inputs.translation_p3b.options, ['default', 'off', 'on'])
+    assert.equal(inputs.translation_p3b.default, 'default')
+    assert.match(inputs.translation_p3b.description, /CLOUD_SDK_P3B_TRANSLATION_ENABLED/)
+    assert.equal(inputs.translation_max_items.type, 'string')
+    assert.equal(inputs.translation_max_items.default, 'default')
+    assert.match(inputs.translation_budget_usd.description, /budget/i)
+    assert.equal(inputs.translation_pilot_sections.type, 'string')
+    assert.equal(inputs.translation_pilot_page_slugs.type, 'string')
+
+    const runStep = (stepName, env) => {
+        const step = byName(stepName)
+        assert.equal(typeof step?.run, 'string', `${stepName} exists`)
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-p3b-step-'))
+        try {
+            const output = path.join(root, 'github-output.txt')
+            fs.writeFileSync(output, '')
+            const result = spawnSync('bash', ['-e', '-c', step.run], {
+                cwd: root,
+                encoding: 'utf8',
+                env: {...process.env, GITHUB_OUTPUT: output, ...env},
+            })
+            return {status: result.status, stderr: result.stderr, output: fs.readFileSync(output, 'utf8')}
+        } finally {
+            fs.rmSync(root, {recursive: true, force: true})
+        }
+    }
+
+    const switchOn = runStep('Resolve the P3b translation switch', {P3B_INPUT: 'on', P3B_VAR: ''})
+    assert.equal(switchOn.status, 0, switchOn.stderr)
+    assert.equal(switchOn.output, 'enabled=true\n')
+    const switchVar = runStep('Resolve the P3b translation switch', {P3B_INPUT: 'default', P3B_VAR: 'true'})
+    assert.equal(switchVar.output, 'enabled=true\n', 'the repo variable applies when the dispatch input is default')
+    const switchOff = runStep('Resolve the P3b translation switch', {P3B_INPUT: 'default', P3B_VAR: ''})
+    assert.equal(switchOff.output, 'enabled=false\n', 'unset stays off (the committed lane default)')
+    assert.equal(switchOff.stderr, '')
+    for (const [label, env] of [
+        ['invalid boolean', {P3B_INPUT: 'default', P3B_VAR: 'maybe'}],
+        ['multi-line injection', {P3B_INPUT: 'default', P3B_VAR: 'true\n::warning::forged'}],
+    ]) {
+        const result = runStep('Resolve the P3b translation switch', env)
+        assert.equal(result.status, 0, `${label}: ${result.stderr}`)
+        assert.equal(result.output, 'enabled=false\n', `${label}: falls back to off instead of emitting the value`)
+        assert.match(result.stderr, /::warning::CLOUD_SDK_P3B_TRANSLATION_ENABLED is not a boolean/, `${label}: warning`)
+        assert.doesNotMatch(result.output, /forged/, `${label}: the multi-line value never reaches GITHUB_OUTPUT`)
+    }
+
+    const limits = runStep('Resolve the P3b translation limits and pilot scope', {
+        MAX_ITEMS_INPUT: 'default', MAX_ITEMS_VAR: '12',
+        BUDGET_INPUT: '', BUDGET_VAR: '2.50',
+        PILOT_SECTIONS_INPUT: 'docstrings,transportParameters', PILOT_PAGE_SLUGS_INPUT: '',
+    })
+    assert.equal(limits.status, 0, limits.stderr)
+    assert.match(limits.output, /max_items=12/)
+    assert.match(limits.output, /budget_usd=2\.50/)
+    assert.match(limits.output, /pilot_sections=docstrings,transportParameters/)
+    assert.doesNotMatch(limits.output, /pilot_page_slugs/)
+
+    const pilotFlag = runStep('Resolve the P3b translation limits and pilot scope', {
+        MAX_ITEMS_INPUT: 'default', MAX_ITEMS_VAR: '',
+        BUDGET_INPUT: '', BUDGET_VAR: '',
+        PILOT_SECTIONS_INPUT: 'examples', PILOT_PAGE_SLUGS_INPUT: 'bad slug!',
+    })
+    assert.equal(pilotFlag.status, 0, pilotFlag.stderr)
+    assert.doesNotMatch(pilotFlag.output, /pilot_sections/, 'an unknown pilot section is dropped with a warning, never emitted')
+    assert.doesNotMatch(pilotFlag.output, /pilot_page_slugs/, 'a non-slug page list is dropped with a warning, never emitted')
+    assert.match(pilotFlag.stderr, /pilot sections must be a subset/)
+
+    const injection = runStep('Resolve the P3b translation limits and pilot scope', {
+        MAX_ITEMS_INPUT: 'default', MAX_ITEMS_VAR: '8\n::warning::forged',
+        BUDGET_INPUT: '', BUDGET_VAR: '',
+        PILOT_SECTIONS_INPUT: '', PILOT_PAGE_SLUGS_INPUT: '',
+    })
+    assert.equal(injection.status, 0, injection.stderr)
+    assert.doesNotMatch(injection.output, /forged/, 'the multi-line item cap never reaches GITHUB_OUTPUT')
+
+    const resolve = byName('Resolve and apply the pin bump')
+    assert.equal(resolve.env.CLOUD_SDK_P3B_TRANSLATION_ENABLED, '${{ steps.translation_p3b.outputs.enabled }}')
+    assert.equal(resolve.env.CLOUD_SDK_TRANSLATION_SCOPE, "${{ steps.translation_p3b.outputs.enabled == 'true' && 'full' || '' }}")
+    assert.equal(resolve.env.CLOUD_SDK_P3B_TRANSLATION_MAX_ITEMS, '${{ steps.translation_limits.outputs.max_items }}')
+    assert.equal(resolve.env.CLOUD_SDK_P3B_TRANSLATION_BUDGET_USD, '${{ steps.translation_limits.outputs.budget_usd }}')
+    assert.equal(resolve.env.CLOUD_SDK_P3B_TRANSLATION_PILOT_SECTIONS, '${{ steps.translation_limits.outputs.pilot_sections }}')
+    assert.equal(resolve.env.CLOUD_SDK_P3B_TRANSLATION_PILOT_PAGE_SLUGS, '${{ steps.translation_limits.outputs.pilot_page_slugs }}')
+})
+
+test('staging and translation modes parse, default safely and whitelist values', () => {    assert.equal(resolveRefreshMode(parseArgs([])), 'report')
     assert.equal(resolveRefreshMode(parseArgs(['--apply'])), 'apply')
     assert.equal(resolveRefreshMode(parseArgs(['--mode', 'stage'])), 'stage')
     assert.equal(resolveRefreshMode(parseArgs(['--mode', 'apply'])), 'apply')

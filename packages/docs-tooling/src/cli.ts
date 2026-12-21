@@ -1775,11 +1775,20 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
       expectedId: 'cloud-sdk',
     });
     const translationScope = laneConfig.translation?.overlay?.scope ?? 'summaries';
+    // PR-8 ja-JP activation: while the P3b full scope is enabled the English
+    // site publication also generates the ja-JP docusaurus-i18n output (the
+    // CLI-lane model), so ja generated pages and the ja derivation manifest
+    // ride the same fetch/publish contract. The gate reads the committed lane
+    // config through localizedRestTargets — the same source of truth the
+    // publication owned-targets and workflow groups use, so a partial
+    // activation cannot stage output the contract does not own.
+    const localized = localizedRestTargets(context.request.site, context.publication as ManualPublication);
+    const locales = isEnglish ? ['en', ...localized.map(target => target.lang)] : [context.request.site];
     generateCloudSdkReference({
       outputRoot: context.stagePath,
       fragmentRoot,
       categoriesPath,
-      locales: [isEnglish ? 'en' : 'zh-CN'],
+      locales,
       localeRoots: isEnglish ? {en: 'content/en/reference/cloud-sdk'} : {'zh-CN': 'content/zh-CN/reference/cloud-sdk'},
       sidebarLocales: [context.request.site],
       toolingSha,
