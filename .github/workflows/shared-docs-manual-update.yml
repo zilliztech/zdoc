@@ -316,7 +316,9 @@ jobs:
             --upstream-repo "$RUNNER_TEMP/upstream/$GROUP" \
             --out "$out/cloud-param-audit"; then
             count=$(jq -r '.counts.cloud_page_candidates // 0' "$out/cloud-param-audit/cloud-param-audit.json")
-            echo "cloud-page candidates: $count" >> "$GITHUB_STEP_SUMMARY"
+            truncated=$(jq -r '.scan.summary.truncated // false' "$out/cloud-param-audit/cloud-param-audit.json")
+            omitted=$(jq -r '.scan.summary.omitted_proposals // 0' "$out/cloud-param-audit/cloud-param-audit.json")
+            echo "cloud-page candidates: $count; truncated=${truncated}; omitted lexicon proposals: $omitted" >> "$GITHUB_STEP_SUMMARY"
           else
             echo '::warning::the prose-only cloud-param audit failed; the lane continues without it'
           fi
@@ -472,6 +474,7 @@ jobs:
             --repo "$RUNNER_TEMP/upstream/$GROUP" \
             --out "$out" \
             --report-out "$out/cloud-propose-report.json" \
+            --audit-dir "$out/cloud-param-audit" \
             --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
             --api-key-env AGENTIC_PROVIDER_API_KEY \
             --model "$REST_UPSTREAM_AGENT_MODEL"
@@ -495,10 +498,15 @@ jobs:
             reason=$(jq -r '.summary.reason // "unavailable"' "$report" | tr '\n' ' ')
             printf 'Cloud-content proposals **degraded**: %s (items may be missing; see the run artifact).\n' "$reason" >> "$GITHUB_STEP_SUMMARY"
           else
-            printf 'Cloud-content proposals: %s actionable item(s); %s draft unit(s); %s deadline-skipped unit(s).\n' \
+            printf 'Cloud-content proposals: %s actionable item(s); %s draft unit(s); %s deadline-skipped unit(s); %s audit marker item(s); %s changed page(s) omitted over the cap; truncated=%s (omitted audit proposals: %s, skipped audit files: %s).\n' \
               "$(jq -r '.summary.proposals // 0' "$report")" \
               "$(jq -r '.summary.units // 0' "$report")" \
-              "$(jq -r '.summary.deadlineSkipped // 0' "$report")" >> "$GITHUB_STEP_SUMMARY"
+              "$(jq -r '.summary.deadlineSkipped // 0' "$report")" \
+              "$(jq -r '.summary.auditMarkers // 0' "$report")" \
+              "$(jq -r '.summary.omittedPages // 0' "$report")" \
+              "$(jq -r '.summary.truncated // false' "$report")" \
+              "$(jq -r '.summary.auditOmittedProposals // 0' "$report")" \
+              "$(jq -r '.summary.auditSkippedFiles // 0' "$report")" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       # Deterministic proposal landing: fills the `proposal` field of the deferred ledger

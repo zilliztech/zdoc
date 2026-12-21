@@ -1223,3 +1223,158 @@ test('agent.missing_key fail from lane.yaml stops the cloud-propose stage before
         }), /missing API key: --api-key-env CLOUD_PROPOSE_ABSENT_KEY is not set and agent\.missing_key is fail/)
     } finally { await cleanup() }
 })
+
+const PROPOSE_LANE_YAML = ({ repository = 'milvus-io/web-content', mode = 'propose-pr', target = 'milvus-io/web-content', approval = 'required', markerOnly = true, draftPr = true } = {}) => [
+    'schema_version: 1',
+    'id: node',
+    'kind: shared-docs-manual',
+    'display_name: Node SDK',
+    'source:',
+    '  adapter: shared-docs-git-docs',
+    '  pin:',
+    '    file: shared-docs/node/lock.yaml',
+    '    semantics: global',
+    'pages:',
+    '  model: manual-layout',
+    '  manual_config: shared-docs/node/manual.yaml',
+    'translation:',
+    '  pipeline: fetch-manual',
+    '  locales: [zh-CN]',
+    'capabilities:',
+    '  markers:',
+    '    - id: zilliz-cloud-only',
+    "      pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly'",
+    '      scope: sdk-source',
+    '  lexicon:',
+    "    excludes: ['**/*.test.*']",
+    '  upstream_contribution:',
+    '    content: disabled',
+    '    markers:',
+    `      mode: ${mode}`,
+    `      target_repository: ${target}`,
+    `      marker_only: ${markerOnly}`,
+    `      approval: ${approval}`,
+    `      draft_pr: ${draftPr}`,
+    '',
+].join('\n')
+
+async function writeAuditArtifact(fixture, { rows = [], scan = {} } = {}) {
+    const auditDir = path.join(fixture.root, 'cloud-param-audit')
+    await mkdir(auditDir, { recursive: true })
+    await writeFile(path.join(auditDir, 'cloud-param-audit.json'), JSON.stringify({
+        schema_version: 1, kind: 'shared-docs-cloud-param-audit', group: 'node', mode: 'prose-only', degraded: [],
+        scan: { summary: { truncated: false, omitted_proposals: 0, skipped_files: 0, ...scan } },
+        tables: { cloud_page_candidates: rows },
+    }, null, 2))
+    return auditDir
+}
+
+test('applies lane D2/audit capabilities and reports audit truncation', async () => {
+    const { root, cleanup } = await temp('cloud-propose-policy-truncation-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'source.yaml'),
+            'schema_version: 1\nrepository: https://github.com/milvus-io/web-content\ntrack: master\n')
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'lane.yaml'), PROPOSE_LANE_YAML())
+        const auditDir = await writeAuditArtifact(fixture, {
+            rows: [
+                { page: 'Client/Client.md', kind: 'upstream_page', excluded: false, classes: ['tls'], upstream: { status: 'present' } },
+                { page: 'Client/Session.md', kind: 'upstream_page', excluded: true, classes: ['session'], upstream: { status: 'present' } },
+            ],
+            scan: { truncated: true, omitted_proposals: 5, skipped_files: 2 },
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const result = await run(fixture, { runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }), auditDirPath: auditDir })
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        const markers = document.items.filter(item => item.kind === 'propose_upstream_marker')
+        assert.equal(markers.length, 1)
+        assert.equal(markers[0].upstream_marker_request.repository, 'milvus-io/web-content')
+        assert.equal(document.truncation.auditTruncated, true)
+        assert.equal(document.truncation.auditOmittedProposals, 5)
+        assert.equal(document.truncation.auditSkippedFiles, 2)
+        const report = JSON.parse(await readFile(result.reportPath, 'utf8'))
+        assert.equal(report.audit.present, true)
+        assert.equal(report.audit.lane_config, 'shared-docs/node/lane.yaml')
+        assert.equal(report.audit.candidates, 2)
+        assert.equal(report.audit.emitted, 1)
+        assert.equal(report.audit.skipped, 1)
+        assert.equal(report.audit.skipped_reasons.excluded, 1)
+        assert.equal(report.audit.truncated, true)
+        assert.equal(report.audit.omitted_proposals, 5)
+        assert.equal(report.audit.skipped_files, 2)
+        assert.equal(report.summary.auditMarkers, 1)
+        assert.equal(report.summary.auditCandidates, 2)
+        assert.equal(report.summary.auditTruncated, true)
+        assert.equal(report.summary.auditOmittedProposals, 5)
+        assert.equal(report.summary.auditSkippedFiles, 2)
+        assert.equal(report.summary.truncated, true)
+        const markdown = await readFile(path.join(fixture.outDir, 'cloud-proposals.md'), 'utf8')
+        assert.match(markdown, /- Truncated: the audit artifact was truncated; 5 audit proposal\(s\) omitted; 2 audit source file\(s\) skipped\./)
+    } finally { await cleanup() }
+})
+
+test('rejects host-composed marker items when lane policy disables markers or targets another repository', async () => {
+    const { root, cleanup } = await temp('cloud-propose-policy-reject-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'source.yaml'),
+            'schema_version: 1\nrepository: https://github.com/milvus-io/web-content\ntrack: master\n')
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'lane.yaml'), PROPOSE_LANE_YAML())
+        const auditDir = await writeAuditArtifact(fixture, {
+            rows: [{ page: 'Client/Client.md', kind: 'upstream_page', excluded: false, classes: ['tls'], upstream: { status: 'present' } }],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        // A mismatched source repository is rejected by the marker policy contract.
+        const wrongSource = path.join(fixture.sharedDocs, 'node', 'source.yaml')
+        await writeFile(wrongSource, 'schema_version: 1\nrepository: https://github.com/milvus-io/other-repo\ntrack: master\n')
+        const mismatch = await run(fixture, { runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }), auditDirPath: auditDir })
+        const mismatchDoc = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        assert.equal(mismatchDoc.items.some(item => item.kind === 'propose_upstream_marker'), false)
+        const mismatchReport = JSON.parse(await readFile(mismatch.reportPath, 'utf8'))
+        assert.equal(mismatchReport.audit.emitted, 0)
+        assert.equal(mismatchReport.audit.skipped_reasons.rejected, 1)
+
+        // Disabled marker mode skips host-composed markers before contract validation.
+        await writeFile(wrongSource, 'schema_version: 1\nrepository: https://github.com/milvus-io/web-content\ntrack: master\n')
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'lane.yaml'), PROPOSE_LANE_YAML({ mode: 'disabled' }))
+        const disabled = await run(fixture, { runThread: fakeThread({ 'Collections/createCollection.md': GOOD_DRAFT }), auditDirPath: auditDir })
+        const disabledDoc = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        assert.equal(disabledDoc.items.some(item => item.kind === 'propose_upstream_marker'), false)
+        const disabledReport = JSON.parse(await readFile(disabled.reportPath, 'utf8'))
+        assert.equal(disabledReport.audit.emitted, 0)
+        assert.equal(disabledReport.audit.skipped_reasons.policy, 1)
+    } finally { await cleanup() }
+})
+
+test('emits host-composed audit marker items even when the model key is missing', async () => {
+    const { root, cleanup } = await temp('cloud-propose-audit-nokey-')
+    try {
+        const fixture = await writeFixture(root)
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'source.yaml'),
+            'schema_version: 1\nrepository: https://github.com/milvus-io/web-content\ntrack: master\n')
+        await writeFile(path.join(fixture.sharedDocs, 'node', 'lane.yaml'), PROPOSE_LANE_YAML())
+        const auditDir = await writeAuditArtifact(fixture, {
+            rows: [{ page: 'Client/Client.md', kind: 'upstream_page', excluded: false, classes: ['tls'], upstream: { status: 'present' } }],
+        })
+        const result = await run(fixture, { apiKeyEnv: 'CLOUD_PROPOSE_DEFINITELY_ABSENT', auditDirPath: auditDir })
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-proposals.json'), 'utf8'))
+        assert.equal(document.degraded, true)
+        assert.equal(document.items.filter(item => item.kind === 'propose_upstream_marker').length, 1)
+        assert.equal(result.summary.auditMarkers, 1)
+        assert.equal(result.summary.degraded, true)
+    } finally { await cleanup() }
+})
+
+test('manual-update workflow passes the cloud-param audit output dir through --audit-dir', () => {
+    const workflow = readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-manual-update.yml'), 'utf8')
+    assert.ok(workflow.includes('--out "$out/cloud-param-audit"'))
+    const proposeStart = workflow.indexOf('shared-docs-manual-cloud-propose.js')
+    assert.ok(proposeStart > 0)
+    assert.ok(workflow.slice(proposeStart, proposeStart + 1200).includes('--audit-dir "$out/cloud-param-audit"'))
+    const summaryStart = workflow.indexOf('Summarize the cloud-content proposal stage')
+    assert.ok(summaryStart > 0)
+    const summaryStep = workflow.slice(summaryStart, summaryStart + 4000)
+    assert.ok(summaryStep.includes('omittedPages'))
+    assert.ok(summaryStep.includes('auditMarkers'))
+    assert.ok(summaryStep.includes('truncated'))
+})

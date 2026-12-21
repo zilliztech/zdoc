@@ -5,6 +5,8 @@ on:
   pull_request:
     branches: [master]
     types: [opened, synchronize, reopened, ready_for_review, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
   workflow_dispatch:
     inputs:
       pr_number:
@@ -29,12 +31,15 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}
+  # An approval or dismissal supersedes an in-flight translation check on the same head.
+  group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: localized-docs-validate
+    # A skipped review on an unrelated PR must never satisfy the required check.
+    if: github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))
+    name: ${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -111,6 +116,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           PR_NUMBER: ${{ steps.identity.outputs.pr_number }}
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
           GH_API_URL: ${{ github.api_url }}
           GH_PR_READ_TOKEN: ${{ github.token }}
         run: |
@@ -126,21 +132,56 @@ jobs:
             if (!repo || !/^[1-9][0-9]*$/.test(prNumber || '') || !token) {
               throw new Error('GITHUB_REPOSITORY, numeric PR_NUMBER, and read-only token are required for live PR body fetch');
             }
-            const response = await fetch(`${apiUrl}/repos/${repo}/pulls/${prNumber}`, {
-              headers: {
-                Accept: 'application/vnd.github+json',
-                Authorization: `Bearer ${token}`,
-                'X-GitHub-Api-Version': '2022-11-28',
-                'User-Agent': 'zdoc-localized-docs-validate',
-              },
-            });
-            if (!response.ok) {
-              throw new Error(`Failed to fetch live PR #${prNumber} metadata: HTTP ${response.status}`);
+            const get = async route => {
+              const response = await fetch(`${apiUrl}/repos/${repo}/${route}`, {
+                headers: {
+                  Accept: 'application/vnd.github+json',
+                  Authorization: `Bearer ${token}`,
+                  'X-GitHub-Api-Version': '2022-11-28',
+                  'User-Agent': 'zdoc-localized-docs-validate',
+                },
+              });
+              if (!response.ok) throw new Error(`GitHub PR #${prNumber}: HTTP ${response.status}`);
+              return response.json();
+            };
+            const pr = await get(`pulls/${prNumber}`);
+            if (pr?.number !== Number(prNumber) || pr.head?.sha !== process.env.SOURCE_SHA ||
+                typeof pr.head.ref !== 'string' || !pr.base?.ref || !pr.user?.id ||
+                (typeof pr.body !== 'string' && pr.body !== null)) {
+              throw new Error(`Live PR #${prNumber} does not match this run. Check the latest commit.`);
             }
-            const pr = await response.json();
-            if (!pr || typeof pr !== 'object' || (typeof pr.body !== 'string' && pr.body !== null)) {
-              throw new Error(`Live PR #${prNumber} response missing body field`);
+
+            // Reviews are chronological. Comments do not replace an opinion.
+            // An edited description, checkbox or event payload cannot grant approval.
+            let approval = 'not-required';
+            if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-')) {
+              const latest = new Map();
+              for (let page = 1; ; page++) {
+                const reviews = await get(`pulls/${prNumber}/reviews?per_page=100&page=${page}`);
+                if (!Array.isArray(reviews)) throw new Error('Invalid GitHub reviews response');
+                for (const review of reviews) {
+                  const user = review.user;
+                  if (user?.type !== 'User' || !user.id || user.id === pr.user.id) continue;
+                  if (['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(review.state)) {
+                    latest.set(user.id, review);
+                  }
+                }
+                if (reviews.length < 100) break;
+              }
+              approval = 'pending';
+              for (const review of latest.values()) {
+                if (review.state === 'DISMISSED' || review.commit_id !== pr.head.sha) continue;
+                const login = encodeURIComponent(review.user.login);
+                const {permission} = await get(`collaborators/${login}/permission`);
+                if (!['admin', 'write'].includes(permission)) continue;
+                if (review.state === 'CHANGES_REQUESTED') {
+                  approval = 'changes-requested';
+                  break;
+                }
+                if (review.state === 'APPROVED') approval = 'approved';
+              }
             }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `approval=${approval}\n`);
             const bodyFile = path.join(process.env.RUNNER_TEMP, 'localized-docs-pr-body.md');
             fs.writeFileSync(bodyFile, String(pr.body ?? ''), 'utf8');
             fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_file=true\n');
@@ -160,7 +201,7 @@ jobs:
           HAS_PR_BODY_FILE: ${{ steps.pr_body.outputs.has_file }}
           SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
           BASE_SHA: ${{ steps.identity.outputs.base_sha }}
-          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          IS_FORK: ${{ github.event_name != 'workflow_dispatch' && github.event.pull_request.head.repo.full_name != github.repository }}
           ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL || '' }}
         run: |
           set -euo pipefail
@@ -195,3 +236,17 @@ jobs:
           path: ${{ runner.temp }}/localized-docs-preview
           retention-days: 14
           if-no-files-found: ignore
+
+      - name: Check translation approval
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          APPROVAL: ${{ steps.pr_body.outputs.approval }}
+        run: |
+          set -euo pipefail
+          case "$APPROVAL" in
+            approved|not-required) exit 0 ;;
+            pending) echo '::error::等待审校。当前提交需要一名有写入权限的审校人批准。请在 Files changed → Review changes 中选择 Approve 并提交，校验会自动重跑。' ;;
+            changes-requested) echo '::error::审校人已要求修改。请处理反馈后重新提交审校。' ;;
+            *) echo '::error::无法确认当前提交的审校状态。' ;;
+          esac
+          exit 1

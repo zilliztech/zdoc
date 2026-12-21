@@ -566,6 +566,61 @@ test('final verification uses immutable master tooling for complete final consis
   assert.doesNotMatch(workflow, /git worktree add --detach|ref: \$\{\{ inputs\.final_dev_sha \}\}/);
 });
 
+test('a delayed PR rebuilds the preview with pinned master and dev, keeping the event head', t => {
+  const workflow = yaml.load(readFileSync(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8'));
+  const step = workflow.jobs.sync_candidate_rehearsal.steps.find(s => s.id === 'preview');
+  assert.ok(step, 'prepare a fresh rehearsal preview');
+  const root = mkdtempSync(path.join(os.tmpdir(), 'zdoc-sync-preview-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trim();
+  git('init', '-q', '-b', 'master');
+  git('config', 'user.email', 'test@example.invalid');
+  git('config', 'user.name', 'Test');
+  const commit = (file, text) => {
+    writeFileSync(path.join(root, file), text);
+    git('add', file);
+    git('commit', '-qm', text);
+    return git('rev-parse', 'HEAD');
+  };
+  commit('README.md', 'base');
+  git('switch', '-qc', 'pr');
+  const head = commit('translation.md', 'reviewed');
+  git('switch', '-qc', 'preview', 'master');
+  git('merge', '-q', '--no-ff', '-m', 'event preview', head);
+  const event = git('rev-parse', 'HEAD');
+  git('switch', '-q', 'master');
+  const master = commit('README.md', 'already synced');
+  git('switch', '-qc', 'dev');
+  const dev = commit('generated.md', 'production');
+  git('switch', '-q', 'pr');
+  commit('translation.md', 'later push');
+  git('remote', 'add', 'origin', root);
+  const output = path.join(root, 'outputs');
+  const run = (base, prHead = head) => {
+    git('checkout', '-q', '--detach', event);
+    writeFileSync(output, '');
+    execFileSync('bash', ['-c', step.run], {
+      cwd: root, stdio: 'pipe', env: {...process.env, GITHUB_OUTPUT: output, GITHUB_SHA: event,
+        BASE_REF: base, PR_HEAD_SHA: prHead},
+    });
+    return Object.fromEntries(readFileSync(output, 'utf8').trim().split('\n').map(line => line.split('=')));
+  };
+  const pinned = run('master');
+  const preview = git('rev-parse', 'HEAD');
+  assert.deepEqual(pinned, {master_sha: master, dev_sha: dev, tooling_sha: preview});
+  assert.equal(git('show', '-s', '--format=%P', preview), master + ' ' + head);
+  assert.equal(git('show', 'HEAD:translation.md'), 'reviewed');
+  assert.equal(git('diff', '--name-only', dev, preview), 'generated.md\ntranslation.md');
+  assert.equal(git('rev-parse', 'master'), master);
+  assert.equal(git('rev-parse', 'dev'), dev);
+  assert.equal(run('feat/stack').tooling_sha, event);
+  assert.throws(() => run('master', git('rev-parse', 'pr')), /head does not match/);
+  git('switch', '-q', 'master');
+  commit('translation.md', 'conflicting translation');
+  assert.throws(() => run('master'), /Merge conflict/);
+  assert.equal(readFileSync(output, 'utf8'), '');
+});
+
 test('the sync candidate rehearsal blocks merges on the exact composition the sync performs', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   const job = jobBlock(workflow, 'sync_candidate_rehearsal');
@@ -575,34 +630,32 @@ test('the sync candidate rehearsal blocks merges on the exact composition the sy
   assert.match(job, /name: Sync candidate rehearsal \(blocking\)/);
   assert.match(job, /if: \$\{\{ github\.event_name == 'pull_request' \}\}/);
   assert.match(job, /timeout-minutes: 40/);
-  // The tooling identity is the pull request's merge preview (github.sha on
-  // pull_request events), not the PR head: the sync merges exact master
-  // commits, so a stale PR base must not count stale master state against the
-  // candidate. The checkout therefore names no ref and receives the preview.
+  // The event preview supplies the immutable head, including for forks.
   const rehearsalCheckout = job.match(/- uses: actions\/checkout@v5\n        with:\n(?:          .*\n)*?          fetch-depth: 0\n          filter: blob:none/);
   assert.ok(rehearsalCheckout, 'the rehearsal checkout must keep the full-depth blobless preview checkout');
   assert.doesNotMatch(rehearsalCheckout[0], /ref:/);
-  assert.match(job, /TOOLING_SHA: \$\{\{ github\.sha \}\}/);
+  assert.match(job, /PR_HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+  assert.match(job, /BASE_REF: \$\{\{ github\.event\.pull_request\.base\.ref \}\}/);
+  assert.match(job, /TOOLING_SHA: \$\{\{ steps\.preview\.outputs\.tooling_sha \}\}/);
   assert.match(job, /name: Rehearse the sync candidate with this pull request's merge preview/);
 
   // The rehearsal composes and verifies exactly what the sync workflow does.
   assert.match(job, /node scripts\/docs-workflow\/rehearse-sync-candidate\.js \\$/m);
-  assert.match(job, /^            --dev-sha "\$dev_sha" \\$/m);
+  assert.equal(job.match(/^            --dev-sha "\$DEV_SHA" \\$/gm)?.length, 2);
   assert.match(job, /^            --tooling-sha "\$TOOLING_SHA"$/m);
-  assert.match(job, /git fetch --no-tags origin dev\n          dev_sha=\$\(git rev-parse origin\/dev\)/);
+  assert.equal(job.match(/DEV_SHA: \$\{\{ steps\.preview\.outputs\.dev_sha \}\}/g)?.length, 2);
+  assert.equal(job.match(/git fetch /g)?.length, 1);
+  assert.match(job, /MASTER_SHA: \$\{\{ steps\.preview\.outputs\.master_sha \}\}/);
+  assert.match(job, /if: failure\(\) && steps\.candidate\.outcome == 'failure'/);
   assert.match(job, /DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages\/docs-tooling\/providers\/aliyun-oss-validator\.mjs/);
   assert.match(job, /IMAGE_BED_URL: \$\{\{ vars\.ZH_CN_IMAGE_BED_URL \}\}/);
 
-  // Attribution reruns the same script with origin's master tip in a separate
-  // worktree and reports PR-attributable versus dev-side drift; either way the
-  // merge stays blocked.
-  assert.match(job, /Attribute a candidate failure and block the merge/);
-  assert.match(job, /git worktree add --detach "\$worktree" "\$dev_sha"/);
+  assert.match(job, /git worktree add --detach "\$worktree" "\$MASTER_SHA"/);
+  assert.match(job, /if node "\$worktree\/scripts\/docs-workflow\/rehearse-sync-candidate\.js"/);
   assert.match(job, /^            --cwd "\$worktree" \\$/m);
-  assert.match(job, /^            --dev-sha "\$dev_sha" \\$/m);
-  assert.match(job, /^            --tooling-sha "\$master_tip"; then$/m);
-  assert.match(job, /::error::PR-attributable sync-candidate break/);
-  assert.match(job, /::error::Dev-side drift/);
+  assert.match(job, /^            --tooling-sha "\$MASTER_SHA"; then$/m);
+  assert.match(job, /::error::PR preview failed/);
+  assert.match(job, /::error::Both the PR preview and pinned master failed/);
   assert.match(job, /^          exit 1$/m);
 
   // The aggregate gate blocks on the rehearsal; pull-request-less events skip.

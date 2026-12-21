@@ -352,3 +352,55 @@ test('agent missing_key policy resolves from lane.yaml with degrade default and 
     fs.rmSync(dir, {recursive: true, force: true})
   }
 })
+
+test('enforces D2 upstream contribution policy and supported test block adapters', () => {
+  const baseFile = 'shared-docs/python/lane.yaml'
+
+  const advisory = rawConfig(baseFile)
+  advisory.capabilities.upstream_contribution.markers.approval = 'advisory'
+  assert.throws(() => normalizeLaneConfig(advisory, {file: baseFile}),
+    /LANE_CONFIG_SEMANTIC_INVALID:.*approval must be required when mode is propose-pr/)
+
+  const markerOnly = rawConfig(baseFile)
+  markerOnly.capabilities.upstream_contribution.markers.marker_only = false
+  assert.throws(() => normalizeLaneConfig(markerOnly, {file: baseFile}),
+    /LANE_CONFIG_SEMANTIC_INVALID:.*marker_only must be true when mode is propose-pr/)
+
+  const draftPr = rawConfig(baseFile)
+  draftPr.capabilities.upstream_contribution.markers.draft_pr = false
+  assert.throws(() => normalizeLaneConfig(draftPr, {file: baseFile}),
+    /LANE_CONFIG_SEMANTIC_INVALID:.*draft_pr must be true when mode is propose-pr/)
+
+  const target = rawConfig(baseFile)
+  target.capabilities.upstream_contribution.markers.target_repository = 'milvus-io'
+  assert.throws(() => normalizeLaneConfig(target, {file: baseFile}),
+    /LANE_CONFIG_SEMANTIC_INVALID:.*target_repository must be an owner\/repo slug/)
+
+  const defaultTarget = rawConfig(baseFile)
+  delete defaultTarget.capabilities.upstream_contribution.markers.target_repository
+  assert.equal(normalizeLaneConfig(defaultTarget, {file: baseFile})
+    .capabilities.upstream_contribution.markers.target_repository, 'milvus-io/web-content')
+
+  const content = rawConfig(baseFile)
+  content.capabilities.upstream_contribution.content = 'enabled'
+  assert.throws(() => normalizeLaneConfig(content, {file: baseFile}), /LANE_CONFIG_SCHEMA_INVALID/)
+
+  const adapter = rawConfig(baseFile)
+  adapter.capabilities.lexicon.test_block_adapter = 'go-inline'
+  assert.throws(() => normalizeLaneConfig(adapter, {file: baseFile}),
+    /LANE_CONFIG_SEMANTIC_INVALID:.*test_block_adapter/)
+
+  const configs = loadAllLaneConfigs()
+  for (const id of SHARED_DOCS_MANUAL_GROUP_IDS) {
+    const config = configs[id]
+    const pattern = config.capabilities.markers.map(marker => marker.pattern).join('|')
+    assert.ok(new RegExp(pattern, 'i').test('Zilliz Cloud-only'), id)
+    assert.ok(new RegExp(pattern, 'i').test('Zilliz Cloud only'), id)
+    assert.ok(new RegExp(pattern, 'i').test('@zillizCloudOnly'), id)
+    assert.ok(config.capabilities.lexicon.test_file_globs.length > 0, `${id}: test globs`)
+  }
+  assert.equal(configs.rust.capabilities.lexicon.test_block_adapter, 'rust-cfg-test')
+  assert.ok(configs.go.capabilities.lexicon.test_file_globs.includes('**/*_test.go'))
+  assert.ok(configs.python.capabilities.lexicon.test_file_globs.includes('**/test_*.py'))
+  assert.ok(configs.java.capabilities.lexicon.test_file_globs.includes('**/*Test.java'))
+})

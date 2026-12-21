@@ -3548,6 +3548,7 @@ test('shared-docs manual update lane policy rejects trigger, permission, discove
     [objectMutation(w => { step(w, 'lane', 'Draft the advisory proposals').env.REST_UPSTREAM_AGENT_BASE_URL = '${{ vars.DEEPSEEK_BASE_URL }}' }), 'same provisioned gateway chain as the REST refresh'],
     [source => source.replace('shared-docs-manual-decide.js', 'decide-batches.js'), 'gated decide script'],
     [source => source.replace('--api-key-env AGENTIC_PROVIDER_API_KEY', '--api-key-env OTHER_KEY'), 'gated decide script'],
+    [source => source.replace('--audit-dir "$out/cloud-param-audit"', '--audit-dir "$out/audit"'), 'the cloud-content stage must pass the prose-only audit output directory through --audit-dir'],
     [source => source.replace('shared-docs-manual-merge-proposals.js', 'merge.js'), 'deterministic and absent'],
     [source => source.replace('[ -f "$out/proposals.jsonl" ]', 'true'), 'deterministic and absent'],
     [source => source.replace('if [ -f "$out/manual.yaml" ]', 'if false'), 'exclusion pairing and the decision ledger atomically'],
@@ -3618,6 +3619,65 @@ test('the GA4 404 remediation Git writer inventory rejects renamed or extra push
   }
 })
 
+test('translation PRs require one live approval of this head, independent of the body', t => {
+  const workflow = yaml.load(fs.readFileSync('.github/workflows/localized-docs-validate.yml', 'utf8'))
+  const steps = workflow.jobs.validate.steps
+  const extract = steps.find(s => s.id === 'pr_body').run
+  const gate = steps.find(s => s.name === 'Check translation approval')
+  assert.ok(gate)
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-review-'))
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}))
+  const head = 'a'.repeat(40)
+  const author = {id: 1, type: 'User', login: 'author'}
+  const user = {id: 2, type: 'User', login: 'writer'}
+  const approve = {user, state: 'APPROVED', commit_id: head}
+  const pr = {number: 123, user: author, base: {ref: 'master'}, head: {ref: 'translate/zh-guides-demo', sha: head},
+    body: '- [x] Approved'}
+  const mock = path.join(dir, 'mock.cjs')
+  fs.writeFileSync(mock, `
+    const {pull, reviews, permission} = JSON.parse(process.env.FIXTURE)
+    global.fetch = async url => {
+      const route = String(url).split('/repos/org/docs/')[1]
+      const page = Number(new URL(url).searchParams.get('page'))
+      const data = route === 'pulls/123' ? pull
+        : route.startsWith('pulls/123/reviews?') && page > 0 ? reviews?.slice((page-1)*100, page*100)
+        : ['collaborators/writer/permission', 'collaborators/editor/permission'].includes(route) ? {permission}
+        : null
+      return {ok: !!data, status: data ? 200 : 403, json: async () => data}
+    }
+  `)
+  function run(reviews, {pull = pr, permission = 'write'} = {}) {
+    const output = path.join(dir, 'out')
+    fs.writeFileSync(output, '')
+    const env = {PATH: process.env.PATH, NODE_OPTIONS: '--require=' + mock, RUNNER_TEMP: dir,
+      GITHUB_OUTPUT: output, GITHUB_REPOSITORY: 'org/docs', PR_NUMBER: '123', SOURCE_SHA: head,
+      GH_API_URL: 'https://api.github.com', GH_PR_READ_TOKEN: 'test', FIXTURE: JSON.stringify({pull, reviews, permission})}
+    const result = spawnSync('bash', ['-c', extract], {env, encoding: 'utf8'})
+    if (result.status !== 0) return 'error'
+    const approval = /^approval=(.+)$/m.exec(fs.readFileSync(output, 'utf8'))?.[1]
+    const checked = spawnSync('bash', ['-c', gate.run], {env: {...env, APPROVAL: approval}})
+    return checked.status === 0 ? 'pass' : 'blocked'
+  }
+  assert.equal(run([]), 'blocked')
+  assert.equal(run([approve], {pull: {...pr, body: null}}), 'pass')
+  assert.equal(run([approve], {permission: 'read'}), 'blocked')
+  assert.equal(run([{...approve, user: author}]), 'blocked')
+  assert.equal(run([{...approve, user: {...user, type: 'Bot'}}]), 'blocked')
+  assert.equal(run([{...approve, commit_id: 'b'.repeat(40)}]), 'blocked')
+  assert.equal(run([{...approve, state: 'DISMISSED'}]), 'blocked')
+  assert.equal(run([approve, {...approve, state: 'CHANGES_REQUESTED'}]), 'blocked')
+  const editor = {id: 3, type: 'User', login: 'editor'}
+  assert.equal(run([{...approve, user: editor, state: 'CHANGES_REQUESTED'}, approve]), 'blocked')
+  assert.equal(run([approve, {...approve, state: 'COMMENTED'}]), 'pass')
+  assert.equal(run([{...approve, state: 'CHANGES_REQUESTED'}, approve]), 'pass')
+  const comments = Array(99).fill({...approve, state: 'COMMENTED'})
+  assert.equal(run([approve, ...comments, {...approve, state: 'DISMISSED'}]), 'blocked')
+  assert.equal(run([...comments, ...comments, approve]), 'pass')
+  assert.equal(run(null), 'error')
+  assert.equal(run([approve], {pull: {...pr, head: {...pr.head, sha: 'c'.repeat(40)}}}), 'error')
+  assert.equal(run([], {pull: {...pr, head: {...pr.head, ref: 'feat/ordinary'}}}), 'pass')
+})
+
 test('localized-docs PR validation workflow policy rejects permission, queue, trigger, SHA, PR body interpolation, and command mutations', () => {
   const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'localized-docs-policy-'))
   const file = 'localized-docs-validate.yml'
@@ -3633,7 +3693,7 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [objectMutation(w => { w.permissions['pull-requests'] = 'write' }), 'must remain strictly read-only'],
     [objectMutation(w => { w.jobs.validate.permissions = { contents: 'write' } }), 'must remain strictly read-only'],
     [objectMutation(w => { const s = w.jobs.validate.steps; const prIdx = s.findIndex(x => x.name === 'Extract PR body metadata'); const [prStep] = s.splice(prIdx, 1); const instIdx = s.findIndex(x => x.name === 'Install tooling'); s.splice(instIdx + 1, 0, prStep) }), 'fetch live PR body via read-only GitHub API before installing tooling'],
-    [s => s.replace('/repos/${repo}/pulls/${prNumber}', 'GITHUB_EVENT_PATH'), 'fetch live PR body via read-only GitHub API before installing tooling'],
+    [s => s.replace('pulls/${prNumber}', 'GITHUB_EVENT_PATH'), 'fetch live PR body via read-only GitHub API before installing tooling'],
     [s => s.replace('const repo = process.env.GITHUB_REPOSITORY;', "if (process.env.GITHUB_EVENT_NAME !== 'pull_request') return; const repo = process.env.GITHUB_REPOSITORY;"), 'fetch live PR body via read-only GitHub API before installing tooling'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: '${{ github.token }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: "${{ github['token'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
@@ -3644,6 +3704,10 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [objectMutation(w => { w.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
     [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
     [objectMutation(w => { w.on.pull_request.types = ['opened', 'synchronize', 'reopened', 'ready_for_review'] }), 'edited in pull_request types'],
+    [objectMutation(w => { w.on.pull_request_review.types = ['submitted'] }), 'submitted/dismissed reviews'],
+    [s => s.replace('review.commit_id !== pr.head.sha', 'false'), 'live approval for the current translation head'],
+    [objectMutation(w => { step(w, 'validate', 'Check translation approval')['continue-on-error'] = true }), 'live approval for the current translation head'],
+    [objectMutation(w => { step(w, 'validate', 'Check translation approval').env.APPROVAL = 'approved' }), 'live approval for the current translation head'],
     [objectMutation(w => { w.on.pull_request.paths = ['localized-docs/zh-CN/guides/**'] }), 'without top-level pull_request paths filters'],
     [objectMutation(w => { step(w, 'validate', 'Detect localized Chinese Guides changes').run = 'echo changed=true >> "$GITHUB_OUTPUT"' }), 'detect-changes.cjs'],
     [objectMutation(w => { w.on.workflow_dispatch.inputs.source_sha.required = false }), 'dispatch must expose immutable identities'],

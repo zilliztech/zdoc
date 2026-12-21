@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DOC_HEADING_TAGS } from '../../../../docs-ui/src/shared/utils/docHeadingTags'
@@ -20,6 +21,15 @@ import {
 import { loadCloudParamLexicon } from '../core/cloud-param-lexicon'
 import { sdkRepositoryFor } from '../core/groups'
 import { parseCloudStateConfig } from '../core/cloud-state'
+import type { CloudCapabilitiesInput } from '../core/cloud-capabilities'
+
+const requireFromHere = createRequire(import.meta.url)
+const { parseLaneConfig } = requireFromHere('../../reference/common/upstream/lane-config.js') as {
+  parseLaneConfig: (text: string, options?: { file?: string }) => {
+    id: string
+    capabilities?: CloudCapabilitiesInput
+  }
+}
 
 /**
  * `shared-docs cloud-discover`: the manual-level shared-docs discovery entry point.
@@ -114,7 +124,7 @@ async function readGroup(groupDir: string): Promise<{ manualConfig: import('../c
 }
 
 async function hashGroupFiles(groupDir: string): Promise<Record<string, string>> {
-  const files = ['manual.yaml', 'source.yaml', 'lock.yaml', 'Variables.json', 'product-names.yaml', 'cloud-source.yaml', 'cloud-source.lock.yaml']
+  const files = ['manual.yaml', 'source.yaml', 'lock.yaml', 'Variables.json', 'product-names.yaml', 'lane.yaml', 'cloud-source.yaml', 'cloud-source.lock.yaml']
   const hashes: Record<string, string> = {}
   for (const file of files) {
     try {
@@ -168,7 +178,29 @@ export async function runCloudDiscover(
     for (const error of group.errors) write(`${error}\n`)
     return 2
   }
-  const lexiconText = await readFile(LEXICON_PATH, 'utf8')
+  // The group's lane.yaml declares capabilities (markers, lexicon exclusions/test globs,
+  // upstream-contribution policy). It is optional for synthetic fixtures; when present it is
+  // validated fail-closed by the shared lane-config loader.
+  let laneCapabilities: CloudCapabilitiesInput | undefined
+  try {
+    const laneText = await readFile(join(groupDir, 'lane.yaml'), 'utf8')
+    const laneConfig = parseLaneConfig(laneText, { file: `shared-docs/${groupName}/lane.yaml` })
+    if (laneConfig.id !== groupName) {
+      write(`LANE_CONFIG_SEMANTIC_INVALID: lane.yaml id ${laneConfig.id} does not match group ${groupName}\n`)
+      return 2
+    }
+    laneCapabilities = laneConfig.capabilities
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      write(`${error instanceof Error ? error.message : String(error)}\n`)
+      return 2
+    }
+  }
+  const lexiconFile = laneCapabilities?.lexicon?.file
+  const lexiconPath = lexiconFile !== undefined && lexiconFile !== ''
+    ? resolve(repositoryRoot, lexiconFile)
+    : LEXICON_PATH
+  const lexiconText = await readFile(lexiconPath, 'utf8')
   const parsedLexicon = loadCloudParamLexicon(lexiconText, { file: 'cloud-param-lexicon.yaml' })
   if ('errors' in parsedLexicon) {
     for (const error of parsedLexicon.errors) write(`${error.code}: ${error.message}\n`)
@@ -275,6 +307,7 @@ export async function runCloudDiscover(
     group: groupName,
     manual: group.manualConfig,
     lexicon: parsedLexicon.lexicon,
+    ...(laneCapabilities === undefined ? {} : { capabilities: laneCapabilities }),
     source: source !== undefined && source.repository ? source : null,
     configPresent,
     pages,
@@ -309,7 +342,8 @@ export async function runCloudDiscover(
   } else {
     write(`${CLOUD_DISCOVERY_KIND}: ${groupName}\n`)
     write(`source: ${report.source === null ? '(none)' : `${report.source.repository || '(unknown repository)'} ${report.source.track} @ ${report.source.sha}`}\n`)
-    write(`page candidates: ${report.pages.candidates.length}; source surfaces: ${report.surfaces.candidates.length}; lexicon gaps: ${report.lexicon_gaps.length}\n`)
+    write(`page candidates: ${report.pages.candidates.length} (omitted ${report.pages.omitted_candidates}, unscanned pages ${report.pages.unscanned_pages}); source surfaces: ${report.surfaces.candidates.length} (omitted ${report.surfaces.omitted_candidates}); lexicon gaps: ${report.lexicon_gaps.length} (omitted ${report.lexicon_gaps_omitted})\n`)
+    write(`truncation: pages=${report.pages.truncated}, surfaces=${report.surfaces.truncated} (skipped files ${report.surfaces.skipped_files}, filtered test ${report.surfaces.filtered_files.test} / generated ${report.surfaces.filtered_files.generated})\n`)
     write(`config proposal: ${report.proposal === null ? `none (${report.proposal_skipped ?? 'nothing actionable'})` : `${report.proposal.watchers.length} watcher(s)`}\n`)
     write(`report: ${join(outDir, 'cloud-discovery.md')}\n`)
   }
