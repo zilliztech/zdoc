@@ -1,11 +1,11 @@
 ---
 title: "变更日志"
-description: "最近更新：2026 年 12 月 7 日"
+description: "最近更新：2026 年 12 月 21 日"
 ---
 
 # 变更日志
 
-**最近更新**：2026 年 12 月 7 日
+**最近更新**：2026 年 12 月 21 日
 
 <Grid columnSize="2" widthRatios="24,75">
 
@@ -24,6 +24,24 @@ description: "最近更新：2026 年 12 月 7 日"
 </Grid>
 
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="24,75">
+
+    <div>
+
+        **[2026 年 12 月 21 日](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**
+
+    </div>
+
+    <div>
+
+        - 🚀 **[Dedicated 集群现已支持 Milvus 3.0 正式版](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**：在 Zilliz Cloud 上自助创建符合条件的 Dedicated 集群时，现在只能选择 Milvus 3.0。Milvus 3.0 公测版中的所有功能现已正式发布，包括 Collection Snapshot。
+
+        - 💾 **[Milvus 3.0 备份包含已构建的 Index 文件](./release-notes-2612#milvus-30-backups-include-built-index-files)**：Milvus 3.0 的每份新备份都包含已构建的 Index 文件，可缩短恢复时间，也可能增加备份存储费用。
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="24,75">
 
