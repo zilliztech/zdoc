@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cli-prose-patch-agent-decision.schema.json",
+  "title": "CLI prose-patch agent decision",
+  "description": "One closed model decision keyed by an allowlisted command id. Only existing prose nodes may be updated: summary/description/shellCompletion, existing option descriptions, and existing locale prose/option entries. Structural changes and unknown keys are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id"],
+  "anyOf": [
+    { "required": ["summary"] },
+    { "required": ["description"] },
+    { "required": ["shellCompletion"] },
+    { "required": ["options"] },
+    { "required": ["x-i18n"] }
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "shellCompletion": { "type": "string", "minLength": 1 },
+    "options": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "x-i18n": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "zh-CN": { "$ref": "#/$defs/localePatch" },
+        "ja-JP": { "$ref": "#/$defs/localePatch" }
+      }
+    }
+  },
+  "$defs": {
+    "localePatch": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "shellCompletion": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

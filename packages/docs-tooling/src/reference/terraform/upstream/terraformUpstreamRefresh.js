@@ -27,6 +27,7 @@ const {isDeepStrictEqual} = require('node:util')
 
 const {compareVersions, parseVersion} = require('../../common/upstream/semver')
 const {normalizeLaneTranslationMode, pickTranslationOptions} = require('../../common/upstream/lane-translation')
+const {renderProsePatchAgentMarkdown} = require('../../common/upstream/prose-patch-agent')
 const {
     latestStableRelease,
     loadTerraformUpstreamLock,
@@ -183,11 +184,21 @@ function renderRefreshReportMarkdown(report) {
             lines.push(`- parity: ${report.parity.pages} pages against the new skeleton`)
         }
         if (generation) lines.push(`- generation smoke gate: ${generation.pages} English pages`)
+        if (report.narrative.agent && report.narrative.agent.status !== 'off') {
+            lines.push(...renderProsePatchAgentMarkdown(report.narrative.agent, {
+                storeSummary: report.narrative.agentDecisionStore ?? null,
+            }))
+        }
         lines.push('')
         lines.push('### Review checklist')
         lines.push('')
         lines.push('- [ ] seeded pages above are curated; surviving examples and NEXT gates were preserved')
         lines.push('- [ ] pending zh-CN overlay keys listed above are completed by the shared translation stage before merge; stage/apply/publish fail closed on missing zh-CN')
+        if (report.narrative.agent && report.narrative.agent.status !== 'off') {
+            lines.push(report.narrative.agent.mode === 'apply'
+                ? '- [ ] re-read the prose-patch agent applied entries above; model-drafted prose is validated, not human-written'
+                : '- [ ] review the prose-patch agent proposals above before merging; proposals are never auto-applied')
+        }
         lines.push('- [ ] `pnpm test:terraform-upstream`, `pnpm test:terraform-publication-contract` and the change-scoped union are green')
     }
     if (report.tagsTruncated) {
@@ -266,6 +277,7 @@ async function runRefresh({
     fetchProviderSource = null,
     mode: explicitMode = null,
     translation = {},
+    agent = null,
     ...translationOptions
 } = {}) {
     if (!lockPath) fail('TERRAFORM_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
@@ -358,6 +370,7 @@ async function runRefresh({
                     translationMode: mode,
                     translation: effectiveTranslation,
                     changedKeys: translationOptions.changedKeys ?? translation.changedKeys ?? [],
+                    ...(agent ? {agent: {...agent, artifactDir: agent.artifactDir ?? outDir}} : {}),
                 })
                 parity = narrative.parity
                 if (mode === 'apply') {

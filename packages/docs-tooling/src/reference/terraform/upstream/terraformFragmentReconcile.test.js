@@ -447,3 +447,139 @@ test('reconciling the committed tree against the pinned skeleton leaves fragment
     assert.equal(resource.nextChannel, 'include')
     assert.equal(resource.example.file, 'examples/resources/zillizcloud_cluster.tf')
 })
+
+function treeBytes(root) {
+    const entries = {}
+    const visit = directory => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true}).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+            const full = path.join(directory, entry.name)
+            if (entry.isDirectory()) visit(full)
+            else entries[path.relative(root, full).split(path.sep).join('/')] = fs.readFileSync(full, 'utf8')
+        }
+    }
+    visit(root)
+    return entries
+}
+
+test('agent stage off is byte-identical to an absent agent stage and proposals never mutate staged pages', async () => {
+    const metaRoot = tempDir('tf-reconcile-agent-off-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const plainStage = path.join(tempDir('tf-reconcile-agent-plain-'), 'meta')
+    const offStage = path.join(tempDir('tf-reconcile-agent-off-stage-'), 'meta')
+    const base = {
+        metaRoot,
+        schema,
+        skeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient()},
+    }
+    const plain = await reconcileTerraformFragments({...base, stageRoot: plainStage})
+    const off = await reconcileTerraformFragments({
+        ...base,
+        stageRoot: offStage,
+        agent: {env: {}, artifactDir: path.join(tempDir('tf-reconcile-agent-off-out-'), 'out')},
+    })
+    assert.equal(off.agent, undefined)
+    assert.equal(off.agentDecisionStore, undefined)
+    const normalizePaths = report => JSON.parse(JSON.stringify(report, (key, value) => (key === 'skeleton' && typeof value === 'string' ? '<skeleton>' : value)))
+    assert.deepEqual(normalizePaths(off), normalizePaths(plain))
+    assert.deepEqual(treeBytes(offStage), treeBytes(plainStage))
+
+    let called = 0
+    const proposalsStage = path.join(tempDir('tf-reconcile-agent-proposals-'), 'meta')
+    const artifactDir = tempDir('tf-reconcile-agent-proposals-out-')
+    const proposals = await reconcileTerraformFragments({
+        ...base,
+        stageRoot: proposalsStage,
+        agent: {
+            mode: 'proposals',
+            candidatePages: ['resource:zillizcloud_cluster'],
+            artifactDir,
+            client: {
+                model: 'test-agent-model',
+                async decide() {
+                    called += 1
+                    return JSON.stringify({decisions: [{id: 'resource:zillizcloud_cluster', summary: 'Proposed cluster summary.'}]})
+                },
+            },
+        },
+    })
+    assert.equal(called, 1)
+    assert.equal(proposals.agent.status, 'proposals')
+    assert.equal(proposals.agent.counts.proposals, 1)
+    assert.equal(loadPages(proposalsStage).byName.get('resource:zillizcloud_cluster').summary, 'Reviewed cluster summary')
+    assert.equal(fs.existsSync(path.join(proposalsStage, 'upstream', 'decisions.jsonl')), false)
+    assert.equal(fs.existsSync(path.join(artifactDir, 'prose-patch.proposals.json')), true)
+})
+
+test('enabled agent apply updates staged prose, feeds the zh overlay stage, and writes/copies the decision store', async () => {
+    const metaRoot = tempDir('tf-reconcile-agent-apply-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const stageRoot = path.join(tempDir('tf-reconcile-agent-apply-stage-'), 'meta')
+    const artifactDir = tempDir('tf-reconcile-agent-apply-out-')
+    const agentCalls = []
+    const translationCalls = []
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema,
+        skeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {
+            client: {
+                model: 'test-translate-model',
+                async decide({user}) {
+                    translationCalls.push(user)
+                    const parsed = JSON.parse(user)
+                    return JSON.stringify({translations: parsed.items.map(item => ({id: item.id, translation: `译:${item.text}`}))})
+                },
+            },
+        },
+        agent: {
+            mode: 'apply',
+            candidatePages: ['resource:zillizcloud_cluster'],
+            artifactDir,
+            client: {
+                model: 'test-agent-model',
+                async decide({user}) {
+                    agentCalls.push(user)
+                    return JSON.stringify({
+                        decisions: [{
+                            id: 'resource:zillizcloud_cluster',
+                            summary: 'Managed Zilliz Cloud cluster.',
+                            descriptions: {name: 'The cluster display name.'},
+                        }],
+                    })
+                },
+            },
+        },
+    })
+    assert.equal(agentCalls.length, 1)
+    assert.equal(report.agent.status, 'apply')
+    assert.equal(report.agent.counts.applied, 1)
+    assert.equal(report.agentDecisionStore.written, 1)
+    const page = loadPages(stageRoot).byName.get('resource:zillizcloud_cluster')
+    assert.equal(page.summary, 'Managed Zilliz Cloud cluster.')
+    assert.equal(page.attributes.find(attribute => attribute.name === 'name').description, 'The cluster display name.')
+    const overlay = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'))
+    assert.equal(overlay.summaries['/terraform/resources/zillizcloud_cluster'], '译:Managed Zilliz Cloud cluster.')
+    assert.equal(overlay.descriptions['The cluster display name.'], '译:The cluster display name.')
+    assert.ok(translationCalls.some(call => call.includes('/terraform/resources/zillizcloud_cluster summary')))
+    const storePath = path.join(stageRoot, 'upstream', 'decisions.jsonl')
+    const records = fs.readFileSync(storePath, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+    assert.equal(records.length, 1)
+    assert.equal(records[0].lane, 'terraform')
+    assert.equal(records[0].outcome, 'applied')
+
+    const targetRoot = tempDir('tf-reconcile-agent-install-')
+    fs.cpSync(metaRoot, targetRoot, {recursive: true})
+    const lockPath = path.join(targetRoot, 'upstream', 'terraform-upstream-lock.json')
+    fs.writeFileSync(lockPath, JSON.stringify({schemaVersion: '1.0'}, null, 2))
+    const {installTerraformMetaTree} = require('./terraformFragmentReconcile')
+    installTerraformMetaTree({from: stageRoot, to: targetRoot, lockPath, lock: {schemaVersion: '1.0'}})
+    assert.equal(fs.readFileSync(path.join(targetRoot, 'upstream', 'decisions.jsonl'), 'utf8'), fs.readFileSync(storePath, 'utf8'))
+})
