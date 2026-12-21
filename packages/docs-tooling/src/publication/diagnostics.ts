@@ -1,3 +1,4 @@
+import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 
@@ -16,6 +17,16 @@ import {
   writeSecureAtomicFile,
   writeSecureFencedImmutableFile,
 } from './stageControl.ts';
+
+// The cloud-sdk lane config gates the PR-8 ja-JP publication activation; the
+// CJS reference module is required (not imported) to share the exact loader
+// the CLI and refresh lane use.
+const {laneConfigPath, loadLaneConfig: loadCloudSdkLaneConfig} = createRequire(import.meta.url)(
+  '../reference/common/upstream/lane-config.js',
+) as {
+  laneConfigPath: (id: string, options?: {repositoryRoot?: string}) => string;
+  loadLaneConfig: (filePath: string, options?: {repositoryRoot?: string; expectedId?: string}) => unknown;
+};
 
 export const PUBLICATION_DIAGNOSTICS_FILE = '.publication-diagnostics.json';
 export const PUBLICATION_ANCHOR_ROOT = 'tmp/docs-tooling/.publication-anchors';
@@ -184,16 +195,16 @@ export function optionalGuidesSidebarTargets(site: SiteId, publication: Publicat
   return Object.freeze([`generated/${site}/sidebars/releases.sidebar.js`]);
 }
 
-export function publicationOwnedTargets(site: SiteId, publication: PublicationIdentityInput): readonly string[] {
+export function publicationOwnedTargets(site: SiteId, publication: PublicationIdentityInput, localizationOptions: CloudSdkLocalizationGate = {}): readonly string[] {
   return Object.freeze([
     publication.outputDir,
     publication.sidebarPath,
     ...optionalGuidesSidebarTargets(site, publication),
-    ...localizedRestTargets(site, publication).map(target => target.outputDir),
+    ...localizedRestTargets(site, publication, localizationOptions).map(target => target.outputDir),
     ...restDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...cliDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...terraformDerivationManifestTargets(site, publication).map(target => target.manifestPath),
-    ...cloudSdkDerivationManifestTargets(site, publication).map(target => target.manifestPath),
+    ...cloudSdkDerivationManifestTargets(site, publication, localizationOptions).map(target => target.manifestPath),
     ...(publication.preservedPaths ?? []),
     ...(publication.retiredPaths ?? []).map(retiredPath => `content/${site}/${retiredPath}`),
   ].sort((left, right) => left.localeCompare(right, 'en')));
@@ -233,9 +244,48 @@ export function terraformDerivationManifestTargets(site: SiteId, publication: Pu
 
 // The cloud-sdk reference is English-only at P0 (`localizedSites: []`), so the
 // locale set mirrors the Terraform shape and gains zh-CN at the P3 flip.
-export function cloudSdkDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
+// PR-8 ja-JP activation: while the cloud-sdk lane enables the P3b full
+// translation scope (`translation.overlay.scope: full`), the English site
+// publication also generates the ja-JP docusaurus-i18n output (the CLI-lane
+// model) so the generated ja pages, sidebar inputs and derivation manifest
+// run through the same publication contract. The gate reads the committed
+// lane config, so an activation is one reviewed config flip plus the
+// matching sync-contract update; the committed `summaries` default keeps
+// every target set byte-identical. Tests pin the gate explicitly via
+// `cloudSdkP3bJaEnabled` instead of mutating the lane file.
+export type CloudSdkLocalizationGate = {cloudSdkP3bJaEnabled?: boolean};
+
+const cloudSdkJaGateCache = new Map<string, boolean>();
+
+export function cloudSdkP3bJaPublicationEnabled({repositoryRoot}: {repositoryRoot?: string} = {}): boolean {
+  const cacheKey = repositoryRoot ?? '';
+  const cached = cloudSdkJaGateCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+  let enabled = false;
+  try {
+    const laneConfig = loadCloudSdkLaneConfig(laneConfigPath('cloud-sdk', {repositoryRoot}), {
+      ...(repositoryRoot ? {repositoryRoot} : {}),
+      expectedId: 'cloud-sdk',
+    }) as {translation?: {overlay?: {scope?: string}}};
+    enabled = laneConfig?.translation?.overlay?.scope === 'full';
+  } catch {
+    // A missing/unreadable lane config keeps the committed default
+    // (summaries-only) — activation never happens by accident.
+    enabled = false;
+  }
+  cloudSdkJaGateCache.set(cacheKey, enabled);
+  return enabled;
+}
+
+function cloudSdkJaGateActive(site: SiteId, options: CloudSdkLocalizationGate): boolean {
+  if (site !== 'en') return false;
+  return options.cloudSdkP3bJaEnabled ?? cloudSdkP3bJaPublicationEnabled();
+}
+
+export function cloudSdkDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput, options: CloudSdkLocalizationGate = {}): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
   if (!publication.sidebarPath.endsWith('/cloud-sdk.sidebar.js')) return Object.freeze([]);
-  const locales = site === 'en' ? ['en'] : [site];
+  const jaEnabled = cloudSdkJaGateActive(site, options);
+  const locales = site === 'en' ? (jaEnabled ? ['en', 'ja-JP'] : ['en']) : [site];
   return Object.freeze(locales.map(locale => Object.freeze({
     locale: locale as 'en' | 'zh-CN' | 'ja-JP',
     manifestPath: `generated/${locale}/manifests/cloud-sdk-derivation.json`,
@@ -246,12 +296,17 @@ export function cloudSdkDerivationManifestTargets(site: SiteId, publication: Pub
 // English site profile (currently ja-JP). Its output lands under
 // `${translationRoot}/${locale}/docusaurus-plugin-content-docs-${contentId}/current/...`
 // rather than `content/<site>/...`, so it is not derived from the publication path
-// convention alone.
-export function localizedRestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{lang: string; outputDir: string}>[] {
+// convention alone. REST and CLI are localized from the English source; the
+// cloud-sdk reference joins the same docusaurus-i18n output family only while
+// the P3b full translation scope is enabled (PR-8 activation gate).
+export function localizedRestTargets(site: SiteId, publication: PublicationIdentityInput, options: CloudSdkLocalizationGate = {}): readonly Readonly<{lang: string; outputDir: string}>[] {
   if (site !== 'en') return Object.freeze([]);
+  const cloudSdk = /(?:^|\/)cloud-sdk\.sidebar\.js$/u.test(publication.sidebarPath);
   // Only spec-generated manuals (REST `restful`, CLI `cli`) are localized from the
-  // English source; the SDK reference manuals are translated, not generated.
-  if (!/(?:restful|cli)\.sidebar\.js$/u.test(publication.sidebarPath)) return Object.freeze([]);
+  // English source; the SDK reference manuals are translated, not generated
+  // (cloud-sdk gains the ja-JP i18n output only through the PR-8 activation gate).
+  if (!cloudSdk && !/(?:restful|cli)\.sidebar\.js$/u.test(publication.sidebarPath)) return Object.freeze([]);
+  if (cloudSdk && !cloudSdkJaGateActive(site, options)) return Object.freeze([]);
   const profile = resolveSiteProfile('en');
   const content = profile.content.find(entry => entry.sourcePath === publication.contentRoot);
   if (!content) return Object.freeze([]);
