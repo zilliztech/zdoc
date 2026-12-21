@@ -421,6 +421,7 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
     for (const relModule of [
       'packages/docs-tooling/src/toc/core/schema.ts',
       'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts',
+      'packages/docs-tooling/src/toc/adapters/git-blobs.ts',
       'packages/docs-tooling/src/toc/adapters/page-inventory.ts',
       'scripts/docs-workflow/guides-toc-control-plane.js',
     ]) {
