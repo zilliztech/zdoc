@@ -327,7 +327,9 @@ test('apply mode translates missing zh-CN keys via the shared stage and preserve
     })
     assert.equal(report.translationsComplete, true)
     assert.deepEqual(report.pendingTranslations, [])
-    assert.equal(calls.length, 1)
+    // PR-9 (H14): two shared-stage batches in the same run — one for the
+    // missing zh-CN keys, one for the ja-JP seed/missing keys.
+    assert.equal(calls.length, 2)
     const groups = loadFragmentGroups(path.join(stageRoot, 'commands')).groups
     const surviving = groups[0].commands.find(item => item.command === 'zilliz cluster list')
     assert.equal(surviving['x-i18n']['zh-CN'].summary, '列出集群。', 'reviewed zh-CN is preserved verbatim')
@@ -336,11 +338,26 @@ test('apply mode translates missing zh-CN keys via the shared stage and preserve
     assert.equal(seeded['x-i18n']['zh-CN'].summary, '译:describe help')
     assert.notEqual(seeded['x-i18n']['zh-CN'].summary, seeded.summary)
     assert.equal(seeded['x-i18n']['zh-CN'].provenance, 'translated')
-    assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'seed')
+    // ja is not a seed-only legacy path: the shared stage translated the
+    // mechanical seed in the same run and stamped provenance=translated.
+    assert.equal(seeded['x-i18n']['ja-JP'].summary, '译:describe help')
+    assert.equal(seeded['x-i18n']['ja-JP'].provenance, 'translated')
     // The zh stage only receives the missing zh-CN key, never the reviewed one.
     assert.match(calls[0], /zilliz cluster describe zh-CN summary/)
     assert.doesNotMatch(calls[0], /zilliz cluster list zh-CN summary/)
+    // The ja stage receives the ja keys for the same fields.
+    assert.match(calls[1], /zilliz cluster describe ja-JP summary/)
+    assert.doesNotMatch(calls[1], /zilliz cluster list ja-JP summary/)
     assert.equal(report.generation.pages, 4, 'apply mode generates en + zh-CN pages for both commands')
+    // The per-key provenance sidecar lands next to the staged fragments.
+    const sidecar = JSON.parse(fs.readFileSync(path.join(stageRoot, 'upstream', 'i18n-provenance.json'), 'utf8'))
+    assert.equal(sidecar.schemaVersion, '1.0')
+    const zhRecords = sidecar.locales['zh-CN']
+    assert.match(Object.keys(zhRecords).join(' '), /zilliz cluster describe zh-CN summary/)
+    const zhRecord = Object.entries(zhRecords).find(([key]) => key.includes('zilliz cluster describe zh-CN summary'))[1]
+    assert.equal(zhRecord.provenance, 'translated')
+    assert.match(zhRecord.sourceHash, /^[0-9a-f]{64}$/u)
+    assert.ok(sidecar.locales['ja-JP'], 'the ja sidecar records its own per-key provenance')
 })
 
 test('report and publish modes list pending without calling a model; publish fails closed', async () => {
@@ -577,4 +594,119 @@ test('enabled agent apply writes the staged decision store, changes only prose, 
     assert.equal(records.length, 1)
     assert.equal(records[0].lane, 'cli')
     assert.equal(records[0].outcome, 'applied')
+})
+
+test('the per-key provenance sidecar flips changed English prose back to pending and re-translates it', async () => {
+    const metaRoot = tempDir('cli-reconcile-sidecar-')
+    const stageRoot = path.join(tempDir('cli-reconcile-sidecar-stage-'), 'meta')
+    writeMeta(metaRoot)
+    const {sha256Hex} = require('../../common/upstream/translation-stage')
+    const changedSummary = 'Lists all clusters in scope.'
+    writeJson(path.join(metaRoot, 'upstream', 'i18n-provenance.json'), {
+        schemaVersion: '1.0',
+        locales: {
+            'zh-CN': {
+                'zilliz cluster list zh-CN summary': {sourceHash: sha256Hex('an older English summary'), provenance: 'translated'},
+            },
+            'ja-JP': {
+                'zilliz cluster list ja-JP summary': {sourceHash: sha256Hex('an older English summary'), provenance: 'translated'},
+            },
+        },
+    })
+    // The English summary changed outside any reconciliation run: the hash
+    // mismatch must flip the key to `changed` in both locales even though the
+    // fragments still carry reviewed-looking translations.
+    const changedMeta = tempDir('cli-reconcile-sidecar-changed-')
+    writeMeta(changedMeta, [command({summary: changedSummary})])
+    fs.cpSync(path.join(metaRoot, 'upstream', 'i18n-provenance.json'), path.join(changedMeta, 'upstream', 'i18n-provenance.json'))
+    const report = reconcileCliFragments({
+        metaRoot: changedMeta,
+        skeleton: skeleton([leaf('list', ['zilliz', 'cluster'])]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+    })
+    assert.equal(report.translationsComplete, false)
+    const zhPending = report.translations['zh-CN']
+    assert.deepEqual(zhPending.pending.pending.map(entry => entry.key), ['zilliz cluster list zh-CN summary'])
+    assert.equal(zhPending.pending.pending[0].reason, 'changed')
+    assert.equal(report.translations['ja-JP'].pending.pending[0].reason, 'changed')
+
+    // apply mode re-translates the changed keys and refreshes the sidecar
+    // hashes against the new English source.
+    const calls = []
+    const client = fakeTranslationClient({calls, translations: text => `译:${text.trim()}`})
+    const applyRoot = path.join(tempDir('cli-reconcile-sidecar-apply-'), 'meta')
+    const applied = await reconcileCliFragments({
+        metaRoot: changedMeta,
+        skeleton: skeleton([leaf('list', ['zilliz', 'cluster'])]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot: applyRoot,
+        translationMode: 'apply',
+        translation: {client},
+    })
+    assert.equal(applied.translationsComplete, true)
+    assert.ok(calls.some(call => call.includes('zilliz cluster list zh-CN summary')))
+    assert.ok(calls.some(call => call.includes('zilliz cluster list ja-JP summary')))
+    const sidecar = JSON.parse(fs.readFileSync(path.join(applyRoot, 'upstream', 'i18n-provenance.json'), 'utf8'))
+    assert.equal(sidecar.locales['zh-CN']['zilliz cluster list zh-CN summary'].sourceHash, sha256Hex(changedSummary))
+    assert.equal(sidecar.locales['zh-CN']['zilliz cluster list zh-CN summary'].provenance, 'translated')
+    assert.equal(sidecar.locales['ja-JP']['zilliz cluster list ja-JP summary'].sourceHash, sha256Hex(changedSummary))
+    // installCliMetaTree carries the sidecar into the meta tree.
+    const targetRoot = tempDir('cli-reconcile-sidecar-install-')
+    installCliMetaTree({from: applyRoot, to: targetRoot, lockPath: path.join(targetRoot, 'upstream', 'cli-upstream-lock.json'), lock: {schemaVersion: '1.0', sources: []}})
+    assert.ok(fs.existsSync(path.join(targetRoot, 'upstream', 'i18n-provenance.json')))
+})
+
+test('a matching sidecar hash keeps a reviewed translation complete', () => {
+    const metaRoot = tempDir('cli-reconcile-sidecar-clean-')
+    const stageRoot = path.join(tempDir('cli-reconcile-sidecar-clean-stage-'), 'meta')
+    writeMeta(metaRoot)
+    const {sha256Hex} = require('../../common/upstream/translation-stage')
+    writeJson(path.join(metaRoot, 'upstream', 'i18n-provenance.json'), {
+        schemaVersion: '1.0',
+        locales: {
+            'zh-CN': {
+                'zilliz cluster list zh-CN summary': {sourceHash: sha256Hex('Lists clusters.'), provenance: 'translated'},
+            },
+            'ja-JP': {
+                'zilliz cluster list ja-JP summary': {sourceHash: sha256Hex('Lists clusters.'), provenance: 'translated'},
+            },
+        },
+    })
+    const report = reconcileCliFragments({
+        metaRoot,
+        skeleton: skeleton([leaf('list', ['zilliz', 'cluster'])]),
+        version: '2.0.6',
+        generatedAt: '2026-12-20T00:00:00Z',
+        stageRoot,
+    })
+    assert.equal(report.translationsComplete, true)
+    assert.deepEqual(report.translations['zh-CN'].pendingTranslations, [])
+    assert.deepEqual(report.translations['ja-JP'].pendingTranslations, [])
+})
+
+test('publish fail-closes an unreviewed ja-JP seed as an independent per-locale gate', async () => {
+    const seededJaMeta = tempDir('cli-reconcile-seed-ja-')
+    writeMeta(seededJaMeta, [command({'x-i18n': {
+        'zh-CN': {summary: '列出集群。', options: {'--output': '    输出格式。'}},
+        'ja-JP': {summary: 'Lists clusters.', options: {'--output': '    Output format.'}, provenance: 'seed'},
+    }})])
+    await assert.rejects(
+        () => reconcileCliFragments({
+            metaRoot: seededJaMeta,
+            skeleton: skeleton([leaf('list', ['zilliz', 'cluster'])]),
+            version: '2.0.6',
+            generatedAt: '2026-12-20T00:00:00Z',
+            stageRoot: path.join(tempDir('cli-reconcile-seed-ja-stage-'), 'meta'),
+            translationMode: 'publish',
+        }),
+        error => {
+            assert.match(error.message, /TRANSLATION_INCOMPLETE/)
+            assert.equal(error.pending.locale, 'ja-JP')
+            assert.equal(error.pending.pending[0].reason, 'seed-unreviewed')
+            return true
+        },
+    )
 })

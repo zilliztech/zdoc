@@ -148,3 +148,52 @@ test('every committed zh description preserves the key Markdown byte structure',
   }
   assert.deepEqual(failures, [])
 })
+test('identity overlays resolve descriptions by <page-slug>#<attribute-path> and fail closed when a key is missing', () => {
+  const {attributeDescription, isIdentityDescriptions, descriptionIdentityKey} = require('./terraformFragments')
+  const page = {kind: 'resource', name: 'zillizcloud_cluster', slug: '/terraform/resources/zillizcloud_cluster', summary: 'Cluster', attributes: [
+    {name: 'name', type: 'string', description: 'The name of the cluster.'},
+  ], blocks: []}
+  const other = {kind: 'resource', name: 'zillizcloud_byoc', slug: '/terraform/resources/zillizcloud_byoc', summary: 'BYOC', attributes: [
+    {name: 'name', type: 'string', description: 'The name of the cluster.'},
+  ], blocks: []}
+  const pages = [page, other]
+  const namePath = descriptionIdentityKey(page.slug, 'name')
+  // The same English source string in two contexts resolves independently
+  // under its stable <page-slug>#<attribute-path> identity.
+  const translations = {
+    locale: 'zh-CN',
+    identityDescriptions: true,
+    summaries: {['/terraform/resources/zillizcloud_cluster']: '集群', ['/terraform/resources/zillizcloud_byoc']: 'BYOC'},
+    descriptions: {
+      [namePath]: '身份键译文',
+      [descriptionIdentityKey(other.slug, 'name')]: '另一个上下文的译文',
+    },
+  }
+  assert.equal(isIdentityDescriptions(translations), true)
+  assert.equal(attributeDescription(page.attributes[0], 'zh-CN', translations, namePath), '身份键译文')
+  assert.equal(
+    attributeDescription(other.attributes[0], 'zh-CN', translations, descriptionIdentityKey(other.slug, 'name')),
+    '另一个上下文的译文',
+  )
+  assert.equal(assertTranslationsCompleteThrows(pages, translations), null, 'a complete identity overlay passes the gate')
+  // A missing identity key fails closed with the identity-shaped label.
+  const incomplete = {...translations, descriptions: {}}
+  assert.match(
+    assertTranslationsCompleteThrows(pages, incomplete) ?? '',
+    /TERRAFORM_TRANSLATION_INCOMPLETE.*zillizcloud_cluster\.name/,
+  )
+  // Legacy overlays without the marker keep the English-string keying.
+  const legacy = {locale: 'zh-CN', summaries: translations.summaries, descriptions: {'The name of the cluster.': '旧格式译文'}}
+  assert.equal(isIdentityDescriptions(legacy), false)
+  assert.equal(attributeDescription(page.attributes[0], 'zh-CN', legacy), '旧格式译文')
+  assert.equal(assertTranslationsCompleteThrows(pages, legacy), null)
+})
+
+function assertTranslationsCompleteThrows(pages, translations) {
+  try {
+    assertTranslationsComplete(pages, translations, 'zh-CN')
+    return null
+  } catch (error) {
+    return error.message
+  }
+}
