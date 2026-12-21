@@ -133,6 +133,10 @@ candidate output must be outside both input checkouts, the selected group,
 and the repository-root `shared-docs/` tree. Build output remains an empty or
 absent directory outside all inputs.
 
+The manual-oriented shared-docs groups are `node`, `cpp`, `python`, `java`,
+`go`, and `rust`. `shared-docs/guides` is the separate Guides lane (no
+`manual.yaml`) and is not part of the manual-oriented group set.
+
 ## Manual layout (whole-manual groups)
 
 A group whose root contains `manual.yaml` instead of `pages/` uses the manual
@@ -231,8 +235,9 @@ patterns declared in the group's `lane.yaml` (`Zilliz Cloud only`, `Zilliz Cloud
 `@zillizCloudOnly`), skipping lane-configured test/generated paths and Rust inline `#[cfg(test)]`
 blocks. The report records truncation and omitted counts when scan caps are reached. The SDK
 repository is resolved without per-group configuration:
-`milvus-io/milvus-sdk-<group>` by convention, with `milvus-io/pymilvus` as the one override;
-`guides` has no SDK repository and is skipped. The run writes a read-only report
+`milvus-io/milvus-sdk-<group>` by convention, with `milvus-io/pymilvus` for
+`python` and the `client/` subtree of the `milvus-io/milvus` monorepo for `go`
+as the two overrides; `guides` has no SDK repository and is skipped. The run writes a read-only report
 (`cloud-discovery.json` / `.md`). For a group with no `cloud-source.yaml`, an unambiguous new-page
 candidate (marked Cloud-only and named by no upstream page) also produces **one Draft PR adding
 exactly `cloud-source.yaml` + `cloud-source.lock.yaml`**; merging that PR is the adoption decision
@@ -260,12 +265,18 @@ page has no upstream prose to diff, so its truth lives in the SDK source
 repository. Add two files next to `manual.yaml` (the group's `lane.yaml` declares
 `source.sdk_source` pointing at them):
 
-- `shared-docs/<sdk>/cloud-source.yaml` (author-owned): one or more watchers,
-  each declaring a `repository` (`owner/repo`), a `track` (branch name),
-  `source_globs` (repository-relative Git pathspecs), and the `cloud_pages`
-  logical paths it feeds. Optionally declare `rest_openapi_refs` — JSON
-  fragments under `packages/docs-tooling/src/reference/rest/meta/openapi/` that
-  document the same Cloud capability.
+- `shared-docs/<sdk>/cloud-source.yaml` (author-owned): the current v2 shape
+  declares one or more `sources` (each with an `id`, `repository`
+  (`owner/repo`), `track` (branch or tag), and `paths` — repository-relative
+  Git pathspecs for the watched scope) plus `watchers` that reference a
+  `source` by id and declare `cloud_pages` (the logical page paths it feeds),
+  optional page-level `paths` narrowing, `symbols` (`semantic:<key>` anchors),
+  and `discovery` (whether heuristic discovery may propose unknown
+  identifiers). Optionally declare `rest_openapi_refs` — JSON fragments under
+  `packages/docs-tooling/src/reference/rest/meta/openapi/` that document the
+  same Cloud capability. The legacy v1 shape is still read for existing
+  configs (a watcher carries its own repository, track, and file globs instead
+  of referencing `sources`); new groups should use `sources`/`watchers`.
 - `shared-docs/<sdk>/cloud-source.lock.yaml` (tool-owned): every watcher pinned
   at the commit it was last reviewed at, plus an optional inline `pending` range
   (`from`, `to`, optional `proposal_id` and `reason`) recorded when that

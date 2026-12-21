@@ -1,4 +1,4 @@
-# Terraform reference (P0)
+# Terraform reference
 
 Generated reference for the Zilliz Cloud Terraform provider, produced from
 in-repo fragments under `meta/` by a deterministic generator (`terraformGen.js`).
@@ -67,10 +67,11 @@ provider schema as the capability truth.
   zh publication lane is wired like the CLI lane's: the `source/terraform-zh-CN`
   fetch unit, the `publish_terraform_zh-CN` fetch job, the zh derivation
   manifest in the `zh-CN:terraform` group ownership, and the zh paths in the
-  sync-candidate/sync-contract lists. ja stays deferred (D8):
-  `localizedSites` carries no ja entry, so every ja selector returns no targets
-  (the derived ja landing-page path in the reference-landings group is a known
-  D8 exception — an orphan URL, not linked from ja navigation). As with P0,
+  sync-candidate/sync-contract lists. ja stays deferred and independent of
+  the zh-CN gate (D1): `localizedSites` carries no ja entry, so every ja
+  selector returns no targets (the derived ja landing-page path in the
+  reference-landings group is a known exception — an orphan URL, not linked
+  from ja navigation). As with P0,
   the 47 zh pages, the zh sidebar and the zh derivation manifest are dev-owned
   publication state — the next `fetch-docs.yml --group terraform` dispatch
   publishes them.
@@ -288,8 +289,12 @@ bootstrap input, not part of the derivation hash.
   English strings). The overlay hash rides the derivation manifest, so a
   translation-only edit is derivation drift by design — regenerate the
   manifest in the same change. A fragment refresh that adds a new description
-  fails zh generation closed until the overlay gains the translation.
-- ja-JP remains deferred (D8).
+  fails zh generation closed until the overlay gains the translation
+  (`TERRAFORM_TRANSLATION_INCOMPLETE`); the refresh's shared translation stage
+  completes missing or changed zh keys into the staged overlay in the same
+  PR, with `report` listing pending keys in `translation-pending.json` and
+  `stage`/`apply`/`publish` failing closed until complete.
+- ja-JP remains deferred and independent of the zh-CN gate (D1).
 
 ## Commands
 
@@ -314,10 +319,10 @@ node packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkele
 node scripts/terraform-upstream/refresh.js --out tmp/terraform-upstream-refresh
 node scripts/terraform-upstream/refresh.js --apply --out tmp/terraform-upstream-refresh
 
-# P0 contract suite
+# Publication contract suite
 pnpm test:terraform-publication-contract
 
-# P1/P2 upstream suite
+# Upstream lane suite
 pnpm test:terraform-upstream
 ```
 
@@ -331,7 +336,9 @@ candidate-derived and do not exist on master.
 
 - The 20 upstream `docs/guides/` tutorials are not migrated; the existing
   Feishu tutorial page stays untouched and the landing links back to it.
-- No ja-JP lane (D8); zh-CN landed with the P3 content pass.
+- No ja-JP lane (ja-JP stays deferred and independent of the zh-CN gate, D1);
+  zh-CN landed with the P3 content pass and is completed in the same refresh PR
+  by the shared translation stage.
 - UAT3 L0/L1/L2 validation is an operator task during refresh review (see
   `runbook/terraform-reference-pipeline.md`), never part of the build chain;
   BYOC resources are "not verifiable against UAT3".

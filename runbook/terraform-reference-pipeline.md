@@ -1,6 +1,7 @@
 # Terraform reference pipeline
 
-Operator reference for the generated Terraform provider reference: the daily
+Operator reference for the generated Terraform provider reference (one of the
+cloud-only reference lanes: REST, CLI, Terraform, cloud-sdk): the daily
 upstream loop (`watchdog → dispatch → refresh → Draft PR`), how to review and
 absorb a refresh PR (including the UAT3 validation checklist it carries), and
 how to stop the loop. Fragment contract, generator, skeleton projection, and
@@ -75,19 +76,40 @@ Absorption is not a rubber-stamp merge; work through:
    reviewed titles, order, summaries, examples, import snippets and
    `nextChannel`.
 2. **Curate seeded pages.** New pages are mechanically seeded from the schema
-   and, when needed, from the tagged provider docs/examples. The refresh does
-   not invent zh overlay entries.
+   and, when needed, from the tagged provider docs/examples. The shared
+   translation stage fills missing zh-CN overlay keys in the same staged tree.
 3. **Feed the zh overlay in the same PR.** Schema `MarkdownDescription`
    strings are the zh translation keys (verbatim English). Any new or changed
-   description requires the matching entry in `meta/i18n/zh-CN.json` in the
-   same change; otherwise zh generation fails closed with
-   `TERRAFORM_TRANSLATION_INCOMPLETE`. Missing keys are listed in the plan.
-   That failure is the designed guardrail, not a build bug — do not weaken
-   the keying, add the keys. Do not start paid translation from this lane.
+   description needs the matching entry in `meta/i18n/zh-CN.json` in the same
+   change; the shared translation stage completes missing or changed zh-CN
+   keys into the staged overlay (existing reviewed values kept, removed keys
+   cleaned, provenance sidecar) while `report` mode lists pending keys in
+   `translation-pending.json` and `stage`/`apply`/`publish` fail closed. A
+   committed overlay that is still incomplete after generation fails closed
+   with `TERRAFORM_TRANSLATION_INCOMPLETE`; that is the designed guardrail, not
+   a build bug — do not weaken the keying. ja-JP stays independent of the
+   zh-CN gate.
 4. **Gate the schema face**: `node scripts/verify-terraform-schema-parity.mjs`
    (add `--schema <providers schema -json>` to re-derive the skeleton first, so
    a stale baseline cannot pass), then `pnpm test:terraform-publication-contract`
    and `pnpm test:terraform-upstream`, and `git diff --check`.
+
+### Optional prose-patch agent stage
+
+The refresh also carries an advisory prose-patch agent stage over the shared
+runtime/provider, default `off`: the workflow exposes `agent_mode` and
+`agent_max_items` inputs over repository variables
+`TERRAFORM_UPSTREAM_AGENT_MODE` and `TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS` on the
+shared D6 provider chain (`AGENTIC_PROVIDER_API_KEY`/`DEEPSEEK_API_KEY`,
+`REST_UPSTREAM_AGENT_MODEL`/`REST_UPSTREAM_AGENT_BASE_URL`). Only existing page
+summaries and attribute/block descriptions inside the isolated staged tree are
+writable; proposals write nothing, apply feeds the zh-CN overlay stage, and
+failures degrade per item. Short-term artifacts (`agent-candidates.json`,
+`agent-report.json`, `agent-decisions.jsonl`, `prose-patch.proposals.json`) stay
+in the 14-day refresh evidence; final applied/rejected decisions append to the
+canonical `packages/docs-tooling/src/reference/terraform/meta/upstream/decisions.jsonl`
+store (D3/D4). Replay a recorded run offline with `--agent-decisions <artifact>`
+without overwriting the input.
 
 ### The description↔validator drift class
 

@@ -334,6 +334,7 @@
         "packages/docs-tooling/src/reference/cli/**"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "node --test packages/docs-tooling/src/reference/cli/cliFragments.test.js",
         "node --test packages/docs-tooling/src/reference/cli/cliGen.test.js",
         "node --test packages/docs-tooling/src/reference/cli/cliDerivationManifest.test.js",
@@ -377,6 +378,7 @@
         "packages/docs-tooling/src/reference/common/package.json"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "node --test packages/docs-tooling/src/reference/common/upstream/report.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/watchdog.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/dispatch.test.js",
@@ -428,6 +430,7 @@
         ".github/workflows/cli-upstream-refresh.yml"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstream.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
@@ -504,6 +507,7 @@
         "scripts/rest-upstream/webcontent-sync-drift.test.js"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "pnpm test:rest-upstream",
         "node --test scripts/rest-upstream/drift-watchdog.test.js",
         "node --test scripts/rest-upstream/dispatch-refresh.test.js",
@@ -1363,6 +1367,7 @@
       "id": "replay-infrastructure",
       "paths": [
         "scripts/docs-workflow/replay-*",
+        "scripts/docs-workflow/lane-doc-contract*",
         "scripts/docs-workflow/evidence-groups-contract*",
         "scripts/docs-workflow/test-matrix*",
         "scripts/docs-workflow/select-tests-for-changes*",
@@ -1378,6 +1383,7 @@
         "scripts/docs-workflow/fixtures/requested-guides/**"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "pnpm test:replay:contract",
         "pnpm test:workflow-matrix"
       ],
@@ -1892,6 +1898,7 @@
         "scripts/docs-workflow/shared-docs-delivery-workflow.test.js"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "pnpm test:shared-docs",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
         "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
@@ -1938,6 +1945,7 @@
         "scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "pnpm test:shared-docs",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-config.test.js",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
@@ -2498,6 +2506,7 @@
         "scripts/verify-terraform-schema-parity.mjs"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "node --test packages/docs-tooling/src/reference/terraform/terraformFragments.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/terraformGen.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/terraformGen.next-channel.test.js",
@@ -2520,6 +2529,7 @@
         "packages/docs-tooling/src/reference/cloud-sdk/**"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "pnpm check:reference-presentation",
         "pnpm test:cloud-sdk-publication-contract",
         "node --test packages/docs-tooling/src/reference/cloud-sdk/cloudSdkFragments.test.js",
@@ -2550,6 +2560,7 @@
         ".github/workflows/terraform-upstream-refresh.yml"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRelease.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/verifyTerraformSkeleton.test.js",
         "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.test.js",
@@ -2581,6 +2592,7 @@
         "packages/docs-tooling/src/reference/cloud-sdk/python/**"
       ],
       "focusedTests": [
+        "pnpm test:lane-doc-contract",
         "pnpm test:cloud-sdk-upstream",
         "node --test packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkNarrativeAgent.test.js",
         "node --test packages/docs-tooling/src/reference/cloud-sdk/upstream/cloudSdkDecisionStore.test.js",

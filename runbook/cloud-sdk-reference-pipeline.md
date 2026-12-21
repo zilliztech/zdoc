@@ -1,6 +1,7 @@
 # Cloud SDK reference pipeline
 
-Operator reference for the generated zilliz-sdk (Python) reference: the daily
+Operator reference for the generated zilliz-sdk (Python) reference (one of the
+cloud-only reference lanes: REST, CLI, Terraform, cloud-sdk): the daily
 upstream loop (`watchdog → dispatch → refresh → Draft PR`), how to review and
 absorb a refresh PR, and how to stop the loop. Fragment contract, generator,
 extractor, and parity gate details live in
@@ -243,7 +244,7 @@ applied); Needs human and Degraded items keep their seeder defaults and are
 the reviewer's curation queue. A green run with everything degraded is a
 configuration signal, not a content failure.
 
-## Chinese publication (P3)
+## Chinese publication
 
 The reference publishes zh-CN from the same fragments; `meta/i18n/zh-CN.json`
 is the prose overlay (`summaries` keyed by page slug, covering every page
@@ -254,10 +255,13 @@ including method pages; a legacy `methodSummaries` section is ignored per D8).
 `fetch-docs.yml` runs `publish_cloud-sdk_zh-CN` (`source/cloud-sdk-zh-CN`), and
 the master→dev sync regenerates the zh pages, sidebar and derivation manifest
 alongside the English ones. A refresh that adds a page or method needs its zh
-summary in `meta/i18n/zh-CN.json` in the same PR; the refresh staging smoke
-generates both `en` and `zh-CN` and stage/apply fail closed on any pending
-summary key (`CLOUD_SDK_TRANSLATION_PENDING`), while `report` lists the exact
-pending keys.
+summary in `meta/i18n/zh-CN.json` in the same PR; the shared translation stage
+completes missing or changed `summaries[slug]` keys in the staged overlay
+(reviewed entries preserved, provenance sidecar recorded), the refresh staging
+smoke generates both `en` and `zh-CN`, and `stage`/`apply`/`publish` fail closed
+on any pending summary key (`CLOUD_SDK_TRANSLATION_PENDING`). `report` mode
+writes nothing and lists the exact pending keys in `translation-pending.json`.
+ja-JP stays deferred and independent of the zh-CN gate.
 
 ## When the watchdog fails
 

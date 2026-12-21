@@ -225,6 +225,8 @@ See the [code-to-test and branch-ownership matrix](.claude/specs/2026-08-31-docs
 
 Use the site-qualified docs tooling commands and workflows. Do not publish by invoking retired root Docusaurus or plugin wrappers.
 
+Scope terms: the four **cloud-only lanes** are REST, CLI, Terraform, and cloud-sdk; the six **manual-oriented shared-docs groups** are node, cpp, python, java, go, and rust (`shared-docs/guides` is the separate Guides lane, not a manual-oriented group). Cloud-only lanes land zh-CN in the same refresh/PR as English through the shared translation stage; manual-oriented shared-docs groups keep the existing Fetch/whole-manual translation chain.
+
 ```bash
 pnpm test:workflow-policy
 pnpm test:retirement
