@@ -29,6 +29,10 @@ test('both writer entry points use one self-contained Markdown skill', () => {
   assert.equal(fs.realpathSync(path.join(root, alias)), path.join(root, skill))
   assert.deepEqual(fs.readdirSync(path.join(root, skill)), ['SKILL.md'])
   assert.doesNotMatch(text, /https?:\/\/|github\.io|llms\.txt|\b(?:curl|wget|npx|pnpm dlx)\b/i)
+  const frontmatter = markdown.match(/^---\n([\s\S]*?)\n---\n/)?.[1]
+  assert.ok(frontmatter, 'Expected skill frontmatter')
+  assert.match(frontmatter, /^description: Use when /m)
+  assert.doesNotMatch(frontmatter, /[<>]/, 'Skill metadata must use plain text')
   assert.match(text, /offline by default/i)
   assert.match(text, /reviewed base revision/i)
   requireSentence('Consult a specific page only when the user requests it.')
