@@ -13,6 +13,8 @@ description: "除了使用 SDK 程序化地管理 Snapshot 之外，您还可以
 
 - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
 
+全球集群不支持 Snapshot。如果将 Dedicated 集群转换为全球集群，转换前创建的所有 Snapshot 将不可用。
+
 </Admonition>
 
 ## 创建 Snapshot\{#create-a-snapshot}
