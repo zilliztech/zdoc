@@ -22,15 +22,15 @@ import TabItem from '@theme/TabItem';
 
 # パターンマッチング
 
-Use `LIKE` for wildcard matching and `=~` or `!~` for [RE2](https://github.com/google/re2/wiki/syntax) regular expressions. These スカラー filters match string structures such as error codes, prefixes, email domains, or URL paths in `query`, `search`, and hybrid search.
+ワイルドカードマッチングには `LIKE` を、[RE2](https://github.com/google/re2/wiki/syntax) 正規表現には `=~` または `!~` を使用します。これらのスカラーフィルターは、`query`、`search`、ハイブリッド検索において、エラーコード、プレフィックス、メールドメイン、URL パスなどの文字列構造に一致します。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-これらのフィルターは文字列値に一致します。アナライザーのトークンを変更したり、トークンベースの `TEXT_MATCH` や `PHRASE_MATCH` を有効にしたりすることはありません。これらのメカニズムについては、[Regex Analyzer Filter](./regex-filter) および [Text Match](./text-match) を参照してください。
+これらのフィルターは文字列値に一致します。アナライザーのトークンを変更したり、トークンベースの `TEXT_MATCH` や `PHRASE_MATCH` を有効にしたりすることはありません。これらのメカニズムについては、[正規表現アナライザーフィルター](./regex-filter) と [テキストマッチ](./text-match) を参照してください。
 
 </Admonition>
 
-パターンマッチング式は `filter` パラメーターに記述します。たとえば、次のクエリは `E1001` などのエラーコードを含むログメッセージに一致します：
+パターンマッチング式は `filter` パラメーターに記述します。たとえば、次のクエリは `E1001` などのエラーコードを含むログメッセージに一致します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -243,7 +243,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 <Admonition type="info" icon="📘" title="Notes">
 
-左辺には、`message` などのコレクションフィールド、または `struct[0][subfield] =~ "E[0-9]{4}"` のように特定の要素インデックスにある StructArray サブフィールドを指定できます。詳細は、[StructArray Operators](./struct-array-filtering) を参照してください。
+左辺には、`message` などのコレクションフィールド、または `struct[0][subfield] =~ "E[0-9]{4}"` のように特定の要素インデックスにある StructArray サブフィールドを指定できます。詳細は、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
 </Admonition>
 
@@ -254,13 +254,13 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 | 対象 | `LIKE` | 正規表現 `=~` / `!~` | 備考 |
 | --- | --- | --- | --- |
 | `VARCHAR` フィールド | はい | はい | 文字列フィールドに対するパターンマッチングの一般的な対象です。 |
-| 文字列値を持つ `JSON` パス | はい | はい | 肯定的な一致には文字列値が必要です。インデックスの path/cast 設定については、[JSON インデックス](./json-indexing#understand-cast-types) を参照してください。 |
-| `ARRAY<VARCHAR>` 要素 | はい | はい | `tags[0]` など、インデックスで特定の要素を指定して一致させます。パターンマッチングはすべての要素をスキャン**しません**。指定したインデックスの要素にのみ適用されます。 |
+| 文字列値を持つ `JSON` パス | はい | はい | 一致させるには文字列値が必要です。インデックスのパス/cast 設定については、[JSON インデックス](./json-indexing#understand-cast-types) を参照してください。 |
+| `ARRAY<VARCHAR>` 要素 | はい | はい | `tags[0]` など、インデックスを指定して特定の要素に一致させます。パターンマッチングはすべての要素を**スキャンするわけではありません**。指定したインデックスの要素にのみ適用されます。 |
 | 数値、Boolean、ベクトル、`TEXT`、その他の文字列以外の対象 | いいえ | いいえ | パターンには文字列値が必要です。 |
 
 ## LIKE または正規表現の選択\{#choose-like-or-regex}
 
-文字列の完全等価には `==` を使用します。それ以外の場合は、次の表から演算子を選択してください：
+文字列の完全等価には `==` を使用します。それ以外の場合は、次の表から演算子を選択してください。
 
 | 要件 | 推奨される演算子 | 例 | 説明 |
 | --- | --- | --- | --- |
@@ -268,13 +268,13 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 | 単純な前方一致 | `LIKE` | `name LIKE "Prod%"` | `Prod` で始まる文字列に一致します。 |
 | 単純な後方一致 | `LIKE` | `filename LIKE "%.json"` | `.json` で終わる文字列に一致します。 |
 | 単純な部分一致 | `LIKE` | `description LIKE "%vector database%"` | 文字列内の任意の位置に `vector database` を含む値に一致します。 |
-| 構造化されたコードまたは固定長パターンとの一致 | `=~` | `code =~ "E[0-9]{4}"` | `E1001` など、`E` の後に 4 桁の数字が続く文字列に大文字と小文字を区別して一致します。 |
+| 構造化されたコードまたは固定長パターンとの一致 | `=~` | `code =~ "E[0-9]{4}"` | 大文字と小文字を区別して、`E` の後に 4 桁の数字が続く文字列（`E1001` など）に一致します。 |
 | 大文字と小文字を区別しないパターンマッチング | `=~` と `(?i)` | `message =~ "(?i)error"` | `error`、`ERROR`、その他の大文字と小文字のバリエーションに一致します。 |
 | 正規表現パターンに一致する値を除外 | `!~` | `message !~ "^DEBUG"` | `DEBUG` で始まる文字列を除外します。 |
 
 ## LIKE の使用\{#use-like}
 
-`LIKE` 演算子は、文字列値に対する単純なワイルドカードマッチングに使用します。次のワイルドカードのみをサポートしています：
+`LIKE` 演算子は、文字列値に対する単純なワイルドカードマッチングに使用します。次のワイルドカードのみをサポートしています。
 
 | ワイルドカード | 説明 |
 | --- | --- |
@@ -298,7 +298,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 ### LIKE パターンでのワイルドカードのエスケープ\{#escaping-wildcards-in-a-like-pattern}
 
-`%`、`_`、または `\` をリテラルとして一致させるには、バックスラッシュ（`\`）でその文字をエスケープします：
+`%`、`_`、または `\` をリテラルとして一致させるには、バックスラッシュ（`\`）でその文字をエスケープします。
 
 - `name LIKE r"\%"` はリテラル値 `%` に一致します。
 - `name LIKE r"\_%"` はリテラル `_` で始まる値に一致します。
@@ -306,9 +306,9 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 `r"..."` または `r'...'` と記述する raw 文字列リテラルでは、Zilliz Cloud のフィルター式内でバックスラッシュがそのまま保持されます。バックスラッシュを含む `LIKE` および正規表現パターンには、これらの使用をお勧めします。raw 文字列を使用しない場合、通常の文字列リテラルはパターンが評価される前にエスケープシーケンスを処理するため、より多くのバックスラッシュが必要になることがあります。
 
-## 正規表現の使用 | PUBLIC\{#use-regex}
+## 正規表現の使用\{#use-regex}
 
-正規表現は、文字クラス、繰り返し、選択、アンカー、大文字と小文字を区別しないマッチングをサポートしています。`=~` または `!~` の右辺は文字列リテラルである必要があります：
+正規表現は、文字クラス、繰り返し、選択、アンカー、大文字と小文字を区別しないマッチングをサポートしています。`=~` または `!~` の右辺は文字列リテラルである必要があります。
 
 | 演算子 | 意味 | 例 |
 | --- | --- | --- |
@@ -317,7 +317,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 ### raw 文字列リテラルの使用\{#using-raw-string-literals}
 
-RE2 にバックスラッシュをそのまま渡し、通常のフィルター文字列での追加のエスケープを回避するには、raw 文字列リテラル（`r"..."` または `r'...'`）を使用します：
+RE2 にバックスラッシュをそのまま渡し、通常のフィルター文字列での追加のエスケープを回避するには、raw 文字列リテラル（`r"..."` または `r'...'`）を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -400,7 +400,7 @@ Zilliz Cloud のフィルター式で raw 文字列を使用しない場合、�
 
 ### 一般的な正規表現パターン\{#common-regex-patterns}
 
-次の例では、Zilliz Cloud のフィルター式で一般的な RE2 構文を使用しています。完全な正規表現構文については、[RE2 構文](https://github.com/google/re2/wiki/syntax)リファレンスを参照してください。
+次の例では、Zilliz Cloud のフィルター式で一般的な RE2 構文を使用しています。完全な正規表現構文については、[RE2 構文](https://github.com/google/re2/wiki/syntax) リファレンスを参照してください。
 
 | 要件 | パターン | フィルターの例 |
 | --- | --- | --- |
@@ -413,7 +413,7 @@ Zilliz Cloud のフィルター式で raw 文字列を使用しない場合、�
 | 大文字と小文字を区別せずに一致する | `(?i)error` | `filter = 'message =~ "(?i)error"'` |
 | 文字列全体に一致する | `^prod-[0-9]+$` | `filter = 'name =~ "^prod-[0-9]+$"'` |
 
-複数の単語のいずれかに一致させるには、`|` による選択を使用します：
+複数の単語のいずれかに一致させるには、`|` による選択を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -490,7 +490,7 @@ zilliz vector query --collection my_collection --filter 'message =~ "error|faile
 
 </Tabs>
 
-正規表現のメタ文字をリテラルとして一致させる場合は、正規表現パターン内でそれらをエスケープします。たとえば、リテラルのドット（正規表現では `\.`）に一致させるには、Python、Java、Go、または Node.js のソース文字列で `\\.` と記述します：
+正規表現のメタ文字をリテラルとして一致させる場合は、正規表現パターン内でそれらをエスケープします。たとえば、リテラルのドット（正規表現では `\.`）に一致させるには、Python、Java、Go、または Node.js のソース文字列で `\\.` と記述します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -577,7 +577,7 @@ Zilliz Cloud は、無効な正規表現パターンや、[RE2](https://github.c
 
 **部分文字列マッチング**
 
-Zilliz Cloud の正規表現マッチングでは、部分文字列のセマンティクスが使用されます。パターンはフィールド値全体に一致する必要はありません。たとえば、次のフィルターは `E1001` と `failed with E1001 after retry` の両方に一致します：
+Zilliz Cloud の正規表現マッチングでは、部分文字列のセマンティクスが使用されます。パターンはフィールド値全体に一致する必要はありません。たとえば、次のフィルターは `E1001` と `failed with E1001 after retry` の両方に一致します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -654,7 +654,7 @@ zilliz vector query --collection log_events --filter 'message =~ "E[0-9]{4}"' --
 
 </Tabs>
 
-フィールド値全体に一致させるには、`^` と `$` のアンカーを使用します：
+フィールド値全体に一致させるには、`^` と `$` のアンカーを使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -738,9 +738,9 @@ zilliz vector query --collection my_collection --filter 'code =~ "^E[0-9]{4}$"' 
 
 </Tabs>
 
-**Nullable な VARCHAR フィールド**
+**null 許容の VARCHAR フィールド**
 
-正規表現フィルターは null 値に一致しません。これは `=~` と `!~` の両方に当てはまります。正規表現パターンを除外しつつ null 値を保持する場合は、`OR field IS NULL` を明示的に追加します：
+正規表現フィルターは null 値に一致しません。これは `=~` と `!~` の両方に当てはまります。正規表現パターンを除外しつつ null 値を保持する場合は、`OR field IS NULL` を明示的に追加します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -819,7 +819,7 @@ zilliz vector query --collection log_events --filter 'message !~ "^DEBUG" OR mes
 
 **JSON パス**
 
-JSON パスでは、パスが存在しない場合、null の場合、または文字列以外の値に解決される場合、正規表現フィルターの動作が異なります：
+JSON パスでは、パスが存在しない場合、null の場合、または文字列以外の値に解決される場合、正規表現フィルターの動作が異なります。
 
 | フィルター | 欠落/null/non-string 値を含むか | 備考 |
 | --- | --- | --- |
@@ -832,6 +832,6 @@ JSON パスでは、パスが存在しない場合、null の場合、または�
 
 <Admonition type="info" icon="📘" title="Notes">
 
-クエリプランニングでは、ワイルドカードを含まない LIKE 式を等価比較に、または単純なアンカー付き正規表現を等価比較、前方一致、後方一致に簡略化できます。たとえば、`name =~ "^abc$"` は等価テストになり、等価検索のサポートに従います。元の式に記述された演算子だけでなく、この簡略化後の操作に対するインデックスのサポートを確認してください。
+クエリプランニングでは、ワイルドカードを含まない LIKE 式を等価比較に、または単純なアンカー付き正規表現を等価比較、前方一致、後方一致に簡略化できます。たとえば、`name =~ "^abc$"` は等価判定になり、等価検索のサポートに従います。元の式に記述された演算子だけでなく、この簡略化後の操作に対するインデックスのサポートを確認してください。
 
 </Admonition>

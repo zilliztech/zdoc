@@ -70,7 +70,7 @@ import TabItem from '@theme/TabItem';
 
 - このスキーマ変更ワークフローでは、Function を削除すると、Function、その生成ベクトルフィールド、および関連するインデックスが削除されます。Function の入力フィールドはコレクションスキーマに残ります。
 
-- 生成ベクトルフィールドを削除した結果、コレクションにベクトルフィールドが 1 つも残らなくなる場合、Function の削除は拒否されます。
+- 生成ベクトルフィールドを削除した結果、コレクションにベクトルフィールドが1つも残らなくなる場合、Function の削除は拒否されます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -474,7 +474,7 @@ curl --request POST \
 <a id="add-structarray-fields-milvus-300"></a>
 <a id="add-structarray-fields--milvus-300"></a>
 
-### StructArray フィールドの追加 | PUBLIC\{#add-structarray-fields}
+### StructArray フィールドの追加\{#add-structarray-fields}
 
 `add_collection_struct_field()` を使用して、Struct 要素の配列を受け入れる StructArray フィールドを追加します。StructArray フィールドを追加するには、次の手順に従います。
 
@@ -716,7 +716,7 @@ StructArray フィールドが追加されると、コレクションにすで�
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
-### 既存の StructArray フィールドへのサブフィールドの追加 | PUBLIC\{#add-a-sub-field-to-an-existing-structarray-field}
+### 既存の StructArray フィールドへのサブフィールドの追加\{#add-a-sub-field-to-an-existing-structarray-field}
 
 データがすでに格納されている StructArray フィールドにサブフィールドを追加するには、フィールド名としてサブフィールドのパスを指定して `add_collection_field()` を使用します。このワークフローは、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。サブフィールドを追加するには、次の手順に従います。
 
@@ -1116,11 +1116,11 @@ curl --request POST \
 <a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドの追加 | PUBLIC\{#add-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドの追加\{#add-a-function-and-its-generated-vector-field}
 
-Zilliz Cloud が既存のコレクションにすでに格納されているデータから新しいベクトルフィールドを生成する必要がある場合は、このワークフローを使用します。この操作では、関連する 3 つのスキーマ要素を追加します。
+Zilliz Cloud が既存のコレクションにすでに格納されているデータから新しいベクトルフィールドを生成する必要がある場合は、このワークフローを使用します。この操作では、関連する3つのスキーマ要素を追加します。
 
-- 1 つ以上の既存の入力フィールドから読み取る Function 定義。
+- 1つ以上の既存の入力フィールドから読み取る Function 定義。
 
 - Function の出力を格納する新しいベクトルフィールド。
 
@@ -1336,7 +1336,7 @@ await client.AddFunctionFieldAsync(new AddFunctionFieldReq
 
 </Tabs>
 
-`index_params` オブジェクトには、新しい Function 出力フィールドのインデックス定義を正確に 1 つ含める必要があります。Zilliz Cloud は、Function、その生成ベクトルフィールド、およびバインドされたインデックス定義を同じスキーマ変更で追加します。`add_function_field()` の後に `create_index()` を別途呼び出さないでください。
+`index_params` オブジェクトには、新しい Function 出力フィールドのインデックス定義を正確に1つ含める必要があります。Zilliz Cloud は、Function、その生成ベクトルフィールド、およびバインドされたインデックス定義を同じスキーマ変更で追加します。`add_function_field()` の後に `create_index()` を別途呼び出さないでください。
 
 概念的には、この操作は次の Function、生成出力フィールド、およびバインドされたインデックスの定義を追加します。
 
@@ -1371,7 +1371,7 @@ Zilliz Cloud は、近似重複検出用の MinHash Function とその生成バ�
 <a id="drop-user-defined-fields-milvus-30x"></a>
 <a id="drop-user-defined-fields--milvus-30x"></a>
 
-### ユーザー定義フィールドの削除 | PUBLIC\{#drop-user-defined-fields}
+### ユーザー定義フィールドの削除\{#drop-user-defined-fields}
 
 コレクションモデルの一部でなくなったユーザー定義のスカラー、ベクトル、または StructArray フィールドを削除するには、`drop_collection_field()` を使用します。
 
@@ -1672,7 +1672,7 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
-### StructArray のサブフィールドの削除 | PUBLIC\{#drop-a-structarray-sub-field}
+### StructArray のサブフィールドの削除\{#drop-a-structarray-sub-field}
 
 Milvus v3.0.x と互換性のある Dedicated クラスターでは、サブフィールドのパスを渡して `drop_collection_field()` を使用することで、StructArray フィールドから個々のサブフィールドを削除できます。この機能は、オンデマンドクラスターではまだ利用できません。Zilliz Cloud は、スキーマからサブフィールドをそのインデックスとともに削除します。そのデータは、[フィールドの削除後にストレージ容量が再利用されるのはいつですか？](#when-is-storage-space-reclaimed-after-dropping-a-field) で説明されているように再利用されます。
 
@@ -1754,7 +1754,7 @@ StructArray フィールドの最後のサブフィールド、コレクショ�
 <a id="drop-a-function-and-its-generated-vector-field-milvus-30x"></a>
 <a id="drop-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
-### Function とその生成ベクトルフィールドの削除 | PUBLIC\{#drop-a-function-and-its-generated-vector-field}
+### Function とその生成ベクトルフィールドの削除\{#drop-a-function-and-its-generated-vector-field}
 
 Function やその生成ベクトルフィールド（BM25 Function とその生成スパースベクトルフィールドなど）が不要になった場合は、この操作を使用します。
 
@@ -1885,7 +1885,7 @@ StructArray フィールドの場合、既存のエンティティは新しい S
 
 はい。コレクションにアナライザーが有効な `VARCHAR` フィールドがすでに存在する場合、語彙検索用の BM25 Function とその生成スパースベクトルフィールドを追加できます。このワークフローでは、Zilliz Cloud が Function、新しい `SPARSE_FLOAT_VECTOR` 出力フィールド、およびバインドされたインデックス定義を同じスキーマ変更で追加します。このスキーマ変更ワークフローでは、既存の `TEXT` フィールドを BM25 の入力として使用できません。`TEXT` 入力を使用するには、コレクションの作成時にフィールドと BM25 Function を定義してください。
 
-`add_function_field()` を呼び出すときは、新しい出力フィールド用に、`metric_type="BM25"` を指定した 1 つの `SPARSE_INVERTED_INDEX` インデックスを含む `index_params` オブジェクトを指定します。Zilliz Cloud は、同じスキーマ変更の一部としてインデックス定義を生成フィールドにバインドします。
+`add_function_field()` を呼び出すときは、新しい出力フィールド用に、`metric_type="BM25"` を指定した1つの `SPARSE_INVERTED_INDEX` インデックスを含む `index_params` オブジェクトを指定します。Zilliz Cloud は、同じスキーマ変更の一部としてインデックス定義を生成フィールドにバインドします。
 
 ### Function とその生成ベクトルフィールドを削除するにはどうすればよいですか？\{#how-do-i-drop-a-function-and-its-generated-vector-field}
 

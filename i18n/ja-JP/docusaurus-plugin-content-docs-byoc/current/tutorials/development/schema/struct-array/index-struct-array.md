@@ -1,12 +1,12 @@
 ---
 title: "StructArray フィールドのインデックス | BYOC"
 slug: /index-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "ベクトル検索を実行する前、またはスカラーフィルタリングを高速化する前に、StructArray サブフィールドにインデックスを作成します。StructArray フィールドのインデックス対象は、chunks[emb_list_vector]、chunks[emb]、chunks[section] などのサブフィールドパスです。 | BYOC"
+description: "ベクトル検索を実行する前、またはスカラーフィルタリングを高速化する前に、StructArray サブフィールドにインデックスを作成します。StructArray フィールドでは、インデックスの対象はサブフィールドパス（chunks[emb_list_vector]、chunks[emb]、chunks[section] など）です。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-index-struct-array
@@ -22,27 +22,27 @@ import TabItem from '@theme/TabItem';
 
 # StructArray フィールドのインデックス
 
-ベクトル検索を実行する前、またはスカラーフィルタリングを高速化する前に、StructArray サブフィールドにインデックスを作成します。StructArray フィールドでは、インデックスの対象となるのは `chunks[emb_list_vector]`、`chunks[emb]`、`chunks[section]` などのサブフィールドパスです。
+ベクトル検索を実行する前、またはスカラーフィルタリングを高速化する前に、StructArray サブフィールドにインデックスを作成します。StructArray フィールドの場合、インデックスの対象は `chunks[emb_list_vector]`、`chunks[emb]`、`chunks[section]` などのサブフィールドパスです。
 
 このページでは、[StructArray フィールドを作成する](./create-struct-array) の `tech_articles` コレクションを使用します。`chunks` StructArray フィールドには、フィルタリング用のスカラーサブフィールドと検索用のベクトルサブフィールドが含まれています。
 
 ## 事前準備\{#before-you-begin}
 
-コレクションスキーマに `chunks` StructArray フィールドがすでに含まれていることを確認してください。選択した言語（Go の場合は `cli` と `ctx`、その他の SDK の場合は `client`）で、[StructArray フィールドを作成する](./create-struct-array) の初期化済みクライアントを再利用します。データを挿入する前にインデックスを作成できます。ベクトルフィールドとベクトルサブフィールドを追加する前に、合計制限について [StructArray Limits](./struct-array-limits) を確認してください。
+コレクションスキーマに `chunks` StructArray フィールドがすでに含まれていることを確認してください。選択した言語用に、[StructArray フィールドを作成する](./create-struct-array) で初期化したクライアントを再利用します（Go では `cli` と `ctx`、その他の SDK では `client`）。データを挿入する前にインデックスを作成できます。ベクトルフィールドとベクトルサブフィールドを追加する前に、それらの合計上限については [StructArray の制限](./struct-array-limits) を確認してください。
 
-`chunks[emb]` などの完全なサブフィールドパスを指定します。サブフィールド名のみやドット記法は、有効なインデックス対象ではありません。
+`chunks[emb]` など、完全なサブフィールドパスを指定します。サブフィールド名のみやドット記法は、インデックスの対象として無効です。
 
 | サブフィールドパス | 型 | インデックスの目的 |
 | --- | --- | --- |
 | `chunks[emb_list_vector]` | `FLOAT_VECTOR` | `MAX_SIM*` メトリクスを使用した EmbeddingList 検索 |
 | `chunks[emb]` | `FLOAT_VECTOR` | 通常のベクトルメトリクスを使用した要素レベルの検索 |
 | `chunks[section]` | `VARCHAR` | カテゴリフィルタリング |
-| `chunks[quality_score]` | `FLOAT` | 数値フィルタリングと範囲述語 |
+| `chunks[quality_score]` | `FLOAT` | 数値フィルタリングと範囲形式の述語 |
 | `chunks[has_code]` | `BOOL` | ブールフィルタリング |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ベクトルフィールドまたはベクトルサブフィールドは、1 つのインデックスのみ受け入れます。EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、2 つの個別のベクトルサブフィールドを作成し、それぞれにインデックスを作成してください。このページでは、`chunks[emb_list_vector]` は EmbeddingList 検索用に、`chunks[emb]` は要素レベルの検索用にインデックスが作成されています。
+ベクトルフィールドまたはベクトルサブフィールドには、1つのインデックスしか作成できません。EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、2つの個別のベクトルサブフィールドを作成し、それぞれに個別のインデックスを作成します。このページでは、`chunks[emb_list_vector]` に EmbeddingList 検索用のインデックス、`chunks[emb]` に要素レベルの検索用のインデックスを作成します。
 
 </Admonition>
 
@@ -58,14 +58,14 @@ import TabItem from '@theme/TabItem';
 | EmbeddingList 検索 | `chunks[emb_list_vector]` | `MAX_SIM*` メトリクスファミリー |
 | 要素レベルのベクトル検索 | `chunks[emb]` | `COSINE`、`IP`、`L2` などの通常のベクトルメトリクスファミリー |
 
-EmbeddingList 検索では、StructArray ベクトルサブフィールド内のベクトルを埋め込みリストとして扱い、エンティティレベルの結果を返します。要素レベルの検索では、各 Struct 要素を個別に検索し、一致した要素のオフセットを返すことができます。
+EmbeddingList 検索では、StructArray ベクトルサブフィールド内のベクトルを埋め込みリストとして扱い、エンティティレベルの結果を返します。要素レベルの検索では各 Struct 要素を個別に検索し、一致した要素のオフセットを返すことができます。
 
-## 要素レベルの null を許容するベクトルサブフィールドと追加されたベクトルサブフィールドにインデックスを作成する\{#index-element-nullable-and-added-vector-subfields}
+## 要素レベルで null を許容するベクトルサブフィールドと追加されたベクトルサブフィールドのインデックス\{#index-element-nullable-and-added-vector-subfields}
 
-ベクトルサブフィールドは、要素レベルの null（`nullable=True`）を指定して作成できます。また、既存の StructArray フィールドにベクトルサブフィールドを追加することもできます。どちらの場合も、サブフィールドのインデックス作成方法は次のように変わります。
+ベクトルサブフィールドは、要素レベルの null（`nullable=True`）を許容する形で作成できます。また、既存の StructArray フィールドにベクトルサブフィールドを追加することもできます。どちらの場合も、サブフィールドへのインデックス作成方法が変わります。
 
 
-- 要素レベルの null を許容するベクトルサブフィールドは、要素レベルの検索のみをサポートします。`COSINE`、`IP`、`L2` などの通常のベクトルメトリクスでインデックスを作成してください。このサブフィールドでは `MAX_SIM*` メトリクスと EmbeddingList インデックスが拒否され、`AUTOINDEX` もこのサブフィールドに `MAX_SIM*` メトリクスを選択しません。インデックスの構築時および検索時には、null ベクトルがスキップされます。
+- 要素レベルで null を許容するベクトルサブフィールドは、要素レベルの検索のみをサポートします。`COSINE`、`IP`、`L2` などの通常のベクトルメトリクスを使用してインデックスを作成します。このサブフィールドでは、`MAX_SIM*` メトリクスと EmbeddingList インデックスは拒否され、`AUTOINDEX` は `MAX_SIM*` メトリクスを選択しません。null ベクトルは、インデックスの構築時および検索時にスキップされます。
 
 <a id="applicable-metric-types"></a>
 <a id="Applicable-metric-types"></a>
@@ -76,27 +76,27 @@ EmbeddingList 検索では、StructArray ベクトルサブフィールド内の
 
 ### EmbeddingList 検索\{#embeddinglist-search}
 
-EmbeddingList 検索では `MAX_SIM*` メトリクスを使用します。`MAX_SIM` は `MAX_SIM_COSINE` のエイリアスです。
+EmbeddingList 検索では `MAX_SIM*` メトリクスを使用します。`MAX_SIM` は `MAX_SIM_COSINE` の別名です。
 
-| ベクトルサブフィールドのデータ型 | インデックスタイプ | メトリクスタイプ |
+| ベクトルサブフィールドのデータ型 | インデックスの種類 | メトリクスの種類 |
 | --- | --- | --- |
 | `FLOAT_VECTOR`, `FLOAT16_VECTOR`, `BFLOAT16_VECTOR`, `INT8_VECTOR` | `AUTOINDEX` | `MAX_SIM`, `MAX_SIM_COSINE`, `MAX_SIM_IP`, `MAX_SIM_L2` |
 | `BINARY_VECTOR` | `AUTOINDEX` | `MAX_SIM_HAMMING`, `MAX_SIM_JACCARD` |
 
 ### 要素レベルの検索\{#element-level-search}
 
-要素レベルの検索では通常のベクトルメトリクスを使用します。
+要素レベルの検索では、通常のベクトルメトリクスを使用します。
 
-| ベクトルサブフィールドのデータ型 | インデックスタイプ | メトリクスタイプ |
+| ベクトルサブフィールドのデータ型 | インデックスの種類 | メトリクスの種類 |
 | --- | --- | --- |
 | `FLOAT_VECTOR`, `FLOAT16_VECTOR`, `BFLOAT16_VECTOR`, `INT8_VECTOR` | `AUTOINDEX` | `L2`, `IP`, `COSINE` |
 | `BINARY_VECTOR` | `AUTOINDEX` | `HAMMING`, `JACCARD` |
 
-バージョン固有のサポート状況とその他の制限については、[StructArray Limits](./struct-array-limits) を参照してください。
+バージョン固有のサポート状況およびその他の制限については、[StructArray の制限](./struct-array-limits) を参照してください。
 
 ## ベクトルインデックスを作成する\{#create-vector-indexes}
 
-選択したメトリクスファミリーを使用して、ベクトルサブフィールドごとに 1 つのインデックスを作成します。
+選択したメトリクスファミリーを使用して、各ベクトルサブフィールドに1つのインデックスを作成します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -299,11 +299,11 @@ curl --request POST \
 
 ## スカラーインデックスを作成する\{#create-scalar-indexes}
 
-StructArray のスカラーサブフィールドをフィルタで使用する場合は、それらのサブフィールドにスカラーインデックスを作成します。同じ `structArray[subfield]` パス構文を使用します。StructArray フィールド全体ではなく、各サブフィールドに個別にインデックスを作成します。
+StructArray のスカラーサブフィールドをフィルターで使用する場合は、それらのサブフィールドにスカラーインデックスを作成します。同じ `structArray[subfield]` パス構文を使用します。StructArray フィールド全体ではなく、各サブフィールドに個別にインデックスを作成します。
 
-Subfield indexes use array representations, but their compatibility can differ from ordinary ARRAY fields. In particular, a Boolean StructArray subfield supports `INVERTED` and `BITMAP`, but not explicit `STL_SORT`. For other non-vector subfield choices, see [スカラー Index](./scalar-index-overview#supported-field-types); use this page's subfield-specific rules when they differ.
+サブフィールドのインデックスは配列表現を使用しますが、その互換性は通常の ARRAY フィールドとは異なる場合があります。特に、Boolean 型の StructArray サブフィールドは `INVERTED` と `BITMAP` をサポートしますが、明示的な `STL_SORT` はサポートしません。その他の非ベクトルサブフィールドの選択肢については、[スカラーインデックス](./scalar-index-overview#supported-field-types) を参照してください。異なる場合は、このページのサブフィールド固有のルールに従ってください。
 
-要素レベルの null を許容するサブフィールドやスカラー `ARRAY` サブフィールドでは、スカラーインデックスはサポートされません。これらのサブフィールドに対するフィルタは、インデックスなしで実行されます。
+要素レベルで null を許容するサブフィールドやスカラーの `ARRAY` サブフィールドでは、スカラーインデックスはサポートされていません。これらのサブフィールドに対するフィルターは、インデックスなしで実行されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -528,11 +528,11 @@ curl --request POST \
 
 </Tabs>
 
-スカラーインデックスは任意です。`section`、`quality_score`、`page`、`has_code` などのサブフィールドで頻繁にフィルタリングする場合に使用します。例としては、`element_filter(chunks, $[quality_score] > 0.9)` や `MATCH_ANY(chunks, $[section] == "index")` があります。
+スカラーインデックスは省略可能です。`section`、`quality_score`、`page`、`has_code` などのサブフィールドに対する頻繁なフィルターに使用します。例として、`element_filter(chunks, $[quality_score] > 0.9)` や `MATCH_ANY(chunks, $[section] == "index")` があります。
 
 ## インデックスを確認する\{#verify-indexes}
 
-インデックスを作成した後、コレクションの詳細を取得するか、インデックスを一覧表示して、想定したサブフィールドパスにインデックスが作成されていることを確認します。
+インデックスを作成した後、コレクションの情報を取得するか、インデックスを一覧表示して、想定するサブフィールドパスにインデックスが作成されていることを確認します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -656,7 +656,7 @@ curl --request POST \
 
 </Tabs>
 
-上記のベクトルインデックスとスカラーインデックスの両方を作成した後、一覧レスポンスには次の名前が任意の順序で含まれている必要があります。形式は SDK によって異なります。
+上記のベクトルインデックスとスカラーインデックスの両方を作成した後、一覧レスポンスには次の名前が任意の順序で含まれている必要があります。書式は SDK によって異なります。
 
 ```plaintext
 chunks_emb_list_max_sim
@@ -667,7 +667,7 @@ chunks_quality_score_sort
 chunks_page_sort
 ```
 
-上記で作成した `chunks_emb_cosine` インデックスの詳細を取得して、対象フィールドと設定を確認します。レスポンスの構造と出力表現は SDK によって異なります。
+上記で作成した `chunks_emb_cosine` インデックスの情報を取得し、対象フィールドと設定を確認します。レスポンスの構造と出力形式は SDK によって異なります。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -802,10 +802,10 @@ curl --request POST \
 
 </Tabs>
 
-describe レスポンスに `chunks[emb]` と想定した設定が示され、エラーが報告されていないことを確認します。
+describe レスポンスが `chunks[emb]` と想定する設定を特定し、エラーが報告されていないことを確認します。
 
 <details>
-<summary><strong>例：追加したベクトルサブフィールドにインデックスを作成する</strong></summary>
+<summary><strong>例：追加されたベクトルサブフィールドにインデックスを作成する</strong></summary>
 
 ```python
 index_params = client.prepare_index_params()
@@ -836,8 +836,8 @@ client.create_index(
 
 ## 次のステップ\{#next-steps}
 
-1. エンティティレベルの EmbeddingList 検索または要素レベルのベクトル検索を実行するには、[StructArray を使用した基本的なベクトル検索](./search-with-struct-array) を参照してください。
+1. エンティティレベルの EmbeddingList 検索または要素レベルのベクトル検索を実行するには、[StructArray での基本的なベクトル検索](./search-with-struct-array) を参照してください。
 
-2. 検索中に StructArray のスカラーサブフィールドをフィルタリングするには、[StructArray を使用したフィルタ検索](./filtered-search-with-struct-arrays) を参照してください。
+2. 検索時に StructArray のスカラーサブフィールドをフィルターするには、[StructArray を使用したフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
 
-3. インデックスとメトリクスの制限を確認するには、[StructArray Limits](./struct-array-limits) を参照してください。
+3. インデックスとメトリクスの制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。
