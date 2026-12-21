@@ -785,11 +785,12 @@ test('both lanes place the adjudication template before any truncatable appendix
     assert.ok(manual.includes('git add -- "shared-docs/$GROUP/cloud-proposals-adjudication.json"'), 'the snapshot must be added in both modes')
     const cloud = fs.readFileSync(path.join(__dirname, '../../.github/workflows/shared-docs-cloud-pages-refresh.yml'), 'utf8')
     assert.ok(cloud.includes('--pr-head'), 'the cloud-pages snapshot must bind to the head it is written on top of')
-    // The snapshot's `staged` flag is derived from the real flag at the only call site, and the
-    // cloud-pages lane writes new-page bytes too, so the call site covers both counters.
+    // The snapshot's `staged` flag is derived from the effective stage mode at the only call
+    // site, and the cloud-pages lane writes new-page bytes too, so the call site covers both
+    // counters.
     const cloudStage = fs.readFileSync(path.join(__dirname, 'shared-docs-cloud-pages-stage.js'), 'utf8')
-    assert.ok(cloudStage.includes('if (stage && selection.staged.length + selection.newPages.length > 0)'))
-    assert.ok(cloudStage.includes('staged: stage'))
+    assert.ok(cloudStage.includes('if (effectiveStage && selection.staged.length + selection.newPages.length > 0)'))
+    assert.ok(cloudStage.includes('staged: effectiveStage'))
     const manualStage = fs.readFileSync(path.join(__dirname, 'shared-docs-manual-stage-cloud-patches.js'), 'utf8')
     assert.ok(manualStage.includes('if ((stage || candidate) && accepted.length > 0)'))
     assert.ok(manualStage.includes('staged,'))

@@ -245,17 +245,20 @@ dispatched explicitly because a bot-authored PR does not trigger them. See
 [runbook/shared-docs-cloud-discovery.md](../../../../runbook/shared-docs-cloud-discovery.md).
 
 **Layer 1 — required: a manual group.** Create `shared-docs/<sdk>/manual.yaml` as
-described in [Manual layout](#manual-layout-whole-manual-groups) and register the
-manual as an active shared source in
-`packages/docs-tooling/src/manuals/registry.ts`. That is the whole onboarding:
-`shared-docs-manual-update.yml` discovers every registered manual group
-automatically (multi-group schedule, single-group `workflow_dispatch`) and the
-shared-page cloud-content proposal stage runs for its changed pages. No lane
-file, script, or workflow change is needed.
+described in [Manual layout](#manual-layout-whole-manual-groups), add the group's
+declarative `shared-docs/<sdk>/lane.yaml` (schema, capabilities/markers/lexicon
+exclusions, D2 `upstream_contribution`, decision store/policy and staging/delivery
+settings; validated fail-closed by `packages/docs-tooling/src/reference/common/upstream/lane-config.js`)
+and register the manual as an active shared source in
+`packages/docs-tooling/src/manuals/registry.ts`. `shared-docs-manual-update.yml`
+discovers every registered manual group automatically (multi-group schedule,
+single-group `workflow_dispatch`) and the shared-page cloud-content proposal stage
+runs for its changed pages. No script or workflow change is needed.
 
 **Layer 2 — optional, only when the SDK publishes `cloud_pages`.** A cloud-only
 page has no upstream prose to diff, so its truth lives in the SDK source
-repository. Add two files next to `manual.yaml`:
+repository. Add two files next to `manual.yaml` (the group's `lane.yaml` declares
+`source.sdk_source` pointing at them):
 
 - `shared-docs/<sdk>/cloud-source.yaml` (author-owned): one or more watchers,
   each declaring a `repository` (`owner/repo`), a `track` (branch name),
@@ -327,6 +330,16 @@ nothing opens no PR, pushes nothing, and changes no lock. Dispatch `mode`
 defaults to `apply`; `report` classifies without writing any group file or
 opening a PR, and `stage` writes the staged tree+lock into the run artifact
 without delivery.
+
+**Decision store (decision D4).** `lane.yaml` names the group's canonical
+append-only `shared-docs/<group>/decisions.jsonl` and its read-only legacy readers
+(`ledger.json`, `cloud-proposals-adjudication.json`, `cloud-pages-adjudication.json`).
+The L1/L2 stages dual-read canonical plus legacy records, never write legacy files, and
+accept only final decision results in the canonical store. A group with existing legacy
+data migrates once with `node scripts/docs-workflow/migrate-decisions.js --shared-docs
+shared-docs/<group>` (dry-run by default; `--write` writes only `decisions.jsonl`); the
+legacy files remain frozen as audit inputs. Groups with no legacy data keep no empty
+store unless `--create-empty` is passed.
 
 **Private source repositories (decision D9).** Today's sources
 (`milvus-io/web-content`, `milvus-io/milvus-sdk-node`) are public and every
@@ -1116,3 +1129,5 @@ candidate branch. The block and its template are rendered from the snapshot, pre
   `shared-docs/<group>/cloud-pages-adjudication.json` (cloud-pages lane) hold both the current
   snapshot and the append-only decision ledger, so the two lanes can hold PRs for one group
   without conflicting. The lane re-run replaces the snapshot fields and preserves `decisions`.
+  Final decisions are also dual-read from the canonical `shared-docs/<group>/decisions.jsonl`
+  store described above; the legacy files become read-only inputs once migrated.
