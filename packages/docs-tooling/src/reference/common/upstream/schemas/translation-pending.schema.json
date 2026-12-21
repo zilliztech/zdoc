@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/translation-pending.schema.json",
+  "title": "Shared translation pending report (translation-pending.json)",
+  "description": "Exact list of missing or changed zh-CN keys for a cloud-only generated-reference lane. `report` mode may emit this pending list; `stage`/`apply`/`publish` must fail closed when complete is false. Legacy English seeds and unreviewed pending entries never count as satisfied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "lane", "locale", "scope", "complete", "counts", "pending", "provenance"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "lane": { "enum": ["rest", "cli", "terraform", "cloud-sdk"] },
+    "locale": { "const": "zh-CN" },
+    "scope": { "type": "string", "minLength": 1 },
+    "complete": { "type": "boolean" },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "pending", "missing", "changed", "seed", "complete"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "pending": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "changed": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "complete": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "pending": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "reason"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "reason": { "enum": ["missing", "changed", "seed-unreviewed", "pending-unreviewed"] },
+          "sourceHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "previousProvenance": { "enum": ["reviewed", "translated", "seed", "pending"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accepted", "existing"],
+      "properties": {
+        "accepted": {
+          "type": "array",
+          "items": { "enum": ["reviewed", "translated"] },
+          "minItems": 1
+        },
+        "existing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewed", "translated", "seed", "pending"],
+          "properties": {
+            "reviewed": { "type": "integer", "minimum": 0 },
+            "translated": { "type": "integer", "minimum": 0 },
+            "seed": { "type": "integer", "minimum": 0 },
+            "pending": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

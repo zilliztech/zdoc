@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/agent-decision-store.schema.json",
+  "title": "Long-term repository decision result (decisions.store JSONL line)",
+  "description": "D3 separation: the repository decisions.store records only the canonical long-term decision result (proposal/candidate id, input hash, actor, final outcome, scope, reason/evidence). Raw model transcripts, proposals, candidates, call events and replay recordings stay in short-term run artifacts and are never stored here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "lane",
+    "scope",
+    "stage",
+    "proposalId",
+    "candidateId",
+    "inputHash",
+    "actor",
+    "outcome",
+    "decidedAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "lane": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "proposalId": { "type": "string", "minLength": 1 },
+    "candidateId": { "type": "string", "minLength": 1 },
+    "inputHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "enum": ["human", "agent", "policy", "system"] },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "outcome": { "enum": ["accepted", "rejected", "deferred", "needs_human", "applied"] },
+    "reason": { "type": "string" },
+    "decidedAt": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "appliedAt": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["source"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "ref": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}
