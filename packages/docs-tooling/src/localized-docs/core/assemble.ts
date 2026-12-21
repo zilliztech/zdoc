@@ -668,6 +668,15 @@ export async function assembleLocalizedPage(
   const shell = validateSourceShell(input.sourceMd, context)
   if ('errors' in shell) return shell
 
+  // Localized source consumes already projected English artifacts. Until its
+  // own dual compilation is implemented, never let a raw gate reach MDX.
+  const featureTag = /<\/?(?:Feature|Current|Next)(?![\w.:-])/
+  if (featureTag.test(shell.bodyText) && featureTag.test(maskCodeAndComments(shell.bodyText))) {
+    return { errors: [localizedError(
+      'SOURCE_SHELL_FORBIDDEN', 'Feature gates are unsupported in localized source.md. Use the existing localized channel workflow.', context,
+    )] }
+  }
+
   const mergedVars = mergeVariables(input.groupVariables, input.pageConfig.variables, context)
   if ('errors' in mergedVars) return mergedVars
 

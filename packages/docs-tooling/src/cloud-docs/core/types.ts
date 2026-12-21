@@ -1,3 +1,4 @@
+import type { FeatureCatalog } from '../../features/schema.ts'
 import { createHash } from 'node:crypto'
 import type {
   Channel,
@@ -140,6 +141,7 @@ export interface CloudPageReceipt {
   channel: CloudReleaseChannel
   source_sha256: string
   shared_config_sha256: string
+  active_features?: { current: string[]; next: string[] }
   outputs: CloudPageReceiptOutput[]
   legacy_feishu_doc_token?: string
 }
@@ -174,6 +176,7 @@ export interface CloudCompiledPage {
 }
 
 export interface CompileCloudPageInput {
+  features?: FeatureCatalog
   pageId: string
   pageYamlText: string
   sourceMdText: string

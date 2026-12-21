@@ -2094,3 +2094,48 @@ test('[WP4a-11] Activate a minimal translation and revert a Chinese original to 
   assert.ok(fs.existsSync(path.join(fx.devRoot, receipt.outputs[0].path)))
   assert.equal(fs.existsSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/get-started/cloud-guide.md')), false)
 })
+
+test('Guides feature release replays a manifest-only promotion without exposing another preview', { timeout }, async t => {
+  const { fx } = await cloneConvergedFixture(t)
+  const { projectCurrentNext } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/core/project-channel.ts'))
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\n'
+  const publish = async (files, runId) => {
+    const masterSha = commitMasterChange(fx, files, 'docs: update feature state')
+    const result = await publishPureGitGuides({
+      repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev',
+      masterSha, milvusRepo: fx.upstream.workDir, runnerTemp: fx.runnerTemp,
+      runId, environment: cleanLarkEnv(), dependencies: offlineDeps(),
+    })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    syncDevCheckout(fx)
+    return result
+  }
+  const check = promoted => {
+    const readPage = page => fs.readFileSync(path.join(fx.devRoot, 'content/en/guides/tutorials/get-started', page + '.md'), 'utf8')
+    const content = readPage('cloud-guide')
+    assert.doesNotMatch(content, /<Feature/)
+    const { currentMarkdown, nextMarkdown } = projectCurrentNext(content)
+    assert.match(currentMarkdown, /Public correction/)
+    assert.equal(currentMarkdown.includes('Account instructions'), promoted)
+    assert.doesNotMatch(currentMarkdown, /Backup preview/)
+    assert.match(nextMarkdown, /Account instructions/)
+    assert.match(nextMarkdown, /Backup preview/)
+    assert.equal(/^channel:\s*['"]?next/m.test(readPage('second-cloud')), !promoted)
+  }
+  await publish({
+    [declaration]: pending,
+    'releases/features/backup.yaml': 'id: backup\nstage: next\nsummary: Backups\n',
+    'cloud-docs/guides/pages/cloud-guide/source.md': [
+      '# Cloud Guide', 'Public correction.',
+      '<Feature id="account">Account instructions.</Feature>',
+      '<Feature id="backup">Backup preview.</Feature>',
+    ].join('\n\n'),
+    'toc/en/guides/get-started.yaml': 'pages: [shared-intro, cloud-guide, {page: second-cloud, feature: account}]\n',
+  }, '4801')
+  check(false)
+  const promoted = await publish({ [declaration]: pending.replace('stage: next', 'stage: current') }, '4802')
+  assert.equal(promoted.plan.en.tocChanged, true)
+  assert.equal(promoted.plan.zh.tocChanged, true)
+  check(true)
+})

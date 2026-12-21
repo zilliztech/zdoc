@@ -647,8 +647,15 @@ test('the sync candidate rehearsal blocks merges on the exact composition the sy
   assert.equal(job.match(/git fetch /g)?.length, 1);
   assert.match(job, /MASTER_SHA: \$\{\{ steps\.preview\.outputs\.master_sha \}\}/);
   assert.match(job, /if: failure\(\) && steps\.candidate\.outcome == 'failure'/);
-  assert.match(job, /DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: packages\/docs-tooling\/providers\/aliyun-oss-validator\.mjs/);
-  assert.match(job, /IMAGE_BED_URL: \$\{\{ vars\.ZH_CN_IMAGE_BED_URL \}\}/);
+  // Both runs must validate against the same origin. Only forks can fall
+  // back to the public image host when Actions withholds repository variables.
+  const rehearsal = yaml.load(workflow).jobs.sync_candidate_rehearsal;
+  assert.equal(rehearsal.env.DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER, 'packages/docs-tooling/providers/aliyun-oss-validator.mjs');
+  assert.equal(rehearsal.env.IMAGE_BED_URL, "${{ vars.ZH_CN_IMAGE_BED_URL || (github.event.pull_request.head.repo.fork == true && 'https://zdoc-images.oss-cn-hangzhou.aliyuncs.com') || '' }}");
+  for (const step of rehearsal.steps) {
+    assert.equal(step.env?.IMAGE_BED_URL, undefined);
+    assert.equal(step.env?.DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER, undefined);
+  }
 
   assert.match(job, /git worktree add --detach "\$worktree" "\$MASTER_SHA"/);
   assert.match(job, /if node "\$worktree\/scripts\/docs-workflow\/rehearse-sync-candidate\.js"/);

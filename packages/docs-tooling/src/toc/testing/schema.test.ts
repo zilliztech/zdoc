@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
+import { parseFeatureCatalog } from '../../features/schema.ts'
 import { classifyTocLink, parseTocIndexYaml, parseTocSectionYaml } from '../core/schema.ts'
 
 describe('toc schema parsing', () => {
@@ -237,7 +238,7 @@ pages:
     expect('key' in parsed.section.pages[7]).toBe(false)
   })
 
-  it('rejects type boilerplate, status: draft, beta, and Phase 4 reserved feature/retired_by fields', () => {
+  it('rejects type boilerplate, status: draft, and beta', () => {
     const withType = parseTocSectionYaml('a.yaml', 'pages:\n  - { type: canonical, page: foo }\n')
     expect('errors' in withType).toBe(true)
     if ('errors' in withType) {
@@ -255,15 +256,32 @@ pages:
     if ('errors' in withBeta) {
       expect(withBeta.errors.some(e => e.message.includes('Field "beta" is forbidden'))).toBe(true)
     }
+  })
 
-    const withPhase4 = parseTocSectionYaml(
-      'a.yaml',
-      'pages:\n  - { page: foo, feature: feat-x }\n  - { page: bar, retired_by: feat-y }\n',
-    )
-    expect('errors' in withPhase4).toBe(true)
-    if ('errors' in withPhase4) {
-      expect(withPhase4.errors.some(e => e.message.includes('"feature"') && e.message.includes('Phase 4'))).toBe(true)
-      expect(withPhase4.errors.some(e => e.message.includes('"retired_by"') && e.message.includes('Phase 4'))).toBe(true)
+  it('resolves nested page bindings for the selected site and validates exclusivity and IDs', () => {
+    const catalog = parseFeatureCatalog(new Map([
+      ['releases/features/launch.yaml', 'id: launch\nstage: next\nsummary: Launch\nsites: [zh-CN]'],
+    ]))
+    const yaml = 'pages: [{ group: Start, pages: [{ page: new, feature: launch }, { page: old, retired_by: launch }] }]'
+    expect(parseTocSectionYaml('a.yaml', yaml, { site: 'zh-CN' }, catalog)).toMatchObject({
+      section: { pages: [{ pages: [{ channel: 'next' }, { channel: 'retire-in-next' }] }] },
+    })
+    for (const [fields, code] of [
+      ['feature: launch, channel: current', 'TOC_CHANNEL_AMBIGUOUS'],
+      ['retired_by: launch, channel: next', 'TOC_CHANNEL_AMBIGUOUS'],
+      ['feature: launch, retired_by: launch', 'TOC_CHANNEL_AMBIGUOUS'],
+      ['feature: launch, nav_only: true', 'TOC_CHANNEL_AMBIGUOUS'],
+      ['retired_by: ../bad', 'TOC_SCHEMA_INVALID'],
+      ['feature: [launch]', 'TOC_SCHEMA_INVALID'],
+      ['feature: absent', 'FEATURE_UNKNOWN_ID'],
+    ]) {
+      const result = parseTocSectionYaml('a.yaml', `pages:\n  - { page: foo, ${fields} }`, { site: 'zh-CN' }, catalog)
+      expect(result, fields).toMatchObject({ errors: [{ code, file: 'a.yaml', line: 2 }] })
+    }
+    for (const features of [undefined, catalog]) {
+      expect(parseTocSectionYaml('a.yaml', yaml, { site: 'en' }, features)).toMatchObject({
+        errors: [{ code: 'FEATURE_UNKNOWN_ID' }, { code: 'FEATURE_UNKNOWN_ID' }],
+      })
     }
   })
 

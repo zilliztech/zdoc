@@ -122,6 +122,8 @@ export interface TocPageNode {
   targets?: readonly TocTarget[]
   status?: 'hidden'
   channel?: TocChannel
+  feature?: string
+  retired_by?: string
   key?: string
   nav_only?: boolean
   line?: number

@@ -71,9 +71,34 @@ function stripBlockquoteMarkers(line: string, maxDepth?: number): { bqDepth: num
   return { bqDepth: depth, rest: line.slice(cursor) }
 }
 
+// Unmatched indented markers cannot hide later prose. Track possible closers
+// in one reverse pass, bounded by the blockquote that contains the opener.
+function pairedFenceLines(lines: string[]): Set<number> {
+  const paired = new Set<number>()
+  const closers: Array<{ ticks: Set<number>; tildes: Set<number> }> = []
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const { bqDepth, rest } = stripBlockquoteMarkers(lines[i])
+    closers.length = bqDepth + 1
+    const lengths = closers[bqDepth] ??= { ticks: new Set<number>(), tildes: new Set<number>() }
+    const fence = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(rest)
+    if (!fence) continue
+    const key = fence[1][0] === '`' ? 'ticks' : 'tildes'
+    if (lengths[key].has(fence[1].length)) paired.add(i)
+    // An independent example owns its closer. Shorter markers inside a
+    // longer fence remain literal. Work is bounded by the marker bytes.
+    const closing = !fence[2].trim()
+    if (!closing && !/^ {0,3}\S/.test(rest)) continue
+    for (let size = 3; size <= fence[1].length; size++) {
+      if (closing) lengths[key].add(size)
+      else lengths[key].delete(size)
+    }
+  }
+  return paired
+}
+
 /**
  * Pure zero-dependency check for whether a Markdown source body contains either
- * block-level `<NextChannel>` tags (outside inline code, code fences, and HTML/JSX
+ * block-level `<NextChannel>` or `<Feature>` tags (outside inline code, code fences, and HTML/JSX
  * comments) or fenced-code channel directives (`# next-channel-*`, `// current-channel-*`, etc.).
  * Keeps `validateToc` and `control-plane-blobs` free of external `markdown-it` imports
  * for isolated esbuild contract bundles while enforcing `RETIRE_IN_NEXT_WITH_NEXT_CHANNEL`.
@@ -81,14 +106,22 @@ function stripBlockquoteMarkers(line: string, maxDepth?: number): { bqDepth: num
 export function hasInlineChannelDirectivesLite(markdown: string): boolean {
   const normalized = markdown.replace(/^\uFEFF/, '').replace(/\r\n|\r/g, '\n')
   const lines = normalized.split('\n')
-  let activeFence: { char: '`' | '~'; length: number; bqDepth: number } | null = null
+  let activeFence: { char: '`' | '~'; length: number; bqDepth: number; listIndent: number } | null = null
   let inHtmlComment = false
   let inJsxComment = false
 
-  for (const rawLine of lines) {
+  let paired: Set<number> | undefined
+  let blockStart = true
+  let listIndent = 0
+  let containerDepth = 0
+  let previousDepth = 0
+  for (const [line, rawLine] of lines.entries()) {
     if (activeFence !== null) {
       const stripped = stripBlockquoteMarkers(rawLine, activeFence.bqDepth)
-      if (stripped.bqDepth < activeFence.bqDepth) {
+      // An unclosed fence inside a list ends when prose leaves the item.
+      const outdented = activeFence.listIndent > 0 && stripped.rest.trim() &&
+        /^[ \t]*/.exec(stripped.rest)![0].replace(/\t/g, '    ').length < activeFence.listIndent
+      if (stripped.bqDepth < activeFence.bqDepth || outdented) {
         activeFence = null
       } else {
         const closeMatch = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(stripped.rest)
@@ -98,6 +131,7 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
           closeMatch[1].length >= activeFence.length
         ) {
           activeFence = null
+          blockStart = true
           continue
         }
         if (CHANNEL_DIRECTIVE_PATTERNS.some(pattern => pattern.test(stripped.rest))) {
@@ -108,17 +142,39 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
     }
 
     const { bqDepth, rest } = stripBlockquoteMarkers(rawLine)
+    if (bqDepth !== previousDepth) {
+      blockStart = true
+      listIndent = 0
+      previousDepth = bqDepth
+    }
     if (!inHtmlComment && !inJsxComment) {
+      if (!rest.trim()) {
+        blockStart = true
+        continue
+      }
+      // Indentation cannot interrupt a paragraph. Four spaces can also
+      // continue a list item or indent children inside an MDX container.
+      const indented = /^(?: {4}| {0,3}\t)/.test(rest)
+      const code = indented && blockStart && !listIndent && !containerDepth
       const openMatch = /^(?:[ \t]*(?:[-*+]|\d+[.)])[ \t]+)?[ \t]*(`{3,}|~{3,})(.*)$/.exec(rest)
       if (openMatch) {
         const marker = openMatch[1]
         const info = openMatch[2] ?? ''
         const char = marker[0] as '`' | '~'
         if (!(char === '`' && info.includes('`'))) {
-          activeFence = { char, length: marker.length, bqDepth }
+          if (indented && !listIndent && !containerDepth) {
+            paired ??= pairedFenceLines(lines)
+            if (!paired.has(line)) continue
+          }
+          const item = /^ {0,3}(?:[-*+]|\d+[.)])[ \t]+/.exec(rest)
+          const indent = /^[ \t]*/.exec(rest)![0].replace(/\t/g, '    ').length
+          const inList = item?.[0].length ?? (indent >= listIndent ? listIndent : 0)
+          activeFence = { char, length: marker.length, bqDepth, listIndent: inList }
           continue
         }
       }
+      if (code) continue
+      if (!indented) listIndent = /^ {0,3}(?:[-*+]|\d+[.)])[ \t]+/.exec(rest)?.[0].length ?? 0
     }
 
     let visible = ''
@@ -183,7 +239,12 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
       i += 1
     }
 
-    if (/<NextChannel(?=$|[\s/>])/.test(visible)) {
+    blockStart = !visible.trim() || /^ {0,3}#{1,6}[ \t]/.test(visible)
+    for (const tag of visible.matchAll(/<(\/?)(?:[A-Z][\w.-]*|details|div|section|table)\b[^>]*>/g)) {
+      if (tag[1]) containerDepth = Math.max(0, containerDepth - 1)
+      else if (!tag[0].endsWith('/>')) containerDepth++
+    }
+    if (/<(?:NextChannel|Feature)(?=$|[\s/>])/.test(visible)) {
       return true
     }
   }
@@ -377,7 +438,7 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
       errors.push(
         tocError(
           'RETIRE_IN_NEXT_WITH_NEXT_CHANNEL',
-          `Page "${pageId}" has effective channel "retire-in-next" but contains block-level <NextChannel> tags or channel code directives`,
+          `Page "${pageId}" has effective channel "retire-in-next" but contains block-level <NextChannel> or <Feature> tags or channel code directives`,
           { site, file, page: pageId },
           line,
         ),
@@ -670,7 +731,7 @@ export function validateToc(input: ValidateTocInput): ValidateTocResult {
 
   // 3b. TOC_DUPLICATE_KEY: catch duplicate compiled category/link sidebar keys per target before production Fetch
   // (Doc slug/output-stem ambiguity is owned separately by TOC_DUPLICATE_SLUG and PUBLISHED_OUTPUT_OWNERSHIP_AMBIGUOUS.)
-  const compiled = compileToc({ tree, inventory })
+  const compiled = compileToc({ tree, inventory }, errors)
   const compiledSidebars: Array<{ sidebarName: string; items: readonly SidebarItem[] }> = [
     { sidebarName: 'guides', items: compiled.guidesSidebar },
     { sidebarName: 'guides-byoc', items: compiled.guidesByocSidebar },

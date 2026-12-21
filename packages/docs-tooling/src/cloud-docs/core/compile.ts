@@ -1,3 +1,5 @@
+import { projectFeatures } from '../../features/project.ts'
+import type { FeatureCatalog } from '../../features/schema.ts'
 import {
   detectImportableComponents,
   extractFirstH1,
@@ -21,7 +23,6 @@ import type { MappedLine } from '../../shared-docs/core/transforms/types.ts'
 import { parseCloudPageConfig, parseCloudProductNames, parseCloudVariables } from './config.ts'
 import { validateMarkdownImages } from './images.ts'
 import { parseMdxHeadingTokens, validateInternalLinks } from './links.ts'
-import { projectCurrentNext } from './project-channel.ts'
 import { buildCloudPageReceipt, devOutputPathForTarget } from './receipt.ts'
 import type {
   Channel,
@@ -351,8 +352,18 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
   const variables = parsedVars.variables
   const uiTags = 'tags' in uiResult ? uiResult.tags : []
 
-  // 2. Pure dual-channel projection (projectCurrentNext)
-  const projection = projectCurrentNext(shell.bodyText)
+  // 2. Resolve before manual filtering so SaaS and BYOC share the same release decision.
+  const features: FeatureCatalog = input.features ?? new Map()
+  let projection: ReturnType<typeof projectFeatures>
+  try {
+    projection = projectFeatures(shell.bodyText, features, 'en')
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    return { errors: [cloudError(message.match(/^(?:FEATURE_[A-Z_]+|CLOUD_SOURCE_RAW_NEXT_CHANNEL_FORBIDDEN)/)?.[0] ?? 'FEATURE_TAG_INVALID', message, sourceContext)] }
+  }
+  if (projection.featureIds.length && input.channel === 'retire-in-next') {
+    return { errors: [cloudError('RETIRE_IN_NEXT_WITH_NEXT_CHANNEL', 'Retiring pages cannot contain feature blocks', sourceContext)] }
+  }
 
   // 3. Per-manual x per-channel compilation
   interface CompiledChannelVersion {
@@ -671,6 +682,10 @@ export async function compileCloudPage(input: CompileCloudPageInput): Promise<Co
     devCommit: input.devCommit,
     channel: input.channel,
     sourceSha256: sha256Hex(input.sourceMdText),
+    activeFeatures: projection.featureIds.length ? {
+      current: projection.featureIds.filter(id => features.get(id)?.stage === 'current'),
+      next: projection.featureIds,
+    } : undefined,
     sharedConfigSha256,
     outputs: manualOutputs.map(output => ({
       manual: output.manual,

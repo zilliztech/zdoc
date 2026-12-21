@@ -1,3 +1,4 @@
+import { FEATURE_ID } from '../../features/schema.ts'
 import { validateCloudPageId } from './config.ts'
 import type {
   CloudManual,
@@ -31,6 +32,7 @@ export function buildCloudPageReceipt(input: {
   channel?: CloudReleaseChannel
   sourceSha256: string
   sharedConfigSha256: string
+  activeFeatures?: CloudPageReceipt['active_features']
   outputs: readonly CloudPageReceiptOutput[]
 }): CloudPageReceipt {
   const receipt: CloudPageReceipt = {
@@ -41,6 +43,7 @@ export function buildCloudPageReceipt(input: {
     channel: input.channel ?? null,
     source_sha256: input.sourceSha256,
     shared_config_sha256: input.sharedConfigSha256,
+    ...(input.activeFeatures ? { active_features: input.activeFeatures } : {}),
     outputs: input.outputs.map(output => ({
       manual: output.manual,
       path: output.path,
@@ -70,6 +73,7 @@ export function validateCloudPageReceipt(value: unknown, expectedPageId?: string
     'channel',
     'source_sha256',
     'shared_config_sha256',
+    'active_features',
     'outputs',
     'legacy_feishu_doc_token',
   ]
@@ -120,6 +124,18 @@ export function validateCloudPageReceipt(value: unknown, expectedPageId?: string
     (typeof receipt.legacy_feishu_doc_token !== 'string' || !receipt.legacy_feishu_doc_token.trim())
   ) {
     throw new Error('Cloud page receipt legacy_feishu_doc_token must be a nonempty string')
+  }
+  if (Object.hasOwn(receipt, 'active_features')) {
+    const active = receipt.active_features as Record<string, unknown> | null
+    const validIds = (ids: unknown): ids is string[] =>
+      Array.isArray(ids) && ids.every(id => typeof id === 'string' && FEATURE_ID.test(id)) &&
+      new Set(ids).size === ids.length
+    const current = active?.current
+    const next = active?.next
+    if (!active || Object.keys(active).length !== 2 || !validIds(current) || !validIds(next) ||
+        !next.length || current.some(id => !next.includes(id))) {
+      throw new Error('Cloud page receipt has invalid active_features')
+    }
   }
   if (!Array.isArray(receipt.outputs) || receipt.outputs.length === 0) {
     throw new Error('Cloud page receipt outputs must be a nonempty array')

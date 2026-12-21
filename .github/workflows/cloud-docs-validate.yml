@@ -84,6 +84,8 @@ jobs:
           const changed = git([
             'diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--',
             'cloud-docs/guides/',
+            'releases/features/',
+            'packages/docs-tooling/src/features/',
             'config/guides/en/',
           ]).toString('utf8').split('\0').filter(Boolean);
           fs.appendFileSync(GITHUB_OUTPUT, `changed=${changed.length > 0}\nchanged_count=${changed.length}\n`);

@@ -5,6 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { createCloudCompileAdapters } from '../adapters/code-variant-filter.ts'
 import {
+  cloudCompileConfig,
   DEFAULT_CLOUD_BETA_VALUES,
   inferCloudRepositoryRoot,
   pathsOverlap,
@@ -660,11 +661,7 @@ export async function runPrCheck(
         pageId: page.pageId,
         pageYamlText: page.pageYamlText,
         sourceMdText: page.sourceMdText,
-        variablesJsonText: group.variablesJsonText,
-        productNamesYamlText: group.productNamesYamlText,
-        productNamesRules: group.productNames,
-        tabsRulesYamlText: group.tabsRulesYamlText,
-        betaValues: DEFAULT_CLOUD_BETA_VALUES,
+        ...cloudCompileConfig(group),
         siteIndex,
         imageAllowlist,
         adapters,

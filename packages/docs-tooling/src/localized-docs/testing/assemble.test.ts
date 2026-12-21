@@ -29,6 +29,25 @@ const BASE_PAGE_CONFIG: PageConfig = {
 }
 
 describe('assembleLocalizedPage + md2md + toMdx', () => {
+  it('rejects unresolved feature gates in localized source while allowing Markdown examples', async () => {
+    const root = tempRoot()
+    try {
+      const build = (body: string) => assembleLocalizedPage({
+        pageId: 'simple-page',
+        sourceMd: '# 操作\n\n' + body,
+        groupVariables: {},
+        pageConfig: BASE_PAGE_CONFIG,
+        preprocessAdapter: createLocalizedPreprocessAdapter({ groupRoot: root, hasFragmentsDir: false }),
+        mdxAdapter: localizedMdxAdapter,
+      })
+      const raw = '<Feature id="a">未发布</Feature>'
+      expect(await build(raw)).toMatchObject({ errors: [{ code: 'SOURCE_SHELL_FORBIDDEN' }] })
+      expect('errors' in await build('`' + raw + '`')).toBe(false)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   it('expands Variables.json + page variables + fragments/, omits import UI/NextChannel, and passes toMdx', async () => {
     const root = tempRoot()
     try {

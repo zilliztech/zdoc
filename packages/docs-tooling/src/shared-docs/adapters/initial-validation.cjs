@@ -19,6 +19,7 @@ const {loadTypeScript} = require(path.join(tooling, 'scripts/lib/load-typescript
 const {parsePageConfig} = loadTypeScript(path.join(__dirname, '../core/config'))
 const {parseYaml} = loadTypeScript(path.join(__dirname, '../core/yaml'))
 const {parseLock} = loadTypeScript(path.join(__dirname, '../core/lock'))
+const {loadFeatureCatalog} = loadTypeScript(path.join(__dirname, '../../features/adapters/catalog'))
 const {parseTocIndexYaml, parseTocSectionYaml} = loadTypeScript(path.join(__dirname, '../../toc/core/schema'))
 const {detectGuidesControlPlaneSource, GUIDES_TOC_DIR} = loadTypeScript(path.join(__dirname, './toc-guides'))
 const {DOC_HEADING_TAGS} = loadTypeScript(path.join(tooling, 'packages/docs-ui/src/shared/utils/docHeadingTags'))
@@ -74,6 +75,7 @@ function readHeadTocSlugs(repository, head) {
   const indexRaw = git(repository, 'show', `${head}:${GUIDES_TOC_DIR}/index.yaml`)
   const parsedIndex = parseTocIndexYaml(indexRaw, {site: 'en', file: 'index.yaml'})
   if ('errors' in parsedIndex) return new Set()
+  const catalog = loadFeatureCatalog(repository, head)
   const slugs = new Set()
   const visitNodes = nodes => {
     for (const node of nodes || []) {
@@ -95,7 +97,7 @@ function readHeadTocSlugs(repository, head) {
   for (const file of files) {
     let raw
     try { raw = git(repository, 'show', `${head}:${GUIDES_TOC_DIR}/${file}`) } catch { continue }
-    const parsedSection = parseTocSectionYaml(file, raw, {site: 'en', file})
+    const parsedSection = parseTocSectionYaml(file, raw, {site: 'en', file}, catalog)
     if (!('errors' in parsedSection)) visitNodes(parsedSection.section.pages)
   }
   return slugs

@@ -84,6 +84,8 @@ jobs:
           const changed = git([
             'diff', '--no-renames', '--name-only', '-z', comparisonBase, SOURCE_SHA, '--',
             'toc/',
+            'releases/features/',
+            'packages/docs-tooling/src/features/',
             'packages/docs-tooling/src/toc/',
             'config/translation/ja-JP-sidebar-labels.json',
           ]).toString('utf8').split('\0').filter(Boolean);

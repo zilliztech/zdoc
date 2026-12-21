@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { join, relative, resolve } from 'node:path'
 import { createCloudCompileAdapters } from '../adapters/code-variant-filter.ts'
-import { DEFAULT_CLOUD_BETA_VALUES, inferCloudRepositoryRoot, readCloudGroup } from '../adapters/fs-reader.ts'
+import { cloudCompileConfig, DEFAULT_CLOUD_BETA_VALUES, inferCloudRepositoryRoot, readCloudGroup } from '../adapters/fs-reader.ts'
 import { verifyImageUrlsReachable } from '../adapters/image-reachability.ts'
 import { createCloudPreprocessAdapter } from '../adapters/md2md.ts'
 import { buildZdocSiteIndex } from '../adapters/zdoc-site-index.ts'
@@ -219,11 +219,7 @@ export async function runCheck(
         pageId: page.pageId,
         pageYamlText: page.pageYamlText,
         sourceMdText: page.sourceMdText,
-        variablesJsonText: group.variablesJsonText,
-        productNamesYamlText: group.productNamesYamlText,
-        productNamesRules: group.productNames,
-        tabsRulesYamlText: group.tabsRulesYamlText,
-        betaValues: DEFAULT_CLOUD_BETA_VALUES,
+        ...cloudCompileConfig(group),
         siteIndex,
         imageAllowlist,
         adapters,
