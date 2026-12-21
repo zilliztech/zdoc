@@ -69,6 +69,12 @@ const {
     validateCloudProposalItem,
     renderCloudProposalsMarkdown,
 } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-proposals.ts'))
+const {
+    markerProposalsAllowed,
+    normalizeCloudCapabilities,
+    upstreamContributionPolicyErrors,
+} = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-capabilities.ts'))
+const { parseLaneConfig } = require(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lane-config.js'))
 const { inventoryBlocks } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'blocks.ts'))
 const { parseProductNames, checkProductNames } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'product-names', 'index.ts'))
 const { planTransforms } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'transforms', 'index.ts'))
@@ -632,6 +638,23 @@ function resolveGroupDirectory(sharedDocsPath, group) {
     fail(`no manual.yaml found under ${group ? `${sharedDocsPath} or ${path.join(sharedDocsPath, group)}` : sharedDocsPath}`)
 }
 
+/** Load and validate the group's lane.yaml capabilities when present. Absent keeps the
+ * historical capability defaults for synthetic fixtures and unconfigured groups. */
+function loadGroupLaneConfig(groupDir, groupName) {
+    const file = path.join(groupDir, 'lane.yaml')
+    let text
+    try {
+        text = fs.readFileSync(file, 'utf8')
+    } catch (error) {
+        if (error.code === 'ENOENT') return null
+        throw error
+    }
+    const relative = `shared-docs/${groupName}/lane.yaml`
+    const config = parseLaneConfig(text, { file: relative })
+    if (config.id !== groupName) fail(`LANE_CONFIG_SEMANTIC_INVALID: ${relative}: id ${config.id} does not match group ${groupName}`)
+    return { config, file: relative }
+}
+
 /** Strip every absolute path from one diagnostic fed back to the model. Known roots get a
  * readable placeholder; anything else (a pnpm store, a toolcache, a build cache) is scrubbed to
  * `<path>`, because a repair prompt must never teach the model the runner's layout. */
@@ -715,10 +738,13 @@ async function proposeCloudContent({
     const manualText = fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8')
     const manual = parseGroupManual(manualText, groupDir, [report.manual ?? groupName])
     const sourceDir = manual.source.dir
+    const lane = loadGroupLaneConfig(groupDir, groupName)
+    const capabilities = normalizeCloudCapabilities(lane?.config.capabilities)
     const validationContext = {
         pages: new Set(),
         transformContentFiles: new Set(),
         transformContentFilesByPage: collectTransformContentFilesByPage(manual),
+        upstreamContribution: capabilities.upstream_contribution,
     }
     const declaredByPage = new Map(Object.entries(manual.transforms ?? {}))
     const declaredContentNames = new Set()
@@ -880,6 +906,100 @@ async function proposeCloudContent({
     })
     const pagesByPage = new Map([...pagesByPageSeed].map(page => [page, pageState(page)]))
 
+    // ---------------------------------------------------------------------------------
+    // P1 marker channel: the prose-only cloud-param audit's candidate rows become real
+    // propose_upstream_marker advisory items. The host composes every field from facts it
+    // holds (the audit artifact, the manual, the upstream head) and the real contract plus
+    // evidence rules gate each one; no model turn is involved and this stage never blocks
+    // the lane. Composed before the model early-returns so a candidate with no transform
+    // units (or a missing model key) still carries its marker requests.
+    // ---------------------------------------------------------------------------------
+    let auditSummary = null
+    const auditItems = []
+    if (auditDirPath !== null) {
+        const auditPath = path.join(path.resolve(auditDirPath), 'cloud-param-audit.json')
+        auditSummary = {
+            present: false,
+            lane_config: lane?.file ?? null,
+            candidates: 0,
+            emitted: 0,
+            skipped: 0,
+            skipped_reasons: {
+                kind: 0, excluded: 0, declared_transform: 0, no_repository: 0, no_heading: 0, policy: 0, rejected: 0,
+            },
+            truncated: false,
+            omitted_proposals: 0,
+            skipped_files: 0,
+        }
+        if (fs.existsSync(auditPath)) {
+            let auditReport = null
+            try {
+                auditReport = JSON.parse(fs.readFileSync(auditPath, 'utf8'))
+            } catch (error) {
+                auditSummary.read_error = error instanceof Error ? error.message : String(error)
+            }
+            if (auditReport !== null && typeof auditReport === 'object' && !Array.isArray(auditReport)) {
+                auditSummary.present = true
+                const scanSummary = auditReport.scan?.summary ?? auditReport.scan ?? {}
+                auditSummary.truncated = scanSummary.truncated === true
+                auditSummary.omitted_proposals = Number.isInteger(scanSummary.omitted_proposals) ? scanSummary.omitted_proposals : 0
+                auditSummary.skipped_files = Number.isInteger(scanSummary.skipped_files) ? scanSummary.skipped_files : 0
+                const rawRows = Array.isArray(auditReport.tables?.cloud_page_candidates)
+                    ? auditReport.tables.cloud_page_candidates
+                    : []
+                auditSummary.candidates = rawRows.length
+                const declaredTransformPages = new Set(Object.keys(manual.transforms ?? {}))
+                const repositorySlug = readSourceRepositorySlug(sharedDocsPath, groupName)
+                const policyAllowed = markerProposalsAllowed(capabilities.upstream_contribution)
+                    && upstreamContributionPolicyErrors(capabilities.upstream_contribution).length === 0
+                if (!policyAllowed) {
+                    auditSummary.skipped_reasons.policy = rawRows.length
+                } else rawRows.forEach((row, index) => {
+                    if (!row || typeof row !== 'object' || Array.isArray(row)) { auditSummary.skipped_reasons.kind++; return }
+                    if (row.kind !== 'upstream_page' && row.kind !== 'cloud_only_page') { auditSummary.skipped_reasons.kind++; return }
+                    if (row.excluded === true) { auditSummary.skipped_reasons.excluded++; return }
+                    if (declaredTransformPages.has(row.page)) { auditSummary.skipped_reasons.declared_transform++; return }
+                    if (typeof repositorySlug !== 'string') { auditSummary.skipped_reasons.no_repository++; return }
+                    // An add-after marker is only grounded when the anchor heading really is
+                    // upstream: take the page body's first heading at the head pin.
+                    const heading = firstUpstreamHeading(readUpstreamFile(repoPath, sourceDir, report.to, row.page))
+                    if (heading === null) { auditSummary.skipped_reasons.no_heading++; return }
+                    const verdict = acceptItem({
+                        id: deriveAuditItemId(row.page, index),
+                        kind: 'propose_upstream_marker',
+                        page: row.page,
+                        confidence: 'low',
+                        summary: `Cloud-parameter audit flags ${row.page} (${(row.classes ?? []).map(name => `semantic:${name}`).join(', ')}) as a ${row.kind} candidate; add an upstream marker so a cloud transform can attach.`,
+                        evidence: [{ source: 'cloud-param-audit', ref: row.page }],
+                        upstream_marker_request: {
+                            repository: repositorySlug,
+                            file: `${sourceDir}/${row.page}`,
+                            anchor_heading: heading,
+                            proposed_block_id: deriveAuditBlockId(row.page),
+                            transform_draft: { operation: 'add', position: 'after' },
+                        },
+                    }, { validationContext, allowedPages, snapshot, declaredBlocks, declaredContentNames, pages: pagesByPage, contentFiles: loadedContent.files, productNameRules: productNames.rules, productNameReason: productNames.reason, manualConfig: manual, sourceDir })
+                    // Advisory items carry no body, so the contract and evidence checks are the
+                    // whole gate; a rejected row is dropped, never fatal.
+                    if (verdict.emitted) {
+                        auditItems.push({ ...verdict.item, validation: { passed: true, errors: [] } })
+                        auditSummary.emitted++
+                    } else auditSummary.skipped_reasons.rejected++
+                })
+                auditSummary.skipped = auditSummary.candidates - auditSummary.emitted
+            }
+        }
+    }
+    const auditPageResults = () => auditItems.map(item => ({
+        id: item.id,
+        kind: item.kind,
+        page: item.page,
+        ...(item.target_file ? { target_file: item.target_file } : {}),
+        contract: { passed: true, errors: [] },
+        extended: null,
+        actionable: item.validation?.passed === true,
+    }))
+
     const emit = ({ degraded, degradedReason, items, units, rejected, pageResults }) => {
         // Both propose lanes read the ledger after producing items and drop what a previous
         // `reject` suppressed (design rev 3). Body and advisory items have different suppression
@@ -889,6 +1009,13 @@ async function proposeCloudContent({
         const kept = adjudication.filterSuppressed(adjudicationState, { items: bodyItems, advisory: advisoryItems })
         const keptItems = [...kept.items, ...kept.advisory]
         const suppressed = { items: kept.suppressed_items, advisory: kept.suppressed_advisory }
+        const truncation = {}
+        if (overflowPages.length > 0) truncation.omittedPages = overflowPages.length
+        if (auditSummary) {
+            if (auditSummary.truncated) truncation.auditTruncated = true
+            if (auditSummary.omitted_proposals > 0) truncation.auditOmittedProposals = auditSummary.omitted_proposals
+            if (auditSummary.skipped_files > 0) truncation.auditSkippedFiles = auditSummary.skipped_files
+        }
         const document = {
             schema_version: 1,
             group: groupName,
@@ -898,6 +1025,7 @@ async function proposeCloudContent({
             model,
             degraded,
             ...(degradedReason ? { degraded_reason: degradedReason } : {}),
+            ...(Object.keys(truncation).length > 0 ? { truncation } : {}),
             items: keptItems,
         }
         const resolvedOutDir = path.resolve(outDir)
@@ -912,6 +1040,13 @@ async function proposeCloudContent({
             changedPages: uniquePages.length,
             candidatePages: candidatePages.length,
             overflowPages: overflowPages.length,
+            omittedPages: overflowPages.length,
+            auditCandidates: auditSummary?.candidates ?? 0,
+            auditMarkers: auditSummary?.emitted ?? 0,
+            auditOmittedProposals: auditSummary?.omitted_proposals ?? 0,
+            auditSkippedFiles: auditSummary?.skipped_files ?? 0,
+            auditTruncated: Boolean(auditSummary?.truncated),
+            truncated: overflowPages.length > 0 || Boolean(auditSummary?.truncated) || (auditSummary?.omitted_proposals ?? 0) > 0,
             units: units.length,
             proposals: keptItems.filter(item => item.validation?.passed === true).length,
             advisory: keptItems.filter(item => item.proposed_content === undefined).length,
@@ -935,6 +1070,7 @@ async function proposeCloudContent({
             head_pin: report.to,
             matrix_snapshot: { provided: snapshot.provided, available: snapshot.available, ...(snapshot.reason ? { reason: snapshot.reason } : {}) },
             product_names: { available: productNames.rules !== undefined, ...(productNames.reason ? { reason: productNames.reason } : {}) },
+            audit: auditSummary,
             writing: { sandbox: 'agent-units', sandbox_mode: sandboxMode, max_repair_turns: maxRepairTurns, retries,
                 max_concurrency: maxConcurrency, deadline_ms: deadlineMs },
             deadline: {
@@ -959,7 +1095,7 @@ async function proposeCloudContent({
                 revival_skipped: revivalSkipped,
             },
         }, null, 2)}\n`)
-        console.log(`proposed ${summary.proposals} actionable / ${summary.nonActionable} non-actionable item(s) from ${summary.units} fragment unit(s) over ${summary.candidatePages} changed page(s), ${summary.revived} revived deferral(s), ${summary.suppressed} suppressed; ${summary.rejectedLines} rejected line(s); overBudget=${summary.overBudget}; repairs=${summary.repairTurns}; degraded=${degraded} -> ${jsonPath}`)
+        console.log(`proposed ${summary.proposals} actionable / ${summary.nonActionable} non-actionable item(s) from ${summary.units} fragment unit(s) over ${summary.candidatePages} changed page(s), ${summary.revived} revived deferral(s), ${summary.suppressed} suppressed; ${summary.rejectedLines} rejected line(s); overBudget=${summary.overBudget}; repairs=${summary.repairTurns}; omittedPages=${summary.omittedPages}; auditMarkers=${summary.auditMarkers}; truncated=${summary.truncated}; degraded=${degraded} -> ${jsonPath}`)
         return { summary, document, jsonPath, markdownPath, reportPath: resolvedReportPath }
     }
 
@@ -970,10 +1106,10 @@ async function proposeCloudContent({
         return emit({
             degraded: false,
             degradedReason: undefined,
-            items: [],
+            items: auditItems,
             units: [],
             rejected: [],
-            pageResults: [],
+            pageResults: auditPageResults(),
         })
     }
 
@@ -981,10 +1117,10 @@ async function proposeCloudContent({
         return emit({
             degraded: true,
             degradedReason: `--api-key-env ${apiKeyEnv} is not set`,
-            items: [],
+            items: auditItems,
             units: [],
             rejected: [],
-            pageResults: [],
+            pageResults: auditPageResults(),
         })
     }
 
@@ -1090,10 +1226,10 @@ async function proposeCloudContent({
                 degradedReason: overBudgetUnits.length > 0
                     ? 'every transform target exceeded --max-prompt-bytes; see budget.overBudgetUnits'
                     : 'no transform target could be prepared',
-                items: [],
+                items: auditItems,
                 units: [...unitRecords.values()],
                 rejected: [],
-                pageResults: [],
+                pageResults: auditPageResults(),
             })
         }
 
@@ -1101,7 +1237,7 @@ async function proposeCloudContent({
         // One paid turn per unit, then the real contract, evidence, product-name and plan
         // checks. A failed check goes back into the same workspace for a bounded repair.
         // -------------------------------------------------------------------------------
-        const items = []
+        const modelItems = []
         const rejectedLines = []
         const repairFailure = error => `the repair turn failed: ${sanitizeDiagnostic(
             error instanceof Error ? error.message : String(error),
@@ -1290,19 +1426,19 @@ async function proposeCloudContent({
                     record.reason = (bodyItem.validation?.errors ?? []).join('; ')
                 }
                 if (bodyVerdict.extended) record.extended = { status: bodyVerdict.extended.status, errors: bodyVerdict.extended.errors }
-                items.push(bodyItem)
+                modelItems.push(bodyItem)
             }
             for (const item of flagItems) {
                 // An advisory item carries no body, so no plan can prove it; its contract and
                 // evidence checks are the whole gate.
                 item.validation = { passed: true, errors: [] }
-                items.push(item)
+                modelItems.push(item)
             }
             if (bodyItem === undefined) record.status = 'flagged'
             record.flags = flagItems.length
         }
 
-        const anyPassed = items.some(item => item.validation?.passed === true)
+        const anyPassed = modelItems.some(item => item.validation?.passed === true)
         // A repair-transport failure, or a unit whose first turn never started because the wall
         // clock ran out, is a degraded run even when other units landed.
         const degraded = !anyPassed || degradedUnits.size > 0 || deadlineSkippedUnits.length > 0
@@ -1318,53 +1454,9 @@ async function proposeCloudContent({
         }
         const degradedReason = degraded ? degradedReasons.join('; ') : undefined
 
-        // ---------------------------------------------------------------------------------
-        // P1 marker channel: the prose-only cloud-param audit's candidate rows become real
-        // propose_upstream_marker advisory items. The host composes every field from facts it
-        // holds (the audit artifact, the manual, the upstream head) and the real contract plus
-        // evidence rules gate each one; no model turn is involved, and an absent or unreadable
-        // artifact silently yields no items — this stage must never block the lane.
-        // ---------------------------------------------------------------------------------
-        if (auditDirPath !== null) {
-            const auditPath = path.join(path.resolve(auditDirPath), 'cloud-param-audit.json')
-            const auditReport = fs.existsSync(auditPath)
-                ? JSON.parse(fs.readFileSync(auditPath, 'utf8'))
-                : null
-            if (auditReport !== null) {
-                const repositorySlug = readSourceRepositorySlug(sharedDocsPath, groupName)
-                const declaredTransformPages = new Set(Object.keys(manual.transforms ?? {}))
-                const rows = (auditReport.tables?.cloud_page_candidates ?? [])
-                    .filter(row => (row.kind === 'upstream_page' || row.kind === 'cloud_only_page') && row.excluded !== true)
-                    .filter(row => !declaredTransformPages.has(row.page))
-                rows.forEach((row, index) => {
-                    if (typeof repositorySlug !== 'string') return
-                    // An add-after marker is only grounded when the anchor heading really is
-                    // upstream: take the page body's first heading at the head pin.
-                    const heading = firstUpstreamHeading(readUpstreamFile(repoPath, sourceDir, report.to, row.page))
-                    if (heading === null) return
-                    const verdict = acceptItem({
-                        id: deriveAuditItemId(row.page, index),
-                        kind: 'propose_upstream_marker',
-                        page: row.page,
-                        confidence: 'low',
-                        summary: `Cloud-parameter audit flags ${row.page} (${(row.classes ?? []).map(name => `semantic:${name}`).join(', ')}) as a ${row.kind} candidate; add an upstream marker so a cloud transform can attach.`,
-                        evidence: [{ source: 'cloud-param-audit', ref: row.page }],
-                        upstream_marker_request: {
-                            repository: repositorySlug,
-                            file: `${sourceDir}/${row.page}`,
-                            anchor_heading: heading,
-                            proposed_block_id: deriveAuditBlockId(row.page),
-                            transform_draft: { operation: 'add', position: 'after' },
-                        },
-                    }, { validationContext, allowedPages, snapshot, declaredBlocks, declaredContentNames, pages: pagesByPage, contentFiles: loadedContent.files, productNameRules: productNames.rules, productNameReason: productNames.reason, manualConfig: manual, sourceDir })
-                    // Advisory items carry no body, so the contract and evidence checks are the
-                    // whole gate; a rejected row is dropped, never fatal.
-                    if (verdict.emitted) items.push({ ...verdict.item, validation: { passed: true, errors: [] } })
-                })
-            }
-        }
-
+        const items = [...modelItems, ...auditItems]
         const pageResults = items.map(item => ({
+
             id: item.id,
             kind: item.kind,
             page: item.page,

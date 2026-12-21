@@ -179,6 +179,104 @@ describe('page identity helpers', () => {
       expect(parsed.config.watchers[0].paths).toEqual(['src/a #b/page.rs'])
     }
   })
+  it('matches lane-configured marker patterns including Java @zillizCloudOnly and Zilliz Cloud-only', () => {
+    const capabilities = {
+      markers: [{ id: 'zilliz-cloud-only', pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly', scope: 'sdk-source' as const }],
+      lexicon: { test_file_globs: ['**/src/test/**', '**/*Test.java'] },
+    }
+    const report = discoverCloudSurfaces(input({
+      capabilities,
+      source: { ...input().source!, repository: 'milvus-io/milvus-sdk-java' },
+      sourceFiles: [
+        'sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Session.java',
+        'sdk-core/src/main/java/io/milvus/v2/client/CloudSurface.java',
+        'sdk-core/src/test/java/io/milvus/v2/client/FooTest.java',
+        'sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Test.java',
+      ],
+      sourceText: file => {
+        if (file.endsWith('MilvusClientV2Session.java')) return '@zillizCloudOnly\npublic class MilvusClientV2Session {}\n'
+        if (file.endsWith('CloudSurface.java')) return '// Zilliz Cloud-only surface\npublic class CloudSurface {}\n'
+        return '// Zilliz Cloud only test\npublic class FooTest {}\n'
+      },
+    }))
+    const files = report.surfaces.candidates.map(surface => surface.file)
+    expect(files).toContain('sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Session.java')
+    expect(files).toContain('sdk-core/src/main/java/io/milvus/v2/client/CloudSurface.java')
+    expect(files).not.toContain('sdk-core/src/test/java/io/milvus/v2/client/FooTest.java')
+    expect(files).not.toContain('sdk-core/src/main/java/io/milvus/v2/client/MilvusClientV2Test.java')
+    expect(report.surfaces.filtered_files.test).toBe(2)
+  })
+
+  it('excludes Go _test.go, Python tests and Rust inline #[cfg(test)] blocks from surfaces and lexicon gaps', () => {
+    const go = discoverCloudSurfaces(input({
+      capabilities: {
+        markers: [{ id: 'zilliz-cloud-only', pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly', scope: 'sdk-source' as const }],
+        lexicon: { excludes: ['**/*.test.*'], test_file_globs: ['**/*_test.go'] },
+      },
+      sourceFiles: ['client/milvusclient/session.go', 'client/milvusclient/session_test.go'],
+      sourceText: file => file.endsWith('_test.go')
+        ? '// Zilliz Cloud only\npackage milvusclient\ntype TestCloudOnlyThing struct{}\n'
+        : '// Zilliz Cloud only\npackage milvusclient\ntype ClientSession struct{}\n',
+    }))
+    expect(go.surfaces.candidates.map(surface => surface.file)).toEqual(['client/milvusclient/session.go'])
+    expect(go.surfaces.filtered_files.test).toBe(1)
+
+    const python = discoverCloudSurfaces(input({
+      capabilities: {
+        markers: [{ id: 'zilliz-cloud-only', pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly', scope: 'sdk-source' as const }],
+        lexicon: { excludes: ['**/*.test.*'], test_file_globs: ['**/tests/**', '**/test_*.py'] },
+      },
+      sourceFiles: ['pymilvus/volume.py', 'pymilvus/tests/test_volume.py', 'pymilvus/test_volume.py'],
+      sourceText: file => file.endsWith('volume.py') && !file.includes('/tests/') && !file.endsWith('test_volume.py')
+        ? '# Zilliz Cloud only\nclass VolumeManager: pass\n'
+        : '# Zilliz Cloud only\nclass CloudOnlyTest: pass\n',
+    }))
+    expect(python.surfaces.candidates.map(surface => surface.file)).toEqual(['pymilvus/volume.py'])
+    expect(python.surfaces.filtered_files.test).toBe(2)
+
+    const rust = discoverCloudSurfaces(input({
+      capabilities: {
+        markers: [{ id: 'zilliz-cloud-only', pattern: 'Zilliz Cloud only|Zilliz Cloud-only|@zillizCloudOnly', scope: 'sdk-source' as const }],
+        lexicon: { excludes: ['**/*.test.*'], test_file_globs: ['**/tests/**'], test_block_adapter: 'rust-cfg-test' },
+      },
+      sourceFiles: ['src/v2/client/session.rs'],
+      sourceText: () => [
+        'pub struct Session;',
+        '#[cfg(test)]',
+        'mod tests {',
+        '  // Zilliz Cloud only',
+        '  fn fixture() { let mysteryWidget = "cloud project"; }',
+        '}',
+      ].join('\n'),
+    }))
+    expect(rust.surfaces.candidates).toEqual([])
+    expect(rust.lexicon_gaps.some(gap => gap.identifier === 'mysteryWidget')).toBe(false)
+  })
+
+  it('reports truncation and omitted counts in the JSON report and markdown', () => {
+    const report = discoverCloudSurfaces(input({
+      limits: { maxPageCandidates: 1, maxSurfaceCandidates: 1, maxLexiconGaps: 1 },
+      pages: ['Vector/search.md', 'Client/Extra.md'],
+      pageBody: page => (page === 'Client/Extra.md' ? 'ClusterId routes cluster traffic.\n' : PAGE_BODIES[page]),
+      sourceFiles: [...Object.keys(SOURCE_FILES), 'src/v2/client/mystery.rs'],
+      sourceText: file => (file === 'src/v2/client/mystery.rs'
+        ? 'export const mysteryWidget = 1\nexport const anotherWidget = 2\nexport const thirdWidget = 3\n// cloud project\n'
+        : SOURCE_FILES[file]),
+    }))
+    expect(report.pages.total_candidates).toBeGreaterThan(1)
+    expect(report.pages.omitted_candidates).toBeGreaterThan(0)
+    expect(report.pages.truncated).toBe(true)
+    expect(report.surfaces.total_candidates).toBeGreaterThan(1)
+    expect(report.surfaces.omitted_candidates).toBeGreaterThan(0)
+    expect(report.surfaces.truncated).toBe(true)
+    expect(report.lexicon_gaps_omitted).toBeGreaterThan(0)
+    expect(report.notes.some(note => note.includes('omitted'))).toBe(true)
+    const markdown = renderCloudDiscoveryMarkdown(report)
+    expect(markdown).toContain('Truncated')
+    expect(markdown).toContain('omitted')
+    expect(markdown).toContain('truncated=true')
+  })
+
 })
 
 describe('discoverCloudSurfaces', () => {
