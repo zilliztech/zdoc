@@ -2,7 +2,7 @@
 title: "FunctionScore | Node.js"
 slug: /node/node/Vector-FunctionScore
 sidebar_label: "FunctionScore"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

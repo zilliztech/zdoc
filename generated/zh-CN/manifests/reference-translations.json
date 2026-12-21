@@ -6642,11 +6642,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "8806765bc7b080723201fe5e348136151da424dc5c7816c5b57f3ebb241ef62d",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "079593861cb7b2494b24256047c9dd745b427d99cf2fb3f3f4a12a46c55eabf5",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-FunctionObject.md",
       "status": "translated",
-      "targetHash": "1429815cf9687474a293939403775aa34e7857a158d7cd2f96263e0d22a340fd",
+      "targetHash": "6d7d41ef525aaedceee0118250bf3d8cf6fea2c332b81fdb477e2688eef238e6",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Collections/Collections-FunctionObject.md"
     },
     {
@@ -6660,11 +6660,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "29f559f2713e115e19434f074ddbacf9fce4daa064c372c055cb0039071316bc",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "f2b36d9b67bfc08428da7e1a786d21d70651b01370102774cd48da6f68a9b5ea",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-RefreshExternalCollectionJobInfo.md",
       "status": "translated",
-      "targetHash": "98a6f6e550aae5a56afe9bba83d6f976e7f922462c6c6e1017588f60f95b3868",
+      "targetHash": "da02e4df54a7b3a6066ca5c236b557533f1af1ad9c51ce61be7a8905e69db978",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Collections/Collections-RefreshExternalCollectionJobInfo.md"
     },
     {
@@ -6696,11 +6696,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "214af16871eac8040d1659be468bbe3875e8fa6000526684b6cb0ab3cecee3bc",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "e124522f3c70a40a9b1dc534ff2f7761c7c98ccca5ee59a5b9726dc424d4c236",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-addFunctionField.md",
       "status": "translated",
-      "targetHash": "bd750d1580ab062c3387d7ef55b86d869049aeb241d06036ab8273f943f6c852",
+      "targetHash": "00ad6daf8cdc39900d6bcd10038e7aadcf201d3da780e5781c6621cba7f02ef4",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Collections/Collections-addFunctionField.md"
     },
     {
@@ -6741,11 +6741,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "2605b217185e45686ea6b9ada666c24d57b399855869d3de1fab9186107537fe",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "0efb029e9dd2cfab4bab0bbe8f41d76924e8a0ace9ebe69adf4cf48ee5b9a439",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionSchema.md",
       "status": "translated",
-      "targetHash": "fdc6d4401ead35aa366ad4d1af805dd7e047b63cf66a0c08907c23e7794befb4",
+      "targetHash": "d56e577d3c5363745871ba0e945851dad45b82ecc8ac074813507dc5fe2e28df",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionSchema.md"
     },
     {
@@ -6813,11 +6813,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "ac93ef5d40213918c87c760382f6405b2fb2f3193c2db97fc43ff5dc952b4a6b",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "68cd1c5c2c573e1d4f2b74b54e4fe50b0fb87995c81be6f14a6443ea024b389b",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionField.md",
       "status": "translated",
-      "targetHash": "a6ffa71f9cff176a8cf7bca8cf2e80b099538f3571d98c8e1d214efad7b8bd56",
+      "targetHash": "8fb4a3adc2afc9ec8c7bd7b8b049f15f5026112f91334629aa0503c018c1e32c",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Collections/Collections-dropCollectionField.md"
     },
     {
@@ -6840,11 +6840,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "711131eb6cca81e2329c11629aa40797fc1f574a64c3859b8c513d46f481644b",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "c815ff157fb025bff1eef921c28b07b2aa9d2dc0b21c5a9d1ddee885806a537d",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-dropFunctionField.md",
       "status": "translated",
-      "targetHash": "b00a6e493c0d147c4a6cf108c73030c838c6cd62250f7d0075884453c93cc962",
+      "targetHash": "feb233b37521fb0ecda9d7536ffd5185aee5f6b936c23eab3f939e4785b029ca",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Collections/Collections-dropFunctionField.md"
     },
     {
@@ -7200,29 +7200,29 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "c10f5d06acfa7dfd083cb0fad480b67dc65674c40aa576d6a8e88cb5bcc0e505",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "165024a88f8698774dbb78ce5a63b84b8b3bd2fa229315830076442fbfc5836d",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-addFileResource.md",
       "status": "translated",
-      "targetHash": "00faf4aac3f5430648b5c300fad774ac9af66c8fc1e61df8a729ce7f3e8fa28b",
+      "targetHash": "98bbe4066d63f53cc28e5fd443ed463a9c0f356a1e7b6d3f2f146378c8d8dadf",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/FileResources/FileResources-addFileResource.md"
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "8883819839bd3fd2f190635974bdd421c3b1c9ed20679b2579e46f5b49da35cb",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "aad8afcb345bcaa63486b0fa77f484c7cfc6319c7f947ab95702f11d056745cc",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-listFileResources.md",
       "status": "translated",
-      "targetHash": "12fef94b6e4200b302636e846aabb0c8b74d32b40dae8d27d05ac9370575c6a6",
+      "targetHash": "1c916a1470fc541fa7c0268c3cdf4a6e5100dbc389cd984a59a8a9628ceb97f0",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/FileResources/FileResources-listFileResources.md"
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "b8eca48c6d5c4dd2d0014a11d163bac18d2cb129b1a1060be2f10bd11e4b8aaa",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "fe5ff2604687cf67ab7c39e93637f98b824675d1f655827463a72dd3f5d4ef90",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/FileResources/FileResources-removeFileResource.md",
       "status": "translated",
-      "targetHash": "dabc861d61b7cc04442cf96ea39c5da4f7cd2a38d9cdb017dc5252eaaa325d1b",
+      "targetHash": "bef3644896050c012f75de3a3adff5afbf5ace4bbe69084599b230a39d38d3d5",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/FileResources/FileResources-removeFileResource.md"
     },
     {
@@ -7668,11 +7668,11 @@
     },
     {
       "manual": "node",
-      "sourceCommit": "6d7f873657a9cc3c3ebc6adf20b582189a588094",
-      "sourceHash": "81a307a213a65e6c63e355c2725b9370bf434124a96aa855189d07caaef2d449",
+      "sourceCommit": "3c70958a8eb646db96e1a855e1a4edf3b844789e",
+      "sourceHash": "5be5ffe06e2c1821ba0f07950cb4eb95c23d3268a8c58deb44c445aeffc1cd2b",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Vector/Vector-FunctionScore.md",
       "status": "translated",
-      "targetHash": "52192efe494659f5965766d6b046118499c380d0113ecab61ec75e258a207501",
+      "targetHash": "3d06b764c0d2b9a9203d0d67c1cbeb43df29b9847f23b4f18860c406718f4689",
       "targetPath": "content/zh-CN/reference/api/nodejs/nodejs/Vector/Vector-FunctionScore.md"
     },
     {
