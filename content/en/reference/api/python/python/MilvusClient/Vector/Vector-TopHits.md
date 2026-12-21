@@ -2,7 +2,7 @@
 title: "TopHits | Python"
 slug: /python/python/Vector-TopHits
 sidebar_label: "TopHits"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

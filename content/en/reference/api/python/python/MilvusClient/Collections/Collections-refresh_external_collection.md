@@ -2,7 +2,7 @@
 title: "refresh_external_collection() | Python"
 slug: /python/python/Collections-refresh_external_collection
 sidebar_label: "refresh_external_collection()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

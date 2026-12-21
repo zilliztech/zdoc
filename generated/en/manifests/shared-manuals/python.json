@@ -12,7 +12,7 @@
       "next": "b806f9e7589680ab11304a1af1045af49b0d37cc"
     },
     "tools": {
-      "zdoc": "000558d11cca21a15f1507946f96bc2c231babef"
+      "zdoc": "ce5cb09ee9553ab9cb6fc87368439e74f3383603"
     },
     "config": {
       "files": [
@@ -22,7 +22,7 @@
         },
         {
           "path": "content/Client-session.md",
-          "sha256": "66aab33043334d286c351489512887a3b8dd168bf4db29ac31e866e133c51368"
+          "sha256": "81713c7da9374d4dace275cb6fcd8a9790638160b3021e6bcc135499cd4058f1"
         },
         {
           "path": "content/VolumeFileManager-upload_file_to_volume.md",
@@ -46,7 +46,7 @@
         },
         {
           "path": "manual.yaml",
-          "sha256": "6b1cd7c09fd79bdaf7123aac7da02867f98ca270fe94e187b85f5ffd8d6ef385"
+          "sha256": "9c60854ac2710ebf54c3e41ae782e8584f73a38962316fe5722889ca56d6f261"
         },
         {
           "path": "product-names.yaml",
@@ -1289,7 +1289,7 @@
       "channel": "current",
       "output": {
         "path": "python/FileResource/FileResource-add_file_resource.md",
-        "sha256": "4126d4085c4212dab0cb8cf965d1132b0659c61a2dccd43f340b41fb8aaf88dd"
+        "sha256": "3012cb8fed766605f71853f1bf2f1532f52fb0a6175aaf6ca72cf9707deec3d0"
       }
     },
     {
@@ -1303,7 +1303,7 @@
       "channel": "current",
       "output": {
         "path": "python/FileResource/FileResource-list_file_resources.md",
-        "sha256": "91be7f6598cae3dfe0f5d8f31cb8932c84825caae9f61bfb1172d8483f2f3002"
+        "sha256": "9f513ea384990375f13464e90e9b7ea8f8820073b27cbfc0073b634b08c84295"
       }
     },
     {
@@ -1317,7 +1317,7 @@
       "channel": "current",
       "output": {
         "path": "python/FileResource/FileResource-remove_file_resource.md",
-        "sha256": "664314a52258887b073da51013749a692a281377bac9deac3e008387eaac11ec"
+        "sha256": "3b5f12d61401fcb1efa10c06a4389c83ecbad2a0ab197ea23caa38916e4db783"
       }
     },
     {
@@ -1780,7 +1780,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Client/Client-session.md",
-        "sha256": "910fbb2f2b550c11eee29424bbe75763ccb38c82669e86603d4c759511258b1d"
+        "sha256": "982849567bce10f6092fbe73fb256d1870ddb995c34012193c4a48022dc4397b"
       }
     },
     {
@@ -2419,7 +2419,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Collections/Collections-get_refresh_external_collection_progress.md",
-        "sha256": "a0d154b5d518809675aa85c437f5f51c83a22602e0ef99e30ff60f74f0182a41"
+        "sha256": "675b5cd142c717c77cf1e8b994a07f31ae12cb5d818b03b297cc3947fb7603ab"
       }
     },
     {
@@ -2475,7 +2475,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Collections/Collections-list_refresh_external_collection_jobs.md",
-        "sha256": "88ef067070403d3979fe5898a5da5d2b8b34e8814f6058d7a26289957dfd4fac"
+        "sha256": "9b68cdcdd9ad1b235db9cde9d208ca8be52e0fda34ece29e551e9646b78793e3"
       }
     },
     {
@@ -2489,7 +2489,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Collections/Collections-refresh_external_collection.md",
-        "sha256": "4029932bcdc4c61ff2c8b8d3414dbcb0579fc1c19b27e0d0c886cfbaf40a578e"
+        "sha256": "89a1fa40764d2de5331db376c1646d7119d5e73be275ba2a963960d13dd99a91"
       }
     },
     {
@@ -3261,7 +3261,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-create_snapshot.md",
-        "sha256": "d191d012678fad4e39454d11c1461641d14f743eeecb8a41e237b3fba9e0c0f7"
+        "sha256": "7260e3866efe618244e27d99526b981a27ffe6ea75c31d596fffaac387da353c"
       }
     },
     {
@@ -3275,7 +3275,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-describe_snapshot.md",
-        "sha256": "da2ff76c004af2911bbeb15826d2bec6180a64b0e6681d1537bbf149db79e770"
+        "sha256": "97c4d685111cf6c162e952001fe012491a10f1ec77c1d37647880ba64f2f5938"
       }
     },
     {
@@ -3289,7 +3289,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-drop_snapshot.md",
-        "sha256": "ee813757e5db3881a0ad97acbb4f20a1817cd751f2de9d5a342493fb1f1de474"
+        "sha256": "ef7b21fe438ea5d05c1d7afe491bf7931fb0fffbf1144eb0fde5075500ab1cbb"
       }
     },
     {
@@ -3303,7 +3303,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-get_restore_snapshot_state.md",
-        "sha256": "78685fcd22f869003ef2d213a5cbd2ee0f90f43ed29ba242a6e8637efe52bc05"
+        "sha256": "ea87a89053cd90935ada49f47aa8b3f1a432a3fa6505ee4d8437e23e667df0d6"
       }
     },
     {
@@ -3317,7 +3317,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-list_restore_snapshot_jobs.md",
-        "sha256": "fc512ef778ff7a1b3b742aafabb993450654e74d2f6c556aaf75a7bce8cc0db0"
+        "sha256": "286561b818726707eda301ed608e52f55640514cbea89e4b5113d7ac0dac5d3d"
       }
     },
     {
@@ -3331,7 +3331,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-list_snapshots.md",
-        "sha256": "0e382a8be8677a79ca1207d1d1af67d485d25d95a584be8428d8ee3f719d7b85"
+        "sha256": "1f180b05b817298c512406e926c417faa60a569f2696a9cf694693dfddcbc72c"
       }
     },
     {
@@ -3345,7 +3345,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-pin_snapshot_data.md",
-        "sha256": "f3aab5954214ea40d4a4b4a8494565a866453c1b1af815c0aed9b4139a50aae9"
+        "sha256": "13f8457f098def195fe4f83e06cd106bf839d1149e99755e0dc57ac7f1758f66"
       }
     },
     {
@@ -3359,7 +3359,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-restore_snapshot.md",
-        "sha256": "520b64665c09654b995d48af2ef1621f4c4943cb9db017c4a02ee972598bc737"
+        "sha256": "c05c41abf06757df555f24bc61f6c134d1c730887590bf9eac6e5eba2fde0ecc"
       }
     },
     {
@@ -3373,7 +3373,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Snapshot/Snapshot-unpin_snapshot_data.md",
-        "sha256": "bcdb73a6a2978c93353631f737bf681379e3365fc8e3af57dd67e65fb2abbb8f"
+        "sha256": "11637b7d40a755becf348a59c96ec76ce5a49724b4553d5b743851d2acfe2585"
       }
     },
     {
@@ -3387,7 +3387,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/Vector-AggregationBucket.md",
-        "sha256": "445cdd1490a4647e7ea0c5b4e7f4210b8cbdebf6a9e82c9631a1a347a476b26a"
+        "sha256": "584bc2159137d10a10fe513264605f625a5bf2aa28b3c910b55076cec69b928d"
       }
     },
     {
@@ -3401,7 +3401,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/Vector-AggregationHit.md",
-        "sha256": "504957ad84b21eae01598a34a90a3bbe95c90552e90b2fadd2229c249c6cf694"
+        "sha256": "f395b5b42e135aaeceb06092295c15c8c03238ce631cb65835aa6ae3c364cad6"
       }
     },
     {
@@ -3512,7 +3512,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/FieldOp/FieldOp-FieldOp.md",
-        "sha256": "92a593628b5924804701ecb241926d60a4b171f1dad5831f06e42930f9b87d88"
+        "sha256": "02c42a95d19dfdc8a3a90f862931980d88e0d52ce226517ea9ff2b13317c318f"
       }
     },
     {
@@ -3526,7 +3526,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/FieldOp/FieldOp-FieldOpType.md",
-        "sha256": "86c5fae9d0dbe14245f6f9322f01d54ef7f6147f1c9b8dd7305b13f60a40658c"
+        "sha256": "d8265d3d95001e62153d9f09e46536b61090980e797421c54941565263a9505e"
       }
     },
     {
@@ -3540,7 +3540,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/FieldOp/FieldOp-array_append.md",
-        "sha256": "22b15b51e125e1581e06aceaa316e4f192572a64f6ee8e3693ffb679418a8109"
+        "sha256": "f726cbc877220fa4e239c6260435c56cd94286dad0e5f6003e0e8cb286242a09"
       }
     },
     {
@@ -3554,7 +3554,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/FieldOp/FieldOp-array_remove.md",
-        "sha256": "80fe433d4b7aabd8e3be0b4f1c788434fcb6d78575d488f3acdd224ad9864766"
+        "sha256": "83301a6f3d76c516a9f73756548587271b2df8a5e1a19d5256ba78231cc34238"
       }
     },
     {
@@ -3581,7 +3581,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/FieldOp/FieldOp-replace.md",
-        "sha256": "eaf54b7c50d1de5400ef3efe64e908b52f185f8591bb2fd3f4c37c0e3d1d9636"
+        "sha256": "c3407e7bfc9d8db562dac279abc3224aeecab6da2b55a413f58ad4f91f817a13"
       }
     },
     {
@@ -3678,7 +3678,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/Vector-SearchAggregation.md",
-        "sha256": "93a0df527e359c311a06f404131e1f98f27ad23128c9be0e12ba2a48567e08d6"
+        "sha256": "85e3561485fa38f6473ad4d7eca6cf3abe36ac606c258617253270fba93b1963"
       }
     },
     {
@@ -3692,7 +3692,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Vector/Vector-TopHits.md",
-        "sha256": "b414c813d83c2f7c63dc0f6814ad61a017e4d73bb9f8572f565bb59d247da5e3"
+        "sha256": "2e55ff843ba285fed12ce1bc2318088c852cba76a9a9c8839bf80d9febafe09a"
       }
     },
     {
@@ -4412,15 +4412,15 @@
     },
     {
       "path": "python/FileResource/FileResource-add_file_resource.md",
-      "sha256": "4126d4085c4212dab0cb8cf965d1132b0659c61a2dccd43f340b41fb8aaf88dd"
+      "sha256": "3012cb8fed766605f71853f1bf2f1532f52fb0a6175aaf6ca72cf9707deec3d0"
     },
     {
       "path": "python/FileResource/FileResource-list_file_resources.md",
-      "sha256": "91be7f6598cae3dfe0f5d8f31cb8932c84825caae9f61bfb1172d8483f2f3002"
+      "sha256": "9f513ea384990375f13464e90e9b7ea8f8820073b27cbfc0073b634b08c84295"
     },
     {
       "path": "python/FileResource/FileResource-remove_file_resource.md",
-      "sha256": "664314a52258887b073da51013749a692a281377bac9deac3e008387eaac11ec"
+      "sha256": "3b5f12d61401fcb1efa10c06a4389c83ecbad2a0ab197ea23caa38916e4db783"
     },
     {
       "path": "python/MilvusClient/Authentication/Authentication-add_privileges_to_group.md",
@@ -4556,7 +4556,7 @@
     },
     {
       "path": "python/MilvusClient/Client/Client-session.md",
-      "sha256": "910fbb2f2b550c11eee29424bbe75763ccb38c82669e86603d4c759511258b1d"
+      "sha256": "982849567bce10f6092fbe73fb256d1870ddb995c34012193c4a48022dc4397b"
     },
     {
       "path": "python/MilvusClient/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md",
@@ -4692,7 +4692,7 @@
     },
     {
       "path": "python/MilvusClient/Collections/Collections-get_refresh_external_collection_progress.md",
-      "sha256": "a0d154b5d518809675aa85c437f5f51c83a22602e0ef99e30ff60f74f0182a41"
+      "sha256": "675b5cd142c717c77cf1e8b994a07f31ae12cb5d818b03b297cc3947fb7603ab"
     },
     {
       "path": "python/MilvusClient/Collections/Collections-has_collection.md",
@@ -4708,11 +4708,11 @@
     },
     {
       "path": "python/MilvusClient/Collections/Collections-list_refresh_external_collection_jobs.md",
-      "sha256": "88ef067070403d3979fe5898a5da5d2b8b34e8814f6058d7a26289957dfd4fac"
+      "sha256": "9b68cdcdd9ad1b235db9cde9d208ca8be52e0fda34ece29e551e9646b78793e3"
     },
     {
       "path": "python/MilvusClient/Collections/Collections-refresh_external_collection.md",
-      "sha256": "4029932bcdc4c61ff2c8b8d3414dbcb0579fc1c19b27e0d0c886cfbaf40a578e"
+      "sha256": "89a1fa40764d2de5331db376c1646d7119d5e73be275ba2a963960d13dd99a91"
     },
     {
       "path": "python/MilvusClient/Collections/Collections-rename_collection.md",
@@ -4984,39 +4984,39 @@
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-create_snapshot.md",
-      "sha256": "d191d012678fad4e39454d11c1461641d14f743eeecb8a41e237b3fba9e0c0f7"
+      "sha256": "7260e3866efe618244e27d99526b981a27ffe6ea75c31d596fffaac387da353c"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-describe_snapshot.md",
-      "sha256": "da2ff76c004af2911bbeb15826d2bec6180a64b0e6681d1537bbf149db79e770"
+      "sha256": "97c4d685111cf6c162e952001fe012491a10f1ec77c1d37647880ba64f2f5938"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-drop_snapshot.md",
-      "sha256": "ee813757e5db3881a0ad97acbb4f20a1817cd751f2de9d5a342493fb1f1de474"
+      "sha256": "ef7b21fe438ea5d05c1d7afe491bf7931fb0fffbf1144eb0fde5075500ab1cbb"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-get_restore_snapshot_state.md",
-      "sha256": "78685fcd22f869003ef2d213a5cbd2ee0f90f43ed29ba242a6e8637efe52bc05"
+      "sha256": "ea87a89053cd90935ada49f47aa8b3f1a432a3fa6505ee4d8437e23e667df0d6"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-list_restore_snapshot_jobs.md",
-      "sha256": "fc512ef778ff7a1b3b742aafabb993450654e74d2f6c556aaf75a7bce8cc0db0"
+      "sha256": "286561b818726707eda301ed608e52f55640514cbea89e4b5113d7ac0dac5d3d"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-list_snapshots.md",
-      "sha256": "0e382a8be8677a79ca1207d1d1af67d485d25d95a584be8428d8ee3f719d7b85"
+      "sha256": "1f180b05b817298c512406e926c417faa60a569f2696a9cf694693dfddcbc72c"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-pin_snapshot_data.md",
-      "sha256": "f3aab5954214ea40d4a4b4a8494565a866453c1b1af815c0aed9b4139a50aae9"
+      "sha256": "13f8457f098def195fe4f83e06cd106bf839d1149e99755e0dc57ac7f1758f66"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-restore_snapshot.md",
-      "sha256": "520b64665c09654b995d48af2ef1621f4c4943cb9db017c4a02ee972598bc737"
+      "sha256": "c05c41abf06757df555f24bc61f6c134d1c730887590bf9eac6e5eba2fde0ecc"
     },
     {
       "path": "python/MilvusClient/Snapshot/Snapshot-unpin_snapshot_data.md",
-      "sha256": "bcdb73a6a2978c93353631f737bf681379e3365fc8e3af57dd67e65fb2abbb8f"
+      "sha256": "11637b7d40a755becf348a59c96ec76ce5a49724b4553d5b743851d2acfe2585"
     },
     {
       "path": "python/MilvusClient/Vector/EmbeddingList/EmbeddingList-EmbeddingList.md",
@@ -5044,19 +5044,19 @@
     },
     {
       "path": "python/MilvusClient/Vector/FieldOp/FieldOp-FieldOp.md",
-      "sha256": "92a593628b5924804701ecb241926d60a4b171f1dad5831f06e42930f9b87d88"
+      "sha256": "02c42a95d19dfdc8a3a90f862931980d88e0d52ce226517ea9ff2b13317c318f"
     },
     {
       "path": "python/MilvusClient/Vector/FieldOp/FieldOp-FieldOpType.md",
-      "sha256": "86c5fae9d0dbe14245f6f9322f01d54ef7f6147f1c9b8dd7305b13f60a40658c"
+      "sha256": "d8265d3d95001e62153d9f09e46536b61090980e797421c54941565263a9505e"
     },
     {
       "path": "python/MilvusClient/Vector/FieldOp/FieldOp-array_append.md",
-      "sha256": "22b15b51e125e1581e06aceaa316e4f192572a64f6ee8e3693ffb679418a8109"
+      "sha256": "f726cbc877220fa4e239c6260435c56cd94286dad0e5f6003e0e8cb286242a09"
     },
     {
       "path": "python/MilvusClient/Vector/FieldOp/FieldOp-array_remove.md",
-      "sha256": "80fe433d4b7aabd8e3be0b4f1c788434fcb6d78575d488f3acdd224ad9864766"
+      "sha256": "83301a6f3d76c516a9f73756548587271b2df8a5e1a19d5256ba78231cc34238"
     },
     {
       "path": "python/MilvusClient/Vector/FieldOp/FieldOp-path_replace.md",
@@ -5064,7 +5064,7 @@
     },
     {
       "path": "python/MilvusClient/Vector/FieldOp/FieldOp-replace.md",
-      "sha256": "eaf54b7c50d1de5400ef3efe64e908b52f185f8591bb2fd3f4c37c0e3d1d9636"
+      "sha256": "c3407e7bfc9d8db562dac279abc3224aeecab6da2b55a413f58ad4f91f817a13"
     },
     {
       "path": "python/MilvusClient/Vector/Highlighter/Highlighter-LexicalHighlighter.md",
@@ -5080,11 +5080,11 @@
     },
     {
       "path": "python/MilvusClient/Vector/Vector-AggregationBucket.md",
-      "sha256": "445cdd1490a4647e7ea0c5b4e7f4210b8cbdebf6a9e82c9631a1a347a476b26a"
+      "sha256": "584bc2159137d10a10fe513264605f625a5bf2aa28b3c910b55076cec69b928d"
     },
     {
       "path": "python/MilvusClient/Vector/Vector-AggregationHit.md",
-      "sha256": "504957ad84b21eae01598a34a90a3bbe95c90552e90b2fadd2229c249c6cf694"
+      "sha256": "f395b5b42e135aaeceb06092295c15c8c03238ce631cb65835aa6ae3c364cad6"
     },
     {
       "path": "python/MilvusClient/Vector/Vector-BaseRanker.md",
@@ -5104,11 +5104,11 @@
     },
     {
       "path": "python/MilvusClient/Vector/Vector-SearchAggregation.md",
-      "sha256": "93a0df527e359c311a06f404131e1f98f27ad23128c9be0e12ba2a48567e08d6"
+      "sha256": "85e3561485fa38f6473ad4d7eca6cf3abe36ac606c258617253270fba93b1963"
     },
     {
       "path": "python/MilvusClient/Vector/Vector-TopHits.md",
-      "sha256": "b414c813d83c2f7c63dc0f6814ad61a017e4d73bb9f8572f565bb59d247da5e3"
+      "sha256": "2e55ff843ba285fed12ce1bc2318088c852cba76a9a9c8839bf80d9febafe09a"
     },
     {
       "path": "python/MilvusClient/Vector/Vector-delete.md",

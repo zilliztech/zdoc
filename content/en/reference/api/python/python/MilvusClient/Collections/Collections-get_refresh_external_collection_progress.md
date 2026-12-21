@@ -2,7 +2,7 @@
 title: "get_refresh_external_collection_progress() | Python"
 slug: /python/python/Collections-get_refresh_external_collection_progress
 sidebar_label: "get_refresh_external_collection_progress()"
-beta: PUBLIC
+beta: false
 added_since: v3.0.x
 last_modified: v3.0.x
 deprecate_since: false

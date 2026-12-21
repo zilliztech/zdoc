@@ -2,7 +2,7 @@
 title: "get_restore_snapshot_state() | Python"
 slug: /python/python/Snapshot-get_restore_snapshot_state
 sidebar_label: "get_restore_snapshot_state()"
-beta: ON REQUEST
+beta: false
 added_since: v3.0.x
 last_modified: false
 deprecate_since: false
