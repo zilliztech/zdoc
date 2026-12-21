@@ -26,6 +26,7 @@ const {extractUpstreamSkeleton, loadCliUpstreamLock, readSkeletonFile, validateS
 const {buildUpstreamGapReport, renderGapReportMarkdown} = require('./cliUpstreamDiff')
 const {installCliMetaTree, reconcileCliFragments} = require('./cliFragmentReconcile')
 const {normalizeLaneTranslationMode, pickTranslationOptions} = require('../../common/upstream/lane-translation')
+const {renderProsePatchAgentMarkdown} = require('../../common/upstream/prose-patch-agent')
 const {
     GITHUB_API,
     compareVersions,
@@ -229,6 +230,11 @@ function renderRefreshReportMarkdown(report) {
         }
         if (generation) lines.push(`- generation smoke gate: ${generation.pages} English/zh pages`)
     }
+    if (report.narrative?.agent && report.narrative.agent.status !== 'off') {
+        lines.push(...renderProsePatchAgentMarkdown(report.narrative.agent, {
+            storeSummary: report.narrative.agentDecisionStore ?? null,
+        }))
+    }
     lines.push('')
     lines.push('### Review checklist')
     lines.push('')
@@ -236,6 +242,11 @@ function renderRefreshReportMarkdown(report) {
     lines.push('- [ ] `--verify-skeleton` reproduces the committed baseline at the new pin')
     lines.push('- [ ] seeded commands and options above are curated; hidden commands stay ledger-gated')
     lines.push('- [ ] pending zh-CN x-i18n keys listed above are completed by the shared translation stage; do not merge untranslated mechanical ja-JP seeds as zh-CN')
+    if (report.narrative?.agent && report.narrative.agent.status !== 'off') {
+        lines.push(report.narrative.agent.mode === 'apply'
+            ? '- [ ] re-read the prose-patch agent applied entries above; model-drafted prose is validated, not human-written'
+            : '- [ ] review the prose-patch agent proposals above before merging; proposals are never auto-applied')
+    }
     lines.push('- [ ] `pnpm test:cli-upstream`, `pnpm test:cli-publication-contract` and the change-scoped union are green')
     return lines.join('\n')
 }
@@ -264,6 +275,7 @@ async function runRefresh({
     outDir = null,
     mode: explicitMode = null,
     translation = {},
+    agent = null,
     ...translationOptions
 }) {
     const mode = explicitMode !== null && explicitMode !== undefined
@@ -376,6 +388,7 @@ async function runRefresh({
                     translationMode: mode,
                     translation: effectiveTranslation,
                     changedKeys: runTranslation.changedKeys,
+                    ...(agent ? {agent: {...agent, artifactDir: agent.artifactDir ?? outDir}} : {}),
                 })
                 if (writesProduction) {
                     installCliMetaTree({from: stagedMeta, to: metaRoot, lockPath, lock: nextLock})

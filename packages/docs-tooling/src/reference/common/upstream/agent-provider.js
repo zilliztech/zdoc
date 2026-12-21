@@ -272,9 +272,19 @@ function resolveScopeKnobs({scopeConfig = {}, env = process.env, scope = scopeCo
     if (!id) fail('AGENT_SCOPE_STAGE_INVALID', `${scope} stage id must be a non-empty string`)
     if (seenStageIds.has(id)) fail('AGENT_SCOPE_STAGE_DUPLICATE', `${scope} stage id ${id}`)
     seenStageIds.add(id)
-    const stageMode = normalizeMode(stage.mode ?? mode, `${scope}/${id} mode`)
+    const stageModeEnvName = nonEmptyString(stage.modeVar) ?? nonEmptyString(stage.mode_var)
+    const envStageMode = stageModeEnvName ? nonEmptyString(effectiveEnv[stageModeEnvName]) : null
+    const stageMode = normalizeMode(envStageMode ?? stage.mode ?? mode, `${scope}/${id} mode`)
     const enabled = typeof stage.enabled === 'boolean' ? stage.enabled : stageMode !== 'off'
     const stageLimits = normalizeAgentLimits(stage.limits ?? {}, scopeLimits)
+    const stageLimitsEnvName = nonEmptyString(stage.limitsVar) ?? nonEmptyString(stage.limits_var)
+    if (stageLimitsEnvName) {
+      const rawLimit = nonEmptyString(effectiveEnv[stageLimitsEnvName])
+      if (rawLimit && /^[0-9]+$/u.test(rawLimit)) {
+        const parsed = Number(rawLimit)
+        if (Number.isInteger(parsed) && parsed > 0) stageLimits.maxItems = parsed
+      }
+    }
     const stageMissingKey = normalizeMissingKeyPolicy(
       stage.missingKey ?? stage.missing_key ?? scopeMissingKey,
       `${scope}/${id} missingKey`,

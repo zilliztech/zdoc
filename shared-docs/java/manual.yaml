@@ -3081,7 +3081,7 @@ metadata:
       - releasePartitions()
       - javaV230
   Snapshots/createSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation creates a snapshot for a collection.
@@ -3101,7 +3101,7 @@ metadata:
       - createSnapshot()
       - javaV230
   Snapshots/describeSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation gets detailed metadata for a snapshot.
@@ -3121,7 +3121,7 @@ metadata:
       - describeSnapshot()
       - javaV230
   Snapshots/dropSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation permanently drops a snapshot from a collection.
@@ -3141,7 +3141,7 @@ metadata:
       - dropSnapshot()
       - javaV230
   Snapshots/getRestoreSnapshotState.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation gets the state and progress of a restore snapshot job.
@@ -3161,7 +3161,7 @@ metadata:
       - getRestoreSnapshotState()
       - javaV230
   Snapshots/listRestoreSnapshotJobs.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists restore snapshot jobs, optionally scoped to a database and collection.
@@ -3181,7 +3181,7 @@ metadata:
       - listRestoreSnapshotJobs()
       - javaV230
   Snapshots/listSnapshots.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation lists snapshots, optionally scoped to a database and collection.
@@ -3201,7 +3201,7 @@ metadata:
       - listSnapshots()
       - javaV230
   Snapshots/pinSnapshotData.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation pins snapshot data for a limited time so it is not garbage-collected while being copied or inspected.
@@ -3221,7 +3221,7 @@ metadata:
       - pinSnapshotData()
       - javaV230
   Snapshots/restoreSnapshot.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation starts an asynchronous job to restore a snapshot into a target collection.
@@ -3241,7 +3241,7 @@ metadata:
       - restoreSnapshot()
       - javaV230
   Snapshots/unpinSnapshotData.md:
-    beta: ON REQUEST
+    beta: false
     deprecate_since: false
     added_since: v3.0.x
     description: This operation releases a snapshot data pin created by `pinSnapshotData()`.

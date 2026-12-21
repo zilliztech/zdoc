@@ -171,3 +171,61 @@ test('the scan step delegates the card status to the shared reportStatus rule', 
   assert.match(scan.run, /reportStatus\(report\)/)
   assert.doesNotMatch(scan.run, /drifting\.length === 0/)
 })
+
+test('the refresh workflow wires mode, kill-switch delivery blocking, and source-aware paid stages', () => {
+  const inputs = refresh.on.workflow_dispatch.inputs
+  assert.equal(inputs.mode.default, 'apply')
+  assert.equal(inputs.mode.type, 'string')
+  const refreshJob = refresh.jobs.refresh
+  assert.equal(refreshJob.env.REST_UPSTREAM_AUTO_REFRESH_DISABLED, "${{ vars.REST_UPSTREAM_AUTO_REFRESH_DISABLED || '' }}")
+  assert.equal(refreshJob.env.REST_UPSTREAM_AGENT_MAX_ITEMS, "${{ vars.REST_UPSTREAM_AGENT_MAX_ITEMS || '' }}")
+  const validate = stepNamed(refreshJob, 'Validate dispatch inputs')
+  assert.equal(validate.env.MODE, '${{ inputs.mode }}')
+  assert.match(validate.run, /case "\$MODE" in/)
+  assert.match(validate.run, /report\|stage\|apply/)
+  const policy = stepNamed(refreshJob, 'Resolve refresh policy')
+  assert.ok(policy)
+  assert.equal(policy.id, 'policy')
+  assert.equal(policy.env.MODE, '${{ inputs.mode }}')
+  assert.equal(policy.env.SOURCE, '${{ inputs.source }}')
+  assert.match(policy.run, /scripts\/rest-upstream\/refresh-policy\.js/)
+  assert.match(policy.run, /--github-output "\$GITHUB_OUTPUT"/)
+
+  const decide = stepNamed(refreshJob, 'Decide the refresh stances')
+  assert.equal(decide.if, "${{ steps.policy.outputs.decide_batches == 'true' }}")
+  assert.equal(decide.env.MODE, '${{ inputs.mode }}')
+  assert.match(decide.run, /--mode "\$MODE"/)
+  assert.match(decide.run, /--agent-artifacts-dir/)
+  assert.match(decide.run, /--rest-decisions-out/)
+  const branch = stepNamed(refreshJob, 'Plan the branch placements')
+  assert.equal(branch.if, "${{ steps.policy.outputs.branch_plan == 'true' }}")
+  assert.match(branch.run, /--mode "\$MODE"/)
+  const describe = stepNamed(refreshJob, 'Describe the added and mirrored fields')
+  assert.equal(describe.if, "${{ steps.policy.outputs.mode != 'report' && steps.policy.outputs.describe_additions == 'true' }}")
+  assert.match(describe.run, /--mode "\$MODE"/)
+  const translate = stepNamed(refreshJob, 'Translate the added and mirrored prose')
+  assert.equal(translate.if, "${{ steps.policy.outputs.mode != 'report' }}")
+  assert.match(translate.run, /--mode "\$MODE"/)
+  assert.doesNotMatch(translate.run, /--mode apply/)
+
+  // Report mode never assembles/applies; stage mode and the kill switch never land or deliver.
+  for (const name of ['Assemble the change set deterministically', 'Apply the change set deterministically']) {
+    assert.equal(stepNamed(refreshJob, name).if, "${{ steps.policy.outputs.mode != 'report' }}", name)
+  }
+  for (const name of [
+    'Land applied fragments, titles, inventories, and the lock pin bump on the refresh branch',
+    'Gate the ledger accounting for the refreshed surface',
+    'Verify canonical fragment bytes',
+    'Assert release-track projections (drift gate)',
+    'Run the change-scoped test union',
+    'Check whitespace',
+    'Check for a verified no-op',
+  ]) {
+    assert.equal(stepNamed(refreshJob, name).if, "${{ steps.policy.outputs.deliver == 'true' }}", name)
+  }
+  const openPull = stepNamed(refreshJob, 'Open the refresh pull request')
+  assert.equal(openPull.if, "${{ steps.noop.outputs.receipt == '' && steps.policy.outputs.deliver == 'true' }}")
+  const land = stepNamed(refreshJob, 'Land applied fragments, titles, inventories, and the lock pin bump on the refresh branch')
+  assert.match(land.run, /rest-decisions\.jsonl/)
+  assert.match(land.run, /recordRestDecisions/)
+})

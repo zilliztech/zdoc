@@ -4,7 +4,7 @@
     "02-collection-operations.json": "ae8c57b09ca4891a59093be41c7ba417393a47a0b5572a0a68b00445789c6306",
     "03-vector-operations.json": "27bc31e809dd503fdb59fbb0e34e928f1e4345f8e8c866bdb7d5baef03ff21f2",
     "04-vector-operations-v2.json": "b1a23576effad466facc94b23fb87fe728f9975c07cfb6c5c2326445f3cccf31",
-    "05-collection-operations-v2.json": "6977a20506c9a9912f55afbf0e6e21aad3ad8faf2611a211ab45898f2ff3fc53",
+    "05-collection-operations-v2.json": "e519bd9c4728fb892aa83f783d5e072b6cd2e5a35d28b3abe6b805801350a7ea",
     "06-database-operations-v2.json": "8126b898e8dfa16adb90da3f5feb41144150f77dd09fa35814786a84ad311d13",
     "07-index-operations-v2.json": "d08057c965fdaf2b36ea5887b042a978af010fe1b729034d99dee1c11c9b39f9",
     "08-partition-operations-v2.json": "bef54883b31fde0ee4e23058976af1b77bc78f41a7818c644d9dfc428d937841",
@@ -32,18 +32,18 @@
     "30-global-clusters.json": "9e7a8fde862ff53d87816025a8a303443acb5f7d7991b1f693a39b2678cff8a5",
     "31-storage-integration-v2.json": "3b2069acf409a5f03d2e93dc39af6828af4e0542e69cfd632c11055f423421f4",
     "32-spark-job-v2.json": "a37fc408807e29900a699c6f9a53349edd4eb72e00f2227c1a2e699f273d5509",
-    "33-on-demand-cluster-operations-v2.json": "0aea09ec89af073853c789ec835f161ba1302aa6c1500e869b865f7536b48720",
+    "33-on-demand-cluster-operations-v2.json": "f9e936df425dab8a6c1651de98d46aff6fc1e219acc8dd8e517562f5411e8cd1",
     "34-cloud-access-control-operations-v2.json": "bcb5a900abea99a2d58cf063a4637423b8b659ec366da96e33d9466e5d241e61",
     "35-cloud-api-key-operations-v2.json": "924f5feaeffb92481d5f33798b7a7c9149d9625b5f6beae21379adb44115274b",
     "36-private-endpoint-operations-v2.json": "049729f6e45d676c5338060171f95a3eb4d9f04fcd8c20b1207a347ca27fede6",
     "37-file-resource-operations-v2.json": "d784ea0945933cd0034dfacaef6f26fca12a2bc708bf8f6ca171498453d4bfd5",
-    "38-snapshot-operations-v2.json": "a0ef4f538ad075d309eda7f40d351ab8683c7c0f638b0225d95a2732bd84874c",
+    "38-snapshot-operations-v2.json": "3f5e32f777de3879757b6a8b903d068ec582278bf46cca305eeabff7d6a5daf7",
     "39-service-account-operations-v2.json": "f86fd7421414f1a3c7b691aeffd77fa2b628a1575c2d57bd220bcccd15f2adea",
     "40-model-integration-operations-v2.json": "3db60d0ae7097a18139067702bdf5339c74de67557fda67d5e7284bda27ba35a",
     "41-customer-managed-encryption-keys-v2.json": "e56161340a334c4a863299e039a66e30b5dac7945afa436c2c6c2ea564f9074f"
   },
-  "generatedAt": "2026-12-21T05:21:36.964Z",
+  "generatedAt": "2026-12-21T05:52:44.494Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "988feb21462d9a2555890ceae18e30dea82eae3d"
+  "toolingSha": "6a1aeff55f9f47784b831ba0a5810525768d70ee"
 }
