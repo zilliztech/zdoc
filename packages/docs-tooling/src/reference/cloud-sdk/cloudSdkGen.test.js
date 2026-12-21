@@ -344,7 +344,7 @@ test('the sidebar nests plane → client → method with explicit keys and paren
 })
 
 test('renderSidebar rejects unknown locales', () => {
-  assert.throws(() => renderSidebar({landing: {}, categories: []}, [], 'ja-JP'), /CLOUD_SDK_GEN_SIDEBAR_LOCALE/)
+  assert.throws(() => renderSidebar({landing: {}, categories: []}, [], 'fr-FR'), /CLOUD_SDK_GEN_SIDEBAR_LOCALE/)
 })
 
 test('renderSignature puts one parameter per line and keeps **kwargs', () => {
@@ -733,6 +733,183 @@ test('a complete zh-CN overlay generates every page, sidebar and manifest', () =
     const method = fs.readFileSync(path.join(contentRoot, 'services/acl/add_acl_group_role.md'), 'utf8')
     assert.match(method, /\[RESTful API\]\(\/reference\/restful\)/)
     assert.doesNotMatch(method, /\/zh-CN\/reference\/restful/)
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+// ---------------------------------------------------------------------------
+// PR-7 P3b full-scope generation (both locales, reviewed-English-only source,
+// fail-closed completeness, invariant fields untouched).
+
+const {
+  buildReviewedEnglishOverlay,
+  writeFullTranslations,
+  writeJson,
+  writeReviewedEnglishOverlay,
+} = require('./upstream/fixtures/minimalSdkP3bFixture')
+const {translationProvenancePath, translationsPath} = require('./cloudSdkFragments')
+
+function generateP3bWith(root, outputRoot, locales = ['en', 'zh-CN', 'ja-JP'], translationScope = 'full') {
+  // No localeRoots override: the generator's built-in locale roots map en and
+  // zh-CN under content/ and ja-JP under the Docusaurus i18n reference tree.
+  return generateReference({
+    locales,
+    outputRoot,
+    fragmentRoot: root,
+    sidebarLocales: locales,
+    translationScope,
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+  })
+}
+
+test('P3b full generation fails closed when reviewed English, provenance or translations are missing or stale', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    const out = path.join(root, 'out')
+    // Legacy summary-only overlay is not enough when P3b is enabled.
+    assert.throws(
+      () => generateP3bWith(root, out, ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN:.*pending-english-review/,
+    )
+
+    // Missing curated English entry (seed fallback) is pending-english-review.
+    const hubSlug = '/cloud-sdk/services/clusters'
+    const {
+      buildFullTranslations,
+    } = require('./upstream/fixtures/minimalSdkP3bFixture')
+    writeEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {
+      includeSingleLineDocstrings: false,
+      omitKeys: [`summary:${hubSlug}`, 'param:clusters#list_clusters#page_size'],
+    }))
+    const partial = buildFullTranslations(root, {locale: 'zh-CN'})
+    writeJson(translationsPath(root, 'zh-CN'), partial.overlay)
+    writeJson(translationProvenancePath(root, 'zh-CN'), partial.provenance)
+    assert.throws(
+      () => generateP3bWith(root, out, ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN:.*summary:.*pending-english-review/,
+    )
+    // Missing ja-JP overlay file fails closed rather than crashing.
+    const completeEnglish = buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false})
+    completeEnglish.paramDescriptions['clusters#list_clusters'].page_size.text = 'Number of `page_size` items to return.'
+    writeEnglishOverlay(root, completeEnglish)
+    writeFullTranslations(root, {locale: 'zh-CN'})
+    assert.throws(
+      () => generateP3bWith(root, out, ['ja-JP']),
+      /CLOUD_SDK_TRANSLATION_MISSING: ja-JP/,
+    )
+
+    // Complete reviewed English + translations, then corrupt provenance/translation.
+    assert.doesNotThrow(() => generateP3bWith(root, path.join(root, 'out-ok'), ['zh-CN']))
+    const provenanceFile = translationProvenancePath(root, 'zh-CN')
+    const provenance = JSON.parse(fs.readFileSync(provenanceFile, 'utf8'))
+    const savedProvenance = JSON.stringify(provenance, null, 2)
+    delete provenance.entries['summary:/cloud-sdk']
+    fs.writeFileSync(provenanceFile, `${JSON.stringify(provenance, null, 2)}\n`)
+    assert.throws(
+      () => generateP3bWith(root, path.join(root, 'out-prov'), ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN:.*pending-unreviewed/,
+    )
+    const stale = JSON.parse(savedProvenance)
+    stale.entries['summary:/cloud-sdk'].sourceHash = '0'.repeat(64)
+    fs.writeFileSync(provenanceFile, `${JSON.stringify(stale, null, 2)}\n`)
+    assert.throws(
+      () => generateP3bWith(root, path.join(root, 'out-stale'), ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN:.*changed/,
+    )
+    fs.writeFileSync(provenanceFile, `${savedProvenance}\n`)
+    const overlayFile = translationsPath(root, 'zh-CN')
+    const overlay = JSON.parse(fs.readFileSync(overlayFile, 'utf8'))
+    const savedOverlay = JSON.stringify(overlay, null, 2)
+    overlay.summaries['/cloud-sdk'] = 'Raw <Tabs>JSX</Tabs> is not safe.'
+    fs.writeFileSync(overlayFile, `${JSON.stringify(overlay, null, 2)}\n`)
+    assert.throws(
+      () => generateP3bWith(root, path.join(root, 'out-invalid'), ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN:.*invalid-translation/,
+    )
+    const broken = JSON.parse(savedOverlay)
+    broken.paramDescriptions['clusters#list_clusters'].page_size = '没有代码 token 的描述'
+    fs.writeFileSync(overlayFile, `${JSON.stringify(broken, null, 2)}\n`)
+    assert.throws(
+      () => generateP3bWith(root, path.join(root, 'out-token'), ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_INCOMPLETE: zh-CN:.*invalid-translation/,
+    )
+    fs.writeFileSync(overlayFile, `${savedOverlay}\n`)
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('P3b full generation renders localized prose for zh-CN and ja-JP while titles, labels, examples and signatures stay invariant', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    writeEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
+    const zh = writeFullTranslations(root, {locale: 'zh-CN', translate: text => `【中文】${text}`})
+    const ja = writeFullTranslations(root, {locale: 'ja-JP', translate: text => `【日本語】${text}`})
+    const out = path.join(root, 'out')
+    const result = generateP3bWith(root, out, ['en', 'zh-CN', 'ja-JP'])
+
+    const zhMethod = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk/services/notebooks/clone.md'), 'utf8')
+    assert.ok(zhMethod.includes('【中文】'))
+    assert.ok(zhMethod.includes(zh.overlay.docstrings['notebooks#clone']))
+    assert.ok(zhMethod.includes(zh.overlay.paramDescriptions['notebooks#clone'].notebook_id))
+    assert.ok(zhMethod.includes(zh.overlay.transportParameters))
+    assert.match(zhMethod, /^title: "clone\(\) \| Cloud"$/m)
+    assert.match(zhMethod, /^sidebar_label: "clone\(\)"$/m)
+    assert.match(zhMethod, /^# clone\(\)$/m)
+    assert.match(zhMethod, /```python\nclone\(\n    notebook_id: str,\n    name: str,/)
+    assert.ok(zhMethod.includes('from zilliz_sdk import ZillizCloudClient'), 'example code stays invariant')
+    assert.ok(!zhMethod.includes('【中文】from zilliz_sdk'), 'examples are never translated')
+
+    const jaRoot = 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/reference/cloud-sdk'
+    const jaMethod = fs.readFileSync(path.join(out, jaRoot, 'services/notebooks/clone.md'), 'utf8')
+    assert.ok(jaMethod.includes('【日本語】'))
+    assert.ok(jaMethod.includes(ja.overlay.docstrings['notebooks#clone']))
+    assert.ok(jaMethod.includes(ja.overlay.paramDescriptions['notebooks#clone'].notebook_id))
+    assert.ok(jaMethod.includes(ja.overlay.transportParameters))
+    assert.match(jaMethod, /^title: "clone\(\) \| Cloud"$/m)
+    assert.match(jaMethod, /^# clone\(\)$/m)
+    assert.match(jaMethod, /^sidebar_label: "clone\(\)"$/m)
+    // H.16: static section labels are not translated; ja-JP falls back to en.
+    assert.ok(jaMethod.includes('**PARAMETERS:**'))
+    assert.ok(jaMethod.includes('**TRANSPORT PARAMETERS:**'))
+    assert.ok(jaMethod.includes('from zilliz_sdk import ZillizCloudClient'))
+
+    const zhHub = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk/services/clusters.md'), 'utf8')
+    assert.ok(zhHub.includes(zh.overlay.docstrings.clusters))
+    assert.match(zhHub, /^title: "clusters \| Cloud"$/m)
+    assert.match(zhHub, /^sidebar_label: "clusters"$/m)
+    assert.match(zhHub, /^# clusters$/m)
+    const jaHub = fs.readFileSync(path.join(out, jaRoot, 'services/clusters.md'), 'utf8')
+    assert.ok(jaHub.includes(ja.overlay.docstrings.clusters))
+    const zhLanding = fs.readFileSync(path.join(out, 'content/zh-CN/reference/cloud-sdk/index.md'), 'utf8')
+    assert.ok(zhLanding.includes(zh.overlay.summaries['/cloud-sdk']))
+    assert.ok(zhLanding.includes('pip install zilliz-sdk'), 'landing install commands stay invariant')
+    assert.ok(fs.existsSync(path.join(out, 'generated/ja-JP/manifests/cloud-sdk-derivation.json')))
+    assert.ok(fs.existsSync(path.join(out, 'generated/ja-JP/sidebars/cloud-sdk.sidebar.js')))
+    assert.equal(result.files.length, pages.length * 3)
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('P3b full generation rejects orphan translation overlay keys fail-closed', () => {
+  const root = copyMeta()
+  try {
+    const {pages} = loadPages(root)
+    writeEnglishOverlay(root, buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false}))
+    writeFullTranslations(root, {locale: 'zh-CN'})
+    const file = translationsPath(root, 'zh-CN')
+    const overlay = JSON.parse(fs.readFileSync(file, 'utf8'))
+    overlay.docstrings['clusters#list_clusters'] = '孤立译文'
+    fs.writeFileSync(file, `${JSON.stringify(overlay, null, 2)}\n`)
+    assert.throws(
+      () => generateP3bWith(root, path.join(root, 'out'), ['zh-CN']),
+      /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY: zh-CN: docstring:clusters#list_clusters/,
+    )
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }

@@ -34,8 +34,15 @@ pages:
   model: fragments-skeleton
   pubspec: packages/docs-tooling/src/reference/cloud-sdk/meta
 translation:
+  # H.13/H.14: zh-CN and ja-JP are both supported same-batch locales; the
+  # legacy summary-only overlay stays the default until reviewed English
+  # curation and both locale overlays are ready, then `overlay.scope: full`
+  # enables the P3b all-narrative-fields-except-examples contract (and
+  # generator/publication completeness checks fail closed on any missing
+  # reviewed English source, translation or provenance binding).
   locales:
     - zh-CN
+    - ja-JP
   primary: zh-CN
   pipeline: shared-translation
   surface: summary-overlay
@@ -43,6 +50,11 @@ translation:
     files:
       - packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/zh-CN.json
     scope: summaries
+    schema: contracts/cloud-sdk-translation-overlay.schema.json
+    provenance_required_keys:
+      - sourceHash
+      - provenance
+      - sourceKind
   gate:
     report: pending-list
     stage: fail-closed
@@ -54,10 +66,6 @@ translation:
     applies_to:
       - new-pages
       - new-methods
-  future_scope:
-    docstrings: P3b
-    params: P3b
-    examples: P3b
 agent:
   runtime: shared
   missing_key: degrade

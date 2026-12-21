@@ -9,7 +9,7 @@ const test = require('node:test')
 
 const yaml = require('js-yaml')
 
-const {DEFAULT_LOCK, main, parseArgs, resolveAgentMode, resolveAgentStage, resolveRefreshMode, resolveTranslationMode, resolveTranslationStage} = require('./refresh')
+const {DEFAULT_LOCK, main, parseArgs, resolveAgentMode, resolveAgentStage, resolveRefreshMode, resolveTranslationLocales, resolveTranslationMode, resolveTranslationScope, resolveTranslationStage} = require('./refresh')
 
 const WORKFLOW = path.join(__dirname, '..', '..', '.github', 'workflows', 'cloud-sdk-upstream-refresh.yml')
 const META = 'packages/docs-tooling/src/reference/cloud-sdk/meta'
@@ -42,6 +42,8 @@ test('the committed lock is the default target and the defaults match the lane t
         'agent-min-confidence': undefined,
         mode: undefined,
         'translation-mode': undefined,
+        'translation-scope': undefined,
+        'translation-locales': undefined,
         'translation-model': undefined,
         'translation-base-url': undefined,
         'translation-api-key-env': undefined,
@@ -244,6 +246,25 @@ test('staging and translation modes parse, default safely and whitelist values',
     assert.equal(parsed['translation-model'], 'm')
     assert.equal(parsed['translation-base-url'], 'https://gateway.invalid/v1')
     assert.equal(parsed['translation-api-key-env'], 'DEEPSEEK_API_KEY')
+})
+
+test('P3b translation scope and locale flags whitelist values and default to legacy summaries/zh-CN', () => {
+    assert.equal(resolveTranslationScope(parseArgs([]), {}), 'summaries')
+    assert.equal(resolveTranslationScope(parseArgs(['--translation-scope', 'full']), {}), 'full')
+    assert.equal(resolveTranslationScope(parseArgs([]), {CLOUD_SDK_TRANSLATION_SCOPE: 'full'}), 'full')
+    assert.equal(resolveTranslationScope(parseArgs([]), {}, {defaultScope: 'full'}), 'full')
+    assert.equal(resolveTranslationScope(parseArgs(['--translation-scope', 'summaries']), {}, {defaultScope: 'full'}), 'summaries')
+    assert.throws(() => resolveTranslationScope(parseArgs(['--translation-scope', 'everything']), {}), /CLOUD_SDK_TRANSLATION_SCOPE_INVALID/)
+    assert.equal(resolveTranslationLocales(parseArgs([]), {}), null)
+    assert.deepEqual(resolveTranslationLocales(parseArgs(['--translation-locales', 'zh-CN,ja-JP']), {}), ['zh-CN', 'ja-JP'])
+    assert.deepEqual(resolveTranslationLocales(parseArgs(['--translation-locales', 'ja-JP']), {}), ['ja-JP'])
+    assert.deepEqual(resolveTranslationLocales(parseArgs([]), {CLOUD_SDK_TRANSLATION_LOCALES: 'zh-CN,ja-JP'}), ['zh-CN', 'ja-JP'])
+    assert.throws(() => resolveTranslationLocales(parseArgs(['--translation-locales', 'fr-FR'])), /CLOUD_SDK_TRANSLATION_LOCALE/)
+    assert.throws(() => resolveTranslationLocales(parseArgs(['--translation-locales', 'zh-CN,zh-CN'])), /CLOUD_SDK_TRANSLATION_LOCALE/)
+    assert.throws(() => resolveTranslationLocales(parseArgs(['--translation-locales', ' , '])), /CLOUD_SDK_TRANSLATION_LOCALE/)
+    const parsed = parseArgs(['--translation-scope', 'full', '--translation-locales', 'zh-CN,ja-JP'])
+    assert.equal(parsed['translation-scope'], 'full')
+    assert.equal(parsed['translation-locales'], 'zh-CN,ja-JP')
 })
 
 test('resolveTranslationStage uses the shared D6 chain and never builds a client for report/off', () => {

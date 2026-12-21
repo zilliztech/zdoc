@@ -1,7 +1,7 @@
 'use strict'
 
-// Generic shared zh-CN translation stage for cloud-only generated-reference
-// lanes (US-03 / PR-3, D1).
+// Generic shared translation stage for cloud-only generated-reference lanes
+// (US-03 / PR-3, D1; zh-CN default with ja-JP as the second supported locale).
 //
 // Scope guard: this stage is ONLY for the four cloud-only lanes
 // (`rest`, `cli`, `terraform`, `cloud-sdk`). It deliberately rejects every
@@ -30,6 +30,7 @@ const {validateTranslationPendingArtifact} = require('./production-schemas')
 const TRANSLATION_STAGE_SCHEMA_VERSION = '1.0'
 const CLOUD_ONLY_LANE_IDS = Object.freeze(['rest', 'cli', 'terraform', 'cloud-sdk'])
 const PRIMARY_LOCALE = 'zh-CN'
+const SUPPORTED_LOCALES = Object.freeze(['zh-CN', 'ja-JP'])
 const PROVENANCE_VALUES = Object.freeze(['reviewed', 'translated', 'seed', 'pending'])
 const ACCEPTED_PROVENANCE_VALUES = Object.freeze(['reviewed', 'translated'])
 const TRANSLATION_MODES = Object.freeze(['off', 'report', 'proposals', 'apply'])
@@ -507,8 +508,8 @@ function normalizeTranslationStageDefinition(definition) {
   const lane = assertCloudOnlyLane(definition.lane)
   const scope = nonEmptyString(definition.scope) ?? lane
   const locale = nonEmptyString(definition.locale) ?? PRIMARY_LOCALE
-  if (locale !== PRIMARY_LOCALE) {
-    throw fail('TRANSLATION_STAGE_LOCALE_UNSUPPORTED', `shared translation stage currently supports ${PRIMARY_LOCALE} only`)
+  if (!SUPPORTED_LOCALES.includes(locale)) {
+    throw fail('TRANSLATION_STAGE_LOCALE_UNSUPPORTED', `shared translation stage supports ${SUPPORTED_LOCALES.join(', ')} only`)
   }
   for (const hook of ['collect', 'buildPrompt', 'parseResponse', 'validateTranslation', 'writeBack']) {
     if (definition[hook] !== undefined && typeof definition[hook] !== 'function') {
@@ -567,8 +568,8 @@ async function runTranslationStage(options = {}) {
   const lane = assertCloudOnlyLane(options.lane ?? definition?.lane)
   const scope = nonEmptyString(options.scope ?? definition?.scope) ?? lane
   const locale = nonEmptyString(options.locale ?? definition?.locale) ?? PRIMARY_LOCALE
-  if (locale !== PRIMARY_LOCALE) {
-    throw fail('TRANSLATION_STAGE_LOCALE_UNSUPPORTED', `shared translation stage currently supports ${PRIMARY_LOCALE} only`)
+  if (!SUPPORTED_LOCALES.includes(locale)) {
+    throw fail('TRANSLATION_STAGE_LOCALE_UNSUPPORTED', `shared translation stage supports ${SUPPORTED_LOCALES.join(', ')} only`)
   }
   const stageId = nonEmptyString(options.stageId ?? definition?.stageId) ?? 'translate'
   const mode = options.mode ?? definition?.mode ?? 'off'
@@ -989,6 +990,7 @@ module.exports = {
   LANE_GATE_MODES,
   PRIMARY_LOCALE,
   PROVENANCE_VALUES,
+  SUPPORTED_LOCALES,
   TRANSLATION_MODES,
   TRANSLATION_STAGE_SCHEMA_VERSION,
   assertCloudOnlyLane,

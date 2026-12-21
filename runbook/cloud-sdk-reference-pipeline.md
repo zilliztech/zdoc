@@ -261,7 +261,21 @@ completes missing or changed `summaries[slug]` keys in the staged overlay
 smoke generates both `en` and `zh-CN`, and `stage`/`apply`/`publish` fail closed
 on any pending summary key (`CLOUD_SDK_TRANSLATION_PENDING`). `report` mode
 writes nothing and lists the exact pending keys in `translation-pending.json`.
-ja-JP stays deferred and independent of the zh-CN gate.
+
+The offline P3b contract (PR-7) extends the overlay beyond `summaries` to
+curated docstrings, per-parameter descriptions keyed by stable
+method/parameter identity and the shared `transportParameters` prose for both
+`zh-CN` and `ja-JP`. It is opt-in through `translation.overlay.scope: full`
+(lane config default, overridable with `--translation-scope` /
+`CLOUD_SDK_TRANSLATION_SCOPE`) and only translates merged reviewed English:
+missing curation or `seed`/`agent_proposed` entries are reported as
+`pending-english-review` and block `stage`/`apply`/`publish`. Translation
+provenance is section-keyed with `sourceHash`/`sourceKind` stale detection;
+pending artifacts carry per-section counts, and multi-locale runs also write
+`translation-pending.ja-JP.json`. The staging smoke generates `en`, `zh-CN`
+and `ja-JP` when full scope is enabled. The manual registry still publishes
+zh-CN only (`localizedSites: ['zh-CN']`); ja-JP publication is a separate
+activation step, and no live model call is enabled by the offline contract.
 
 ## When the watchdog fails
 

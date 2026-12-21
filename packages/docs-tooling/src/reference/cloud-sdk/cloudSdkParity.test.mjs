@@ -235,3 +235,35 @@ test('tampered mechanical docstring still fails parity when a curated overlay is
     fs.rmSync(root, {recursive: true, force: true});
   }
 });
+
+test('localized overlay and provenance sidecar validation fails parity closed on malformed or unknown fields', () => {
+  const root = copyMeta();
+  try {
+    const i18n = path.join(root, 'i18n');
+    fs.mkdirSync(i18n, {recursive: true});
+    fs.writeFileSync(path.join(i18n, 'ja-JP.json'), JSON.stringify({locale: 'ja-JP', summaries: {}, unknownField: true}));
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/);
+    fs.writeFileSync(path.join(i18n, 'ja-JP.json'), JSON.stringify({
+      locale: 'ja-JP',
+      summaries: {},
+      docstrings: {'invented#method': '孤立译文'},
+    }));
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY/);
+    fs.rmSync(path.join(i18n, 'ja-JP.json'));
+    fs.writeFileSync(path.join(i18n, 'zh-CN.provenance.json'), JSON.stringify({
+      schemaVersion: '1.0',
+      locale: 'zh-CN',
+      entries: {'summary:/cloud-sdk': {sourceHash: 'not-a-hash', provenance: 'reviewed'}},
+    }));
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID/);
+    fs.rmSync(path.join(i18n, 'zh-CN.provenance.json'));
+    fs.writeFileSync(path.join(i18n, 'en.provenance.json'), JSON.stringify({
+      schemaVersion: '1.0',
+      locale: 'en',
+      entries: {'summary:/cloud-sdk/services/invented': {provenance: 'agent_proposed'}},
+    }));
+    assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY/);
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
+});

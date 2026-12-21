@@ -258,3 +258,31 @@ test('agent-report schema enforces required sections and forbids credential/extr
   validateAgentReportArtifact(withPending)
   assert.throws(() => validateAgentReportArtifact({...report, results: {...report.results, pending: [{id: 'a', reason: ''}]}}), /PRODUCTION_SCHEMA_INVALID/)
 })
+
+test('translation-pending artifact schema supports ja-JP, section grouping and pending-english-review reasons', () => {
+  const pending = {
+    schemaVersion: '1.0',
+    lane: 'cloud-sdk',
+    locale: 'ja-JP',
+    scope: 'full',
+    complete: false,
+    counts: {total: 3, pending: 2, missing: 0, changed: 0, seed: 0, pendingEnglishReview: 1, complete: 1},
+    sections: {
+      summaries: {total: 1, pending: 1, missing: 0, changed: 0, seed: 0, pendingEnglishReview: 1, complete: 0},
+      paramDescriptions: {total: 1, pending: 0, missing: 0, changed: 0, seed: 0, pendingEnglishReview: 0, complete: 1},
+      transportParameters: {total: 1, pending: 1, missing: 1, changed: 0, seed: 0, pendingEnglishReview: 0, complete: 0},
+    },
+    pending: [
+      {key: 'summary:/cloud-sdk', reason: 'pending-english-review', section: 'summaries', sourceKind: 'agent_proposed', detail: 'english-source-agent-proposed'},
+      {key: 'transportParameters', reason: 'missing', section: 'transportParameters', sourceHash: HASH},
+    ],
+    provenance: {accepted: ['reviewed', 'translated'], existing: {reviewed: 1, translated: 0, seed: 0, pending: 0}},
+  }
+  validateTranslationPendingArtifact(pending)
+  validateTranslationPendingArtifact({...pending, locale: 'zh-CN'})
+  validateTranslationPendingArtifact({...pending, pending: [{key: 'param:a#b#c', reason: 'invalid-translation', section: 'paramDescriptions', detail: 'raw-jsx-html'}]})
+  assert.throws(() => validateTranslationPendingArtifact({...pending, locale: 'fr-FR'}), /PRODUCTION_SCHEMA_INVALID/)
+  assert.throws(() => validateTranslationPendingArtifact({...pending, sections: {...pending.sections, unknown: {total: 0, pending: 0, complete: 0}}}), /PRODUCTION_SCHEMA_INVALID/)
+  assert.throws(() => validateTranslationPendingArtifact({...pending, pending: [{key: 'x', reason: 'missing', section: 'bogus'}]}), /PRODUCTION_SCHEMA_INVALID/)
+  assert.throws(() => validateTranslationPendingArtifact({...pending, counts: {...pending.counts, pendingEnglishReview: -1}}), /PRODUCTION_SCHEMA_INVALID/)
+})
