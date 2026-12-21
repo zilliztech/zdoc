@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1147100b3577b061e088eb5a4d67b8e3363f4ef2a8680d668fef228d1b74f31a",
+    "source_sha256": "604d40a4cbb38e54ff200e6743e9077600caf8994d39f986123e0d8680a71d1f",
     "reviewed_pr": 1,
     "updated_at": "2026-12-21T00:11:51.231Z"
   },
@@ -47,25 +47,25 @@
     {
       "anchor": "grant-a-role-to-a-user",
       "en_sha256": "1f593cd160f588be3dd7780b30fa6ef21ed4d3fed2e9dd1c4f577a1e9cf91fa8",
-      "zh_sha256": "c4872c2f2f749469221de4550d1a2455f427dbc57d26ad69de2768fd95aa9cf4",
+      "zh_sha256": "2b112c5dd19446b3221b82dba29e967d9c1092fd9098d585d2b24dfdb943357b",
       "code_blocks": []
     },
     {
       "anchor": "revoke-a-role-from-a-user",
       "en_sha256": "449eb2855c50dd92106130b07075183bac084edb3982d20fd7a73f3ddbf04f75",
-      "zh_sha256": "35a7f8890d866279b9f1d8a657f24a17b06ad0927a9c70e0742b01e79280563d",
+      "zh_sha256": "b4e338fcd18da58a56fd8990c1057dd59695997a743d23c3aded299a147ac22b",
       "code_blocks": []
     },
     {
       "anchor": "edit-a-custom-cluster-role",
       "en_sha256": "206f395cf5bafc98cc2fb8cbbe7b3f4ed6ea6d4e55a612b0b102c25ea9ff12d7",
-      "zh_sha256": "40b61ac6b4148aa5fa9c33a7e94a7774c82c9b6b85568df82e05ab8eed7cb4c3",
+      "zh_sha256": "846a2022da27fe50f28bca9fd3727c1cde7625597f94de3d1bb6879653bf2976",
       "code_blocks": []
     },
     {
       "anchor": "delete-a-custom-cluster-role",
       "en_sha256": "0a4511f23584e04cd4b72dfdab791ee418e7351c09de93252ff47160962dc1a6",
-      "zh_sha256": "541f3505142950b43d0699a22d50d759ebb4f02f1047b68613a8cb041449cb7f",
+      "zh_sha256": "a2deadf7730f19577331878c4f7642349f15a2b1c5dc61e8b2c80f51dc06f487",
       "code_blocks": []
     }
   ]
