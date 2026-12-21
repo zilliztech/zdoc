@@ -21,9 +21,10 @@ short-term artifact.
   `candidateId`, `inputHash` (SHA-256 hex), `actor` (`human` / `agent` /
   `policy` / `system`), `outcome` (`accepted` / `rejected` / `deferred` /
   `needs_human` / `applied`), `reason`, `decidedAt` and optional `appliedAt` /
-  `evidence`. Raw model output, transcripts, call events, proposals and
-  translations are rejected by the closed schema. Lane-specific stores and
-  legacy migrations stay in later work (US-06+).
+  `evidence` / normalized `details` (applier kind and domain subject). Raw
+  model output, transcripts, call events, proposals and translations are
+  rejected by the closed schema. Lane-specific stores and legacy migrations
+  are implemented by `../decision-store.js` (US-06).
 - **Short-term run/replay artifacts** — `production-run.json`,
   `agent-candidates.json`, `agent-report.json`, `agent-decisions.jsonl` and
   `*.proposals.json` live in the run artifact. `agent-decision-artifact.schema.json`

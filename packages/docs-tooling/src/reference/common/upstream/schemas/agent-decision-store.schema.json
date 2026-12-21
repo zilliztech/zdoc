@@ -60,6 +60,14 @@
           "note": { "type": "string" }
         }
       }
+    },
+    "details": {
+      "type": "object",
+      "description": "Optional normalized domain payload for the final decision (for example the applier kind, page, target file, metadata draft or upstream marker request). It is part of the result contract and must never carry raw model transcripts, credentials, proposals or call events.",
+      "additionalProperties": true,
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 }
+      }
     }
   }
 }

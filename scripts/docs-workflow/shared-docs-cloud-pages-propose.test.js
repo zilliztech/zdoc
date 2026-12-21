@@ -2107,3 +2107,21 @@ test('a pending retry range is diffed from pending.from and propose never writes
         assert.equal(await readFile(lockFile, 'utf8'), lockText)
     } finally { await cleanup() }
 })
+
+
+test('agent.missing_key fail from lane.yaml stops the cloud-pages stage before any paid turn', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-missing-key-fail-')
+    try {
+        const fixture = await writeFixture(root)
+        const laneConfig = readFileSync(path.join(__dirname, '../../shared-docs/node/lane.yaml'), 'utf8')
+            .replaceAll('missing_key: degrade', 'missing_key: fail')
+        await writeFile(path.join(fixture.groupDir, 'lane.yaml'), laneConfig)
+        delete process.env.CLOUD_PAGES_ABSENT_KEY
+        let calls = 0
+        await assert.rejects(run(fixture, {
+            apiKeyEnv: 'CLOUD_PAGES_ABSENT_KEY',
+            runThread: async() => { calls += 1; return { text: '' } },
+        }), /missing API key: --api-key-env CLOUD_PAGES_ABSENT_KEY is not set and agent\.missing_key is fail/)
+        assert.equal(calls, 0)
+    } finally { await cleanup() }
+})
