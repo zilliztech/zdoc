@@ -263,5 +263,7 @@
   "删除 Customer Managed Encryption Key 配置": "delete-customer-managed-encryption-key-configuration",
   "生成 Customer Managed Encryption Key 授权材料": "prepare-customer-managed-encryption-key-authorization-materials",
   "校验 Customer Managed Encryption Key 配置": "validate-customer-managed-encryption-key-configuration",
-  "查询当前身份信息": "describe-current-identity"
+  "查询当前身份信息": "describe-current-identity",
+  "查询 Studio 准入状态": "check-studio-access",
+  "申请 Studio 计算权限": "request-studio-compute-access"
 }
