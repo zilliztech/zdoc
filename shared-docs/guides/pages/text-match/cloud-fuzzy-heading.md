@@ -1,1 +1,1 @@
-### TEXT_MATCH_FUZZY expression syntax | PUBLIC
+### TEXT_MATCH_FUZZY expression syntax
