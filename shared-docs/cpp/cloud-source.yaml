@@ -4,8 +4,27 @@ sources:
     repository: "milvus-io/milvus-sdk-cpp"
     track: "master"
     paths:
+      - "src/include/milvus/MilvusClientV2.h"
+      - "src/include/milvus/MilvusClientV2Session.h"
       - "src/include/milvus/request/import/**"
 watchers:
+  # The two registered Client pages that document the cloud-only session surface. The
+  # MilvusClientV2Session header carries the @zillizCloudOnly session class; MilvusClientV2.h
+  # declares the Session() entry point that returns it.
+  - name: "client-session"
+    source: "sdk"
+    paths:
+      - "src/include/milvus/MilvusClientV2.h"
+    discovery: true
+    cloud_pages:
+      - "Client/Session.md"
+  - name: "milvus-client-v2-session"
+    source: "sdk"
+    paths:
+      - "src/include/milvus/MilvusClientV2Session.h"
+    discovery: true
+    cloud_pages:
+      - "Client/MilvusClientV2Session.md"
   - name: "cloud-describe-import-request"
     source: "sdk"
     paths:

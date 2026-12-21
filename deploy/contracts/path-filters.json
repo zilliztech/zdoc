@@ -182,6 +182,7 @@
         "scripts/docs-workflow/shared-docs-adjudicate-proposals*",
         ".github/workflows/shared-docs-cloud-pages-register.yml",
         "scripts/docs-workflow/shared-docs-cloud-pages-register*",
+        "scripts/docs-workflow/replay-shared-docs-cloud-pages*",
         "scripts/lib/cloud-adjudication-state.js"
       ],
       "checks": [

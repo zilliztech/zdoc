@@ -15,6 +15,7 @@ Zilliz Cloud 提供 Free、Serverless、Dedicated 三种部署方式的集群。
 使用 Milvus 3.0.x 的 Dedicated 集群不支持客户管理的加密密钥（CMEK）。
 
 </include>
+
 ### 包年包月 vs 按量计费\{#annual-subscription-vs-usage-based}
 
 Zilliz Cloud 针对 Dedicated 集群提供按量计费和包年包月两种计费模式，以满足不同场景下的用户需求。

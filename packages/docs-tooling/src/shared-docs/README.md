@@ -261,9 +261,12 @@ repository. Add two files next to `manual.yaml`:
   fragments under `packages/docs-tooling/src/reference/rest/meta/openapi/` that
   document the same Cloud capability.
 - `shared-docs/<sdk>/cloud-source.lock.yaml` (tool-owned): every watcher pinned
-  at the commit it was last reviewed at. Generate it with
+  at the commit it was last reviewed at, plus an optional inline `pending` range
+  (`from`, `to`, optional `proposal_id` and `reason`) recorded when that
+  watcher's pages were not all installed. Generate it with
   `serializeCloudSourceLock` (or copy `shared-docs/node/cloud-source.lock.yaml`);
-  the pin advances only when a refresh PR with staged content merges.
+  the pin advances only when a refresh PR with staged content for that watcher
+  merges, and the next run retries a pending watcher from `pending.from`.
 
 `shared-docs-cloud-pages-refresh.yml` discovers every group that owns **both**
 files (no registry change), drafts from the SDK diff, stages only
@@ -309,14 +312,18 @@ adjudication executor uses — no rename, no content edit, no push to `master`.
 The drafting and refresh sandboxes leave the flag off because they stage the
 unregistered draft on purpose.
 
-**Pin advance on merge (the trade-off).** A refresh PR stages the content files
-and the advanced `cloud-source.lock.yaml` in one commit. New-page bytes count:
-merging advances **every** watcher's pin to its head, so a draft the PR lists as
-"not staged" will not be re-proposed until that source changes again. To retry
-it, close the PR without merging: the pin stays behind and the next run re-diffs
-the same range. A run that writes nothing opens no PR, pushes nothing, and
-advances no
-pin.
+**Pin advance on merge (per watcher, decision D5).** A refresh PR stages the
+content files and `cloud-source.lock.yaml` in one commit, lock last. New-page
+bytes count: only a watcher whose pages actually staged and installed advances
+its `commit` to the run's head. Every failed, quarantined, or un-staged watcher
+keeps its reviewed `commit` and records an inline `pending` range
+(`from`, `to`, optional `proposal_id` and `reason`) in the same lock write, so
+the next run retries from `pending.from` and clears the pending block on
+success; the isolated draft for that page is preserved. A run that writes
+nothing opens no PR, pushes nothing, and changes no lock. Dispatch `mode`
+defaults to `apply`; `report` classifies without writing any group file or
+opening a PR, and `stage` writes the staged tree+lock into the run artifact
+without delivery.
 
 **Private source repositories (decision D9).** Today's sources
 (`milvus-io/web-content`, `milvus-io/milvus-sdk-node`) are public and every

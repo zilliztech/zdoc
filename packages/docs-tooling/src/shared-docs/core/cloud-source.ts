@@ -55,8 +55,10 @@ import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath,
  * would be pinned to a frozen tree and report "up to date" forever.
  *
  * Tool-owned lock, `shared-docs/<group>/cloud-source.lock.yaml`, pinning the commit each
- * watcher was last reviewed at. Only the pin-advance step writes it; a stale pin means
- * "changes are pending", never "retry":
+ * watcher was last reviewed at. Only the staging/install step writes it; a watcher whose
+ * pages were not all installed keeps its reviewed `commit` and records the unattempted range
+ * under an optional `pending` block, so the next run retries from `pending.from` instead of
+ * silently dropping the range (design D5 option A):
  *
  * ```yaml
  * schema_version: 1
@@ -64,7 +66,16 @@ import { ConfigValidation, diagnostic, isBranchName, isCommit, isRepositoryPath,
  *   node:
  *     commit: a0fa765e1fccfadc52d1edf7d59d766d9074b7f7
  *     verified_at: 2026-12-04
+ *     pending:
+ *       from: a0fa765e1fccfadc52d1edf7d59d766d9074b7f7
+ *       to: b0fa765e1fccfadc52d1edf7d59d766d9074b7f7
+ *       proposal_id: cp-example-deadbeef
+ *       reason: not_staged
  * ```
+ *
+ * `pending` is optional and lives inside the lock so it commits atomically with the per-watcher
+ * pins; a lock written before the field existed reads as having no pending range. The serializer
+ * is canonical (stable watcher and field order) and omits `pending` entirely when clear.
  *
  * The lock key stays the *watcher* name even when several watchers share one source, because
  * the staging script (#1729) and the refresh workflow advance a pin per watcher and the
@@ -147,16 +158,34 @@ export interface CloudSourceConfig {
   watchers: CloudSourceWatcher[]
 }
 
+/**
+ * The unattempted range a watcher still owes after a partial install. `from` is the effective
+ * pin the next run must diff from and `to` is the head observed when the range stayed pending.
+ * `proposal_id` and `reason` are optional traceability fields.
+ */
+export interface CloudSourcePendingRange {
+  from: string
+  to: string
+  proposal_id?: string
+  reason?: string
+}
+
 /** One tool-owned pin. `verified_at` only records when a human last confirmed the commit. */
 export interface CloudSourceLockEntry {
   commit: string
   verified_at?: string
+  pending?: CloudSourcePendingRange
 }
 
 export interface CloudSourceLock {
   schema_version: typeof CLOUD_SOURCE_SCHEMA_VERSION
-  /** Watcher name → its reviewed commit. */
+  /** Watcher name → its reviewed commit (and optional pending retry range). */
   watchers: Record<string, CloudSourceLockEntry>
+}
+
+/** The commit a diff must start from for one watcher: its pending range wins over `commit`. */
+export function effectiveCloudSourcePin(entry: CloudSourceLockEntry): string {
+  return entry.pending?.from ?? entry.commit
 }
 
 /**
@@ -632,13 +661,36 @@ export function parseCloudSourceLock(text: string | undefined, context: Diagnost
       if (!watchers || typeof watchers !== 'object' || Array.isArray(watchers) || !Object.keys(watchers).length) {
         check.error(['watchers'], 'watchers must be a nonempty mapping of watcher name to pin', 'CLOUD_SOURCE_LOCK_INVALID')
       } else for (const [name, entry] of Object.entries(watchers as Record<string, unknown>)) {
-        if (!check.object(entry, ['watchers', name], ['commit', 'verified_at'], ['commit'])) continue
+        if (!check.object(entry, ['watchers', name], ['commit', 'verified_at', 'pending'], ['commit'])) continue
         const record = entry as Record<string, unknown>
         if ('commit' in record && !isCommit(record.commit)) {
           check.error(['watchers', name, 'commit'], 'commit must be a complete lowercase commit SHA', 'CLOUD_SOURCE_LOCK_INVALID')
         }
         if ('verified_at' in record && !isCalendarDate(record.verified_at)) {
           check.error(['watchers', name, 'verified_at'], 'verified_at must be a YYYY-MM-DD date', 'CLOUD_SOURCE_LOCK_INVALID')
+        }
+        if ('pending' in record) {
+          const pending = record.pending
+          const path = ['watchers', name, 'pending']
+          if (!check.object(pending, path, ['from', 'to', 'proposal_id', 'reason'], ['from', 'to'])) continue
+          if ('from' in pending && !isCommit(pending.from)) {
+            check.error([...path, 'from'], 'pending.from must be a complete lowercase commit SHA', 'CLOUD_SOURCE_LOCK_INVALID')
+          }
+          if ('to' in pending && !isCommit(pending.to)) {
+            check.error([...path, 'to'], 'pending.to must be a complete lowercase commit SHA', 'CLOUD_SOURCE_LOCK_INVALID')
+          }
+          if ('proposal_id' in pending) {
+            const proposalId = pending.proposal_id
+            if (typeof proposalId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(proposalId) || proposalId.length > 160) {
+              check.error([...path, 'proposal_id'], 'pending.proposal_id must be a compact identifier (letters, digits, dots, underscores, hyphens)', 'CLOUD_SOURCE_LOCK_INVALID')
+            }
+          }
+          if ('reason' in pending) {
+            const reason = pending.reason
+            if (typeof reason !== 'string' || !reason.trim() || reason.length > 500 || /[\r\n]/.test(reason)) {
+              check.error([...path, 'reason'], 'pending.reason must be a nonempty single-line string of at most 500 characters', 'CLOUD_SOURCE_LOCK_INVALID')
+            }
+          }
         }
       }
     }
@@ -712,7 +764,7 @@ export interface CloudSourceHead {
   name: string
   /** Resolved commit of `track` in the upstream checkout. */
   head: string
-  /** The pin from the lock. */
+  /** The effective pin from the lock (`pending.from` when a retry range is pending). */
   from: string
 }
 
@@ -728,6 +780,10 @@ export interface CloudSourceHead {
  * the reviewed pins: an extra head would add an entry the config never declared, and a
  * missing head would leave a declared watcher silently stale. Both are caller bugs, so they
  * are reported rather than papered over.
+ *
+ * This is the unconditional-advance planner. A staging/install run that must advance only the
+ * watchers whose pages were installed (and record pending ranges for the rest) uses
+ * `planCloudSourceLockAfterStage` instead.
  */
 export function planCloudSourceLock(input: { lock: CloudSourceLock; heads: readonly CloudSourceHead[]; verifiedAt?: string },
   context: DiagnosticContext = {}): CloudSourceLockResult {
@@ -784,7 +840,156 @@ export function planCloudSourceLock(input: { lock: CloudSourceLock; heads: reado
   return { lock: { schema_version: CLOUD_SOURCE_SCHEMA_VERSION, watchers: sorted } }
 }
 
-/** Serialize a planned lock in its canonical form: stable watcher order, two-space
+/** One watcher's install result for `planCloudSourceLockAfterStage`. `installed` is true only
+ * when at least one page of the watcher was actually staged and installed in this run. */
+export interface CloudSourceInstallOutcome {
+  name: string
+  installed: boolean
+  proposal_id?: string
+  reason?: string
+}
+
+/**
+ * Plan the lock after a partial staging/install run (D5).
+ *
+ * Only a watcher whose pages were installed advances its `commit`; every other watcher keeps
+ * its reviewed `commit` and records the unattempted `{from,to}` range as `pending`, which the
+ * next diff retries from. A pending range clears when its watcher installs successfully (or
+ * when the tracked head no longer extends past the effective pin). This planner is strict like
+ * `planCloudSourceLock`: every locked watcher needs exactly one head and one outcome, so a
+ * forgotten watcher cannot silently lose its pending range or advance.
+ */
+export function planCloudSourceLockAfterStage(input: {
+  lock: CloudSourceLock
+  heads: readonly CloudSourceHead[]
+  outcomes: readonly CloudSourceInstallOutcome[]
+  verifiedAt?: string
+}, context: DiagnosticContext = {}): CloudSourceLockResult {
+  const location = { file: CLOUD_SOURCE_LOCK_FILE, channel: 'both' as const, ...context }
+  const errors: SharedDocsError[] = []
+  if (input.verifiedAt !== undefined && !isCalendarDate(input.verifiedAt)) {
+    errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', 'verifiedAt must be a YYYY-MM-DD date', location))
+  }
+  const outcomeByName = new Map<string, CloudSourceInstallOutcome>()
+  for (const outcome of input.outcomes) {
+    if (!isWatcherName(outcome.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID',
+        `Outcome name ${JSON.stringify(outcome.name)} is not a watcher name (lowercase letters, digits, and hyphens)`, location))
+      continue
+    }
+    if (outcomeByName.has(outcome.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', `Duplicate install outcome for watcher ${outcome.name}`, location))
+      continue
+    }
+    if (!(outcome.name in input.lock.watchers)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_UNKNOWN',
+        `Outcome for watcher ${outcome.name} has no lock entry; planning must not add one`, location))
+      continue
+    }
+    if (outcome.proposal_id !== undefined
+      && (typeof outcome.proposal_id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(outcome.proposal_id) || outcome.proposal_id.length > 160)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID',
+        `Outcome for watcher ${outcome.name} has an invalid proposal_id`, location))
+      continue
+    }
+    if (outcome.reason !== undefined
+      && (typeof outcome.reason !== 'string' || !outcome.reason.trim() || outcome.reason.length > 500 || /[\r\n]/.test(outcome.reason))) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID',
+        `Outcome for watcher ${outcome.name} has an invalid pending reason`, location))
+      continue
+    }
+    outcomeByName.set(outcome.name, outcome)
+  }
+  const pinned = new Set(Object.keys(input.lock.watchers))
+  for (const name of [...pinned].sort()) {
+    if (!outcomeByName.has(name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INCOMPLETE',
+        `Watchers.${name} is pinned but no install outcome was supplied; planning must not guess`, location))
+    }
+  }
+  const headsByName = new Map<string, CloudSourceHead>()
+  for (const head of input.heads) {
+    if (headsByName.has(head.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', `Duplicate head for watcher ${head.name}`, location))
+      continue
+    }
+    headsByName.set(head.name, head)
+    if (!isWatcherName(head.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID',
+        `Head name ${JSON.stringify(head.name)} is not a watcher name (lowercase letters, digits, and hyphens)`, location))
+      continue
+    }
+    if (!pinned.has(head.name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_UNKNOWN',
+        `Watchers.${head.name} has a head but no lock entry; planning must not add one`, location))
+      continue
+    }
+    if (!isCommit(head.head)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', `Watchers.${head.name} head must be a complete lowercase commit SHA`, location))
+      continue
+    }
+    if (head.from !== undefined && !isCommit(head.from)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INVALID', `Watchers.${head.name} from must be a complete lowercase commit SHA`, location))
+      continue
+    }
+  }
+  for (const name of [...pinned].sort()) {
+    if (!headsByName.has(name)) {
+      errors.push(fail('CLOUD_SOURCE_LOCK_INCOMPLETE',
+        `Watchers.${name} is pinned but no head was supplied; planning must not skip it`, location))
+    }
+  }
+  if (errors.length) return { errors }
+  const sorted: Record<string, CloudSourceLockEntry> = {}
+  for (const name of Object.keys(input.lock.watchers).sort((left, right) => (left < right ? -1 : left > right ? 1 : 0))) {
+    const current = input.lock.watchers[name]
+    const head = headsByName.get(name) as CloudSourceHead
+    const outcome = outcomeByName.get(name) as CloudSourceInstallOutcome
+    const effectiveFrom = head.from ?? current.pending?.from ?? current.commit
+    let entry: CloudSourceLockEntry
+    if (outcome.installed) {
+      // A successful install owns the whole range: advance to the head and clear pending.
+      // A mechanical bump drops verified_at unless the caller explicitly recorded a review.
+      if (head.head === current.commit) {
+        entry = { commit: current.commit }
+        if (input.verifiedAt !== undefined) entry.verified_at = input.verifiedAt
+        else if (current.verified_at !== undefined) entry.verified_at = current.verified_at
+      } else {
+        entry = { commit: head.head }
+        if (input.verifiedAt !== undefined) entry.verified_at = input.verifiedAt
+      }
+    } else if (head.head === current.commit && current.pending === undefined) {
+      entry = { ...current }
+    } else if (head.head === effectiveFrom) {
+      // The retry range is empty (the tracked head no longer extends past the effective pin):
+      // keep the reviewed pin and clear any stale pending block.
+      entry = { commit: current.commit }
+      if (current.verified_at !== undefined) entry.verified_at = current.verified_at
+    } else {
+      const sameRange = current.pending !== undefined
+        && current.pending.from === effectiveFrom && current.pending.to === head.head
+      entry = { commit: current.commit }
+      if (current.verified_at !== undefined) entry.verified_at = current.verified_at
+      const pending: CloudSourcePendingRange = { from: effectiveFrom, to: head.head }
+      const proposalId = outcome.proposal_id ?? (sameRange ? current.pending?.proposal_id : undefined)
+      if (proposalId !== undefined) pending.proposal_id = proposalId
+      const reason = outcome.reason ?? (sameRange ? current.pending?.reason : undefined)
+      if (reason !== undefined) pending.reason = reason
+      entry.pending = pending
+    }
+    sorted[name] = entry
+  }
+  return { lock: { schema_version: CLOUD_SOURCE_SCHEMA_VERSION, watchers: sorted } }
+}
+
+/** Canonical YAML scalar for a bounded string: bare token when safe, JSON double-quoted and
+ * escaped otherwise, so an arbitrary reason can never break the lock's indentation. */
+function canonicalYamlScalar(value: string): string {
+  return /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value) ? value : JSON.stringify(value)
+}
+
+/** Serialize a planned lock in its canonical form: stable watcher order, fixed field order
+ * (`commit`, `verified_at`, then `pending` with `from`, `to`, `proposal_id`, `reason`), two-space
  * indentation, trailing newline. Used by the caller that persists a reviewed bump. */
 export function serializeCloudSourceLock(lock: CloudSourceLock): string {
   const lines = ['schema_version: 1', 'watchers:']
@@ -792,6 +997,11 @@ export function serializeCloudSourceLock(lock: CloudSourceLock): string {
     const entry = lock.watchers[name]
     lines.push(`  ${name}:`, `    commit: ${entry.commit}`)
     if (entry.verified_at !== undefined) lines.push(`    verified_at: ${entry.verified_at}`)
+    if (entry.pending !== undefined) {
+      lines.push('    pending:', `      from: ${entry.pending.from}`, `      to: ${entry.pending.to}`)
+      if (entry.pending.proposal_id !== undefined) lines.push(`      proposal_id: ${canonicalYamlScalar(entry.pending.proposal_id)}`)
+      if (entry.pending.reason !== undefined) lines.push(`      reason: ${canonicalYamlScalar(entry.pending.reason)}`)
+    }
   }
   return `${lines.join('\n')}\n`
 }

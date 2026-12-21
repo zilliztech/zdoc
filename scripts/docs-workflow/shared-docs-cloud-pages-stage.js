@@ -23,11 +23,20 @@
 //     edit here, or an accept reply to the adjudication executor, is what registers it.
 //
 // The lock is the pin each watcher was last reviewed at, so it may only advance together with a
-// round of proposed-and-staged content. `--stage` plus at least one written page (an update or a
-// new page) writes `cloud-source.lock.yaml`; without `--stage` (a report-only run) or with
-// nothing written the pin stays behind, which is what makes the next run retry the same source
-// range. The plan is `planCloudSourceLock({lock, heads})` with no `verifiedAt`: a mechanical
+// round of proposed-and-staged content for that watcher. Only watchers whose pages actually
+// staged+installed in this run advance their `commit`; every other changed watcher keeps its
+// reviewed pin and records the unattempted `{from,to,proposal_id,reason}` range under an inline
+// `pending` block (D5), which the next propose run retries from `pending.from`. A watcher clears
+// `pending` on success. `--stage` (or `--mode stage|apply`) plus at least one written page (an
+// update or a new page) writes `cloud-source.lock.yaml` last; without `--stage` / in `report`
+// mode, or with nothing written, the lock stays untouched. The plan is
+// `planCloudSourceLockAfterStage({lock, heads, outcomes})` with no `verifiedAt`: a mechanical
 // bump must not record a human review that did not happen.
+//
+// `--mode report|stage|apply` is the dispatch vocabulary: `report` stages nothing and writes no
+// files (the per-item classification is still reported); `stage` writes content and the lock
+// into the workspace without delivering; `apply` matches the historical `--stage` run used by
+// the refresh workflow before it opens a PR. Omitting both keeps the legacy `--stage` switch.
 //
 // Wiring errors exit non-zero: a missing or unparseable proposals document / report / manual /
 // cloud-source pair / lock, an unsafe `target_file`, a lock plan the core refuses, or a planned
@@ -48,15 +57,17 @@ const {
     writeAdjudicationSnapshot,
 } = require(path.join(REPOSITORY_ROOT, 'scripts', 'lib', 'cloud-adjudication-state'))
 const {
+    effectiveCloudSourcePin,
     parseCloudSourceConfig,
     parseCloudSourceLock,
-    planCloudSourceLock,
+    planCloudSourceLockAfterStage,
     serializeCloudSourceLock,
     validateCloudSourceLockShape,
 } = loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'cloud-source.ts'))
 
 const REPORT_JSON = 'cloud-pages-staging.json'
 const REPORT_MARKDOWN = 'cloud-pages-staging.md'
+const STAGE_MODES = ['report', 'stage', 'apply']
 // The only kind whose body replaces a cloud page. `update_transform_fragment` belongs to the
 // shared-page lane; a cloud page has no transform fragment to inject into.
 const STAGEABLE_KIND = 'update_cloud_page'
@@ -65,11 +76,29 @@ const STAGEABLE_KIND = 'update_cloud_page'
 const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
 
 function usage() {
-    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-stage.js --proposals <cloud-pages-proposals.json> --report <cloud-pages-propose-report.json> --shared-docs <groupDir> --out <dir> [--pr-head <commit>] [--stage]'
+    return 'Usage: node scripts/docs-workflow/shared-docs-cloud-pages-stage.js --proposals <cloud-pages-proposals.json> --report <cloud-pages-propose-report.json> --shared-docs <groupDir> --out <dir> [--pr-head <commit>] [--stage] [--mode report|stage|apply]'
 }
 
 function fail(message) {
     throw new Error(message)
+}
+
+/**
+ * Resolve the write mode from `--mode` and the legacy `--stage` switch. `report` is the
+ * read-only classification, `stage` and `apply` write content+lock (this deterministic script
+ * has no delivery step; the workflow owns delivery in `apply`). Omitting both preserves the
+ * historical default of not writing unless `--stage` was passed.
+ */
+function resolveStageMode(mode, stage) {
+    if (mode === undefined || mode === null) return stage === true
+    if (typeof mode !== 'string' || !STAGE_MODES.includes(mode)) {
+        fail(`--mode must be one of ${STAGE_MODES.join(', ')}; got ${JSON.stringify(mode)}`)
+    }
+    const requestsStage = mode !== 'report'
+    if (stage !== undefined && Boolean(stage) !== requestsStage) {
+        fail(`--mode ${mode} conflicts with --stage ${stage}; pass only one of them`)
+    }
+    return requestsStage
 }
 
 const isPlainObject = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
@@ -274,6 +303,114 @@ function validateHeads(heads, label) {
     })
 }
 
+/** A page's owning watcher: the propose report's first declaration wins, then config order. */
+function pageWatcherResolver({ config, proposeReport }) {
+    const reported = new Map()
+    for (const entry of Array.isArray(proposeReport?.pages) ? proposeReport.pages : []) {
+        if (entry && typeof entry.page === 'string' && typeof entry.watcher === 'string') {
+            reported.set(entry.page, entry.watcher)
+        }
+    }
+    const configured = new Map()
+    for (const watcher of config.watchers) {
+        for (const page of watcher.cloud_pages) {
+            if (!configured.has(page)) configured.set(page, watcher.name)
+        }
+    }
+    return page => reported.get(page) ?? configured.get(page)
+}
+
+const safeProposalId = value => (typeof value === 'string'
+    && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value) && value.length <= 160 ? value : undefined)
+
+const boundedReason = value => {
+    const text = String(value ?? '').replace(/[\r\n]+/g, ' ').trim()
+    return (text || 'not staged').slice(0, 500)
+}
+
+/**
+ * Per-watcher install outcomes for lock planning (D5). A watcher is installed only when at
+ * least one of its pages is in this run's staged/new-page selection; every other watcher keeps
+ * its pin and gets a deterministic pending reason and proposal id drawn from the not-staged
+ * list, the propose report's page outcomes, or the proposals document.
+ */
+function buildWatcherOutcomes({ config, selection, document, proposeReport }) {
+    const ownerOf = pageWatcherResolver({ config, proposeReport })
+    const installed = new Set()
+    for (const entry of [...selection.staged, ...selection.newPages]) {
+        const watcher = ownerOf(entry.page)
+        if (watcher !== undefined) installed.add(watcher)
+    }
+    const notStagedByWatcher = new Map()
+    for (const entry of selection.notStaged) {
+        const watcher = ownerOf(entry.page)
+        if (watcher === undefined) continue
+        const list = notStagedByWatcher.get(watcher) ?? []
+        list.push(entry)
+        notStagedByWatcher.set(watcher, list)
+    }
+    const reportPagesByWatcher = new Map()
+    for (const entry of Array.isArray(proposeReport?.pages) ? proposeReport.pages : []) {
+        if (!entry || typeof entry.page !== 'string') continue
+        const watcher = entry.watcher ?? ownerOf(entry.page)
+        if (typeof watcher !== 'string') continue
+        const list = reportPagesByWatcher.get(watcher) ?? []
+        list.push(entry)
+        reportPagesByWatcher.set(watcher, list)
+    }
+    const proposalIdsByWatcher = new Map()
+    for (const item of [...document.items].sort((left, right) => {
+        const leftKey = `${typeof left?.page === 'string' ? left.page : ''}\u0000${typeof left?.id === 'string' ? left.id : ''}`
+        const rightKey = `${typeof right?.page === 'string' ? right.page : ''}\u0000${typeof right?.id === 'string' ? right.id : ''}`
+        return leftKey < rightKey ? -1 : leftKey > rightKey ? 1 : 0
+    })) {
+        const watcher = ownerOf(item?.page)
+        if (watcher === undefined || proposalIdsByWatcher.has(watcher)) continue
+        const id = safeProposalId(item?.id)
+        if (id !== undefined) proposalIdsByWatcher.set(watcher, id)
+    }
+    const outcomes = new Map()
+    for (const watcher of config.watchers) {
+        if (installed.has(watcher.name)) {
+            outcomes.set(watcher.name, { name: watcher.name, installed: true })
+            continue
+        }
+        const outcome = { name: watcher.name, installed: false }
+        const notStaged = [...(notStagedByWatcher.get(watcher.name) ?? [])].sort((left, right) => {
+            const leftKey = `${left.page ?? ''}\u0000${left.id ?? ''}`
+            const rightKey = `${right.page ?? ''}\u0000${right.id ?? ''}`
+            return leftKey < rightKey ? -1 : leftKey > rightKey ? 1 : 0
+        })
+        if (notStaged.length > 0) {
+            const first = notStaged[0]
+            const target = first.page ?? first.id ?? 'unknown item'
+            const more = notStaged.length > 1 ? ` (+${notStaged.length - 1} more)` : ''
+            outcome.reason = boundedReason(`not staged (${first.category ?? 'rejected'}): ${target}${more}`)
+            const proposalId = safeProposalId(first.id) ?? proposalIdsByWatcher.get(watcher.name)
+            if (proposalId !== undefined) outcome.proposal_id = proposalId
+        } else {
+            const pages = [...(reportPagesByWatcher.get(watcher.name) ?? [])].sort((left, right) => {
+                if (left.page !== right.page) return left.page < right.page ? -1 : 1
+                return 0
+            })
+            const quarantined = pages.find(entry => entry.gate?.status === 'quarantined')
+            const rejected = pages.find(entry => entry.rejected === true || entry.gate?.status === 'rejected')
+            const degraded = pages.find(entry => entry.gate?.status === 'degraded')
+            const pending = pages.find(entry => !['validated', 'advisory', 'up_to_date', 'not_applicable']
+                .includes(entry.gate?.status))
+            if (quarantined) outcome.reason = boundedReason(`quarantined: ${quarantined.page}`)
+            else if (rejected) outcome.reason = boundedReason(`rejected: ${rejected.page}`)
+            else if (degraded) outcome.reason = boundedReason(`degraded: ${degraded.page}`)
+            else if (pending) outcome.reason = boundedReason(`not staged (${pending.gate?.status ?? 'not_proposed'}): ${pending.page}`)
+            else outcome.reason = boundedReason('no cloud page staged for watcher')
+            const proposalId = proposalIdsByWatcher.get(watcher.name)
+            if (proposalId !== undefined) outcome.proposal_id = proposalId
+        }
+        outcomes.set(watcher.name, outcome)
+    }
+    return outcomes
+}
+
 /** The first CA-WP9 attribution string for a page, if the propose report carries one. */
 function matchedByForPage(proposeReport, page) {
     const entry = Array.isArray(proposeReport?.pages)
@@ -411,9 +548,9 @@ function writeAdjudication({ groupDir, gitRoot, groupName, document, selection, 
         build: decisions => adjudication.buildAdjudicationSnapshot({
             group: groupName,
             mode: 'cloud-pages',
-            // Derived from the real `--stage` flag at the single call site (which is itself
-            // guarded by it), never asserted: this lane has no report mode, so a snapshot can
-            // only describe bytes that were actually written.
+            // Derived from the resolved stage flag at the single call site (which is itself
+            // guarded by it so report mode never reaches this writer), never asserted: a
+            // snapshot can only describe bytes that were actually written.
             staged,
             prHead,
             ...(typeof document.base_pin === 'string' ? { basePin: document.base_pin } : {}),
@@ -437,9 +574,16 @@ function renderStagingMarkdown(report) {
         `- Mode: ${report.stage ? 'staged' : 'report only (no file written)'}`,
         `- Proposals: \`${path.basename(report.proposals)}\``,
         `- Items: ${report.counts.items}; staged: ${report.counts.staged}; not staged: ${report.counts.not_staged}; new pages: ${report.counts.new_pages}`,
-        `- Source pin: ${report.lock.advanced ? `advanced to ${report.lock.watchers.map(entry => `${entry.name} ${String(entry.head).slice(0, 12)}`).join(', ')}` : report.lock.reason}`,
+        `- Source pin: ${report.lock.advanced ? `updated (${report.lock.watchers.filter(entry => entry.changed).map(entry => `${entry.name} ${String(entry.pin).slice(0, 12)}`).join(', ') || 'lock revised'})` : report.lock.reason}`,
         '',
     ]
+    if ((report.lock.pending ?? []).length > 0) {
+        lines.push('### Pending pin ranges', '')
+        for (const entry of report.lock.pending) {
+            lines.push(`- \`${entry.name}\`: pin stays at \`${String(entry.from).slice(0, 12)}\`; retries \`${String(entry.from).slice(0, 12)}..${String(entry.to).slice(0, 12)}\`${entry.proposal_id ? ` (proposal \`${entry.proposal_id}\`)` : ''}${entry.reason ? ` — ${entry.reason}` : ''}`)
+        }
+        lines.push('')
+    }
     if (report.staged.length > 0) {
         lines.push(report.stage ? '### Staged pages' : '### Pages that would be staged', '')
         for (const entry of report.staged) {
@@ -472,6 +616,8 @@ function renderStagingMarkdown(report) {
         lines.push('Nothing was staged, so the source pin stays behind and the next run retries the same range.', '')
     } else if (!report.lock.advanced) {
         lines.push('The source pin was already at the reported head; no lock change was needed.', '')
+    } else {
+        lines.push('Only watchers whose pages were staged advance their pin; every failed or un-staged watcher keeps its pin and records a pending range for the next run.', '')
     }
     return lines.join('\n')
 }
@@ -481,10 +627,12 @@ async function stageCloudPages({
     reportPath,
     sharedDocsPath = 'shared-docs',
     outDir,
-    stage = false,
+    stage = undefined,
+    mode = undefined,
     prHead = undefined,
 } = {}) {
     if (!proposalsPath || !reportPath || !sharedDocsPath || !outDir) fail(usage())
+    const effectiveStage = resolveStageMode(mode, stage)
     const groupDir = path.resolve(process.cwd(), sharedDocsPath)
     if (!fs.existsSync(path.join(groupDir, 'manual.yaml'))) fail(`${sharedDocsPath} is not a manual-layout group: manual.yaml is missing`)
     if (!fs.existsSync(path.join(groupDir, 'cloud-source.yaml'))) fail(`${sharedDocsPath} has no cloud-source.yaml; it is not a layer-2 cloud-pages group`)
@@ -527,36 +675,39 @@ async function stageCloudPages({
     const shapeBefore = validateCloudSourceLockShape(config, parsedLock.lock, { file: `${groupName}/cloud-source.lock.yaml` })
     if (shapeBefore.length > 0) fail(shapeBefore.map(error => `${error.code}: ${error.message}`).join('; '))
 
-    // `planCloudSourceLock` plans a complete lock: every pinned watcher needs a head, and a
-    // partial list is refused as CLOUD_SOURCE_LOCK_INCOMPLETE rather than silently keeping the
-    // rest. The report names only the watchers the adapter diffed, so synthesize a head at the
-    // current pin for each watcher it does not name. Synthesizing is required because the
-    // planner cannot distinguish "not diffed, keep the pin" from "forgotten"; it also keeps a
-    // head naming an undeclared watcher visible to the planner and to the shape check below.
+    const selection = selectItems({ document, manual, groupDir })
+    // Per-watcher install outcomes decide the lock plan: only watchers with a staged/new page
+    // advance; the rest keep their pin and record a pending retry range (D5).
+    const installOutcomes = buildWatcherOutcomes({ config, selection, document, proposeReport })
+
+    // `planCloudSourceLockAfterStage` plans a complete lock: every pinned watcher needs a head
+    // and an install outcome, and a partial list is refused as CLOUD_SOURCE_LOCK_INCOMPLETE
+    // rather than silently keeping the rest. The report names only the watchers the adapter
+    // diffed, so synthesize a head at the current effective pin (or the pending head) for each
+    // watcher it does not name. That keeps an un-diffed watcher's existing pending block intact
+    // and keeps a head naming an undeclared watcher visible to the planner and shape check.
     const headed = new Set(heads.map(head => head.name))
     const plannedHeads = [
         ...heads,
         ...Object.keys(parsedLock.lock.watchers).sort()
             .filter(name => !headed.has(name))
-            .map(name => ({ name, head: parsedLock.lock.watchers[name].commit, from: parsedLock.lock.watchers[name].commit })),
+            .map(name => {
+                const current = parsedLock.lock.watchers[name]
+                const effectiveFrom = effectiveCloudSourcePin(current)
+                return { name, head: current.pending?.to ?? effectiveFrom, from: effectiveFrom }
+            }),
     ]
-    const planned = planCloudSourceLock({ lock: parsedLock.lock, heads: plannedHeads })
+    const planned = planCloudSourceLockAfterStage({
+        lock: parsedLock.lock,
+        heads: plannedHeads,
+        outcomes: [...installOutcomes.values()],
+    })
     if ('errors' in planned) fail(planned.errors.map(error => `${error.code}: ${error.message}`).join('; '))
-    // `planCloudSourceLock` rebuilds every planned entry as `{ commit }` and, with no
-    // `verifiedAt`, omits `verified_at`. Now that every locked watcher is planned on every run,
-    // an unchanged watcher would lose its human review timestamp on a no-op. Keep the original
-    // entry whenever the commit did not move; only a watcher that actually advances gets the
-    // planner's new entry.
-    for (const [name, entry] of Object.entries(planned.lock.watchers)) {
-        const current = parsedLock.lock.watchers[name]
-        if (current !== undefined && entry.commit === current.commit) planned.lock.watchers[name] = current
-    }
     const shapeAfter = validateCloudSourceLockShape(config, planned.lock, { file: `${groupName}/cloud-source.lock.yaml` })
     if (shapeAfter.length > 0) fail(shapeAfter.map(error => `${error.code}: ${error.message}`).join('; '))
     const nextLockText = serializeCloudSourceLock(planned.lock)
     const wouldAdvance = nextLockText !== lockText
 
-    const selection = selectItems({ document, manual, groupDir })
     // The preservation signal needs the bytes each staged page had before this run; read them
     // before the write replaces them.
     const originals = new Map()
@@ -568,14 +719,14 @@ async function stageCloudPages({
             originals.set(entry.file, '')
         }
     }
-    const applied = stage ? applyStaged({ staged: [...selection.staged, ...selection.newPages] }) : { written: new Set() }
+    const applied = effectiveStage ? applyStaged({ staged: [...selection.staged, ...selection.newPages] }) : { written: new Set() }
 
     // The adjudication snapshot ships in the same commit set as the written files and the lock.
     // A report-only run, or a run that wrote nothing (no commit would carry it), writes nothing.
     // A new page counts as written: its content file is in the branch even though its
     // `manual.yaml` registration is not.
     let adjudicationResult
-    if (stage && selection.staged.length + selection.newPages.length > 0) {
+    if (effectiveStage && selection.staged.length + selection.newPages.length > 0) {
         try {
             adjudicationResult = writeAdjudication({
                 groupDir,
@@ -588,7 +739,7 @@ async function stageCloudPages({
                 originals,
                 prHead: prHead ?? resolvePrHead(groupDir),
                 buildCount: Array.isArray(proposeReport.gate?.builds) ? proposeReport.gate.builds.length : 0,
-                staged: stage,
+                staged: effectiveStage,
             })
         } catch (error) {
             applied.restore?.()
@@ -597,14 +748,14 @@ async function stageCloudPages({
         }
     }
 
-    // A pin may only advance together with content a human will review in this PR. A new page's
-    // content file is such content (only its registration is still missing), so it advances the
-    // pin exactly like an update; a run that wrote nothing keeps the pin behind so the identical
-    // source range is re-proposed next run.
+    // A lock may only change together with content a human will review in this PR (lock last,
+    // after content install). A new page's content file counts as content (only its
+    // registration is still missing). Only watchers whose pages were installed advance their
+    // commit; the rest keep their pin with a pending range in the same atomic lock write.
     let lockAdvanced = false
     let lockReason
     const writtenPages = selection.staged.length + selection.newPages.length
-    if (!stage) {
+    if (!effectiveStage) {
         lockReason = wouldAdvance ? 'report only; the pin stays behind' : 'already at the reported head'
     } else if (writtenPages === 0) {
         lockReason = 'no cloud page was staged, so the pin stays behind'
@@ -623,6 +774,13 @@ async function stageCloudPages({
         lockAdvanced = true
         lockReason = 'advanced'
     }
+    const plannedPending = Object.keys(planned.lock.watchers).sort()
+        .filter(name => planned.lock.watchers[name].pending !== undefined)
+        .map(name => ({
+            name,
+            pin: planned.lock.watchers[name].commit,
+            ...planned.lock.watchers[name].pending,
+        }))
 
     // Report the planned heads (including the synthesized current-pin heads) so `changed` is a
     // statement about the plan the run actually made.
@@ -630,7 +788,8 @@ async function stageCloudPages({
     const report = {
         schema_version: 1,
         kind: 'shared-docs-cloud-pages-staging',
-        stage,
+        stage: effectiveStage,
+        mode,
         group: groupName,
         proposals: proposalsPath,
         report: reportPath,
@@ -649,7 +808,7 @@ async function stageCloudPages({
             file: entry.file,
             path: entry.path,
             summary: entry.summary,
-            already_matching: stage && !applied.written.has(entry.absolute_path),
+            already_matching: effectiveStage && !applied.written.has(entry.absolute_path),
         })),
         not_staged: selection.notStaged,
         new_pages: selection.newPages.map(entry => ({
@@ -660,19 +819,23 @@ async function stageCloudPages({
             channel: entry.channel,
             confidence: entry.confidence,
             validation_passed: entry.validation_passed,
-            already_matching: stage && !applied.written.has(entry.absolute_path),
+            already_matching: effectiveStage && !applied.written.has(entry.absolute_path),
         })),
         lock: {
             advanced: lockAdvanced,
             would_advance: wouldAdvance,
             reason: lockReason,
             path: displayPath(lockPath),
+            pending: plannedPending,
             watchers: Object.keys(planned.lock.watchers).sort().map(name => ({
                 name,
                 pin: planned.lock.watchers[name].commit,
+                previous_pin: parsedLock.lock.watchers[name].commit,
+                installed: installOutcomes.get(name)?.installed === true,
                 from: headsByName.get(name)?.from,
                 head: headsByName.get(name)?.head,
-                changed: headsByName.get(name) !== undefined && headsByName.get(name).from !== planned.lock.watchers[name].commit,
+                changed: parsedLock.lock.watchers[name].commit !== planned.lock.watchers[name].commit,
+                pending: planned.lock.watchers[name].pending,
             })),
         },
         written: [...applied.written].map(displayPath).sort(),
@@ -697,7 +860,7 @@ async function stageCloudPages({
         fs.writeFileSync(path.join(resolvedOut, 'adjudication-template.md'),
             adjudication.renderAdjudicationTemplate(adjudicationResult.snapshot))
     }
-    console.log(`cloud page staging (${stage ? 'staged' : 'report only'}): ${report.counts.staged} staged / ${report.counts.not_staged} not staged / ${report.counts.new_pages} new page(s) from ${report.counts.items} item(s); lock ${lockAdvanced ? 'advanced' : 'unchanged'} -> ${jsonPath}`)
+    console.log(`cloud page staging (${effectiveStage ? 'staged' : 'report only'}): ${report.counts.staged} staged / ${report.counts.not_staged} not staged / ${report.counts.new_pages} new page(s) from ${report.counts.items} item(s); lock ${lockAdvanced ? 'updated' : 'unchanged'}${plannedPending.length ? `, ${plannedPending.length} pending` : ''} -> ${jsonPath}`)
     return { report, jsonPath, markdownPath, adjudicationPath: adjudicationResult?.path, adjudicationSnapshot: adjudicationResult?.snapshot }
 }
 
@@ -707,14 +870,16 @@ async function main() {
         process.stdout.write(`${usage()}\n`)
         return
     }
-    const known = new Set(['proposals', 'report', 'shared-docs', 'out', 'stage', 'pr-head', 'help'])
+    const known = new Set(['proposals', 'report', 'shared-docs', 'out', 'stage', 'mode', 'pr-head', 'help'])
     for (const key of args.keys()) if (!known.has(key)) fail(`${usage()}\nunknown option: --${key}`)
+    const legacyStage = args.has('stage') ? args.get('stage') !== 'false' : undefined
     await stageCloudPages({
         proposalsPath: args.get('proposals'),
         reportPath: args.get('report'),
         sharedDocsPath: args.get('shared-docs') ?? 'shared-docs',
         outDir: args.get('out'),
-        stage: args.get('stage') === 'true',
+        stage: legacyStage,
+        mode: args.get('mode') ?? undefined,
         prHead: args.get('pr-head') ?? undefined,
     })
 }
@@ -736,5 +901,8 @@ module.exports = {
     matchedByForPage,
     renderStagingMarkdown,
     validateHeads,
+    buildWatcherOutcomes,
+    resolveStageMode,
     STAGEABLE_KIND,
+    STAGE_MODES,
 }

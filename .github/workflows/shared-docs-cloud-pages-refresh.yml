@@ -13,12 +13,17 @@ run-name: shared-docs-cloud-pages-refresh ${{ github.event_name == 'workflow_dis
 #   - nothing written (no update, no new page) => no commit, no push, no PR. The
 #     `cloud-source.lock.yaml` pin stays behind (the staging step does not advance it without
 #     content), so the next run retries the same source range instead of silently dropping it.
-#   - one or more written pages => the staged content files and the advanced
-#     `cloud-source.lock.yaml` are committed together and delivered as a PR. A build-validated
-#     new page's content file counts: it is reviewable in the PR, but its `manual.yaml`
-#     registration is still a human decision. Merging therefore advances every watcher's pin to
-#     its head at once; a draft reported as "not staged" will not be re-proposed unless its
-#     source changes again. Closing the PR without merging is the retry path.
+#   - one or more written pages => the staged content files and `cloud-source.lock.yaml` are
+#     committed together and delivered as a PR. Only a watcher whose pages were actually
+#     staged+installed advances its pin; every failed, quarantined or un-staged watcher keeps
+#     its reviewed pin and records an inline `pending` retry range in the same lock write, so
+#     the next run retries from `pending.from` and clears it on success. A build-validated new
+#     page's content file counts as installed content: it is reviewable in the PR, but its
+#     `manual.yaml` registration is still a human decision. Closing the PR without merging is
+#     the retry path.
+#   - dispatch `mode` (default `apply`): `report` runs the classification without writing any
+#     group file or opening a PR; `stage` writes the staged content and lock in the workspace
+#     for the run artifact without delivering; `apply` stages and delivers the Draft PR.
 #
 # Candidate lane: it writes only its own candidate branch through the built-in GITHUB_TOKEN and
 # never master or dev, so it must not reacquire the production queue
@@ -47,6 +52,15 @@ on:
         required: true
         default: 'node'
         type: string
+      mode:
+        description: 'Run mode: report (no writes), stage (write staged files without delivery), or apply (stage and deliver the PR)'
+        required: true
+        default: 'apply'
+        type: choice
+        options:
+          - apply
+          - stage
+          - report
       draft_pr:
         description: 'Open the refresh PR as a draft for human review'
         required: true
@@ -88,6 +102,7 @@ jobs:
     env:
       EVENT_NAME: ${{ github.event_name }}
       GROUP: ${{ inputs.group || '' }}
+      MODE: ${{ inputs.mode || 'apply' }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
       DRAFT_PR: ${{ inputs.draft_pr || 'true' }}
     steps:
@@ -103,6 +118,7 @@ jobs:
           set -euo pipefail
           [[ "$BASE_REF" == master ]] || { echo '::error::the refresh PR must target master'; exit 1; }
           [[ "$DRAFT_PR" == true || "$DRAFT_PR" == false ]] || { echo '::error::draft_pr must be true or false'; exit 1; }
+          [[ "$MODE" == apply || "$MODE" == stage || "$MODE" == report ]] || { echo '::error::mode must be apply, stage, or report'; exit 1; }
           if [ "$EVENT_NAME" = workflow_dispatch ]; then
             [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
             test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
@@ -161,6 +177,7 @@ jobs:
       actions: write
     env:
       GROUP: ${{ matrix.group }}
+      MODE: ${{ inputs.mode || 'apply' }}
       BASE_REF: ${{ inputs.base_ref || 'master' }}
       DRAFT_PR: ${{ inputs.draft_pr || 'true' }}
     steps:
@@ -177,6 +194,7 @@ jobs:
           [[ "$GROUP" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo '::error::group must be a lowercase slug'; exit 1; }
           [[ "$BASE_REF" == master ]] || { echo '::error::the refresh PR must target master'; exit 1; }
           [[ "$DRAFT_PR" == true || "$DRAFT_PR" == false ]] || { echo '::error::draft_pr must be true or false'; exit 1; }
+          [[ "$MODE" == apply || "$MODE" == stage || "$MODE" == report ]] || { echo '::error::mode must be apply, stage, or report'; exit 1; }
           test -f "shared-docs/$GROUP/manual.yaml" || { echo "::error::shared-docs/$GROUP must be a manual-layout group with manual.yaml"; exit 1; }
           test -f "shared-docs/$GROUP/cloud-source.yaml" || { echo "::error::shared-docs/$GROUP has no cloud-source.yaml, so it is not a layer-2 cloud-pages group"; exit 1; }
 
@@ -408,7 +426,8 @@ jobs:
       # validated and build-validated are written, byte for byte. A build-validated new page is
       # written to `content/` too, but `manual.yaml` is never written: a human registers it (D4),
       # or replies `accept` so the adjudication executor inserts the registration and re-proves
-      # the build. The lock advances when any content was written.
+      # the build. Only watchers whose pages were installed advance their pin; the rest keep
+      # their old pin and record an inline pending range. `report` writes no group file.
       - name: Stage the validated cloud pages
         id: stage
         if: steps.single_flight.outputs.proceed == 'true'
@@ -424,21 +443,23 @@ jobs:
             --shared-docs "shared-docs/$GROUP" \
             --pr-head "$(git rev-parse HEAD)" \
             --out "$out" \
-            --stage 2>&1 | tee "$RUNNER_TEMP/cloud-pages-stage.log"
+            --mode "$MODE" 2>&1 | tee "$RUNNER_TEMP/cloud-pages-stage.log"
           jq -e '.kind == "shared-docs-cloud-pages-staging"' "$out/cloud-pages-staging.json" > /dev/null
           {
             printf 'staged=%s\n' "$(jq -r '.counts.staged' "$out/cloud-pages-staging.json")"
             printf 'new_pages=%s\n' "$(jq -r '.counts.new_pages' "$out/cloud-pages-staging.json")"
             printf 'lock_advanced=%s\n' "$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")"
+            printf 'lock_pending=%s\n' "$(jq -r '(.lock.pending // []) | length' "$out/cloud-pages-staging.json")"
           } >> "$GITHUB_OUTPUT"
 
       # A staged byte change must build in the real group before it can ride a PR. `--dev` is
       # required by the CLI and ignored for manual layouts (node, rust); the repository root
       # satisfies it. A new page's content file is orphaned (unregistered) and invisible to the
       # build, but the tree still has to build around it, and the page itself was build-proven in
-      # the propose sandbox under a temporary registration.
+      # the propose sandbox under a temporary registration. Report mode writes nothing, so there
+      # is no staged tree to re-prove.
       - name: Prove the integrated tree builds
-        if: steps.single_flight.outputs.proceed == 'true' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
+        if: steps.single_flight.outputs.proceed == 'true' && env.MODE != 'report' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
         run: |
           set -euo pipefail
           pnpm docs-tooling shared-docs build \
@@ -462,7 +483,7 @@ jobs:
 
       - name: Deliver the refresh as a PR
         id: deliver
-        if: steps.single_flight.outputs.proceed == 'true' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
+        if: steps.single_flight.outputs.proceed == 'true' && env.MODE == 'apply' && (steps.stage.outputs.staged != '0' || steps.stage.outputs.new_pages != '0')
         env:
           # This is the only step that sees a write credential (decision D9):
           # the built-in GITHUB_TOKEN, so the PR author is github-actions[bot].
@@ -532,7 +553,8 @@ jobs:
           git push "$push_url" "HEAD:refs/heads/$branch"
           base_pin=$(jq -r '.base_pin // empty' "$out/cloud-pages-propose-report.json")
           lock_advanced=$(jq -r '.lock.advanced' "$out/cloud-pages-staging.json")
-          if [ "$lock_advanced" = true ]; then lock_label='advanced to the head of this run'; else lock_label='unchanged (nothing was written)'; fi
+          pending_count=$(jq -r '(.lock.pending // []) | length' "$out/cloud-pages-staging.json")
+          if [ "$lock_advanced" = true ]; then lock_label="updated (${pending_count} pending range(s) kept)"; else lock_label='unchanged (already at the reported head)'; fi
           {
             echo "## Cloud page proposal · \`$GROUP\` @ \`$suffix\`"
             echo ''
@@ -560,7 +582,7 @@ jobs:
               echo '- To drop one item, reply with a comment as described under "How to adjudicate".'
             fi
             echo ''
-            echo "> **Merging advances the pin**: \`shared-docs/$GROUP/cloud-source.lock.yaml\` moves to the head of this run; a draft reported as \"not staged\" is not re-proposed unless its source changes again. To retry, close this PR without merging and the pin stays behind."
+            echo "> **Per-watcher pins**: only watchers whose pages were staged advance \`shared-docs/$GROUP/cloud-source.lock.yaml\`. Every failed, quarantined, or un-staged watcher keeps its reviewed pin and records a \`pending\` range that the next run retries automatically (clearing it on success). Closing this PR without merging leaves the pins behind for a fresh attempt."
             echo ''
           } > "$RUNNER_TEMP/cloud-pages-pr-body.md"
           # The adjudication reply block and its human template go into the body *before* any
@@ -648,15 +670,20 @@ jobs:
           STAGED: ${{ steps.stage.outputs.staged }}
           NEW_PAGES: ${{ steps.stage.outputs.new_pages }}
           LOCK_ADVANCED: ${{ steps.stage.outputs.lock_advanced }}
+          LOCK_PENDING: ${{ steps.stage.outputs.lock_pending }}
           DELIVERED: ${{ steps.deliver.conclusion }}
         run: |
           set -euo pipefail
           if [ "$SINGLE_FLIGHT_PROCEED" = false ]; then
             echo "Single-flight gate skipped $GROUP: an open cloud-pages refresh PR already exists." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$MODE" = report ]; then
+            echo "Report mode for $GROUP wrote no group file, advanced no lock, and opened no PR; the run artifact carries the classification (staged candidate(s): ${STAGED:-unknown}, new page(s): ${NEW_PAGES:-unknown})." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$STAGED" = 0 ] && [ "$NEW_PAGES" = 0 ]; then
             echo "Nothing was staged for $GROUP, so no commit, push, or PR was made and the source pin stays behind; the next run retries the same range. The run artifact carries every rejection." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$MODE" = stage ]; then
+            echo "Stage mode wrote $STAGED page(s) and $NEW_PAGES new page(s) for $GROUP into the run artifact without delivering a PR (lock updated: $LOCK_ADVANCED, pending ranges: ${LOCK_PENDING:-0})." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$DELIVERED" = success ]; then
-            echo "Staged $STAGED page(s) and $NEW_PAGES new page(s) for $GROUP and delivered the refresh PR (lock advanced: $LOCK_ADVANCED). New page drafts are not registered in manual.yaml; the PR lists them." >> "$GITHUB_STEP_SUMMARY"
+            echo "Staged $STAGED page(s) and $NEW_PAGES new page(s) for $GROUP and delivered the refresh PR (lock updated: $LOCK_ADVANCED, pending ranges: ${LOCK_PENDING:-0}). New page drafts are not registered in manual.yaml; the PR lists them." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Lane outcome: staged ${STAGED:-unknown} page(s) and ${NEW_PAGES:-unknown} new page(s) but delivery did not succeed (staged: ${DELIVERED:-none}). The run artifact keeps the staged tree and the reports." >> "$GITHUB_STEP_SUMMARY"
           fi
