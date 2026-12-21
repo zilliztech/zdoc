@@ -152,11 +152,12 @@ async function retainedFixture() {
   if ('message' in result) throw new Error(result.message)
   const sha = createHash('sha256').update(JSON.stringify(result.receipt, null, 2) + '\n').digest('hex')
   const receipts = new Map([['backup', sha]])
-  const bytes = cold.finish(receipts)
+  const published = head
+  const bytes = cold.finish(receipts, published)
   const { publicKey, privateKey } = generateKeyPairSync('ed25519')
   const signed = (body: Buffer) => ({ bytes: body, signature: sign(null, body, privateKey) })
   const detached = signed(bytes)
-  const prior: PriorPublication = { expected, receipts, publicKey, conclusion: 'success', read: () => detached }
+  const prior: PriorPublication = { expected, receipts, published, compiled: receipts, publicKey, conclusion: 'success', read: () => detached }
   const restore = (overrides: Partial<PriorPublication>) =>
     createFeatureRun({ repositoryRoot, producer, base, prior: { ...prior, ...overrides } })
   return { restore, prior, candidate, signed, detached, cold, source }
@@ -172,7 +173,7 @@ it('verifies a separate producer, isolates restored bytes and renews dev provena
     reason: 'hit', compiled: { master: source.masterSha, dev: source.devCommit },
     published: { master: candidate.masterSha, dev: candidate.devCommit },
   })
-  expect(() => cold.finish(new Map())).toThrow('Incomplete')
+  expect(() => cold.finish(new Map(), candidate.masterSha)).toThrow('Incomplete')
   await expect(cold.buildPageFn(source)).rejects.toThrow('Unexpected')
 })
 
@@ -183,23 +184,33 @@ it('rejects untrusted or incomplete runs before reuse and compiles the exact ful
   modified[0] ^= 1
   const malformed = JSON.parse(detached.bytes.toString())
   malformed.entries[0].outputs[0].mdx += 'unverified'
+  const wrongOrigin = JSON.parse(detached.bytes.toString())
+  wrongOrigin.entries[0].compiled.master_sha = candidate.masterSha
   const incompatible = JSON.parse(detached.bytes.toString())
   incompatible.compiler = 'a'.repeat(64)
   const duplicate = JSON.parse(detached.bytes.toString())
   duplicate.entries.push(duplicate.entries[0])
   const incomplete = new Map([...prior.receipts, ['missing', '0'.repeat(64)] as const])
+  // Same tree and parent, different sibling. Sign it to exercise the ancestry gate.
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: candidate.repositoryRoot, encoding: 'utf8' }).trim()
+  const sibling = git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+    'commit-tree', git('rev-parse', 'HEAD^{tree}'), '-p', prior.expected.dev, '-m', 'sibling')
+  const branch = { ...JSON.parse(detached.bytes.toString()), published: sibling }
   const invalid: Record<string, Partial<PriorPublication>> = {
+    sibling: { published: sibling, read: () => signed(Buffer.from(JSON.stringify(branch))) },
     missing: { read: () => { throw new Error('missing') } },
     bytes: { read: () => ({ ...detached, bytes: modified }) },
     unsigned: { read: () => ({ ...detached, signature: Buffer.alloc(0) }) },
     issuer: { publicKey: generateKeyPairSync('ed25519').publicKey },
+    origin: { read: () => signed(Buffer.from(JSON.stringify(wrongOrigin))) },
+    workflow: { expected: { ...prior.expected, workflow: 'unrelated' as Producer['workflow'] } },
     attempt: { expected: { ...prior.expected, attempt: 2 } },
     run: { expected: { ...prior.expected, run: '99' } },
     failed: { conclusion: 'failure' },
     master: { expected: { ...prior.expected, master: candidate.masterSha } },
     receipt: { receipts: new Map([['backup', '0'.repeat(64)]]) },
-    partial: { receipts: incomplete },
-    duplicate: { receipts: incomplete, read: () => signed(Buffer.from(JSON.stringify(duplicate))) },
+    partial: { receipts: incomplete, compiled: incomplete },
+    duplicate: { receipts: incomplete, compiled: incomplete, read: () => signed(Buffer.from(JSON.stringify(duplicate))) },
     output: { read: () => signed(Buffer.from(JSON.stringify(malformed))) },
     compiler: { read: () => signed(Buffer.from(JSON.stringify(incompatible))) },
     malformed: { read: () => signed(Buffer.from('{')) },

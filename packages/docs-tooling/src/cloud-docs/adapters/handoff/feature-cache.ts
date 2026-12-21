@@ -4,6 +4,7 @@ import { projectFeatures } from '../../../features/project.ts'
 import { validateSourceShell } from '../../../localized-docs/core/assemble.ts'
 import { parseCloudPageConfig } from '../../core/config.ts'
 import { validateCloudHandoffReceipt } from '../../core/handoff/receipt.ts'
+import { normalizeCloudPageUrl } from '../../core/handoff/routing.ts'
 import { buildCloudPageReceipt } from '../../core/receipt.ts'
 import type { CloudPageReceipt, ZdocSiteIndex } from '../../core/types.ts'
 import {
@@ -63,7 +64,7 @@ export function pageIdentity(input: CloudFetchBuildInput) {
   return { key, config: parsed.config, featureIds }
 }
 
-export function reissue(input: CloudFetchBuildInput, identity: NonNullable<ReturnType<typeof pageIdentity>>, old: Success): Success {
+export function reissue(input: CloudFetchBuildInput, identity: NonNullable<ReturnType<typeof pageIdentity>>, old: Pick<Success, 'outputs' | 'receipt'>): Success {
   const { pageId, pinnedInput, configTexts, channel } = input
   const outputs = structuredClone(old.outputs)
   const ids = identity.featureIds
@@ -83,7 +84,7 @@ export function reissue(input: CloudFetchBuildInput, identity: NonNullable<Retur
     }),
   })
   return {
-    ok: true, pageId, pageUrl: old.pageUrl, outputs,
+    ok: true, pageId, pageUrl: normalizeCloudPageUrl(input.pageUrl), outputs,
     receipt: validateCloudHandoffReceipt(receipt, pageId, pinnedInput.publish),
     anchors: collectHeadingAnchors(outputs.map(out => out.mdx)),
   }

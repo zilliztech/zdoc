@@ -32,7 +32,6 @@ type Entry = {
   key: string
   compiled: CloudPageReceipt
   receipt: CloudPageReceipt
-  pageUrl: string
   outputs: Success['outputs']
 }
 
@@ -40,7 +39,9 @@ export type PriorPublication = {
   // Supplied by a trusted controller after authenticating a completed run.
   expected: Producer
   conclusion: string
+  published: string
   receipts: Inventory
+  compiled: Inventory
   publicKey: KeyObject
   read: (limit: number) => { bytes: Buffer; signature: Buffer }
 }
@@ -77,7 +78,7 @@ function compilerFingerprint() {
 }
 
 const retained = z.strictObject({
-  key: digest, pageUrl: z.string().min(1),
+  key: digest,
   receipt: z.unknown(), compiled: z.unknown(),
   outputs: z.array(z.strictObject({
     manual: z.enum(['guides', 'guides-byoc']), publishPath: z.string().min(1),
@@ -85,7 +86,7 @@ const retained = z.strictObject({
   })).min(1).max(2),
 })
 const envelope = z.strictObject({
-  format: z.literal(format), producer: producerSchema, compiler: digest, entries: z.array(retained).min(1),
+  format: z.literal(format), published: sha, producer: producerSchema, compiler: digest, entries: z.array(retained).min(1),
 })
 
 function checkedEntry(row: z.infer<typeof retained>, producer: Producer, inventory: Inventory): Entry {
@@ -112,18 +113,23 @@ function restore(root: string, prior: PriorPublication, base: string, dev: strin
       prior.publicKey.type !== 'public' || prior.publicKey.asymmetricKeyType !== 'ed25519') {
     throw new Error('Untrusted producer')
   }
-  git(root, ['merge-base', '--is-ancestor', expected.dev, dev])
+  const published = sha.parse(prior.published)
+  git(root, ['merge-base', '--is-ancestor', expected.dev, published])
+  git(root, ['merge-base', '--is-ancestor', published, dev])
   const raw = prior.read(maxArtifactBytes)
   if (!Buffer.isBuffer(raw.bytes) || raw.bytes.length > maxArtifactBytes ||
       !Buffer.isBuffer(raw.signature) || raw.signature.length !== 64) throw new Error('Invalid cache size')
   const bytes = Buffer.from(raw.bytes)
   if (!verify(null, bytes, prior.publicKey, raw.signature)) throw new Error('Invalid signature')
   const payload = envelope.parse(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)))
-  if (payload.compiler !== compiler || !isDeepStrictEqual(payload.producer, expected) ||
-      payload.entries.length !== prior.receipts.size) throw new Error('Incompatible cache')
+  if (payload.published !== published || payload.compiler !== compiler || !isDeepStrictEqual(payload.producer, expected) ||
+      payload.entries.length !== prior.receipts.size || prior.compiled.size !== prior.receipts.size) throw new Error('Incompatible cache')
   const entries = new Map<string, Entry>()
   for (const rawEntry of payload.entries) {
     const entry = checkedEntry(rawEntry, expected, prior.receipts)
+    if (receiptDigest(entry.compiled) !== prior.compiled.get(entry.receipt.page_id)) {
+      throw new Error('Unbound original compiler receipt')
+    }
     if (entries.has(entry.receipt.page_id)) throw new Error('Duplicate cached page')
     entries.set(entry.receipt.page_id, entry)
   }
@@ -171,27 +177,29 @@ export function createFeatureRun(options: {
     const changed = affected.has('cloud-docs/guides/pages/' + page + '/source.md')
     const hit = old && identity && identity.key === old.key && !changed
     const result = hit
-      ? reissue(input, identity, { ...old, pageId: page, ok: true, anchors: {} })
+      ? reissue(input, identity, old)
       : await buildCloudFetchPage(input)
     if (result.ok) {
       const compiled = hit ? old.compiled : result.receipt
       const reason = hit ? 'hit' : !old ? status : changed ? 'affected' : 'inputs-changed'
       audit.push({ page, reason, compiled: origin(compiled), published: origin(result.receipt) })
       if (identity && !sealed) next.set(page, structuredClone({
-        key: identity.key, compiled, receipt: result.receipt, outputs: result.outputs, pageUrl: result.pageUrl,
+        key: identity.key, compiled, receipt: result.receipt, outputs: result.outputs,
       }))
     }
     return result
   }
   // Return unsigned bytes. A separate controller must authorize retention
   // after checking the whole publication and pin its own inventory.
-  function finish(receipts: Inventory): Buffer {
+  function finish(receipts: Inventory, published: string): Buffer {
+    sha.parse(published)
+    git(repositoryRoot, ['merge-base', '--is-ancestor', producer.dev, published])
     if (sealed || !next.size || started.size !== next.size || next.size !== receipts.size) {
       throw new Error('Incomplete feature publication')
     }
     sealed = true
     for (const entry of next.values()) checkedEntry(entry, producer, receipts)
-    const bytes = Buffer.from(JSON.stringify({ format, producer, compiler, entries: [...next.values()] }))
+    const bytes = Buffer.from(JSON.stringify({ format, published, producer, compiler, entries: [...next.values()] }))
     if (bytes.length > maxArtifactBytes) throw new Error('Oversized feature artifact')
     return bytes
   }

@@ -2305,16 +2305,18 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
     repository: 'zilliztech/zdoc', workflow: '.github/workflows/sync-master-tooling-to-dev.yml',
     ref: 'refs/heads/master', master, dev, run, attempt: 1,
   })
-  function retain(cache, expected, published) {
+  function retain(cache, expected, published, previous) {
     const read = file => execFileSync('git', ['show', published + ':' + file], { cwd: fx.masterRoot })
     const authority = JSON.parse(read('generated/en/manifests/cloud-pages/guides/_publication.json'))
     assert.equal(authority.master_commit, expected.master)
     assert.equal(authority.dev_baseline_commit, expected.dev)
     const receipts = new Map(authority.pages.map(row =>
       [row.page, createHash('sha256').update(read(row.record)).digest('hex')]))
-    const bytes = cache.finish(receipts)
+    const compiled = new Map(cache.audit.map(row =>
+      [row.page, row.reason === 'hit' ? previous.compiled.get(row.page) : receipts.get(row.page)]))
+    const bytes = cache.finish(receipts, published)
     const signature = sign(null, bytes, privateKey)
-    return { publicKey, expected, receipts, conclusion: 'success', read: () => ({ bytes, signature }) }
+    return { publicKey, expected, published, receipts, compiled, conclusion: 'success', read: () => ({ bytes, signature }) }
   }
   const declaration = 'releases/features/account.yaml'
   const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
@@ -2362,8 +2364,8 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       assert.deepEqual(state.sites.en.cloud_outcomes, { success: 3 })
       return { sha, ms: Math.round(performance.now() - before) }
     }
-    const full = await run({})
-    const incremental = await run({ remote, dependencies: offlineDeps({ buildCloudPageFn: cache.buildPageFn }) })
+    const full = await run({ remote })
+    const incremental = await run({ dependencies: offlineDeps({ buildCloudPageFn: cache.buildPageFn }) })
     t.mock.timers.reset()
     t.diagnostic(JSON.stringify({ stage, restoreMs, full, incremental, audit: cache.audit }))
     assert.equal(git(fx.masterRoot, 'diff', '--name-only', full.sha, incremental.sha), '')
@@ -2379,8 +2381,8 @@ test('Guides feature page cache preserves both sites on promotion and withdrawal
       assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + ':' + file),
         git(fx.masterRoot, 'rev-parse', incremental.sha + ':' + file))
     }
-    prior = retain(cache, current, incremental.sha)
+    prior = retain(cache, current, incremental.sha, prior)
     base = head
-    dev = full.sha
+    dev = incremental.sha
   }
 })
