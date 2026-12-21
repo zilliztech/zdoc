@@ -1,7 +1,7 @@
 ---
 title: "StructArray を使用した範囲検索 | BYOC"
 slug: /range-search-with-struct-arrays
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

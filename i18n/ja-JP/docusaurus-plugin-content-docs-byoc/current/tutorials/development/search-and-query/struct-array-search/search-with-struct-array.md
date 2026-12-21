@@ -1,7 +1,7 @@
 ---
 title: "StructArray による基本的なベクトル検索 | BYOC"
 slug: /search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE

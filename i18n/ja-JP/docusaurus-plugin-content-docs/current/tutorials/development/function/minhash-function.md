@@ -1,7 +1,7 @@
 ---
 title: "MinHash 関数 | Cloud"
 slug: /minhash-function
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
