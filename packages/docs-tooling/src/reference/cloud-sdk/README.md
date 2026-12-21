@@ -147,12 +147,15 @@ gates), with the pinned SDK source as the capability truth.
   and fallback to the lane default. Final outcomes
   (`accepted`/`rejected`/`deferred`/`needs_human`/`applied` with candidate id,
   input hash, actor, scope, reason/evidence) are appended to the canonical
-  long-term store `meta/upstream/decisions.jsonl` (D3 normalized schema via the
-  narrow `upstream/cloudSdkDecisionStore.js` adapter until the shared decision
-  store lands), while `agent-candidates.json`, `agent-report.json`,
-  `agent-decisions.jsonl` and `describe-triage.proposals.json` remain
-  short-term run artifacts; `--agent-decisions` replay works from the artifact
-  at zero gateway calls and never overwrites the recording. The refresh,
+  long-term store `meta/upstream/decisions.jsonl` through the shared
+  `common/upstream/decision-store.js` reader/writer/schema (US-06);
+  `upstream/cloudSdkDecisionStore.js` is only the narrow adapter mapping the
+  describe+triage report outcomes/candidate records to normalized decisions and
+  staging the merged store for installation, while `agent-candidates.json`,
+  `agent-report.json`, `agent-decisions.jsonl` and
+  `describe-triage.proposals.json` remain short-term run artifacts;
+  `--agent-decisions` replay works from the artifact at zero gateway calls and
+  never overwrites the recording. The refresh,
   translation and generator test suites now run against a frozen minimal
   synthetic SDK fixture under `upstream/fixtures/minimal-sdk/` instead of the
   495-page committed skeleton; the publication-contract parity/fragment suites

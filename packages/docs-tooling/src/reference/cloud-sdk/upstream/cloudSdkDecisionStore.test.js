@@ -164,6 +164,12 @@ test('mergeDecisionStore is append-only and deduplicates a rerun by deterministi
     assert.deepEqual(second.records, first.records)
 })
 
+test('mergeDecisionStore fails closed on a conflicting decision for the same candidate input revision (shared store contract)', () => {
+    const records = buildDecisionRecords({report: reportFixture(), candidates, decidedAt: DECIDED_AT})
+    const conflicting = {...records[0], id: 'describe-triage:other-id', outcome: records[0].outcome === 'applied' ? 'accepted' : 'applied'}
+    assert.throws(() => mergeDecisionStore([conflicting], [records[0]]), /DECISION_STORE_CONFLICT/)
+})
+
 test('persistCloudSdkDecisionResults writes staged JSONL seeded from the committed store and validates it', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-decision-store-'))
     try {

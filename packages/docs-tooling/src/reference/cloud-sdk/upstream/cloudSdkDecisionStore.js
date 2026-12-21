@@ -1,6 +1,7 @@
 'use strict'
 
-// Cloud-sdk long-term decision store adapter (US-11 / PR-11, D3 + D4).
+// Cloud-sdk long-term decision store adapter (US-11 / PR-11, D3 + D4; refactored
+// onto the shared US-06 decision store).
 //
 // D3 separates the canonical repository decision result from short-term run
 // artifacts:
@@ -13,26 +14,32 @@
 //     run artifacts and are never committed; `--agent-decisions` replays an
 //     artifact, never this store.
 //
-// The repository store does not exist in a shared `common/upstream/decision
-// store` module yet (US-06). This narrow adapter uses the normalized D3
-// schema/validators from `production-schemas.js` (same record shape and
-// append-only serialization) so it can swap to the shared reader/writer once
-// US-06 lands without changing the cloud-sdk file format.
+// Storage mechanics live in the shared `common/upstream/decision-store.js`
+// reader/writer/schema (US-06): canonical record creation/validation, atomic
+// JSONL read/write, exact-duplicate de-duplication and conflicting-decision
+// fail-closed checks. This module stays a narrow lane adapter because only it
+// knows how to map the cloud-sdk describe+triage report outcomes (`applied`,
+// `accepted`, `proposal-only` deferred, triage skip, degraded, over-cap
+// pending) and candidate records into those normalized decision records, and
+// how to stage the merged store inside the refresh meta tree so `installMetaTree`
+// can land it before the lock.
 
-const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 
 const {
-    createDecisionStoreRecord,
-    parseDecisionStoreJsonl,
-    serializeDecisionStoreJsonl,
-} = require('../../common/upstream/production-schemas')
+    DECISION_STORE_FILENAME,
+    createDecisionRecord,
+    decisionInputHash,
+    normalizeDecisionRecords,
+    readDecisionStoreFile,
+    writeDecisionStoreFile,
+} = require('../../common/upstream/decision-store')
 
 const LANE = 'cloud-sdk'
 const DEFAULT_SCOPE = 'zilliz-sdk'
 const STAGE = 'describe-triage'
-const STORE_RELATIVE = path.join('upstream', 'decisions.jsonl')
+const STORE_RELATIVE = path.join('upstream', DECISION_STORE_FILENAME)
 
 function fail(code, message) {
     const error = new Error(`${code}: ${message}`)
@@ -44,45 +51,23 @@ function nonEmptyString(value) {
     return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
 }
 
-function sha256Hex(text) {
-    return crypto.createHash('sha256').update(text).digest('hex')
-}
-
 function decisionStorePath(metaDir) {
     if (!nonEmptyString(metaDir)) fail('CLOUD_SDK_DECISION_STORE_META_REQUIRED', 'metaDir is required')
     return path.join(metaDir, STORE_RELATIVE)
 }
 
-/** Read and validate the committed/staged canonical store. A missing file is
- * the empty store; malformed lines fail closed (never silently overwritten). */
+/** Read and validate the committed/staged canonical store through the shared
+ * reader. A missing file is the empty store; malformed/conflicting lines fail
+ * closed (never silently overwritten) under the lane's error code. */
 function readDecisionStore(metaDir) {
     const file = decisionStorePath(metaDir)
-    if (!fs.existsSync(file)) return {path: file, exists: false, records: []}
-    const text = fs.readFileSync(file, 'utf8')
-    let records
+    let view
     try {
-        records = parseDecisionStoreJsonl(text, {label: file})
+        view = readDecisionStoreFile(file, {label: file})
     } catch (error) {
         fail('CLOUD_SDK_DECISION_STORE_INVALID', `${file}: ${error.message}`)
     }
-    return {path: file, exists: true, records}
-}
-
-function writeTextAtomic(filePath, content) {
-    const directory = path.dirname(filePath)
-    fs.mkdirSync(directory, {recursive: true})
-    const temp = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
-    try {
-        fs.writeFileSync(temp, content)
-        fs.renameSync(temp, filePath)
-    } catch (error) {
-        try {
-            fs.rmSync(temp, {force: true})
-        } catch {
-            // Best-effort temp cleanup; the target was never replaced.
-        }
-        throw error
-    }
+    return {path: view.path, exists: view.exists, records: view.records}
 }
 
 function normalizeEvidence(decisionEvidence, candidate) {
@@ -158,8 +143,8 @@ function buildDecisionRecords({
             outcome = 'deferred'
             reason = 'unrecorded-by-agent-stage'
         }
-        const inputHash = sha256Hex(JSON.stringify(candidate))
-        records.push(createDecisionStoreRecord({
+        const inputHash = decisionInputHash(candidate)
+        records.push(createDecisionRecord({
             id: `${stage}:${id}:${outcome}:${inputHash.slice(0, 16)}`,
             lane,
             scope: nonEmptyString(scope) ?? DEFAULT_SCOPE,
@@ -178,24 +163,23 @@ function buildDecisionRecords({
     return records
 }
 
-/** Append-only merge by deterministic record id: existing canonical rows are
- * never rewritten or dropped, and a rerun of the same input/outcome is a
- * no-op. Returns the merged store plus the newly appended records. */
+/** Append-only merge through the shared normalizer: existing canonical rows
+ * are never rewritten or dropped, exact duplicates collapse, and a conflicting
+ * decision for the same candidate input revision fails closed. */
 function mergeDecisionStore(existingRecords, newRecords) {
-    const seen = new Set(existingRecords.map(record => record.id))
-    const appended = []
-    for (const record of newRecords) {
-        if (seen.has(record.id)) continue
-        seen.add(record.id)
-        appended.push(record)
-    }
-    return {records: [...existingRecords, ...appended], appended}
+    const existing = normalizeDecisionRecords(existingRecords, {label: 'cloud-sdk decisions.store existing'})
+    const incoming = normalizeDecisionRecords(newRecords, {label: 'cloud-sdk decisions.store new'})
+    const combined = normalizeDecisionRecords([...existing, ...incoming], {label: 'cloud-sdk decisions.store'})
+    const existingIds = new Set(existing.map(record => record.id))
+    const appended = combined.filter(record => !existingIds.has(record.id))
+    return {records: combined, appended}
 }
 
 /** Persist this stage's final decisions into the staged meta tree
  * (`<stagedMeta>/upstream/decisions.jsonl`), seeded from the committed store so
- * existing long-term results survive. `installMetaTree` copies the staged
- * store into the committed meta tree only when the refresh installs. */
+ * existing long-term results survive, using the shared atomic store writer.
+ * `installMetaTree` copies the staged store into the committed meta tree only
+ * when the refresh installs. */
 function persistCloudSdkDecisionResults({
     committedMeta,
     stagedMeta,
@@ -211,13 +195,14 @@ function persistCloudSdkDecisionResults({
     const nextRecords = buildDecisionRecords({report, candidates, lane, scope, stage, decidedAt})
     const merged = mergeDecisionStore(existing.records, nextRecords)
     const stagedFile = decisionStorePath(stagedMeta)
-    writeTextAtomic(stagedFile, serializeDecisionStoreJsonl(merged.records))
+    const written = writeDecisionStoreFile(stagedFile, merged.records, {sort: false})
     return {
         path: stagedFile,
         relativePath: STORE_RELATIVE,
         existing: existing.records.length,
         appended: merged.appended.length,
         total: merged.records.length,
+        written: written.written,
         records: merged.appended,
     }
 }
@@ -232,5 +217,4 @@ module.exports = {
     mergeDecisionStore,
     persistCloudSdkDecisionResults,
     readDecisionStore,
-    sha256Hex,
 }
