@@ -13,7 +13,7 @@ import type {
   TocSite,
 } from '../core/types.ts'
 import { hasInlineChannelDirectives } from '../core/validate.ts'
-import { localizedPagePublish, parsePageYamlMeta, type ParsedPageYamlMeta } from './control-plane-blobs.ts'
+import { cloudSourceTitle, localizedPagePublish, parsePageYamlMeta, type ParsedPageYamlMeta } from './control-plane-blobs.ts'
 import { loadDevSnapshotRecords, type DevSnapshotRecord } from './dev-sidebar-reader.ts'
 
 export interface LoadTocPageInventoryOptions {
@@ -278,8 +278,7 @@ export async function loadTocPageInventory(
       for (const [pageId, entry] of cloudMap) {
         const dev = devPages.get(pageId)
         const staged = stagedPages.get(pageId)
-        const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMeta(entry.sourceMd) : {}
-        const title = entry.info.title ?? mdMeta.title ?? staged?.title ?? dev?.title ?? staged?.sidebarLabel ?? dev?.sidebarLabel
+        const title = entry.info.title ?? cloudSourceTitle(pageId, entry.sourceMd, extractMarkdownTitleAndMeta) ?? staged?.title ?? dev?.title ?? staged?.sidebarLabel ?? dev?.sidebarLabel
         const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
         const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (staged?.hasNextChannel ?? dev?.hasNextChannel ?? false)
         const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()

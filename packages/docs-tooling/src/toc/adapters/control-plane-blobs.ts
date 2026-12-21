@@ -138,6 +138,23 @@ function stripHeadingMarkdown(raw: string): string {
     .trim()
 }
 
+// The two channels share one sidebar. A raw H1 at or after a feature
+// opening can include preview-only prose, even when the heading itself
+// has no tags. Prefer an explicit label or metadata title, then the slug.
+export function cloudSourceTitle(
+  pageId: string,
+  source: string | undefined,
+  extract: (markdown: string) => { title?: string },
+): string | undefined {
+  if (!source) return undefined
+  const opening = source.search(/<Feature(?=[\s/>])/)
+  if (opening >= 0) {
+    const h1 = /^#[ \t]+.*$/m.exec(source)
+    if (!h1 || opening < h1.index + h1[0].length) return pageId
+  }
+  return extract(source).title
+}
+
 export function extractMarkdownTitleAndMetaLite(markdown: string): ParsedMarkdownFrontmatter {
   const result: ParsedMarkdownFrontmatter = {}
   const fmMatch = /^---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(markdown)
@@ -461,8 +478,7 @@ export function buildTocGuidesControlPlaneFromBlobs(
     for (const [pageId, entry] of cloudPageFiles) {
       const info = parsePageYamlMeta(entry.pageYaml)
       const dev = devFallbackInventory.pages.get(pageId)
-      const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMetaLite(entry.sourceMd) : {}
-      const title = info.title ?? mdMeta.title ?? dev?.title
+      const title = info.title ?? cloudSourceTitle(pageId, entry.sourceMd, extractMarkdownTitleAndMetaLite) ?? dev?.title
       const sourceAnchors = entry.sourceMd && extractAnchors ? extractAnchors(entry.sourceMd) : null
       const hasNext = entry.sourceMd && detectInlineChannelDirectives ? detectInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
       const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()

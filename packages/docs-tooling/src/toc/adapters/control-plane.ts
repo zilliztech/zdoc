@@ -46,6 +46,7 @@ import {
   buildTocGuidesControlPlaneFromBlobs as buildTocGuidesControlPlaneFromBlobsBase,
   buildTocTreeFromYamlBlobs,
   createTocIdFactory,
+  cloudSourceTitle,
   formatDiagnosticsError,
   frameHashEntries,
   localizedPagePublish,
@@ -559,8 +560,7 @@ export async function loadTocGuidesControlPlaneFromGit(
 
     for (const [pageId, entry] of cloudMap) {
       const dev = devFallbackInventory.pages.get(pageId)
-      const mdMeta = entry.sourceMd ? extractMarkdownTitleAndMeta(entry.sourceMd) : {}
-      const title = entry.info.title ?? mdMeta.title ?? dev?.title
+      const title = entry.info.title ?? cloudSourceTitle(pageId, entry.sourceMd, extractMarkdownTitleAndMeta) ?? dev?.title
       const sourceAnchors = entry.sourceMd ? collectPageAnchors(entry.sourceMd) : null
       const hasNext = entry.sourceMd ? hasInlineChannelDirectives(entry.sourceMd) : (dev?.hasNextChannel ?? false)
       const anchorsByManual = new Map<TocManual, ReadonlySet<string> | null>()

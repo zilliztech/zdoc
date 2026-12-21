@@ -8,7 +8,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { SharedReceipt } from '../../core/handoff/source-state'
 import type { BatchPageObservation } from '../../core/updates/batch-discovery'
 import { guidesSnapshotPath } from '../../adapters/guides-snapshot'
-import { loadTocGuidesControlPlaneFromStore, tocBaseAppToken, tocRecordId, tocTableId } from '../../adapters/toc-guides'
+import { loadTocGuidesControlPlane } from '../../../toc/adapters/control-plane'
+import { exportTree } from '../../adapters/updates/git'
+import { GUIDES_TOC_EXPORT_ROOTS, loadTocGuidesControlPlaneFromStore, tocBaseAppToken, tocRecordId, tocTableId } from '../../adapters/toc-guides'
 import {
   BatchNamespaceSchema,
   BatchQualificationRowSchema,
@@ -71,10 +73,11 @@ async function createDualBranchFixture(options: {
 
   git('init', '-b', 'master')
   await put('toc/en/guides/index.yaml', 'sections:\n  - { group: Get Started, file: get-started.yaml, key: category:tutorials/get-started }\n')
+  await put('releases/features/launch.yaml', 'id: launch\nstage: next\nsummary: Launch\n')
   const sectionLines = [
     'pages:',
     '  - alpha',
-    '  - { page: beta-next, channel: next }',
+    '  - { page: beta-next, feature: launch }',
     '  - { page: gamma-retire, channel: retire-in-next }',
     '  - cloud-home',
   ]
@@ -198,11 +201,22 @@ async function createDualBranchFixture(options: {
 }
 
 describe('TOC-WP3b shared-guides update boundaries', () => {
+  it('loads feature bindings from the exported Git snapshot when observing shared pages', async () => {
+    const { root, master } = await createDualBranchFixture()
+    const destination = join(root, 'export')
+    await writeFile(join(root, 'releases/features/launch.yaml'), 'id: launch\nstage: current\nsummary: Launch\n')
+    await exportTree(root, master, ['shared-docs/guides', ...GUIDES_TOC_EXPORT_ROOTS], destination)
+    const loaded = await loadTocGuidesControlPlane({ site: 'en', repositoryRoot: destination, checkOrphans: false })
+    expect(loaded.view.pagesById.get('beta-next')?.channel).toBe('next')
+  })
+
   it('protects toc/en/guides/ and packages/docs-tooling/src/toc/ on master', () => {
     expect(isBatchMasterProtectedPath('toc/en/guides/index.yaml')).toBe(true)
     expect(isBatchMasterProtectedPath('toc/en/guides/get-started.yaml')).toBe(true)
     expect(isBatchMasterProtectedPath('packages/docs-tooling/src/toc/core/control-plane.ts')).toBe(true)
     expect(isBatchMasterProtectedPath('toc/zh-CN/guides/index.yaml')).toBe(false)
+    expect(isBatchMasterProtectedPath('releases/features/launch.yaml')).toBe(true)
+    expect(isBatchMasterProtectedPath('packages/docs-tooling/src/features/schema.ts')).toBe(true)
     expect(isBatchMasterProtectedPath('README.md')).toBe(false)
   })
 

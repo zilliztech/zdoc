@@ -42,6 +42,17 @@ export interface ReadCloudGroupResult {
   errors: CloudDocsError[]
 }
 
+export function cloudCompileConfig(group: ReadCloudGroupResult) {
+  return {
+    features: group.features,
+    variablesJsonText: group.variablesJsonText,
+    productNamesYamlText: group.productNamesYamlText,
+    productNamesRules: group.productNames,
+    tabsRulesYamlText: group.tabsRulesYamlText,
+    betaValues: DEFAULT_CLOUD_BETA_VALUES,
+  }
+}
+
 export const withinPath = (parent: string, target: string): boolean => {
   const child = relative(parent, target)
   return child === '' || (!child.startsWith(`..${sep}`) && child !== '..' && !isAbsolute(child))

@@ -16,6 +16,8 @@ export type { GuidesControlPlaneSource, LoadedTocGuidesControlPlane }
 export { tocBaseAppToken, tocRecordId, tocTableId }
 
 export const GUIDES_TOC_DIR = 'toc/en/guides'
+// Keep temporary exports and their disk reservations aligned with the pinned reader.
+export const GUIDES_TOC_EXPORT_ROOTS = [GUIDES_TOC_DIR, 'cloud-docs/guides/pages', 'releases/features'] as const
 export const GUIDES_TOC_INDEX_PATH = `${GUIDES_TOC_DIR}/index.yaml`
 export const GUIDES_SHARED_ACTIVE_PATH = 'generated/en/manifests/shared-pages/guides/active.json'
 

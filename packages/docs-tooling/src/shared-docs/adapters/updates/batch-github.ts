@@ -307,6 +307,8 @@ const batchMasterProtectedPrefixes = [
   'shared-docs/guides/',
   'config/guides/en/',
   'toc/en/guides/',
+  'releases/features/',
+  'packages/docs-tooling/src/features/',
   'packages/docs-tooling/src/shared-docs/',
   'packages/docs-tooling/src/toc/',
   'scripts/docs-workflow/shared-guides-update/',

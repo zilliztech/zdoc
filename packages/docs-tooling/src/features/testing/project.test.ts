@@ -25,6 +25,11 @@ describe('feature projection', () => {
     expect(project(text)).toEqual({ currentMarkdown: text, nextMarkdown: text, hasChannelDiff: false, featureIds: [] })
   })
 
+  it('does not pair an indented marker with the end of a separate code example', () => {
+    const text = '# Heading\n\nCommon.\n\n    ~~~\n\n<Feature id="unknown">new</Feature>\n\n~~~py\nx\n~~~'
+    expect(() => project(text)).toThrow(/FEATURE_UNKNOWN_ID/)
+  })
+
   it('ignores opaque markers alongside live tags and respects site scope', () => {
     const text = ['`<Feature>`', '<!-- <NextChannel> -->', '~~~', chain, '~~~', ''].join('\n')
     const features = parseFeatureCatalog(new Map([

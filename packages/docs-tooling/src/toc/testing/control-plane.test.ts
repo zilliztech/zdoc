@@ -434,6 +434,33 @@ describe('toc control-plane', () => {
     expect(missing()).toBe(false)
   })
 
+  it('keeps unprojected feature text out of both manuals in every reader', async () => {
+    const repositoryRoot = makeTempDir('toc-heading-')
+    const site = 'en'
+    const storePath = 'cloud-docs/guides/pages/intro'
+    writeFileTree(repositoryRoot, {
+      'releases/features/launch.yaml': 'id: launch\nstage: next\nsummary: Launch\n',
+      'toc/en/guides/index.yaml': 'sections: [{ group: Start, file: start.yaml }]',
+      'toc/en/guides/start.yaml': 'pages: [intro]',
+      [storePath + '/page.yaml']: 'publish: [{ manual: guides, path: tutorials/intro }, { manual: guides-byoc, path: tutorials/intro }]',
+    })
+    for (const body of [
+      '# New <Feature id="launch">Secret</Feature> Guide',
+      '<Feature id="launch">\n# Secret\n</Feature>',
+    ]) {
+      writeFileTree(repositoryRoot, { [storePath + '/source.md']: body })
+      const masterCommit = initGitCommit(repositoryRoot)
+      const store = await BatchGitStore.open(repositoryRoot, batchBudget())
+      for (const loaded of [
+        await loadTocGuidesControlPlane({ site, repositoryRoot }),
+        await loadTocGuidesControlPlaneFromGit({ site, masterRepository: repositoryRoot, masterCommit }),
+        await loadTocGuidesControlPlaneFromStore({ store, masterCommit }),
+      ]) {
+        expect(JSON.stringify(loaded.view.compiled)).not.toMatch(/Secret|<Feature/)
+      }
+    }
+  })
+
   it('pins page visibility and tree hashes to feature manifests in every reader', async () => {
     const repositoryRoot = makeTempDir('toc-features-')
     const site = 'en'

@@ -84,6 +84,8 @@ function pairedFenceLines(lines: string[]): Set<number> {
     if (!fence) continue
     const key = fence[1][0] === '`' ? 'ticks' : 'tildes'
     if (lengths[key] >= fence[1].length) paired.add(i)
+    // A separate top-level example owns its closing marker.
+    if (/^ {0,3}\S/.test(rest) && fence[2].trim()) lengths[key] = 0
     if (!fence[2].trim()) lengths[key] = Math.max(lengths[key], fence[1].length)
   }
   return paired
@@ -160,9 +162,9 @@ export function hasInlineChannelDirectivesLite(markdown: string): boolean {
             if (!paired.has(line)) continue
           }
           const item = /^ {0,3}(?:[-*+]|\d+[.)])[ \t]+/.exec(rest)
-          const inList = item?.[0].length ?? (indented ? listIndent : 0)
-          if (inList) paired ??= pairedFenceLines(lines)
-          activeFence = { char, length: marker.length, bqDepth, listIndent: paired?.has(line) ? 0 : inList }
+          const indent = /^[ \t]*/.exec(rest)![0].replace(/\t/g, '    ').length
+          const inList = item?.[0].length ?? (indent >= listIndent ? listIndent : 0)
+          activeFence = { char, length: marker.length, bqDepth, listIndent: inList }
           continue
         }
       }

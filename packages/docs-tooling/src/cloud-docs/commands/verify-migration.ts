@@ -5,7 +5,7 @@ import { collectReferences } from '../../shared-docs/core/links/references.ts'
 import { createCloudCompileAdapters } from '../adapters/code-variant-filter.ts'
 import { DevSnapshotReader } from '../adapters/dev-snapshot-reader.ts'
 import {
-  DEFAULT_CLOUD_BETA_VALUES,
+  cloudCompileConfig,
   inferCloudRepositoryRoot,
   readCloudGroup,
 } from '../adapters/fs-reader.ts'
@@ -253,12 +253,7 @@ export async function executeVerifyMigration(
       pageId: page.pageId,
       pageYamlText: page.pageYamlText,
       sourceMdText: page.sourceMdText,
-      features: group.features,
-      variablesJsonText: group.variablesJsonText,
-      productNamesYamlText: group.productNamesYamlText,
-      productNamesRules: group.productNames,
-      tabsRulesYamlText: group.tabsRulesYamlText,
-      betaValues: DEFAULT_CLOUD_BETA_VALUES,
+      ...cloudCompileConfig(group),
       siteIndex,
       channel,
       adapters,

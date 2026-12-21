@@ -31,6 +31,8 @@ Use this pilot for English Cloud Guides prose and individual page entries in the
    </Feature>
    ```
 
+   Both channels share a sidebar. If a feature starts before or within the first H1, set a stable TOC label or page metadata title. Without either, the sidebar uses the page ID.
+
    For additions, put only the new text inside the block. For removals, wrap the old text in `<Feature id="account-roles" action="remove">` and `</Feature>`. Replace entire table rows and keep table rows contiguous. Keep product filters inside the block. Avoid mixing feature blocks with legacy channel tags or code directives on the same page. Declare dependencies before releasing related edits. A dependent feature cannot reach `current` before its prerequisites.
 
 3. For a whole page in `toc/{en,zh-CN}/guides/*.yaml`, use `{page: new-roles, feature: account-roles}`. To retire a page, use `{page: old-roles, retired_by: account-roles}`. While pending, the new page is preview-only and the old page stays on current. After promotion the new page is public and the old mount is hidden. Keep its source until cleanup. Verify direct URLs and follow the redirect sequence below. Avoid combining bindings with explicit channels, navigation-only shortcuts, groups or links.

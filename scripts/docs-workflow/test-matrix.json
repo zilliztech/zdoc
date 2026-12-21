@@ -2422,6 +2422,8 @@
         "pnpm exec vitest run packages/docs-tooling/src/features --pool=forks --isolate --maxWorkers=1"
       ],
       "harnesses": [
+        "pnpm test:replay:cloud-pages",
+        "pnpm test:replay:git-toc",
         "pnpm test:replay:pure-git-publish"
       ],
       "gates": [
