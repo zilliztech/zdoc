@@ -26,6 +26,7 @@ const {
     collectCliTranslationState,
     runCliTranslation,
 } = require('./cliTranslation')
+const {runCliProsePatchStage} = require('./cliProsePatchAgent')
 const {resolveTranslationMode} = require('../../common/upstream/lane-translation')
 const {buildTranslationPendingArtifact, evaluateTranslationGate, planPendingTranslations} = require('../../common/upstream/translation-stage')
 
@@ -508,6 +509,7 @@ function finalizeCliReconciliation({
     stageRoot,
     translationRun,
     mode,
+    agentState = null,
 }) {
     const {documented, groups, pending} = prepared
     const stagedCommands = path.join(stageRoot, 'commands')
@@ -554,6 +556,8 @@ function finalizeCliReconciliation({
         seededOptions: pending.options.sort(),
         skippedHiddenCommands: pending.skippedHidden.sort(),
         ...translationReportFields(translationRun, mode),
+        ...(agentState?.report && agentState.report.status !== 'off' ? {agent: agentState.report} : {}),
+        ...(agentState?.decisionStore ? {agentDecisionStore: agentState.decisionStore} : {}),
         generation: {pages: generated.files.length},
     }
 }
@@ -561,6 +565,54 @@ function finalizeCliReconciliation({
 function prepareStageRoot(metaRoot, stageRoot) {
     copyDir(metaRoot, stageRoot)
     return path.join(stageRoot, 'commands')
+}
+
+function writeTextAtomicIfChanged(filePath, text) {
+    const directory = path.dirname(filePath)
+    fs.mkdirSync(directory, {recursive: true})
+    if (fs.existsSync(filePath) && fs.readFileSync(filePath, 'utf8') === text) return false
+    const temp = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
+    fs.writeFileSync(temp, text)
+    fs.renameSync(temp, filePath)
+    return true
+}
+
+function resolveCliProseAgentStage({prepared, agent, metaRoot, stageRoot, mode, generatedAt, baseChangedKeys}) {
+    if (!agent || (mode !== 'stage' && mode !== 'apply')) {
+        return Promise.resolve({agentState: null, changedKeys: baseChangedKeys})
+    }
+    const ledgerPath = path.join(metaRoot, 'upstream', 'ledger.json')
+    return runCliProsePatchStage({
+        groups: prepared.groups,
+        pending: prepared.pending,
+        mode: agent.mode,
+        limits: agent.limits,
+        env: agent.env ?? process.env,
+        client: agent.client,
+        createClient: agent.createClient,
+        provider: agent.provider,
+        providerOptions: agent.providerOptions,
+        account: agent.account,
+        accountId: agent.accountId,
+        pricing: agent.pricing,
+        totalBudgetUsd: agent.totalBudgetUsd,
+        scopeBudgetsUsd: agent.scopeBudgetsUsd,
+        replayContent: agent.replayContent ?? null,
+        replayDecisionsPath: agent.replayDecisionsPath ?? null,
+        now: agent.now,
+        sleep: agent.sleep,
+        hooks: agent.hooks,
+        estimateCostUsd: agent.estimateCostUsd,
+        secretValues: agent.secretValues,
+        artifactDir: agent.artifactDir ?? null,
+        storePath: agent.storePath ?? path.join(stageRoot, 'upstream', 'decisions.jsonl'),
+        legacyLedgerPath: agent.legacyLedgerPath ?? ledgerPath,
+        generatedAt,
+        candidateCommands: agent.candidateCommands ?? null,
+    }).then(result => ({
+        agentState: result.mode === 'off' ? null : {...result, decisionStore: result.decisionStore ?? null},
+        changedKeys: [...new Set([...baseChangedKeys, ...(result.changedKeys ?? [])])].sort(),
+    }))
 }
 
 function reconcileCliFragments({
@@ -573,6 +625,7 @@ function reconcileCliFragments({
     translation: translationOptions = {},
     translationMode = undefined,
     changedKeys = [],
+    agent = null,
     ...options
 }) {
     const mode = resolveTranslationMode(
@@ -596,13 +649,31 @@ function reconcileCliFragments({
     return (async () => {
         const prepared = prepareCliReconciliation({metaRoot, skeleton, ledger, version})
         prepareStageRoot(metaRoot, stageRoot)
+        const agentRun = await resolveCliProseAgentStage({
+            prepared,
+            agent,
+            metaRoot,
+            stageRoot,
+            mode,
+            generatedAt,
+            baseChangedKeys: normalizedChangedKeys,
+        })
         const translationRun = await runCliTranslation({
             groups: prepared.groups,
             mode,
-            changedKeys: normalizedChangedKeys,
+            changedKeys: agentRun.changedKeys,
             ...translationOptions,
         })
-        return finalizeCliReconciliation({prepared, skeleton, version, generatedAt, stageRoot, translationRun, mode})
+        return finalizeCliReconciliation({
+            prepared,
+            skeleton,
+            version,
+            generatedAt,
+            stageRoot,
+            translationRun,
+            mode,
+            agentState: agentRun.agentState,
+        })
     })()
 }
 
@@ -619,6 +690,10 @@ function installCliMetaTree({from, to, lockPath, lock}) {
     }
     writeJsonIfChanged(path.join(to, 'fragment-inventory.json'), JSON.parse(fs.readFileSync(path.join(from, 'fragment-inventory.json'), 'utf8')))
     writeJsonAtomic(path.join(to, 'upstream', 'cli-upstream-skeleton.json'), JSON.parse(fs.readFileSync(path.join(from, 'upstream', 'cli-upstream-skeleton.json'), 'utf8')))
+    const stagedDecisions = path.join(from, 'upstream', 'decisions.jsonl')
+    if (fs.existsSync(stagedDecisions)) {
+        writeTextAtomicIfChanged(path.join(to, 'upstream', 'decisions.jsonl'), fs.readFileSync(stagedDecisions, 'utf8'))
+    }
     writeJsonAtomic(lockPath, lock)
 }
 

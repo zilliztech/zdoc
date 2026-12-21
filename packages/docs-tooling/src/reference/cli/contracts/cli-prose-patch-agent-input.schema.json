@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cli-prose-patch-agent-input.schema.json",
+  "title": "CLI prose-patch agent candidate input",
+  "description": "One allowlisted CLI fragment command offered to the prose-patch agent stage. The model sees only these prose fields; no file paths, no credentials and no structural fields are passed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "command", "inputHash", "summary", "options", "translations"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "command": { "type": "string", "minLength": 1 },
+    "inputHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "summary": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "shellCompletion": { "type": "string", "minLength": 1 },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["flag", "kind", "description"],
+        "properties": {
+          "flag": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["option", "argument"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "translations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zh-CN": { "$ref": "#/$defs/localeProse" },
+        "ja-JP": { "$ref": "#/$defs/localeProse" }
+      }
+    }
+  },
+  "$defs": {
+    "localeProse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string" },
+        "description": { "type": "string" },
+        "shellCompletion": { "type": "string" },
+        "options": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

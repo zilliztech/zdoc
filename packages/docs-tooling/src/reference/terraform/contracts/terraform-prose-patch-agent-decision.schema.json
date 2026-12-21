@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/terraform-prose-patch-agent-decision.schema.json",
+  "title": "Terraform prose-patch agent decision",
+  "description": "One closed model decision keyed by a candidate page id. Only the existing page summary and descriptions of existing attributes/blocks (keyed by attribute path) may be updated; structural fields, new attributes and unknown keys are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id"],
+  "anyOf": [
+    { "required": ["summary"] },
+    { "required": ["descriptions"] }
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "descriptions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}

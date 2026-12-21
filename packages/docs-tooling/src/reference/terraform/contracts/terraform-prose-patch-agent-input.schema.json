@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/terraform-prose-patch-agent-input.schema.json",
+  "title": "Terraform prose-patch agent candidate input",
+  "description": "One allowlisted Terraform reference page offered to the prose-patch agent stage. Only existing prose nodes (page summary and attribute/block descriptions keyed by attribute path) are passed; no filesystem paths or structural schema data beyond identity fields are offered.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "name", "slug", "file", "order", "summary", "descriptions", "inputHash"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["provider", "resource", "data-source"] },
+    "name": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "minLength": 1 },
+    "file": { "type": "string", "minLength": 1 },
+    "order": { "type": "integer", "minimum": 0 },
+    "summary": { "type": "string", "minLength": 1 },
+    "descriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "text"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "inputHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

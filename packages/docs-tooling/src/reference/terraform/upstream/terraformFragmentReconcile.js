@@ -30,6 +30,7 @@ const {
     readProvenanceFile,
     runTerraformTranslation,
 } = require('./terraformTranslation')
+const {runTerraformProsePatchStage} = require('./terraformProsePatchAgent')
 
 const PROJECTION = path.join(__dirname, '..', 'scripts', 'schema-projection.mjs')
 const VERIFY = path.join(__dirname, '..', '..', '..', '..', '..', '..', 'scripts', 'verify-terraform-schema-parity.mjs')
@@ -52,6 +53,15 @@ function writeJsonAtomic(filePath, value) {
     const temp = path.join(directory, `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
     fs.writeFileSync(temp, `${JSON.stringify(value, null, 2)}\n`)
     fs.renameSync(temp, filePath)
+}
+
+function writeTextAtomicIfChanged(filePath, text) {
+    fs.mkdirSync(path.dirname(filePath), {recursive: true})
+    if (fs.existsSync(filePath) && fs.readFileSync(filePath, 'utf8') === text) return false
+    const temp = path.join(path.dirname(filePath), `.${path.basename(filePath)}.${process.pid}.${Date.now()}.tmp`)
+    fs.writeFileSync(temp, text)
+    fs.renameSync(temp, filePath)
+    return true
 }
 
 function writeJsonIfChanged(filePath, value) {
@@ -255,6 +265,7 @@ async function reconcileTerraformFragments({
     translation = {},
     translationMode = undefined,
     changedKeys = [],
+    agent = null,
     ...options
 }) {
     if (!schema) fail('TERRAFORM_UPSTREAM_SCHEMA_REQUIRED', 'fragment reconciliation needs the extracted provider schema')
@@ -326,6 +337,44 @@ async function reconcileTerraformFragments({
     reconcileKind('resource', projection.resources)
     reconcileKind('data-source', projection.dataSources)
 
+    let agentState = null
+    const agentChangedKeys = []
+    if (agent && (mode === 'stage' || mode === 'apply')) {
+        const stagedBeforeAgent = loadPages(stageRoot)
+        const agentResult = await runTerraformProsePatchStage({
+            pages: stagedBeforeAgent.pages,
+            previousPages: previous.pages,
+            stageRoot,
+            mode: agent.mode,
+            limits: agent.limits,
+            env: agent.env ?? process.env,
+            client: agent.client,
+            createClient: agent.createClient,
+            provider: agent.provider,
+            providerOptions: agent.providerOptions,
+            account: agent.account,
+            accountId: agent.accountId,
+            pricing: agent.pricing,
+            totalBudgetUsd: agent.totalBudgetUsd,
+            scopeBudgetsUsd: agent.scopeBudgetsUsd,
+            replayContent: agent.replayContent ?? null,
+            replayDecisionsPath: agent.replayDecisionsPath ?? null,
+            now: agent.now,
+            sleep: agent.sleep,
+            hooks: agent.hooks,
+            estimateCostUsd: agent.estimateCostUsd,
+            secretValues: agent.secretValues,
+            artifactDir: agent.artifactDir ?? null,
+            storePath: agent.storePath ?? path.join(stageRoot, 'upstream', 'decisions.jsonl'),
+            generatedAt,
+            candidatePages: agent.candidatePages ?? null,
+        })
+        if (agentResult.mode !== 'off') {
+            agentState = agentResult
+            agentChangedKeys.push(...(agentResult.changedKeys ?? []))
+        }
+    }
+
     const staged = loadPages(stageRoot)
     pruneRemovedExamples(stageRoot, staged.pages)
     const inventory = buildInventory(staged.pages)
@@ -336,12 +385,13 @@ async function reconcileTerraformFragments({
     const existingTranslations = loadTranslations(stageRoot, 'zh-CN')
     const provenanceState = readProvenanceFile(provenancePathFor(stageRoot))
     const translationOptions = {...translation}
+    const mergedChangedKeys = [...new Set([...(changedKeys ?? translation.changedKeys ?? []), ...agentChangedKeys])].sort()
     const translationRun = await runTerraformTranslation({
         pages: staged.pages,
         translations: existingTranslations,
         provenanceState,
         mode,
-        changedKeys: changedKeys ?? translation.changedKeys ?? [],
+        changedKeys: mergedChangedKeys,
         ...translationOptions,
     })
 
@@ -387,6 +437,8 @@ async function reconcileTerraformFragments({
             provenance: translationRun.result.pending?.provenance ?? null,
         },
         removedTranslations: translationRun.removedKeys,
+        ...(agentState?.report && agentState.report.status !== 'off' ? {agent: agentState.report} : {}),
+        ...(agentState?.decisionStore ? {agentDecisionStore: agentState.decisionStore} : {}),
         parity,
         generation: {pages: generated.pages.length},
     }
@@ -426,6 +478,10 @@ function installTerraformMetaTree({from, to, lockPath, lock}) {
     }
     writeJsonIfChanged(path.join(to, 'fragment-inventory.json'), JSON.parse(fs.readFileSync(path.join(from, 'fragment-inventory.json'), 'utf8')))
     writeJsonAtomic(path.join(to, 'upstream', 'terraform-upstream-skeleton.json'), JSON.parse(fs.readFileSync(path.join(from, 'upstream', 'terraform-upstream-skeleton.json'), 'utf8')))
+    const stagedDecisions = path.join(from, 'upstream', 'decisions.jsonl')
+    if (fs.existsSync(stagedDecisions)) {
+        writeTextAtomicIfChanged(path.join(to, 'upstream', 'decisions.jsonl'), fs.readFileSync(stagedDecisions, 'utf8'))
+    }
     writeJsonAtomic(lockPath, lock)
 }
 

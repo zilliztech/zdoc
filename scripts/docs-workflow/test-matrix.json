@@ -390,6 +390,7 @@
         "node --test packages/docs-tooling/src/reference/common/upstream/testing.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/agent-provider.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/agent-runtime.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/prose-patch-agent.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/translation-stage.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-translation.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/gateway-client.test.js",
@@ -412,7 +413,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; shared delivery/rearm semantics (`delete-stale-when-no-open-pr`), Draft PR/label/validation-dispatch argument builders, and the report/stage/apply mode skeleton live in `delivery.js` and `mode.js`, and every lane refresh workflow plus the shared-docs git-writing lanes invoke the shared rearm helper before their non-forceful branch push. US-06 adds the unified decision store dual-read/migration (D4: shared-docs ledger/adjudication + REST/CLI legacy, empty Terraform/cloud-sdk stores), deterministic shared-docs decision appliers (surgical YAML preservation, build-proof content writes, advisory fallback for non-preservable inline YAML), and the human-approved marker-only upstream Draft PR planner/executor (diff whitelist, shared rearm, Draft+label, persisted URL/head/status, closed-unmerged rejection, pin catch-up gate for local transforms). PR-3 adds the shared agent runtime (declarative stage execution, budget/deadline, partial overflow pending, retry/concurrency, missing-key degrade/fail, offline decisions-JSONL replay, call-event/usage/cost accounting and adapter validation hooks), D6 shared provider credential/account resolution with per-scope knobs and total/sub-budget guardrails, the cloud-only shared zh-CN translation stage (pending collection, cache, validation, write-back hooks, provenance, translation-pending.json), and the production-run/decision-store/artifact schemas; all are pure, default off and network-free in tests. lane-config semantic validation rejects unsupported test-block adapters and enforces the D2 upstream-contribution policy (disabled cloud content; propose-pr requires marker-only, human approval and draft PR)."
+      "reason": "The shared upstream loop (design/14, D15): the lane registry, the standard report v2 (envelope, validation, reportStatus), the watchdog runner and the dispatch engine (single-flight, 24h backoff, TOCTOU, plan v2, gh dispatch), plus the GitHub reader, strict semver parser and hermetic fetch doubles the lanes read through: Accept plus bearer token, an ok check naming the URL and status, and a bounded paginated list, with the lanes' differences carried as options (X-GitHub-Api-Version on the REST dispatch helpers only, GITHUB_API_FAILED versus CLI_UPSTREAM_GITHUB_API_FAILED, Link-header versus page-number pagination). The lane-contract test asserts every registered lane's two workflows against the uniform shape, so Terraform / zilliz-sdk onboarding is registration-only; each lane's own suites run here because a change to a shared module is invisible in its own unit tests and surfaces in the lanes. The common/package.json marker keeps both common subtrees require-able from ESM parents, so agent-sandbox lists it too. Lane judges (isSubstantive, alreadyAtTarget, dispatchInputs) stay in each lane adapter; shared delivery/rearm semantics (`delete-stale-when-no-open-pr`), Draft PR/label/validation-dispatch argument builders, and the report/stage/apply mode skeleton live in `delivery.js` and `mode.js`, and every lane refresh workflow plus the shared-docs git-writing lanes invoke the shared rearm helper before their non-forceful branch push. US-06 adds the unified decision store dual-read/migration (D4: shared-docs ledger/adjudication + REST/CLI legacy, empty Terraform/cloud-sdk stores), deterministic shared-docs decision appliers (surgical YAML preservation, build-proof content writes, advisory fallback for non-preservable inline YAML), and the human-approved marker-only upstream Draft PR planner/executor (diff whitelist, shared rearm, Draft+label, persisted URL/head/status, closed-unmerged rejection, pin catch-up gate for local transforms). PR-3 adds the shared agent runtime (declarative stage execution, budget/deadline, partial overflow pending, retry/concurrency, missing-key degrade/fail, offline decisions-JSONL replay, call-event/usage/cost accounting and adapter validation hooks), D6 shared provider credential/account resolution with per-scope knobs and total/sub-budget guardrails, the cloud-only shared zh-CN translation stage (pending collection, cache, validation, write-back hooks, provenance, translation-pending.json), and the production-run/decision-store/artifact schemas; all are pure, default off and network-free in tests. lane-config semantic validation rejects unsupported test-block adapters and enforces the D2 upstream-contribution policy (disabled cloud content; propose-pr requires marker-only, human approval and draft PR). US-10 (PR-10) adds prose-patch-agent.js: lane prose-patch settings default off, stage mode_var/limits_var env resolution, D3 final decision-record shaping for the unified store, and the shared PR-body agent/pending renderer, consumed by the CLI and Terraform prose-patch adapters without new credentials or a live call in tests."
     },
     {
       "id": "cli-upstream-pipeline",
@@ -421,6 +422,8 @@
         "packages/docs-tooling/src/reference/cli/upstream/**",
         "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-lock.schema.json",
         "packages/docs-tooling/src/reference/cli/contracts/cli-upstream-skeleton.schema.json",
+        "packages/docs-tooling/src/reference/cli/contracts/cli-prose-patch-agent-input.schema.json",
+        "packages/docs-tooling/src/reference/cli/contracts/cli-prose-patch-agent-decision.schema.json",
         "scripts/cli-upstream/**",
         ".github/workflows/cli-upstream-drift-watchdog.yml",
         ".github/workflows/cli-upstream-refresh.yml"
@@ -430,6 +433,7 @@
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamDiff.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/cliFragmentReconcile.test.js",
+        "node --test packages/docs-tooling/src/reference/cli/upstream/cliProsePatchAgent.test.js",
         "node --test packages/docs-tooling/src/reference/cli/upstream/extractCliSkeleton.test.js",
         "node --test scripts/cli-upstream/drift-watchdog.test.js",
         "node --test scripts/cli-upstream/dispatch-refresh.test.js",
@@ -443,7 +447,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, the read-only release watchdog, and the reviewed refresh PR must move together so the skeleton the fragments are diffed against stays reproducible from the pin and a new release cannot move either side alone. Since design/14 (D15) the watchdog writes report v2 and dispatches cli-upstream-refresh through the shared engine on a new release (dispatch-plan.json in the same artifact, Draft PR only, CLI_UPSTREAM_AUTO_REFRESH_DISABLED and the single-flight/24h-backoff gates), and the refresh workflow accepts the uniform source/base_ref inputs; the linkage test pins that workflow shape so the lane cannot silently drop the dispatch step."
+      "reason": "The CLI upstream lane is the only path that imports pinned upstream code: the vendored Click extractor, the sparse checkout driver, the committed skeleton baseline, the gap diff, the read-only release watchdog, and the reviewed refresh PR must move together so the skeleton the fragments are diffed against stays reproducible from the pin and a new release cannot move either side alone. Since design/14 (D15) the watchdog writes report v2 and dispatches cli-upstream-refresh through the shared engine on a new release (dispatch-plan.json in the same artifact, Draft PR only, CLI_UPSTREAM_AUTO_REFRESH_DISABLED and the single-flight/24h-backoff gates), and the refresh workflow accepts the uniform source/base_ref inputs; the linkage test pins that workflow shape so the lane cannot silently drop the dispatch step. US-10 (PR-10) wires the existing cliProsePatch adapter to the shared agent runtime/provider: the prose-patch stage defaults off, resolves mode/max-items from CLI_UPSTREAM_AGENT_MODE/CLI_UPSTREAM_AGENT_MAX_ITEMS or the workflow input, validates input/output schemas plus the existing command/option/prose-node boundary (proposals write nothing; apply mutates only isolated staged command groups), writes short-term agent artifacts with the 14-day refresh evidence, appends final applied/rejected decisions to the unified D4 decisions.jsonl store, and keeps the legacy ledger.json read-only for dual-read."
     },
     {
       "id": "agent-writing-lanes",
@@ -2539,6 +2543,8 @@
         "packages/docs-tooling/src/reference/terraform/scripts/schema-projection.mjs",
         "scripts/terraform-upstream/**",
         "scripts/verify-terraform-schema-parity.mjs",
+        "packages/docs-tooling/src/reference/terraform/contracts/terraform-prose-patch-agent-input.schema.json",
+        "packages/docs-tooling/src/reference/terraform/contracts/terraform-prose-patch-agent-decision.schema.json",
         ".github/workflows/terraform-upstream-drift-watchdog.yml",
         ".github/workflows/terraform-upstream-refresh.yml"
       ],
@@ -2550,7 +2556,9 @@
         "node --test scripts/terraform-upstream/drift-watchdog.test.js",
         "node --test scripts/terraform-upstream/dispatch-refresh.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/lane-contract.test.js",
-        "node --test packages/docs-tooling/src/reference/common/upstream/lane-config.test.js"
+        "node --test packages/docs-tooling/src/reference/common/upstream/lane-config.test.js",
+        "node --test packages/docs-tooling/src/reference/terraform/upstream/terraformProsePatchAgent.test.js",
+        "node --test scripts/terraform-upstream/refresh-workflow.test.js"
       ],
       "harnesses": [],
       "gates": [
@@ -2559,7 +2567,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The Terraform upstream lane rides the shared upstream loop (design 13 section 6 P2, design 14): daily release watchdog with auto-refresh dispatch, pinned-schema reproducibility gate, and reviewed draft-PR refresh workflow. Registered in common/upstream/lanes.js and enforced by lane-contract.test.js. US-08C/PR-8b adds same-batch zh-CN overlay completion through the shared translation stage (full overlay format preserved, existing reviewed values kept, removed keys cleaned, report pending vs stage/apply/publish fail-closed, bilingual generation smoke)."
+      "reason": "The Terraform upstream lane rides the shared upstream loop (design 13 section 6 P2, design 14): daily release watchdog with auto-refresh dispatch, pinned-schema reproducibility gate, and reviewed draft-PR refresh workflow. Registered in common/upstream/lanes.js and enforced by lane-contract.test.js. US-08C/PR-8b adds same-batch zh-CN overlay completion through the shared translation stage (full overlay format preserved, existing reviewed values kept, removed keys cleaned, report pending vs stage/apply/publish fail-closed, bilingual generation smoke). US-10 (PR-10) adds the Terraform prose-patch agent stage adapter (default off) over the shared runtime/provider: existing page summaries and attribute/block descriptions only (existing page schema + structural projection checked), proposals write nothing and apply writes only the isolated staged meta tree then feeds the zh-CN overlay translation stage; short-term artifacts stay in the 14-day refresh evidence and final applied/rejected decisions append to the new empty meta/upstream/decisions.jsonl store. The refresh workflow exposes whitelisted agent_mode/agent_max_items inputs plus TERRAFORM_UPSTREAM_AGENT_MODE/TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS vars on the shared D6 provider chain."
     },
     {
       "id": "cloud-sdk-upstream-watchdog",
