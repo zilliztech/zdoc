@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "storage-cost",
-  "master_sha": "988feb21462d9a2555890ceae18e30dea82eae3d",
-  "dev_commit": "bb3cad33d4a2f5525b12536535da9bb0734ac70a",
+  "master_sha": "68f8d82ec23bca0c201ea7160544b5d2a857db6d",
+  "dev_commit": "5aa4dad6703460087644611b8f79d4e1be40fcf5",
   "channel": null,
   "source_sha256": "bdd198197dda60e5c48c1af794321a86b7308f361fcf6c20a7ab0d6c6c11d4e5",
   "shared_config_sha256": "bcd30bc972dab61cfb49c6f01808345c624a1a767c9db2429c70a858af4b9f3a",
