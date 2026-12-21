@@ -16,8 +16,6 @@ Zilliz Cloud 支持为集群**设置定时自动备份**，帮助您在发生异
 本文将介绍如何在 Zilliz Cloud 中设置定时自动备份。如需按需手动创建备份，请参见[创建备份](./create-backup)。
 <include target="saas">
 
-对于运行 Milvus 3.0.x 的集群，自动备份会包含已构建的索引文件。您无法排除这些文件。因此，保留多个备份可能会增加您的备份存储成本。
-
 <Admonition type="info" title="说明">
 
 此功能仅限 **Dedicated** 集群使用。
