@@ -5,8 +5,8 @@
   "page": "view-invoice",
   "page_url": "tutorials/management/billing-management/view-invoice",
   "inputs": {
-    "master_commit": "000558d11cca21a15f1507946f96bc2c231babef",
-    "dev_commit": "603ad58d214bb439fdc885bd1dc8b67db067ef4b",
+    "master_commit": "639b954c2ade84e5d7c508671d2555c9768d96a9",
+    "dev_commit": "f945c2753e96a753c3d0c2943c267f27e2f19ae1",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/view-invoice/.baseline.json",
-        "sha256": "9499de9476f35ee1b496f3aa38f46ea2ac6bc02b2053da889452ce34171400e6"
+        "sha256": "a3c5b2333d1b71c06e059b8320b94c3c45eed1e7233d7d5dbcdb09f0c8bd0882"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/view-invoice/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/view-invoice/source.md",
-        "sha256": "d24a5d2b1d00cfa9549e948bd3f87cbaf195c6aaf8c06db02057f0d114872373"
+        "sha256": "de8da75fc2a2be7a1f1e4950fb81503936cbdef2a234c43736d3fc5e7da5dfd5"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-    "sha256": "c979df0937ce5b6d72e3ab65439c2a7b9dd8dd60b709dc28f9feaeae267b491b"
+    "sha256": "2722ad9bf7f5c83255d1cf6cc0b557db8fce6d70f5a61c9da228fe7268499c1b"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "c979df0937ce5b6d72e3ab65439c2a7b9dd8dd60b709dc28f9feaeae267b491b"
+      "sha256": "2722ad9bf7f5c83255d1cf6cc0b557db8fce6d70f5a61c9da228fe7268499c1b"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "cfca7fa7c547ab42fe99a7b0da2a36d3ff69bc2d23f53969e1f6a89b513be6f8"
+      "sha256": "9884f95874efd1d99be95cf9d182b841b3caa39454b5dab674b794e47fdcdf14"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50702560887",
+  "fetch_run_id": "50713128503",
   "reference_record_id": "tocfde3c944b420f22c5dbdb009"
 }

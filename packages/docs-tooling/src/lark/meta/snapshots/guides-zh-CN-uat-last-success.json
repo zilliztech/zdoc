@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-19T15:03:02.693Z",
+  "generated_at": "2026-12-21T03:09:49.929Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -1293,7 +1293,7 @@
         "group": "guides",
         "page": "storage-cost",
         "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
-        "inputs_sha256": "6d2236848bf92efe1037df6b6cfa54ef9aa8f5ad5e247a44f7dd03768955d14a",
+        "inputs_sha256": "3a17d37c2392aed57a1f6c62ddf91810c72ebcdbeeec6a3cf42855050a66e403",
         "record": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
         "publish": [
           {
@@ -2062,7 +2062,7 @@
         "group": "guides",
         "page": "trie-index-type",
         "page_url": "tutorials/development/index/scalar-index/trie-index-type",
-        "inputs_sha256": "1ec2787257fdf6d5eb5863fb40965efed90b7c38ef3ff392f5cc39203cd0e4cc",
+        "inputs_sha256": "b421f2cab5e3cf2ddff20bc0d214cead3669b894b353b5cc195e697b0da0392c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
       }
     },
@@ -2387,7 +2387,7 @@
         "group": "guides",
         "page": "manage-snapshots-console",
         "page_url": "tutorials/development/snapshots/manage-snapshots-console",
-        "inputs_sha256": "478ced2c344933e682c8885672d099ef9f6b648c943ad30ac93f13f2f1517e41",
+        "inputs_sha256": "609e3de4a364ab2cbf13277fa54a1b997ade7480cdd08d3327836c7e75a47bbf",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
         "publish": [
           {
@@ -3509,7 +3509,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "c4355381f07ffbee3996135e719da01e4581f40081fee6d3553a3896de3b2e98",
+        "inputs_sha256": "898c44ed93d31d16335b2f164dfb2988b4c0d2a4e9496e405b2fbde4fafe9ae2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -3779,7 +3779,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "26a8b18921fd6673152a03f49b818bb2a0723b94335155cc51582834fc12df05",
+        "inputs_sha256": "6e5b544903c0143c442c440c701c0c31d7ca839bb6d5325e2502a82919f33bd4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -3828,7 +3828,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "476428d5cca6f1fb10e7071222c6fec1d0ca1a141ce8e7132dfc122ed7466e0d",
+        "inputs_sha256": "c7e0e6043a69c48f90aef8b62fb7cfc075b517a3c1b20b81d70ad4f3dde1f356",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
@@ -5891,7 +5891,7 @@
         "group": "guides",
         "page": "schedule-automatic-backups",
         "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
-        "inputs_sha256": "1b73679da1328de38dd37eb1cc3ee1adfc627b6ccaa8a1819b428806ffd0ac4f",
+        "inputs_sha256": "1d679b8d2a6afad71e678b1514475dd7d0dccf4f6276cfd5e6522954a96eee5b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/schedule-automatic-backups.json",
         "publish": [
           {
@@ -5942,7 +5942,7 @@
         "group": "guides",
         "page": "cluster-roles",
         "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
-        "inputs_sha256": "4eab72364b4971d8e4fc03c7eb1867d8323ecbec12c3d4455c84889f7c52342f",
+        "inputs_sha256": "58fccaea985c88a3c4d58f70a5d071896833b419c5ba7e44831b75bfe0712626",
         "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles.json",
         "publish": [
           {
@@ -6124,7 +6124,7 @@
         "group": "guides",
         "page": "create-backup",
         "page_url": "tutorials/management/backup-and-restore/create-backup",
-        "inputs_sha256": "1ca5979120aacd2212feb400e3427293a47e75442140e774c0b7bb0ebc246ecb",
+        "inputs_sha256": "a1b72a6b197d68c417a9226bb704974fd9ab97f40960226a85f6cc20f7ce426e",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-backup.json",
         "publish": [
           {
@@ -7087,7 +7087,7 @@
         "group": "guides",
         "page": "release-notes-2610",
         "page_url": "tutorials/get-started/release-notes/release-notes-2610",
-        "inputs_sha256": "02ca11f72f693bd86bfd879553d62954b4dcd859ad92c0315f2e04a2802c21f9",
+        "inputs_sha256": "f8fb8245cc143a646d042c2c379b9ef9b71f2f52880e07c44da1c134c54cbfcb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2610.json",
         "publish": [
           {
@@ -11018,7 +11018,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "c39d5c56a7cf8767a31ec8720eec256477cc6e9f3deca240617b1c2ae161e1e0",
+        "inputs_sha256": "8f34bd19ac0b964d7bdfce91477151722dd60691c4c959f301e62002f0e20c67",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -11288,7 +11288,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "5fa7ea4a5f70075f92d9160f88fb81d5c72e23459662bcf66f8de8fe785452ec",
+        "inputs_sha256": "9e0df633816402877c76c42fb1e1b068954b13b17d8f5b5ff4f2d185b1f3136a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       }
     },
@@ -13127,7 +13127,7 @@
         "group": "guides",
         "page": "release-notes-2602",
         "page_url": "tutorials/get-started/release-notes/release-notes-2602",
-        "inputs_sha256": "279ab792dabc54050bd6e4bd5042b1a554545f6f9025abd2853b2457f4eb2c2f",
+        "inputs_sha256": "b708470f28b7f76ff04ccc4304f8646ae0eee42f7a7a803bb25879ebf155ffc5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2602.json",
         "publish": [
           {
@@ -13910,7 +13910,7 @@
         "group": "guides",
         "page": "restore-from-backup-files",
         "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
-        "inputs_sha256": "7fd29c23cf9b8bdd200b1e89b13be45774349054f660abddc50a513056b7b5cb",
+        "inputs_sha256": "2b4faf2cf1846d5af06a50b813a2ea5f028288a4c2419af7bf26b6ae69a017e9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
         "publish": [
           {
@@ -16344,7 +16344,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "9973a371cc7fd7c0041d1164e06e9ba682972d955ec735e132117a174e1ab07a",
+        "inputs_sha256": "39e653d55f7903883253f032aea07bf4cd94509d3138da4b5ca33994d00ca327",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       }
     },
@@ -16816,7 +16816,7 @@
         "group": "guides",
         "page": "view-invoice",
         "page_url": "tutorials/management/billing-management/view-invoice",
-        "inputs_sha256": "5f41294496ba1db08ec841c53d389024afaadadd5a548e43bf587401998cda26",
+        "inputs_sha256": "2b0e22f3fd9144b284d1adda08994197f8d4d9caf5b80319fdddbf9248e400ac",
         "record": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
         "publish": [
           {
@@ -19226,7 +19226,7 @@
         "group": "guides",
         "page": "manage-snapshots-console",
         "page_url": "tutorials/development/snapshots/manage-snapshots-console",
-        "inputs_sha256": "478ced2c344933e682c8885672d099ef9f6b648c943ad30ac93f13f2f1517e41",
+        "inputs_sha256": "609e3de4a364ab2cbf13277fa54a1b997ade7480cdd08d3327836c7e75a47bbf",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
         "publish": [
           {
@@ -20540,7 +20540,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "5fa7ea4a5f70075f92d9160f88fb81d5c72e23459662bcf66f8de8fe785452ec",
+        "inputs_sha256": "9e0df633816402877c76c42fb1e1b068954b13b17d8f5b5ff4f2d185b1f3136a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       }
     },
@@ -22046,7 +22046,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "9973a371cc7fd7c0041d1164e06e9ba682972d955ec735e132117a174e1ab07a",
+        "inputs_sha256": "39e653d55f7903883253f032aea07bf4cd94509d3138da4b5ca33994d00ca327",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       }
     },
@@ -22108,7 +22108,7 @@
         "group": "guides",
         "page": "trie-index-type",
         "page_url": "tutorials/development/index/scalar-index/trie-index-type",
-        "inputs_sha256": "1ec2787257fdf6d5eb5863fb40965efed90b7c38ef3ff392f5cc39203cd0e4cc",
+        "inputs_sha256": "b421f2cab5e3cf2ddff20bc0d214cead3669b894b353b5cc195e697b0da0392c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
       }
     },
@@ -23021,7 +23021,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "476428d5cca6f1fb10e7071222c6fec1d0ca1a141ce8e7132dfc122ed7466e0d",
+        "inputs_sha256": "c7e0e6043a69c48f90aef8b62fb7cfc075b517a3c1b20b81d70ad4f3dde1f356",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
@@ -23763,7 +23763,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "c4355381f07ffbee3996135e719da01e4581f40081fee6d3553a3896de3b2e98",
+        "inputs_sha256": "898c44ed93d31d16335b2f164dfb2988b4c0d2a4e9496e405b2fbde4fafe9ae2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -24040,7 +24040,7 @@
         "group": "guides",
         "page": "cluster-roles",
         "page_url": "tutorials/management/access-control/manage-cluster-roles/cluster-roles",
-        "inputs_sha256": "4eab72364b4971d8e4fc03c7eb1867d8323ecbec12c3d4455c84889f7c52342f",
+        "inputs_sha256": "58fccaea985c88a3c4d58f70a5d071896833b419c5ba7e44831b75bfe0712626",
         "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-roles.json",
         "publish": [
           {
@@ -24081,7 +24081,7 @@
         "group": "guides",
         "page": "create-backup",
         "page_url": "tutorials/management/backup-and-restore/create-backup",
-        "inputs_sha256": "1ca5979120aacd2212feb400e3427293a47e75442140e774c0b7bb0ebc246ecb",
+        "inputs_sha256": "a1b72a6b197d68c417a9226bb704974fd9ab97f40960226a85f6cc20f7ce426e",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-backup.json",
         "publish": [
           {
@@ -24527,7 +24527,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "c39d5c56a7cf8767a31ec8720eec256477cc6e9f3deca240617b1c2ae161e1e0",
+        "inputs_sha256": "8f34bd19ac0b964d7bdfce91477151722dd60691c4c959f301e62002f0e20c67",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -25235,7 +25235,7 @@
         "group": "guides",
         "page": "schedule-automatic-backups",
         "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
-        "inputs_sha256": "1b73679da1328de38dd37eb1cc3ee1adfc627b6ccaa8a1819b428806ffd0ac4f",
+        "inputs_sha256": "1d679b8d2a6afad71e678b1514475dd7d0dccf4f6276cfd5e6522954a96eee5b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/schedule-automatic-backups.json",
         "publish": [
           {
@@ -26460,7 +26460,7 @@
         "group": "guides",
         "page": "storage-cost",
         "page_url": "tutorials/management/cost-management/understand-cost/storage-cost",
-        "inputs_sha256": "6d2236848bf92efe1037df6b6cfa54ef9aa8f5ad5e247a44f7dd03768955d14a",
+        "inputs_sha256": "3a17d37c2392aed57a1f6c62ddf91810c72ebcdbeeec6a3cf42855050a66e403",
         "record": "generated/zh-CN/manifests/localized-pages/guides/storage-cost.json",
         "publish": [
           {
@@ -26779,7 +26779,7 @@
         "group": "guides",
         "page": "restore-from-backup-files",
         "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
-        "inputs_sha256": "7fd29c23cf9b8bdd200b1e89b13be45774349054f660abddc50a513056b7b5cb",
+        "inputs_sha256": "2b4faf2cf1846d5af06a50b813a2ea5f028288a4c2419af7bf26b6ae69a017e9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
         "publish": [
           {
@@ -26938,7 +26938,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "26a8b18921fd6673152a03f49b818bb2a0723b94335155cc51582834fc12df05",
+        "inputs_sha256": "6e5b544903c0143c442c440c701c0c31d7ca839bb6d5325e2502a82919f33bd4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -27215,7 +27215,7 @@
         "group": "guides",
         "page": "view-invoice",
         "page_url": "tutorials/management/billing-management/view-invoice",
-        "inputs_sha256": "5f41294496ba1db08ec841c53d389024afaadadd5a548e43bf587401998cda26",
+        "inputs_sha256": "2b0e22f3fd9144b284d1adda08994197f8d4d9caf5b80319fdddbf9248e400ac",
         "record": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
         "publish": [
           {
@@ -28056,7 +28056,7 @@
         "group": "guides",
         "page": "release-notes-2610",
         "page_url": "tutorials/get-started/release-notes/release-notes-2610",
-        "inputs_sha256": "02ca11f72f693bd86bfd879553d62954b4dcd859ad92c0315f2e04a2802c21f9",
+        "inputs_sha256": "f8fb8245cc143a646d042c2c379b9ef9b71f2f52880e07c44da1c134c54cbfcb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2610.json",
         "publish": [
           {
@@ -28272,7 +28272,7 @@
         "group": "guides",
         "page": "release-notes-2602",
         "page_url": "tutorials/get-started/release-notes/release-notes-2602",
-        "inputs_sha256": "279ab792dabc54050bd6e4bd5042b1a554545f6f9025abd2853b2457f4eb2c2f",
+        "inputs_sha256": "b708470f28b7f76ff04ccc4304f8646ae0eee42f7a7a803bb25879ebf155ffc5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2602.json",
         "publish": [
           {

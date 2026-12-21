@@ -1804,7 +1804,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "409836d56d9812ed5c9bca0f3e01764550c54adb8408038e259a076070e6e463",
+      "sha256": "64998c3b9f0198b1fcdc7ee8f7781fa3cfbf90ad2a86730cf235d8469fccf510",
       "docToken": "zh-schedule-automatic-backups",
       "revisionId": null
     },
@@ -1858,7 +1858,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "cfca7fa7c547ab42fe99a7b0da2a36d3ff69bc2d23f53969e1f6a89b513be6f8",
+      "sha256": "9884f95874efd1d99be95cf9d182b841b3caa39454b5dab674b794e47fdcdf14",
       "docToken": "zh-view-invoice",
       "revisionId": null
     },
@@ -1870,7 +1870,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "b694517608d13c7088094e1c960771a627b8e51a0ce4c4babb9b4003d3134728",
+      "sha256": "2559b9d65f46fc9fb0c2e06259eb236d749eecd87fb7c6b3bd37fea69940f8fd",
       "docToken": "zh-create-cluster",
       "revisionId": null
     },
@@ -1942,7 +1942,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "865c4ccbbd18403499997ef41c96c91698d03f242dbd66c1ff404e6f78830c85",
+      "sha256": "89b9417a76bb3dcc3b3c072d3557056ea29ba5d769b4fa3231c4fcd151b2b716",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },
@@ -3790,7 +3790,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/backup-and-restore/schedule-automatic-backups.md",
-      "sha256": "5d682b84934021d6b90421e9833ddfaecc5fd2c18a5d84cd5d59bc8bf1bb9e2e",
+      "sha256": "bb4e21321f52ed18295e7419745268c2f6b4e4488b6953dc8273dd38e44ae741",
       "docToken": "zh-schedule-automatic-backups",
       "revisionId": null
     },
@@ -3868,7 +3868,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "c979df0937ce5b6d72e3ab65439c2a7b9dd8dd60b709dc28f9feaeae267b491b",
+      "sha256": "2722ad9bf7f5c83255d1cf6cc0b557db8fce6d70f5a61c9da228fe7268499c1b",
       "docToken": "zh-view-invoice",
       "revisionId": null
     },
@@ -3886,7 +3886,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "1c9a02311036996b00cbda6f040dadd180bff7a62f58562de054eef21bb231bd",
+      "sha256": "f8489c872df546f44b254c1deeccced00324a8d7faf40b618b4aead6e512db4d",
       "docToken": "zh-create-cluster",
       "revisionId": null
     },
@@ -3958,7 +3958,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "2767ee85a3e8b1ecea495d8989d436d05f50acca3de534005554ca40130669ab",
+      "sha256": "fc4f50d27bb6779b9ceadfb734fa2f3304929f0242e0ce72f5e7a5af89e017a2",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },

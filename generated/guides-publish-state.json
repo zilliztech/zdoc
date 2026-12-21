@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "000558d11cca21a15f1507946f96bc2c231babef",
-  "dev_baseline_sha": "603ad58d214bb439fdc885bd1dc8b67db067ef4b",
+  "last_published_master_sha": "639b954c2ade84e5d7c508671d2555c9768d96a9",
+  "dev_baseline_sha": "f945c2753e96a753c3d0c2943c267f27e2f19ae1",
   "route": "mixed",
   "sites": {
     "en": {
@@ -24,14 +24,32 @@
     "zh-CN": {
       "affected": true,
       "published": true,
-      "rebuild_all": true,
+      "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": [],
+      "localized_pages": [
+        "cluster-roles",
+        "create-backup",
+        "create-cluster",
+        "global-cluster-explained",
+        "manage-cluster",
+        "manage-snapshots-console",
+        "ngram-index-type",
+        "release-notes-2602",
+        "release-notes-2610",
+        "restore-from-backup-files",
+        "scalar-index-overview",
+        "schedule-automatic-backups",
+        "snapshots",
+        "storage-cost",
+        "trie-index-type",
+        "view-invoice"
+      ],
       "toc_tree_sha256": "55fce53169b8efbb1a5cb8032a6697f2bed74ec33778bbc17ee379d0035d2042",
       "localized_outcomes": {
-        "success": 367
+        "reused": 351,
+        "success": 16
       }
     }
   },
-  "updated_at": "2026-12-21T01:06:44.484Z"
+  "updated_at": "2026-12-21T03:15:46.820Z"
 }

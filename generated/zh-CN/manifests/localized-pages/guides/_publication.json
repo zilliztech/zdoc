@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "e3661301b078cd421627bd6076776b43046e06f35f8eeb4b547c252f2282768a",
+  "effective_sha256": "8135719dbd8d3e4bb6d825b0a4dd6063cf9fb2f4abd4346664bf24141f435c1d",
   "pages": [
     {
       "page": "access-control-overview",
@@ -363,7 +363,7 @@
       "page": "create-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
-      "output_sha256": "1c9a02311036996b00cbda6f040dadd180bff7a62f58562de054eef21bb231bd"
+      "output_sha256": "f8489c872df546f44b254c1deeccced00324a8d7faf40b618b4aead6e512db4d"
     },
     {
       "page": "create-external-collection",
@@ -753,7 +753,7 @@
       "page": "global-cluster-explained",
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
-      "output_sha256": "2767ee85a3e8b1ecea495d8989d436d05f50acca3de534005554ca40130669ab"
+      "output_sha256": "fc4f50d27bb6779b9ceadfb734fa2f3304929f0242e0ce72f5e7a5af89e017a2"
     },
     {
       "page": "google-antigravity-plugin",
@@ -1647,7 +1647,7 @@
       "page": "schedule-automatic-backups",
       "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/schedule-automatic-backups.json",
-      "output_sha256": "5d682b84934021d6b90421e9833ddfaecc5fd2c18a5d84cd5d59bc8bf1bb9e2e"
+      "output_sha256": "bb4e21321f52ed18295e7419745268c2f6b4e4488b6953dc8273dd38e44ae741"
     },
     {
       "page": "scheduled-scaling",
@@ -2079,7 +2079,7 @@
       "page": "view-invoice",
       "page_url": "tutorials/management/billing-management/view-invoice",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
-      "output_sha256": "c979df0937ce5b6d72e3ab65439c2a7b9dd8dd60b709dc28f9feaeae267b491b"
+      "output_sha256": "2722ad9bf7f5c83255d1cf6cc0b557db8fce6d70f5a61c9da228fe7268499c1b"
     },
     {
       "page": "whitespace-tokenizer",

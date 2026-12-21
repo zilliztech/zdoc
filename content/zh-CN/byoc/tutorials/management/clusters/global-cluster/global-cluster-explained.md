@@ -66,6 +66,7 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 
 详情请参阅[优雅切换和强切](./switchover-and-failover)。
 
+
 ## 注意事项\{#considerations}
 
 - **项目版本限制**: 如需开通功能，请[提交工单](http://support.zilliz.com.cn)。开通后，您需要创建多地域项目，才能使用此功能。此外，全球集群中可部署的从集群地域受限于您的项目所支持的地域。

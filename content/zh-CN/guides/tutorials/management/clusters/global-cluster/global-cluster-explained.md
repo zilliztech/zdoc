@@ -66,6 +66,7 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 
 详情请参阅[优雅切换和强切](./switchover-and-failover)。
 
+
 ## 计费\{#billing}
 
 在全球集群中，主集群与从集群都会按常规 Zilliz Cloud [Dedicated 集群](./dedicated-cluster-cost)进行计费（计算与存储），并额外收取集群间数据复制产生的[数据传输费用](./data-transfer-cost)。
@@ -95,6 +96,7 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 [强切](./switchover-and-failover)后后进入回收站的废弃集群仅按存储计费。
 
 </Admonition>
+
 
 ## 注意事项\{#considerations}
 
