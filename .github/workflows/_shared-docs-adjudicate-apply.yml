@@ -66,10 +66,16 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # `actions: write` exists only so the apply job can queue the dispatch-only
+    # shared-docs-deliver-marker-pr.yml after a human approves an upstream marker (H.9); it
+    # grants no branch write on this repository (the adjudication push authenticates with the
+    # caller's PAT via the http extraheader, and the marker delivery re-validates every gate
+    # in its own workflow).
     permissions:
       contents: read
       pull-requests: read
       issues: read
+      actions: write
     steps:
       # Full history: the revert restores a file from the pull request's merge base, and a
       # shallow checkout cannot name that commit. The checkout is anonymous; the PAT is not
@@ -198,6 +204,38 @@ jobs:
           fi
           printf 'result=%s\n' "$(jq -r '.status // "unknown"' "$out/adjudication-result.json")" >> "$GITHUB_OUTPUT"
           printf 'committed=%s\n' "$(jq -r '.committed // false' "$out/adjudication-result.json")" >> "$GITHUB_OUTPUT"
+          # H.9: an accepted `propose_upstream_marker` outcome means the human approval has been
+          # recorded in the canonical store, so the controlled marker-delivery workflow must
+          # queue the marker-only upstream Draft PR for this branch.
+          marker_dispatch=false
+          if [ "$(jq -r '.status // ""' "$out/adjudication-result.json")" = "applied" ] && \
+             jq -e '[.outcomes[]? | select(.kind == "propose_upstream_marker" and .action == "accept")] | length > 0' "$out/adjudication-result.json" > /dev/null; then
+            marker_dispatch=true
+          fi
+          printf 'marker_dispatch=%s\n' "$marker_dispatch" >> "$GITHUB_OUTPUT"
+
+      # H.9: the approval path must never write upstream itself. The executor only queued the
+      # canonical decision; this dispatch hands the exact group + candidate branch to the
+      # dispatch-only delivery workflow, which re-validates the human approval, the
+      # `source.repository` match, the marker-only diff whitelist and its own UPSTREAM_MARKER_PAT
+      # fail-closed gate before any upstream write. It cannot carry a marker request from the
+      # comment: the request travels only through the validated canonical decision.
+      - name: Dispatch approved upstream marker deliveries
+        if: steps.apply.outputs.marker_dispatch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ inputs.group }}
+          BRANCH: ${{ inputs.branch }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+        run: |
+          set -euo pipefail
+          gh workflow run shared-docs-deliver-marker-pr.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$BRANCH" \
+            -f group="$GROUP" \
+            -f deliver_all_approved=true \
+            -f request_id="marker-$COMMENT_ID"
+          echo "::notice::queued shared-docs-deliver-marker-pr.yml for $GROUP on $BRANCH"
 
       - name: Retain the adjudication evidence
         if: always()
