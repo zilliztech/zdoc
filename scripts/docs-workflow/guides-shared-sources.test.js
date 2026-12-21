@@ -8,7 +8,7 @@ const yaml = require('js-yaml')
 const {loadTypeScript} = require('../lib/load-typescript')
 const {git, write, pageYaml} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/testing/build/demo.ts'))
 const adapter = require('../../packages/docs-tooling/src/lark/sharedPageFetch')
-const {generateSharedSources: productionGenerateSharedSources} = require('./guides-shared-sources')
+const {inspectSharedReuse, generateSharedSources: productionGenerateSharedSources} = require('./guides-shared-sources')
 const generateSharedSources = (options, dependencies = {}) => productionGenerateSharedSources(options, {assertToolIdentity: () => {}, ...dependencies})
 const {createSourceSnapshot} = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
 const {validateSourceCompleteness} = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
@@ -265,6 +265,31 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
     options.plan = {mode: 'incremental', affected_tables: [], changed_records: structuredClone(options.candidate.records)}
     options.out = path.join(options.root, `bundle-${label}`)
     options.scratch = path.join(options.root, `scratch-${label}`)
+    if ([3, 5, 6].includes(label)) {
+      const frozen = JSON.stringify([options.preparation, options.candidate])
+      const report = await inspectSharedReuse({...options, forceRebuild: true})
+      assert.equal(JSON.stringify([options.preparation, options.candidate]), frozen)
+      assert.equal(fs.existsSync(options.out), false)
+      assert.equal(fs.existsSync(options.scratch), false)
+      assert.equal(report.forced, true)
+      assert.equal(report.results.length, 1)
+      const [result] = report.results
+      assert.equal(result.page, 'sample')
+      if (label === 3) {
+        assert.equal(result.reason, 'eligible')
+        assert.equal(result.outputs.length, 2)
+        const forced = await generateSharedSources({...options, candidate: structuredClone(options.candidate),
+          plan: structuredClone(options.plan), preparation: structuredClone(options.preparation),
+          forceRebuild: true, out: options.out + '-full', scratch: options.scratch + '-full'}, {fetchOld})
+        assert.equal(forced.outcomes[0].status, 'success')
+        const outputs = forced.outcomes[0].outputs.map(({manual, path, sha256}) => ({manual, path, sha256}))
+        assert.deepEqual(result.outputs, outputs)
+        await assert.rejects(inspectSharedReuse({...options, repo: path.join(options.root, 'absent-repo')}), /not prepared/)
+      } else {
+        assert.equal(result.reason, label === 5 ? 'identity' : 'record')
+        assert.equal(result.outputs, undefined)
+      }
+    }
     logs.length = 0
     const bundle = await capture(() => generateSharedSources(options, {fetchOld}))
     return {bundle, lines: logs}

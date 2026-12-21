@@ -550,7 +550,8 @@ test('[WP4b-1] Production requires synced master, a trustworthy dev watermark an
 test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-run performs no writes and replay is idempotent', { timeout }, async t => {
   const fx = createIsolatedPureGitFixture(t)
   const baseline = syncFixtureMaster(fx)
-  const options = { ...productionOptions(fx), expectedDevSha: baseline }
+  const events = []
+  const options = { ...productionOptions(fx), expectedDevSha: baseline, onTiming: e => events.push(e) }
   let preparations = 0
   options.prepareMilvusRepo = () => {
     preparations++
@@ -566,6 +567,14 @@ test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-ru
   assert.equal(dry.commitShas.length, 2)
   assert.equal(dry.resultSha, dry.zhCommitSha)
   assert.equal(dry.sites.en.sharedImages.mode, 'skip')
+  assert.deepEqual(events.map(e => e.stage).filter(s => /^en[.]/.test(s)),
+    ['en.prepare', 'en.shared-plan', 'en.shared-generate', 'en.cloud-generate', 'en.assembly'])
+  assert.ok(events.every(e => e.attempt === 1 && e.outcome === 'completed' &&
+    Number.isInteger(e.elapsedMs) && e.elapsedMs >= 0))
+  assert.equal(events.some(e => e.stage === 'push'), false)
+  assert.equal(events.filter(e => e.stage.startsWith('validation.en.check-')).length, 4)
+  assert.equal(events.filter(e => e.stage.startsWith('validation.zh-CN.check-')).length, 4)
+  assert.doesNotMatch(JSON.stringify(events), /FIXTURE_ROOT|GH_TOKEN|never-sent|test -z/)
   for (const site of ['en', 'zh-CN']) {
     assert.equal(fs.readFileSync(path.join(fx.root, 'validated-' + site), 'utf8').trim(), dry.resultSha)
   }
@@ -632,9 +641,16 @@ test('[WP4b-4] Production stops on drift before writing, never retries a rejecte
   const rejected = await publishPureGitGuides(options)
   assert.equal(rejected.failure.code, 'TARGET_DRIFT_EXHAUSTED')
   assert.equal(pushes, 1)
-  options.dependencies.probeRemoteCandidate = () => { throw new Error('unreachable') }
+  const events = []
+  options.onTiming = event => {
+    events.push(event)
+    if (event.stage === 'push') throw new Error('observer failed')
+    return Promise.reject(new Error('observer rejected'))
+  }
+  options.dependencies.probeRemoteCandidate = async () => { throw new Error('unreachable') }
   const unknown = await publishPureGitGuides(options)
   assert.equal(unknown.failure.code, 'REMOTE_STATE_UNKNOWN')
+  assert.deepEqual(events.filter(e => e.outcome === 'failed').map(e => e.stage), ['push', 'push_probe'])
   assert.equal(unknown.remoteState, 'unknown')
   assert.equal(unknown.resultSha, null)
   assert.equal(unknown.commitShas.length, 2)

@@ -267,7 +267,14 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
     if (drift.drift) throw Object.assign(new Error(drift.message), {code: 'SHARED_CONFIG_LEGACY_DRIFT'})
   }
   if (selected.length) assertInventory(repositoryRoot, files)
+  // The inventory above already bounds and authenticates the pinned tree.
+  // Read the selected locks in one Git process, preserving missing-lock handling.
   const filePathSet = new Set(files.map(entry => entry.path))
+  const lockPath = page => `${groupConfig.overlayRoot}/pages/${page}/lock.yaml`
+  const lockPaths = [...new Set(selected.map(record => lockPath(context.routesByRecordId.get(record.record_id).page))
+    .filter(file => filePathSet.has(file)))]
+  const lockBytes = gitBlobs(repositoryRoot, masterCommit, lockPaths)
+  const locks = new Map(lockPaths.map((file, i) => [file, lockBytes[i]]))
   let sharedSourceIndex = null
   if (selected.length && sourceDir) {
     try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
@@ -284,10 +291,10 @@ function prepareSharedSources({records, repositoryRoot, baselineRoot, masterComm
     const route = context.routesByRecordId.get(record.record_id)
     const evidence = {master_commit: masterCommit, dev_commit: devCommit, files, dev_files: devFiles, navigation}
     // Lock pins are committed content addresses for the upstream inventories.
-    const lockRelative = `${groupConfig.overlayRoot}/pages/${route.page}/lock.yaml`
+    const lock = locks.get(lockPath(route.page))
     let pins = null
-    if (filePathSet.has(lockRelative)) {
-      const parsed = parseLock(gitBlobs(repositoryRoot, masterCommit, [lockRelative])[0].toString(), {page: route.page, channel: 'both'})
+    if (lock) {
+      const parsed = parseLock(lock.toString(), {page: route.page, channel: 'both'})
       if (!('errors' in parsed)) pins = {current: parsed.lock.current, next: parsed.lock.next}
     }
     // Planning-side render targets are best-effort: a page whose shared source is

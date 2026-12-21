@@ -655,6 +655,30 @@ describe('toc control-plane', () => {
     expect(subtopicIdx).toBeGreaterThan(nonBitable.findIndex(c => c.node_token === thirdLeaf.node_token))
   })
 
+  it('reads pinned multi-byte page bodies in order and stops on a missing listed object', async () => {
+    const repo = makeTempDir('toc-cp-batch-')
+    buildEnFixture(repo)
+    const source = 'cloud-docs/guides/pages/cloud-guide/source.md'
+    writeFileSync(join(repo, source), '# 测试指南\n\n## More details\n')
+    const masterCommit = initGitCommit(repo)
+    writeFileSync(join(repo, source), '# Uncommitted change\n')
+    const pinned = await loadTocGuidesControlPlaneFromGit({ site: 'en', masterRepository: repo, masterCommit })
+    expect(pinned.view.pagesById.get('cloud-guide')?.title).toBe('测试指南')
+    expect(pinned.view.pagesById.get('next-only-page')?.title).toBe('Next Only Page')
+
+    // Create a separate tree referencing an absent blob. Leave HEAD intact.
+    const git = (...args: string[]) => execFileSync('git', ['-C', repo, ...args], {
+      encoding: 'utf8',
+      env: { ...process.env, GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' },
+    }).trim()
+    git('update-index', '--cacheinfo', '100644', 'a'.repeat(40), source)
+    const incomplete = git('commit-tree', git('write-tree', '--missing-ok'), '-m', 'missing object')
+    await expect(loadTocGuidesControlPlaneFromGit({
+      site: 'en', masterRepository: repo, masterCommit: incomplete,
+    })).rejects.toThrow(/Invalid pinned Git page blob/)
+  })
+
   it('fails closed on stray YAML files and validateToc static errors in both filesystem and Git loaders', async () => {
     const repo = makeTempDir('toc-cp-validate-fail-')
     buildEnFixture(repo)

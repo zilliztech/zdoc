@@ -774,13 +774,33 @@ function freshLoadSidebar(filePath) {
   return require(resolved)
 }
 
-function runCallerValidationCommands({ commands, worktree, dependencyRoot, site, environment }) {
+// Durations are disjoint within an attempt. Only fixed labels cross this
+// boundary. A broken diagnostic sink must not turn a push into a retry.
+function attemptTimer(attempt, observe) {
+  if (!observe) return () => {}
+  let stage, started
+  return (next, outcome = 'completed') => {
+    if (stage) {
+      const elapsedMs = Math.round(performance.now() - started)
+      try {
+        Promise.resolve(observe({attempt, stage, elapsedMs, outcome})).catch(() => {})
+      } catch { /* Publication remains authoritative. */ }
+    }
+    stage = next
+    started = performance.now()
+  }
+}
+
+function runCallerValidationCommands({ commands, worktree, dependencyRoot, site, environment, timing }) {
   if (!Array.isArray(commands) || commands.length === 0) return
   if (dependencyRoot && fs.existsSync(path.join(dependencyRoot, 'node_modules'))) {
     linkWorkspaceDependencies(dependencyRoot, worktree)
   }
   const cleanEnv = stripLarkCredentials(environment, { ZDOC_SITE: site, GH_TOKEN: null, GITHUB_TOKEN: null })
-  for (const validationCommand of commands) {
+  for (const [index, validationCommand] of commands.entries()) {
+    const label = validationCommand.includes(`pnpm build:${site} `) ? 'build'
+      : validationCommand.includes('pnpm docs-tooling check-broken-links ') ? 'links' : `check-${index + 1}`
+    timing(`validation.${site}.${label}`)
     runCommand(worktree, 'bash', ['-o', 'errexit', '-o', 'nounset', '-o', 'pipefail', '-c', validationCommand], {
       environment: cleanEnv,
     })
@@ -830,6 +850,7 @@ function preserveUnchangedCloudPublicationAuthority({ buildWorktree, baselineWor
 }
 
 async function buildAndValidateEnglishSite({
+  timing,
   buildWorktree,
   baselineWorktree,
   masterSha,
@@ -868,6 +889,7 @@ async function buildAndValidateEnglishSite({
   const candidateSnapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'))
   const fetchPlan = JSON.parse(fs.readFileSync(planPath, 'utf8'))
 
+  timing('en.shared-plan')
   const forceCloudRebuild = Boolean(sitePlan.rebuildAll)
   const forceSharedRebuild = Boolean(sitePlan.rebuildAll && sitePlan.needsUpstreamMilvusRepo)
   const preparation = fs.existsSync(prepPath) ? JSON.parse(fs.readFileSync(prepPath, 'utf8')) : null
@@ -936,6 +958,7 @@ async function buildAndValidateEnglishSite({
     const sourceConfig = readSharedSourceConfig(buildWorktree)
     const scratch = path.join(buildWorktree, 'tmp/shared-scratch')
     fs.mkdirSync(scratch, { recursive: true })
+    timing('en.shared-generate')
     sharedBundle = await generateSharedSources(
       {
         preparation,
@@ -982,6 +1005,7 @@ async function buildAndValidateEnglishSite({
   }
 
   const previousEnSnapshotPath = path.join(baselineWorktree, EN_SNAPSHOT_PATH)
+  timing('en.cloud-generate')
   const cloudResult = await cloudSources.generateCloudSources({
     workspace: buildWorktree,
     baselineRoot: baselineWorktree,
@@ -1003,6 +1027,7 @@ async function buildAndValidateEnglishSite({
     throw error
   }
 
+  timing('en.assembly')
   // Write empty valid media manifest (pure-Git mode has 0 Feishu media refs)
   writeAtomicJson(path.join(buildWorktree, mediaManifestRel), { schemaVersion: 1, entries: [] })
 
@@ -1865,7 +1890,10 @@ async function publishPureGitGuides(options = {}) {
     let devBaselineSha = null
     let plan = null
     let diffBaseInfo = null
+    const timing = attemptTimer(attempt, options.onTiming ?? (production
+      ? event => console.info('[guides-timing]', JSON.stringify(event)) : null))
     let phase = 'fetch_baseline'
+    timing('fetch_baseline')
 
     const cleanup = () => {
       removeTemporaryWorktree(repositoryRoot, baselineWorktree)
@@ -1894,6 +1922,7 @@ async function publishPureGitGuides(options = {}) {
       )
 
       phase = 'plan'
+      timing('plan')
       if (production) {
         if (targetBranch !== 'dev' || options.baseMasterSha != null || options.changedPaths != null) {
           throw new Error('Production Guides require dev and the persisted publication watermark')
@@ -2013,6 +2042,7 @@ async function publishPureGitGuides(options = {}) {
 
       // Create immutable baseline worktree + per-site isolated build worktrees BEFORE touching publicationWorktree
       phase = 'build_setup'
+      timing('build_setup')
       baselineWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-baseline.', devBaselineSha)
 
       let enSummary = null
@@ -2020,9 +2050,11 @@ async function publishPureGitGuides(options = {}) {
 
       if (plan.en.affected) {
         phase = 'build_en'
+        timing('en.prepare')
         enBuildWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-en.', masterSha)
         seedWorktreeFromBaseline(enBuildWorktree, baselineWorktree, effectiveMasterAuthoritativePaths)
         enSummary = await buildAndValidateEnglishSite({
+          timing,
           buildWorktree: enBuildWorktree,
           baselineWorktree,
           masterSha,
@@ -2041,6 +2073,7 @@ async function publishPureGitGuides(options = {}) {
 
       if (plan.zh.affected) {
         phase = 'build_zh'
+        timing('zh-CN.prepare-and-build')
         zhBuildWorktree = createTemporaryWorktree(repositoryRoot, runnerTemp, 'pure-git-zh.', masterSha)
         seedWorktreeFromBaseline(zhBuildWorktree, baselineWorktree, effectiveMasterAuthoritativePaths)
         zhSummary = await buildAndValidateChineseSite({
@@ -2059,6 +2092,7 @@ async function publishPureGitGuides(options = {}) {
 
       // Determine expected deltas BEFORE composing commits so split commit state placement is exact
       phase = 'composition'
+      timing('composition')
       const enExpectedDelta = enBuildWorktree
         ? siteHasOutputDelta({ site: 'en', sourceRoot: enBuildWorktree, baselineRoot: baselineWorktree })
         : false
@@ -2185,6 +2219,7 @@ async function publishPureGitGuides(options = {}) {
         zhBuildWorktree && Array.isArray(siteValidationCommands['zh-CN']) ? siteValidationCommands['zh-CN'] : []
       if (enValidationCommands.length > 0 || zhValidationCommands.length > 0) {
         phase = 'validation'
+        timing('validation.setup')
         // In production the synced dev history already carries the tooling.
         // Validate the exact split-commit tip (both sites), never a synthetic tree.
         validationWorktree = createTemporaryWorktree(
@@ -2202,6 +2237,7 @@ async function publishPureGitGuides(options = {}) {
         }
         if (enValidationCommands.length > 0) {
           runCallerValidationCommands({
+            timing,
             commands: enValidationCommands,
             worktree: validationWorktree,
             dependencyRoot,
@@ -2211,6 +2247,7 @@ async function publishPureGitGuides(options = {}) {
         }
         if (zhValidationCommands.length > 0) {
           runCallerValidationCommands({
+            timing,
             commands: zhValidationCommands,
             worktree: validationWorktree,
             dependencyRoot,
@@ -2222,6 +2259,7 @@ async function publishPureGitGuides(options = {}) {
 
       if (production && enSummary?.sharedBundle) {
         phase = 'shared_images'
+        timing('shared_images')
         if (!dryRun) assertRemoteBaseline(repositoryRoot, remote, targetBranch, devBaselineSha)
         // Use the same authenticated image bundle and content-addressed upload as
         // the Fetch lane. Skip mode validates scratch bytes without an S3 client.
@@ -2259,9 +2297,11 @@ async function publishPureGitGuides(options = {}) {
       // 4. Single atomic push with REMOTE_STATE_UNKNOWN safe stop and drift retry
       if (production) {
         phase = 'verify_baseline'
+        timing('verify_baseline')
         assertRemoteBaseline(repositoryRoot, remote, targetBranch, devBaselineSha)
       }
       phase = 'push'
+      timing('push')
       try {
         await deps.pushCandidate({
           repositoryRoot,
@@ -2293,10 +2333,12 @@ async function publishPureGitGuides(options = {}) {
           now,
         )
       } catch (pushError) {
+        timing(null, 'failed')
         let probe = null
         let probeError = null
         for (let probeAttempt = 1; probeAttempt <= maxProbeAttempts; probeAttempt += 1) {
           try {
+            timing('push_probe')
             probe = await deps.probeRemoteCandidate({
               repositoryRoot,
               remote,
@@ -2308,6 +2350,7 @@ async function publishPureGitGuides(options = {}) {
             probeError = null
             break
           } catch (error) {
+            timing(null, 'failed')
             probeError = error
           }
         }
@@ -2397,6 +2440,7 @@ async function publishPureGitGuides(options = {}) {
         )
       }
     } catch (error) {
+      timing(null, 'failed')
       const phaseCodes = {
         plan: 'GUIDES_PLAN_FAILED',
         validation: 'VALIDATION_FAILED',
@@ -2425,6 +2469,7 @@ async function publishPureGitGuides(options = {}) {
         now,
       )
     } finally {
+      timing(null)
       cleanup()
       activeCleanups.delete(cleanup)
     }

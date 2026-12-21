@@ -51,6 +51,36 @@ Review `featureIds`, `bodies`, and `navigation` for references from either revis
 
 Run `pnpm test:replay:pure-git-publish` for the isolated comparison. It exercises a fixed fixture, independently of the commits passed to the CLI. Compare the actual page counts and retained evidence in the diagnostics. The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
 
+### Read Guides timings
+
+In the tooling sync job, filter the **Validate and publish Git Guides** log for
+`[guides-timing]`. Each JSON line gives the attempt, stage, elapsed milliseconds
+and outcome. Intervals within an attempt do not overlap. They exclude cleanup
+and the earlier sync PR checks. Compare runs with the same route and affected
+sites. A missing stage has no measurement.
+
+- `en.prepare` includes checkout setup and input preparation. `en.shared-plan`
+  includes the upstream checkout when needed. `en.shared-generate` includes
+  per-page build and regeneration. Do not add the existing `[shared-regen]`
+  times again. `en.cloud-generate` and `en.assembly` follow separately.
+- `zh-CN.prepare-and-build` covers Chinese source preparation and assembly.
+  `composition` prepares the candidate commits. `validation.<site>.build`
+  measures the site build before push. English includes Japanese. Other
+  validation steps use `links` or `check-N` in command order.
+- The outcome describes only the timed operation. A failed `push` may be
+  followed by a `push_probe`. Use the final publisher status and authenticated
+  publication evidence for delivery. Stop on `REMOTE_STATE_UNKNOWN`.
+
+### Inspect Shared reuse offline
+
+Use the zero-drift test in `scripts/docs-workflow/guides-shared-sources.test.js`
+to compare the existing reuse predicate with a forced build. The local
+`inspectSharedReuse` helper takes the same trusted preparation, candidate
+and pinned repositories as generation. It reports the first reason per page
+and the engine comparison. `forced` records the caller's rebuild policy.
+Eligibility predicts potential reuse only. Keep the forced build and compare
+both manuals and their proofs independently. No production switch is exposed.
+
 ### Replay the cross-run cache
 
 Run `node --test --test-name-pattern='Guides feature page cache' scripts/docs-workflow/replay-pure-git-publish.test.js`. The initial publication compiles all pages once. The test controller checks the published receipts and signs the retained bytes with a disposable key. Later runs verify the previous publication, promote the feature and withdraw it on isolated bare remotes. Each stage compares the full Git trees at a fixed snapshot time. Both sites still run. The earlier narrowed-plan test is a negative control.
