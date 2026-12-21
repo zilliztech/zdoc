@@ -2,14 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zilliz.com/contracts/translation-pending.schema.json",
   "title": "Shared translation pending report (translation-pending.json)",
-  "description": "Exact list of missing or changed zh-CN keys for a cloud-only generated-reference lane. `report` mode may emit this pending list; `stage`/`apply`/`publish` must fail closed when complete is false. Legacy English seeds and unreviewed pending entries never count as satisfied.",
+  "description": "Exact list of missing, changed or English-review-blocked keys for a cloud-only generated-reference lane and locale (zh-CN or ja-JP). `report` mode may emit this pending list; `stage`/`apply`/`publish` must fail closed when complete is false. Legacy English seeds and unreviewed pending entries never count as satisfied. P3b cloud-sdk reports may add per-section grouping (`sections`) and `pending-english-review` entries when a reviewed English source entry is missing or still only seed/agent-proposed (H.11).",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "lane", "locale", "scope", "complete", "counts", "pending", "provenance"],
   "properties": {
     "schemaVersion": { "const": "1.0" },
     "lane": { "enum": ["rest", "cli", "terraform", "cloud-sdk"] },
-    "locale": { "const": "zh-CN" },
+    "locale": { "enum": ["zh-CN", "ja-JP"] },
     "scope": { "type": "string", "minLength": 1 },
     "complete": { "type": "boolean" },
     "counts": {
@@ -22,7 +22,18 @@
         "missing": { "type": "integer", "minimum": 0 },
         "changed": { "type": "integer", "minimum": 0 },
         "seed": { "type": "integer", "minimum": 0 },
+        "pendingEnglishReview": { "type": "integer", "minimum": 0 },
         "complete": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summaries": { "$ref": "#/$defs/sectionCounts" },
+        "docstrings": { "$ref": "#/$defs/sectionCounts" },
+        "paramDescriptions": { "$ref": "#/$defs/sectionCounts" },
+        "transportParameters": { "$ref": "#/$defs/sectionCounts" }
       }
     },
     "pending": {
@@ -33,7 +44,9 @@
         "required": ["key", "reason"],
         "properties": {
           "key": { "type": "string", "minLength": 1 },
-          "reason": { "enum": ["missing", "changed", "seed-unreviewed", "pending-unreviewed"] },
+          "reason": { "enum": ["missing", "changed", "seed-unreviewed", "pending-unreviewed", "pending-english-review", "invalid-translation"] },
+          "section": { "enum": ["summaries", "docstrings", "paramDescriptions", "transportParameters"] },
+          "sourceKind": { "enum": ["reviewed_english", "seed_english", "agent_proposed", "missing"] },
           "sourceHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
           "previousProvenance": { "enum": ["reviewed", "translated", "seed", "pending"] },
           "detail": { "type": "string" }
@@ -61,6 +74,22 @@
             "pending": { "type": "integer", "minimum": 0 }
           }
         }
+      }
+    }
+  },
+  "$defs": {
+    "sectionCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "pending", "complete"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "pending": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 },
+        "changed": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "pendingEnglishReview": { "type": "integer", "minimum": 0 },
+        "complete": { "type": "integer", "minimum": 0 }
       }
     }
   }

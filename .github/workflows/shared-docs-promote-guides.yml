@@ -47,7 +47,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: shared-docs-promote-guides
+  group: shared-docs-group-guides
   cancel-in-progress: false
 
 jobs:

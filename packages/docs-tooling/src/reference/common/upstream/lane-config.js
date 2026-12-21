@@ -67,6 +67,13 @@ const DEFAULTS = Object.freeze({
     primary: 'zh-CN',
     legacy_compat: true,
   },
+  curation: {
+    english: {
+      mode: 'off',
+      candidate_set: 'new-or-changed',
+      paths: [],
+    },
+  },
   agent: {
     runtime: 'shared',
     default_mode: 'off',

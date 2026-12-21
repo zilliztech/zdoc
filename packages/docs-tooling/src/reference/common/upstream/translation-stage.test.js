@@ -61,8 +61,9 @@ test('shared translation stage is explicitly scoped to the four cloud-only lanes
     assert.throws(() => assertCloudOnlyLane(lane), /TRANSLATION_STAGE_LANE_UNSUPPORTED/)
     assert.throws(() => defineTranslationStage({lane, scope: 'full'}), /TRANSLATION_STAGE_LANE_UNSUPPORTED/)
   }
+  assert.equal(defineTranslationStage({lane: 'rest', scope: 'x-i18n', locale: 'ja-JP'}).locale, 'ja-JP')
   assert.throws(
-    () => defineTranslationStage({lane: 'rest', scope: 'x-i18n', locale: 'ja-JP'}),
+    () => defineTranslationStage({lane: 'rest', scope: 'x-i18n', locale: 'fr-FR'}),
     /TRANSLATION_STAGE_LOCALE_UNSUPPORTED/,
   )
   assert.throws(
@@ -417,4 +418,42 @@ test('custom collect, prompt, parser and validator hooks are supported', async (
   })
   assert.equal(rejected.accepted.length, 0)
   assert.equal(rejected.unresolved[0].reason, 'validation-failed')
+})
+
+test('shared translation stage accepts ja-JP as a second supported locale with the same fake-client contract', async () => {
+  const sourceEntries = [{key: 'summary:/cloud-sdk', text: 'Alpha page summary.'}]
+  const report = await runTranslationStage({
+    lane: 'cloud-sdk',
+    scope: 'full',
+    locale: 'ja-JP',
+    mode: 'report',
+    sourceEntries,
+    existingTranslations: {},
+  })
+  assert.equal(report.locale, 'ja-JP')
+  assert.equal(report.pending.locale, 'ja-JP')
+  assert.equal(report.pending.complete, false)
+  validateTranslationPendingArtifact(report.pending)
+  const calls = []
+  let written = null
+  const applied = await runTranslationStage({
+    lane: 'cloud-sdk',
+    scope: 'full',
+    locale: 'ja-JP',
+    mode: 'apply',
+    sourceEntries,
+    existingTranslations: {},
+    client: makeClient({calls, translations: {['summary:/cloud-sdk']: '日本語の概要'}}),
+    writeBack: ({accepted}) => {
+      written = Object.fromEntries(accepted.map(entry => [entry.key, entry.translation]))
+      return {appliedKeys: accepted.map(entry => entry.key)}
+    },
+  })
+  assert.equal(calls.length, 1)
+  assert.equal(applied.locale, 'ja-JP')
+  assert.equal(applied.complete, true)
+  assert.equal(applied.pending.complete, true)
+  assert.equal(applied.pending.locale, 'ja-JP')
+  validateTranslationPendingArtifact(applied.pending)
+  assert.deepEqual(written, {['summary:/cloud-sdk']: '日本語の概要'})
 })

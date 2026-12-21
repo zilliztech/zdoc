@@ -637,14 +637,20 @@ function applyDecision({decision, treeRoot, group, groupDir, staged = true, vali
       fail('APPLIER_TARGET_NOT_DECLARED', `${page} does not declare transform content file ${file} in manual.yaml`)
     }
     requireBuildProof(record, validation)
-    const content = contentFromDetails(details)
+    const revert = details.revert === true
     const target = assertRegularTarget(resolvedGroupDir, file)
     let existing
     try { existing = fs.readFileSync(target, 'utf8') } catch (error) { if (error.code !== 'ENOENT') throw error }
+    if (details.delete === true) {
+      if (existing === undefined) return {id: record.id, kind, status: 'noop', changedFiles: [], detail: {page, file}}
+      fs.rmSync(target, {force: true})
+      return {id: record.id, kind, status: 'applied', changedFiles: [`content/${file}`], detail: {page, file, ...(revert ? {reverted: true} : {}), deleted: true}}
+    }
+    const content = contentFromDetails(details)
     if (existing === content) return {id: record.id, kind, status: 'noop', changedFiles: [], detail: {page, file}}
     fs.mkdirSync(path.dirname(target), {recursive: true})
     writeFileAtomic(target, content)
-    return {id: record.id, kind, status: 'applied', changedFiles: [`content/${file}`], detail: {page, file}}
+    return {id: record.id, kind, status: 'applied', changedFiles: [`content/${file}`], detail: {page, file, ...(revert ? {reverted: true} : {})}}
   }
 
   if (kind === 'update_cloud_page') {
@@ -652,18 +658,46 @@ function applyDecision({decision, treeRoot, group, groupDir, staged = true, vali
     const file = normalizeContentFile(details.target_file ?? details.file)
     if (typeof page !== 'string' || !page.endsWith('.md')) fail('APPLIER_PAGE_INVALID', 'update_cloud_page requires a .md page')
     if (!file) fail('APPLIER_CONTENT_FILE_INVALID', 'update_cloud_page requires a bare target_file')
+    const revert = details.revert === true
+    const unregister = details.unregister === true
     const registered = readCloudPageRegistration(manualBefore, page)
-    if (registered === null) fail('APPLIER_PAGE_NOT_REGISTERED', `${page} is not registered in manual.yaml cloud_pages`)
-    if (registered !== file) fail('APPLIER_TARGET_MISMATCH', `${page} is registered to ${registered}, not ${file}`)
+    if (!revert) {
+      if (registered === null) fail('APPLIER_PAGE_NOT_REGISTERED', `${page} is not registered in manual.yaml cloud_pages`)
+      if (registered !== file) fail('APPLIER_TARGET_MISMATCH', `${page} is registered to ${registered}, not ${file}`)
+    } else if (registered !== null && registered !== file) {
+      fail('APPLIER_TARGET_MISMATCH', `${page} is registered to ${registered}, not ${file}`)
+    }
     requireBuildProof(record, validation)
-    const content = contentFromDetails(details)
+    if (unregister) {
+      const removed = removeCloudPageRegistration(manualBefore, page)
+      if (removed.error !== undefined) fail('APPLIER_MANUAL_FORMAT_UNSUPPORTED', removed.error)
+      if (removed.removed) commitManual(removed.text)
+    }
     const target = assertRegularTarget(resolvedGroupDir, file)
     let existing
     try { existing = fs.readFileSync(target, 'utf8') } catch (error) { if (error.code !== 'ENOENT') throw error }
-    if (existing === content) return {id: record.id, kind, status: 'noop', changedFiles: [], detail: {page, file}}
-    fs.mkdirSync(path.dirname(target), {recursive: true})
-    writeFileAtomic(target, content)
-    return {id: record.id, kind, status: 'applied', changedFiles: [`content/${file}`], detail: {page, file}}
+    if (details.delete === true) {
+      if (existing !== undefined) changes.set(target, null)
+    } else {
+      const content = contentFromDetails(details)
+      if (existing !== content) changes.set(target, content)
+    }
+    const changedFiles = []
+    for (const [changedPath, text] of changes) {
+      if (text === null) fs.rmSync(changedPath, {force: true})
+      else {
+        fs.mkdirSync(path.dirname(changedPath), {recursive: true})
+        writeFileAtomic(changedPath, text)
+      }
+      changedFiles.push(path.relative(resolvedGroupDir, changedPath).split(path.sep).join('/'))
+    }
+    return {
+      id: record.id,
+      kind,
+      status: changedFiles.length > 0 ? 'applied' : 'noop',
+      changedFiles: changedFiles.sort(),
+      detail: {page, file, ...(revert ? {reverted: true} : {}), ...(details.delete === true ? {deleted: existing !== undefined} : {})},
+    }
   }
 
   fail('APPLIER_KIND_UNSUPPORTED', `no handler for ${kind} (group ${groupName})`)
@@ -694,13 +728,21 @@ function applyDecisions({decisions, treeRoot, group, groupDir, staged = true, va
   if (!resolvedGroupDir) fail('APPLIER_GROUP_REQUIRED', 'applyDecisions requires groupDir or treeRoot + group')
   const originals = new Map()
   const results = []
+  snapshotFiles(resolvedGroupDir, originals)
   try {
     for (const decision of decisions) {
-      snapshotFiles(resolvedGroupDir, originals)
       const result = applyDecision({decision, groupDir: resolvedGroupDir, staged, validation})
       results.push(result)
     }
   } catch (error) {
+    // A file created by an earlier decision in this batch did not exist in the pre-batch
+    // snapshot; record it as absent so the rollback removes it too.
+    for (const result of results) {
+      for (const changedFile of result.changedFiles ?? []) {
+        const absolute = path.join(resolvedGroupDir, changedFile)
+        if (!originals.has(absolute)) originals.set(absolute, null)
+      }
+    }
     for (const [absolute, original] of originals) {
       try {
         if (original === null) fs.rmSync(absolute, {force: true})

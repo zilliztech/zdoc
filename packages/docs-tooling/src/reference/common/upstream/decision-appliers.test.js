@@ -343,6 +343,126 @@ test('adopt_new_page with metadata only removes the exclude entry through the sh
   }
 })
 
+test('cloud content revert appliers restore base bytes, delete lane-created files and unregister new pages', () => {
+  const {root, cleanup} = tempDir('decision-appliers-revert-')
+  try {
+    const fixture = writeFixture(root)
+    const groupDir = fixture.group
+    const cloudPath = path.join(groupDir, 'content', CLOUD_FILE)
+    const fragmentPath = path.join(groupDir, 'content', FRAGMENT)
+    const oldCloud = fs.readFileSync(cloudPath, 'utf8')
+    const oldFragment = fs.readFileSync(fragmentPath, 'utf8')
+
+    const forward = [
+      decision('update_cloud_page', {
+        page: CLOUD_PAGE,
+        target_file: CLOUD_FILE,
+        proposed_content: '# BulkWriterOptions\n\nNew cloud page body.\n',
+      }),
+      decision('update_transform_fragment', {
+        page: PAGE,
+        target_file: FRAGMENT,
+        proposed_content: 'Updated fragment.\n',
+      }),
+    ]
+    const forwarded = applyDecisions({decisions: forward, groupDir, staged: true, validation: {buildPassed: true}}).results
+    assert.deepEqual(forwarded.map(result => result.status), ['applied', 'applied'])
+    assert.equal(fs.readFileSync(cloudPath, 'utf8'), '# BulkWriterOptions\n\nNew cloud page body.\n')
+    assert.equal(fs.readFileSync(fragmentPath, 'utf8'), 'Updated fragment.\n')
+
+    const reverted = applyDecisions({
+      decisions: [
+        decision('update_cloud_page', {
+          page: CLOUD_PAGE,
+          target_file: CLOUD_FILE,
+          revert: true,
+          proposed_content: oldCloud,
+        }),
+        decision('update_transform_fragment', {
+          page: PAGE,
+          target_file: FRAGMENT,
+          revert: true,
+          proposed_content: oldFragment,
+        }),
+      ],
+      groupDir,
+      staged: true,
+      validation: {buildPassed: true},
+    }).results
+    assert.deepEqual(reverted.map(result => result.status), ['applied', 'applied'])
+    assert.equal(fs.readFileSync(cloudPath, 'utf8'), oldCloud)
+    assert.equal(fs.readFileSync(fragmentPath, 'utf8'), oldFragment)
+
+    const newPage = decision('adopt_new_page', {
+      page: 'DataImport/TemporaryNew.md',
+      file: 'TemporaryNew.md',
+      channel: 'next',
+      content: '# TemporaryNew\n',
+    })
+    const adopted = applyDecision({decision: newPage, groupDir, staged: true, validation: {buildPassed: true}})
+    assert.equal(adopted.status, 'applied')
+    assert.match(fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8'), /DataImport\/TemporaryNew\.md:/)
+    assert.equal(fs.existsSync(path.join(groupDir, 'content', 'TemporaryNew.md')), true)
+
+    const removed = applyDecision({
+      decision: decision('update_cloud_page', {
+        page: 'DataImport/TemporaryNew.md',
+        target_file: 'TemporaryNew.md',
+        revert: true,
+        delete: true,
+        unregister: true,
+      }),
+      groupDir,
+      staged: true,
+      validation: {buildPassed: true},
+    })
+    assert.equal(removed.status, 'applied')
+    assert.equal(fs.existsSync(path.join(groupDir, 'content', 'TemporaryNew.md')), false)
+    assert.doesNotMatch(fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8'), /DataImport\/TemporaryNew\.md:/)
+    assert.throws(() => applyDecision({
+      decision: decision('update_cloud_page', {
+        page: CLOUD_PAGE,
+        target_file: CLOUD_FILE,
+        revert: true,
+        proposed_content: oldCloud,
+      }),
+      groupDir,
+      staged: true,
+      validation: {},
+    }), /APPLIER_BUILD_PROOF_REQUIRED/)
+  } finally {
+    cleanup()
+  }
+})
+
+test('batch rollback removes files a new-page decision created earlier in the same batch', () => {
+  const {root, cleanup} = tempDir('decision-appliers-batch-newfile-')
+  try {
+    const groupDir = path.join(root, 'shared-docs', 'node')
+    fs.mkdirSync(path.join(groupDir, 'content'), {recursive: true})
+    fs.writeFileSync(path.join(groupDir, 'manual.yaml'), manualText())
+    const before = fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8')
+    const createdFile = 'BatchCreated.md'
+    const created = decision('adopt_new_page', {
+      page: 'DataImport/BatchCreated.md',
+      file: createdFile,
+      channel: 'next',
+      content: '# BatchCreated\n',
+    })
+    const bad = decision('propose_upstream_marker', {page: PAGE, upstream_marker_request: {}})
+    assert.throws(() => applyDecisions({
+      decisions: [created, bad],
+      groupDir,
+      staged: true,
+      validation: {buildPassed: true},
+    }), /APPLIER_MARKER_REQUEST_INVALID/)
+    assert.equal(fs.existsSync(path.join(groupDir, 'content', createdFile)), false)
+    assert.equal(fs.readFileSync(path.join(groupDir, 'manual.yaml'), 'utf8'), before)
+  } finally {
+    cleanup()
+  }
+})
+
 test('rejected or deferred decisions are skipped and batch failures roll back changed files', () => {
   const {root, cleanup} = tempDir('decision-appliers-skip-')
   try {

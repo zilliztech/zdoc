@@ -14,7 +14,7 @@ const path = require('node:path')
 
 const FULL_SHA = /^[a-f0-9]{40}$/
 const SHA256 = /^[a-f0-9]{64}$/
-const LOCALES = new Set(['en', 'zh-CN'])
+const LOCALES = new Set(['en', 'zh-CN', 'ja-JP'])
 
 function sha256(bytes) {
   return crypto.createHash('sha256').update(bytes).digest('hex')
@@ -57,11 +57,13 @@ function isDerivationInput(relative) {
   // depth.
   if (/^services\/[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)*\.json$/u.test(relative)) return true
   if (/^fragments\/[a-z0-9][a-z0-9._-]*\.md$/u.test(relative)) return true
-  // Locale overlays: the zh-CN summary overlay and the reviewed curated
-  // English prose overlay (meta/i18n/en.json) are derivation inputs whenever
-  // present, so an overlay edit or stale file moves the manifest hash.
+  // Locale overlays: the reviewed curated English prose overlay
+  // (meta/i18n/en.json), localized overlays (zh-CN/ja-JP) and their
+  // provenance sidecars are derivation inputs whenever present, so an overlay
+  // edit, source binding change or stale file moves the manifest hash.
   if (relative === 'i18n/en.json') return true
   if (/^i18n\/[a-z]{2}(?:-[A-Z]{2})?\.json$/u.test(relative)) return true
+  if (/^i18n\/[a-z]{2}(?:-[A-Z]{2})?\.provenance\.json$/u.test(relative)) return true
   return false
 }
 

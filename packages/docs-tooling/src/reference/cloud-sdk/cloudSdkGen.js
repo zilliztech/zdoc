@@ -16,15 +16,17 @@
 // pairing, returns, the docstring body) is gated against the pinned skeleton
 // by cloudSdkParity.js; the generator renders whatever the fragments carry,
 // with an optional reviewed English prose overlay (meta/i18n/en.json)
-// resolved render-time for narrative prose only. P0 publishes English only;
-// zh-CN is the P3 flip (overlay + registry localizedSites), ja-JP stays
-// deferred (D8).
+// resolved render-time for narrative prose only. zh-CN is published from the
+// summary overlay; P3b adds the full narrative overlay contract for zh-CN and
+// ja-JP when translationScope is `full`, while the default scope and the
+// committed publication locale set stay byte-identical to the legacy state.
 
 const fs = require('node:fs')
 const path = require('node:path')
 const nunjucks = require('nunjucks')
 
 const {
+  EXTRA_LOCALE_ROOTS,
   LOCALES,
   LOCALE_ROOTS,
   PLANE_CATEGORIES,
@@ -32,12 +34,15 @@ const {
   loadCategories,
   loadEnglishOverlay,
   loadPages,
+  loadTranslationProvenance,
   loadTranslations,
   mountPath,
+  normalizeTranslationScope,
   resolveNextChannel,
   resolvePageProse,
   resolveTransportParameters,
 } = require('./cloudSdkFragments')
+const {evaluateCloudSdkP3bCompleteness} = require('./cloudSdkTranslationContract')
 const {writeCloudSdkDerivationManifest} = require('./cloudSdkDerivationManifest')
 
 const META_DIR = path.join(__dirname, 'meta')
@@ -101,6 +106,13 @@ const SECTION_LABELS = Object.freeze({
     planeLabels: {global: '全局控制面', region: '区域控制面', data: '数据面'},
   },
 })
+
+// Static section labels are not translated for ja-JP (H.16): the locale falls
+// back to the English label dictionary while narrative prose comes from the
+// complete P3b overlay.
+function labelsFor(locale) {
+  return SECTION_LABELS[locale] ?? SECTION_LABELS.en
+}
 
 const environment = new nunjucks.Environment(
   new nunjucks.FileSystemLoader(TEMPLATES_DIR),
@@ -181,7 +193,7 @@ function renderSignature(method) {
 }
 
 function renderRestLine(method, locale) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
   if (!method.http) return null
   const call = `\`${method.http.method} ${method.http.path}\``
   // The locale prefix is added by the site router, not the document URL; generated
@@ -209,11 +221,11 @@ function renderParameterList(method, locale, prose = null) {
     if (description) lines.push('', `    ${mdxSafeText(description)}`)
     return lines.join('\n')
   })
-  return [`**${SECTION_LABELS[locale].parameters}:**`, '', ...bullets].join('\n')
+  return [`**${labelsFor(locale).parameters}:**`, '', ...bullets].join('\n')
 }
 
 function renderPagination(method, locale) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
   if (!method.pagination) return null
   const spec = method.pagination
   const parts = [
@@ -231,7 +243,7 @@ function renderPagination(method, locale) {
 // pairing line links to that sibling page — both live in the client's
 // directory, so the source-relative target is the bare file name.
 function renderIterLine(page, locale) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
   if (!page.iterVariant) return null
   return `**${labels.iteration}:** \`${page.iterVariant}(...)\` walks every page of this operation — see [\`${page.iterVariant}()\`](./${page.iterVariant}.md).`
 }
@@ -248,7 +260,7 @@ function loadTransportParametersFragment(fragmentRoot = META_DIR) {
 }
 
 function renderExample(page, locale) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
   if (!page.example) return null
   return [
     sectionHeading(2, labels.example, 'example'),
@@ -257,7 +269,8 @@ function renderExample(page, locale) {
 }
 
 function renderMethodPage(page, locale, translations, fragments, options = {}) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
+  const translationScope = options.translationScope ?? 'summaries'
   // The summary is the template's intro paragraph; the docstring body after
   // the first line is additional prose (mechanical, parity-checked in the
   // fragment; a reviewed English overlay may replace only the rendered body).
@@ -265,6 +278,7 @@ function renderMethodPage(page, locale, translations, fragments, options = {}) {
   const prose = options.prose ?? resolvePageProse(page, locale, {
     translations,
     englishOverlay: options.englishOverlay ?? null,
+    translationScope,
   })
   const parts = []
   if (prose.docstring) parts.push(mdxSafeText(prose.docstring))
@@ -277,9 +291,10 @@ function renderMethodPage(page, locale, translations, fragments, options = {}) {
   // The transport kwargs are documented once in a shared markdown fragment
   // (meta/fragments/transport-parameters.md) included on every method page;
   // the signature shows which ones the method accepts. The fragment is the
-  // curated English single source and is resolved through the shared resolver.
+  // curated English single source and is resolved through the shared resolver
+  // (P3b full renders the localized overlay section for translated locales).
   const transportFragment = fragments?.transportParameters !== undefined
-    ? resolveTransportParameters({fragments, locale})
+    ? resolveTransportParameters({fragments, locale, translations, translationScope})
     : loadTransportParametersFragment()
   parts.push([`**${labels.transportParameters}:**`, mdxSafeText(transportFragment)].join('\n\n'))
   const pagination = renderPagination(page, locale)
@@ -298,7 +313,7 @@ function renderMethodPage(page, locale, translations, fragments, options = {}) {
 // resolver rewrites only `.md` links, and with `trailingSlash: false` a bare
 // `./<name>` from a hub permalink would land on a nonexistent route.
 function renderHubBody(page, pages, locale, prose = null) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
   const parts = []
   // A reviewed English hub docstring renders as intro prose before the client
   // section, mirroring the method page's summary -> docstring -> body order.
@@ -336,7 +351,7 @@ function renderHubBody(page, pages, locale, prose = null) {
 // stable install/construction/plane taxonomy. P3 narrative passes may move it
 // into fragment fields if it needs per-release facts.
 function renderLandingBody(pages, locale) {
-  const labels = SECTION_LABELS[locale]
+  const labels = labelsFor(locale)
   const parts = []
   parts.push([sectionHeading(2, labels.install, 'installation'), ['```bash', 'pip install zilliz-sdk', '```'].join('\n')].join('\n\n'))
   parts.push([sectionHeading(2, labels.clientConstruction, 'client-construction'), ['```python', 'from zilliz_sdk import ZillizCloudClient', '', 'client = ZillizCloudClient(', '    project_url="https://in03-xxx.api.cloud.zilliz.com",', '    api_key="YOUR_API_KEY",', '    project_id="proj-xxx",', '    region_id="us-west-2",', ')', '```'].join('\n')].join('\n\n'))
@@ -362,16 +377,16 @@ function frontMatterDescription(summary) {
   return `${first} | Cloud`
 }
 
-function renderPage(page, locale, translations, categories, pages, fragments, englishOverlay = null) {
+function renderPage(page, locale, translations, categories, pages, fragments, englishOverlay = null, translationScope = 'summaries') {
   if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_INVALID: ${locale}`)
-  const prose = resolvePageProse(page, locale, {translations, englishOverlay})
+  const prose = resolvePageProse(page, locale, {translations, englishOverlay, translationScope})
   const summary = mdxSafeText(prose.summary)
   const h1 = titleFor(page, locale)
   const body = page.kind === 'landing'
     ? renderLandingBody(pages, locale)
     : page.kind === 'service'
       ? renderHubBody(page, pages, locale, prose)
-      : renderMethodPage(page, locale, translations, fragments, {prose})
+      : renderMethodPage(page, locale, translations, fragments, {prose, translationScope})
   return environment.render(PAGE_TEMPLATE, {
     title: yamlString(`${h1} | Cloud`),
     slug: page.slug,
@@ -388,7 +403,7 @@ function renderPage(page, locale, translations, categories, pages, fragments, en
 }
 
 function renderSidebar(categories, pages, locale) {
-  if (!['en', 'zh-CN'].includes(locale)) throw new Error(`CLOUD_SDK_GEN_SIDEBAR_LOCALE: ${locale}`)
+  if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`CLOUD_SDK_GEN_SIDEBAR_LOCALE: ${locale}`)
   // Explicit translation keys per item: sub-client mounts repeat surface
   // names across parents (milvus.collections vs databases both expose list_*),
   // so label-derived keys would collide in the ja locale build. Mirrors the
@@ -472,8 +487,11 @@ function generateReference(options) {
     toolingSha,
     generatedAt,
     writeManifests = true,
+    translationScope = 'summaries',
   } = options
   if (!outputRoot) throw new Error('CLOUD_SDK_GEN_OUTPUT_ROOT_REQUIRED: pass outputRoot')
+  const scope = normalizeTranslationScope(translationScope)
+  const effectiveLocaleRoots = {...LOCALE_ROOTS, ...EXTRA_LOCALE_ROOTS, ...localeRoots}
   const {pages} = loadPages(fragmentRoot)
   const categories = loadCategories(categoriesPath)
   const fragments = {transportParameters: loadTransportParametersFragment(fragmentRoot)}
@@ -487,7 +505,8 @@ function generateReference(options) {
     }
   }
   for (const locale of locales) {
-    if (!Object.hasOwn(localeRoots, locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_ROOT_MISSING: ${locale}`)
+    if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_INVALID: ${locale}`)
+    if (!Object.hasOwn(effectiveLocaleRoots, locale)) throw new Error(`CLOUD_SDK_GEN_LOCALE_ROOT_MISSING: ${locale}`)
   }
   const translationsByLocale = {}
   for (const locale of locales) {
@@ -495,13 +514,38 @@ function generateReference(options) {
       translationsByLocale[locale] = null
       continue
     }
-    const translations = loadTranslations(fragmentRoot, locale)
+    const translations = loadTranslations(fragmentRoot, locale, {pages})
     if (!translations) {
       throw new Error(`CLOUD_SDK_TRANSLATION_MISSING: ${locale}: i18n/${locale}.json`)
     }
-    // P3 completeness gate: every page summary (method pages included) must
-    // have a translation in `summaries[slug]` once the locale is generated
-    // (fail-closed, terraform TERRAFORM_TRANSLATION_INCOMPLETE precedent).
+    if (scope === 'full') {
+      // P3b completeness gate: every covered narrative field must have a
+      // reviewed English source, a valid localized translation and matching
+      // reviewed source provenance. No model call happens here; missing
+      // reviewed English is `pending-english-review` and fails closed.
+      const provenance = loadTranslationProvenance(fragmentRoot, locale, {pages})
+      const completeness = evaluateCloudSdkP3bCompleteness({
+        fragmentRoot,
+        locale,
+        translations,
+        provenance,
+        pages,
+        englishOverlay,
+      })
+      if (!completeness.complete) {
+        const summary = completeness.pending
+          .slice(0, 5)
+          .map(entry => `${entry.key} (${entry.reason}${entry.detail ? `: ${entry.detail}` : ''})`)
+          .join(', ')
+        throw new Error(`CLOUD_SDK_TRANSLATION_INCOMPLETE: ${locale}: ${summary}${completeness.pending.length > 5 ? ` (+${completeness.pending.length - 5})` : ''}`)
+      }
+      translationsByLocale[locale] = translations
+      continue
+    }
+    // Legacy summary-only completeness gate: every page summary (method pages
+    // included) must have a translation in `summaries[slug]` once the locale
+    // is generated (fail-closed, terraform TERRAFORM_TRANSLATION_INCOMPLETE
+    // precedent).
     const missing = []
     for (const page of pages) {
       const value = (translations.summaries ?? {})[page.slug]
@@ -515,11 +559,11 @@ function generateReference(options) {
 
   const files = []
   for (const locale of locales) {
-    const root = path.join(outputRoot, localeRoots[locale])
+    const root = path.join(outputRoot, effectiveLocaleRoots[locale])
     for (const page of pages) {
       const target = path.join(root, page.file)
       fs.mkdirSync(path.dirname(target), {recursive: true})
-      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments, englishOverlay))
+      fs.writeFileSync(target, renderPage(page, locale, translationsByLocale[locale], categories, pages, fragments, englishOverlay, scope))
       files.push(target)
     }
   }

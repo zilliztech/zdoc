@@ -46,7 +46,8 @@ test('fragment hashes cover landing, services, shared markdown fragments and i18
 })
 
 test('build rejects invalid locale, tooling sha and timestamp', () => {
-  assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'ja-JP', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}), /CLOUD_SDK_DERIVATION_LOCALE_INVALID/)
+  assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'fr-FR', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}), /CLOUD_SDK_DERIVATION_LOCALE_INVALID/)
+  assert.doesNotThrow(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'ja-JP', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}))
   assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: 'short', generatedAt: GENERATED_AT}), /CLOUD_SDK_DERIVATION_TOOLING_SHA_INVALID/)
   assert.throws(() => buildCloudSdkDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: '2026-12-16'}), /CLOUD_SDK_DERIVATION_GENERATED_AT_INVALID/)
 })
@@ -123,4 +124,44 @@ test('validate fails closed on shared markdown fragment drift', () => {
     () => validateCloudSdkDerivationManifest({fragmentRoot: drifted, manifestPath: target, locale: 'en'}),
     /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,
   )
+})
+
+test('ja-JP overlays and per-locale provenance sidecars are derivation inputs and drift fails closed', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-manifest-p3b-'))
+  const meta = path.join(root, 'meta-copy')
+  try {
+    fs.cpSync(META_DIR, meta, {recursive: true})
+    const jaPath = path.join(meta, 'i18n', 'ja-JP.json')
+    const provenancePath = path.join(meta, 'i18n', 'ja-JP.provenance.json')
+    const enProvenancePath = path.join(meta, 'i18n', 'en.provenance.json')
+    fs.writeFileSync(jaPath, `${JSON.stringify({locale: 'ja-JP', summaries: {'/cloud-sdk': '日本語概要'}}, null, 2)}\n`)
+    fs.writeFileSync(provenancePath, `${JSON.stringify({
+      schemaVersion: '1.0',
+      locale: 'ja-JP',
+      entries: {
+        'summary:/cloud-sdk': {
+          sourceHash: 'a'.repeat(64),
+          provenance: 'translated',
+          sourceKind: 'reviewed_english',
+          section: 'summaries',
+          key: '/cloud-sdk',
+        },
+      },
+    }, null, 2)}\n`)
+    fs.writeFileSync(enProvenancePath, `${JSON.stringify({schemaVersion: '1.0', locale: 'en', entries: {}}, null, 2)}\n`)
+    const hashes = fragmentHashes(meta)
+    assert.ok(hashes['i18n/ja-JP.json'], 'ja-JP overlay is a derivation input')
+    assert.ok(hashes['i18n/ja-JP.provenance.json'], 'ja-JP provenance sidecar is a derivation input')
+    assert.ok(hashes['i18n/en.provenance.json'], 'English provenance sidecar is a derivation input')
+    const target = path.join(root, 'cloud-sdk-derivation-ja.json')
+    writeCloudSdkDerivationManifest({fragmentRoot: meta, locale: 'ja-JP', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT, outputPath: target})
+    assert.equal(validateCloudSdkDerivationManifest({fragmentRoot: meta, manifestPath: target, locale: 'ja-JP'}).locale, 'ja-JP')
+    fs.writeFileSync(provenancePath, `${JSON.stringify(JSON.parse(fs.readFileSync(provenancePath, 'utf8')), null, 2)}\nDrifted provenance.\n`)
+    assert.throws(
+      () => validateCloudSdkDerivationManifest({fragmentRoot: meta, manifestPath: target, locale: 'ja-JP'}),
+      /CLOUD_SDK_DERIVATION_FRAGMENT_DRIFT/,
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
 })

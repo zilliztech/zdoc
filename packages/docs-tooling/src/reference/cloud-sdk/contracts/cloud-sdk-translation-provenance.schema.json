@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zilliz.com/contracts/cloud-sdk-translation-provenance.schema.json",
+  "title": "Cloud SDK Translation Provenance Sidecar",
+  "description": "Source-binding sidecar for a cloud-sdk translation overlay (meta/i18n/<locale>.provenance.json). Every accepted translation entry records the SHA-256 of the final reviewed English source text it derived from (`sourceHash`), the `provenance` value and, for P3b section-qualified keys, the `sourceKind` (`reviewed_english` for translations derived from the merged reviewed English overlay under H.11). Legacy summary-only sidecars key entries by bare page slug with `sourceHash` and `provenance`; P3b sidecars use section-qualified keys (`summary:<slug>`, `docstring:<identity>`, `param:<identity>#<param>`, `transportParameters`) and require `sourceKind`. `seed`/`pending` provenance and non-reviewed source kinds never count as reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "locale", "entries"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "locale": {
+      "enum": ["zh-CN", "ja-JP"]
+    },
+    "entries": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(?:/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?)$": {
+          "$ref": "#/$defs/legacySummaryEntry"
+        },
+        "^(?:summary:/cloud-sdk(?:/services/[a-z][a-z0-9_]*(?:/[a-z][a-z0-9_]*)*)?|docstring:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*(?:#[a-z][a-z0-9_]*)?|param:[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*#[a-z][a-z0-9_]*#[A-Za-z_][A-Za-z0-9_]*|transportParameters)$": {
+          "$ref": "#/$defs/p3bEntry"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "legacySummaryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceHash", "provenance"],
+      "properties": {
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provenance": {
+          "enum": ["reviewed", "translated", "seed", "pending"]
+        },
+        "sourceKind": {
+          "enum": ["reviewed_english", "seed_english", "agent_proposed", "missing"]
+        },
+        "section": {
+          "enum": ["summaries", "docstrings", "paramDescriptions", "transportParameters"]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "p3bEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceHash", "provenance", "sourceKind"],
+      "properties": {
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provenance": {
+          "enum": ["reviewed", "translated", "seed", "pending"]
+        },
+        "sourceKind": {
+          "enum": ["reviewed_english", "seed_english", "agent_proposed", "missing"]
+        },
+        "section": {
+          "enum": ["summaries", "docstrings", "paramDescriptions", "transportParameters"]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

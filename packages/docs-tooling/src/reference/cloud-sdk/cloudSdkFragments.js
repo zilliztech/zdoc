@@ -25,6 +25,10 @@
 // fails closed at generation time. A reviewed English prose overlay may live
 // beside it in meta/i18n/en.json; it is optional, strictly validated, and only
 // replaces rendered narrative prose without changing any fragment mechanics.
+// P3b extends the localized overlays beyond summaries to curated docstrings,
+// per-parameter descriptions and the shared transport prose for zh-CN and
+// ja-JP; the legacy summary-only shape stays the default until the lane scope
+// flips, and ja-JP publication activation stays separate from this contract.
 
 const crypto = require('node:crypto')
 const fs = require('node:fs')
@@ -37,6 +41,9 @@ const META_DIR = path.join(__dirname, 'meta')
 const pageSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-page-fragment.schema.json'), 'utf8'))
 const inventorySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-fragment-inventory.schema.json'), 'utf8'))
 const englishOverlaySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-english-overlay.schema.json'), 'utf8'))
+const translationOverlaySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-translation-overlay.schema.json'), 'utf8'))
+const translationProvenanceSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-translation-provenance.schema.json'), 'utf8'))
+const englishProvenanceSchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'cloud-sdk-english-provenance.schema.json'), 'utf8'))
 const categoriesSchema = {
   type: 'object',
   additionalProperties: false,
@@ -69,14 +76,21 @@ const categoriesSchema = {
 }
 
 // P3: zh-CN rides the same fragment set with `meta/i18n/zh-CN.json` as the
-// prose overlay. ja-JP stays deferred (D8).
+// prose overlay. H.13/H.14 make ja-JP a same-batch locale too: P3b supports
+// both translated locales through the same overlay contract, while the
+// committed default locale set/inventory stays en + zh-CN until publication
+// activation flips it (so existing output remains byte-identical).
 const LOCALE_ROOTS = Object.freeze({
   en: 'content/en/reference/cloud-sdk',
   'zh-CN': 'content/zh-CN/reference/cloud-sdk',
 })
+const EXTRA_LOCALE_ROOTS = Object.freeze({
+  'ja-JP': 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/reference/cloud-sdk',
+})
 const LOCALES = Object.freeze(['en', 'zh-CN'])
-const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN'])
-const TRANSLATED_LOCALES = Object.freeze(['zh-CN'])
+const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN', 'ja-JP'])
+const TRANSLATED_LOCALES = Object.freeze(['zh-CN', 'ja-JP'])
+const TRANSLATION_SCOPES = Object.freeze(['summaries', 'full'])
 
 const PLANE_CATEGORIES = Object.freeze({
   global: 'global-plane',
@@ -88,11 +102,19 @@ const validatePage = new Ajv2020({allErrors: true, strict: false}).compile(pageS
 const validateInventory = new Ajv2020({allErrors: true, strict: false}).compile(inventorySchema)
 const validateCategories = new Ajv2020({allErrors: true, strict: false}).compile(categoriesSchema)
 const validateEnglishOverlay = new Ajv2020({allErrors: true, strict: false}).compile(englishOverlaySchema)
+const validateTranslationOverlay = new Ajv2020({allErrors: true, strict: false}).compile(translationOverlaySchema)
+const validateTranslationProvenance = new Ajv2020({allErrors: true, strict: false}).compile(translationProvenanceSchema)
+const validateEnglishProvenance = new Ajv2020({allErrors: true, strict: false}).compile(englishProvenanceSchema)
 
 const ENGLISH_OVERLAY_FILE = 'i18n/en.json'
+const ENGLISH_PROVENANCE_FILE = 'i18n/en.provenance.json'
 
 function fail(code, message) {
   throw new Error(`${code}: ${message}`)
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
 function formatAjvErrors(validate) {
@@ -255,23 +277,68 @@ function readCloudSdkLandingGate(fragmentRoot = META_DIR) {
   return resolveNextChannel(page)
 }
 
-// zh-CN overlay (P3): `summaries` keyed by page slug is the single source for
+// Localized overlay: `summaries` keyed by page slug is the single source for
 // every page, method pages included (D8: the legacy `methodSummaries` section
-// is retired and any leftover copy in an old overlay is ignored). Loading
-// here keeps the P3 flip a data change; completeness is asserted by the
-// generator when the locale is actually generated.
+// is retired and any leftover copy in an old overlay is ignored). P3b adds
+// `docstrings` (stable page identity), `paramDescriptions` (method + visible
+// param identity) and `transportParameters` (shared fragment prose); the
+// legacy summary-only shape stays readable and the schema stays closed on
+// unknown fields. Completeness is asserted by the generator when the locale
+// is actually generated.
 function translationsPath(fragmentRoot, locale) {
   return path.join(fragmentRoot, 'i18n', `${locale}.json`)
 }
 
-function loadTranslations(fragmentRoot, locale) {
+function formatTranslationOverlayErrors() {
+  return validateTranslationOverlay.errors
+    .map(error => `${error.instancePath || '/'} ${error.message}${error.params?.additionalProperty ? ` (${error.params.additionalProperty})` : ''}`)
+    .join('; ')
+}
+
+function assertTranslationOverlaySemantics(value, fragmentRoot, {pages} = {}) {
+  const hasP3bSections = value.docstrings !== undefined || value.paramDescriptions !== undefined || value.transportParameters !== undefined
+  // Stale summary keys are tolerated on read: a refresh staging tree can
+  // still carry a removed page's summary until the translation write-back
+  // prunes it, and the legacy summary-only path only requires every current
+  // page to be present. P3b section keys are validated strictly below because
+  // their identities are method/param-scoped.
+  if (!hasP3bSections) return
+  const loadedPages = pages ?? loadPages(fragmentRoot).pages
+  const byIdentity = new Map(loadedPages.map(page => [pageIdentity(page), page]))
+  for (const identity of Object.keys(value.docstrings ?? {})) {
+    const page = byIdentity.get(identity)
+    if (!page || (page.kind !== 'method' && page.kind !== 'service')) {
+      fail('CLOUD_SDK_TRANSLATION_UNKNOWN_KEY', `docstrings[${identity}]`)
+    }
+  }
+  for (const [identity, params] of Object.entries(value.paramDescriptions ?? {})) {
+    const page = byIdentity.get(identity)
+    if (!page || page.kind !== 'method') fail('CLOUD_SDK_TRANSLATION_UNKNOWN_KEY', `paramDescriptions[${identity}]`)
+    for (const name of Object.keys(params ?? {})) {
+      const param = page.params.find(candidate => candidate.name === name)
+      if (!param) fail('CLOUD_SDK_TRANSLATION_UNKNOWN_KEY', `paramDescriptions[${identity}].${name}`)
+      if (param.plumbing) fail('CLOUD_SDK_TRANSLATION_PLUMBING_PARAM', `paramDescriptions[${identity}].${name}`)
+    }
+  }
+}
+
+function loadTranslations(fragmentRoot, locale, {pages} = {}) {
+  if (!TRANSLATED_LOCALES.includes(locale)) {
+    fail('CLOUD_SDK_TRANSLATION_LOCALE', `${locale}: expected one of ${TRANSLATED_LOCALES.join(', ')}`)
+  }
   const file = translationsPath(fragmentRoot, locale)
   if (!fs.existsSync(file)) return null
-  const value = JSON.parse(fs.readFileSync(file, 'utf8'))
-  if (value.locale !== locale) fail('CLOUD_SDK_TRANSLATION_LOCALE', `${file}: ${value.locale}`)
-  if (value.summaries !== undefined && (typeof value.summaries !== 'object' || Array.isArray(value.summaries))) {
-    fail('CLOUD_SDK_TRANSLATION_SECTION', `${file}: summaries`)
+  let value
+  try {
+    value = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    fail('CLOUD_SDK_TRANSLATION_INVALID', `${file}: ${error.message}`)
   }
+  if (value.locale !== locale) fail('CLOUD_SDK_TRANSLATION_LOCALE', `${file}: ${value.locale}`)
+  if (!validateTranslationOverlay(value)) {
+    fail('CLOUD_SDK_TRANSLATION_SCHEMA_INVALID', `${file}: ${formatTranslationOverlayErrors()}`)
+  }
+  assertTranslationOverlaySemantics(value, fragmentRoot, {pages})
   return value
 }
 
@@ -297,17 +364,15 @@ function formatEnglishOverlayErrors() {
     .join('; ')
 }
 
-// Curated prose is rendered through the generator's mdxSafeText sanitizer, so
-// braces are escaped; a raw JSX/HTML tag, an MDX ESM statement, a control
-// character or an unbalanced code span/fence is not made safe by that
-// sanitizer and fails closed here instead of reaching the MDX build.
-function assertCuratedProse(text, label) {
-  if (typeof text !== 'string' || text.trim().length === 0) {
-    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: text must be a non-empty string`)
-  }
-  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(text)) {
-    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: control character`)
-  }
+// Shared MDX prose hazard detector. Curated and translated prose is rendered
+// through the generator's mdxSafeText sanitizer, so braces are escaped; a raw
+// JSX/HTML tag, an MDX ESM statement, a control character or an unbalanced
+// code span/fence is not made safe by that sanitizer and fails closed instead
+// of reaching the MDX build. Returns a stable issue code (or null).
+function proseMdxIssue(text) {
+  if (typeof text !== 'string') return 'empty-text'
+  if (text.trim().length === 0) return 'empty-text'
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(text)) return 'control-character'
   const lines = text.split(/\r?\n/u)
   let fence = null
   const proseLines = []
@@ -324,7 +389,7 @@ function assertCuratedProse(text, label) {
     }
     proseLines.push(line)
   }
-  if (fence) fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: unterminated code fence`)
+  if (fence) return 'unterminated-code-fence'
   let remaining = ''
   const prose = proseLines.join('\n')
   let index = 0
@@ -338,19 +403,36 @@ function assertCuratedProse(text, label) {
     while (prose[open] === '`') open += 1
     const delimiter = prose.slice(index, open)
     const close = prose.indexOf(delimiter, open)
-    if (close === -1) fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: unbalanced inline code span`)
+    if (close === -1) return 'unbalanced-code-span'
     index = close + delimiter.length
   }
-  if (/<[A-Za-z/!?]/u.test(remaining)) {
-    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: raw JSX or HTML tag is not MDX-safe`)
-  }
-  if (/^\s*(?:import|export)\b/mu.test(remaining)) {
-    fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: MDX ESM statement is not allowed`)
-  }
+  if (/<[A-Za-z/!?]/u.test(remaining)) return 'raw-jsx-html'
+  if (/^\s*(?:import|export)\b/mu.test(remaining)) return 'mdx-esm'
+  return null
+}
+
+function assertCuratedProse(text, label) {
+  const issue = proseMdxIssue(text)
+  if (issue === 'empty-text') fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: text must be a non-empty string`)
+  if (issue === 'control-character') fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: control character`)
+  if (issue === 'unterminated-code-fence') fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: unterminated code fence`)
+  if (issue === 'unbalanced-code-span') fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: unbalanced inline code span`)
+  if (issue === 'raw-jsx-html') fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: raw JSX or HTML tag is not MDX-safe`)
+  if (issue === 'mdx-esm') fail('CLOUD_SDK_EN_OVERLAY_PROSE_INVALID', `${label}: MDX ESM statement is not allowed`)
+}
+
+function pageDocstringIdentity(page) {
+  if (page.kind === 'method') return `${page.mount}#${page.name}`
+  if (page.kind === 'service') return page.mount
+  return null
 }
 
 function englishOverlayPath(fragmentRoot = META_DIR) {
   return path.join(fragmentRoot, ENGLISH_OVERLAY_FILE)
+}
+
+function englishProvenancePath(fragmentRoot = META_DIR) {
+  return path.join(fragmentRoot, ENGLISH_PROVENANCE_FILE)
 }
 
 // Reviewed English prose overlay (H.10/H.11, design follow-up PR-1):
@@ -423,21 +505,143 @@ function loadEnglishOverlay(fragmentRoot = META_DIR, {pages} = {}) {
   }
 }
 
+// Optional English source provenance sidecar (H.11): lets a later curation /
+// agent proposal stage record that an entry is still `agent_proposed` or
+// `seed` instead of reviewed. Absent sidecar means every en.json entry is
+// reviewed (the PR-1 contract). Only `reviewed` entries are eligible P3b
+// translation sources.
+function formatEnglishProvenanceErrors() {
+  return validateEnglishProvenance.errors
+    .map(error => `${error.instancePath || '/'} ${error.message}${error.params?.additionalProperty ? ` (${error.params.additionalProperty})` : ''}`)
+    .join('; ')
+}
+
+function loadEnglishProvenance(fragmentRoot = META_DIR, {pages} = {}) {
+  const file = englishProvenancePath(fragmentRoot)
+  if (!fs.existsSync(file)) return null
+  let value
+  try {
+    value = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    fail('CLOUD_SDK_EN_PROVENANCE_INVALID', `${file}: ${error.message}`)
+  }
+  if (!validateEnglishProvenance(value)) {
+    fail('CLOUD_SDK_EN_PROVENANCE_SCHEMA_INVALID', `${file}: ${formatEnglishProvenanceErrors()}`)
+  }
+  const loadedPages = pages ?? loadPages(fragmentRoot).pages
+  const bySlug = new Map(loadedPages.map(page => [page.slug, page]))
+  const byIdentity = new Map(loadedPages.map(page => [pageIdentity(page), page]))
+  const entries = {}
+  for (const [key, entry] of Object.entries(value.entries)) {
+    if (key.startsWith('summary:')) {
+      const slug = key.slice('summary:'.length)
+      if (!bySlug.has(slug)) fail('CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY', key)
+    } else if (key.startsWith('docstring:')) {
+      const identity = key.slice('docstring:'.length)
+      const page = byIdentity.get(identity)
+      if (!page || (page.kind !== 'method' && page.kind !== 'service')) fail('CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY', key)
+    } else if (key.startsWith('param:')) {
+      const body = key.slice('param:'.length)
+      const separator = body.lastIndexOf('#')
+      const identity = separator === -1 ? body : body.slice(0, separator)
+      const paramName = separator === -1 ? '' : body.slice(separator + 1)
+      const page = byIdentity.get(identity)
+      if (!page || page.kind !== 'method') fail('CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY', key)
+      const param = page.params.find(candidate => candidate.name === paramName)
+      if (!param || param.plumbing) fail('CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY', key)
+    } else {
+      fail('CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY', key)
+    }
+    entries[key] = {
+      provenance: entry.provenance,
+      ...(entry.sourceHash !== undefined ? {sourceHash: entry.sourceHash} : {}),
+      ...(entry.origin !== undefined ? {origin: entry.origin} : {}),
+    }
+  }
+  return {schemaVersion: value.schemaVersion, locale: value.locale, entries}
+}
+
+function translationProvenancePath(fragmentRoot, locale) {
+  return path.join(fragmentRoot, 'i18n', `${locale}.provenance.json`)
+}
+
+function formatTranslationProvenanceErrors() {
+  return validateTranslationProvenance.errors
+    .map(error => `${error.instancePath || '/'} ${error.message}${error.params?.additionalProperty ? ` (${error.params.additionalProperty})` : ''}`)
+    .join('; ')
+}
+
+// Optional per-locale translation provenance sidecar. Missing file is the
+// legacy compatible state (summary-only overlays without a sidecar); a
+// malformed document fails closed.
+function loadTranslationProvenance(fragmentRoot, locale, {pages} = {}) {
+  if (!TRANSLATED_LOCALES.includes(locale)) {
+    fail('CLOUD_SDK_TRANSLATION_LOCALE', `${locale}: expected one of ${TRANSLATED_LOCALES.join(', ')}`)
+  }
+  const file = translationProvenancePath(fragmentRoot, locale)
+  if (!fs.existsSync(file)) return {exists: false, entries: {}}
+  let document
+  try {
+    document = JSON.parse(fs.readFileSync(file, 'utf8'))
+  } catch (error) {
+    fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: ${error.message}`)
+  }
+  if (!isPlainObject(document) || document.schemaVersion !== '1.0' ||
+      document.locale !== locale || !isPlainObject(document.entries)) {
+    fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: expected schemaVersion 1.0, locale ${locale} and an entries map`)
+  }
+  if (!validateTranslationProvenance(document)) {
+    fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: ${formatTranslationProvenanceErrors()}`)
+  }
+  if (pages) {
+    const bySlug = new Map(pages.map(page => [page.slug, page]))
+    const byIdentity = new Map(pages.map(page => [pageIdentity(page), page]))
+    for (const key of Object.keys(document.entries)) {
+      if (key.startsWith('summary:')) {
+        if (!bySlug.has(key.slice('summary:'.length))) fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: unknown key ${key}`)
+      } else if (key.startsWith('docstring:')) {
+        const page = byIdentity.get(key.slice('docstring:'.length))
+        if (!page || (page.kind !== 'method' && page.kind !== 'service')) fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: unknown key ${key}`)
+      } else if (key.startsWith('param:')) {
+        const body = key.slice('param:'.length)
+        const separator = body.lastIndexOf('#')
+        const identity = separator === -1 ? body : body.slice(0, separator)
+        const paramName = separator === -1 ? '' : body.slice(separator + 1)
+        const page = byIdentity.get(identity)
+        const param = page?.kind === 'method' ? page.params.find(candidate => candidate.name === paramName) : null
+        if (!param || param.plumbing) fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: unknown key ${key}`)
+      } else if (key === 'transportParameters') {
+        // Shared fragment key.
+      } else if (bySlug.has(key)) {
+        // Legacy summary-only sidecar keyed by bare page slug.
+      } else {
+        fail('CLOUD_SDK_TRANSLATION_PROVENANCE_INVALID', `${file}: unknown key ${key}`)
+      }
+    }
+  }
+  return {exists: true, entries: document.entries}
+}
+
+function normalizeTranslationScope(translationScope) {
+  const scope = translationScope ?? 'summaries'
+  if (!TRANSLATION_SCOPES.includes(scope)) {
+    fail('CLOUD_SDK_TRANSLATION_SCOPE_INVALID', `${translationScope}: expected one of ${TRANSLATION_SCOPES.join(', ')}`)
+  }
+  return scope
+}
+
 // Single render-time prose resolver. English prefers a validated reviewed
-// overlay entry and otherwise falls back to the fragment/upstream value; zh-CN
-// keeps the existing summary-only overlay (P3b docstring/param/transport
-// translation stays out of scope for PR-1) and its current fragment fallback
-// for every other field. `sources` exposes whether a field came from reviewed
-// English or from the seed/fragment fallback for the later reviewed-English
-// translation-source layer.
-function resolvePageProse(page, locale, {translations = null, englishOverlay = null} = {}) {
+// overlay entry and otherwise falls back to the fragment/upstream value. For a
+// translated locale the legacy `summaries` scope renders the summary overlay
+// and keeps every other field on the fragment fallback (byte-identical to P3);
+// the P3b `full` scope renders localized docstrings, per-parameter
+// descriptions and the shared transport prose and fails closed
+// (`CLOUD_SDK_TRANSLATION_MISSING`) when a covered field is absent.
+function resolvePageProse(page, locale, {translations = null, englishOverlay = null, translationScope = 'summaries'} = {}) {
+  const scope = normalizeTranslationScope(translationScope)
   if (locale === 'en') {
     const summaryEntry = englishOverlay?.summaries?.[page.slug] ?? null
-    const docstringKey = page.kind === 'method'
-      ? `${page.mount}#${page.name}`
-      : page.kind === 'service'
-        ? page.mount
-        : null
+    const docstringKey = pageDocstringIdentity(page)
     const docstringEntry = docstringKey ? englishOverlay?.docstrings?.[docstringKey] ?? null : null
     const paramEntries = page.kind === 'method'
       ? englishOverlay?.paramDescriptions?.[`${page.mount}#${page.name}`] ?? {}
@@ -453,10 +657,12 @@ function resolvePageProse(page, locale, {translations = null, englishOverlay = n
       },
     }
   }
-  if (locale === 'zh-CN') {
-    if (!translations) fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: i18n/${locale}.json`)
+  if (!TRANSLATED_LOCALES.includes(locale)) fail('CLOUD_SDK_GEN_LOCALE_INVALID', locale)
+  if (!translations) fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: i18n/${locale}.json`)
+  const summary = translations.summaries?.[page.slug]
+  if (scope !== 'full') {
     return {
-      summary: translations.summaries[page.slug],
+      summary,
       docstring: page.kind === 'method' ? page.docstring ?? null : null,
       paramDescriptions: {},
       sources: {
@@ -465,23 +671,66 @@ function resolvePageProse(page, locale, {translations = null, englishOverlay = n
       },
     }
   }
-  fail('CLOUD_SDK_GEN_LOCALE_INVALID', locale)
+  if (typeof summary !== 'string' || summary.trim().length === 0) {
+    fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: summaries[${page.slug}]`)
+  }
+  const docstringIdentity = pageDocstringIdentity(page)
+  const sourceHasDocstring = Boolean(docstringIdentity) && (
+    (page.kind === 'method' && typeof page.docstring === 'string' && page.docstring.trim().length > 0) ||
+    Boolean(englishOverlay?.docstrings?.[docstringIdentity])
+  )
+  let docstring = null
+  if (sourceHasDocstring) {
+    const translatedDocstring = translations.docstrings?.[docstringIdentity]
+    if (typeof translatedDocstring !== 'string' || translatedDocstring.trim().length === 0) {
+      fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: docstrings[${docstringIdentity}]`)
+    }
+    docstring = translatedDocstring
+  }
+  const paramDescriptions = {}
+  if (page.kind === 'method') {
+    const identity = `${page.mount}#${page.name}`
+    for (const param of page.params.filter(candidate => !candidate.plumbing)) {
+      const value = translations.paramDescriptions?.[identity]?.[param.name]
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: paramDescriptions[${identity}][${param.name}]`)
+      }
+      paramDescriptions[param.name] = value
+    }
+  }
+  return {
+    summary,
+    docstring,
+    paramDescriptions,
+    sources: {
+      summary: 'translation',
+      docstring: docstring !== null ? 'translation' : 'upstream',
+    },
+  }
 }
 
 // Shared transport-parameter prose is single-sourced in the curated markdown
 // fragment meta/fragments/transport-parameters.md (a derivation input); it is
-// deliberately not duplicated into en.json. Resolution keeps every locale on
-// that fragment until P3b adds a zh overlay section.
-function resolveTransportParameters({fragments = null, locale = 'en'} = {}) {
+// deliberately not duplicated into en.json. The legacy `summaries` scope keeps
+// every locale on that fragment; P3b `full` renders the localized overlay
+// section for translated locales and fails closed when it is missing.
+function resolveTransportParameters({fragments = null, locale = 'en', translations = null, translationScope = 'summaries'} = {}) {
+  const scope = normalizeTranslationScope(translationScope)
   const content = fragments?.transportParameters
   if (typeof content !== 'string' || content.trim().length === 0) {
     fail('CLOUD_SDK_GEN_FRAGMENT_MISSING', `${locale}: fragments/transport-parameters.md`)
   }
-  return content
+  if (locale === 'en' || scope !== 'full') return content
+  if (!TRANSLATED_LOCALES.includes(locale)) fail('CLOUD_SDK_GEN_LOCALE_INVALID', locale)
+  const localized = translations?.transportParameters
+  if (typeof localized !== 'string' || localized.trim().length === 0) {
+    fail('CLOUD_SDK_TRANSLATION_MISSING', `${locale}: transportParameters`)
+  }
+  return localized
 }
 
-function pageSummary(page, locale, translations, englishOverlay = null) {
-  return resolvePageProse(page, locale, {translations, englishOverlay}).summary
+function pageSummary(page, locale, translations, englishOverlay = null, translationScope = 'summaries') {
+  return resolvePageProse(page, locale, {translations, englishOverlay, translationScope}).summary
 }
 
 function buildInventory(pages, localeRoots = LOCALE_ROOTS) {
@@ -530,6 +779,8 @@ function assertInventoryMatches(inventory, pages, localeRoots = LOCALE_ROOTS) {
 
 module.exports = {
   ENGLISH_OVERLAY_FILE,
+  ENGLISH_PROVENANCE_FILE,
+  EXTRA_LOCALE_ROOTS,
   LOCALES,
   LOCALE_ROOTS,
   META_DIR,
@@ -537,6 +788,8 @@ module.exports = {
   PLANE_CATEGORIES,
   SUPPORTED_LOCALES,
   TRANSLATED_LOCALES,
+  TRANSLATION_SCOPES,
+  assertCuratedProse,
   assertInventoryMatches,
   assertInventoryShape,
   buildInventory,
@@ -544,19 +797,27 @@ module.exports = {
   docstringBody,
   docstringSourceSha256,
   englishOverlayPath,
+  englishProvenancePath,
   fragmentPathFor,
   loadCategories,
   loadEnglishOverlay,
+  loadEnglishProvenance,
   loadPages,
+  loadTranslationProvenance,
   loadTranslations,
   mountPath,
+  normalizeTranslationScope,
   outputPathFor,
   overlayDocstringSourceHash,
+  pageDocstringIdentity,
   pageIdentity,
   pageSummary,
+  proseMdxIssue,
   readCloudSdkLandingGate,
   resolveNextChannel,
   resolvePageProse,
   resolveTransportParameters,
   sha256Text,
+  translationProvenancePath,
+  translationsPath,
 }

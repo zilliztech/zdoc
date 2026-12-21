@@ -20,11 +20,11 @@ run-name: shared-docs-proposals-adjudicate
 #   - no model credentials exist anywhere in this workflow; the PAT appears only in the step that
 #     applies, commits, pushes, and posts the confirmation.
 #
-# The per-lane concurrency lock (`shared-docs-manual-lane-<group>` /
-# `shared-docs-cloud-pages-lane-<group>`) is chosen from the branch prefix, which the
-# `issue_comment` event does not expose at workflow-parse time. The gate therefore resolves the
-# pull request first and hands the exact lock to the internal reusable workflow, so an
-# adjudication can never race the scheduled lane on the same group's files (design rev 6).
+# The unified per-group concurrency lock (`shared-docs-group-<group>`) is chosen from the branch
+# prefix, which the `issue_comment` event does not expose at workflow-parse time. The gate
+# therefore resolves the pull request first and hands the exact lock to the internal reusable
+# workflow, so an adjudication can never race any scheduled writer of the same group's files
+# (design rev 6, H.6).
 
 on:
   issue_comment:
@@ -33,9 +33,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: shared-docs-proposals-adjudicate-gate
-  cancel-in-progress: false
+# No workflow-level concurrency: the gate is read-only and distinct groups must stay parallel.
+# The called reusable writer serializes on the unified `shared-docs-group-<group>` lock, and
+# duplicate comment delivery is additionally a no-op through the canonical decision store.
 
 jobs:
   gate:

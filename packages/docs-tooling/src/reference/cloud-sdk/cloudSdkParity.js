@@ -34,7 +34,16 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const {docstringBody, docstringSourceSha256, loadEnglishOverlay, loadPages} = require('./cloudSdkFragments')
+const {
+  TRANSLATED_LOCALES,
+  docstringBody,
+  docstringSourceSha256,
+  loadEnglishOverlay,
+  loadEnglishProvenance,
+  loadPages,
+  loadTranslationProvenance,
+  loadTranslations,
+} = require('./cloudSdkFragments')
 
 const REST_META_RELATIVE = 'packages/docs-tooling/src/reference/rest/meta/openapi'
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options']
@@ -105,6 +114,17 @@ function verify({metaDir = path.join(__dirname, 'meta'), skeletonPath, restMetaD
   // hazards or stale source hashes fail closed here rather than reaching the
   // generator; mechanical parity below stays unchanged.
   const englishOverlay = loadEnglishOverlay(meta, {pages})
+  // Optional English source provenance sidecar: strict validation so a
+  // non-reviewed (seed/agent_proposed) entry cannot slip past parity.
+  loadEnglishProvenance(meta, {pages})
+  // Localized overlays (zh-CN legacy summary-only or P3b full, plus ja-JP when
+  // present) and their provenance sidecars validate in their own layer; a
+  // malformed/unknown overlay field fails parity closed while mechanical
+  // parity below remains untouched.
+  for (const locale of TRANSLATED_LOCALES) {
+    loadTranslations(meta, locale, {pages})
+    loadTranslationProvenance(meta, locale, {pages})
+  }
   const landing = pages.find(page => page.kind === 'landing')
   if (!landing) throw new Error('CLOUD_SDK_PARITY_LANDING_MISSING')
 

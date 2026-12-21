@@ -107,8 +107,14 @@ const {validateTerraformDerivationManifest} = requireFromCli('./reference/terraf
 const {generateReference: generateCloudSdkReference} = requireFromCli('./reference/cloud-sdk/cloudSdkGen.js') as {
   generateReference: (options: {
     outputRoot: string; fragmentRoot: string; categoriesPath: string; locales: string[]; localeRoots: Record<string, string>;
-    sidebarLocales: string[]; toolingSha: string; generatedAt: string; writeManifests: boolean;
+    sidebarLocales: string[]; toolingSha: string; generatedAt: string; writeManifests: boolean; translationScope?: string;
   }) => unknown;
+};
+const {laneConfigPath, loadLaneConfig} = requireFromCli('./reference/common/upstream/lane-config.js') as {
+  laneConfigPath: (id: string, options?: {repositoryRoot?: string}) => string;
+  loadLaneConfig: (filePath: string, options?: {repositoryRoot?: string; expectedId?: string}) => {
+    translation?: {overlay?: {scope?: string}};
+  };
 };
 const {validateCloudSdkDerivationManifest} = requireFromCli('./reference/cloud-sdk/cloudSdkDerivationManifest.js') as {
   validateCloudSdkDerivationManifest: (options: {fragmentRoot: string; manifestPath: string; locale: string}) => unknown;
@@ -1764,6 +1770,11 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     const toolingSha = restToolingSha(context.repositoryRoot, environment);
     const generatedAt = new Date().toISOString();
     const isEnglish = context.request.site === 'en';
+    const laneConfig = loadLaneConfig(laneConfigPath('cloud-sdk', {repositoryRoot: context.repositoryRoot}), {
+      repositoryRoot: context.repositoryRoot,
+      expectedId: 'cloud-sdk',
+    });
+    const translationScope = laneConfig.translation?.overlay?.scope ?? 'summaries';
     generateCloudSdkReference({
       outputRoot: context.stagePath,
       fragmentRoot,
@@ -1774,6 +1785,7 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
       toolingSha,
       generatedAt,
       writeManifests: true,
+      translationScope,
     });
     return;
   }

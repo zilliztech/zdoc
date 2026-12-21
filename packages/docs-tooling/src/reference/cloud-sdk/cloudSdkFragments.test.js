@@ -18,6 +18,7 @@ const {
   fragmentPathFor,
   loadCategories,
   loadEnglishOverlay,
+  loadEnglishProvenance,
   loadPages,
   loadTranslations,
   readCloudSdkLandingGate,
@@ -397,3 +398,216 @@ test('curated prose MDX hazards fail closed while code spans and braces stay all
     fs.rmSync(root, {recursive: true, force: true})
   }
 })
+
+// ---------------------------------------------------------------------------
+// PR-7 translation overlay contract: extended sections, ja-JP, strict schema,
+// reviewed-English provenance sidecar and P3b resolver behavior.
+
+const fixturePath = require('node:path').join(__dirname, 'upstream', 'fixtures', 'minimalSdkFixture')
+const p3bFixture = require('./upstream/fixtures/minimalSdkP3bFixture')
+const FIXTURE_META = require('./upstream/fixtures/minimalSdkFixture').META_DIR
+
+function copyFixtureMeta() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-fragments-p3b-'))
+  fs.cpSync(FIXTURE_META, root, {recursive: true})
+  return root
+}
+
+function writeTranslations(root, locale, value) {
+  const file = path.join(root, 'i18n', `${locale}.json`)
+  fs.mkdirSync(path.dirname(file), {recursive: true})
+  fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+}
+
+function fixtureLegacyOverlay(root, locale = 'zh-CN') {
+  const {pages} = loadPages(root)
+  const summaries = {}
+  for (const [index, page] of pages.entries()) summaries[page.slug] = `中文摘要 ${index}`
+  return {locale, summaries}
+}
+
+test('translation overlay schema fails closed on unknown fields, malformed values, unknown P3b identities and plumbing params', () => {
+  const root = copyFixtureMeta()
+  try {
+    const {pages} = loadPages(root)
+    const base = fixtureLegacyOverlay(root)
+    const method = pages.find(page => page.kind === 'method')
+    const plumbingPage = pages.find(page => page.kind === 'method' && page.params.some(param => param.plumbing))
+    const plumbing = plumbingPage.params.find(param => param.plumbing)
+    const cases = [
+      ['unknown top-level field', {...base, extra: {}}, /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/],
+      ['examples are outside the translation overlay', {...base, examples: {[method.slug]: 'x'}}, /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/],
+      ['titles are invariant', {...base, title: 'x'}, /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/],
+      ['sidebar labels are invariant', {...base, sidebarLabel: 'x'}, /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/],
+      ['unknown summary entry field', {locale: 'zh-CN', summaries: {[pages[0].slug]: {text: 'x'}}}, /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/],
+      ['empty transport prose', {...base, transportParameters: ''}, /CLOUD_SDK_TRANSLATION_SCHEMA_INVALID/],
+      ['unknown docstring identity', {...base, docstrings: {'invented#method': 'x'}}, /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY/],
+      ['landing docstring is generator-owned', {...base, docstrings: {index: 'x'}}, /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY/],
+      ['unknown param method', {...base, paramDescriptions: {'invented#method': {x: 'x'}}}, /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY/],
+      ['unknown param name', {...base, paramDescriptions: {[`${method.mount}#${method.name}`]: {invented: 'x'}}}, /CLOUD_SDK_TRANSLATION_UNKNOWN_KEY/],
+      ['plumbing param', {...base, paramDescriptions: {[`${plumbingPage.mount}#${plumbingPage.name}`]: {[plumbing.name]: 'x'}}}, /CLOUD_SDK_TRANSLATION_PLUMBING_PARAM/],
+    ]
+    for (const [label, overlay, pattern] of cases) {
+      writeTranslations(root, 'zh-CN', overlay)
+      assert.throws(() => loadTranslations(root, 'zh-CN'), pattern, label)
+    }
+    writeTranslations(root, 'zh-CN', {...base, methodSummaries: {'acl#legacy': '旧方法摘要'}})
+    assert.doesNotThrow(() => loadTranslations(root, 'zh-CN'), 'retired methodSummaries remains tolerated on read')
+    writeTranslations(root, 'zh-CN', {...base, locale: 'ja-JP'})
+    assert.throws(() => loadTranslations(root, 'zh-CN'), /CLOUD_SDK_TRANSLATION_LOCALE/)
+    assert.throws(() => loadTranslations(root, 'fr-FR'), /CLOUD_SDK_TRANSLATION_LOCALE/)
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('translation overlay loader accepts ja-JP and validates P3b sections against stable identities', () => {
+  const root = copyFixtureMeta()
+  try {
+    const {pages} = loadPages(root)
+    const method = pages.find(page => page.kind === 'method')
+    const param = method.params.find(candidate => !candidate.plumbing)
+    const jaOverlay = {
+      locale: 'ja-JP',
+      summaries: Object.fromEntries(pages.map((page, index) => [page.slug, `日本語概要 ${index}`])),
+      docstrings: {[`${method.mount}#${method.name}`]: '日本語の docstring'},
+      paramDescriptions: {[`${method.mount}#${method.name}`]: {[param.name]: '日本語のパラメータ説明'}},
+      transportParameters: '日本語のトランスポート説明。',
+    }
+    writeTranslations(root, 'ja-JP', jaOverlay)
+    const loaded = loadTranslations(root, 'ja-JP')
+    assert.equal(loaded.locale, 'ja-JP')
+    assert.equal(loaded.docstrings[`${method.mount}#${method.name}`], '日本語の docstring')
+    assert.equal(loaded.paramDescriptions[`${method.mount}#${method.name}`][param.name], '日本語のパラメータ説明')
+    assert.equal(loaded.transportParameters, '日本語のトランスポート説明。')
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('English source provenance sidecar is strict and validates identities/plumbing params', () => {
+  const root = copyFixtureMeta()
+  try {
+    const {pages} = loadPages(root)
+    const method = pages.find(page => page.kind === 'method')
+    const param = method.params.find(candidate => !candidate.plumbing)
+    const plumbingPage = pages.find(page => page.kind === 'method' && page.params.some(candidate => candidate.plumbing))
+    const plumbing = plumbingPage.params.find(candidate => candidate.plumbing)
+    const writeEnglishProvenanceRaw = value => {
+      const file = path.join(root, 'i18n', 'en.provenance.json')
+      fs.mkdirSync(path.dirname(file), {recursive: true})
+      fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+    }
+    writeEnglishProvenanceRaw({
+      schemaVersion: '1.0',
+      locale: 'en',
+      entries: {
+        [`summary:${pages[0].slug}`]: {provenance: 'reviewed'},
+        [`docstring:${method.mount}#${method.name}`]: {provenance: 'agent_proposed', origin: 'polish'},
+        [`param:${method.mount}#${method.name}#${param.name}`]: {provenance: 'seed'},
+      },
+    })
+    const loaded = loadEnglishProvenance(root, {pages})
+    assert.equal(loaded.entries[`summary:${pages[0].slug}`].provenance, 'reviewed')
+    assert.equal(loaded.entries[`docstring:${method.mount}#${method.name}`].provenance, 'agent_proposed')
+    assert.equal(loaded.entries[`param:${method.mount}#${method.name}#${param.name}`].provenance, 'seed')
+    for (const [label, doc, pattern] of [
+      ['unknown schema field', {schemaVersion: '1.0', locale: 'en', entries: {}, extra: 1}, /CLOUD_SDK_EN_PROVENANCE_SCHEMA_INVALID/],
+      ['bad provenance value', {schemaVersion: '1.0', locale: 'en', entries: {[`summary:${pages[0].slug}`]: {provenance: 'reviewed!'}}}, /CLOUD_SDK_EN_PROVENANCE_SCHEMA_INVALID/],
+      ['unknown identity', {schemaVersion: '1.0', locale: 'en', entries: {'param:invented#method#x': {provenance: 'seed'}}}, /CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY/],
+      ['plumbing param', {schemaVersion: '1.0', locale: 'en', entries: {[`param:${plumbingPage.mount}#${plumbingPage.name}#${plumbing.name}`]: {provenance: 'seed'}}}, /CLOUD_SDK_EN_PROVENANCE_UNKNOWN_KEY/],
+    ]) {
+      writeEnglishProvenanceRaw(doc)
+      assert.throws(() => loadEnglishProvenance(root, {pages}), pattern, label)
+    }
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('P3b resolver renders localized summary/docstring/params/transport for both locales and fails closed on missing fields', () => {
+  const root = copyFixtureMeta()
+  try {
+    const {pages} = loadPages(root)
+    p3bFixture.writeReviewedEnglishOverlay(root, p3bFixture.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false}))
+    const zh = p3bFixture.writeFullTranslations(root, {locale: 'zh-CN', translate: text => `【中文】${text}`})
+    const ja = p3bFixture.writeFullTranslations(root, {locale: 'ja-JP', translate: text => `【日本語】${text}`})
+    const englishOverlay = loadEnglishOverlay(root, {pages})
+    const zhTranslations = loadTranslations(root, 'zh-CN', {pages})
+    const jaTranslations = loadTranslations(root, 'ja-JP', {pages})
+    const cloneMethod = pages.find(page => page.kind === 'method' && page.name === 'clone')
+    const plainMethod = pages.find(page => page.kind === 'method' && page.docstring === null && !englishOverlay.docstrings[`${page.mount}#${page.name}`])
+    const hub = pages.find(page => page.kind === 'service')
+
+    for (const [locale, translations, marker, built] of [
+      ['zh-CN', zhTranslations, '【中文】', zh],
+      ['ja-JP', jaTranslations, '【日本語】', ja],
+    ]) {
+      const prose = resolvePageProse(cloneMethod, locale, {
+        translations,
+        englishOverlay,
+        translationScope: 'full',
+      })
+      assert.ok(prose.summary.startsWith(marker))
+      assert.equal(prose.docstring, built.overlay.docstrings['notebooks#clone'])
+      assert.equal(prose.paramDescriptions.notebook_id, built.overlay.paramDescriptions['notebooks#clone'].notebook_id)
+      assert.equal(prose.sources.summary, 'translation')
+      assert.equal(prose.sources.docstring, 'translation')
+      const plain = resolvePageProse(plainMethod, locale, {translations, englishOverlay, translationScope: 'full'})
+      assert.equal(plain.docstring, null, 'methods with no docstring source render none')
+      const hubProse = resolvePageProse(hub, locale, {translations, englishOverlay, translationScope: 'full'})
+      assert.equal(hubProse.docstring, built.overlay.docstrings[hub.mount])
+      const transport = resolveTransportParameters({
+        fragments: {transportParameters: 'English transport prose.'},
+        locale,
+        translations,
+        translationScope: 'full',
+      })
+      assert.equal(transport, built.overlay.transportParameters)
+    }
+
+    // Missing translations fail closed with the exact section/key.
+    const missing = structuredClone(cloneMethod)
+    assert.throws(
+      () => resolvePageProse(cloneMethod, 'zh-CN', {
+        translations: {...zhTranslations, transportParameters: undefined, docstrings: {}},
+        englishOverlay,
+        translationScope: 'full',
+      }),
+      /CLOUD_SDK_TRANSLATION_MISSING: zh-CN: docstrings\[notebooks#clone\]/,
+    )
+    assert.throws(
+      () => resolveTransportParameters({
+        fragments: {transportParameters: 'English transport prose.'},
+        locale: 'ja-JP',
+        translations: {...jaTranslations, transportParameters: undefined},
+        translationScope: 'full',
+      }),
+      /CLOUD_SDK_TRANSLATION_MISSING: ja-JP: transportParameters/,
+    )
+    assert.equal(missing.name, cloneMethod.name)
+
+    // Legacy summary-only scope keeps the old fallback semantics byte-identical.
+    const legacy = resolvePageProse(cloneMethod, 'zh-CN', {
+      translations: zhLegacyTranslations(root),
+      englishOverlay,
+      translationScope: 'summaries',
+    })
+    assert.equal(legacy.summary, zhLegacyTranslations(root).summaries[cloneMethod.slug])
+    assert.equal(legacy.docstring, cloneMethod.docstring)
+    assert.deepEqual(legacy.paramDescriptions, {})
+    assert.equal(
+      resolveTransportParameters({fragments: {transportParameters: 'English transport prose.'}, locale: 'zh-CN', translations: zhTranslations, translationScope: 'summaries'}),
+      'English transport prose.',
+    )
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+function zhLegacyTranslations(root) {
+  const {pages} = loadPages(root)
+  const summaries = {}
+  for (const [index, page] of pages.entries()) summaries[page.slug] = `中文摘要 ${index}`
+  return {locale: 'zh-CN', summaries}
+}

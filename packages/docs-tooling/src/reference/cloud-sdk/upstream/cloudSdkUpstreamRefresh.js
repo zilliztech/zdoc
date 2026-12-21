@@ -39,7 +39,7 @@ const {extractSourceSkeleton} = require('./cloudSdkSkeleton')
 const {
   assertCloudSdkTranslationComplete,
   buildTranslationReport,
-  runCloudSdkSummaryTranslation,
+  runCloudSdkTranslation,
   writeTranslationPendingArtifact,
 } = require('./cloudSdkTranslation')
 const {
@@ -51,6 +51,7 @@ const {
     runAgentStage,
 } = require('./cloudSdkNarrativeAgent')
 const {persistCloudSdkDecisionResults} = require('./cloudSdkDecisionStore')
+const {renderEnglishPolishSection, runEnglishPolishStage} = require('./cloudSdkEnglishPolishAgent')
 const {createAgentProposalsArtifact} = require('../../common/upstream/production-schemas')
 
 const LANE_ROOT = path.resolve(__dirname, '..')
@@ -536,22 +537,48 @@ function renderRefreshReportMarkdown(report) {
         if (report.agent && report.agent.status !== 'off') {
             lines.push(...renderAgentSection(report.agent, {collapsed}))
         }
+        if (report.englishPolish) {
+            lines.push(...renderEnglishPolishSection(report.englishPolish, {collapsed}))
+        }
         if (report.decisionStore) {
             lines.push('', '### Decision store (long-term results)', '')
             lines.push(`- appended ${report.decisionStore.appended} record(s) · ${report.decisionStore.total} total in \`meta/upstream/decisions.jsonl\` (candidate/proposal id, input hash, actor, outcome, reason/evidence); raw transcripts stay in the run artifact`)
         }
         if (report.translation) {
-            const {complete, counts, pending = [], mode, status, reason} = report.translation
-            lines.push('')
-            lines.push('### Translation (zh-CN summaries)')
-            lines.push('')
-            lines.push(`- stage: \`${mode ?? 'report'}\` · status: **${status ?? 'report'}**${reason ? ` (${reason})` : ''}`)
-            if (complete) {
-                lines.push(`- all ${counts?.total ?? 0} page summary key(s) present under \`summaries\` (reviewed or translated; D8 single source, no \`methodSummaries\`)`)
+            const localeEntries = report.translation.locales && typeof report.translation.locales === 'object'
+                ? Object.entries(report.translation.locales)
+                : [[report.translation.locale ?? 'zh-CN', report.translation]]
+            const translationScope = report.translation.scope ?? 'summaries'
+            const legacySummary = localeEntries.length === 1 && translationScope === 'summaries'
+            if (legacySummary) {
+                const [, localeReport] = localeEntries[0]
+                const {complete, counts, pending = [], mode, status, reason} = localeReport
+                lines.push('')
+                lines.push('### Translation (zh-CN summaries)')
+                lines.push('')
+                lines.push(`- stage: \`${mode ?? 'report'}\` · status: **${status ?? 'report'}**${reason ? ` (${reason})` : ''}`)
+                if (complete) {
+                    lines.push(`- all ${counts?.total ?? 0} page summary key(s) present under \`summaries\` (reviewed or translated; D8 single source, no \`methodSummaries\`)`)
+                } else {
+                    lines.push(`- status code: \`${localeReport.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` — ${counts?.pending ?? pending.length} of ${counts?.total ?? 0} summary key(s) pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}); report mode lists them, stage/apply/publish fail closed`)
+                    if (pending.length > 0) {
+                        lines.push(`- pending keys: ${pending.slice(0, 20).map(entry => `\`${entry.key}\` (${entry.reason})`).join(', ')}${pending.length > 20 ? ` (+${pending.length - 20} more in \`translation-pending.json\`)` : ''}`)
+                    }
+                }
             } else {
-                lines.push(`- status code: \`${report.translation.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` — ${counts?.pending ?? pending.length} of ${counts?.total ?? 0} summary key(s) pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}); report mode lists them, stage/apply/publish fail closed`)
-                if (pending.length > 0) {
-                    lines.push(`- pending keys: ${pending.slice(0, 20).map(entry => `\`${entry.key}\` (${entry.reason})`).join(', ')}${pending.length > 20 ? ` (+${pending.length - 20} more in \`translation-pending.json\`)` : ''}`)
+                lines.push('')
+                const headingScope = translationScope === 'full' ? 'P3b full' : translationScope
+                lines.push(`### Translation (${headingScope}: ${localeEntries.map(([locale]) => locale).join(', ')})`)
+                lines.push('')
+                for (const [locale, localeReport] of localeEntries) {
+                    const {complete, counts, pending = [], mode, status, reason} = localeReport
+                    lines.push(`- **${locale}**: stage \`${mode ?? 'report'}\` · status **${status ?? 'report'}**${reason ? ` (${reason})` : ''} · ${complete ? 'complete' : `\`${localeReport.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` ${counts?.pending ?? pending.length}/${counts?.total ?? 0} pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}, pending English review ${counts?.pendingEnglishReview ?? 0})`}`)
+                    if (!complete && pending.length > 0) {
+                        lines.push(`  - pending keys: ${pending.slice(0, 20).map(entry => `\`${entry.key}\` (${entry.reason}${entry.detail ? `: ${entry.detail}` : ''})`).join(', ')}${pending.length > 20 ? ` (+${pending.length - 20} more in \`translation-pending.json\`)` : ''}`)
+                    }
+                }
+                if (!report.translation.complete) {
+                    lines.push('- report mode lists the exact pending keys per locale; stage/apply/publish fail closed until every reviewed English source and translation is complete')
                 }
             }
         }
@@ -566,13 +593,21 @@ function renderRefreshReportMarkdown(report) {
             lines.push('')
             lines.push('- [ ] Curate the seeded summaries listed above (the only prose a refresh writes is the docstring seed).')
             if (report.translation && report.translation.complete === false) {
-                lines.push('- [ ] Fill the pending zh-CN summary keys listed under Translation; stage/apply/publish fail closed until every page summary is present.')
+                const scope = report.translation.scope ?? 'summaries'
+                if (scope === 'summaries') {
+                    lines.push('- [ ] Fill the pending zh-CN summary keys listed under Translation; stage/apply/publish fail closed until every page summary is present.')
+                } else {
+                    lines.push('- [ ] Resolve the pending keys listed under Translation (including `pending-english-review` keys that lack merged reviewed English curation); stage/apply/publish fail closed until every reviewed English source and translation is complete.')
+                }
             }
             lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the client and method pages listed above; the reviewed wording was kept, not re-seeded.')
             lines.push('- [ ] Removed services / methods: confirm the retired pages and anchors are intended upstream removals.')
             lines.push('- [ ] Changed methods: read the params / http / pagination sections of the affected method pages.')
             if (report.agent?.status === 'apply') {
                 lines.push('- [ ] Re-read the Adopted list in the agent stage; that prose is model-drafted and validated, not human-written.')
+            }
+            if (report.englishPolish) {
+                lines.push('- [ ] Review the English curation proposals in `meta/i18n/en.proposals.json` (all `agent_proposed`, never rendered or reviewed; promote accepted entries into `meta/i18n/en.json` only after human review).')
             }
             lines.push('- [ ] `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream` pass on this commit.')
         }
@@ -587,7 +622,9 @@ function renderRefreshReportMarkdown(report) {
         return `${lines.join('\n')}\n`
     }
     const full = render(false)
-    if (!report.agent || report.agent.status === 'off' || full.length <= AGENT_BODY_BUDGET) return full
+    const hasAgentSections = (report.agent && report.agent.status !== 'off')
+        || (report.englishPolish && report.englishPolish.report?.status !== 'off')
+    if (!hasAgentSections || full.length <= AGENT_BODY_BUDGET) return full
     const collapsed = render(true)
     if (collapsed.length <= AGENT_BODY_HARD_CAP) return collapsed
     const note = '\n- warning: the plan body exceeded the hard cap and was truncated; the full plan and agent-report.json are in the run artifact\n'
@@ -637,6 +674,12 @@ async function runRefresh({
     // missing/changed keys and fail closed if incomplete); report always runs
     // the zero-call report mode.
     translationMode = null,
+    // P3b activation: `summaries` keeps the legacy zh-CN summary-only byte-
+    // identical behavior; `full` enables the all-narrative-fields-except-
+    // examples contract for both locales (H.11 reviewed-English-only source,
+    // grouped pending artifact, fail-closed gates).
+    translationScope = 'summaries',
+    translationLocales = null,
     translationClient = null,
     translationCreateClient = null,
     translationEnv = undefined,
@@ -649,6 +692,20 @@ async function runRefresh({
     translationHooks = undefined,
     translationModel = undefined,
     translationMissingKey = 'degrade',
+    // English prose polish stage (PR-2): default `off`; proposals/apply runs
+    // only on the isolated staged tree and never writes reviewed `en.json`,
+    // fragments or generated pages.
+    englishPolishMode = 'off',
+    englishPolishClient = null,
+    englishPolishLimits = {},
+    englishPolishSelection = null,
+    englishPolishPaths = null,
+    englishPolishEnv = undefined,
+    englishPolishReplayContent = null,
+    englishPolishReplayPath = null,
+    englishPolishNow = undefined,
+    englishPolishSleep = undefined,
+    englishPolishHooks = undefined,
 } = {}) {
     if (!lockPath) fail('CLOUD_SDK_UPSTREAM_LOCK_PATH_REQUIRED', 'pass lockPath')
     const effectiveMode = mode ?? (apply ? 'apply' : 'report')
@@ -658,28 +715,122 @@ async function runRefresh({
     const stageEnabled = effectiveMode !== 'report'
     const installEnabled = effectiveMode === 'apply'
     const effectiveTranslationMode = effectiveMode === 'report' ? 'report' : (translationMode ?? 'apply')
+    if (!['summaries', 'full'].includes(translationScope)) {
+        fail('CLOUD_SDK_TRANSLATION_SCOPE_INVALID', `translationScope must be summaries or full; got ${JSON.stringify(translationScope).slice(0, 40)}`)
+    }
+    let effectiveTranslationLocales
+    if (translationLocales === null || translationLocales === undefined) {
+        effectiveTranslationLocales = translationScope === 'full' ? ['zh-CN', 'ja-JP'] : ['zh-CN']
+    } else {
+        if (!Array.isArray(translationLocales) || translationLocales.length === 0) {
+            fail('CLOUD_SDK_TRANSLATION_LOCALE', 'translationLocales must be a non-empty array')
+        }
+        for (const locale of translationLocales) {
+            if (!['zh-CN', 'ja-JP'].includes(locale)) {
+                fail('CLOUD_SDK_TRANSLATION_LOCALE', `unsupported translation locale ${JSON.stringify(locale).slice(0, 40)}`)
+            }
+        }
+        if (new Set(translationLocales).size !== translationLocales.length) {
+            fail('CLOUD_SDK_TRANSLATION_LOCALE', 'translationLocales must be unique')
+        }
+        effectiveTranslationLocales = [...translationLocales]
+    }
+    const primaryTranslationLocale = effectiveTranslationLocales.includes('zh-CN') ? 'zh-CN' : effectiveTranslationLocales[0]
+    const pendingArtifactFilename = locale => (
+        effectiveTranslationLocales.length > 1 && locale !== primaryTranslationLocale
+            ? `translation-pending.${locale}.json`
+            : 'translation-pending.json'
+    )
 
-    async function translateMeta(metaDir, runTranslationMode) {
-        const translation = await runCloudSdkSummaryTranslation({
-            metaDir,
-            mode: runTranslationMode,
-            changedKeys: translationChangedKeys,
-            ...(translationClient ? {client: translationClient} : {}),
-            ...(translationCreateClient ? {createClient: translationCreateClient} : {}),
-            ...(translationEnv !== undefined ? {env: translationEnv} : {}),
-            ...(translationLimits ? {limits: translationLimits} : {}),
-            ...(translationCache !== undefined ? {cache: translationCache} : {}),
-            ...(translationProvider !== undefined ? {provider: translationProvider} : {}),
-            ...(translationNow !== undefined ? {now: translationNow} : {}),
-            ...(translationSleep !== undefined ? {sleep: translationSleep} : {}),
-            ...(translationHooks !== undefined ? {hooks: translationHooks} : {}),
-            ...(translationModel !== undefined ? {model: translationModel} : {}),
-            missingKey: translationMissingKey,
+    async function translateMeta(targetMetaDir, runTranslationMode) {
+        const localeRuns = []
+        for (const locale of effectiveTranslationLocales) {
+            const translation = await runCloudSdkTranslation({
+                metaDir: targetMetaDir,
+                locale,
+                translationScope,
+                mode: runTranslationMode,
+                changedKeys: translationChangedKeys,
+                ...(translationClient ? {client: translationClient} : {}),
+                ...(translationCreateClient ? {createClient: translationCreateClient} : {}),
+                ...(translationEnv !== undefined ? {env: translationEnv} : {}),
+                ...(translationLimits ? {limits: translationLimits} : {}),
+                ...(translationCache !== undefined ? {cache: translationCache} : {}),
+                ...(translationProvider !== undefined ? {provider: translationProvider} : {}),
+                ...(translationNow !== undefined ? {now: translationNow} : {}),
+                ...(translationSleep !== undefined ? {sleep: translationSleep} : {}),
+                ...(translationHooks !== undefined ? {hooks: translationHooks} : {}),
+                ...(translationModel !== undefined ? {model: translationModel} : {}),
+                missingKey: translationMissingKey,
+            })
+            const pendingArtifactPath = outDir
+                ? writeTranslationPendingArtifact(translation.pending, outDir, {filename: pendingArtifactFilename(locale)})
+                : null
+            localeRuns.push({locale, translation, pendingArtifactPath})
+        }
+        return {localeRuns}
+    }
+
+    function localeTranslationReports(localeRuns, gateMode) {
+        return localeRuns.map(({locale, translation, pendingArtifactPath}) => {
+            const gate = assertCloudSdkTranslationComplete({pending: translation.pending, mode: gateMode})
+            return {
+                locale,
+                translation,
+                artifactPath: pendingArtifactPath,
+                report: buildTranslationReport({
+                    result: translation.result,
+                    pending: translation.pending,
+                    gate,
+                    gateMode,
+                    artifactPath: pendingArtifactPath,
+                }),
+            }
         })
-        const pendingArtifactPath = outDir
-            ? writeTranslationPendingArtifact(translation.pending, outDir)
-            : null
-        return {translation, pendingArtifactPath}
+    }
+
+    function aggregateTranslationReport(localeReports) {
+        const byLocale = Object.fromEntries(localeReports.map(entry => [entry.locale, entry.report]))
+        const primary = byLocale[primaryTranslationLocale] ?? localeReports[0].report
+        if (localeReports.length === 1) {
+            return {...primary, locale: localeReports[0].locale, scope: primary.scope, locales: byLocale}
+        }
+        const complete = localeReports.every(entry => entry.report.complete)
+        const pending = localeReports.flatMap(entry => entry.report.pending.map(item => ({...item, locale: entry.locale})))
+        const counts = {
+            total: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.total ?? 0), 0),
+            pending: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.pending ?? 0), 0),
+            missing: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.missing ?? 0), 0),
+            changed: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.changed ?? 0), 0),
+            seed: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.seed ?? 0), 0),
+            pendingEnglishReview: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.pendingEnglishReview ?? 0), 0),
+            complete: localeReports.reduce((sum, entry) => sum + (entry.report.counts?.complete ?? 0), 0),
+        }
+        const sections = {}
+        for (const section of ['summaries', 'docstrings', 'paramDescriptions', 'transportParameters']) {
+            const entries = localeReports.map(entry => entry.report.sections?.[section]).filter(Boolean)
+            if (entries.length === 0) continue
+            sections[section] = {
+                total: entries.reduce((sum, item) => sum + item.total, 0),
+                pending: entries.reduce((sum, item) => sum + item.pending, 0),
+                missing: entries.reduce((sum, item) => sum + (item.missing ?? 0), 0),
+                changed: entries.reduce((sum, item) => sum + (item.changed ?? 0), 0),
+                seed: entries.reduce((sum, item) => sum + (item.seed ?? 0), 0),
+                pendingEnglishReview: entries.reduce((sum, item) => sum + (item.pendingEnglishReview ?? 0), 0),
+                complete: entries.reduce((sum, item) => sum + item.complete, 0),
+            }
+        }
+        return {
+            ...primary,
+            locale: primaryTranslationLocale,
+            complete,
+            code: complete ? null : 'CLOUD_SDK_TRANSLATION_PENDING',
+            counts,
+            sections: Object.keys(sections).length > 0 ? sections : null,
+            pendingEnglishReview: counts.pendingEnglishReview,
+            pending,
+            locales: byLocale,
+        }
     }
     // The lock lives one level below meta/ (`meta/upstream/`), so the default
     // meta tree — what the workflow and the runbook's --apply use, neither of
@@ -711,15 +862,9 @@ async function runRefresh({
     if (comparison === 0) {
         let translation = null
         if (effectiveMode === 'report') {
-            const {translation: reportTranslation, pendingArtifactPath} = await translateMeta(committedMeta, 'report')
-            const gate = assertCloudSdkTranslationComplete({pending: reportTranslation.pending, mode: 'report'})
-            translation = buildTranslationReport({
-                result: reportTranslation.result,
-                pending: reportTranslation.pending,
-                gate,
-                gateMode: 'report',
-                artifactPath: pendingArtifactPath,
-            })
+            const {localeRuns} = await translateMeta(committedMeta, 'report')
+            const localeReports = localeTranslationReports(localeRuns, 'report')
+            translation = aggregateTranslationReport(localeReports)
         }
         return writeRefreshReport({
             ...base,
@@ -775,6 +920,7 @@ async function runRefresh({
 
         let narrative = null
         let agent = null
+        let englishPolish = null
         let decisionStore = null
         let parity = null
         let generation = null
@@ -865,24 +1011,51 @@ async function runRefresh({
                     }
                 }
             }
-            // Shared zh-CN summary translation stage (US-08B, D1): runs on the
-            // final staged prose (after the agent applier), writes reviewed/
-            // translated values into the staged overlay and emits the
-            // validated translation-pending.json artifact. Stage/apply fail
-            // closed below when any page summary key is still missing or
-            // changed; report never reaches this branch.
-            const {translation: stageTranslation, pendingArtifactPath} = await translateMeta(stagedMeta, effectiveTranslationMode)
-            const translationGate = assertCloudSdkTranslationComplete({
-                pending: stageTranslation.pending,
-                mode: effectiveMode,
-            })
-            translation = buildTranslationReport({
-                result: stageTranslation.result,
-                pending: stageTranslation.pending,
-                gate: translationGate,
-                gateMode: effectiveMode,
-                artifactPath: pendingArtifactPath,
-            })
+            // Optional English prose polish stage (PR-2, H.10-H.12): runs on
+            // the staged tree after the narrative mirror/describe-triage stage
+            // and before every gate. Apply writes only the non-reviewed
+            // `i18n/en.proposals.json` channel plus staged canonical decision
+            // results; reviewed `en.json`, fragments, examples, titles and
+            // static labels stay untouched and translation/parity/generation
+            // see the same bytes as a run with the stage off. The PR-7 P3b
+            // translation stage below reads only reviewed `en.json`, so the
+            // proposal channel can never become a translation source.
+            if (englishPolishMode !== 'off') {
+                const polishResult = await runEnglishPolishStage({
+                    stagedMeta,
+                    committedMeta,
+                    mode: englishPolishMode,
+                    ...(englishPolishClient !== null && englishPolishClient !== undefined ? {client: englishPolishClient} : {}),
+                    ...(englishPolishLimits && Object.keys(englishPolishLimits).length > 0 ? {limits: englishPolishLimits} : {}),
+                    ...(englishPolishSelection ? {candidateSet: englishPolishSelection} : {}),
+                    ...(englishPolishPaths !== null && englishPolishPaths !== undefined ? {paths: englishPolishPaths} : {}),
+                    ...(englishPolishEnv !== undefined ? {env: englishPolishEnv} : {}),
+                    ...(englishPolishReplayContent !== null && englishPolishReplayContent !== undefined ? {replayContent: englishPolishReplayContent} : {}),
+                    ...(englishPolishReplayPath ? {replayDecisionsPath: englishPolishReplayPath} : {}),
+                    ...(englishPolishNow !== undefined ? {now: englishPolishNow} : {}),
+                    ...(englishPolishSleep !== undefined ? {sleep: englishPolishSleep} : {}),
+                    ...(englishPolishHooks !== undefined ? {hooks: englishPolishHooks} : {}),
+                    artifactDir: outDir ? path.join(outDir, 'english-polish') : null,
+                    generatedAt,
+                })
+                if (polishResult.report) {
+                    englishPolish = {
+                        report: polishResult.report,
+                        decisionStore: polishResult.decisionStore,
+                        proposalOverlayPath: polishResult.proposalOverlayPath,
+                    }
+                }
+            }
+            // Shared translation stage (US-08B legacy summary-only or PR-7
+            // P3b full): runs on the final staged prose (after the agent
+            // applier), writes accepted values into the staged overlays and
+            // emits validated translation-pending.json artifacts. Stage/apply
+            // fail closed below when any locale key is still missing/changed
+            // or a P3b key still lacks reviewed English (pending-english-review);
+            // report never reaches this branch.
+            const {localeRuns: stageLocaleRuns} = await translateMeta(stagedMeta, effectiveTranslationMode)
+            const stageLocaleReports = localeTranslationReports(stageLocaleRuns, effectiveMode)
+            translation = aggregateTranslationReport(stageLocaleReports)
             // The mirrored fragments and the mirrored inventory must agree
             // here, on the staged tree, so an inconsistency fails the refresh
             // itself instead of the workflow's publication-contract step.
@@ -895,10 +1068,12 @@ async function runRefresh({
                 outputRoot: path.join(stage, 'generated'),
                 fragmentRoot: stagedMeta,
                 categoriesPath: path.join(stagedMeta, 'categories.json'),
-                // The staging smoke gate generates both published locales: a
-                // refresh that adds a page or method must have its zh-CN
-                // summary overlay complete in the same change (D1).
-                locales: ['en', 'zh-CN'],
+                // The staging smoke gate generates every enabled translated
+                // locale: legacy summaries covers en+zh-CN (D1); P3b full
+                // covers en+zh-CN+ja-JP same-batch (H.14) and fails closed if
+                // any reviewed English source or translation is incomplete.
+                locales: ['en', ...effectiveTranslationLocales],
+                translationScope,
                 toolingSha: '0'.repeat(40),
                 generatedAt,
             })
@@ -933,15 +1108,9 @@ async function runRefresh({
                     to: previewMeta,
                     docstringChanged: {pages: new Set(diff.services.docstringChanged), methods: new Set(diff.methods.docstringChanged)},
                 })
-                const {translation: reportTranslation, pendingArtifactPath} = await translateMeta(previewMeta, 'report')
-                const gate = assertCloudSdkTranslationComplete({pending: reportTranslation.pending, mode: 'report'})
-                translation = buildTranslationReport({
-                    result: reportTranslation.result,
-                    pending: reportTranslation.pending,
-                    gate,
-                    gateMode: 'report',
-                    artifactPath: pendingArtifactPath,
-                })
+                const {localeRuns: reportLocaleRuns} = await translateMeta(previewMeta, 'report')
+                const reportLocaleReports = localeTranslationReports(reportLocaleRuns, 'report')
+                translation = aggregateTranslationReport(reportLocaleReports)
             } finally {
                 fs.rmSync(previewRoot, {recursive: true, force: true})
             }
@@ -954,6 +1123,7 @@ async function runRefresh({
             diff,
             ...(narrative ? {narrative} : {}),
             ...(agent ? {agent} : {}),
+            ...(englishPolish ? {englishPolish} : {}),
             ...(decisionStore ? {decisionStore: {relativePath: decisionStore.relativePath, appended: decisionStore.appended, total: decisionStore.total}} : {}),
             ...(translation ? {translation} : {}),
             ...(parity ? {parity, generation} : {}),
