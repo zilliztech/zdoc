@@ -291,7 +291,18 @@ proposals are short-term run artifacts only (D3). Control-plane zh-CN
 translation uses the shared translation stage in the same refresh/PR:
 existing reviewed `x-i18n` values are kept, `report` lists pending keys in
 `translation-pending.json`, and `stage`/`apply`/`publish` fail closed while any
-zh-CN key is missing; ja-JP stays independent of the zh-CN gate.
+zh-CN key is missing. PR-9 (H13/H14) makes the locale gates independent and
+closes the residuals: the milvus data plane runs the same shared
+zh-CN/ja-JP stage (the legacy `translateChangeSetLegacy` path is retired),
+ja-JP is produced by the shared stage in the same refresh/PR while a ja
+degrade never blocks a zh landing (`completeJa`/`pendingJaArtifact` report
+it per locale, and the `publish` gate fail-closes both locales), and the
+refresh land step runs `scripts/rest-upstream/titles-proposals.js` so an
+adopted operation without a `titles.json` mapping is proposed
+(deterministically when the upstream `x-i18n.zh-CN.summary` already exists,
+by the shared stage otherwise, including the `x-i18n.zh-CN.summary`
+fragment write-back) and landed in the same atomic refresh commit for human
+review instead of failing late in `build:zh-CN`.
 
 The diff compares the whole pinned upstream tree, so a daily scan re-reports
 every standing difference against the fragments. Two report-only lanes keep that

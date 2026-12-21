@@ -175,10 +175,11 @@ test('rest/lane.yaml splits control-plane paid stages from data-plane determinis
     assert.equal(restStageEnabledForSource(REST_CONTROL_PLANE_SOURCE, stageId), true, stageId)
     assert.equal(restStageConfig(stageId).id, stageId)
   }
-  assert.deepEqual(restSourceAgents(REST_DATA_PLANE_SOURCE), [])
-  for (const stageId of ['decide-batches', 'branch-plan', 'describe-additions', 'describe-backfill', 'translate-additions']) {
+  assert.deepEqual(restSourceAgents(REST_DATA_PLANE_SOURCE), ['translate-additions'], 'PR-9 (H13): the data plane runs the shared zh/ja translation stage in the same refresh/PR')
+  for (const stageId of ['decide-batches', 'branch-plan', 'describe-additions', 'describe-backfill']) {
     assert.equal(restStageEnabledForSource(REST_DATA_PLANE_SOURCE, stageId), false, stageId)
   }
+  assert.equal(restStageEnabledForSource(REST_DATA_PLANE_SOURCE, 'translate-additions'), true, 'translate-additions')
   assert.throws(
     () => assertRestStageEnabledForSource(REST_DATA_PLANE_SOURCE, 'decide-batches'),
     /REST_UPSTREAM_STAGE_SOURCE_DISABLED/,
