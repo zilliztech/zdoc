@@ -233,7 +233,8 @@ jobs:
       # The only write step. It adds exactly the two proposed files and nothing else: no
       # manual.yaml registration (layer 2's new_page flow needs a human for that), no content,
       # no lock rewrite of an authored group. An open discovery PR for the group suppresses a
-      # second one; the next round re-proposes after it merges or closes.
+      # second one; after the PR merges or closes, the shared rearm helper replaces any stale
+      # deterministic branch before the next proposal is pushed.
       - name: Deliver the config proposal as a draft PR
         if: inputs.open_pr != 'false' && steps.discover.outputs.proposed_config == 'true'
         env:
@@ -268,6 +269,14 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "$branch"
           git commit -m "chore(shared-docs): propose cloud-source surface for $GROUP"
+          # Shared delivery/rearm: a deterministic branch left behind by a closed
+          # PR is deleted before the fresh push; an open PR's branch is never
+          # deleted (the single-flight check above blocks it first).
+          node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
+            --repository "$GITHUB_REPOSITORY" \
+            --branch "$branch" \
+            --mode delete-stale-when-no-open-pr \
+            --token-env GITHUB_TOKEN
           git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$branch"
           {
             echo '## Proposed cloud-source surface'
