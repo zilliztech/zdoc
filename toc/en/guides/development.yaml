@@ -170,6 +170,7 @@ pages:
       - k-means-clustering
       - anomaly-detection
       - { page: data-backfill, label: 'Data Backfill ' }
+      - { page: knn-search, channel: next }
       - manage-batch-jobs
   - group: Function
     pages:
