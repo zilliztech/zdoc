@@ -1064,6 +1064,15 @@ module.exports = [
           },
           {
             "type": "doc",
+            "id": "tutorials/development/batch-jobs/knn-search",
+            "label": "KNN Search",
+            "key": "doc:tutorials/development/batch-jobs/knn-search",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
             "id": "tutorials/development/batch-jobs/manage-batch-jobs",
             "label": "Manage Batch Jobs",
             "key": "doc:tutorials/development/batch-jobs/manage-batch-jobs"

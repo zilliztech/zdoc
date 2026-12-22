@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "schema-best-practices",
-  "master_sha": "0bce9646863f3287197b089713cc1ccd6d8bdf47",
-  "dev_commit": "eafbfa5de2d1bf0619b2d2002fdff9601130f2bd",
+  "master_sha": "da06f6a94584e101973018bcea674f4af783ea20",
+  "dev_commit": "76fb8d8abf0fcb64df330a25b2f79840cfb0d9fc",
   "channel": null,
   "source_sha256": "e0681fa08ddd751e2cbb78a2c24d315b18bdacdabf973a8b6aa749dc8122b634",
   "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "sha256": "883bdd02edd83a9dd09719b97fed0652a4e9b7df0570ce2665309d96a63cfba8",
+      "sha256": "c8cbfa8198fab475620c52a8e08a2778c47fcbc18c21a9f84ecddc10a991a463",
       "channels": {
         "current_sha256": "941a33eac108a395adc99389c56d9f75d4e01189de68af132ba421dde6982b22",
         "next_sha256": "941a33eac108a395adc99389c56d9f75d4e01189de68af132ba421dde6982b22"
@@ -19,7 +19,7 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "sha256": "ecf0f2bfc503db372109ef10a778fe23edb2d19211f703b0dd5567b127def6dc",
+      "sha256": "498d8cd28b827e41df3d7a4639713f7a1f0fcc2464d2a0e339f43a12f71c306e",
       "channels": {
         "current_sha256": "88fc0b07083bc7408cd4560cc6e671fec491029655dc03b867390ff8c91e7ab1",
         "next_sha256": "88fc0b07083bc7408cd4560cc6e671fec491029655dc03b867390ff8c91e7ab1"

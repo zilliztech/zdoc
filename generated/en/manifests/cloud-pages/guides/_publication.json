@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "0bce9646863f3287197b089713cc1ccd6d8bdf47",
-  "dev_baseline_commit": "eafbfa5de2d1bf0619b2d2002fdff9601130f2bd",
+  "master_commit": "da06f6a94584e101973018bcea674f4af783ea20",
+  "dev_baseline_commit": "76fb8d8abf0fcb64df330a25b2f79840cfb0d9fc",
   "cache_eligible": true,
   "pages": [
     {
@@ -479,10 +479,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md",
-          "sha256": "b5c401c268db135ab863d9b26c762d191e095bcc6fc2c9a92b1f275011bb9a13"
+          "sha256": "9c8950e7304f68df9581ab790492e2aaa579ea7ca52ae2c2e87d794e300e2987"
         }
       ],
-      "inputs_sha256": "818080c9d11d78117a4a3cf8aaeaa9ab97154d34e811b7adbd1ae93848c15006"
+      "inputs_sha256": "21a3abb32ef0afa7737d3897d593d0a013424e85f724533d5a33cba37dc90c79"
     },
     {
       "page_url": "tutorials/development/batch-jobs/data-backfill",
@@ -513,6 +513,20 @@
       "inputs_sha256": "9b2ea1d85b412a4c1899978e0690fd7dafa98059a0431826e875cc0e7dd6a136"
     },
     {
+      "page_url": "tutorials/development/batch-jobs/knn-search",
+      "page": "knn-search",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/knn-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/development/batch-jobs/knn-search.md",
+          "sha256": "0b0c1a089534b38fbf166296d9f613f04558636c273a7c2f6157f691b7ea2c01"
+        }
+      ],
+      "inputs_sha256": "cff4f3deb18b84713a3812f442336c1d08d6d35b0940221d59f1bc19a1048960"
+    },
+    {
       "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
       "page": "manage-batch-jobs",
       "status": "published",
@@ -521,10 +535,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
-          "sha256": "350a12bc63daf8520b41927f2fd2181d22b7871b00f8af3cd159e6fa380c3f48"
+          "sha256": "9a2689310df1f1e338daa448a27fa8876813270ef14ba6cb1f9576cb46b974e9"
         }
       ],
-      "inputs_sha256": "7f54e605ef558a8baada5e6b989b6366f51bb26886b0726081807a28f852d35c"
+      "inputs_sha256": "63104db8c9cdea9f551bb9c7d9933bb65447724abf3953c36eea0051774ca46b"
     },
     {
       "page_url": "tutorials/development/batch-jobs/primary-key-dedup",
@@ -639,15 +653,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/development/collection/truncate-collection.md",
-          "sha256": "e15b66ef3ee4f5ca8768a3b0f281e699881464c55214b228d9326ef72fc1c2a7"
+          "sha256": "4d44a7ef559384db88f30b2fd5156d780ef58eaf295ce2f082d4dcd8b5bb23c8"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/development/collection/truncate-collection.md",
-          "sha256": "8f22d259142e0806ffd67cced75cd3c28ea78533b93e3d962d425f4d6d4fa1cf"
+          "sha256": "2bb77ccb0da0792c64ca5db1b54080bc71bffcf45371030399a5b6f87efc04ea"
         }
       ],
-      "inputs_sha256": "eefd1d6c457a0c1c8456f35be773d9f9ffea4d6cabac5e6ef05a7f1cee5c1529"
+      "inputs_sha256": "cb5cff3ac56e3df8d4e368a8bfc0d9803a306651c9d183823ebfd098fe197ef6"
     },
     {
       "page_url": "tutorials/development/collection/use-large-topk",
@@ -1052,15 +1066,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-          "sha256": "883bdd02edd83a9dd09719b97fed0652a4e9b7df0570ce2665309d96a63cfba8"
+          "sha256": "c8cbfa8198fab475620c52a8e08a2778c47fcbc18c21a9f84ecddc10a991a463"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-          "sha256": "ecf0f2bfc503db372109ef10a778fe23edb2d19211f703b0dd5567b127def6dc"
+          "sha256": "498d8cd28b827e41df3d7a4639713f7a1f0fcc2464d2a0e339f43a12f71c306e"
         }
       ],
-      "inputs_sha256": "82a5b591f2bf5ee44419ca2c5b1a2725920ec1571a33b0128439f535d5fbf354"
+      "inputs_sha256": "03a313ff932460a60046c91324f1f4ade7b697a073624879da9e9357186004ca"
     },
     {
       "page_url": "tutorials/development/search-and-query/dql-sessions-external-collection",

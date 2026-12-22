@@ -1348,6 +1348,40 @@
       ]
     },
     {
+      "page_url": "tutorials/development/batch-jobs/knn-search",
+      "page": "knn-search",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "KNN Search": "knn-search",
+        "knn-search": "knn-search",
+        "Overview": "overview",
+        "overview": "overview",
+        "Choose a search base": "choose-a-search-base",
+        "choose-a-search-base": "choose-a-search-base",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Submit a KNN search job": "submit-a-knn-search-job",
+        "submit-a-knn-search-job": "submit-a-knn-search-job",
+        "Monitor the job": "monitor-the-job",
+        "monitor-the-job": "monitor-the-job",
+        "Result files": "result-files",
+        "result-files": "result-files",
+        "Behavior and semantics": "behavior-and-semantics",
+        "behavior-and-semantics": "behavior-and-semantics",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "toc8c264e58d9c13c575c4abf70",
+      "record": "generated/en/manifests/cloud-pages/guides/knn-search.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/development/batch-jobs/knn-search"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/development/batch-jobs/manage-batch-jobs",
       "page": "manage-batch-jobs",
       "feishu_doc_token": "LYncwOT8Mi9Lfqk9asdcNPvFnWe",

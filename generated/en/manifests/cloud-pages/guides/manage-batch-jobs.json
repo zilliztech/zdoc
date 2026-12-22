@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "manage-batch-jobs",
-  "master_sha": "0bce9646863f3287197b089713cc1ccd6d8bdf47",
-  "dev_commit": "eafbfa5de2d1bf0619b2d2002fdff9601130f2bd",
+  "master_sha": "da06f6a94584e101973018bcea674f4af783ea20",
+  "dev_commit": "76fb8d8abf0fcb64df330a25b2f79840cfb0d9fc",
   "channel": null,
   "source_sha256": "d3a7704788170385a3ce1e28f95cf01a4633049ca3cef5e6b5a8fa53f4f414c1",
   "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md",
-      "sha256": "350a12bc63daf8520b41927f2fd2181d22b7871b00f8af3cd159e6fa380c3f48",
+      "sha256": "9a2689310df1f1e338daa448a27fa8876813270ef14ba6cb1f9576cb46b974e9",
       "channels": {
         "current_sha256": "bb815ade0576f4bcd98dcb279534d9c2475331d218dcfa9e8acfb447988e5708",
         "next_sha256": "bb815ade0576f4bcd98dcb279534d9c2475331d218dcfa9e8acfb447988e5708"
