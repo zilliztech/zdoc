@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud のテキストマッチを使用すると、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすためのフィルタリング検索に使用され、スカラーフィルタリングを組み合わせてクエリ結果を絞り込むことで、スカラー条件を満たすベクトル内での類似検索を可能にします。 | Cloud"
+description: "Zilliz Cloud のテキストマッチを使用すると、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすフィルター検索に使用され、スカラーフィルタリングを組み合わせてクエリ結果を絞り込むことができます。これにより、スカラー条件を満たすベクトル内で類似度検索を実行できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-text-match
@@ -22,11 +22,11 @@ import TabItem from '@theme/TabItem';
 
 # テキストマッチ
 
-Zilliz Cloud のテキストマッチを使用すると、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすためのフィルタリング検索に使用され、スカラーフィルタリングを組み合わせてクエリ結果を絞り込むことで、スカラー条件を満たすベクトル内での類似検索を可能にします。
+Zilliz Cloud のテキストマッチを使用すると、特定の用語に基づいてドキュメントを正確に取得できます。この機能は主に、特定の条件を満たすフィルター検索に使用され、スカラーフィルタリングを組み合わせてクエリ結果を絞り込むことができます。これにより、スカラー条件を満たすベクトル内で類似度検索を実行できます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-`TEXT_MATCH` は分析済みの用語との完全一致を検出します。一方、`TEXT_MATCH_FUZZY` はクエリトークンとインデックス付きトークン間の小さな編集距離を許容できます。どちらもブールフィルタリング操作であり、一致したドキュメントの関連性はスコアリングしません。クエリ用語の意味や重要度に基づいて最も関連性の高いドキュメントを取得する場合は、[全文検索](./full-text-search) の使用をお勧めします。
+`TEXT_MATCH` は分析済みの用語に完全一致するものを検索し、`TEXT_MATCH_FUZZY` はクエリトークンとインデックス付きトークンの間に小さな編集距離を許容できます。どちらもブール型のフィルタリング操作であり、一致したドキュメントの関連度はスコアリングしません。クエリ用語の意味と重要度に基づいて最も関連性の高いドキュメントを取得する場合は、[全文検索](./full-text-search) を使用することを推奨します。
 
 </Admonition>
 
@@ -34,23 +34,23 @@ Zilliz Cloud では、プログラムまたは Web コンソールからテキ�
 
 ## 概要\{#overview}
 
-Zilliz Cloud は [Tantivy](https://github.com/quickwit-oss/tantivy) を統合し、基盤となる転置インデックスと用語ベースのテキスト検索を実現しています。Zilliz Cloud は、各テキストエントリを次の手順でインデックス化します。
+Zilliz Cloud は [Tantivy](https://github.com/quickwit-oss/tantivy) を統合し、基盤となる転置インデックスと用語ベースのテキスト検索を支えています。Zilliz Cloud は、各テキストエントリを次の手順でインデックス化します。
 
-1. [アナライザー](./analyzer-overview): アナライザーは、入力テキストを個々の単語（トークン）に分割し、必要に応じてフィルターを適用することで処理します。これにより、Zilliz Cloud はこれらのトークンに基づいてインデックスを構築できます。
+1. [アナライザー](./analyzer-overview)：アナライザーは入力テキストを個々の単語（トークン）にトークン化し、必要に応じてフィルターを適用します。これにより、Zilliz Cloud はこれらのトークンに基づいてインデックスを構築できます。
 
-1. [インデックス作成](./autoindex-explained): テキスト分析後、Zilliz Cloud は、各一意のトークンをそれを含むドキュメントにマッピングする転置インデックスを作成します。
+1. [インデックス作成](./autoindex-explained)：テキスト分析の後、Zilliz Cloud は一意の各トークンを、そのトークンを含むドキュメントに対応付ける転置インデックスを作成します。
 
-ユーザーがテキストマッチを実行すると、転置インデックスを使用して、用語を含むすべてのドキュメントをすばやく取得します。これは、各ドキュメントを個別にスキャンするよりもはるかに高速です。
+ユーザーがテキストマッチを実行すると、転置インデックスを使用して、指定した用語を含むすべてのドキュメントを迅速に取得できます。これは、各ドキュメントを個別にスキャンするよりもはるかに高速です。
 
 ![キーワードマッチ](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/1f891c1bec47fc67600a361565522dd4aa2760237184c6911cbcf82cf6b8355d.png)
 
 ## テキストマッチを有効にする\{#enable-text-match}
 
-テキストマッチは、Zilliz Cloud の文字列データ型に相当する [`VARCHAR`](https://docs.zilliz.com/docs/use-string-field) フィールド型で動作します。テキストマッチを有効にするには、コレクションスキーマを定義するときに `enable_analyzer` と `enable_match` の両方を `True` に設定したうえで、必要に応じてテキスト分析用の[アナライザー](https://docs.zilliz.com/docs/analyzer-overview)を構成します。
+テキストマッチは [`VARCHAR`](https://docs.zilliz.com/docs/use-string-field) フィールドタイプで動作します。これは基本的に Zilliz Cloud の文字列データ型です。テキストマッチを有効にするには、コレクションスキーマを定義するときに、`enable_analyzer` と `enable_match` の両方を `True` に設定し、必要に応じてテキスト分析用の [アナライザー](https://docs.zilliz.com/docs/analyzer-overview) を構成します。
 
 ### `enable_analyzer` と `enable_match` を設定する\{#set-enableanalyzer-and-enablematch}
 
-特定の `VARCHAR` フィールドでテキストマッチを有効にするには、フィールドスキーマを定義する際に `enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。これにより、Zilliz Cloud はテキストをトークン化し、指定したフィールドの転置インデックスを作成するため、高速で効率的なテキストマッチが可能になります。
+特定の `VARCHAR` フィールドでテキストマッチを有効にするには、フィールドスキーマを定義するときに、`enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。これにより、Zilliz Cloud はテキストをトークン化し、指定したフィールドの転置インデックスを作成するため、高速で効率的なテキストマッチを実行できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -283,13 +283,13 @@ zilliz collection create --collection-name my_collection --schema '{
 
 </Tabs>
 
-### オプション: アナライザーを構成する\{#optional-configure-an-analyzer}
+### オプション：アナライザーを構成する\{#optional-configure-an-analyzer}
 
-キーワードマッチングのパフォーマンスと精度は、選択したアナライザーによって異なります。アナライザーは言語やテキスト構造に合わせてそれぞれ設計されているため、適切なものを選択することが、特定のユースケースにおける検索結果に大きく影響します。
+キーワードマッチングのパフォーマンスと精度は、選択したアナライザーによって決まります。アナライザーは言語やテキスト構造ごとに異なるため、適切なアナライザーを選択することで、特定のユースケースにおける検索結果に大きく影響します。
 
-デフォルトでは、Zilliz Cloud は `standard` アナライザーを使用します。このアナライザーは、空白と句読点に基づいてテキストをトークン化し、40 文字を超えるトークンを削除し、テキストを小文字に変換します。このデフォルト設定を適用するために追加のパラメーターは必要ありません。詳細については、[Standard](./standard-analyzer) を参照してください。
+デフォルトでは、Zilliz Cloud は `standard` アナライザーを使用します。このアナライザーは、空白と句読点に基づいてテキストをトークン化し、40 文字より長いトークンを削除して、テキストを小文字に変換します。このデフォルト設定を適用するために追加のパラメーターは必要ありません。詳細については、[Standard](./standard-analyzer) を参照してください。
 
-別のアナライザーが必要な場合は、`analyzer_params` パラメーターを使用して構成できます。たとえば、英語テキストを処理するために `english` アナライザーを適用するには、次のようにします。
+別のアナライザーが必要な場合は、`analyzer_params` パラメーターを使用して構成できます。たとえば、英語のテキストを処理するために `english` アナライザーを適用するには、次のようにします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -497,7 +497,7 @@ zilliz collection create --collection-name my_collection --schema '{
 
 </Tabs>
 
-Zilliz Cloud では、さまざまな言語やシナリオに適したその他のアナライザーも提供しています。詳細については、[Analyzer Overview](./analyzer-overview) を参照してください。
+Zilliz Cloud では、さまざまな言語やシナリオに適したその他のアナライザーも提供しています。詳細については、[アナライザーの概要](./analyzer-overview) を参照してください。
 
 ## テキストマッチを使用する\{#use-text-match}
 
@@ -505,7 +505,7 @@ Zilliz Cloud では、さまざまな言語やシナリオに適したその他�
 
 ### TEXT_MATCH 式の構文\{#textmatch-expression-syntax}
 
-`TEXT_MATCH` 式は、検索対象のフィールドと用語を指定するために使用します。その構文は次のとおりです。
+`TEXT_MATCH` 式は、検索対象のフィールドと用語を指定するために使用します。構文は以下の通りです。
 
 ```python
 TEXT_MATCH(field_name, text)
@@ -519,9 +519,9 @@ std::string filter = "TEXT_MATCH(field_name, text)";
 export filter="\"TEXT_MATCH(field_name, text)\""
 ```
 
-- `field_name`: 検索対象の、マッチングが有効な `VARCHAR` または `TEXT` フィールドの名前。
+- `field_name`：検索対象とする、マッチングが有効な `VARCHAR` または `TEXT` フィールドの名前です。
 
-- `text`: 検索する用語。複数の用語は、言語と構成したアナライザーに応じて、スペースまたはその他の適切な区切り文字で区切ることができます。
+- `text`：検索対象の用語です。言語と構成済みのアナライザーに応じて、複数の用語を空白やその他の適切な区切り文字で区切ることができます。
 
 デフォルトでは、`TEXT_MATCH` は **OR** マッチングロジックを使用します。つまり、指定した用語のいずれかを含むドキュメントを返します。たとえば、`text` フィールドに `machine` または `deep` という用語を含むドキュメントを検索するには、次の式を使用します。
 
@@ -744,11 +744,11 @@ zilliz collection query --collection-name my_collection --filter "not TEXT_MATCH
 
 </Tabs>
 
-### TEXT_MATCH_FUZZY 式の構文 | PUBLIC\{#textmatchfuzzy-expression-syntax}
+### TEXT_MATCH_FUZZY 式の構文\{#textmatchfuzzy-expression-syntax}
 
-`TEXT_MATCH_FUZZY` を使用すると、クエリトークンとインデックス付きトークン間のスペル差異を許容できます。Zilliz Cloud はフィールドのアナライザーでクエリテキストを分析し、得られた各トークンにファジーマッチングを適用します。クエリで複数のトークンが生成された場合、いずれかのトークンが設定された編集距離を満たすと、式はエンティティに一致します。
+`TEXT_MATCH_FUZZY` を使用すると、クエリトークンとインデックス付きトークンの間のスペルの違いを許容できます。Zilliz Cloud は、フィールドのアナライザーでクエリテキストを分析し、生成された各トークンにファジーマッチングを適用します。クエリから複数のトークンが生成される場合、いずれかのトークンが設定された編集距離の条件を満たすと、式はエンティティと一致します。
 
-構文は次のとおりです。
+構文は以下の通りです。
 
 ```python
 TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)
@@ -762,13 +762,13 @@ std::string filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)"
 export filter="\"TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\""
 ```
 
-- `field_name`: 検索対象の、マッチングが有効な `VARCHAR` または `TEXT` フィールドの名前。
+- `field_name`：検索対象とする、マッチングが有効な `VARCHAR` または `TEXT` フィールドの名前です。
 
-- `text`: 分析してインデックス付きトークンと照合するクエリテキスト。
+- `text`：分析し、インデックス付きトークンと照合するクエリテキストです。
 
-- `max_edit_distance`: 各クエリトークンに許可される最大編集距離。オプション名は厳密に `max_edit_distance` である必要があり、その値は `0`、`1`、または `2` である必要があります。値 `0` は完全なトークンマッチングを実行し、`TEXT_MATCH` と同等です。
+- `max_edit_distance`：各クエリトークンに許容される最大編集距離です。オプション名は `max_edit_distance` と正確に一致する必要があり、値は `0`、`1`、または `2` である必要があります。値 `0` は完全なトークンマッチングを実行し、`TEXT_MATCH` と同等です。
 
-たとえば、次の式は `machne` から 1 回の編集距離以内にあるトークン（`machine` を含む）に一致します。
+たとえば、次の式は、`machine` を含む、`machne` との編集距離が 1 以内のトークンに一致します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -841,17 +841,17 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH_FUZ
 
 </Tabs>
 
-`TEXT_MATCH_FUZZY` はフィルター式の構文の一部であるため、クライアント SDK に専用のファジーマッチメソッドは必要ありません。検索操作またはクエリ操作で `TEXT_MATCH` に使用する同じ `filter` パラメーターに式を渡します。
+`TEXT_MATCH_FUZZY` はフィルター式の構文の一部であるため、クライアント SDK に専用のファジーマッチメソッドは必要ありません。検索操作またはクエリ操作では、`TEXT_MATCH` で使用する同じ `filter` パラメーターを介して式を渡します。
 
-### テキストマッチを使用して検索する\{#search-with-text-match}
+### テキストマッチを使用した検索\{#search-with-text-match}
 
-テキストマッチは、ベクトル類似検索と組み合わせて検索範囲を絞り込み、検索パフォーマンスを向上させるために使用できます。ベクトル類似検索の前にテキストマッチでコレクションをフィルタリングすると、検索する必要があるドキュメントの数を減らすことができ、クエリ時間を短縮できます。
+テキストマッチは、ベクトル類似度検索と組み合わせて、検索範囲を絞り込み、検索パフォーマンスを向上させることができます。ベクトル類似度検索の前にテキストマッチを使用してコレクションをフィルタリングすると、検索が必要なドキュメントの数を減らすことができ、クエリ時間を短縮できます。
 
-この例では、`filter` 式によって検索結果を、指定した用語 `keyword1` または `keyword2` に一致するドキュメントのみに絞り込みます。その後、このフィルタリングされたドキュメントのサブセットに対してベクトル類似検索を実行します。
+この例では、`filter` 式を使用して、指定した用語 `keyword1` または `keyword2` に一致するドキュメントのみが検索結果に含まれるようにフィルタリングします。その後、このフィルタリングされたドキュメントのサブセットに対してベクトル類似度検索が実行されます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-テキストハイライターを構成すると、検索結果内の一致した用語をハイライトできます。詳細については、[テキストハイライター](./text-highlighter) を参照してください。
+テキストハイライターを構成すると、検索結果で一致した用語を強調表示できます。詳細については、[テキストハイライター](./text-highlighter) を参照してください。
 
 </Admonition>
 
@@ -1047,9 +1047,9 @@ zilliz collection search --collection-name my_collection --vector-field embeddin
 
 </Tabs>
 
-### テキストマッチを使用してクエリする\{#query-with-text-match}
+### テキストマッチを使用したクエリ\{#query-with-text-match}
 
-テキストマッチは、クエリ操作でのスカラーフィルタリングにも使用できます。`query()` メソッドの `expr` パラメーターに `TEXT_MATCH` 式を指定すると、指定した用語に一致するドキュメントを取得できます。
+テキストマッチは、クエリ操作でスカラーフィルタリングにも使用できます。`query()` メソッドの `expr` パラメーターに `TEXT_MATCH` 式を指定すると、指定した用語に一致するドキュメントを取得できます。
 
 次の例では、`text` フィールドに `keyword1` と `keyword2` の両方の用語を含むドキュメントを取得します。
 
@@ -1199,14 +1199,14 @@ curl --request POST \
 
 ## 考慮事項\{#considerations}
 
-- フィールドの用語マッチングを有効にすると、転置インデックスが作成され、ストレージリソースを消費します。この機能を有効にするかどうかを決定する際は、テキストサイズ、一意のトークン数、使用するアナライザーによってストレージへの影響が異なるため、ストレージへの影響を考慮してください。
+- フィールドで用語マッチングを有効にすると転置インデックスが作成され、ストレージリソースを消費します。この機能を有効にするかどうかを判断する際は、テキストサイズ、一意のトークン数、使用するアナライザーによって影響が異なるため、ストレージへの影響を考慮してください。
 
-- スキーマでアナライザーを定義すると、その設定はそのコレクションに対して永続的になります。別のアナライザーの方がニーズに適していると判断した場合は、既存のコレクションを削除し、目的のアナライザー構成で新しいコレクションを作成することを検討してください。
+- スキーマでアナライザーを定義すると、その設定はそのコレクションで永続的になります。別のアナライザーの方がニーズに合っていると判断した場合は、既存のコレクションを削除し、目的のアナライザー構成で新しいコレクションを作成することを検討してください。
 
-- `filter` 式のエスケープルール:
+- `filter` 式のエスケープルール：
 
-    - 式内の二重引用符または一重引用符で囲まれた文字は、文字列定数として解釈されます。文字列定数にエスケープ文字が含まれる場合、エスケープ文字はエスケープシーケンスで表す必要があります。たとえば、`\` を表すには `\\`、タブ `\t` を表すには `\\t`、改行を表すには `\\n` を使用します。
+    - 式内で二重引用符または単一引用符で囲まれた文字は、文字列定数として解釈されます。文字列定数にエスケープ文字が含まれる場合、そのエスケープ文字はエスケープシーケンスで表す必要があります。たとえば、`\` を表すには `\\` を使用し、タブ `\t` を表すには `\\t` を使用し、改行を表すには `\\n` を使用します。
 
-    - 文字列定数が一重引用符で囲まれている場合、定数内の一重引用符は `\\'` と表し、二重引用符は `"` または `\\"` のいずれかで表すことができます。例: `'It\\'s milvus'`。
+    - 文字列定数が単一引用符で囲まれている場合、定数内の単一引用符は `\\'` と表す必要があります。一方、二重引用符は `"` または `\\"` のいずれかで表すことができます。例：`'It\\'s milvus'`。
 
-    - 文字列定数が二重引用符で囲まれている場合、定数内の二重引用符は `\\"` と表し、一重引用符は `'` または `\\'` のいずれかで表すことができます。例: `"He said \\"Hi\\""`。
+    - 文字列定数が二重引用符で囲まれている場合、定数内の二重引用符は `\\"` と表す必要があります。一方、単一引用符は `'` または `\\'` のいずれかで表すことができます。例：`"He said \\"Hi\\""`。

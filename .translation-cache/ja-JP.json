@@ -1116,9 +1116,9 @@
       "translatedAt": "2026-12-16T08:57:19.238Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/restore-from-backup-files.md": {
-      "sourceHash": "fa61c94e44f37abbbfb903726807ef1f35163c3d07681e7f7b65419b5aece0ab",
+      "sourceHash": "13c62e1fa6536939ffb92eb1884847d0277d9db6e349e0492f13d8567255e5ca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/backup-and-restore/restore-from-backup-files.md",
-      "translatedAt": "2026-12-19T13:45:27.291Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/byoc/tutorials/management/backup-and-restore/schedule-automatic-backups.md": {
       "sourceHash": "59b251b71acf2ca1bccb043f144429136031865b480ff200f63ed3980d2e23dc",
@@ -1206,14 +1206,14 @@
       "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "b7a168ba55f1aecdd07e3ff66835c61075e495c43802c97153b87992636c1589",
+      "sourceHash": "9c3e7bc325bbb98d59012e659afe3d586fb862ea9d27501505ca282e654759e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-16T08:58:46.542Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "acaee4ac46e5a7b7261a0cbb0934958af2565efacffb6736f314ff6935a80679",
+      "sourceHash": "a34774bb3afcd904b8ba2726b6849cc6ec6b55f4ce9f54d12dd126940903ec9d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-19T13:45:27.291Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "64b4c06a8592baf5a59f1413b323474b4056d8fcca8aa19e0687387747e18a2f",
@@ -1256,14 +1256,14 @@
       "translatedAt": "2026-12-16T09:00:04.379Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md": {
-      "sourceHash": "0c9b9bfc7161d3fd9ed624defc94b1809166459a128512c13b7971c0c4b2cb7e",
+      "sourceHash": "62b4e5e1282a41486e207f4e8beb51a119216fd82b6bd1179f6252485176921c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "translatedAt": "2026-12-16T09:00:04.379Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "945b478d700b9f536ade72f25f011e367a2bdb6ceb959a79a264640023131647",
+      "sourceHash": "5b8b64f42ccb103dd0266f4a04bc61683d08cc63c6c8e11c039f64e48da94a32",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-19T13:45:27.291Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "56a836848e36b05212642722ec7f6560c43d2bd89d1a90ba7d3b5f92462faa25",
@@ -2411,9 +2411,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/search-and-query/search-aggregation.md": {
-      "sourceHash": "45fe5ea4725bacbc2f66c18351010ac02cdd01633c5a382a21554c7adff02ddb",
+      "sourceHash": "ed8e5ff7b3e82be7d5d947bbf3d6ffc6034b5dac167b565141744e7f98142872",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/search-aggregation.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/search-metrics-explained.md": {
       "sourceHash": "b03e43c4558bf86e1da74c2a7e2eb06ce9520894f7cf228c760e4aaf1c5e5ed8",
@@ -2421,9 +2421,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "376050f9aefd91e5f5d9cb8c17d94102c771264e0d6949739d177f1ff2f96d20",
+      "sourceHash": "0a2380f8d318d1647ee656e291b7aae5aa32b98b10871a7d9bf0d9c4cd930721",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-11T14:58:53.225Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "7c12104dc28fc5ecd32b04c3606ca9d631d8f831e1c111f6c1e6ba6574349870",
@@ -2431,24 +2431,24 @@
       "translatedAt": "2026-12-21T11:33:47.650Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array.md": {
-      "sourceHash": "d60dcd332b22d2542c0e36d3bf4040ebf9c3e9a4878e2abb2d378e4ef28654bf",
+      "sourceHash": "4f7481092a989c750795f8c769170d84e7dc400dc41bce3a1b43a1cf82aa7b01",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/struct-array-search/grouping-search-with-struct-array.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array.md": {
-      "sourceHash": "3428892b4b310ea2be85412828933ff200588a165c775bbde6e7f4b1f7a1ac40",
+      "sourceHash": "f8ee056f68e7dd005fa0ce6f4ee56d61c3b7a39e4206ab30365ef9248ad85e27",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/struct-array-search/hybrid-search-with-struct-array.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/range-search-with-struct-arrays.md": {
-      "sourceHash": "f9ca1c41bbf5cc935d5c09d58aa77234a9720704112089cb8cd2bafc08aefed4",
+      "sourceHash": "9aebf04f21916a077dbec0ed7c29649910a6005e857e4ed7b73527af54a0f8de",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/struct-array-search/range-search-with-struct-arrays.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/search-with-struct-array.md": {
-      "sourceHash": "c180ab051f7c1c7d452e6aa1173e355f6c316a63be76acddd2c7b34a64c426fa",
+      "sourceHash": "3e5c438a60ffce765403b831e76ef760b88d25878e8d439ae72d20e6d66a45d6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/struct-array-search/search-with-struct-array.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/tutorial-colbert-colpali.md": {
       "sourceHash": "a0e04d84d007e81ccc7631b19adcc30bea196021012607a04e5c764204dd0ec1",
@@ -2461,9 +2461,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/text-match.md": {
-      "sourceHash": "08afadd00abf8f074a1e3d12e0a7d75b4e199a46308d2949b087f9e441483e4b",
+      "sourceHash": "408f07e51725ad8d6c4197bf9982bba4384f1979c9dda6de80f45720b972ff74",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/text-match.md",
-      "translatedAt": "2026-12-11T14:58:53.225Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/search-and-query/tune-recall-rate.md": {
       "sourceHash": "ee05f7b69fc7466400038278a7979fbb8686cbe9cab7d9dc09a71256479ef292",
@@ -2486,19 +2486,19 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md": {
-      "sourceHash": "312e6eb6f7ef9dec12cd5eac1e98e9dcdc4a44f3a2b720a121a02c20a4265313",
+      "sourceHash": "02ea7ec964a42ffdbd06e8aae775df22c2bc669fdd7cc6069a4166f286cdcaca",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/manage-snapshots-console.md",
-      "translatedAt": "2026-12-19T13:45:27.291Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots.md": {
-      "sourceHash": "5b06de052b97ea8aac52f1d764b0561ef607ff7cd61c945d87aa602325b6c4ce",
+      "sourceHash": "1af703ea19a9cd25b35c44c079449992b7c6a02e558685f2f85beddf334fbb41",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/manage-snapshots.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/snapshots/snapshots.md": {
-      "sourceHash": "1a9a001572a52c60d7d1fb138af6bd23c4b25c82765eb1a85e2c1748a7e2d7a4",
+      "sourceHash": "ba140ae2de45be7ace56d2eec9039344e32f06fa4c9202019e68e9e5165ea9d9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/snapshots.md",
-      "translatedAt": "2026-12-19T13:45:27.291Z"
+      "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
       "sourceHash": "fac62eb92e67a362ecdf604de0692a9c1bb50ae8db560e93969063e7a92c9375",

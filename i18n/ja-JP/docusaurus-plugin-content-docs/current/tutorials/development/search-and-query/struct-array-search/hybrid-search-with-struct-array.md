@@ -1,12 +1,12 @@
 ---
 title: "StructArray を使用したハイブリッド検索 | Cloud"
 slug: /hybrid-search-with-struct-array
-beta: PUBLIC
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "このページでは、StructArray のベクトル検索と他のベクトル検索を 1 つのハイブリッド検索リクエストで組み合わせる方法について説明します。StructArray のハイブリッド検索では、組み合わせる AnnSearchRequest オブジェクトに応じて、エンティティレベルの結果または要素レベルの結果を生成できます。 | Cloud"
+description: "このページでは、StructArray のベクトル検索と他のベクトル検索を1つのハイブリッド検索リクエストに組み合わせる方法を説明します。StructArray のハイブリッド検索では、組み合わせる AnnSearchRequest オブジェクトに応じて、エンティティレベルの結果または要素レベルの結果を生成できます。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-hybrid-search-with-struct-array
@@ -22,26 +22,26 @@ import TabItem from '@theme/TabItem';
 
 # StructArray を使用したハイブリッド検索
 
-このページでは、StructArray のベクトル検索と他のベクトル検索を 1 つのハイブリッド検索リクエストで組み合わせる方法について説明します。StructArray のハイブリッド検索では、組み合わせる `AnnSearchRequest` オブジェクトに応じて、エンティティレベルの結果または要素レベルの結果を返すことができます。
+このページでは、StructArray のベクトル検索と他のベクトル検索を1つのハイブリッド検索リクエストに組み合わせる方法を説明します。StructArray のハイブリッド検索では、組み合わせる `AnnSearchRequest` オブジェクトに応じて、エンティティレベルの結果または要素レベルの結果を生成できます。
 
-このページでは、[StructArray フィールドの作成](./create-struct-array) の `tech_articles` コレクションを使用します。このコレクションには、`title_vector` という名前のトップレベルのベクトルフィールドと、`chunks` という名前の StructArray フィールドがあります。`chunks[emb_list_vector]` サブフィールドは EmbeddingList 検索用にインデックスが作成され、`chunks[emb]` は要素レベル検索用にインデックスが作成されています。
+このページでは、[StructArray フィールドの作成](./create-struct-array) の `tech_articles` コレクションを使用します。コレクションには、`title_vector` というトップレベルのベクトルフィールドと、`chunks` という StructArray フィールドがあります。`chunks[emb_list_vector]` サブフィールドには EmbeddingList 検索用のインデックスが作成され、`chunks[emb]` には要素レベル検索用のインデックスが作成されています。
 
-これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元ベクトルを使用します。各コードブロックでは、同じ言語の先行する例で定義された接続と変数が、コードブロック内で再定義されない限り引き継がれます。
+これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成して、コレクションをロードしてください。ここに示すフィールドには 4 次元ベクトルを使用します。各コードブロックでは、同じ言語の前の例で定義された接続と変数を前提としています（コードブロック内でそれらを再度定義している場合を除く）。
 
-## StructArray に対するハイブリッド検索の適用方法\{#how-hybrid-search-applies-to-structarray}
+## StructArray にハイブリッド検索を適用する方法\{#how-hybrid-search-applies-to-structarray}
 
-| `AnnSearchRequest` の組み合わせ | 最終候補のスコープ | 結果の動作 | `element_scope` |
+| `AnnSearchRequest` の組み合わせ | 最終候補のスコープ | 結果の挙動 | `element_scope` |
 | --- | --- | --- | --- |
 | コレクションレベルのベクトルフィールド + StructArray の EmbeddingList サブフィールド | エンティティレベル | 最終候補は主キーで識別されます。 | 使用しないでください。 |
-| コレクションレベルのベクトルフィールド + StructArray の要素レベルサブフィールド | エンティティレベル | 要素レベルのヒットは、ハイブリッド再ランキングの前にエンティティレベルの候補に集約されます。 | StructArray の要素レベル `AnnSearchRequest` で任意の集約設定を使用できます。 |
-| 同一の StructArray フィールド配下にある複数の要素レベルサブフィールド | 要素レベル | 最終候補は、主キーと Struct 要素のオフセットで識別されます。 | 使用しないでください。 |
-| 異なる StructArray フィールド配下の要素レベルサブフィールド | エンティティレベル | 要素のオフセットは同一のものを指さないため、各 StructArray の要素レベル `AnnSearchRequest` は再ランキングの前に集約されます。 | 各 StructArray の要素レベル `AnnSearchRequest` で任意の集約設定を使用できます。 |
+| コレクションレベルのベクトルフィールド + StructArray の要素レベルサブフィールド | エンティティレベル | 要素レベルのヒットは、ハイブリッド再ランキングの前にエンティティレベルの候補に集約されます。 | StructArray の要素レベル `AnnSearchRequest` に対する任意の集約設定。 |
+| 同じ StructArray フィールド内の複数の要素レベルサブフィールド | 要素レベル | 最終候補は主キーと Struct 要素のオフセットで識別されます。 | 使用しないでください。 |
+| 異なる StructArray フィールド内の要素レベルサブフィールド | エンティティレベル | 要素のオフセットは同じ要素を指さないため、各 StructArray の要素レベル `AnnSearchRequest` は再ランキングの前に集約されます。 | 各 StructArray の要素レベル `AnnSearchRequest` に対する任意の集約設定。 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
 警告
 
-`element_scope` は、同一の StructArray 内ではない要素レベルのハイブリッド検索で、StructArray の要素レベル `AnnSearchRequest` オブジェクトの集約を設定する場合にのみ使用してください。EmbeddingList リクエスト、コレクションレベルのベクトルリクエスト、または同一 StructArray の要素レベルハイブリッド検索には使用しないでください。
+`element_scope` は、同一の StructArray を対象としない要素レベルハイブリッド検索において、StructArray の要素レベル `AnnSearchRequest` オブジェクトの集約を設定する場合にのみ使用してください。EmbeddingList リクエスト、コレクションレベルのベクトルリクエスト、または同じ StructArray の要素レベルハイブリッド検索では使用しないでください。
 
 </Admonition>
 
@@ -51,16 +51,16 @@ import TabItem from '@theme/TabItem';
 
 | 要件 | 詳細 |
 | --- | --- |
-| StructArray フィールド | コレクションに `chunks` などの StructArray フィールドが含まれています。 |
+| StructArray フィールド | コレクションには、`chunks` などの StructArray フィールドが含まれます。 |
 | ベクトルサブフィールド | EmbeddingList 検索と要素レベル検索には、別々のベクトルサブフィールドを使用してください。 |
-| インデックス | `chunks[emb_list_vector]` は `MAX_SIM*` メトリックを使用します。`chunks[emb]` は `COSINE`、`IP`、`L2` などの通常のベクトルメトリックを使用します。 |
-| リランカー | `RRFRanker` などのハイブリッドリランカー、またはアプリケーションでサポートされている別のリランカーを選択してください。 |
+| インデックス | `chunks[emb_list_vector]` は `MAX_SIM*` メトリクスを使用します。`chunks[emb]` は、`COSINE`、`IP`、`L2` などの通常のベクトルメトリクスを使用します。 |
+| リランカー | `RRFRanker` など、アプリケーションでサポートされているハイブリッドリランカーを選択してください。 |
 
 インデックスの設定については、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
 
-## EmbeddingList リクエストを使用したハイブリッド検索の実行\{#run-hybrid-search-with-an-embeddinglist-request}
+## EmbeddingList リクエストでハイブリッド検索を実行する\{#run-hybrid-search-with-an-embeddinglist-request}
 
-StructArray のベクトルサブフィールドに対する EmbeddingList 検索は、ハイブリッド検索ではエンティティレベルです。これはエンティティレベルのベクトル検索リクエストと同様に動作し、一致した Struct 要素のオフセットを 1 つ返すことはありません。
+StructArray のベクトルサブフィールドに対する EmbeddingList 検索は、ハイブリッド検索ではエンティティレベルです。エンティティレベルのベクトル検索リクエストと同様に動作し、一致した1つの Struct 要素のオフセットを返しません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -407,13 +407,13 @@ curl --request POST \
 
 </Tabs>
 
-この例では、両方の `AnnSearchRequest` オブジェクトがエンティティレベルの候補を生成します。最終結果は、親エンティティの主キーで識別されます。EmbeddingList リクエストには `element_scope` を追加しないでください。
+この例では、どちらの `AnnSearchRequest` オブジェクトもエンティティレベルの候補を生成します。最終結果は親エンティティの主キーで識別されます。EmbeddingList リクエストには `element_scope` を追加しないでください。
 
-## 同一 StructArray の要素レベルハイブリッド検索の実行\{#run-same-structarray-element-level-hybrid-search}
+## 同じ StructArray の要素レベルハイブリッド検索を実行する\{#run-same-structarray-element-level-hybrid-search}
 
-すべての `AnnSearchRequest` オブジェクトが同一の StructArray フィールド配下にある要素レベルのベクトルサブフィールドを対象とする場合、ハイブリッド検索では再ランキングを通じて要素レベルの候補を維持できます。最終結果が要素レベルのままになるのは、StructArray のハイブリッドモードではこの場合だけです。
+すべての `AnnSearchRequest` オブジェクトが同じ StructArray フィールド内の要素レベルベクトルサブフィールドを対象とする場合、ハイブリッド検索では再ランキングを経ても要素レベルの候補を保持できます。最終結果が要素レベルのまま維持される StructArray ハイブリッドモードは、これだけです。
 
-次の例では、`chunks` StructArray フィールドに `chunks[emb]` と `chunks[code_emb]` という 2 つの要素レベルベクトルサブフィールドがあり、どちらも `COSINE` を使用することを前提としています。コレクションを作成するときに、追加の 4 次元 `code_emb` サブフィールドを定義し、データを格納してください。このサブフィールドは、上でリンクした基本スキーマには含まれていません。
+次の例では、`chunks` StructArray フィールドに `chunks[emb]` と `chunks[code_emb]` という2つの要素レベルベクトルサブフィールドがあり、どちらも `COSINE` を使用することを前提としています。追加の 4 次元 `code_emb` サブフィールドは、コレクションの作成時に定義し、データを格納してください。このサブフィールドは、上でリンクした基本スキーマには含まれていません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -746,13 +746,13 @@ curl --request POST \
 
 </Tabs>
 
-両方の `AnnSearchRequest` オブジェクトは `chunks` 配下のベクトルサブフィールドを検索します。同じゼロベースのオフセットは同じ Struct 要素を指すため、ハイブリッドリランカーは要素候補を直接ランク付けできます。このモードではエンティティレベルの集約が行われないため、`element_scope` を設定しないでください。
+どちらの `AnnSearchRequest` オブジェクトも、`chunks` の下にあるベクトルサブフィールドを検索します。0 始まりの同じオフセットは同じ Struct 要素を指すため、ハイブリッドリランカーは要素レベルの候補を直接ランク付けできます。このモードではエンティティレベルへの集約が行われないため、`element_scope` を設定しないでください。
 
-## エンティティレベルのハイブリッド検索で要素レベルのヒットを集約する\{#collapse-element-level-hits-for-entity-level-hybrid-search}
+## エンティティレベルのハイブリッド検索用に要素レベルのヒットを集約する\{#collapse-element-level-hits-for-entity-level-hybrid-search}
 
-ハイブリッド検索で、StructArray の要素レベル `AnnSearchRequest` を、コレクションレベルのベクトルリクエスト、EmbeddingList リクエスト、または異なる StructArray フィールド配下の要素レベルリクエストと組み合わせた場合、最終候補のスコープはエンティティレベルになります。この場合、各 StructArray の要素レベル `AnnSearchRequest` はハイブリッド再ランキングの前にエンティティレベルの候補に集約されます。
+ハイブリッド検索が、StructArray の要素レベル `AnnSearchRequest` を、コレクションレベルのベクトルリクエスト、EmbeddingList リクエスト、または異なる StructArray フィールドの下にある要素レベルリクエストと組み合わせる場合、最終候補のスコープはエンティティレベルになります。この場合、各 StructArray の要素レベル `AnnSearchRequest` は、ハイブリッド再ランキングの前にエンティティレベルの候補へ集約されます。
 
-同じエンティティから一致した複数の要素を集約する方法を制御する必要がある場合は、StructArray の要素レベル `AnnSearchRequest` の `params` 内で `element_scope` を使用します。
+同じエンティティ内の複数の一致要素をどのように集約するかを制御する必要がある場合は、StructArray の要素レベル `AnnSearchRequest` の `params` 内で `element_scope` を使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -957,73 +957,73 @@ curl --request POST \
 
 </Tabs>
 
-C++ および Rust 3.0.2 SDK のビルダーと C# 3.0.0 SDK は、文字列値の追加パラメーターインターフェースを介して、この例で使用されているネストされた `element_scope` オブジェクトをエンコードしません。この集約戦略を構成するには、上に示した SDK のいずれか、または REST API を使用してください。
+C++ および Rust の 3.0.2 SDK ビルダーと、C# の 3.0.0 SDK は、この例で使用するネストされた `element_scope` オブジェクトを、文字列値の追加パラメーターインターフェースを介してエンコードしません。この集約戦略を設定するには、上に示したいずれかの SDK または REST API を使用してください。
 
-この例では、`title_req` はエンティティレベルであるため、最終的なハイブリッド結果もエンティティレベルになります。`chunk_req` リクエストはまず `chunks[emb]` から要素のヒットを返し、次に同じエンティティから返された要素を、上位 3 つの要素スコアを合計して集約します。エンティティレベルの集約が必要なときに `element_scope` を省略した場合、集約戦略はデフォルトで `max` になります。
+この例では、`title_req` がエンティティレベルであるため、最終的なハイブリッド結果もエンティティレベルになります。`chunk_req` リクエストはまず `chunks[emb]` から要素レベルのヒットを返し、次に同じエンティティから返された要素のうち、上位3つの要素スコアを合計して集約します。エンティティレベルへの集約が必要な場合に `element_scope` を省略すると、集約戦略はデフォルトで `max` になります。
 
-## 集約戦略の選択\{#choose-a-collapse-strategy}
+## 集約戦略を選択する\{#choose-a-collapse-strategy}
 
-| 戦略 | 動作 | `topk` | メトリック要件 |
+| 戦略 | 挙動 | `topk` | メトリクス要件 |
 | --- | --- | --- | --- |
-| `max` | エンティティについて返された要素スコアのうち、最良のスコアを保持します。 | 使用できません。 | サポートされている任意の通常のベクトルメトリック。 |
-| `sum` | エンティティについて返されたすべての要素スコアを合計します。 | 使用できません。 | `IP` や `COSINE` など、正の相関を持つメトリックのみ。 |
-| `avg` | エンティティについて返されたすべての要素スコアを平均します。 | 使用できません。 | サポートされている任意の通常のベクトルメトリック。 |
-| `topk_sum` | エンティティについて返された要素スコアのうち、上位 `K` 個のスコアを合計します。 | 必須で、正の値である必要があります。 | `IP` や `COSINE` など、正の相関を持つメトリックのみ。 |
-| `topk_avg` | エンティティについて返された要素スコアのうち、上位 `K` 個のスコアを平均します。 | 必須で、正の値である必要があります。 | サポートされている任意の通常のベクトルメトリック。 |
+| `max` | エンティティについて返された最も高い要素スコアを保持します。 | 使用できません。 | サポート対象の通常ベクトルメトリクスであれば任意 |
+| `sum` | エンティティについて返されたすべての要素スコアを合計します。 | 使用できません。 | `IP` や `COSINE` など、正相関メトリクスのみ |
+| `avg` | エンティティについて返されたすべての要素スコアの平均を計算します。 | 使用できません。 | サポート対象の通常ベクトルメトリクスであれば任意 |
+| `topk_sum` | エンティティについて返された要素スコアの上位 `K` 個を合計します。 | 必須で、正の値である必要があります。 | `IP` や `COSINE` など、正相関メトリクスのみ |
+| `topk_avg` | エンティティについて返された要素スコアの上位 `K` 個の平均を計算します。 | 必須で、正の値である必要があります。 | サポート対象の通常ベクトルメトリクスであれば任意 |
 
-集約では、その StructArray の要素レベル `AnnSearchRequest` から返された要素のヒットのみを使用します。ANN 検索後にエンティティ内のすべての Struct 要素をスキャンするわけではありません。集約に使用する要素を十分に得られるよう、リクエストの `limit` を高めに設定してください。
+集約では、その StructArray の要素レベル `AnnSearchRequest` によって返された要素レベルのヒットのみを使用します。ANN 検索後にエンティティ内のすべての Struct 要素をスキャンすることはありません。集約に使用する要素が十分に含まれるよう、リクエストの `limit` を十分に大きな値に設定してください。
 
-## フィルター、範囲検索、グループ化の追加\{#add-filters-range-search-and-grouping}
+## フィルター、範囲検索、グループ化を追加する\{#add-filters-range-search-and-grouping}
 
-スカラー条件を、ベクトル検索に参加する同じ Struct 要素に適用する必要がある場合は、StructArray の要素レベル `AnnSearchRequest` に `element_filter` を付加できます。親エンティティの条件を満たす必要がある各サブリクエストには、その条件を適用してください。トップレベルの `filter` 引数がすべてのリクエストに条件を伝播することを前提にしないでください。
+ベクトル検索に参加する同じ Struct 要素にスカラー条件を適用する必要がある場合は、`element_filter` を StructArray の要素レベル `AnnSearchRequest` に付加できます。親エンティティ条件を満たす必要がある各サブリクエストに、その条件を適用してください。トップレベルの `filter` 引数によってすべてのリクエストに条件が伝播されることは期待しないでください。
 
-StructArray の要素レベルベクトルフィールドは、ハイブリッド検索での範囲検索をサポートしています。要素レベル `AnnSearchRequest` に `radius` を追加し、必要に応じて `range_filter` も追加します。EmbeddingList レベルの StructArray リクエストは範囲検索をサポートしていません。
+StructArray の要素レベルベクトルフィールドは、ハイブリッド検索で範囲検索をサポートします。要素レベルの `AnnSearchRequest` に `radius` を追加し、必要に応じて `range_filter` も追加します。EmbeddingList レベルの StructArray リクエストは範囲検索をサポートしません。
 
-要素レベルのハイブリッドグループ化は、すべての `AnnSearchRequest` オブジェクトが同一の StructArray フィールド配下の要素レベルベクトルフィールドを対象とする場合にのみサポートされ、`group_by_field` は主キーである必要があります。リクエストがコレクションレベルのベクトルフィールド、異なる StructArray フィールド、または EmbeddingList レベルのリクエストを組み合わせる場合、ハイブリッドグループ化はサポートされません。範囲検索とグループ化を組み合わせないでください。
+要素レベルのハイブリッドグループ化は、すべての `AnnSearchRequest` オブジェクトが同じ StructArray フィールド内の要素レベルベクトルフィールドを対象とする場合にのみサポートされ、`group_by_field` は主キーである必要があります。リクエストがコレクションレベルのベクトルフィールド、異なる StructArray フィールド、または EmbeddingList レベルのリクエストを組み合わせる場合、ハイブリッドグループ化はサポートされません。範囲検索とグループ化は組み合わせないでください。
 
-## ハイブリッド結果の解釈\{#interpret-hybrid-results}
+## ハイブリッド検索の結果を解釈する\{#interpret-hybrid-results}
 
-| 最終候補のスコープ | 結果キー | オフセットの動作 | 発生する条件 |
+| 最終候補のスコープ | 結果のキー | オフセットの挙動 | 発生する条件 |
 | --- | --- | --- | --- |
-| エンティティレベル | 主キー。 | 最終結果には要素のオフセットが含まれません。 | ハイブリッドリクエストに、コレクションレベルのベクトルフィールド、EmbeddingList リクエスト、または異なる StructArray フィールド配下の要素レベルリクエストが含まれる場合。 |
-| 要素レベル | 主キー、親 StructArray フィールド、要素のオフセット。 | 選択された要素のオフセットは、API または SDK によって公開されている場合に返すことができます。 | すべての `AnnSearchRequest` オブジェクトが要素レベルで、同一の StructArray フィールド配下にある場合。 |
+| エンティティレベル | 主キー | 最終結果に要素のオフセットは含まれません。 | ハイブリッドリクエストに、コレクションレベルのベクトルフィールド、EmbeddingList リクエスト、または異なる StructArray フィールドの下にある要素レベルリクエストが含まれる場合。 |
+| 要素レベル | 主キー、親 StructArray フィールド、および要素のオフセット | API または SDK で公開されている場合、選択された要素のオフセットを返すことができます。 | すべての `AnnSearchRequest` オブジェクトが要素レベルで、同じ StructArray フィールドの下にある場合。 |
 
 ## 制限事項\{#limitations}
 
-- `element_scope` は、ハイブリッド検索でエンティティレベルの候補に集約する必要がある StructArray の要素レベル `AnnSearchRequest` オブジェクトにのみ使用してください。
+- ハイブリッド検索でエンティティレベルの候補に集約する必要がある StructArray の要素レベル `AnnSearchRequest` オブジェクトにのみ、`element_scope` を使用してください。
 
-- EmbeddingList リクエスト、コレクションレベルのベクトルリクエスト、または同一 StructArray の要素レベルハイブリッド検索には、`element_scope` を使用しないでください。
+- EmbeddingList リクエスト、コレクションレベルのベクトルリクエスト、または同じ StructArray の要素レベルハイブリッド検索には、`element_scope` を使用しないでください。
 
-- `sum` および `topk_sum` の集約戦略には、`IP` や `COSINE` など、正の相関を持つメトリックが必要です。`L2` と組み合わせて使用しないでください。
+- `sum` および `topk_sum` の集約戦略では、`IP` や `COSINE` など、正相関メトリクスが必要です。`L2` では使用しないでください。
 
 - `topk_sum` および `topk_avg` には、正の `topk` 値が必要です。その他の集約戦略には `topk` を含めないでください。
 
-- EmbeddingList レベルの StructArray リクエストは、範囲検索またはグループ化をサポートしていません。
+- EmbeddingList レベルの StructArray リクエストは、範囲検索やグループ化をサポートしません。
 
-- ハイブリッドグループ化は、同一 StructArray の要素レベルハイブリッド検索でのみ、かつ主キーによる場合にのみサポートされます。
+- ハイブリッドグループ化は、同じ StructArray の要素レベルハイブリッド検索でのみ、かつ主キーによる場合にのみサポートされます。
 
-- 範囲検索とグループ化を組み合わせないでください。
+- 範囲検索とグループ化は組み合わせないでください。
 
 ## よくある間違い\{#common-mistakes}
 
-- 同一 StructArray の要素レベルハイブリッドリクエストに `element_scope` を追加するケースです。そのリクエストは要素レベルのままで、エンティティレベルの集約は行われません。
+- 同じ StructArray の要素レベルハイブリッドリクエストに `element_scope` を追加しないでください。このリクエストは要素レベルのままであり、エンティティレベルへの集約は行われません。
 
-- `chunks[emb_list_vector]` に `element_scope` を追加するケースです。EmbeddingList 検索はすでにエンティティレベルです。
+- `chunks[emb_list_vector]` に `element_scope` を追加しないでください。EmbeddingList 検索はすでにエンティティレベルです。
 
-- 2 つの StructArray フィールドが要素のオフセットを共有していると想定するケースです。`chunks` のオフセット `3` と、別の StructArray フィールドのオフセット `3` は異なる要素であるため、ハイブリッドリクエストはエンティティレベルになります。
+- 2つの StructArray フィールドが要素のオフセットを共有すると想定しないでください。`chunks` のオフセット `3` と別の StructArray フィールドのオフセット `3` は異なる要素であるため、ハイブリッドリクエストはエンティティレベルになります。
 
-- `topk_sum` を `L2` とともに使用するケースです。負の距離メトリックには、`max`、`avg`、または `topk_avg` を使用してください。
+- `L2` で `topk_sum` を使用しないでください。負の距離メトリクスには、`max`、`avg`、`topk_avg` を使用してください。
 
-- 集約後のエンティティレベルハイブリッド結果に、選択された Struct 要素のオフセットが含まれることを期待するケースです。
+- 集約後のエンティティレベルハイブリッド検索結果に、選択した Struct 要素のオフセットが含まれると想定しないでください。
 
 ## 次のステップ\{#next-steps}
 
-1. StructArray の 2 つの基本的なベクトル検索モードについて確認するには、[StructArray を使用した基本のベクトル検索](./search-with-struct-array) を参照してください。
+1. StructArray の2つの基本的なベクトル検索モードを学ぶには、[StructArray の基本的なベクトル検索](./search-with-struct-array) を参照してください。
 
-1. ハイブリッド検索にスカラーフィルターを追加するには、[StructArray を使用したフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
+1. ハイブリッド検索にスカラーフィルターを追加するには、[StructArray でのフィルター検索](./filtered-search-with-struct-arrays) を参照してください。
 
-1. ハイブリッド検索でスコアまたは距離の境界を使用するには、[StructArray を使用した範囲検索](./range-search-with-struct-arrays) を参照してください。
+1. ハイブリッド検索でスコアまたは距離の境界を使用するには、[StructArray での範囲検索](./range-search-with-struct-arrays) を参照してください。
 
-1. 要素レベルのハイブリッド結果を親エンティティでグループ化するには、[StructArray を使用したグループ化検索](./grouping-search-with-struct-array) を参照してください。
+1. 要素レベルのハイブリッド検索結果を親エンティティごとにグループ化するには、[StructArray でのグループ化検索](./grouping-search-with-struct-array) を参照してください。
 
-1. StructArray の検索制限を確認するには、[StructArray の制限事項](./struct-array-limits) を参照してください。
+1. StructArray 検索の制限を確認するには、[StructArray の制限事項](./struct-array-limits) を参照してください。

@@ -1,7 +1,7 @@
 ---
 title: "スナップショットの管理（コンソール） | Cloud"
 slug: /manage-snapshots-console
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
@@ -26,15 +26,15 @@ SDK を使用してプログラムからスナップショットを管理する�
 
 <Admonition type="info" title="Note">
 
-この機能は Dedicated クラスターでのみ使用できます。
+この機能は、Milvus 3.0.x と互換性のある Dedicated クラスターで利用できます。デフォルトで有効になっており、アクセスリクエストは必要ありません。
 
-スナップショットはグローバルクラスターでは使用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成したスナップショットは使用できなくなります。
+スナップショットはグローバルクラスターでは利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成したスナップショットはすべて利用できなくなります。
 
 </Admonition>
 
 ## スナップショットを作成する\{#create-a-snapshot}
 
-このデモでは、**Dedicated-02** という Dedicated クラスター内の **medium_articles** というコレクションのスナップショットを作成します。
+このデモでは、**Dedicated-02** という名前の Dedicated クラスター内にある、**medium_articles** という名前のコレクションのスナップショットを作成します。
 
 <Supademo id="cmwlhd6h70406qmp5nxi8f8p5" title=""  />
 
@@ -48,7 +48,7 @@ SDK を使用してプログラムからスナップショットを管理する�
 
 1. このコレクションのスナップショットを作成するには、**+ Snapshot** をクリックします。
 
-1. 表示された **Create snapshot** ダイアログで、作成するスナップショットの名前とオプションの説明を設定します。
+1. 表示された **Create snapshot** ダイアログで、作成するスナップショットの名前と任意の説明を設定します。
 
 1. **Create** をクリックします。
 
@@ -56,7 +56,7 @@ SDK を使用してプログラムからスナップショットを管理する�
 
 ## スナップショットを復元する\{#restore-a-snapshot}
 
-一覧に表示されたスナップショットから、新しいコレクションに復元できます。
+一覧に表示されたスナップショットは、新しいコレクションに復元できます。
 
 <Supademo id="cmwlhrk0n0001qmbeoz4dmv8n" title=""  />
 
@@ -116,7 +116,7 @@ SDK を使用してプログラムからスナップショットを管理する�
 
     1. 現在のポリシーのタイムゾーンを設定します。
 
-    1. **Basic** と **Advanced** のどちらかのモードを選択します。
+    1. **Basic** モードと **Advanced** モードのいずれかを選択します。
 
         - **Basic** モードでは、Zilliz Cloud がスナップショットを定期的に作成する頻度、曜日、時刻を設定できます。
 

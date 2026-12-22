@@ -1,12 +1,12 @@
 ---
 title: "スナップショットの管理 | Cloud"
 slug: /manage-snapshots
-beta: ON REQUEST
+beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "スナップショットの作成、一覧表示、詳細表示、ピン留め、復元、削除、および復元ジョブの監視方法について説明します。 | Cloud"
+description: "スナップショットの作成、一覧表示、詳細確認、ピン留め、復元、削除、および復元ジョブの監視方法について説明します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-manage-snapshots
@@ -22,31 +22,31 @@ import TabItem from '@theme/TabItem';
 
 # スナップショットの管理
 
-このガイドでは、スナップショットの作成と管理の方法を、以下を含めて説明します。
+このガイドでは、スナップショットの作成と管理について、以下の操作を含めて説明します。
 
-- [スナップショットの作成](#create-snapshot)、
-- [スナップショットの一覧表示](#list-snapshots)、
-- [スナップショットの詳細表示](#describe-snapshot)、
-- [スナップショットデータのPin/unpin](#pinunpin-snapshot-data)、
-- [スナップショットの復元](#restore-snapshot)、
-- [スナップショットの削除](#drop-snapshot)、
+- [スナップショットを作成する](#create-snapshot)、
+- [スナップショットを一覧表示する](#list-snapshots)、
+- [スナップショットの詳細を確認する](#describe-snapshot)、
+- [スナップショットデータのピン留めと解除（Pin/unpin）](#pinunpin-snapshot-data)、
+- [スナップショットを復元する](#restore-snapshot)、
+- [スナップショットを削除する](#drop-snapshot)、
 
-- [復元ジョブの一覧表示](#list-restoration-jobs)、および
-- [復元状態の取得](#get-restoration-state)。
+- [復元ジョブを一覧表示する](#list-restoration-jobs)、および
+- [復元状態を取得する](#get-restoration-state)。
 
-## スナップショットの作成\{#create-snapshot}
+## スナップショットを作成する\{#create-snapshot}
 
-スナップショットを作成する前に、データ損失の可能性を避けるため、対象コレクションへのデータ書き込みを停止し、`flush()` を呼び出すことをお勧めします。
+スナップショットを作成する前に、データの損失を防ぐため、対象コレクションへのデータ書き込みを停止し、`flush()` を呼び出すことをおすすめします。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-`flush()` の呼び出しは必須ではありませんが、データ損失を避けるために強くお勧めします。これを省略した場合、スナップショットにはすでにフラッシュされたデータのみが含まれます。
+`flush()` の呼び出しは必須ではありませんが、データの損失を防ぐため強くおすすめします。呼び出しを省略した場合、スナップショットにはすでにフラッシュ済みのデータのみが含まれます。
 
 </Admonition>
 
-スナップショットに名前を付ける際は、`"daily_backup_20240101"` や `"v2.1_production_release"` のような明確で説明的な名前を使用し、`"backup1"` や `"test"` のような一般的な用語は避けてください。スナップショット名を適切に使用して、バージョン、環境、ステージ間でスナップショットを区別します。
+スナップショットに名前を付けるときは、`"daily_backup_20240101"` や `"v2.1_production_release"` のように明確で説明的な名前を使用し、`"backup1"` や `"test"` のような一般的な用語は避けてください。スナップショット名は、バージョン、環境、ステージ間でスナップショットを区別できるよう、適切に使用してください。
 
-オプションの `compactionProtectionSeconds` 値を指定することもできます。作成後、指定した秒数の間、スナップショットが参照するセグメントは Compaction から保護されるため、スナップショットの基盤となるファイルがバックグラウンドの Compaction によってマージされて失われることはありません（例えば、スナップショットをエクスポートする前などに有用です）。デフォルトの `0` では保護が無効になります。
+オプションの `compactionProtectionSeconds` 値を指定することもできます。作成後、指定した秒数の間、スナップショットが参照するセグメントは Compaction から保護されるため、スナップショットの基になるファイルがバックグラウンドの Compaction によってマージされて失われることはありません（たとえば、スナップショットをエクスポートする前に便利です）。デフォルトの `0` では保護が無効になります。
 
 以下のコード例では、`my_collection` という名前のコレクションがすでに存在することを前提としています。
 
@@ -292,11 +292,11 @@ curl --request POST \
 
 </Tabs>
 
-## スナップショットの一覧表示\{#list-snapshots}
+## スナップショットを一覧表示する\{#list-snapshots}
 
-コレクション内のスナップショットの名前を一覧表示できます。
+コレクションのスナップショットの名前を一覧表示できます。
 
-スナップショット名はそれぞれのコレクション内で一意であり、複数のコレクションで同じスナップショット名を使用できるため、SDK 呼び出しと RESTful API リクエストのどちらでも、コレクション名が常に必要です。
+スナップショット名はコレクション内で一意ですが、複数のコレクションで同じスナップショット名を使用できるため、SDK 呼び出しと RESTful API リクエストの両方で常にコレクション名が必要です。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -410,9 +410,9 @@ curl --request POST \
 
 </Tabs>
 
-RESTful API のレスポンスでは、一覧エンドポイントはスナップショット名とともに `snapshotSummaries` 配列も返します。各サマリーには、スナップショットの `name`、`description`、`createTs`（ハイブリッドタイムスタンプ）、および `createUtcTs`（Unix ミリ秒）が含まれ、最新のものから順に並んでいます。これにより、各スナップショットを個別に詳細表示しなくても、スナップショットのメタデータを確認できます。
+RESTful API レスポンスでは、一覧取得エンドポイントはスナップショット名とともに `snapshotSummaries` 配列も返します。各サマリーには、スナップショットの `name`、`description`、`createTs`（ハイブリッドタイムスタンプ）、`createUtcTs`（Unix ミリ秒）が含まれ、最新のものから順に並べられているため、各スナップショットを個別に詳細確認しなくてもスナップショットのメタデータを確認できます。
 
-## スナップショットの詳細表示\{#describe-snapshot}
+## スナップショットの詳細を確認する\{#describe-snapshot}
 
 特定のスナップショットの詳細情報を取得できます。
 
@@ -541,13 +541,13 @@ curl --request POST \
 
 </Tabs>
 
-スナップショットの詳細には、スナップショットに含まれるパーティションと、スナップショットがエクスポートされた後はスナップショットメタデータのオブジェクトストレージ上の場所（RESTful API レスポンスでは `s3Location` として返されます）が含まれます。
+スナップショットの詳細には、スナップショットが対象とするパーティションと、スナップショットのエクスポート後にスナップショットメタデータのオブジェクトストレージの場所（RESTful API レスポンスでは `s3Location` として返されます）が含まれます。
 
-## スナップショットデータのPin/unpin\{#pinunpin-snapshot-data}
+## スナップショットデータのピン留めと解除（Pin/unpin）\{#pinunpin-snapshot-data}
 
-復元中にスナップショットをピン留めして、その基盤データをガベージコレクションから一時的に保護し、ピン留めを解除してデータを解放できます。
+復元中は、スナップショットをピン留めして基になるデータを一時的にガベージコレクションから保護し、ピン留めを解除してデータを解放できます。
 
-ピン留め操作に time-to-live（TTL）期間を設定して、期間の経過時にピン留めされたデータが解放されるようにすることもできます。
+ピン操作には有効期限（TTL）を設定することもでき、指定した期間が経過するとピン留めされたデータが解放されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -713,18 +713,18 @@ curl --request POST \
 
 </Tabs>
 
-## スナップショットの復元\{#restore-snapshot}
+## スナップショットを復元する\{#restore-snapshot}
 
-スナップショットを新しいコレクションに復元できます。この操作は非同期で実行され、復元の進行状況を追跡するためのジョブ ID を返します。
+スナップショットを新しいコレクションに復元できます。この操作は非同期で実行され、復元の進捗状況を追跡するためのジョブIDを返します。
 
-復元では、データインポートの代わりに **copy-segment** メカニズムが使用されるため、次の理由でより効率的です。
+復元では、データインポートではなく **セグメントコピー**方式を使用しており、次の理由からより効率的です。
 
-- スナップショットストレージからセグメントファイル（binlogs、deltalogs、インデックスファイル）を直接コピーします
-- フィールド ID とインデックス ID を保持し、既存のデータファイルとの互換性を確保します
-- データの書き換えとインデックスの再構築を回避し、復元時間を大幅に短縮します
-- 従来のバックアップおよび復元方法と比較して、10〜100 倍のパフォーマンス向上を実現します
+- スナップショットストレージからセグメントファイル（binlog、deltalog、インデックスファイル）を直接コピーします。
+- 既存のデータファイルとの互換性を確保するため、フィールドIDとインデックスIDを保持します。
+- データの書き換えとインデックスの再構築を回避することで復元時間を大幅に短縮し、
+- 従来のバックアップおよび復元方法と比べて 10～100 倍のパフォーマンス向上を実現します。
 
-スナップショットを復元するには、次の手順に従います。
+スナップショットを復元するには、次の手順を実行します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -851,11 +851,11 @@ curl --request POST \
 
 </Tabs>
 
-復元ジョブの進行状況を監視する方法については、[復元状態の取得](#get-restoration-state) を参照してください。
+復元ジョブの進捗状況の監視については、[復元状態を取得する](#get-restoration-state) を参照してください。
 
-## スナップショットの削除\{#drop-snapshot}
+## スナップショットを削除する\{#drop-snapshot}
 
-スナップショットが不要になったら削除できます。ストレージを節約するため、古いスナップショットを定期的に削除することをお勧めします。
+不要になったスナップショットは削除できます。ストレージを節約するため、古いスナップショットを定期的に削除することをおすすめします。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -961,9 +961,9 @@ curl --request POST \
 
 </Tabs>
 
-## 復元ジョブの一覧表示\{#list-restoration-jobs}
+## 復元ジョブを一覧表示する\{#list-restoration-jobs}
 
-この API を使用すると、通常のスナップショット復元と外部スナップショット復元の両方を含む、スナップショット復元ジョブの一覧を取得できます。コレクション名を指定した場合は、そのコレクションを対象とするジョブのみが返されます。指定しない場合は、すべての復元ジョブが一覧表示されます。
+この API を使用して、通常のスナップショット復元と外部スナップショット復元の両方を含む、スナップショット復元ジョブの一覧を取得できます。コレクション名を渡すと、対象がそのコレクションであるジョブのみが返されます。渡さない場合は、すべての復元ジョブが一覧表示されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1090,9 +1090,9 @@ curl --request POST \
 
 </Tabs>
 
-## 復元状態の取得\{#get-restoration-state}
+## 復元状態を取得する\{#get-restoration-state}
 
-復元ジョブ ID を取得したら、それを使用して復元の進行状況を取得できます。
+復元ジョブIDを取得したら、それを使用して復元の進捗状況を取得できます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
