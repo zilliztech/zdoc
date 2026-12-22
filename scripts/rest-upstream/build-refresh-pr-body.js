@@ -31,6 +31,9 @@ const HARD_BODY_CAP = 65000
 
 const LIMITS = {
   ledgerDrafts: 40,
+  titlesProposals: 40,
+  titlesProposalsFull: 200,
+  titlesConflicts: 20,
   degraded: 20,
   staleAdjudications: 20,
   deviatedDecisions: 20,
@@ -204,6 +207,12 @@ function loadRefreshBodyInputs({root, stagingDir, appliedDir}) {
   const retireReport = fs.existsSync(join(appliedDir, 'lifecycle-evidence-retirements.json'))
     ? readJson(appliedDir, 'lifecycle-evidence-retirements.json')
     : null
+  // PR-9 (H13) titles proposals report, staged by the land step when it ran
+  // scripts/rest-upstream/titles-proposals.js (write modes only). Optional so
+  // report-mode runs and older artifacts still render.
+  const titlesReport = fs.existsSync(join(stagingDir, 'titles-proposals-report.json'))
+    ? readJson(stagingDir, 'titles-proposals-report.json')
+    : null
   const opTitles = {}
   // Prefer local fragment summaries (post-apply overrides staged), then fill
   // newly added upstream operations from the fetched spec or Go skeleton.
@@ -220,6 +229,7 @@ function loadRefreshBodyInputs({root, stagingDir, appliedDir}) {
     describeReport,
     translateReport,
     retireReport,
+    titlesReport,
     opTitles,
   }
 }
@@ -642,6 +652,7 @@ function buildDynamicChecklist({
   describeReport,
   translateReport,
   retireReport,
+  titlesReport = null,
   staleCount,
   deviationCount,
 }) {
@@ -656,10 +667,14 @@ function buildDynamicChecklist({
   const isLockOnly = appliedLog.length === 0 && touchedFragments === 0
 
   if (isLockOnly) {
-    return [
+    const lockOnlyItems = [
       `- [ ] Confirm the lock pin is bumped to \`${upstreamCommit}\` in this commit (lock-only verification round).`,
-      '- [ ] Review any open items under **Decisions required** and the unaddressed remainder before merging.',
     ]
+    if ((titlesReport?.proposals?.length ?? 0) > 0) {
+      lockOnlyItems.push('- [ ] The zh-CN `titles.json` proposal mappings above are correct — merging this PR approves every mapping and any model-proposed `x-i18n.zh-CN.summary` write-back.')
+    }
+    lockOnlyItems.push('- [ ] Review any open items under **Decisions required** and the unaddressed remainder before merging.')
+    return lockOnlyItems
   }
 
   const items = []
@@ -669,6 +684,9 @@ function buildDynamicChecklist({
   }
   if (ledgerDrafts.length > 0 || appliedLog.some(entry => entry.kind === 'title')) {
     items.push('- [ ] New upstream operations (`ledger.json` drafts) are adjudicated (adopt / reject / keep deferred) and any adopted operations carry a zh-CN `titles.json` mapping; no operation was removed.')
+  }
+  if ((titlesReport?.proposals?.length ?? 0) > 0) {
+    items.push('- [ ] The zh-CN `titles.json` proposal mappings above are correct — merging this PR approves every mapping and any model-proposed `x-i18n.zh-CN.summary` write-back.')
   }
   if ((translateReport?.translatedEntries ?? 0) > 0 || (translateReport?.degraded?.length ?? 0) > 0) {
     items.push('- [ ] Machine translations (`zh-CN` / `ja-JP`) read naturally (upstream-copied `zh-CN` is API-truth) and degraded translation entries are handled manually.')
@@ -713,6 +731,7 @@ function buildRefreshPrBody({
   describeReport = null,
   translateReport = null,
   retireReport = null,
+  titlesReport = null,
   opTitles = {},
   source,
   upstreamCommit,
@@ -761,6 +780,25 @@ function buildRefreshPrBody({
   const translatedDegraded = translateReport?.degraded ?? []
   const describedDegraded = describeReport?.degraded ?? []
   const totalDegraded = translatedDegraded.length + describedDegraded.length
+
+  // PR-13: PR-9 (H13) lands zh-CN `titles.json` proposals in the refresh
+  // commit and reports them only through the run artifact. Render them in the
+  // PR body so the reviewer sees exactly what merging approves. This is
+  // read-only over the staged `titles-proposals-report.json` — the artifact
+  // (plus `titles-pending.json`) stays the full audit source, write modes
+  // still fail closed on conflicts, and report mode still makes zero paid
+  // calls.
+  const titlesEntries = (titlesReport?.proposals?.length ?? 0) > 0
+    ? titlesReport.proposals
+    : (titlesReport?.deterministicProposals ?? [])
+  const titlesConflicts = titlesReport?.conflicts ?? []
+  const titlesMissingCount = titlesReport?.missing ?? titlesEntries.length
+  const titlesPagesChecked = titlesReport?.pages ?? null
+  const titlesWrittenKeys = new Set((titlesReport?.writtenTitles ?? [])
+    .map(entry => `${entry.zhTitle}\u0000${entry.slug}`))
+  const titlesReportOnly = Boolean(titlesReport) && (titlesReport.mode ?? 'report') === 'report'
+  const titlesFragmentWrites = titlesReport?.writtenFragments?.length ?? 0
+  const titlesUntranslated = Math.max(titlesMissingCount - titlesEntries.length, 0)
 
   const deviatedDecisions = decisions.filter(decision => decision.adjudication !== undefined && decision.deviationReason !== undefined)
   const alignedDecisions = decisions.filter(decision => decision.adjudication !== undefined && decision.deviationReason === undefined)
@@ -843,6 +881,81 @@ function buildRefreshPrBody({
     decisionSections.push({key: 'newOps', text: secLines.join('\n')})
   } else {
     emptyDecisionLabels.push('New upstream operations (0)')
+  }
+
+  // 1b. zh-CN titles.json proposals (PR-9 landed them; PR-13 makes them
+  // readable here instead of artifact-only).
+  if (titlesEntries.length > 0 || titlesConflicts.length > 0) {
+    const heading = 'zh-CN `titles.json` proposals (merging this PR approves them)'
+    const pagesNote = titlesPagesChecked !== null ? ` of **${titlesPagesChecked}** zh page(s) checked` : ''
+    decisionSummaryRows.push({
+      label: titlesEntries.length > 0 ? 'zh-CN titles.json proposals' : 'zh-CN titles.json conflicts (decide by hand)',
+      count: titlesEntries.length + titlesConflicts.length,
+      heading,
+    })
+    const secLines = [
+      `### ${heading}`,
+      '',
+      `**${titlesMissingCount}** operation(s)${pagesNote} lack a \`titles.json\` zh title mapping. ` + (titlesReportOnly
+        ? 'This run was `report` mode: nothing was written, so the entries below stay pending.'
+        : 'The proposals below are landed in this refresh commit — merging the PR is the human approval of every mapping.'),
+      '',
+    ]
+    const renderProposalTable = keep => {
+      const shown = head(titlesEntries, keep)
+      const lines = [
+        '| Operation | Fragment | Proposed zh title | Slug | Source | Status |',
+        '|---|---|---|---|---|---|',
+        ...shown.map(entry => {
+          const opKey = `${entry.method} ${entry.url}`
+          const landed = !titlesReportOnly && titlesWrittenKeys.has(`${entry.zhTitle}\u0000${entry.slug}`)
+          const cells = [
+            escapeTableCell(formatEndpoint(opKey, opTitles)),
+            escapeTableCell(`\`${sanitizeInline(entry.file, '(unknown fragment)')}\``),
+            escapeTableCell(entry.zhTitle, 120),
+            escapeTableCell(`\`${sanitizeInline(entry.slug, '(no slug)')}\``),
+            `\`${entry.source === 'deterministic' ? 'deterministic' : 'model'}\``,
+            landed ? '`landed` (merging approves)' : '`pending` (not written)',
+          ]
+          return `| ${cells.join(' | ')} |`
+        }),
+      ]
+      lines.push(...overflowNote(titlesEntries.length, shown.length, runId, repository, 'more proposal(s)'))
+      return lines
+    }
+    secLines.push(...renderProposalTable(LIMITS.titlesProposals))
+    if (titlesReportOnly && titlesUntranslated > 0) {
+      secLines.push('', `- **${titlesUntranslated}** untranslated operation(s) still need a shared-stage model proposal; \`report\` mode makes zero paid calls, so they remain listed in \`titles-pending.json\` only.`)
+    }
+    if (titlesFragmentWrites > 0) {
+      secLines.push('', `- Model-proposed titles also wrote the matching \`x-i18n.zh-CN.summary\` into **${titlesFragmentWrites}** fragment operation(s) in this commit, so the zh page title resolves to the mapping.`)
+    }
+    if (titlesConflicts.length > 0) {
+      const shownConflicts = head(titlesConflicts, LIMITS.titlesConflicts)
+      secLines.push('', `#### zh title conflicts — never auto-resolved (${titlesConflicts.length})`, '')
+      for (const conflict of shownConflicts) {
+        secLines.push(`- ${escapeTableCell(conflict.detail, 200)}`)
+      }
+      secLines.push(...overflowNote(titlesConflicts.length, shownConflicts.length, runId, repository, 'more conflict(s)'))
+    }
+    if (titlesEntries.length > LIMITS.titlesProposals) {
+      secLines.push('', ...wrapDetails(
+        `Full titles proposal listing (${titlesEntries.length} entries)`,
+        renderProposalTable(LIMITS.titlesProposalsFull).join('\n'),
+      ))
+    }
+    decisionSections.push({
+      key: 'titles',
+      text: secLines.join('\n').trimEnd(),
+      compactFallback: [
+        `### ${heading}`,
+        '',
+        `**${titlesMissingCount}** operation(s) lack a \`titles.json\` zh title mapping${titlesConflicts.length > 0 ? ` and **${titlesConflicts.length}** conflict(s) need a hand decision` : ''}; ${titlesReportOnly ? 'report mode wrote nothing and the proposals stay pending' : 'the proposal mappings are landed in this commit — merging approves them'}.`,
+        `> Proposal table omitted to stay within GitHub's PR body limit — see ${artifactRef} (\`titles-proposals-report.json\`).`,
+      ].join('\n').trimEnd(),
+    })
+  } else if (titlesReport) {
+    emptyDecisionLabels.push(`zh-CN titles.json mappings (0 missing across ${titlesPagesChecked ?? 'n/a'} pages)`)
   }
 
   // 2. Degraded entries (translation + description)
@@ -1546,6 +1659,7 @@ function buildRefreshPrBody({
   } else {
     const callouts = []
     if (ledgerDrafts.length > 0) callouts.push(`**${ledgerDrafts.length}** new upstream operation(s)`)
+    if (titlesEntries.length > 0) callouts.push(`**${titlesEntries.length}** zh-CN title proposal(s)`)
     if (totalDegraded > 0) callouts.push(`**${totalDegraded}** degraded entr(ies)`)
     if (staleAndDeviationCount > 0) callouts.push(`**${staleAndDeviationCount}** stale/deviated adjudication(s)`)
     const calloutText = callouts.length ? ` (including ${callouts.join(', ')})` : ''
@@ -1608,6 +1722,7 @@ function buildRefreshPrBody({
     describeReport,
     translateReport,
     retireReport,
+    titlesReport,
     staleCount: staleAdjudications.length,
     deviationCount: deviatedDecisions.length,
   })

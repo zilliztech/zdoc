@@ -303,7 +303,17 @@ adopted operation without a `titles.json` mapping is proposed
 (deterministically when the upstream `x-i18n.zh-CN.summary` already exists,
 by the shared stage otherwise, including the `x-i18n.zh-CN.summary`
 fragment write-back) and landed in the same atomic refresh commit for human
-review instead of failing late in `build:zh-CN`.
+review instead of failing late in `build:zh-CN`. The refresh PR body makes
+those proposals reviewable without opening the artifact: the body builder
+loads the staged `titles-proposals-report.json` and promotes a
+**Decisions required** section that tables every proposal (operation identity
+and fragment, proposed zh title/slug, `deterministic`/`model` source, landed
+vs pending status), lists conflicts under a never-auto-resolved sub-heading,
+collapses oversized listings under `<details>`, and carries an
+approve-by-merging checklist item — while the run artifact keeps
+`titles-proposals-report.json`/`titles-pending.json` as the full audit
+source and the write-mode fail-closed/report-mode zero-call semantics stay
+unchanged.
 
 The diff compares the whole pinned upstream tree, so a daily scan re-reports
 every standing difference against the fragments. Two report-only lanes keep that
