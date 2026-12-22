@@ -2076,6 +2076,7 @@
     "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/batch-jobs.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/data-backfill.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/k-means-clustering.md",
+    "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/knn-search.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/manage-batch-jobs.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/primary-key-dedup.md",
     "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/vector-similarity-dedup.md",
