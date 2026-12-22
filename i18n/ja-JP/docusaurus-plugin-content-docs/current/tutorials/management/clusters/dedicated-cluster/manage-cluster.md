@@ -238,7 +238,7 @@ curl --request POST \
 
 <Admonition type="info" title="Note">
 
-- すでに Milvus 3.0.x を実行している Dedicated クラスターをグローバルクラスターに変換することは、まだサポートされていません。
+- すでに Milvus 3.0.x を実行している Dedicated クラスターのグローバルクラスターへの変換は、組織にアクセス権がある場合に利用できます。組織にアクセス権がない場合、コンソールには Milvus 3.0 以降のグローバルクラスターへの変換は利用できないことが表示されます。
 
 - グローバルクラスターではスナップショットを利用できません。Dedicated クラスターをグローバルクラスターに変換すると、変換前に作成されたスナップショットはすべて利用できなくなります。
 
@@ -313,7 +313,7 @@ curl --request POST \
 
 - `{CLUSTER_ID}`: 削除する Dedicated クラスターの ID です。
 
-詳細については、[Drop クラスター](/reference/restful/drop-cluster-v2) を参照してください。
+詳細については、[Drop Cluster](/reference/restful/drop-cluster-v2) を参照してください。
 
 </TabItem>
 

@@ -22,7 +22,7 @@ import Procedures from '@site/src/components/Procedures';
 
 <FeatureNote variant="plan" titleHref="/docs/select-zilliz-cloud-service-plans">
 
-この機能は、Business Critical（SaaS）および BYOC デプロイでのみ利用できます。
+この機能は、Business Critical（SaaS）および BYOC デプロイメントでのみ利用できます。
 
 </FeatureNote>
 
@@ -38,11 +38,11 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
-- **Project Admin** であることを確認してください。
+- **Project Admin** であること。
 
-- 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud のリージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
+- 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用可能であること。Google Cloud のリージョンでグローバルクラスターを作成する場合は、[当社にお問い合わせください](http://support.zilliz.com)。
 
-- グローバルクラスターは Milvus 3.0.x と互換性があります。グローバルクラスターを作成する際に、Milvus 3.0 を選択できます。すでに Milvus 3.0.x を実行している既存の Dedicated クラスターをグローバルクラスターに変換することは、まだサポートされていません。
+- グローバルクラスターは Milvus 3.0.x と互換性があること。グローバルクラスターの作成時に Milvus 3.0 を選択できること。すでに Milvus 3.0.x を実行している既存の Dedicated クラスターをグローバルクラスターに変換することは、組織にアクセス権がある場合に利用できます。組織にアクセス権がない場合、コンソールには、Milvus 3.0 以降のグローバルクラスターへの変換が利用できないことが表示されます。
 
 ## グローバルクラスターの作成\{#create-a-global-cluster}
 
@@ -50,7 +50,7 @@ import Procedures from '@site/src/components/Procedures';
 
     <Procedures>
 
-    1. **クラスター設定**で、**グローバルクラスター**の横にあるスイッチをオンにします。
+    1. **Cluster Settings** で、**Global Cluster** の横にあるスイッチをオンにします。
 
     1. グローバルクラスターの名前を指定します。
 
@@ -67,7 +67,7 @@ import Procedures from '@site/src/components/Procedures';
         | クラスター名 | プライマリクラスターの名前です。 |
         | リージョン | プライマリクラスターがデプロイされるリージョンです。 |
         | クラスタータイプ | プライマリクラスターのクラスタータイプです。すべてのセカンダリクラスターは、プライマリクラスターと同じクラスタータイプを使用します。 |
-        | Query CU | オートスケーリングはデフォルトで有効です。入力ボックスに値を入力するか、スライダーをドラッグして、オートスケーリングの Query CU 最小数と最大数を設定できます。オートスケーリングの詳細については、[オートスケーリング](./auto-scaling) を参照してください。<br/>オートスケーリングを無効にすることもできます。<br/>セカンダリクラスターの Query CU 数はプライマリクラスターに従います。 |
+        | Query CU | オートスケーリングはデフォルトで有効です。入力ボックスに値を入力するか、スライダーをドラッグして、オートスケーリング用の Query CU の最小数と最大数を設定できます。オートスケーリングの詳細については、[オートスケーリング](./auto-scaling) を参照してください。<br/>オートスケーリングを無効にすることもできます。<br/>セカンダリクラスターの Query CU 数はプライマリクラスターに従います。 |
         | レプリカ | プライマリクラスターのレプリカ数です。レプリカ数は、プライマリクラスターと各セカンダリクラスターで異なる場合があります。 |
 
     1. セカンダリクラスターを設定します。**最大5つ**のセカンダリクラスターを作成できます。
@@ -94,7 +94,7 @@ import Procedures from '@site/src/components/Procedures';
 
     1. プライマリクラスターとセカンダリクラスターの両方のプロビジョニングが完了すると、クラスターは **RUNNING** 状態で表示され、データレプリケーションをサポートします。
 
-    **グローバルクラスター**ページの **Global Topology** タブで、データ同期の状態と遅延を監視できます。
+    **Global Cluster** ページの **Global Topology** タブで、データ同期の状態と遅延を監視できます。
 
     ![CLpZwH1e3hd3F1bIXisc6u7GnDg](https://zdoc-images.s3.us-west-2.amazonaws.com/CLpZwH1e3hd3F1bIXisc6u7GnDg.png)
 

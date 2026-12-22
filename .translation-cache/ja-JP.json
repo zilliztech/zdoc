@@ -1211,9 +1211,9 @@
       "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "ca81fab4cf03eab053d4211648e06cad8a2397568e1289158a7232ba1f045c04",
+      "sourceHash": "1d829146b3c3506994f266d39efff92f0a1b66572d6940e0675947f9d6b8926b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/byoc/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "64b4c06a8592baf5a59f1413b323474b4056d8fcca8aa19e0687387747e18a2f",
@@ -1256,14 +1256,14 @@
       "translatedAt": "2026-12-16T09:00:04.379Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md": {
-      "sourceHash": "7b956a7cd20f7045cf166bf48df2c28809a0af022218d65f4294ab1bd97e6a3d",
+      "sourceHash": "7e87574eef1e2b28a3ec418e6b81491600317c6bca2ee4eebba400b148fba92d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "ff97ca33ad125d01bfce32cea92d572ba14e3d9ee0324b915d39d9ad602db5d8",
+      "sourceHash": "7b7143f5744f93e50507a3145f82f481407d54308d1fe4fb88fc5d550616cbbb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/byoc/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "56a836848e36b05212642722ec7f6560c43d2bd89d1a90ba7d3b5f92462faa25",
@@ -3071,14 +3071,14 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md": {
-      "sourceHash": "b592f360ef59ef26c72b477747e253d90edf7be685f58720006f972758f9831e",
+      "sourceHash": "46f191a6b824f51f0c8b37aaf58d4451470972654ab4315ec9edf4f1d0ebf60f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md": {
-      "sourceHash": "af7c7b8656273ebb4d969ea4298bd6623f8c72d736ba8e1e82f2c6079ebf3cdb",
+      "sourceHash": "37272099086552e4fe1f05b3a25999f802b12c9208ecb0d9d3c4ab576bc884ea",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/guides/tutorials/management/clusters/dedicated-cluster/scale-cluster/auto-scaling.md": {
       "sourceHash": "7c919bf792eff7893687b8c6ae492d571878b6eb9b0bd44d4acef57d8a6aaecc",
@@ -3121,14 +3121,14 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md": {
-      "sourceHash": "e7d361e20325e8ff773e2b582297ca20c5512762d500a0a121866b1b5f27262d",
+      "sourceHash": "51409f8805bc15d3382b8d75d323fe5fc97256cecb1c91a699a07a19609fb065",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md": {
-      "sourceHash": "8cf88cbbc33e8e9a61f274943533d73805266b3778c080f2ab7dde0fd510d786",
+      "sourceHash": "18ec9c18acd28ce8c527b29d8fa8cc4c685c05557ceee962f91bb7f1c3d88c65",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "translatedAt": "2026-12-22T05:49:35.885Z"
+      "translatedAt": "2026-12-22T08:00:03.927Z"
     },
     "content/en/guides/tutorials/management/clusters/global-cluster/manage-global-cluster.md": {
       "sourceHash": "69c23760a050330fe249602baf39d40541ca8215bb9b56367dba02d2b97a1c15",
