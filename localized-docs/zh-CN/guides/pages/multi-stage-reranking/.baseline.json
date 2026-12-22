@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "multi-stage-reranking",
-    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/architecture/best-practices/multi-stage-reranking.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/multi-stage-reranking.json",
-    "file_sha256": "e8fafbe2ddcbb2b1aba8566a1918c5a77d7290ad0a0e45b7313f96c1a41797d3",
+    "file_sha256": "6ad5c5deadf87eca669a703615403fd1459cbae6868c88dbebcba2a84da04d06",
     "channels": {
-      "current_sha256": "3e24c4fcb3850120e20d8107ddacaa9a0c836d9ed45cafd747adceff6cdd5942",
-      "next_sha256": "3e24c4fcb3850120e20d8107ddacaa9a0c836d9ed45cafd747adceff6cdd5942"
+      "current_sha256": "94433091721e482f4b4196a17fadca57ead99913ac0c274b5d423504971f1895",
+      "next_sha256": "94433091721e482f4b4196a17fadca57ead99913ac0c274b5d423504971f1895"
     }
   },
   "zh_reviewed": {
     "source_sha256": "d0563b3de41ba378273aeef05f7855c1fc1a0fa335575429252c8e45edb2b4a4",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "before-you-start",
-      "en_sha256": "319209d5fe7afc9dd3da8ae5b0489062f6539e79ac5a9b9560f04c5079822a5b",
-      "zh_sha256": "5f8be52d9c98e42c5fcb8609fcfef797d6211f63213f43ff6915c09acbfe48de",
+      "en_sha256": "14c2d3732246b55fb2cde589feafa34c5a1fc5da8b8d57873ac8c25e423a9adc",
+      "zh_sha256": "ab1d4a8377c195eff34e45d518dcd66f15ca78a73384bd28c3b5a9bac0370cbf",
       "code_blocks": []
     },
     {
