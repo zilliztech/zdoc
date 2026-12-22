@@ -5,8 +5,8 @@
   "page": "use-collection-from-a-dedicated-cluster-as-data-source",
   "page_url": "tutorials/development/collection/external-collection/use-collection-from-a-dedicated-cluster-as-data-source",
   "inputs": {
-    "master_commit": "5ffb55338e64a70fe5c4f64c61cc92cd20f36279",
-    "dev_commit": "2e02b6a3550a07a72cccbd1ff1da787ffd6bfbf5",
+    "master_commit": "18a2bd64dcb310ea637bd77264d6774a9857f081",
+    "dev_commit": "89e678b941d81d939f2d2739c935a18ca4202fcd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50943944577",
+  "fetch_run_id": "50944968320",
   "reference_record_id": "toc026cbb2a8a2d7c1c59da4edb"
 }

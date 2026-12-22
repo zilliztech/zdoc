@@ -735,7 +735,7 @@ curl --request POST \
 
 添加 StructArray 字段后，Collection 中原有 Entity 的 `chunks` 及其所有子字段均返回 null。插入新 Entity 时，请确保所有子字段要么均为 null，要么均具有有效值。如果部分子字段设置为 null，而其他子字段具有有效值，插入操作会报错。元素级 null 的子字段可以在单个 Struct 元素中持有 null；详情请参阅[创建 StructArray Field](./create-struct-array)。
 
-### 为现有 StructArray 字段添加子字段 \{#add-a-sub-field-to-an-existing-structarray-field}
+### 为现有 StructArray 字段添加子字段\{#add-a-sub-field-to-an-existing-structarray-field}
 
 使用 `add_collection_field()` 并以子字段路径作为字段名，即可向已持有数据的 StructArray 字段添加子字段。步骤如下：该工作流在兼容 Milvus v3.0.x 的 Dedicated 集群上支持；湖检索型暂不支持。
 

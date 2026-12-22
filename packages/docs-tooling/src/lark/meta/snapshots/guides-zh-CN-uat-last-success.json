@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-21T12:14:00.672Z",
+  "generated_at": "2026-12-22T02:20:23.502Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -295,7 +295,7 @@
         "group": "guides",
         "page": "set-collection-ttl",
         "page_url": "tutorials/development/collection/set-collection-ttl",
-        "inputs_sha256": "0ebe420b5060517c7b03b73d27a231e02675247445fa575f3a132c2e884cdee5",
+        "inputs_sha256": "f112077666e20403fd285d75dbb0e26a16c633d1f20ce00f39f8f6a478848da8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json"
       }
     },
@@ -381,7 +381,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "32f004bc4030248be6f5604044fe9142fe6a7d09093cef391220ff5e60828c49",
+        "inputs_sha256": "5181da2820c298343d8a13cee89de6f7088126512563871cd315577be0264779",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -786,7 +786,7 @@
         "group": "guides",
         "page": "modify-collections",
         "page_url": "tutorials/development/collection/modify-collections",
-        "inputs_sha256": "04b921cffa62f9b3d01265effd35e9662c954edc6e6670c787652f2c251a3db7",
+        "inputs_sha256": "650de44b4f8d6a3caab913f1bb9e634a37a4abce4763b04e2b0fece33fe4a1e2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       }
     },
@@ -827,7 +827,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "0bae59cccd7beb568be0dc1a8d5ef9e190a34705e955934fb03a805b3cf85064",
+        "inputs_sha256": "38451ad8ae179637f311ea4e818754a682f63b6449498168cfe7da074eaae603",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -2387,7 +2387,7 @@
         "group": "guides",
         "page": "manage-snapshots-console",
         "page_url": "tutorials/development/snapshots/manage-snapshots-console",
-        "inputs_sha256": "f8f0bbf7da38dbfd8f4fcc7959384ce9683b163105bc0a5949ca06afae86e1ba",
+        "inputs_sha256": "815b16f070239e3f09ec0cb1ac155d98caf753a1607264aa255e940ffb94e2e2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
         "publish": [
           {
@@ -3509,7 +3509,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "ad21e1064a0278aace896677733d98a797004488b5470e82fe3e4fe759096438",
+        "inputs_sha256": "fb213205a9df2f43c87ae2c157de16b96eaae0abb5563934b7dc824b5669c890",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -3779,7 +3779,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "54509a5fbd1cc5d4eb4213f5c4c796b916ccfbf9c1d2fa4d117a4be7803faf3d",
+        "inputs_sha256": "513860ef67e07b094f4ca7bb02ebf32ab679c859018c9705c90bc046dbb78a05",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -3828,7 +3828,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "67855f170364fef82b29e5d0826594577dca59b587be105d1e784151de6216b9",
+        "inputs_sha256": "8de7677ea13d7a8595f40745eaeabdae2b759e26d1c7b1bdba019a9714dffe40",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
@@ -4208,7 +4208,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "ca12462a2a62318f89ace0ffe171779ae7524d3565e8703bc353e82ec5576b83",
+        "inputs_sha256": "8d459e505382abfdfc641feffbcc711ca7890562c2d433fd97222b94a03abf77",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -5308,7 +5308,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "f34fa3ba3278acac0911f06d88fed86cd387e4595df8090799c6a9c3096f0f12",
+        "inputs_sha256": "8be8f7d24abb12828636f4d153bd0807fc0207cbb558c7a5e849bcb68f87f2c4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       }
     },
@@ -6586,7 +6586,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "eff7e2c68737f91a3fe15b065c6d2d941e6a062e2a7f448f6d2ffe6f7fd3324a",
+        "inputs_sha256": "8d5f9bb37da305a88f1c6b8acfa2681464d1f103adc131b6b81bfbe11c6cc0d7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -8845,7 +8845,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "784746f2c3018ce9360cc12bdd1e33d8982eba63a8700965e0a5a504531b45a7",
+        "inputs_sha256": "1d56d563829e0df16dc7e7c8a2988637a478bbb4afb834a01fca19d74dedb878",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -10967,7 +10967,7 @@
         "group": "guides",
         "page": "multi-stage-reranking",
         "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
-        "inputs_sha256": "3433c171c8e02a1c3c45ead955b63fb167666e0d3b4746e02664f5b33e30796c",
+        "inputs_sha256": "9f7ac86e1d9ab91744adeac453a51cec9f3e5bd887c5e4ad7a49583261ff873b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/multi-stage-reranking.json",
         "publish": [
           {
@@ -11018,7 +11018,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "91af60a9dd04489632804895ed87aed47a0c5f2501ebd36b7ad81ec7fc8bbd18",
+        "inputs_sha256": "ab1c5cc540547fd93e10ee9fd0e658fcd5254dbfcfe0d66554a4ebe87d7ec79a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -11110,7 +11110,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "a72323dd320b846369a2cb1d64add65dd11714628b51212af1df471358f686ce",
+        "inputs_sha256": "982010e73c51d3a4a93c5819261758cfe9dfa07f9630a6adf232f30c8c9a07b8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -12732,7 +12732,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "ea66b9fa0477cad5e5efba9b3d5b63098898c27734e534f6c3a40a5a3f2fc385",
+        "inputs_sha256": "d5cd4b62be844a87d817c494c03d9b479ae1b9bcc0a61788107519c9eeed8a56",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -13595,7 +13595,7 @@
         "group": "guides",
         "page": "changelogs",
         "page_url": "tutorials/get-started/release-notes/changelogs",
-        "inputs_sha256": "8b7829adfbd91ce6c80a836466dc144b63eda5436c6949ec17fe8342414d69b6",
+        "inputs_sha256": "17c6dcf284bfb8a293b62c4f9c898c17dcdd54e5f967e4114abae4d41e734730",
         "record": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
         "publish": [
           {
@@ -13910,7 +13910,7 @@
         "group": "guides",
         "page": "restore-from-backup-files",
         "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
-        "inputs_sha256": "7123ef3adfc35343e160d8f508cc30469d054566c3ffc659b09307675d1ea18f",
+        "inputs_sha256": "cc63d342002765ba1a29a45fa72c346670a0098eda1084f7d50ace717d47a801",
         "record": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
         "publish": [
           {
@@ -17632,7 +17632,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "ea66b9fa0477cad5e5efba9b3d5b63098898c27734e534f6c3a40a5a3f2fc385",
+        "inputs_sha256": "d5cd4b62be844a87d817c494c03d9b479ae1b9bcc0a61788107519c9eeed8a56",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -18774,7 +18774,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "a72323dd320b846369a2cb1d64add65dd11714628b51212af1df471358f686ce",
+        "inputs_sha256": "982010e73c51d3a4a93c5819261758cfe9dfa07f9630a6adf232f30c8c9a07b8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -19226,7 +19226,7 @@
         "group": "guides",
         "page": "manage-snapshots-console",
         "page_url": "tutorials/development/snapshots/manage-snapshots-console",
-        "inputs_sha256": "f8f0bbf7da38dbfd8f4fcc7959384ce9683b163105bc0a5949ca06afae86e1ba",
+        "inputs_sha256": "815b16f070239e3f09ec0cb1ac155d98caf753a1607264aa255e940ffb94e2e2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-snapshots-console.json",
         "publish": [
           {
@@ -19438,7 +19438,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "eff7e2c68737f91a3fe15b065c6d2d941e6a062e2a7f448f6d2ffe6f7fd3324a",
+        "inputs_sha256": "8d5f9bb37da305a88f1c6b8acfa2681464d1f103adc131b6b81bfbe11c6cc0d7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -20246,7 +20246,7 @@
         "group": "guides",
         "page": "pattern-match",
         "page_url": "tutorials/development/search-and-query/filtering/pattern-match",
-        "inputs_sha256": "f34fa3ba3278acac0911f06d88fed86cd387e4595df8090799c6a9c3096f0f12",
+        "inputs_sha256": "8be8f7d24abb12828636f4d153bd0807fc0207cbb558c7a5e849bcb68f87f2c4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/pattern-match.json"
       }
     },
@@ -20864,7 +20864,7 @@
         "group": "guides",
         "page": "modify-collections",
         "page_url": "tutorials/development/collection/modify-collections",
-        "inputs_sha256": "04b921cffa62f9b3d01265effd35e9662c954edc6e6670c787652f2c251a3db7",
+        "inputs_sha256": "650de44b4f8d6a3caab913f1bb9e634a37a4abce4763b04e2b0fece33fe4a1e2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/modify-collections.json"
       }
     },
@@ -21308,7 +21308,7 @@
         "group": "guides",
         "page": "set-collection-ttl",
         "page_url": "tutorials/development/collection/set-collection-ttl",
-        "inputs_sha256": "0ebe420b5060517c7b03b73d27a231e02675247445fa575f3a132c2e884cdee5",
+        "inputs_sha256": "f112077666e20403fd285d75dbb0e26a16c633d1f20ce00f39f8f6a478848da8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/set-collection-ttl.json"
       }
     },
@@ -21886,7 +21886,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "784746f2c3018ce9360cc12bdd1e33d8982eba63a8700965e0a5a504531b45a7",
+        "inputs_sha256": "1d56d563829e0df16dc7e7c8a2988637a478bbb4afb834a01fca19d74dedb878",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -22573,7 +22573,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "32f004bc4030248be6f5604044fe9142fe6a7d09093cef391220ff5e60828c49",
+        "inputs_sha256": "5181da2820c298343d8a13cee89de6f7088126512563871cd315577be0264779",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -23021,7 +23021,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "67855f170364fef82b29e5d0826594577dca59b587be105d1e784151de6216b9",
+        "inputs_sha256": "8de7677ea13d7a8595f40745eaeabdae2b759e26d1c7b1bdba019a9714dffe40",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
@@ -23269,7 +23269,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "ca12462a2a62318f89ace0ffe171779ae7524d3565e8703bc353e82ec5576b83",
+        "inputs_sha256": "8d459e505382abfdfc641feffbcc711ca7890562c2d433fd97222b94a03abf77",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -23640,7 +23640,7 @@
         "group": "guides",
         "page": "multi-stage-reranking",
         "page_url": "tutorials/product-architecture/best-practices/multi-stage-reranking",
-        "inputs_sha256": "3433c171c8e02a1c3c45ead955b63fb167666e0d3b4746e02664f5b33e30796c",
+        "inputs_sha256": "9f7ac86e1d9ab91744adeac453a51cec9f3e5bd887c5e4ad7a49583261ff873b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/multi-stage-reranking.json",
         "publish": [
           {
@@ -23763,7 +23763,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "ad21e1064a0278aace896677733d98a797004488b5470e82fe3e4fe759096438",
+        "inputs_sha256": "fb213205a9df2f43c87ae2c157de16b96eaae0abb5563934b7dc824b5669c890",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -24527,7 +24527,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "91af60a9dd04489632804895ed87aed47a0c5f2501ebd36b7ad81ec7fc8bbd18",
+        "inputs_sha256": "ab1c5cc540547fd93e10ee9fd0e658fcd5254dbfcfe0d66554a4ebe87d7ec79a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -24845,7 +24845,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "0bae59cccd7beb568be0dc1a8d5ef9e190a34705e955934fb03a805b3cf85064",
+        "inputs_sha256": "38451ad8ae179637f311ea4e818754a682f63b6449498168cfe7da074eaae603",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -26779,7 +26779,7 @@
         "group": "guides",
         "page": "restore-from-backup-files",
         "page_url": "tutorials/management/backup-and-restore/restore-from-backup-files",
-        "inputs_sha256": "7123ef3adfc35343e160d8f508cc30469d054566c3ffc659b09307675d1ea18f",
+        "inputs_sha256": "cc63d342002765ba1a29a45fa72c346670a0098eda1084f7d50ace717d47a801",
         "record": "generated/zh-CN/manifests/localized-pages/guides/restore-from-backup-files.json",
         "publish": [
           {
@@ -26938,7 +26938,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "54509a5fbd1cc5d4eb4213f5c4c796b916ccfbf9c1d2fa4d117a4be7803faf3d",
+        "inputs_sha256": "513860ef67e07b094f4ca7bb02ebf32ab679c859018c9705c90bc046dbb78a05",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -27948,7 +27948,7 @@
         "group": "guides",
         "page": "changelogs",
         "page_url": "tutorials/get-started/release-notes/changelogs",
-        "inputs_sha256": "8b7829adfbd91ce6c80a836466dc144b63eda5436c6949ec17fe8342414d69b6",
+        "inputs_sha256": "17c6dcf284bfb8a293b62c4f9c898c17dcdd54e5f967e4114abae4d41e734730",
         "record": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
         "publish": [
           {

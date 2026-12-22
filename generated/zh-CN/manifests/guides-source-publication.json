@@ -1168,7 +1168,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "a9d70d112bb0630dd161057a6a806dc301039435162c0fc821f378b1be9d6871",
+      "sha256": "6b361589e852bc3844d7ab7060be848b8be998a703e5167767e462ef9afd70b6",
       "docToken": "zh-add-fields-to-an-existing-collection",
       "revisionId": null
     },
@@ -2902,7 +2902,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "cec393a425f79defee46f987e52f21485ba5781fe81f4382cbc0a0f1815fd194",
+      "sha256": "c80ae26e857d7eacc8cf6aac329efe90224c212f606745985daac4f2c3611692",
       "docToken": "zh-add-fields-to-an-existing-collection",
       "revisionId": null
     },
@@ -3292,7 +3292,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/snapshots/snapshots.md",
-      "sha256": "890c8b85b74c545c3bea678a646e451cd184b7b2f0f8f5ccb577292ccfed52b4",
+      "sha256": "71b065ebe8bfef5e716768634dc9545a20c51d27652cb6cedb90eb8bbc15ca62",
       "docToken": "zh-snapshots",
       "revisionId": null
     },
