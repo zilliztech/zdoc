@@ -243,6 +243,7 @@ test('checks the whole batch against open PRs and verifies precisely the changed
   assert.deepEqual(observedLive,{master:nextMaster,dev:nextDev,source:nextSource})
 
   for (const protectedFile of [
+    'scripts/docs-workflow/master-tooling-sync-guides-state.js',
     'config/guides/en/Variables.json',
     'config/guides/en/product-names.yaml',
     'config/guides/en/fragments/note.md',
