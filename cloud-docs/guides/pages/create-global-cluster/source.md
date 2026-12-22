@@ -27,7 +27,7 @@ If you need to enable the global cluster feature for an existing cluster, see [M
 
 - Currently, this feature is available in all AWS regions and in the Google Cloud us-central1 and us-east4 regions. To create a global cluster in Google Cloud regions, [contact us](http://support.zilliz.com).
 
-- You cannot create a Global Cluster on Milvus 3.0.x. Clusters compatible with Milvus 3.0.x also cannot be converted to a Global Cluster.
+- Global Clusters are compatible with Milvus 3.0.x. You can select Milvus 3.0 when creating a Global Cluster. Converting an existing Dedicated cluster that already runs Milvus 3.0.x to a Global Cluster is not yet supported.
 
 ## Create a global cluster
 
