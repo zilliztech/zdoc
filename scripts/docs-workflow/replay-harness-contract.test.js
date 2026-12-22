@@ -57,6 +57,7 @@ test('the real Feature replay is optional, compares one pinned input and has no 
   assert.match(jobs.feature_baseline.steps[0].run, /refs\/heads\/dev/)
   assert.match(jobs.feature_baseline.steps[0].run, /test "\$tip" = "\$EXPECTED_DEV"/)
   assert.equal(jobs.feature_replay.needs, 'feature_baseline')
+  assert.equal(jobs.feature_replay['runs-on'], 'ubuntu-24.04')
   assert.deepEqual(jobs.feature_replay.strategy.matrix.lane, ['full', 'incremental'])
   assert.deepEqual(jobs.feature_comparison.needs, ['feature_baseline', 'feature_replay'])
   for (const job of [jobs.feature_replay, jobs.feature_comparison]) {

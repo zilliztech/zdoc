@@ -91,7 +91,8 @@ jobs:
 
   feature_replay:
     needs: feature_baseline
-    runs-on: ubuntu-latest
+    # The locked Playwright headless shell requires a supported Ubuntu image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     permissions:
       contents: read
