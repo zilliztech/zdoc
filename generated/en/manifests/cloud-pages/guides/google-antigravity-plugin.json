@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "google-antigravity-plugin",
-  "master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
-  "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
+  "master_sha": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
+  "dev_commit": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
   "channel": "next",
   "source_sha256": "fb0ffec210bec175e0ac4c08ad67b452dda2e7f7090522e61ba6aa22b1dc80c3",
   "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",

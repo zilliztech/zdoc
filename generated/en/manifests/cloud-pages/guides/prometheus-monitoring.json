@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "prometheus-monitoring",
-  "master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
-  "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
+  "master_sha": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
+  "dev_commit": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
   "channel": null,
   "source_sha256": "09d6809b3d2f9d3b96e97214dd02e22867562fb50525540d396db86392e8fae7",
   "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "integrate-with-azure-blob-storage",
-  "master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
-  "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
+  "master_sha": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
+  "dev_commit": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
   "channel": null,
   "source_sha256": "769c2e63984cc76b9d0fd2debd2c5f7a81c31ea05aff75b41f8470842741ef02",
   "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
