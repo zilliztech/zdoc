@@ -40,9 +40,14 @@ test('node config derives from the manuals registry', () => {
   assert.equal(config.byManual.get('node').sidebarPath, 'generated/en/sidebars/node.sidebar.js')
 })
 
+test('the Java manual belongs to shared-docs', () => {
+  assert.equal(isSharedDocGroup('java'), true)
+  assert.deepEqual(sharedGroupConfig('java').manuals, ['java'])
+})
+
 test('non-shared groups and unknown groups are rejected', () => {
-  assert.equal(isSharedDocGroup('java'), false)
-  assert.throws(() => sharedGroupConfig('java'), /Unsupported shared-docs group/)
+  assert.equal(isSharedDocGroup('cli'), false)
+  assert.throws(() => sharedGroupConfig('cli'), /Unsupported shared-docs group/)
   assert.throws(() => sharedGroupConfig('not-a-group'), /Unsupported shared-docs group/)
 })
 

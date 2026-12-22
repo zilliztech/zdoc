@@ -89,6 +89,7 @@ const LOCALIZED_PUBLISH_FILES = Object.freeze([
 ])
 const GIT_TOC_COMPILER_FILES = Object.freeze([
   'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts',
+  'packages/docs-tooling/src/toc/adapters/git-blobs.ts',
   'packages/docs-tooling/src/toc/adapters/control-plane.ts',
   'packages/docs-tooling/src/toc/adapters/dev-sidebar-reader.ts',
   'packages/docs-tooling/src/toc/adapters/fs-reader.ts',

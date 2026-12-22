@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { loadTocGuidesControlPlaneFromStore } from '../../shared-docs/adapters/toc-guides-store.ts'
 import { BatchGitStore, batchBudget } from '../../shared-docs/adapters/updates/batch-source.ts'
+import { decodeGitBlobs } from '../adapters/git-blobs.ts'
 import { readTocSiteFromGitRef } from '../adapters/git-reader.ts'
 import { buildTocGuidesControlPlaneFromBlobs, localizedPagePublish, parsePageYamlMeta } from '../adapters/control-plane-blobs.ts'
 import {
@@ -655,6 +656,33 @@ describe('toc control-plane', () => {
     expect(subtopicIdx).toBeGreaterThan(nonBitable.findIndex(c => c.node_token === thirdLeaf.node_token))
   })
 
+  it('reads pinned multi-byte page bodies in order and stops on a missing listed object', async () => {
+    const repo = makeTempDir('toc-cp-batch-')
+    buildEnFixture(repo)
+    // Put the page definition and its body on opposite sides of a 128-blob batch.
+    writeFileTree(repo, Object.fromEntries(Array.from({ length: 127 }, (_, i) =>
+      [`cloud-docs/guides/pages/aaa-${i}/source.md`, `# 见出し ${i}\n`])))
+    const source = 'cloud-docs/guides/pages/cloud-guide/source.md'
+    writeFileSync(join(repo, source), '# 测试指南\n\n## More details\n')
+    const masterCommit = initGitCommit(repo)
+    writeFileSync(join(repo, source), '# Uncommitted change\n')
+    const pinned = await loadTocGuidesControlPlaneFromGit({ site: 'en', masterRepository: repo, masterCommit })
+    expect(pinned.view.pagesById.get('cloud-guide')?.title).toBe('测试指南')
+    expect(pinned.view.pagesById.get('next-only-page')?.title).toBe('Next Only Page')
+
+    // Create a separate tree referencing an absent blob. Leave HEAD intact.
+    const git = (...args: string[]) => execFileSync('git', ['-C', repo, ...args], {
+      encoding: 'utf8',
+      env: { ...process.env, GIT_AUTHOR_NAME: 'Test', GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'Test', GIT_COMMITTER_EMAIL: 'test@example.com' },
+    }).trim()
+    git('update-index', '--cacheinfo', '100644', 'a'.repeat(40), source)
+    const incomplete = git('commit-tree', git('write-tree', '--missing-ok'), '-m', 'missing object')
+    await expect(loadTocGuidesControlPlaneFromGit({
+      site: 'en', masterRepository: repo, masterCommit: incomplete,
+    })).rejects.toThrow(/Invalid pinned Git page blob/)
+  })
+
   it('fails closed on stray YAML files and validateToc static errors in both filesystem and Git loaders', async () => {
     const repo = makeTempDir('toc-cp-validate-fail-')
     buildEnFixture(repo)
@@ -806,4 +834,15 @@ describe('Chinese page configuration across TOC readers', () => {
   it.each(['[]', 'null', '[{ manual: guides, path: ../unsafe }]'])('rejects invalid publish: %s instead of treating it as omitted', value => {
     expect(() => parsePageYamlMeta(`schema_version: 1\nmode: zh_only\npublish: ${value}\n`, 'example')).toThrow(/CONFIG_/)
   })
+})
+
+it('rejects a missing, misbound, truncated or surplus Git batch frame', () => {
+  const oid = 'a'.repeat(40)
+  const frame = Buffer.from(oid + ' blob 4\n文\n\n')
+  const expected = [{ path: 'a.md', oid }]
+  expect(decodeGitBlobs(frame, expected)[0].bytes.toString()).toBe('文\n')
+  expect(() => decodeGitBlobs(frame, [{ path: 'a.md', oid: 'b'.repeat(40) }])).toThrow(/Invalid pinned/)
+  expect(() => decodeGitBlobs(frame.subarray(0, -1), expected)).toThrow(/Invalid pinned/)
+  expect(() => decodeGitBlobs(Buffer.from(oid + ' missing\n'), expected)).toThrow(/Invalid pinned/)
+  expect(() => decodeGitBlobs(Buffer.concat([frame, frame]), expected)).toThrow(/trailing Git/)
 })

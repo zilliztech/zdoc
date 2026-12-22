@@ -1,3 +1,4 @@
+import { decodeGitBlobs } from './git-blobs.ts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, readFileSync } from 'node:fs'
@@ -230,7 +231,7 @@ export async function computeTocTreeSha256(
 function runGit(
   repository: string,
   args: readonly string[],
-  options: { allowFailure?: boolean; encoding?: 'utf8' | 'buffer' } = {},
+  options: { allowFailure?: boolean; encoding?: 'utf8' | 'buffer'; input?: string } = {},
 ): { status: number; stdout: string | Buffer } {
   const baseEnv = Object.fromEntries(
     Object.entries(process.env).filter(
@@ -241,7 +242,8 @@ function runGit(
     const stdout = execFileSync('git', ['--no-replace-objects', '-C', repository, ...args], {
       encoding: options.encoding ?? 'utf8',
       maxBuffer: 32 * 1024 * 1024,
-      stdio: ['ignore', 'pipe', 'pipe'],
+      input: options.input ? Buffer.from(options.input) : undefined,
+      stdio: [options.input ? 'pipe' : 'ignore', 'pipe', 'pipe'],
       env: {
         ...baseEnv,
         GIT_CONFIG_NOSYSTEM: '1',
@@ -259,7 +261,7 @@ function runGit(
       return { status: err.status ?? 1, stdout: options.encoding === 'buffer' ? Buffer.alloc(0) : '' }
     }
     const stderr = Buffer.isBuffer(err.stderr) ? err.stderr.toString('utf8') : String(err.stderr || err.message || '')
-    throw new Error(`git ${args.join(' ')} failed in ${repository}: ${stderr.trim()}`)
+    throw new Error(`git ${args.join(' ')} failed in ${repository}: ${stderr.trim()}`, { cause: error })
   }
 }
 
@@ -269,27 +271,29 @@ function assertValidCommitSha(commit: string, label: string): void {
   }
 }
 
+type TreeBlob = { oid: string; path: string }
+
 function listGitTreeBlobs(
   repository: string,
   commit: string,
   treePrefix: string,
-): Array<{ mode: string; path: string }> {
+): TreeBlob[] {
   const result = runGit(repository, ['ls-tree', '-r', '-z', commit, '--', treePrefix], {
     allowFailure: true,
     encoding: 'utf8',
   })
   if (result.status !== 0) return []
-  const out: Array<{ mode: string; path: string }> = []
+  const out: TreeBlob[] = []
   for (const line of String(result.stdout).split('\0')) {
     if (!line) continue
     const match = /^([0-7]{6}) (blob|tree|commit) ([a-f0-9]{40})\t(.+)$/u.exec(line)
     if (!match) continue
-    const [, mode, type, , filePath] = match
+    const [, mode, type, oid, filePath] = match
     if (mode === '120000') {
       throw new Error(`Symbolic link entry is forbidden in Git tree ${commit}: ${filePath}`)
     }
     if (type === 'blob') {
-      out.push({ mode, path: filePath })
+      out.push({ oid, path: filePath })
     }
   }
   return out.sort((left, right) => compareCodePoints(left.path, right.path))
@@ -459,6 +463,29 @@ export async function loadTocGuidesControlPlane(
   }
 }
 
+// Only tree-listed object IDs reach stdin. Git's batch framing counts bytes,
+// so a multi-byte title or a newline in the body cannot shift the next blob.
+function* readPageBlobs(repository: string, blobs: TreeBlob[]): Generator<[string, string]> {
+  for (let start = 0; start < blobs.length; start += 128) {
+    const group = blobs.slice(start, start + 128)
+    let bytes: Buffer
+    try {
+      const input = group.map(blob => blob.oid).join('\n') + '\n'
+      bytes = runGit(repository, ['cat-file', '--batch'], { input, encoding: 'buffer' }).stdout as Buffer
+    } catch (error) {
+      // Preserve the 32 MiB per-object limit for unusually large groups.
+      const cause = (error as {cause?: NodeJS.ErrnoException}).cause
+      if (cause?.code !== 'ENOBUFS') throw error
+      for (const blob of group) {
+        const raw = runGit(repository, ['cat-file', 'blob', blob.oid], { encoding: 'buffer' })
+        yield [blob.path, raw.stdout.toString('utf8')]
+      }
+      continue
+    }
+    for (const file of decodeGitBlobs(bytes, group)) yield [file.path, file.bytes.toString('utf8')]
+  }
+}
+
 function scanGitPagesFromCommit(
   repository: string,
   commit: string,
@@ -467,18 +494,11 @@ function scanGitPagesFromCommit(
   const blobs = listGitTreeBlobs(repository, commit, prefix)
   const pageYamlById = new Map<string, string>()
   const sourceMdById = new Map<string, string>()
-  for (const blob of blobs) {
-    const rel = blob.path.slice(`${prefix}/`.length)
-    const parts = rel.split('/')
-    if (parts.length !== 2) continue
-    const [pageId, fileName] = parts
-    if (fileName === 'page.yaml') {
-      const bytes = readGitBlobIfExists(repository, commit, blob.path)
-      if (bytes) pageYamlById.set(pageId, bytes.toString('utf8'))
-    } else if (fileName === 'source.md') {
-      const bytes = readGitBlobIfExists(repository, commit, blob.path)
-      if (bytes) sourceMdById.set(pageId, bytes.toString('utf8'))
-    }
+  const pages = blobs.filter(blob => /^[^/]+\/(page\.yaml|source\.md)$/u.test(blob.path.slice(prefix.length + 1)))
+  for (const [path, text] of readPageBlobs(repository, pages)) {
+    const [pageId, name] = path.slice(prefix.length + 1).split('/')
+    if (name === 'page.yaml') pageYamlById.set(pageId, text)
+    else sourceMdById.set(pageId, text)
   }
   const result = new Map<string, { info: ParsedPageYamlMeta; sourceMd?: string }>()
   for (const [pageId, yamlText] of pageYamlById) {

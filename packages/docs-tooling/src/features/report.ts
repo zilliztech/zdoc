@@ -25,14 +25,45 @@ function read(root: string, file: string) {
   return readFileSync(path, 'utf8')
 }
 
-// Report source references before TOC projection removes retired pages.
-// The regular TOC validator remains responsible for routes, targets and mounts.
+function* workingBodies(root: string): Iterable<[string, string]> {
+  const pages = 'cloud-docs/guides/pages'
+  for (const page of entries(root, pages)) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page)) continue
+    const directory = `${pages}/${page}`
+    if (!entries(root, directory).includes('source.md')) continue
+    const file = `${directory}/source.md`
+    yield [file, read(root, file)]
+  }
+}
+
+function* workingNavigation(root: string): Iterable<[string, string]> {
+  for (const site of ['en', 'zh-CN']) {
+    const directory = `toc/${site}/guides`
+    for (const name of entries(root, directory)) {
+      if (!name.endsWith('.yaml')) continue
+      const file = `${directory}/${name}`
+      yield [file, read(root, file)]
+    }
+  }
+}
+
 export function releaseReport(root: string, promote?: string) {
-  const files = readFeatureFiles(root)
+  return reportSources(readFeatureFiles(root), workingBodies(root), workingNavigation(root), promote)
+}
+
+// Report references before TOC projection removes retired pages.
+// The regular TOC validator remains responsible for routes, targets and mounts.
+export function reportSources(
+  files: Map<string, string>,
+  bodies: Iterable<[string, string]>,
+  navigation: Iterable<[string, string]>,
+  promote?: string,
+) {
   const original = parseFeatureCatalog(files)
   if (promote !== undefined) {
     const feature = original.get(promote)
     if (!feature) throw new Error(`FEATURE_UNKNOWN_ID: ${promote}`)
+    files = new Map(files)
     files.set(`releases/features/${promote}.yaml`, JSON.stringify({ ...feature, stage: 'current' }))
   }
   const catalog = promote === undefined ? original : parseFeatureCatalog(files)
@@ -40,13 +71,7 @@ export function releaseReport(root: string, promote?: string) {
     id, { ...feature, body: [] as string[], navigation: [] as Reference[] },
   ]))
   const changedCurrentBodies: string[] = []
-  const pages = 'cloud-docs/guides/pages'
-  for (const page of entries(root, pages)) {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page)) continue
-    const directory = `${pages}/${page}`
-    if (!entries(root, directory).includes('source.md')) continue
-    const file = `${directory}/source.md`
-    const source = read(root, file)
+  for (const [file, source] of bodies) {
     if (!source.includes('Feature')) continue
     const shell = validateSourceShell(source, { file })
     if ('errors' in shell) throw new Error(`${file}: ${shell.errors[0].message}`)
@@ -75,15 +100,11 @@ export function releaseReport(root: string, promote?: string) {
     }
     if (Array.isArray(node.pages)) for (const child of node.pages) collect(child, file, site, seen)
   }
-  for (const site of ['en', 'zh-CN'] as const) {
-    const directory = `toc/${site}/guides`
-    for (const name of entries(root, directory)) {
-      if (!name.endsWith('.yaml')) continue
-      const file = `${directory}/${name}`
-      const parsed = parseYaml(read(root, file), 'TOC_SCHEMA_INVALID', { file })
-      if ('errors' in parsed) throw new Error(`${file}: ${parsed.errors[0].message}`)
-      collect(parsed.document.value, file, site, new Set())
-    }
+  for (const [file, source] of navigation) {
+    const site = file.startsWith('toc/en/') ? 'en' : 'zh-CN'
+    const parsed = parseYaml(source, 'TOC_SCHEMA_INVALID', { file })
+    if ('errors' in parsed) throw new Error(`${file}: ${parsed.errors[0].message}`)
+    collect(parsed.document.value, file, site, new Set())
   }
   return { simulatedPromotion: promote ?? null, changedCurrentBodies, features: [...byId.values()] }
 }

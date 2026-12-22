@@ -353,7 +353,22 @@ async function validateMdxPath(repositoryRoot: string, relativePath: string, ver
 
 async function executeExplicitCommand(argv: string[], repositoryRoot: string): Promise<boolean> {
   if (argv[0] === 'features') {
-    if (argv[1] !== 'report') throw new Error('Usage: features report [--promote <id>]');
+    if (argv[1] === 'impact') {
+      const options = parseOptions(argv.slice(2));
+      for (const key of Object.keys(options)) {
+        if (key !== 'base' && key !== 'head') throw new Error(`Unknown features impact option: --${key}`);
+      }
+      // The pinned TOC reader also loads extensionless Shared adapter imports.
+      // Use the workspace loader for both native and wrapped CLI invocations.
+      const {loadTypeScript} = requireFromDocsTooling('../../../scripts/lib/load-typescript.js') as {
+        loadTypeScript: (file: string) => typeof import('./features/impact.ts');
+      };
+      const {featureImpact} = loadTypeScript(requireFromDocsTooling.resolve('./features/impact.ts'));
+      const impact = featureImpact(repositoryRoot, requiredOption(options, 'base'), requiredOption(options, 'head'));
+      process.stdout.write(JSON.stringify(impact, null, 2) + '\n');
+      return true;
+    }
+    if (argv[1] !== 'report') throw new Error('Usage: features report [--promote <id>] | features impact --base <sha> --head <sha>');
     const options = parseOptions(argv.slice(2));
     for (const key of Object.keys(options)) {
       if (key !== 'promote') throw new Error(`Unknown features report option: --${key}`);
