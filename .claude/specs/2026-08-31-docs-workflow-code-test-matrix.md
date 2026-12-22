@@ -1,5 +1,14 @@
 # Docs workflow code-to-test matrix
 
+The `guides-feature-comparison` entry covers the six release CLI modules,
+the Guides planner, the read-only comparison harness and its workflow.
+Run `pnpm test:replay:feature-guides` and `pnpm test:replay:pure-git-publish`,
+then the selected replay contracts, matrix, workflow policy and diff checks.
+PR CI runs the fast direction, routing and comparison tests through `pnpm test:replay`.
+Use the opt-in [two-site replay](../../runbook/release-channel-gating.md#compare-a-feature-on-real-guides-inputs)
+for real-runner evidence. Each lane compiles a seed and two stage transitions,
+so this workload is separate from the daily and per-PR suites.
+
 The `grouped-vitest-harness` entry covers `package.json` and the whole
 `scripts/testing/**` tree. Its focused command is `pnpm test:vitest-groups`; both complete
 `pnpm test:shared-docs` and `pnpm test:frontend` gates, workflow matrix and diff

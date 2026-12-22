@@ -23,11 +23,12 @@ test('package scripts expose stable focused and aggregate replay harness entrypo
     'test:replay:shared-docs-cloud-pages': 'node --test scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js',
     'test:replay:git-toc': 'node --test scripts/docs-workflow/replay-git-toc.test.js',
     'test:replay:pure-git-publish': 'node --test scripts/docs-workflow/replay-pure-git-publish.test.js',
+    'test:replay:feature-guides': 'node --test scripts/docs-workflow/replay-feature-guides.test.js',
     'test:replay:localized-pages': 'node --test scripts/docs-workflow/replay-localized-pages.test.js',
     'test:replay:requested': 'node --test scripts/docs-workflow/replay-requested-guides.test.js',
     'test:workflow-matrix': 'node --test scripts/docs-workflow/select-tests-for-changes.test.js',
     'test:for-change': 'node scripts/docs-workflow/select-tests-for-changes.js',
-    'test:replay': 'node --test --test-concurrency=4 scripts/docs-workflow/replay-harness-contract.test.js scripts/docs-workflow/select-tests-for-changes.test.js scripts/docs-workflow/replay-fetch-publication-fifo.test.js scripts/docs-workflow/replay-recovery-plan.test.js scripts/docs-workflow/replay-requested-guides.test.js scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js scripts/docs-workflow/replay-localized-pages.test.js scripts/docs-workflow/replay-cloud-pages.test.js scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js scripts/docs-workflow/replay-git-toc.test.js scripts/docs-workflow/replay-pure-git-publish.test.js',
+    'test:replay': 'node --test --test-concurrency=4 scripts/docs-workflow/replay-harness-contract.test.js scripts/docs-workflow/select-tests-for-changes.test.js scripts/docs-workflow/replay-fetch-publication-fifo.test.js scripts/docs-workflow/replay-recovery-plan.test.js scripts/docs-workflow/replay-requested-guides.test.js scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js scripts/docs-workflow/replay-localized-pages.test.js scripts/docs-workflow/replay-cloud-pages.test.js scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js scripts/docs-workflow/replay-git-toc.test.js scripts/docs-workflow/replay-pure-git-publish.test.js scripts/docs-workflow/replay-feature-guides.test.js',
     'test:replay:all': 'pnpm run test:replay && pnpm run test:replay:translation',
   }
   for (const [name, command] of Object.entries(expected)) assert.equal(scripts[name], command, name)
@@ -43,6 +44,31 @@ test('PR and scheduled CI use the stable replay harness entrypoints', () => {
   const scheduledWorkflow = read('.github/workflows/replay-tests.yml')
   assert.match(pullRequestWorkflow, /- run: pnpm test:replay(?:\r?\n|$)/u)
   assert.match(scheduledWorkflow, /run: pnpm test:replay:translation(?:\r?\n|$)/u)
+})
+
+test('the real Feature replay is optional, compares one pinned input and has no writer', () => {
+  const source = read('.github/workflows/replay-tests.yml')
+  const { jobs, on } = require('js-yaml').load(source)
+  assert.equal(on.workflow_dispatch.inputs.feature_dev_sha.required, false)
+  for (const name of ['translation_replay', 'dev_real_asset_replay']) {
+    assert.equal(jobs[name].if, '${{ !inputs.feature_dev_sha }}')
+  }
+  assert.match(jobs.feature_baseline.if, /github.event_name == 'workflow_dispatch'/)
+  assert.match(jobs.feature_baseline.steps[0].run, /refs\/heads\/dev/)
+  assert.match(jobs.feature_baseline.steps[0].run, /test "\$tip" = "\$EXPECTED_DEV"/)
+  assert.equal(jobs.feature_replay.needs, 'feature_baseline')
+  assert.deepEqual(jobs.feature_replay.strategy.matrix.lane, ['full', 'incremental'])
+  assert.deepEqual(jobs.feature_comparison.needs, ['feature_baseline', 'feature_replay'])
+  for (const job of [jobs.feature_replay, jobs.feature_comparison]) {
+    assert.deepEqual(job.permissions, { contents: 'read' })
+    assert.equal(job.steps[0].with['persist-credentials'], false)
+    assert.equal(job.steps[0].with.ref, '${{ github.sha }}')
+    assert.doesNotMatch(JSON.stringify(job), /secrets\.|continue-on-error|git push|docs-production-dev/)
+  }
+  assert.equal(jobs.feature_replay.steps.at(-1).with.path, '${{ runner.temp }}/${{ matrix.lane }}.json')
+  assert.match(jobs.feature_comparison.steps.at(-1).run, /replay-feature-guides\.js compare/)
+  assert.match(read('README.md'), /pnpm test:replay:feature-guides/)
+  assert.match(read('runbook/release-channel-gating.md'), /feature_dev_sha/)
 })
 
 test('PR CI blocks merges on any dev-compat failure and attributes it in the message', () => {
