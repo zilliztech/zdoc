@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "create-cluster",
-  "master_sha": "040ead97a035ec4b53e6266ce2956518c367b574",
-  "dev_commit": "74b18c61564afe3ac5a3299a5d4cbb040e7a938e",
+  "master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
+  "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
   "channel": null,
-  "source_sha256": "3f4f0801fd7bf6c4ba6ffe79a2df1c8f3039dfc976446d21dd2cf1ff4391a763",
-  "shared_config_sha256": "204327eac60898085a40d0b14f9523403390dc8e889f1c0c3a90160d86471c4d",
+  "source_sha256": "b95f2e3fdc2024af87e2c7a671bd782fa04cdac1cb3614aaa84b1ee3bb3ac527",
+  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
-      "sha256": "b592f360ef59ef26c72b477747e253d90edf7be685f58720006f972758f9831e",
+      "sha256": "46f191a6b824f51f0c8b37aaf58d4451470972654ab4315ec9edf4f1d0ebf60f",
       "channels": {
-        "current_sha256": "448ca825b0f333152fb7b14ced300330c07f7a5c3e5a044c22e02c7dfa2104e3",
-        "next_sha256": "448ca825b0f333152fb7b14ced300330c07f7a5c3e5a044c22e02c7dfa2104e3"
+        "current_sha256": "aa7cc3529acd65cbac47a6afafe76a985b2ecb1af9e5b6f9f92d647a1f274fb6",
+        "next_sha256": "aa7cc3529acd65cbac47a6afafe76a985b2ecb1af9e5b6f9f92d647a1f274fb6"
       }
     },
     {

@@ -210,7 +210,7 @@ If you need to convert an existing cluster to a [global cluster](./global-cluste
 
 <Admonition type="info" title="Note">
 
-- Converting a Dedicated cluster that already runs Milvus 3.0.x to a Global Cluster is not yet supported.
+- Converting a Dedicated cluster that already runs Milvus 3.0.x to a Global Cluster is available when your organization has access. If your organization does not have access, the console indicates that Global Cluster conversion for Milvus 3.0 or later is unavailable.
 
 - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 

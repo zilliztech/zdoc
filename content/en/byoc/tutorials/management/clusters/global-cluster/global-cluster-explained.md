@@ -80,7 +80,7 @@ For details, see [Switchover and Failover](./switchover-and-failover).
 
 - **Access Control**: You need to be a Project Admin to configure a global cluster
 
-- **Milvus version**: Global Clusters are compatible with Milvus 3.0.x. You can select Milvus 3.0 when creating a Global Cluster, and you can upgrade an existing Global Cluster from Milvus 2.6.x to Milvus 3.0.x.
+- **Milvus version**: Global Clusters are compatible with Milvus 3.0.x. You can select Milvus 3.0 when creating a Global Cluster, and you can upgrade an existing Global Cluster from Milvus 2.6.x to Milvus 3.0.x. Converting an existing Dedicated cluster that already runs Milvus 3.0.x to a Global Cluster is available when your organization has access. If your organization does not have access, the console indicates that Global Cluster conversion for Milvus 3.0 or later is unavailable.
 
 - **Cluster configuration**:
 
@@ -118,7 +118,5 @@ For details, see [Switchover and Failover](./switchover-and-failover).
 
     - Customer-managed encryption key ([CMEK](/docs/byoc/cmek)) is not supported for a global cluster. If a cluster has CMEK enabled, it cannot be converted to a global cluster.
 
-
-    - Converting an existing Dedicated cluster that already runs Milvus 3.0.x to a Global Cluster is not yet supported.
 
     - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.

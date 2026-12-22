@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "global-cluster-explained",
-  "master_sha": "040ead97a035ec4b53e6266ce2956518c367b574",
-  "dev_commit": "74b18c61564afe3ac5a3299a5d4cbb040e7a938e",
+  "master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
+  "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
   "channel": null,
-  "source_sha256": "17bfe2f3682bd737641123195adb75ba14083ac068c2058301903ea02075b5fb",
-  "shared_config_sha256": "204327eac60898085a40d0b14f9523403390dc8e889f1c0c3a90160d86471c4d",
+  "source_sha256": "f78b3b3482e00376054e16449f520d7a9b1f65072acfe85a26189c9da847cdb3",
+  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "8cf88cbbc33e8e9a61f274943533d73805266b3778c080f2ab7dde0fd510d786",
+      "sha256": "18ec9c18acd28ce8c527b29d8fa8cc4c685c05557ceee962f91bb7f1c3d88c65",
       "channels": {
-        "current_sha256": "907f523a187d34a6ddbfd53fbf9f55d22c862356ff1d6443b80157f9660c9e20",
-        "next_sha256": "907f523a187d34a6ddbfd53fbf9f55d22c862356ff1d6443b80157f9660c9e20"
+        "current_sha256": "4457febf18fe991987e121ba9706c5e874f835ffed74b3fc04c4cf3cb2770b32",
+        "next_sha256": "4457febf18fe991987e121ba9706c5e874f835ffed74b3fc04c4cf3cb2770b32"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "ff97ca33ad125d01bfce32cea92d572ba14e3d9ee0324b915d39d9ad602db5d8",
+      "sha256": "7b7143f5744f93e50507a3145f82f481407d54308d1fe4fb88fc5d550616cbbb",
       "channels": {
-        "current_sha256": "cbaf2effb5cff3d56cc8ba3548367606711bcf01edb04f4322be78505888863b",
-        "next_sha256": "cbaf2effb5cff3d56cc8ba3548367606711bcf01edb04f4322be78505888863b"
+        "current_sha256": "418d7404442b1bd7a2c49b9a8aff92ea836af75365877cd544da2ecd2dd682d5",
+        "next_sha256": "418d7404442b1bd7a2c49b9a8aff92ea836af75365877cd544da2ecd2dd682d5"
       }
     }
   ],

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "release-notes-2511",
-  "master_sha": "040ead97a035ec4b53e6266ce2956518c367b574",
-  "dev_commit": "74b18c61564afe3ac5a3299a5d4cbb040e7a938e",
+  "master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
+  "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
   "channel": null,
   "source_sha256": "6dae0d544c48bccee81624123fd5c7720a86279ad9cd431cccf0e174a65499f0",
-  "shared_config_sha256": "204327eac60898085a40d0b14f9523403390dc8e889f1c0c3a90160d86471c4d",
+  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
   "outputs": [
     {
       "manual": "guides",
