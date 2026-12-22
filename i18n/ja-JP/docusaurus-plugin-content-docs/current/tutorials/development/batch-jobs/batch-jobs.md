@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-batch-jobs
 sidebar_label: "バッチジョブ"
-sidebar_position: 155
+sidebar_position: 156
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/batch-jobs/source.md"
 
 ---

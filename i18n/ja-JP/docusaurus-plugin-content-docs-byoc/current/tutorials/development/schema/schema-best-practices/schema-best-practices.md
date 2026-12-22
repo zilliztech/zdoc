@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-schema-best-practices
 sidebar_label: "ベストプラクティス"
-sidebar_position: 172
+sidebar_position: 173
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/schema-best-practices/source.md"
 
 ---

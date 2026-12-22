@@ -356,9 +356,9 @@
       "translatedAt": "2026-12-21T10:10:15.167Z"
     },
     "content/en/byoc/tutorials/development/collection/truncate-collection.md": {
-      "sourceHash": "8f22d259142e0806ffd67cced75cd3c28ea78533b93e3d962d425f4d6d4fa1cf",
+      "sourceHash": "2bb77ccb0da0792c64ca5db1b54080bc71bffcf45371030399a5b6f87efc04ea",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/truncate-collection.md",
-      "translatedAt": "2026-12-16T08:48:12.054Z"
+      "translatedAt": "2026-12-22T12:49:41.628Z"
     },
     "content/en/byoc/tutorials/development/collection/view-collections.md": {
       "sourceHash": "3e5d5d900f34509abffe69d21a490f1fbfd9c68c9a555eedb0bc9486c38f06b2",
@@ -636,9 +636,9 @@
       "translatedAt": "2026-11-09T12:49:41.519Z"
     },
     "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-best-practices.md": {
-      "sourceHash": "ecf0f2bfc503db372109ef10a778fe23edb2d19211f703b0dd5567b127def6dc",
+      "sourceHash": "498d8cd28b827e41df3d7a4639713f7a1f0fcc2464d2a0e339f43a12f71c306e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "translatedAt": "2026-12-16T08:49:38.390Z"
+      "translatedAt": "2026-12-22T12:49:41.628Z"
     },
     "content/en/byoc/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
       "sourceHash": "dd5f24a8bf976ecd59253085a2dc45aca881606ca4cec2e99a6486699bc1d7ad",
@@ -1801,9 +1801,9 @@
       "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/batch-jobs.md": {
-      "sourceHash": "b5c401c268db135ab863d9b26c762d191e095bcc6fc2c9a92b1f275011bb9a13",
+      "sourceHash": "9c8950e7304f68df9581ab790492e2aaa579ea7ca52ae2c2e87d794e300e2987",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/batch-jobs.md",
-      "translatedAt": "2026-12-16T17:55:36.235Z"
+      "translatedAt": "2026-12-22T12:49:41.628Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/data-backfill.md": {
       "sourceHash": "7a1aa19fc75aff0b737ff2fa6e6f1f898dc9e6edfc72ea5804d45d2f972952cc",
@@ -1815,10 +1815,15 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/k-means-clustering.md",
       "translatedAt": "2026-12-16T17:55:36.235Z"
     },
+    "content/en/guides/tutorials/development/batch-jobs/knn-search.md": {
+      "sourceHash": "0b0c1a089534b38fbf166296d9f613f04558636c273a7c2f6157f691b7ea2c01",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/knn-search.md",
+      "translatedAt": "2026-12-22T12:49:41.628Z"
+    },
     "content/en/guides/tutorials/development/batch-jobs/manage-batch-jobs.md": {
-      "sourceHash": "350a12bc63daf8520b41927f2fd2181d22b7871b00f8af3cd159e6fa380c3f48",
+      "sourceHash": "9a2689310df1f1e338daa448a27fa8876813270ef14ba6cb1f9576cb46b974e9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/batch-jobs/manage-batch-jobs.md",
-      "translatedAt": "2026-12-16T17:55:36.235Z"
+      "translatedAt": "2026-12-22T12:49:41.628Z"
     },
     "content/en/guides/tutorials/development/batch-jobs/primary-key-dedup.md": {
       "sourceHash": "c890c99367591bae835a6553d30553847d2a9e6cc825fba3a8e88e7f438f8f08",
@@ -1896,9 +1901,9 @@
       "translatedAt": "2026-12-21T10:37:28.056Z"
     },
     "content/en/guides/tutorials/development/collection/truncate-collection.md": {
-      "sourceHash": "e15b66ef3ee4f5ca8768a3b0f281e699881464c55214b228d9326ef72fc1c2a7",
+      "sourceHash": "4d44a7ef559384db88f30b2fd5156d780ef58eaf295ce2f082d4dcd8b5bb23c8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/truncate-collection.md",
-      "translatedAt": "2026-12-16T17:55:36.235Z"
+      "translatedAt": "2026-12-22T12:49:41.628Z"
     },
     "content/en/guides/tutorials/development/collection/use-large-topk.md": {
       "sourceHash": "a4d4bdf3ce158132c9ceba059f9dac52fe2c87265b5e7e0afba99cec7a4d1f89",
@@ -2216,9 +2221,9 @@
       "translatedAt": "2026-11-09T13:46:13.778Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-best-practices.md": {
-      "sourceHash": "883bdd02edd83a9dd09719b97fed0652a4e9b7df0570ce2665309d96a63cfba8",
+      "sourceHash": "c8cbfa8198fab475620c52a8e08a2778c47fcbc18c21a9f84ecddc10a991a463",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/schema-best-practices/schema-best-practices.md",
-      "translatedAt": "2026-12-16T18:16:59.032Z"
+      "translatedAt": "2026-12-22T12:49:41.628Z"
     },
     "content/en/guides/tutorials/development/schema/schema-best-practices/schema-design-hands-on.md": {
       "sourceHash": "627a1910df2e85bb23342ce8e4d46a09a9907c626e577ccd6b91414ce8374fa2",

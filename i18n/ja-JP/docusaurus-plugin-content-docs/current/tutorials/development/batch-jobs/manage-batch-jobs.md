@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-manage-batch-jobs
 sidebar_label: "バッチジョブの管理"
-sidebar_position: 126
+sidebar_position: 134
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/manage-batch-jobs/source.md"
 
 ---
