@@ -171,8 +171,9 @@ comments only.
 Shared-docs candidate PRs (lane branches `shared-docs-update|promote/<group>-<hash>`,
 `shared-docs-cloud-pages/<group>[-multi]-<hash>`, or the `shared-docs-lane` label) and cloud-sdk
 English curation PRs (the `cloud-sdk-english-curation` label) additionally carry the
-**write review approval** check: the current head commit must have at least one APPROVED review
-from a real user who is not the PR author and holds write/admin/maintain permission. Any new
+**write review approval** check (`write-review-approval.yml`): the current head commit must have
+at least one APPROVED review from a real user who is not the PR author and holds
+write/admin/maintain permission. Any new
 push invalidates older approvals and the check fails until the new head is re-approved; a
 CHANGES_REQUESTED review at the current head from such a reviewer also fails with its own
 reason. Unrelated PRs report `not-required` and pass, so the check can be added to the master

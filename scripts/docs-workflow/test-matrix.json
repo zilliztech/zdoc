@@ -1395,7 +1395,7 @@
       "gates": [
         "pnpm test:workflow-policy"
       ],
-      "reason": "Replay entrypoints, CI routing, prose, and matrix selection must evolve atomically."
+      "reason": "Replay entrypoints, CI routing, prose, and matrix selection must evolve atomically. The lane-doc anti-drift contract also keeps operator prose executable: every workflow file a lane config or doc references must exist, every documented `gh workflow run` dispatch input must exist in the target workflow, and documented lane variables (provider chain, P3b/curation controls, shared-docs adjudication, marker and dispatcher switches) must exist in code or workflow configuration."
     },
     {
       "id": "translation-agent-runtime",
