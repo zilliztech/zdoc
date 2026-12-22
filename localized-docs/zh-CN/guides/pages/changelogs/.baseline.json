@@ -4,32 +4,32 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "changelogs",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/changelogs.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/changelogs.json",
-    "file_sha256": "68d237f35d61f2dd50538ea0fcf888b68e4fc6ee979cae55f0fb1ee747886806",
+    "file_sha256": "6e11b6889c15373f95bf68683b625550cfd8aecea2ce777e17694ccbdff1b1d2",
     "channels": {
-      "current_sha256": "630abbdd66a3f26b093d563b1efbc62be1796f0ecdd707dd2b03fd69b65ccb52",
-      "next_sha256": "630abbdd66a3f26b093d563b1efbc62be1796f0ecdd707dd2b03fd69b65ccb52"
+      "current_sha256": "73653d7347e0e918db32bb0058792e6993bb5d93082eb8bc8a76c967ba0c0987",
+      "next_sha256": "73653d7347e0e918db32bb0058792e6993bb5d93082eb8bc8a76c967ba0c0987"
     }
   },
   "zh_reviewed": {
     "source_sha256": "14f2cec42726c6f83e47bf03facfbd8967a7d756a08508297d29cb85e06f655a",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "d800fb4f7aaf74ca6d10b8cceba0ff777acf5192ecc9a94e3c8c979e233da884",
-      "zh_sha256": "502539704e1071cae0b3cca42e54e07c35b8194227937467cd59f772fe4e936c",
+      "en_sha256": "3869822c96140d582453f15364de0f4276532f0b32cfb3a9a9fbee013fdb357c",
+      "zh_sha256": "05f2330693f416a92431eab150669185a68d796076cc4093627a5b2604a8a289",
       "code_blocks": []
     },
     {
       "anchor": "2026",
-      "en_sha256": "c8b1010c8149e7b9efb35706a6729d0d5d6c684fa56cf67f68b2c94fc2fd1a43",
-      "zh_sha256": "8393fe3c6c155505db77e6e89f053b60c58b70135b1017b2adbbc10518225df0",
+      "en_sha256": "03eea4fe51aa81cf4ffada94dbabe6393a7cf79b843ea12b36b2a6bc3320926a",
+      "zh_sha256": "be0ce44435bc4546d767095f1158251aef2dbb376932595cd8fc4281683db420",
       "code_blocks": []
     },
     {

@@ -791,6 +791,59 @@ it('reports forbidden execution dependencies as infrastructure failure before lo
   expect(result.stdout).toBe('');
 });
 
+describe('read-only feature release dispatch', () => {
+  const launcher = path.resolve(import.meta.dirname, '../../../scripts/docs-tooling.js');
+  function run(root: string, args: string[]) {
+    const env: NodeJS.ProcessEnv = {...process.env, PATH: root + path.delimiter + process.env.PATH};
+    delete env.ZDOC_FEATURE_LEAD_IDS;
+    return spawnSync(process.execPath, [launcher, 'feature-release', ...args], {cwd: root, encoding: 'utf8', env});
+  }
+
+  it('prints an applicable patch for the pinned input without editing the checkout', () => {
+    const root = temporaryRoot();
+    try {
+      initGitRepository(root);
+      const target = path.join(root, 'releases/features/sample.yaml');
+      mkdirSync(path.dirname(target), {recursive: true});
+      const source = 'id: sample\nsummary: Demo\nstage: next # preview\nsites: [en]\n';
+      writeFileSync(target, source);
+      const page = path.join(root, 'cloud-docs/guides/pages/sample');
+      mkdirSync(page, {recursive: true});
+      writeFileSync(path.join(page, 'source.md'), '# Sample\n\n<Feature id="sample">Preview</Feature>\n');
+      writeFileSync(path.join(page, 'page.yaml'), 'schema_version: 1\npublish: [{manual: guides, path: intro}]\n');
+      commitGitRepository(root, 'preview');
+      const base = spawnSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).stdout.trim();
+      const result = run(root, ['plan', '--base', base, '--feature', 'sample', '--to', 'current', '--patch']);
+      expect(result.status, result.stderr).toBe(0);
+      expect(result.stdout).toMatch(/^diff --git/);
+      expect(result.stdout).toContain('+stage: current # preview\n');
+      expect(spawnSync('git', ['apply', '--check'], {cwd: root, input: result.stdout}).status).toBe(0);
+      expect(readFileSync(target, 'utf8')).toBe(source);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  }, 30_000);
+
+  it('rejects repeated options, checkout-defined reviewers and missing event claims before any GitHub read', () => {
+    const root = temporaryRoot();
+    try {
+      writeFileSync(path.join(root, '.env'), 'ZDOC_FEATURE_LEAD_IDS=123\n');
+      writeFileSync(path.join(root, 'gh'), '#!/bin/sh\ntouch attempted\nexit 1\n', {mode: 0o755});
+      const invoke = (args: string[]) => {
+        const result = run(root, args);
+        expect(result.status).toBe(1);
+        return result.stderr;
+      };
+      expect(invoke(['review', '--pr', '1', '--pr', '2'])).toContain('Duplicate feature-release option');
+      expect(invoke(['review', '--pr', '1'])).toContain('Missing trusted documentation leads');
+      expect(invoke(['event', '--run', '1', '--feature', 'sample', '--stage', 'next'])).toContain('claims');
+      expect(existsSync(path.join(root, 'attempted'))).toBe(false);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  }, 30_000);
+});
+
 describe('shared-docs promotion dispatch', () => {
   const launcher = path.resolve(import.meta.dirname, '../../../scripts/docs-tooling.js');
   function promotionWithEnv(root: string, env: NodeJS.ProcessEnv, args: string[]) {

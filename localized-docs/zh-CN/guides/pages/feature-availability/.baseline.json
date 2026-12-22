@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "feature-availability",
-    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/get-started/feature-availability.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/feature-availability.json",
-    "file_sha256": "aad60a966f9a414f547313c4b998d6f8b61bb376822af54afe761fd7389af4ca",
+    "file_sha256": "f9cff93d10cfb3b8167f86e45886e56bf018c44d0d7acef3a2c9f478fcd21fcc",
     "channels": {
-      "current_sha256": "e76837e11e50fdcf67ff308e4271bd41f966ffa238862c5c794d5bfd4b66586b",
-      "next_sha256": "e76837e11e50fdcf67ff308e4271bd41f966ffa238862c5c794d5bfd4b66586b"
+      "current_sha256": "e1e06dc105ad62f1af94490e3b459725c8f373e7f6215e9312d9eeb7bfa1c9db",
+      "next_sha256": "e1e06dc105ad62f1af94490e3b459725c8f373e7f6215e9312d9eeb7bfa1c9db"
     }
   },
   "zh_reviewed": {
     "source_sha256": "6a6092c370d38036c20c2648c2e3addba10df6178b95ae9406e16a814515022f",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,7 +28,7 @@
     },
     {
       "anchor": "how-to-identify-a-feature-s-availability-phase",
-      "en_sha256": "0b12fafee969a5a3f220ccdb6479f384416d1fa20bf9f5e055aac303d608dc59",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "34b40be91b2dc7b9418de54c16e69bc17fadb084e6872c90d3ae558a545b5ef8",
       "code_blocks": []
     },
@@ -42,12 +42,6 @@
       "anchor": "private-preview",
       "en_sha256": "9d4d75e50d1c534076c2a4a27c50d5d057be986705b9f50e1e6d369beb25a05f",
       "zh_sha256": "89e0107eaae8f560c1acc36107f7376a3228a9d7b315218e767eb82156be41a9",
-      "code_blocks": []
-    },
-    {
-      "anchor": "public-preview",
-      "en_sha256": "0fa8b959cde798b2c18c7a99aea1c3a92f5e424d49ad21f485be41b1c7ee0521",
-      "zh_sha256": "ca02891da85f0174c4b97abcdf523f1f228000ea65be8b72cf422043cc45f286",
       "code_blocks": []
     },
     {

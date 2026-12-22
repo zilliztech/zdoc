@@ -12,6 +12,7 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [Replay harnesses](runbook/replay-harnesses.md) — long-form replay evidence modes
 - [Translation operations](runbook/translation-operations.md) — quality assets, the scheduled dispatcher, manifest migration, fast-path precheck, reconciliation card
 - [Shared Guides generation](runbook/shared-guides-generation.md) — source generation, publication evidence, requirement accounting
+- [Single-feature release checks](runbook/feature-release.md) — prepare one stage change, verify lead review and rehearse English Cloud Guides UAT
 - [Release Channel gating](runbook/release-channel-gating.md) — CURRENT / NEXT / RETIRE-IN-NEXT and `<NextChannel>`
 - [Shared-docs variants](runbook/shared-docs-variants.md) — adopting unmerged upstream PR content, the adoption workflow, pin drift watchdog and reconciliation
 - [Shared-docs cloud discovery](runbook/shared-docs-cloud-discovery.md) — finding an SDK's Cloud-only surfaces, the read-only report, the draft `cloud-source.yaml` proposal PR, the decision store, and the human-approved marker-only upstream Draft PR delivery
