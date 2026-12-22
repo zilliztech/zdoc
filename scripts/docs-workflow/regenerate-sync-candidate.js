@@ -28,9 +28,12 @@ const CLI_DERIVED_PATHS = Object.freeze([
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
 ]);
 
-// Terraform is zh-CN-localized since P3 (ja-JP stays deferred, D8): the sync
-// candidate regenerates the zh pages, sidebar and derivation manifest from the
-// same committed fragments + i18n overlay.
+// Terraform is zh-CN-localized since P3; PR-11 (H14) wires the ja-JP output
+// (Docusaurus i18n pages + ja derivation manifest) behind the lane config's
+// `translation.locales` gate: the committed zh-CN-only default never
+// generates these paths, and enabling ja makes the sync candidate
+// regenerate them alongside en+zh from the same committed fragments +
+// per-locale overlays.
 const TERRAFORM_DERIVED_PATHS = Object.freeze([
   'content/en/reference/terraform',
   'content/zh-CN/reference/terraform',
@@ -39,6 +42,80 @@ const TERRAFORM_DERIVED_PATHS = Object.freeze([
   'generated/zh-CN/manifests/terraform-derivation.json',
   'generated/zh-CN/sidebars/terraform.sidebar.js',
 ]);
+
+// The ja paths follow the same gate (runbook/terraform-reference-pipeline.md,
+// "Enabling ja-JP"): the generator produces them only while the lane's
+// `translation.locales` contains ja-JP, so they are phase members — and
+// contract `candidateDerivedPaths` declarations — exactly while the gate is
+// on. Declaring them while dormant (or omitting them while enabled) fails
+// the sync candidate loudly here, instead of failing later in
+// `validate-reference` on files nobody generated (the 2026-12-22 sync
+// regression right after PR-11).
+const TERRAFORM_JA_DERIVED_PATHS = Object.freeze([
+  'generated/ja-JP/manifests/terraform-derivation.json',
+  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
+]);
+
+const TERRAFORM_LANE_PATH = path.join('packages', 'docs-tooling', 'src', 'reference', 'terraform', 'lane.yaml');
+
+// The sync rehearsal runs this module without workspace dependencies
+// installed (the first fix attempt failed in CI on `require('ajv/dist/2020')`
+// pulled in through the shared lane-config loader), so the gate reader parses
+// the committed terraform lane.yaml with a targeted block-style scan instead
+// of importing the schema-validating loader. `lane.schema.json` stays the
+// authority for the file's shape; this reader only consumes the one
+// `translation.locales` block the gate needs.
+function laneTranslationLocales(yamlText) {
+  if (typeof yamlText !== 'string') return null;
+  const lines = yamlText.split(/\r?\n/);
+  let inTranslation = false;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (/^translation:\s*(?:#.*)?$/.test(line)) {
+      inTranslation = true;
+      continue;
+    }
+    if (/^[^\s#]/.test(line)) {
+      inTranslation = false;
+      continue;
+    }
+    if (!inTranslation) continue;
+    const inline = line.match(/^\s+locales:\s*\[([^\]]*)\]\s*(?:#.*)?$/);
+    if (inline) {
+      return inline[1].split(',').map(entry => entry.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+    }
+    if (/^\s+locales:\s*(?:#.*)?$/.test(line)) {
+      const locales = [];
+      for (let scan = index + 1; scan < lines.length; scan += 1) {
+        const item = lines[scan].match(/^\s+-\s+(.+?)\s*(?:#.*)?$/);
+        if (!item) break;
+        locales.push(item[1].replace(/^['"]|['"]$/g, ''));
+      }
+      return locales;
+    }
+  }
+  return null;
+}
+
+function terraformJaPublicationEnabled({cwd = process.cwd(), laneConfig, laneYaml} = {}) {
+  if (laneConfig) {
+    return Array.isArray(laneConfig?.translation?.locales) && laneConfig.translation.locales.includes('ja-JP');
+  }
+  let text = laneYaml;
+  if (text === undefined) {
+    try {
+      text = fs.readFileSync(path.join(cwd, TERRAFORM_LANE_PATH), 'utf8');
+    } catch (error) {
+      throw new Error(`CLOUD_SYNC_TERRAFORM_LANE_UNREADABLE: cannot read ${TERRAFORM_LANE_PATH} from ${cwd}: ${error.message}`);
+    }
+  }
+  const locales = laneTranslationLocales(text);
+  return Array.isArray(locales) && locales.includes('ja-JP');
+}
+
+function effectiveTerraformDerivedPaths({terraformJa = terraformJaPublicationEnabled()} = {}) {
+  return Object.freeze(terraformJa ? [...TERRAFORM_DERIVED_PATHS, ...TERRAFORM_JA_DERIVED_PATHS] : [...TERRAFORM_DERIVED_PATHS]);
+}
 
 // Cloud-sdk is en-only at P0 (`localizedSites: []`, design 15): the sync
 // candidate regenerates the en pages, sidebar and derivation manifest from the
@@ -104,9 +181,10 @@ function cloudSdkPublicationCommands() {
 }
 
 function terraformPublicationCommands() {
-  // Terraform is zh-CN-localized since P3 (ja-JP stays deferred, D8): the sync
-  // candidate regenerates the zh pages, sidebar and derivation manifest from
-  // the same committed fragments + i18n overlay, mirroring rest/cli.
+  // Terraform is zh-CN-localized since P3; PR-11 (H14) adds the ja-JP output
+  // behind the lane config's `translation.locales` gate: the en site
+  // publication also generates the ja docusaurus-i18n pages and derivation
+  // manifest while the gate is enabled, mirroring rest/cli.
   return REST_PUBLICATION_SITES.flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
     command: 'pnpm',
     args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', 'terraform', '--stage', stage]),
@@ -208,15 +286,18 @@ function changedPathsBetween(cwd, left, right) {
   return Object.freeze(output.split('\0').filter(Boolean).sort());
 }
 
-function assertPhasesMatchContract(contract) {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+function assertPhasesMatchContract(contract, {terraformJa = terraformJaPublicationEnabled(), supported} = {}) {
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...effectiveTerraformDerivedPaths({terraformJa}), ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   const declared = [...contract.candidateDerivedPaths].sort();
-  const supported = [...SUPPORTED_CANDIDATE_DERIVED_PATHS].sort();
-  if (JSON.stringify(phases) !== JSON.stringify(supported)) {
-    throw new Error('Regeneration phases do not cover the supported candidate-derived paths exactly');
+  // `supported` defaults to the committed static universe; the ja activation
+  // flip rehearsal passes the post-flip universe so the equality branch below
+  // is reachable in tests exactly as it will run in production.
+  const supportedPaths = [...(supported ?? SUPPORTED_CANDIDATE_DERIVED_PATHS)].sort();
+  if (!phases.every(relative => supportedPaths.includes(relative))) {
+    throw new Error(`Regeneration phases do not cover the supported candidate-derived paths exactly (terraform ja gate: ${terraformJa ? 'on' : 'off'})`);
   }
-  if (JSON.stringify(declared) !== JSON.stringify(supported)) {
-    throw new Error(`Contract candidateDerivedPaths must declare every supported candidate-derived path: ${supported.join(', ')}`);
+  if (JSON.stringify(declared) !== JSON.stringify(phases)) {
+    throw new Error(`Contract candidateDerivedPaths must declare exactly the lane-gated regeneration phases (terraform ja gate: ${terraformJa ? 'on' : 'off'}): ${phases.join(', ')}`);
   }
 }
 
@@ -228,10 +309,13 @@ function regenerateSyncCandidate({
   environment = process.env,
   run = defaultRun,
   log = () => {},
+  terraformJa,
 }) {
   requireSha(devSha, 'devSha');
   requireSha(toolingSha, 'toolingSha');
-  assertPhasesMatchContract(contract);
+  const jaGate = typeof terraformJa === 'boolean' ? terraformJa : terraformJaPublicationEnabled();
+  assertPhasesMatchContract(contract, {terraformJa: jaGate});
+  log(`[sync-candidate] terraform ja publication gate: ${jaGate ? 'on' : 'off'}`);
   for (const name of ZH_CN_PUBLICATION_ENVIRONMENT) {
     if (!environment[name]) throw new Error(`${name} is required for the Chinese REST publication adapters`);
   }
@@ -246,7 +330,7 @@ function regenerateSyncCandidate({
     log(`[sync-candidate] ${step.command} ${step.args.join(' ')}`);
     run(step, {cwd, env: generatedEnvironment});
   }
-  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...CLOUD_SDK_DERIVED_PATHS];
+  const generatedPaths = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...effectiveTerraformDerivedPaths({terraformJa: jaGate}), ...CLOUD_SDK_DERIVED_PATHS];
   const generatedChanges = assertChangesWithin(cwd, generatedPaths, 'Generated publication');
   if (stagePaths(cwd, generatedPaths)) runGit(cwd, ['commit', '--amend', '--no-edit']);
   const restCandidateSha = gitOutput(cwd, ['rev-parse', 'HEAD']);
@@ -344,11 +428,16 @@ module.exports = {
   CLI_DERIVED_PATHS,
   REST_DERIVED_PATHS,
   TERRAFORM_DERIVED_PATHS,
+  TERRAFORM_JA_DERIVED_PATHS,
   CLOUD_SDK_DERIVED_PATHS,
   terraformPublicationCommands,
   cloudSdkPublicationCommands,
   ZH_CN_PUBLICATION_ENVIRONMENT,
   referenceManifestCommand,
+  assertPhasesMatchContract,
+  effectiveTerraformDerivedPaths,
+  laneTranslationLocales,
+  terraformJaPublicationEnabled,
   regenerateSyncCandidate,
   restPublicationCommands,
   worktreeChanges,

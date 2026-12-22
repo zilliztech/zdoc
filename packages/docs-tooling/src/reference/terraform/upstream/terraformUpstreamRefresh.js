@@ -171,11 +171,20 @@ function renderRefreshReportMarkdown(report) {
         }
         list('seeded pages', seededPages)
         list('removed pages', removedPages)
+        // PR-11 (H14): one pending list per enabled locale. The zh-CN lines
+        // keep their exact pre-PR-11 wording; the ja-JP lines appear only
+        // while the lane config enables ja in the refresh.
         lines.push(`- pending zh-CN overlay keys (shared translation stage; report lists pending, stage/apply/publish fail closed): ${pendingTranslations.length}`)
         list('pending translations', pendingTranslations)
-        lines.push(`- zh-CN translations complete: ${translationsComplete ? 'yes' : 'no'}`)
+        lines.push(`- zh-CN translations complete: ${report.narrative.translation?.complete ? 'yes' : 'no'}`)
         if (report.narrative.translation) {
             lines.push(`- translation stage: mode ${report.narrative.translation.mode}${report.narrative.translation.complete ? ', complete' : ', pending'}`)
+        }
+        const jaRun = report.narrative.localeRuns?.['ja-JP'] ?? null
+        if (jaRun) {
+            lines.push(`- pending ja-JP overlay keys (same shared stage, same fail-closed gates): ${jaRun.pendingTranslations.length}`)
+            list('pending ja translations', jaRun.pendingTranslations)
+            lines.push(`- ja-JP translations complete: ${jaRun.complete ? 'yes' : 'no'}`)
         }
         if ((report.narrative.removedTranslations?.summaries?.length ?? 0) + (report.narrative.removedTranslations?.descriptions?.length ?? 0) > 0) {
             lines.push(`- stale overlay keys cleaned: ${report.narrative.removedTranslations.summaries.length} summary, ${report.narrative.removedTranslations.descriptions.length} description`)
@@ -194,6 +203,9 @@ function renderRefreshReportMarkdown(report) {
         lines.push('')
         lines.push('- [ ] seeded pages above are curated; surviving examples and NEXT gates were preserved')
         lines.push('- [ ] pending zh-CN overlay keys listed above are completed by the shared translation stage before merge; stage/apply/publish fail closed on missing zh-CN')
+        if (jaRun) {
+            lines.push('- [ ] pending ja-JP overlay keys listed above are completed in the same refresh before merge; stage/apply/publish fail closed on missing or changed ja keys')
+        }
         if (report.narrative.agent && report.narrative.agent.status !== 'off') {
             lines.push(report.narrative.agent.mode === 'apply'
                 ? '- [ ] re-read the prose-patch agent applied entries above; model-drafted prose is validated, not human-written'
@@ -218,6 +230,12 @@ function writeRefreshReport(report, outDir, schema) {
     }
     if (report.narrative?.translationPending) {
         fs.writeFileSync(path.join(outDir, 'translation-pending.json'), `${JSON.stringify(report.narrative.translationPending, null, 2)}\n`)
+    }
+    // Secondary locales write their own artifact (cloud-sdk pending-artifact
+    // naming); the canonical `translation-pending.json` stays zh-CN.
+    for (const [locale, artifact] of Object.entries(report.narrative?.translationPendingByLocale ?? {})) {
+        if (!artifact) continue
+        fs.writeFileSync(path.join(outDir, `translation-pending.${locale}.json`), `${JSON.stringify(artifact, null, 2)}\n`)
     }
     return report
 }
@@ -277,6 +295,9 @@ async function runRefresh({
     fetchProviderSource = null,
     mode: explicitMode = null,
     translation = {},
+    // PR-11 (H14): per-refresh translation locales (zh-CN always; ja-JP when
+    // the lane enables it). Null keeps the committed zh-CN-only default.
+    translationLocales = null,
     agent = null,
     ...translationOptions
 } = {}) {
@@ -369,6 +390,7 @@ async function runRefresh({
                     })),
                     translationMode: mode,
                     translation: effectiveTranslation,
+                    translationLocales,
                     changedKeys: translationOptions.changedKeys ?? translation.changedKeys ?? [],
                     ...(agent ? {agent: {...agent, artifactDir: agent.artifactDir ?? outDir}} : {}),
                 })

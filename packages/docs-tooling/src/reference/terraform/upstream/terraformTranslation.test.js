@@ -130,3 +130,85 @@ test('apply writes identity-keyed entries and provenance keeps the English sourc
     assert.equal(provenance.descriptions['/terraform/resources/cluster#name'].sourceHash, sha256Hex('The name.'))
     assert.equal(provenance.descriptions['/terraform/resources/cluster#name'].provenance, 'translated')
 })
+
+test('PR-11 (H14): the adapter runs the same identity-key model for ja-JP', () => {
+    const pages = pagesFixture()
+    const state = collectTerraformTranslationState({pages, translations: null, provenanceState: null, locale: 'ja-JP'})
+    assert.equal(state.locale, 'ja-JP')
+    assert.equal(state.workingOverlay.locale, 'ja-JP')
+    assert.equal(state.workingOverlay.identityDescriptions, true, 'the staged overlay is written in the identity format')
+    // Identity keys are locale-independent: the same <page-slug>#<attribute-path>
+    // universe as zh-CN, so a per-locale overlay can never drift from the page set.
+    const descriptionTargets = state.descriptors.filter(descriptor => descriptor.type === 'description').map(descriptor => descriptor.target)
+    assert.deepEqual(descriptionTargets.sort(), [
+        '/terraform/resources/cluster#endpoint.ip',
+        '/terraform/resources/cluster#name',
+        '/terraform/resources/cluster#zone_id',
+        '/terraform/resources/project#name',
+    ].sort())
+    const provenance = buildTerraformProvenance(state)
+    assert.equal(provenance.locale, 'ja-JP')
+    assert.equal(provenance.descriptionsKey, 'identity')
+})
+
+test('PR-11 (H14): ja provenance binds the English source hash per key', () => {
+    const pages = pagesFixture()
+    const translations = {
+        locale: 'ja-JP',
+        identityDescriptions: true,
+        summaries: {'/terraform/resources/cluster': 'クラスタ'},
+        descriptions: {'/terraform/resources/cluster#name': '名称'},
+    }
+    const provenanceState = {
+        locale: 'ja-JP',
+        summaries: {'/terraform/resources/cluster': {sourceHash: sha256Hex('Cluster resource summary'), provenance: 'translated'}},
+        descriptions: {'/terraform/resources/cluster#name': {sourceHash: sha256Hex('The name.'), provenance: 'reviewed'}},
+    }
+    const state = collectTerraformTranslationState({pages, translations, provenanceState, locale: 'ja-JP'})
+    const nameStageKey = [...state.keyMap.entries()].find(([, d]) => d.target === '/terraform/resources/cluster#name')[0]
+    // reviewed ja values with a matching source hash stay complete…
+    assert.equal(nameStageKey in state.changedKeys, false)
+    assert.equal(state.existingTranslations[nameStageKey].provenance, 'reviewed')
+    // …while an English source change flips the ja key to changed, exactly
+    // like the zh gate (sourceHash defense in depth).
+    const editedProvenance = {
+        ...provenanceState,
+        descriptions: {
+            '/terraform/resources/cluster#name': {sourceHash: sha256Hex('An edited English name description.'), provenance: 'reviewed'},
+        },
+    }
+    const editedState = collectTerraformTranslationState({pages, translations, provenanceState: editedProvenance, locale: 'ja-JP'})
+    const editedKey = [...editedState.keyMap.entries()].find(([, d]) => d.target === '/terraform/resources/cluster#name')[0]
+    assert.deepEqual(editedState.changedKeys, [editedKey])
+})
+
+test('unsupported locales keep failing closed', () => {
+    assert.throws(
+        () => collectTerraformTranslationState({pages: pagesFixture(), locale: 'fr-FR'}),
+        /TERRAFORM_TRANSLATION_LOCALE_UNSUPPORTED/,
+    )
+})
+
+test('provenance guards fail closed now that the adapter throws (PR-11 ja slices rely on it)', () => {
+    const os = require('node:os')
+    const fs = require('node:fs')
+    const path = require('node:path')
+    const {readProvenanceFile, provenancePathFor} = require('./terraformTranslation')
+    // A missing required provenance file fails closed…
+    assert.throws(
+        () => readProvenanceFile(path.join(os.tmpdir(), `tf-prov-missing-${process.pid}`), {required: true}),
+        error => error.code === 'TERRAFORM_TRANSLATION_PROVENANCE_MISSING',
+    )
+    // …and a provenance file declaring another locale is rejected instead of
+    // being silently accepted (the pre-PR-11 adapter returned errors without
+    // throwing).
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'tf-prov-'))
+    const file = provenancePathFor(scratch, 'ja-JP')
+    fs.mkdirSync(path.dirname(file), {recursive: true})
+    fs.writeFileSync(file, JSON.stringify({schemaVersion: '1.0', locale: 'zh-CN', summaries: {}, descriptions: {}}))
+    assert.throws(
+        () => readProvenanceFile(file, {locale: 'ja-JP'}),
+        error => error.code === 'TERRAFORM_TRANSLATION_PROVENANCE_INVALID',
+    )
+    fs.rmSync(scratch, {recursive: true, force: true})
+})

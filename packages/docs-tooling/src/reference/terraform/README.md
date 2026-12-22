@@ -67,11 +67,9 @@ provider schema as the capability truth.
   zh publication lane is wired like the CLI lane's: the `source/terraform-zh-CN`
   fetch unit, the `publish_terraform_zh-CN` fetch job, the zh derivation
   manifest in the `zh-CN:terraform` group ownership, and the zh paths in the
-  sync-candidate/sync-contract lists. ja stays deferred and independent of
-  the zh-CN gate (D1): `localizedSites` carries no ja entry, so every ja
-  selector returns no targets (the derived ja landing-page path in the
-  reference-landings group is a known exception — an orphan URL, not linked
-  from ja navigation). As with P0,
+  sync-candidate/sync-contract lists. (At P3, ja stayed deferred (D8);
+  PR-11 wired the ja publication surfaces with the lane-config gate — see
+  the Localization section below.) As with P0,
   the 47 zh pages, the zh sidebar and the zh derivation manifest are dev-owned
   publication state — the next `fetch-docs.yml --group terraform` dispatch
   publishes them.
@@ -84,6 +82,22 @@ provider schema as the capability truth.
   The ladder is the working recipe behind the refresh PR's UAT3 validation
   checklist; see `runbook/terraform-reference-pipeline.md`. BYOC resources
   stay "not verifiable against UAT3".
+
+- **PR-11 ja-JP publication surfaces landed (2026-12-22):** the translation
+  adapter (already locale-parameterized since PR-9) now has every production
+  publication surface behind an explicit lane-config gate
+  (`translation.locales` contains `ja-JP`): generator locale set, static
+  ja section/type/marker labels, the Docusaurus i18n locale root
+  (`EXTRA_LOCALE_ROOTS`), the ja derivation manifest locale, the English-site
+  publication wiring (`publish-group --site en` also generates ja), the
+  publication-owned/fetch-group/sync-candidate/sync-contract target sets, the
+  fetch `en:terraform` group ownership, and the same-refresh ja translation
+  slice with its own overlay/provenance/pending artifact. The committed
+  default stays zh-CN-only: every ja path is dormant and byte-identical until
+  a reviewed activation lands the complete ja overlay with the lane flip.
+  ja reuses the H13 identity keys, sourceHash provenance, stale-key cleanup
+  and fail-closed report/stage/apply/publish gates — zh-CN behavior is
+  unchanged.
 
 ## Pin
 
@@ -285,16 +299,32 @@ bootstrap input, not part of the derivation hash.
   `presentation.localizedSites: ['zh-CN']`, and `LOCALE_ROOTS` maps
   `'zh-CN': 'content/zh-CN/reference/terraform'`. The zh pages and sidebar are
   dev-owned until the next `--group terraform` fetch publishes them.
-- Updating translations: edit `meta/i18n/zh-CN.json` (keys stay the verbatim
-  English strings). The overlay hash rides the derivation manifest, so a
-  translation-only edit is derivation drift by design — regenerate the
-  manifest in the same change. A fragment refresh that adds a new description
-  fails zh generation closed until the overlay gains the translation
-  (`TERRAFORM_TRANSLATION_INCOMPLETE`); the refresh's shared translation stage
-  completes missing or changed zh keys into the staged overlay in the same
-  PR, with `report` listing pending keys in `translation-pending.json` and
-  `stage`/`apply`/`publish` failing closed until complete.
-- ja-JP remains deferred and independent of the zh-CN gate (D1).
+- Updating translations: edit `meta/i18n/zh-CN.json` (identity-keyed per H13;
+  the provenance sidecar binds the English source per key). The overlay hash
+  rides the derivation manifest, so a translation-only edit is derivation
+  drift by design — regenerate the manifest in the same change. A fragment
+  refresh that adds a new description fails zh generation closed until the
+  overlay gains the translation (`TERRAFORM_TRANSLATION_INCOMPLETE`); the
+  refresh's shared translation stage completes missing or changed zh keys
+  into the staged overlay in the same PR, with `report` listing pending keys
+  in `translation-pending.json` and `stage`/`apply`/`publish` failing closed
+  until complete.
+- ja-JP (PR-11, H14): fully wired, **dormant by default**. The translation
+  adapter is locale-parameterized, the generator carries ja static
+  section/type/marker labels (natural language only — resource names,
+  attribute paths, examples/import code and schema identifiers stay
+  invariant), `EXTRA_LOCALE_ROOTS` maps ja to the Docusaurus i18n tree
+  (`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`),
+  the derivation manifest accepts a ja locale, the English site publication
+  and the sync candidate own the ja pages + `generated/ja-JP/manifests/
+  terraform-derivation.json` behind the `terraformJaPublicationEnabled` gate,
+  and the refresh translates ja in the same run with its own overlay,
+  provenance and `translation-pending.ja-JP.json`. Activation = add
+  `ja-JP` to `translation.locales` in `lane.yaml` together with a complete
+  reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`; until then every
+  ja target set stays byte-identical, and an enabled-but-incomplete ja state
+  fails closed with the exact pending keys (see the runbook's
+  *ja-JP enablement* section).
 
 ## Commands
 
@@ -336,9 +366,11 @@ candidate-derived and do not exist on master.
 
 - The 20 upstream `docs/guides/` tutorials are not migrated; the existing
   Feishu tutorial page stays untouched and the landing links back to it.
-- No ja-JP lane (ja-JP stays deferred and independent of the zh-CN gate, D1);
-  zh-CN landed with the P3 content pass and is completed in the same refresh PR
-  by the shared translation stage.
+- The ja-JP translation **content** pass (the overlay itself) is not produced
+  on master: the publication surfaces are wired and gated (PR-11), and the
+  overlay lands through a refresh run's translation stage when the ja
+  activation is approved. zh-CN landed with the P3 content pass and is
+  completed in the same refresh PR by the shared translation stage.
 - UAT3 L0/L1/L2 validation is an operator task during refresh review (see
   `runbook/terraform-reference-pipeline.md`), never part of the build chain;
   BYOC resources are "not verifiable against UAT3".
