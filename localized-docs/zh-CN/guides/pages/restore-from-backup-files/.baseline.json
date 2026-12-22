@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "restore-from-backup-files",
-    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/management/backup-and-restore/restore-from-backup-files.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/restore-from-backup-files.json",
-    "file_sha256": "3e2aaa2907220b856cacbcc7fd16bb18274a61edee22f1b3eb55cc424a9a7046",
+    "file_sha256": "eb5396e81a8d6bd9ffebd176c437f28094c4844007aa30d72a7d4e87a1e1b058",
     "channels": {
-      "current_sha256": "094f2d4a59c3d08e821bb2025314613b2dc11b003340fddd9a239666262f3b93",
-      "next_sha256": "094f2d4a59c3d08e821bb2025314613b2dc11b003340fddd9a239666262f3b93"
+      "current_sha256": "cc33681735ce80c98ec4e6418d5d9b7df87fe05a9e072ab1ec437f485ae9dcc3",
+      "next_sha256": "cc33681735ce80c98ec4e6418d5d9b7df87fe05a9e072ab1ec437f485ae9dcc3"
     }
   },
   "zh_reviewed": {
     "source_sha256": "87e19504bb400e16ecea060b724467b7be7ec45ad487b0e4e8c4b7e70bf3a198",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -29,13 +29,13 @@
     {
       "anchor": "limits",
       "en_sha256": "23e6515132b4b5bf4854ed4efe499250df67e2d1be13ab1335fea90292a473d4",
-      "zh_sha256": "b6dc7ad057af159e4734f5a09d5726a1ead7b49576b4559fe17aa81fedd074f1",
+      "zh_sha256": "35c15d43604f2fc794fe03e2d3bec4885ae4308273556e5dc21717cd3641b096",
       "code_blocks": []
     },
     {
       "anchor": "restore-a-full-cluster",
-      "en_sha256": "21b225cddd6d9a968c92859b816da1ebff91f7e6cabf8a353eb13d81513248b6",
-      "zh_sha256": "4ca514bbff8fdc48bfe766ff28df5cea73149b2000ec5333753efd1d51925d0f",
+      "en_sha256": "9f8043b1e7ef7401f5e68070ffc5a587619f19503146c340d37a56e1d037e7be",
+      "zh_sha256": "d438a3bd96ad583f6f498dff591b1d219d6a011d0b79d152005c0cbb863a629b",
       "code_blocks": []
     },
     {
