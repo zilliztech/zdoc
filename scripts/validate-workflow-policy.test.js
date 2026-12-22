@@ -3617,6 +3617,25 @@ test('shared-docs manual update lane policy rejects trigger, permission, discove
     [source => source.replace('Advisory stage degraded', 'degraded'), 'pairing and any advisory degradation'],
     [source => source.replace('[ "$CLASSIFY_RESULT" = blocked ]', 'false'), 'report the blocked outcome'],
     [source => source.replace('[ "$CLASSIFY_RESULT" = no-op ]', 'false'), 'report the blocked outcome'],
+    // PR-12: the deferred-addition revival pass and its delivery mirror.
+    [objectMutation(w => { step(w, 'lane', 'Revive deferred pending additions').if = 'always()' }), 'snapshot-only staging gate'],
+    [objectMutation(w => { step(w, 'lane', 'Revive deferred pending additions').if = "steps.single_flight.outputs.proceed == 'true' && steps.classify.outputs.result == 'candidate'" }), 'snapshot-only staging gate'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Revive deferred pending additions'); s.run = `${String(s.run)}\n          args+=(--stage)` }), 'snapshot-only staging gate'],
+    [source => source.replace('--ledger "shared-docs/$GROUP/ledger.json"', '--ledger "shared-docs/other/ledger.json"'), 'snapshot-only staging gate'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Revive deferred pending additions'); s.run = String(s.run).replace('--lane-report "$out/report.json"', '--lane-report "$out/other.json"') }), 'snapshot-only staging gate'],
+    [source => source.replace("--pr-head \"$(git rev-parse HEAD)\" \\\n            --candidate", "--pr-head \"$(git rev-parse HEAD)\""), 'snapshot-only staging gate'],
+    [objectMutation(w => { const steps = w.jobs.lane.steps; steps.splice(steps.findIndex(item => item.name === 'Revive deferred pending additions'), 1) }), 'snapshot-only staging gate'],
+    [objectMutation(w => { step(w, 'lane', 'Deliver the deferred-addition revival as a PR').if = 'always()' }), 'mirror the candidate delivery'],
+    [objectMutation(w => { step(w, 'lane', 'Deliver the deferred-addition revival as a PR').env.GITHUB_TOKEN = '${{ secrets.SHARED_DOCS_UPDATE_PAT }}' }), 'mirror the candidate delivery'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Deliver the deferred-addition revival as a PR'); s.run = String(s.run).replace('git push "$push_url"', 'git push --force "$push_url"') }), 'non-forceful on their deterministic branch'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Deliver the deferred-addition revival as a PR'); s.run = String(s.run).replace('node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm', 'node scripts/docs-workflow/noop.js') }), 'mirror the candidate delivery'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Deliver the deferred-addition revival as a PR'); s.run = String(s.run).replace("--repo \"$GITHUB_REPOSITORY\" --base \"$BASE_REF\" --head \"$branch\"", "--repo \"$GITHUB_REPOSITORY\" --head \"$branch\"") }), 'mirror the candidate delivery'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Deliver the deferred-addition revival as a PR'); s.run = String(s.run).replace('gh pr create \\', 'gh pr create') }), 'mirror the candidate delivery'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Deliver the deferred-addition revival as a PR'); s.run = String(s.run).replace('dispatch-pr-validation.js', 'noop.js') }), 'explicit bot-PR validation dispatch'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Deliver the deferred-addition revival as a PR'); s.run = String(s.run).replace('gh workflow run localized-docs-validate.yml', 'gh workflow run noop.yml') }), 'explicit bot-PR validation dispatch'],
+    [objectMutation(w => { const steps = w.jobs.lane.steps; steps.splice(steps.findIndex(item => item.name === 'Deliver the deferred-addition revival as a PR'), 1) }), 'exactly the candidate and revival delivery pushers'],
+    [objectMutation(w => { const s = step(w, 'lane', 'Summarize the lane outcome'); s.run = String(s.run).replace('DELIVERED_REVIVAL', 'NEVER_SET') }), 'say when a revival candidate was delivered'],
+    [objectMutation(w => { const steps = w.jobs.lane.steps; const index = steps.findIndex(item => item.name === 'Revive deferred pending additions'); const moved = steps.splice(index, 1)[0]; steps.unshift(moved) }), 'the revival pass must sit between the candidate delivery and the lane summary'],
   ]
   try {
     for (const [mutate, expected] of fixtures) {

@@ -558,8 +558,15 @@ function renderStagingMarkdown(report) {
         '',
     ]
     if (report.accepted.length === 0 && report.rolledBack.length === 0 && report.skipped.length === 0) {
-        lines.push('No cloud-content fragment proposals were present; nothing to stage.', '')
-        return lines.join('\n')
+        const revived = report.adjudication?.manual_items ?? 0
+        if (revived === 0) {
+            lines.push('No cloud-content fragment proposals were present; nothing to stage.', '')
+            return lines.join('\n')
+        }
+        // Revival run (PR-12): an up-to-date lane with deferred pending additions. No fragment
+        // byte was written; the snapshot is the only content, and the adjudication summary below
+        // is what the reviewer reads.
+        lines.push('No fresh upstream diff produced a fragment proposal. The deferred pending addition(s) carried by the group ledger are revived below for adjudication; nothing has been written to the branch.', '')
     }
     if (report.accepted.length > 0) {
         lines.push(report.stage ? '### Staged fragments' : '### Fragments that would be staged', '')
