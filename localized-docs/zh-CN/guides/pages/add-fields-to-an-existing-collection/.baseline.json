@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "add-fields-to-an-existing-collection",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json",
-    "file_sha256": "f1e01250b2c0d26828e02dfadc009d9f3b845e04cdf092f6f8e0565705836944",
+    "file_sha256": "127d8343dfdef5a875b48645386382c6bc1493d1e27c5e893bae3aa6455e5151",
     "channels": {
-      "current_sha256": "91471ab1cc4598937abd199007c7fe868fbeb66316cd2c37af38d2faa19e89ce",
-      "next_sha256": "91471ab1cc4598937abd199007c7fe868fbeb66316cd2c37af38d2faa19e89ce"
+      "current_sha256": "2be95b4a7c460902ba4dac3266561acd2af27fb12e40de5f7e466f4335df4e9c",
+      "next_sha256": "2be95b4a7c460902ba4dac3266561acd2af27fb12e40de5f7e466f4335df4e9c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "eafb8f308f715c15773640fb3a39084038f93fa9c55e51ce33b0a2bee820a99d",
+    "source_sha256": "88b8b725be59d743e0b4e8cb05df48968fb767cb8f91f33f0910e589f37e9d2c",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -127,8 +127,8 @@
     },
     {
       "anchor": "add-structarray-fields",
-      "en_sha256": "8f6598819780c04d9c3e903992153481985018f89fb5f827d5da7c02fae5cca3",
-      "zh_sha256": "9900b8ac4c24168ff67c2bc00519511df069d15cea0dd2272b2e010ff6f96ef5",
+      "en_sha256": "4a981d7c35356e13cfa9ad1f701306f5d8024b3fcfeedc131ad51e0de8717d4d",
+      "zh_sha256": "76a410991ac47efa8f8d46ad698dd713f10393150818e5132d677e2b18a92215",
       "code_blocks": [
         {
           "lang": "python",
@@ -174,8 +174,8 @@
     },
     {
       "anchor": "add-a-sub-field-to-an-existing-structarray-field",
-      "en_sha256": "f067746e9229d0b83cbdb07f77f2a981d4ed21cb0740fc22437ac1105a09defb",
-      "zh_sha256": "9152cab84afb4441bec2913849ff3fdcec2b5b64fca971a9b7184158bbfbf1ee",
+      "en_sha256": "c2e29b30d803ed2bccf439f10e7af26187f65d99c2912e7a81b75855cbc14667",
+      "zh_sha256": "2d2db401a900f104a76f991d45848200ac46beec1229a14e6fa9154d2448821b",
       "code_blocks": [
         {
           "lang": "python",
@@ -283,8 +283,8 @@
     },
     {
       "anchor": "add-a-function-and-its-generated-vector-field",
-      "en_sha256": "137ccd4d6597b3e5ba0f28e963bde55ead0846aa916051e935bee060f27f8ab8",
-      "zh_sha256": "827000393ff5134bbd04830629e39a448a7853d69e891a9637f8e8fea084d8c8",
+      "en_sha256": "b33647c8fea074b5df6259d4efe8c37efa0ab634763593c69824dcb1c0936af7",
+      "zh_sha256": "42b1397c77b014baa896ac3ab577a2c5a30dc4a9359d205dea120ad7c1f4dfab",
       "code_blocks": [
         {
           "lang": "python",
@@ -341,8 +341,8 @@
     },
     {
       "anchor": "drop-user-defined-fields",
-      "en_sha256": "4b8060aa21fd6c98477a6dc97cadd157a9db7b5a19f915e39fbbeb017bbc2e4f",
-      "zh_sha256": "4968d285635f7f77e7bdcf9a77bb5038237d6c301fdb5907f1cff941358b7613",
+      "en_sha256": "7418dd1739fb354624ba9a43757f7b4076e7426d74c6f7633f18ca245aaa3509",
+      "zh_sha256": "9f7175e3cc47e3688d761071cd375749532035d8e1d90fbc5abf5d935562254c",
       "code_blocks": [
         {
           "lang": "python",
@@ -468,8 +468,8 @@
     },
     {
       "anchor": "drop-a-function-and-its-generated-vector-field",
-      "en_sha256": "c3e8b41d3acca6357365c3e35d2ee38bc761a102ad49100b6d4d3ff2fa3ee1b0",
-      "zh_sha256": "1158d08aaa4fec37854a722e01e5760379bf330e7a5f9d930cee7bc40581f228",
+      "en_sha256": "40c028b68d6735ee8c3cd4113dc0631ada2d3328dfe51b237f50db58c0aba7d7",
+      "zh_sha256": "d558c797cd8b8978c8f4bb7b2e8b3617123005295f69d76de149f6f2fd736975",
       "code_blocks": [
         {
           "lang": "python",
