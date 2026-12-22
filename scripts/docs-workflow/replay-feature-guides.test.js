@@ -79,16 +79,23 @@ function checkImports(file, source, observed = new Set()) {
     if (manualEdges.has(edge)) observed.add(edge)
     else bad.push(target)
   }
-  function staticPath(call) {
+  function staticPath(call, readBase) {
     if (!ts.isCallExpression(call) || !/^path\.(join|resolve)$/.test(call.expression.getText(ast))) return
     const [anchor, ...segments] = call.arguments
-    if (!anchor || !segments.length || !segments.every(ts.isStringLiteralLike)) return
+    if (!anchor || !segments.every(ts.isStringLiteralLike)) return
+    const parts = segments.map(item => item.text)
     const name = anchor.getText(ast)
+    if (readBase !== undefined) {
+      if (ts.isStringLiteralLike(anchor)) return path.posix.join(readBase, anchor.text, ...parts)
+      if (name === 'process.cwd()') return path.posix.join(readBase, ...parts)
+    }
+    if (!segments.length) return
     const tooling = file === 'packages/docs-tooling/src/shared-docs/adapters/initial-validation.cjs' &&
       name === 'tooling' && source.includes("const tooling = path.resolve(__dirname, '../../../../..')")
     const repo = name === 'REPOSITORY_ROOT' && source.includes("const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')")
-    const base = tooling ? '.' : repo ? path.posix.join(directory, '../..') : name === '__dirname' ? directory : staticPath(anchor)
-    if (base !== undefined) return path.posix.join(base, ...segments.map(item => item.text))
+    const base = tooling ? '.' : repo ? path.posix.join(directory, '../..') :
+      name === '__dirname' ? directory : staticPath(anchor, readBase)
+    if (base !== undefined) return path.posix.join(base, ...parts)
   }
   function visit(node) {
     if (file === 'packages/docs-tooling/src/toc/core/incremental-plan.ts' &&
@@ -102,9 +109,13 @@ function checkImports(file, source, observed = new Set()) {
       check(node.text, policyLiteral)
     }
     if (ts.isCallExpression(node)) {
-      const target = staticPath(node)
-      if (target) check(target)
       const loader = node.expression.getText(ast)
+      if (loader === 'path.join' || loader === 'path.resolve') {
+        // Check both possible working directories for file reads. A guessed
+        // working directory must never make an unresolved loader acceptable.
+        const targets = new Set([staticPath(node, '.'), staticPath(node, directory)])
+        for (const target of targets) if (target) check(target)
+      }
       if (!tools.has(file) && runtime &&
           ['import', 'require', 'require.resolve', 'loadTypeScript'].includes(loader)) {
         const arg = node.arguments[0]
@@ -179,6 +190,10 @@ test('guard catches compiler back-edges and unresolved dynamic dependencies', ()
     "require(path.resolve(__dirname, 'adapters', 'pilot.ts'))",
     "loadTypeScript(path.join(__dirname, 'adapters', 'release.ts'))",
     "loadTypeScript(path.join(dynamicDir, 'release.ts'))",
+    "require(path.join('./adapters', 'pilot.ts'))",
+    "require(path.resolve(process.cwd(), variable, 'pilot.ts'))",
+    "require(path.resolve(process.cwd(), 'adapters', 'unknown.ts'))",
+    "require(path.join('adapters', 'unknown.ts'))",
   ]) assert.ok(checkImports('packages/docs-tooling/src/features/parser.ts', source).length, source)
   assert.ok(checkImports('packages/docs-tooling/src/other/module.ts',
     "require(path.join(__dirname, '..', 'features', 'release.ts'))").length)
@@ -199,6 +214,23 @@ test('the planner and engine exempt exactly the same two files already outside t
   assert.equal(isNonGuidesFetchProfilePath(neighbor, 'blob'), true)
   assert.deepEqual(planGuidesIncrementalPublish({ changedPaths: [neighbor] }).compilerKernelPaths, [neighbor])
   assert.deepEqual(engine.productionEngineFiles([{ path: neighbor }]), [{ path: neighbor }])
+})
+
+test('publisher reads cannot assemble exempt paths from repository-relative literals or the working directory', () => {
+  const file = 'scripts/docs-workflow/pure-git-guides-publish.js'
+  const missed = []
+  for (const target of [review, prose]) {
+    const dir = path.posix.dirname(target)
+    const name = path.posix.basename(target)
+    const relative = path.posix.relative(path.posix.dirname(file), dir)
+    for (const method of ['join', 'resolve']) {
+      for (const base of [`'${dir}'`, `'./${dir}'`, `process.cwd(), '${dir}'`, `'${relative}'`]) {
+        const source = `fs.readFileSync(path.${method}(${base}, '${name}'))`
+        if (!checkImports(file, source).includes(target)) missed.push(source)
+      }
+    }
+  }
+  assert.deepEqual(missed, [])
 })
 
 test('the compiler and publishers cannot load manual adjudication, its adapters or tooling prose', () => {
