@@ -250,6 +250,56 @@ describe('planGuidesIncrementalPublish', () => {
     }
   })
 
+  const featureRoot = 'packages/docs-tooling/src/features/'
+  const releaseTools = [
+    'release.ts', 'adapters/github.ts', 'adapters/pilot.ts',
+    'adapters/release.ts', 'adapters/review.ts', 'adapters/uat.ts',
+  ].map(file => featureRoot + file)
+
+  it.each(releaseTools)('syncs the CLI module %s without publishing Guides', file => {
+    expect(planGuidesIncrementalPublish({ changedPaths: [file] })).toMatchObject({
+      route: 'tooling-only', needsToolingSync: true, needsGuidesPublish: false,
+      toolingPaths: [file], compilerKernelPaths: [],
+      en: { affected: false, needsUpstreamMilvusRepo: false }, zh: { affected: false },
+    })
+  })
+
+  it('keeps content scope when release tools and translations or ordinary edits land together', () => {
+    const translations = Array.from({ length: 18 }, (_, n) =>
+      'localized-docs/zh-CN/guides/pages/topic-' + n + '/.baseline.json')
+    for (const paths of [translations, ['cloud-docs/guides/pages/topic/source.md']]) {
+      const content = planGuidesIncrementalPublish({ changedPaths: paths })
+      const mixed = planGuidesIncrementalPublish({ changedPaths: [...paths, ...releaseTools] })
+      expect(mixed).toMatchObject({
+        route: 'mixed', needsToolingSync: true, needsGuidesPublish: true,
+        compilerKernelPaths: [], en: content.en, zh: content.zh,
+      })
+    }
+  })
+
+  it('retains the compiler, bootstrap and ownership safeguards with a release CLI edit', () => {
+    for (const file of [
+      'parser.ts', 'project.ts', 'schema.ts', 'adapters/catalog.ts', 'impact.ts',
+      'report.ts', 'new.ts', 'adapters/github.tsx', 'adapters/uat.ts/other.ts',
+    ]) {
+      const input = featureRoot + file
+      expect(planGuidesIncrementalPublish({ changedPaths: [...releaseTools, input] })).toMatchObject({
+        compilerKernelPaths: [input], en: { rebuildAll: true, needsUpstreamMilvusRepo: true },
+        zh: { rebuildAll: true },
+      })
+    }
+    for (const forceBootstrap of [false, true]) {
+      const paths = forceBootstrap ? [] : ['releases/features/removed.yaml']
+      const plan = planGuidesIncrementalPublish({
+        changedPaths: [...releaseTools, ...paths, 'content/en/forbidden.md'], forceBootstrap,
+      })
+      expect(plan).toMatchObject({
+        en: { rebuildAll: true }, zh: { rebuildAll: true },
+        forbiddenDevOwned: ['content/en/forbidden.md'],
+      })
+    }
+  })
+
   it('keeps test-only files inside compiler kernel trees strictly tooling-only', () => {
     const plan = planGuidesIncrementalPublish({
       changedPaths: [
