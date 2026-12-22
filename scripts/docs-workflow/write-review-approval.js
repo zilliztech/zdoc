@@ -28,7 +28,6 @@
 // shapes from the GitHub REST API through an injectable transport.
 
 const fs = require('node:fs')
-const { parseArgs } = require('../rest-upstream/decide-batches')
 
 const DEFAULT_API_BASE = 'https://api.github.com'
 const SHA_PATTERN = /^[0-9a-f]{40}$/
@@ -48,6 +47,26 @@ const USAGE = 'Usage: node scripts/docs-workflow/write-review-approval.js check 
 
 function fail(message) {
     throw new Error(message)
+}
+
+// Dependency-free parser so this required gate can run from a bare checkout
+// without installing the REST/ajv dependency graph.
+function parseArgs(argv) {
+    const args = new Map()
+    let index = 0
+    while (index < argv.length) {
+        const key = argv[index]
+        const next = argv[index + 1]
+        if (!key.startsWith('--')) fail(`${USAGE}\nunexpected positional argument: ${key}`)
+        if (next === undefined || next.startsWith('--')) {
+            args.set(key.slice(2), 'true')
+            index += 1
+        } else {
+            args.set(key.slice(2), next)
+            index += 2
+        }
+    }
+    return args
 }
 
 function readJsonFile(file, label) {
