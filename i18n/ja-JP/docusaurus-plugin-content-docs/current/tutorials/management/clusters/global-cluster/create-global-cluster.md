@@ -42,7 +42,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用可能であること。Google Cloud リージョンでグローバルクラスターを作成するには、[お問い合わせください](http://support.zilliz.com)。
 
-- Milvus 3.0.x ではグローバルクラスターを作成できないこと。Milvus 3.0.x と互換性のあるクラスターも、グローバルクラスターに変換できないこと。
+- グローバルクラスターは Milvus 3.0.x と互換性があります。グローバルクラスターを作成する際に、Milvus 3.0 を選択できます。すでに Milvus 3.0.x を実行している既存の Dedicated クラスターをグローバルクラスターに変換することは、まだサポートされていません。
 
 ## グローバルクラスターを作成する\{#create-a-global-cluster}
 

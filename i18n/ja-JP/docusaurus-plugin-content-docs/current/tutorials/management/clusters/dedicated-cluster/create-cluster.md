@@ -81,7 +81,7 @@ Dedicated クラスターは、一貫して予測可能なパフォーマンス�
 
     - クラスターの Milvus バージョンと互換性のある SDK バージョンを使用してください。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
-    - Milvus 3.0.x と互換性のあるクラスターは、[グローバルクラスター](./global-cluster-explained) に変換できません。
+    - 既に Milvus 3.0.x を実行している Dedicated クラスターを [グローバルクラスター](./global-cluster-explained) に変換することは、まだサポートされていません。
 
     </Admonition>
 
@@ -101,7 +101,7 @@ Dedicated クラスターは、一貫して予測可能なパフォーマンス�
 
     デフォルトでは、Zilliz Cloud は安定版（GA）の Milvus バージョンで Dedicated クラスターを作成します。リクエストで Milvus バージョンを指定する必要はありません。
 
-    リクエストは以下の例のようになります。`YOUR_API_KEY` を API キーに置き換えてください。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
+    リクエストは次の例のようになります。`YOUR_API_KEY` を API キーに置き換えてください。詳細については、[Create Dedicated Cluster](/reference/restful/create-dedicated-cluster-v2) を参照してください。
 
     ```json
     export BASE_URL="https://api.cloud.zilliz.com"
@@ -221,7 +221,7 @@ Dedicated クラスターは、一貫して予測可能なパフォーマンス�
 
     - クラスターの Milvus バージョンと互換性のある SDK バージョンを使用してください。詳細については、[SDK のインストール](./install-sdks) を参照してください。
 
-    - Milvus 3.0.x と互換性のあるクラスターは、[グローバルクラスター](./global-cluster-explained) に変換できません。
+    - 既に Milvus 3.0.x を実行している Dedicated クラスターを [グローバルクラスター](./global-cluster-explained) に変換することは、まだサポートされていません。
 
     </Admonition>
 

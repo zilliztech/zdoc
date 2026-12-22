@@ -42,7 +42,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - 現在、この機能はすべての AWS リージョンと、Google Cloud の us-central1 および us-east4 リージョンで利用できます。Google Cloud のリージョンでグローバルクラスターを作成する場合は、[お問い合わせ](http://support.zilliz.com) ください。
 
-- Milvus 3.0.x では、グローバルクラスターを作成できません。Milvus 3.0.x と互換性のあるクラスターも、グローバルクラスターに変換できません。
+- グローバルクラスターは Milvus 3.0.x と互換性があります。グローバルクラスターを作成する際に、Milvus 3.0 を選択できます。すでに Milvus 3.0.x を実行している既存の Dedicated クラスターをグローバルクラスターに変換することは、まだサポートされていません。
 
 ## グローバルクラスターの作成\{#create-a-global-cluster}
 
@@ -100,7 +100,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - **RESTful API を使用する場合**
 
-    次の例では、AWS us-west-2 にデプロイされた 1 つのプライマリクラスターと、AWS eu-west-1 にデプロイされた 1 つのセカンダリクラスターを含むグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
+    次の例では、AWS us-west-2 に 1つのプライマリクラスター、AWS eu-west-1 に 1つのセカンダリクラスターをデプロイするグローバルクラスターを作成します。API の詳細については、[Create Global Cluster](/reference/restful/create-global-cluster-v2) を参照してください。
 
     ```bash
     export API_KEY="YOUR_API_KEY"
