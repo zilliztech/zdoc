@@ -1,0 +1,110 @@
+name: write review approval
+run-name: write-review-approval ${{ github.event.pull_request.number || inputs.pr_number }}
+
+# Exact-head write-reviewer approval gate (plan H.3, PR-5).
+#
+# A shared-docs candidate pull request (branch `shared-docs-update|promote/<group>-<hash>` or
+# `shared-docs-cloud-pages/<group>[-multi]-<hash>`, or the `shared-docs-lane` label) and a
+# cloud-sdk English curation pull request (the `cloud-sdk-english-curation` label) must carry at
+# least one APPROVED review of the *current* head commit from a real user who is not the author
+# and holds write/admin/maintain permission. Any new commit moves the head, so older approvals
+# stop counting and this check re-runs (and fails) until the new head is re-approved; a
+# CHANGES_REQUESTED review at the current head from such a reviewer fails the check as well.
+# Unrelated pull requests pass as `not-required`, so this workflow can be enabled as a required
+# status check on master without touching any other PR (see runbook/shared-docs-cloud-discovery.md).
+#
+# The decision logic and its failure reasons live in
+# `scripts/docs-workflow/write-review-approval.js` (fail-closed, dependency-free). This gate is
+# additive: PR-comment adjudication commands, the existing validation checks and the
+# human merge button keep working exactly as before — it never auto-merges anything.
+#
+# Bot-authored lane PRs do not receive `pull_request` runs (the bot-PR phantom CI lesson), so
+# `dispatch-pr-validation.js` dispatches this workflow explicitly right after the PR is created;
+# `pull_request_review` events still re-run it here when a human submits or dismisses a review.
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number
+        required: true
+        type: string
+      source_sha:
+        description: Exact PR head to validate
+        required: true
+        type: string
+      base_sha:
+        description: Exact PR comparison base (unused by this check; kept for dispatcher symmetry)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  # An approval or dismissal supersedes an in-flight verdict on the same head; a new push gets
+  # a fresh run pinned to the new commit.
+  group: write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  write-review-approval:
+    # A review event on a non-master PR must never produce the required check of a master PR.
+    if: github.event_name != 'pull_request_review' || github.event.pull_request.base.ref == 'master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Validate immutable PR identities
+        id: identity
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            test "$GITHUB_SHA" = "$SOURCE_SHA"
+          fi
+          printf 'pr_number=%s\nsource_sha=%s\n' "$PR_NUMBER" "$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the pinned gate tooling
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      # Read-only live API reads; no write credential exists in this workflow. The script prints
+      # a JSON verdict plus a `::error::` reason and exits non-zero when the gate is not
+      # satisfied, so the check summary always carries the actionable failure text.
+      - name: Check the exact-head write review approval
+        env:
+          PR_NUMBER: ${{ steps.identity.outputs.pr_number }}
+          SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
+          GH_API_URL: ${{ github.api_url }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/docs-workflow/write-review-approval.js check \
+            --pr "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --token-env GH_TOKEN \
+            --head-sha "$SOURCE_SHA" \
+            --api-base "${GH_API_URL:-https://api.github.com}" \
+            | tee "$RUNNER_TEMP/write-review-approval.json" >> "$GITHUB_STEP_SUMMARY"

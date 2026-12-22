@@ -233,12 +233,14 @@ jobs:
           git commit -m "docs(cloud-sdk): stage English prose curation proposals (agent_proposed)"
           git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
           gh label create cloud-sdk-english-curation --color 0E8A16 --description 'Automated cloud-sdk English prose curation proposals (agent_proposed; Draft PR)' 2>/dev/null || true
+          gh label create awaiting-adjudication --color FBCA04 --description 'Shared-docs/cloud-sdk candidate awaiting human adjudication or review' 2>/dev/null || true
           gh pr create \
             --base master \
             --head "$branch" \
             --title "docs(cloud-sdk): English prose curation proposals (${GITHUB_RUN_ID})" \
             --body-file tmp/cloud-sdk-english-curation/english-curation.md \
             --label 'cloud-sdk-english-curation' \
+            --label 'awaiting-adjudication' \
             --draft
           pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
           test -n "$pr_number" || {

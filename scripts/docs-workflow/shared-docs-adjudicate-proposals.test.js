@@ -262,10 +262,142 @@ test('the gate is fail-closed, case-insensitive, bot-refusing and same-repositor
     assert.equal(isExecutorOutput('Looks good, accept cp-001'), false)
 
     const block = `${adjudication.REPLY_BLOCK_BEGIN}\n{}\n${adjudication.REPLY_BLOCK_END}`
-    assert.match(gateComment({ ...base, commentBody: 'please accept' }).reason, /no adjudication block/)
+    assert.match(gateComment({ ...base, commentBody: 'please accept' }).reason, /no adjudication block or \/adjudicate command/)
     assert.match(gateComment({ ...base, commentBody: 'Proposal adjudication applied (comment 1).' }).reason, /executor output/)
     assert.equal(gateComment({ ...base, commentBody: block }).proceed, true)
+    assert.equal(gateComment({ ...base, commentBody: '/adjudicate accept all' }).proceed, true)
+    assert.equal(gateComment({ ...base, commentBody: 'LGTM\n/adjudicate defer cp-001' }).proceed, true)
+    assert.equal(gateComment({ ...base, commentBody: `${block}\n/adjudicate accept all` }).proceed, true, 'ambiguity is decided by the executor, which posts a deterministic refusal')
     assert.equal(gateComment({ ...base, commentBody: undefined }).proceed, true)
+})
+
+// ---------------------------------------------------------------------------------------
+// Short-command surface (PR-5 / §E.2): one engine, same decisions, same gates.
+// ---------------------------------------------------------------------------------------
+
+test('the short command accept all mirrors the JSON accept-all end to end', async () => {
+    const { root, cleanup } = await temp('adjudicate-command-accept-all-')
+    const { root: jsonRoot, cleanup: jsonCleanup } = await temp('adjudicate-json-accept-all-')
+    try {
+        const fixture = await makeFixture(root, { advisoryEntries: [advisory()] })
+        const result = await run(fixture, 'Looks good.\n/adjudicate accept all\n')
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        const report = resultReport(result)
+        assert.equal(report.counts.reviewed, 2)
+        assert.equal(report.counts.unchanged, 2) // staged accepts are no-ops byte-wise
+        assert.equal(report.committed, true)
+        // Body untouched; the decisions are recorded canonically under the human actor.
+        assert.equal(await readFile(path.join(fixture.group, 'content', 'VolumeManager.md'), 'utf8'), NEW_BODY)
+        assert.deepEqual(canonicalRecordsOf(fixture).map(entry => `${entry.proposalId}:${entry.details.action}`).sort(),
+            ['cf-001:accept', 'cp-001:accept'])
+        assert.equal(canonicalRecordsOf(fixture)[0].details.legacy.comment_id, '101')
+
+        // The same decisions via the JSON block must produce the identical canonical outcome set.
+        const jsonFixture = await makeFixture(jsonRoot, { advisoryEntries: [advisory()] })
+        const jsonResult = await run(jsonFixture, reply(jsonFixture, [
+            { id: 'cp-001', action: 'accept' },
+            { id: 'cf-001', action: 'accept' },
+        ]), { outDir: path.join(path.dirname(jsonFixture.repo), 'out-json') })
+        assert.equal(jsonResult.status, 'applied')
+        assert.deepEqual(resultReport(jsonResult).counts, report.counts)
+        assert.deepEqual(canonicalRecordsOf(jsonFixture).map(entry => `${entry.proposalId}:${entry.details.action}`).sort(),
+            canonicalRecordsOf(fixture).map(entry => `${entry.proposalId}:${entry.details.action}`).sort())
+    } finally { await cleanup(); await jsonCleanup() }
+})
+
+test('short-command mistakes fail closed before anything is applied', async () => {
+    const { root, cleanup } = await temp('adjudicate-command-fail-')
+    try {
+        const fixture = await makeFixture(root)
+        const manualBefore = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        const cases = [
+            ['/adjudicate accept cp-unknown', /not an id in this pull request's proposals/],
+            ['/adjudicate accept cp-001\n/adjudicate defer cp-001', /decided more than once/],
+            ['/adjudicate reject cp-001', /reason is required/],
+            ['/adjudicate defer cp-001 reason="x"', /option "reason" is not allowed on defer/],
+            ['/adjudicate accept cp-001 nope=1', /option "nope" is not allowed on accept/],
+            [`adjudication ${adjudication.REPLY_BLOCK_BEGIN}{}${adjudication.REPLY_BLOCK_END}\n/adjudicate accept all`, /post exactly one form/],
+        ]
+        for (const [index, [comment, pattern]] of cases.entries()) {
+            const result = await run(fixture, comment, { commentId: String(200 + index), outDir: path.join(path.dirname(fixture.repo), `out-${index}`) })
+            assert.equal(result.status, 'rejected', comment)
+            assert.match(result.report.problems.join(' '), pattern, comment)
+            assert.equal(result.report.committed, false, comment)
+            assert.match(result.confirmation, /Copy the current block from the pull request body/)
+        }
+        assert.equal(await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8'), manualBefore)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), fixture.head)
+        assert.deepEqual(canonicalRecordsOf(fixture), [])
+    } finally { await cleanup() }
+})
+
+test('a stale head refuses a short command exactly like a JSON reply', async () => {
+    const { root, cleanup } = await temp('adjudicate-command-stale-')
+    try {
+        const fixture = await makeFixture(root)
+        // A push after the snapshot: the new tip's parent is no longer the snapshot's pr_head.
+        await writeFile(path.join(fixture.group, 'content', 'unrelated.md'), 'An unrelated push.\n')
+        git(fixture.repo, ['add', '.'])
+        git(fixture.repo, ['commit', '--quiet', '-m', 'unrelated push'])
+        const newHead = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const result = await run(fixture, '/adjudicate accept all', { headSha: newHead })
+        assert.equal(result.status, 'rejected')
+        assert.match(result.report.problems.join(' '), /someone pushed to this branch after the proposals were generated/)
+        assert.equal(result.report.committed, false)
+        assert.deepEqual(canonicalRecordsOf(fixture), [])
+        // The refusal embeds the current template so the reviewer can copy fresh commands.
+        assert.match(result.confirmation, /\/adjudicate accept all/)
+    } finally { await cleanup() }
+})
+
+test('a duplicate short-command delivery is a no-op', async () => {
+    const { root, cleanup } = await temp('adjudicate-command-idempotent-')
+    try {
+        const fixture = await makeFixture(root, { advisoryEntries: [advisory()] })
+        const first = await run(fixture, '/adjudicate defer all')
+        assert.equal(first.status, 'applied')
+        const headAfterFirst = git(fixture.repo, ['rev-parse', 'HEAD'])
+        const second = await run(fixture, '/adjudicate defer all', {
+            commentId: '101', outDir: path.join(path.dirname(fixture.repo), 'out-2'), headSha: headAfterFirst,
+        })
+        assert.equal(second.status, 'duplicate')
+        assert.match(second.confirmation, /already applied; nothing changed/)
+        assert.equal(git(fixture.repo, ['rev-parse', 'HEAD']), headAfterFirst)
+        // One canonical record (the body item's defer); advisory deferrals record no decision.
+        assert.equal(canonicalRecordsOf(fixture).length, 1)
+    } finally { await cleanup() }
+})
+
+test('a short-command metadata override merges over the metadata draft', async () => {
+    const { root, cleanup } = await temp('adjudicate-command-metadata-')
+    try {
+        const item = manualItemL1()
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const result = await run(fixture, `/adjudicate accept ${item.id} description="Human override." sidebar_position=9`, { mode: 'shared-page', actor: 'alice' })
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        const manualAfter = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        assert.doesNotMatch(manualAfter, new RegExp(`- ${L1_PAGE.replace(/[.]/g, '\\.')}`))
+        assert.match(manualAfter, /description: "Human override\."/)
+        assert.match(manualAfter, /sidebar_position: 9/)
+        // The non-overridden draft keys survive the merge.
+        assert.match(manualAfter, /- "newPage"/)
+        const canonical = canonicalRecordsOf(fixture)[0]
+        assert.equal(canonical.details.metadata.description, 'Human override.')
+        assert.equal(canonical.details.metadata.sidebar_position, 9)
+        assert.deepEqual(canonical.details.metadata.keywords, ['newPage', 'sdk'])
+
+        // Without any draft or override the accept stays pending, exactly like the JSON path.
+        const pending = manualItemL1({ id: adjudication.manualItemId({ kind: 'adopt_new_page', page: 'Client/NoMeta.md' }), page: 'Client/NoMeta.md', metadata_draft: undefined })
+        const { root: pendingRoot, cleanup: pendingCleanup } = await temp('adjudicate-command-pending-')
+        const pendingFixture = await makeL1Fixture(pendingRoot, { manualItems: [pending] })
+        try {
+            const pendingResult = await run(pendingFixture, `/adjudicate accept ${pending.id}`, { mode: 'shared-page', commentId: '102' })
+            assert.equal(pendingResult.status, 'applied')
+            assert.equal(resultReport(pendingResult).counts.pending, 1)
+            assert.equal(resultReport(pendingResult).outcomes[0].pending_reason, 'metadata_required')
+            assert.equal(resultReport(pendingResult).committed, false)
+        } finally { await pendingCleanup() }
+    } finally { await cleanup() }
 })
 
 test('a staging-mode reject restores the merge-base bytes and records the decision', async () => {

@@ -100,6 +100,26 @@ export const REPLY_BLOCK_END = '<!-- cloud-proposals-adjudication end -->'
 export const ADJUDICATION_CONFIRMATION_PREFIX = 'Proposal adjudication applied'
 export const ADJUDICATION_REJECTION_PREFIX = 'The proposal reply could not be applied'
 
+/**
+ * Short-command surface (PR-5 / plan §E.2, H.2): a reviewer may reply with one or more
+ * `/adjudicate` lines instead of copying the JSON block. The commands parse into exactly the
+ * same `AdjudicationDecision[]` and reuse every gate, hash and binding check; the snapshot's
+ * `schema_version`/`group`/`proposals_sha256` are filled in automatically so a human never
+ * hand-copies a hash. The JSON block stays the canonical, audit-compatible input — a comment
+ * carrying both forms is refused wholesale.
+ *
+ *   /adjudicate accept all
+ *   /adjudicate accept <id>[,<id>...] [content_file=<name.md>] [channel=next|current|retire-in-next]
+ *                      [description="..."] [keywords="a,b"] [<other whitelisted metadata>=...]
+ *   /adjudicate reject <id>[,<id>...] reason="..."
+ *   /adjudicate defer <id>[,<id>...]
+ *
+ * Deterministic only (H.8): `revise` and every other verb do not exist. Any unknown id,
+ * duplicate id, unknown option, option that is not allowed for the action (over-privileged), or
+ * `reject` without a reason rejects the whole comment before anything is applied.
+ */
+export const ADJUDICATION_COMMAND_PREFIX = '/adjudicate'
+
 const SHA256_HEX = /^[a-f0-9]{64}$/
 const COMMIT_HEX = /^[a-f0-9]{40}$/
 const SAFE_CONTENT_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/
@@ -335,6 +355,10 @@ export interface AdjudicationDecision {
   reason?: string
   content_file?: string
   channel?: DeclarableChannel
+  /** Short-command metadata override (`description="..."`, `keywords="a,b"`, …). Validated
+   * against the same closed whitelist as `metadata_draft`; merged over the item's draft by the
+   * executor, never written for JSON-block replies. */
+  metadata?: AdjudicationMetadataDraft
   target: AdjudicationItem | AdjudicationAdvisory | AdjudicationManualItem
   body: boolean
   manual: boolean
@@ -1143,7 +1167,10 @@ export function proposedBodyOf(snapshot: AdjudicationSnapshot, id: string): stri
 }
 
 const REPLY_TOP_LEVEL_KEYS = new Set(['schema_version', 'group', 'proposals_sha256', 'decisions'])
-const REPLY_DECISION_KEYS = new Set(['id', 'action', 'reason', 'content_file', 'channel'])
+// `metadata` exists for the short-command surface (a copyable `description="..."` style
+// override); the canonical JSON template never emits it, but a hand-written reply may use the
+// same override and it is validated identically (accept-only, closed whitelist).
+const REPLY_DECISION_KEYS = new Set(['id', 'action', 'reason', 'content_file', 'channel', 'metadata'])
 
 export function extractAdjudicationBlock(text: string): { json: string } | { errors: string[] } {
   const beginCount = text.split(REPLY_BLOCK_BEGIN).length - 1
@@ -1160,70 +1187,53 @@ export function extractAdjudicationBlock(text: string): { json: string } | { err
   return { json: text.slice(begin + REPLY_BLOCK_BEGIN.length, end) }
 }
 
-/**
- * Parse and resolve one reply comment. The whole command is rejected when any part is wrong:
- * an unknown id, an unknown field, a duplicated id, a `reject` without a reason, an accept of a
- * new page without a content file, a channel outside the declarable set (including `both`, which
- * is a description, not a declaration). Nothing is partially applied.
- */
-export function parseAdjudicationReply(
-  text: string,
-  context: { snapshot: AdjudicationSnapshot },
-): { decisions: AdjudicationDecision[] } | { errors: string[] } {
-  const block = extractAdjudicationBlock(text)
-  if ('errors' in block) return block
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(block.json)
-  } catch (error) {
-    return { errors: [`the adjudication block is not valid JSON: ${error instanceof Error ? error.message : String(error)}`] }
-  }
-  if (!isPlainObject(parsed)) return { errors: ['the adjudication block must be a JSON object'] }
-
-  const errors: string[] = []
-  checkUnknownKeys(parsed, REPLY_TOP_LEVEL_KEYS, 'reply', errors)
-  if (parsed.schema_version !== context.snapshot.schema_version) {
-    errors.push(`reply.schema_version must match the snapshot schema version ${context.snapshot.schema_version}`)
-  }
-  if (parsed.group !== context.snapshot.group) {
-    errors.push(`reply.group ${JSON.stringify(parsed.group)} does not match this pull request's group ${JSON.stringify(context.snapshot.group)}`)
-  }
-  if (typeof parsed.proposals_sha256 !== 'string' || !SHA256_HEX.test(parsed.proposals_sha256)) {
-    errors.push('reply.proposals_sha256 must be a lowercase sha256')
-  } else if (parsed.proposals_sha256 !== context.snapshot.proposals_sha256) {
-    errors.push(`reply.proposals_sha256 ${parsed.proposals_sha256} does not match this pull request's proposals (${context.snapshot.proposals_sha256}); copy the current block from the pull request body`)
-  }
-
+/** Index of every snapshot-proposable id, with the flags the per-decision rules need. */
+function targetIndex(snapshot: AdjudicationSnapshot): Map<string, { target: AdjudicationItem | AdjudicationAdvisory | AdjudicationManualItem; body: boolean; manual: boolean }> {
   const byId = new Map<string, { target: AdjudicationItem | AdjudicationAdvisory | AdjudicationManualItem; body: boolean; manual: boolean }>()
-  for (const item of context.snapshot.items) byId.set(item.id, { target: item, body: isBodyItem(item), manual: false })
-  for (const entry of context.snapshot.advisory) byId.set(entry.id, { target: entry, body: false, manual: false })
-  for (const entry of context.snapshot.manual_items ?? []) byId.set(entry.id, { target: entry, body: false, manual: true })
+  for (const item of snapshot.items) byId.set(item.id, { target: item, body: isBodyItem(item), manual: false })
+  for (const entry of snapshot.advisory) byId.set(entry.id, { target: entry, body: false, manual: false })
+  for (const entry of snapshot.manual_items ?? []) byId.set(entry.id, { target: entry, body: false, manual: true })
+  return byId
+}
 
+/**
+ * Resolve a validated list of raw decision entries against the snapshot. This is the single
+ * validator behind both reply surfaces, so a short command and its JSON equivalent produce the
+ * same `AdjudicationDecision[]` or the same refusal: unknown id, duplicated id, unknown action,
+ * a `reject` without a reason, a `content_file`/`channel` outside a new-page accept (including
+ * the descriptive `both`), or a metadata override outside `accept` — the whole comment is
+ * refused and nothing is partially applied.
+ */
+function resolveReplyDecisions(
+  entries: readonly unknown[],
+  context: { snapshot: AdjudicationSnapshot },
+  errors: string[],
+  labelOf: (index: number) => string,
+): AdjudicationDecision[] {
+  const byId = targetIndex(context.snapshot)
   const decisions: AdjudicationDecision[] = []
   const seenIds = new Set<string>()
-  if (!Array.isArray(parsed.decisions)) errors.push('reply.decisions must be an array')
-  else if (parsed.decisions.length === 0) errors.push('reply.decisions must not be empty')
-  else for (const [index, entry] of parsed.decisions.entries()) {
-    const label = `reply.decisions[${index}]`
-    if (!isPlainObject(entry)) { errors.push(`${label} must be an object`); continue }
+  entries.forEach((entry, index) => {
+    const label = labelOf(index)
+    if (!isPlainObject(entry)) { errors.push(`${label} must be an object`); return }
     checkUnknownKeys(entry, REPLY_DECISION_KEYS, label, errors)
     if (!isNonEmptyString(entry.id)) {
       errors.push(`${label}.id must be a nonempty string`)
-      continue
+      return
     }
     if (seenIds.has(entry.id)) {
       errors.push(`${label}.id ${JSON.stringify(entry.id)} is decided more than once`)
-      continue
+      return
     }
     seenIds.add(entry.id)
     const known = byId.get(entry.id)
     if (!known) {
       errors.push(`${label}.id ${JSON.stringify(entry.id)} is not an id in this pull request's proposals`)
-      continue
+      return
     }
     if (!isAdjudicationAction(entry.action)) {
       errors.push(`${label}.action must be one of ${ADJUDICATION_ACTIONS.join(', ')}`)
-      continue
+      return
     }
     if (entry.action === 'reject' && !isNonEmptyString(entry.reason)) {
       errors.push(`${label}.reason is required and must be nonempty when action is reject`)
@@ -1267,20 +1277,279 @@ export function parseAdjudicationReply(
         channel = entry.channel
       }
     }
+    // Metadata overrides exist only on the short-command surface, only on accept. They are
+    // validated against the same closed whitelist as a snapshot `metadata_draft`; the executor
+    // merges them over the item's draft, so an empty override is meaningless and refused.
+    let metadata: AdjudicationMetadataDraft | undefined
+    if (entry.metadata !== undefined) {
+      if (entry.action !== 'accept') {
+        errors.push(`${label}.metadata is only allowed on accept`)
+      } else {
+        metadata = parseMetadataDraft(entry.metadata, `${label}.metadata`, errors)
+      }
+    }
     decisions.push({
       id: entry.id,
       action: entry.action,
       ...(isNonEmptyString(entry.reason) ? { reason: entry.reason } : {}),
       ...(contentFile !== undefined ? { content_file: contentFile } : {}),
       ...(channel !== undefined ? { channel } : {}),
+      ...(metadata !== undefined ? { metadata } : {}),
       target: known.target,
       body: known.body,
       manual: known.manual,
     })
+  })
+  return decisions
+}
+
+/**
+ * Parse and resolve one reply comment. The whole command is rejected when any part is wrong:
+ * an unknown id, an unknown field, a duplicated id, a `reject` without a reason, an accept of a
+ * new page without a content file, a channel outside the declarable set (including `both`, which
+ * is a description, not a declaration). Nothing is partially applied.
+ */
+export function parseAdjudicationReply(
+  text: string,
+  context: { snapshot: AdjudicationSnapshot },
+): { decisions: AdjudicationDecision[] } | { errors: string[] } {
+  const block = extractAdjudicationBlock(text)
+  if ('errors' in block) return block
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(block.json)
+  } catch (error) {
+    return { errors: [`the adjudication block is not valid JSON: ${error instanceof Error ? error.message : String(error)}`] }
+  }
+  if (!isPlainObject(parsed)) return { errors: ['the adjudication block must be a JSON object'] }
+
+  const errors: string[] = []
+  checkUnknownKeys(parsed, REPLY_TOP_LEVEL_KEYS, 'reply', errors)
+  if (parsed.schema_version !== context.snapshot.schema_version) {
+    errors.push(`reply.schema_version must match the snapshot schema version ${context.snapshot.schema_version}`)
+  }
+  if (parsed.group !== context.snapshot.group) {
+    errors.push(`reply.group ${JSON.stringify(parsed.group)} does not match this pull request's group ${JSON.stringify(context.snapshot.group)}`)
+  }
+  if (typeof parsed.proposals_sha256 !== 'string' || !SHA256_HEX.test(parsed.proposals_sha256)) {
+    errors.push('reply.proposals_sha256 must be a lowercase sha256')
+  } else if (parsed.proposals_sha256 !== context.snapshot.proposals_sha256) {
+    errors.push(`reply.proposals_sha256 ${parsed.proposals_sha256} does not match this pull request's proposals (${context.snapshot.proposals_sha256}); copy the current block from the pull request body`)
   }
 
+  if (!Array.isArray(parsed.decisions)) errors.push('reply.decisions must be an array')
+  else if (parsed.decisions.length === 0) errors.push('reply.decisions must not be empty')
+  if (errors.length > 0) return { errors }
+
+  const decisions = resolveReplyDecisions(parsed.decisions as unknown[], context, errors, index => `reply.decisions[${index}]`)
   if (errors.length > 0) return { errors }
   return { decisions }
+}
+
+// ---------------------------------------------------------------------------------------
+// Short-command surface (PR-5 / §E.2). Deterministic only; one comment may carry several
+// `/adjudicate` lines, but any ambiguity, unknown id/option, duplicate or over-privileged
+// field rejects the whole comment before the executor plans a single byte.
+// ---------------------------------------------------------------------------------------
+
+/** Option keys allowed per action. `defer` deliberately accepts none: it re-proposes next run. */
+const COMMAND_OPTION_KEYS: Readonly<Record<AdjudicationAction, ReadonlySet<string>>> = Object.freeze({
+  accept: new Set(['content_file', 'channel', ...METADATA_DRAFT_KEYS]),
+  reject: new Set(['reason']),
+  defer: new Set([]),
+})
+
+const COMMAND_OPTION_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*=/
+
+/** Split one command line into tokens, honouring `"`-quoted values (`reason="two words"`). */
+function tokenizeCommand(line: string): { tokens: string[] } | { error: string } {
+  const tokens: string[] = []
+  let current = ''
+  let quoted = false
+  let pendingQuoted = false
+  for (const character of line) {
+    if (character === '"') {
+      quoted = !quoted
+      pendingQuoted = true
+      continue
+    }
+    if (!quoted && /\s/.test(character)) {
+      if (current !== '' || pendingQuoted) tokens.push(current)
+      current = ''
+      pendingQuoted = false
+      continue
+    }
+    current += character
+  }
+  if (quoted) return { error: 'unterminated double-quoted value' }
+  if (current !== '' || pendingQuoted) tokens.push(current)
+  return { tokens }
+}
+
+/** Coerce one raw command value to the JSON type the metadata whitelist expects. `keywords`
+ * arrives comma-separated; `sidebar_position` must be an integer; `notebook` must be
+ * `true`/`false`; `beta`/`deprecate_since` accept the bare word `false` (the YAML no-tag). */
+function coerceCommandMetadataValue(key: string, raw: string, label: string, errors: string[]): unknown {
+  if (key === 'keywords') {
+    const list = raw.split(',').map(entry => entry.trim()).filter(entry => entry !== '')
+    if (list.length === 0) errors.push(`${label}.${key} must name at least one keyword: keywords="a,b"`)
+    return list
+  }
+  if (key === 'sidebar_position') {
+    if (!/^-?[0-9]+$/.test(raw)) { errors.push(`${label}.${key} must be an integer`); return undefined }
+    return Number(raw)
+  }
+  if (key === 'notebook') {
+    if (raw !== 'true' && raw !== 'false') { errors.push(`${label}.${key} must be true or false`); return undefined }
+    return raw === 'true'
+  }
+  if ((key === 'beta' || key === 'deprecate_since') && raw === 'false') return false
+  return raw
+}
+
+export function extractAdjudicationCommands(text: string): { commands: string[] } | { errors: string[] } {
+  const commands = text.split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line.startsWith(ADJUDICATION_COMMAND_PREFIX))
+  if (commands.length === 0) {
+    return { errors: [`the comment carries no ${ADJUDICATION_COMMAND_PREFIX} command`] }
+  }
+  return { commands }
+}
+
+/** True when the comment carries at least one `/adjudicate` line. The executor's gate uses this
+ * to let command-only replies through; ambiguity with a JSON block is decided by
+ * `parseAdjudicationCommentReply`. */
+export function hasAdjudicationCommand(text: string): boolean {
+  return text.split(/\r?\n/).some(line => line.trim().startsWith(ADJUDICATION_COMMAND_PREFIX))
+}
+
+/**
+ * Parse a `/adjudicate` reply into the same `AdjudicationDecision[]` the JSON block produces.
+ * Binding is auto-filled from the snapshot the executor has already authenticated, so a human
+ * never hand-copies `proposals_sha256`. New-page accepts pre-fill the host-derived
+ * `content_file` (and the executor's `next` channel default) exactly like the copyable JSON
+ * template does; explicit `content_file=`/`channel=` options override them.
+ */
+export function parseAdjudicationCommandReply(
+  text: string,
+  context: { snapshot: AdjudicationSnapshot },
+): { decisions: AdjudicationDecision[] } | { errors: string[] } {
+  const extracted = extractAdjudicationCommands(text)
+  if ('errors' in extracted) return extracted
+  const errors: string[] = []
+  const byId = targetIndex(context.snapshot)
+  const entries: Record<string, unknown>[] = []
+  const seenIds = new Set<string>()
+  extracted.commands.forEach((line, commandIndex) => {
+    const where = `command ${commandIndex + 1} (\`${line}\`)`
+    const tokenized = tokenizeCommand(line)
+    if ('error' in tokenized) { errors.push(`${where}: ${tokenized.error}`); return }
+    const tokens = tokenized.tokens
+    if (tokens.length < 3) {
+      errors.push(`${where}: expected /adjudicate <accept|reject|defer> <id|all> [key=value ...]`)
+      return
+    }
+    const action = tokens[1]
+    if (!isAdjudicationAction(action)) {
+      errors.push(`${where}: action must be one of ${ADJUDICATION_ACTIONS.join(', ')} (deterministic decisions only)`)
+      return
+    }
+    // The first `key=value` token starts the option section; everything before it is an id.
+    const optionStart = tokens.slice(2).findIndex(token => COMMAND_OPTION_PATTERN.test(token))
+    const idTokens = optionStart < 0 ? tokens.slice(2) : tokens.slice(2, optionStart + 2)
+    const optionTokens = optionStart < 0 ? [] : tokens.slice(optionStart + 2)
+    const idList = idTokens.flatMap(token => token.split(',')).map(id => id.trim()).filter(id => id !== '')
+    if (idList.length === 0) {
+      errors.push(`${where}: name at least one proposal id, or the literal "all"`)
+      return
+    }
+    const all = idList.includes('all')
+    if (all && idList.length > 1) {
+      errors.push(`${where}: "all" must be the only target — it cannot be mixed with explicit ids`)
+      return
+    }
+    // Options: closed key set per action, comma-list and typed coercion for metadata values.
+    const allowedKeys = COMMAND_OPTION_KEYS[action]
+    const raw: Record<string, unknown> = { action }
+    const metadataRaw: Record<string, unknown> = {}
+    let hasMetadata = false
+    for (const option of optionTokens) {
+      const eq = option.indexOf('=')
+      const key = option.slice(0, eq)
+      const value = option.slice(eq + 1)
+      if (!allowedKeys.has(key)) {
+        errors.push(`${where}: option ${JSON.stringify(key)} is not allowed on ${action}; allowed: ${[...allowedKeys].sort().join(', ') || '(none)'}`)
+        continue
+      }
+      if (value === '') {
+        errors.push(`${where}: option ${key} needs a value (quote it when it contains spaces: ${key}="...")`)
+        continue
+      }
+      if (raw[key] !== undefined || metadataRaw[key] !== undefined) {
+        errors.push(`${where}: option ${key} is set more than once`)
+        continue
+      }
+      if (key === 'content_file' || key === 'channel' || key === 'reason') {
+        raw[key] = value
+      } else {
+        metadataRaw[key] = coerceCommandMetadataValue(key, value, `${where}.metadata`, errors)
+        hasMetadata = true
+      }
+    }
+    // Expand `all` to every proposable id, in the snapshot's own order (items, manual items,
+    // advisory) so the resolved decisions match the JSON template's pre-fill order.
+    const ids = all
+      ? [
+        ...context.snapshot.items.map(item => item.id),
+        ...(context.snapshot.manual_items ?? []).map(item => item.id),
+        ...context.snapshot.advisory.map(entry => entry.id),
+      ]
+      : idList
+    for (const id of ids) {
+      if (seenIds.has(id)) {
+        errors.push(`${where}: id ${JSON.stringify(id)} is decided more than once in this comment`)
+        continue
+      }
+      seenIds.add(id)
+      const known = byId.get(id)
+      // A new-page accept pre-fills the host-derived content file exactly like the JSON
+      // template; the shared resolver still rejects an unknown id or a non-new-page override.
+      const entry: Record<string, unknown> = { ...raw, id }
+      if (action === 'accept' && known !== undefined && known.body && !known.manual
+        && (known.target as AdjudicationItem).new_page === true && entry.content_file === undefined) {
+        const targetFile = (known.target as AdjudicationItem).target_file
+        if (typeof targetFile === 'string') entry.content_file = targetFile
+      }
+      if (hasMetadata) entry.metadata = metadataRaw
+      entries.push(entry)
+    }
+  })
+  if (errors.length > 0) return { errors }
+  if (entries.length === 0) return { errors: ['the comment carries no resolvable adjudication decision'] }
+
+  const commandErrors: string[] = []
+  const decisions = resolveReplyDecisions(entries, context, commandErrors, index => `command decision ${index + 1}`)
+  if (commandErrors.length > 0) return { errors: commandErrors }
+  return { decisions }
+}
+
+/**
+ * The single entry point the executor uses. Routes a PR comment to the canonical JSON block or
+ * the short-command surface; a comment carrying both forms is ambiguous and refused wholesale
+ * (§E.2) — never partially interpreted.
+ */
+export function parseAdjudicationCommentReply(
+  text: string,
+  context: { snapshot: AdjudicationSnapshot },
+): { decisions: AdjudicationDecision[] } | { errors: string[] } {
+  const hasBlock = text.includes(REPLY_BLOCK_BEGIN) || text.includes(REPLY_BLOCK_END)
+  const hasCommand = hasAdjudicationCommand(text)
+  if (hasBlock && hasCommand) {
+    return { errors: [`the comment carries both an adjudication block and ${ADJUDICATION_COMMAND_PREFIX} commands; post exactly one form`] }
+  }
+  if (hasCommand) return parseAdjudicationCommandReply(text, context)
+  return parseAdjudicationReply(text, context)
 }
 
 /** The suppression key of an item: a body item is suppressed per target file, an advisory entry
@@ -1417,10 +1686,14 @@ function renderPreservation(delta: PreservationDelta): string {
  * The PR-body section a reviewer copies from. Deterministic: no timestamps, items in a stable
  * order, and only the snapshot's own fields.
  *
- * The reply block is pre-filled `accept` in staging mode (posting it unchanged changes nothing)
- * and `defer` in report mode (posting it unchanged publishes nothing) — never `reject`.
- * Advisory findings sit in their own section because they carry no bytes: a `reject` there
- * suppresses a finding, it does not remove a paragraph (design rev 3).
+ * The top of the section is a short status (pending counts) plus the two-line review recipe and
+ * the copyable `/adjudicate` command (PR-5 / §E.2, H.2). The reply block is pre-filled `accept`
+ * in staging mode (posting it unchanged changes nothing) and `defer` in report mode (posting it
+ * unchanged publishes nothing) — never `reject`. Advisory findings sit in their own section
+ * because they carry no bytes: a `reject` there suppresses a finding, it does not remove a
+ * paragraph (design rev 3). The JSON block stays the canonical, audit-compatible input; the
+ * commands are an equivalent surface, and PR-body checkboxes/controls stay inert (they are
+ * never wired to the executor).
  */
 export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): string {
   const staging = snapshot.staged
@@ -1458,26 +1731,43 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     decisions,
   }
 
+  const status = [
+    `${items.length} change${items.length === 1 ? '' : 's'}`,
+    `${manualItems.length} pending upstream addition${manualItems.length === 1 ? '' : 's'}`,
+    `${advisory.length} advisory finding${advisory.length === 1 ? '' : 's'}`,
+    `${snapshot.not_proposed.length} page${snapshot.not_proposed.length === 1 ? '' : 's'} not proposed`,
+  ].join(' · ')
+  const defaultCommand = `${ADJUDICATION_COMMAND_PREFIX} ${defaultAction === 'accept' ? 'accept all' : 'defer all'}`
+
   const lines: string[] = ['## How to adjudicate', '']
   if (staging) {
     lines.push(
       "The changes below are **already in this pull request's diff** and already pass a full `shared-docs build`. Review them like any other change.",
       '',
+      `**Status:** ${status}.`,
+      '',
       '**Nothing to drop?** Merge as usual — everything below stays.',
-      '**To drop one item:** post the block in the collapsible section as a **comment**, changing that item\'s `accept` to `reject` (never propose it again) or `defer` (re-propose next round). Everything left as `accept` stays.',
+      '**To drop one item:** post a **comment** — `/adjudicate reject <id> reason="why"` (never proposed again) or `/adjudicate defer <id>` (re-proposed next round). Everything left as accept stays.',
+      `**All good?** Nothing to do — or post \`${defaultCommand}\` to record the review explicitly.`,
     )
   } else {
     lines.push(
       'This run is **report only**: nothing below has been written to the branch yet.',
-      'Post the block in the collapsible section as a **comment**, setting the items you want to land to `accept`. The block is pre-filled `defer`, so posting it unchanged publishes nothing — silence must never mean "publish".',
+      '',
+      `**Status:** ${status}.`,
+      '',
+      '**To land items:** post a **comment** — `/adjudicate accept <id>` for one item, `accept all` for every item.',
+      '**Drop or postpone one item:** `/adjudicate reject <id> reason="why"` or `/adjudicate defer <id>`.',
+      `**Publish nothing:** post \`${defaultCommand}\` — it is pre-filled below, so posting it unchanged publishes nothing. Silence must never mean "publish".`,
     )
   }
   lines.push(
     '',
     '> Editing this pull request body does nothing: the executor reads comments only.',
+    '> Any new commit on this pull request invalidates earlier replies (they bind to this exact proposal revision) — copy the current command or block again.',
     '',
     '<details>',
-    '<summary><strong>Decision block</strong> — copy this into a comment (one line per item; change `action` only)</summary>',
+    '<summary><strong>Decision block</strong> — canonical JSON; or use the one-line <code>/adjudicate</code> commands above</summary>',
     '',
     REPLY_BLOCK_BEGIN,
     JSON.stringify(block, null, 2),

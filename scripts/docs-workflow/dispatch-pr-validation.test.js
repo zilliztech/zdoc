@@ -7,6 +7,7 @@ const {
   DISPATCH_REASON,
   SHARED_DOCS_VALIDATE_WORKFLOW,
   SITE_VALIDATION_WORKFLOW,
+  WRITE_REVIEW_APPROVAL_WORKFLOW,
   commandPreview,
   decideWorkflows,
   fetchPull,
@@ -25,11 +26,12 @@ function pullFixture(overrides = {}) {
   return {head: {ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974', sha: HEAD_SHA}, base: {ref: 'master', sha: BASE_SHA}, ...overrides}
 }
 
-function routesFor({pull = pullFixture(), siteRuns = 0, sharedRuns = 0} = {}) {
+function routesFor({pull = pullFixture(), siteRuns = 0, sharedRuns = 0, approvalRuns = 0} = {}) {
   return [
     ['/repos/o/r/pulls/1414', jsonResponse(pull)],
     [`/repos/o/r/actions/workflows/${SITE_VALIDATION_WORKFLOW}/runs?`, jsonResponse({total_count: siteRuns, workflow_runs: []})],
     [`/repos/o/r/actions/workflows/${SHARED_DOCS_VALIDATE_WORKFLOW}/runs?`, jsonResponse({total_count: sharedRuns, workflow_runs: []})],
+    [`/repos/o/r/actions/workflows/${WRITE_REVIEW_APPROVAL_WORKFLOW}/runs?`, jsonResponse({total_count: approvalRuns, workflow_runs: []})],
   ]
 }
 
@@ -78,12 +80,13 @@ test('fetchPull accepts exact API SHAs and fails closed on anything else', async
 
 test('decideWorkflows plans exact inputs and skips covered workflows', () => {
   const pull = {headRefName: 'feat/x', headSha: HEAD_SHA, baseSha: BASE_SHA}
-  const uncovered = decideWorkflows({pull, prNumber: 7, coverage: {[SITE_VALIDATION_WORKFLOW]: false, [SHARED_DOCS_VALIDATE_WORKFLOW]: false}, force: false})
+  const uncovered = decideWorkflows({pull, prNumber: 7, coverage: {[SITE_VALIDATION_WORKFLOW]: false, [SHARED_DOCS_VALIDATE_WORKFLOW]: false, [WRITE_REVIEW_APPROVAL_WORKFLOW]: false}, force: false})
   assert.deepEqual(uncovered, [
     {workflow: SITE_VALIDATION_WORKFLOW, ref: 'feat/x', inputs: {site: 'auto', source_ref: HEAD_SHA, base_sha: BASE_SHA, publish: 'false'}, dispatchable: true, reason: DISPATCH_REASON},
     {workflow: SHARED_DOCS_VALIDATE_WORKFLOW, ref: 'feat/x', inputs: {pr_number: '7', source_sha: HEAD_SHA, base_sha: BASE_SHA}, dispatchable: true, reason: DISPATCH_REASON},
+    {workflow: WRITE_REVIEW_APPROVAL_WORKFLOW, ref: 'feat/x', inputs: {pr_number: '7', source_sha: HEAD_SHA, base_sha: BASE_SHA}, dispatchable: true, reason: DISPATCH_REASON},
   ])
-  const covered = decideWorkflows({pull, prNumber: 7, coverage: {[SITE_VALIDATION_WORKFLOW]: true, [SHARED_DOCS_VALIDATE_WORKFLOW]: false}, force: false})
+  const covered = decideWorkflows({pull, prNumber: 7, coverage: {[SITE_VALIDATION_WORKFLOW]: true, [SHARED_DOCS_VALIDATE_WORKFLOW]: false, [WRITE_REVIEW_APPROVAL_WORKFLOW]: false}, force: false})
   assert.equal(covered[0].dispatchable, false)
   assert.equal(covered[0].reason, 'run-exists')
   const forced = decideWorkflows({pull, prNumber: 7, coverage: {[SITE_VALIDATION_WORKFLOW]: true, [SHARED_DOCS_VALIDATE_WORKFLOW]: false}, force: true})
@@ -167,7 +170,7 @@ test('renderPlanMarkdown lists every workflow with its command', () => {
     prNumber: 1414,
     headSha: HEAD_SHA,
     headRefName: 'feat/x',
-    workflows: decideWorkflows({pull: {headRefName: 'feat/x', headSha: HEAD_SHA, baseSha: BASE_SHA}, prNumber: 1414, coverage: {[SITE_VALIDATION_WORKFLOW]: false, [SHARED_DOCS_VALIDATE_WORKFLOW]: true}, force: false}),
+    workflows: decideWorkflows({pull: {headRefName: 'feat/x', headSha: HEAD_SHA, baseSha: BASE_SHA}, prNumber: 1414, coverage: {[SITE_VALIDATION_WORKFLOW]: false, [SHARED_DOCS_VALIDATE_WORKFLOW]: true, [WRITE_REVIEW_APPROVAL_WORKFLOW]: false}, force: false}),
     verification: 'full',
   }
   const markdown = renderPlanMarkdown(plan)
@@ -182,11 +185,11 @@ test('a dry-run plan dispatches nothing and writes the plan artifacts', async te
   const result = await run({
     argv: ['--pr', '1414', '--repo', 'o/r'],
     env: {GH_TOKEN: 't'},
-    fetchImpl: fetchStub(routesFor({siteRuns: 0, sharedRuns: 0})),
+    fetchImpl: fetchStub(routesFor({siteRuns: 0, sharedRuns: 0, approvalRuns: 0})),
     nowMs: NOW_MS,
     dispatchFn: recordedDispatch(dispatchLog),
   })
-  assert.equal(result.dispatchableCount, 2)
+  assert.equal(result.dispatchableCount, 3)
   assert.equal(result.dispatchedCount, 0)
   assert.match(result.summary, /dry run/)
   assert.deepEqual(dispatchLog, [])
@@ -200,21 +203,30 @@ test('--execute dispatches only uncovered workflows with exact identities', asyn
   const result = await run({
     argv: ['--pr', '1414', '--repo', 'o/r', '--execute'],
     env: {GH_TOKEN: 't'},
-    fetchImpl: fetchStub(routesFor({siteRuns: 4, sharedRuns: 0})),
+    fetchImpl: fetchStub(routesFor({siteRuns: 4, sharedRuns: 0, approvalRuns: 0})),
     nowMs: NOW_MS,
     dispatchFn: recordedDispatch(dispatchLog),
   })
-  assert.equal(result.dispatchableCount, 1)
-  assert.equal(result.dispatchedCount, 1)
-  assert.deepEqual(dispatchLog, [{
-    repository: 'o/r',
-    workflow: SHARED_DOCS_VALIDATE_WORKFLOW,
-    ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974',
-    inputs: {pr_number: '1414', source_sha: HEAD_SHA, base_sha: BASE_SHA},
-  }])
+  assert.equal(result.dispatchableCount, 2)
+  assert.equal(result.dispatchedCount, 2)
+  assert.deepEqual(dispatchLog, [
+    {
+      repository: 'o/r',
+      workflow: SHARED_DOCS_VALIDATE_WORKFLOW,
+      ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974',
+      inputs: {pr_number: '1414', source_sha: HEAD_SHA, base_sha: BASE_SHA},
+    },
+    {
+      repository: 'o/r',
+      workflow: WRITE_REVIEW_APPROVAL_WORKFLOW,
+      ref: 'rest-upstream-refresh/milvus-data-plane-db1ba1974',
+      inputs: {pr_number: '1414', source_sha: HEAD_SHA, base_sha: BASE_SHA},
+    },
+  ])
   const plan = JSON.parse(fs.readFileSync('tmp/dispatch-pr-validation.json', 'utf8'))
   assert.equal(plan.workflows[0].reason, 'run-exists')
   assert.equal(plan.workflows[1].dispatched, true)
+  assert.equal(plan.workflows[2].dispatched, true)
 })
 
 test('--force re-dispatches a covered workflow', async testContext => {
@@ -223,11 +235,11 @@ test('--force re-dispatches a covered workflow', async testContext => {
   const result = await run({
     argv: ['--pr', '1414', '--repo', 'o/r', '--execute', '--force'],
     env: {GH_TOKEN: 't'},
-    fetchImpl: fetchStub(routesFor({siteRuns: 4, sharedRuns: 2})),
+    fetchImpl: fetchStub(routesFor({siteRuns: 4, sharedRuns: 2, approvalRuns: 1})),
     nowMs: NOW_MS,
     dispatchFn: recordedDispatch(dispatchLog),
   })
-  assert.equal(result.dispatchedCount, 2)
+  assert.equal(result.dispatchedCount, 3)
   assert.equal(dispatchLog[0].inputs.source_ref, HEAD_SHA)
 })
 

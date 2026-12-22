@@ -202,8 +202,13 @@ function gateComment({ branch, commentAuthor, commentType, headRepository, repos
         if (isExecutorOutput(commentBody)) {
             return { proceed: false, reason: 'the comment is executor output and is not interpreted again' }
         }
-        if (!commentBody.includes('cloud-proposals-adjudication begin')) {
-            return { proceed: false, reason: 'the comment carries no adjudication block' }
+        // Two accepted surfaces, one engine: the canonical JSON block or the short
+        // `/adjudicate` commands (PR-5). A comment with neither is ignored; a comment with both
+        // proceeds to the executor so it can post the deterministic ambiguity refusal.
+        const hasBlock = commentBody.includes('cloud-proposals-adjudication begin')
+        const hasCommand = commentBody.includes('/adjudicate')
+        if (!hasBlock && !hasCommand) {
+            return { proceed: false, reason: 'the comment carries no adjudication block or /adjudicate command' }
         }
     }
     const described = describeBranch(branch)
@@ -406,7 +411,9 @@ async function adjudicateProposals({
         return reject(headProblems, snapshot)
     }
 
-    const parsedReply = adjudication.parseAdjudicationReply(commentBody, { snapshot })
+    // One entry point for both reply surfaces (PR-5): the canonical JSON block or the
+    // short-command surface. A comment carrying both is refused here, before any plan is built.
+    const parsedReply = adjudication.parseAdjudicationCommentReply(commentBody, { snapshot })
     if ('errors' in parsedReply) return reject(parsedReply.errors, snapshot)
 
     // Decisions live in the canonical store; legacy snapshot/ledger files are read-only
@@ -511,6 +518,15 @@ async function adjudicateProposals({
         ...(decision.target.head_pin !== undefined ? { head_pin: decision.target.head_pin } : {}),
     })
     const crossGroupPlacement = item => item.placement !== undefined && item.placement.group !== snapshot.group
+
+    // Effective metadata for one decision (PR-5): the item's `metadata_draft` merged with a
+    // short-command `key=value` override. Both halves are whitelist-validated at parse time and
+    // the override wins per key. `undefined` keeps an accept pending (H.4).
+    const effectiveMetadataDraft = (decision, item) => {
+        if (decision.metadata === undefined) return item.metadata_draft
+        const merged = { ...(item.metadata_draft ?? {}), ...decision.metadata }
+        return Object.keys(merged).length > 0 ? merged : undefined
+    }
 
     const pendingOutcome = (decision, pendingReason, detail) => {
         outcomes.push({
@@ -670,7 +686,7 @@ async function adjudicateProposals({
                 plan.pendingReason = 'cross_group_placement'
                 continue
             }
-            if (plan.kind === 'manual' && item.metadata_draft === undefined) {
+            if (plan.kind === 'manual' && effectiveMetadataDraft(decision, item) === undefined) {
                 plan.pendingReason = 'metadata_required'
                 continue
             }
@@ -872,7 +888,7 @@ async function adjudicateProposals({
                     item,
                     decision,
                     details: {
-                        metadata: item.metadata_draft,
+                        metadata: effectiveMetadataDraft(decision, item),
                         ...(item.base_pin !== undefined ? { base_pin: item.base_pin } : {}),
                         ...(item.head_pin !== undefined ? { head_pin: item.head_pin } : {}),
                     },
@@ -896,7 +912,7 @@ async function adjudicateProposals({
             for (const changedFile of changedFiles) addTouchedGroupFile(changedFile)
             const entry = entryFor(decision, snapshotDecisionExtra(decision))
             decisionEntries.push(entry)
-            queueCanonicalDecision(decision, entry, item.metadata_draft)
+            queueCanonicalDecision(decision, entry, effectiveMetadataDraft(decision, item))
             outcomes.push({
                 id: item.id, page: item.page, kind: item.kind, action: 'accept', outcome: manualChanged ? 'accepted' : 'unchanged',
                 detail: manualChanged
@@ -973,14 +989,15 @@ async function adjudicateProposals({
         if (plan.mode === 'staged-noop-accept') {
             const captures = captureFiles(plan.contentPaths)
             let metadataChanged = false
-            if (item.metadata_draft !== undefined) {
+            const stagedMetadata = effectiveMetadataDraft(decision, item)
+            if (stagedMetadata !== undefined) {
                 let applier
                 try {
                     const record = sharedApplierRecord({
                         kind: 'update_metadata',
                         item,
                         decision,
-                        details: { metadata: item.metadata_draft },
+                        details: { metadata: stagedMetadata },
                     })
                     applier = applySharedDecisions([record]).results[0]
                 } catch (error) {
@@ -1002,7 +1019,7 @@ async function adjudicateProposals({
             }
             const entry = entryFor(decision)
             decisionEntries.push(entry)
-            queueCanonicalDecision(decision, entry, item.metadata_draft)
+            queueCanonicalDecision(decision, entry, stagedMetadata)
             outcomes.push({
                 id: item.id, page: item.page, kind: item.kind, action: 'accept',
                 target_file: item.target_file, outcome: metadataChanged ? 'accepted' : 'unchanged',
@@ -1022,6 +1039,7 @@ async function adjudicateProposals({
                 return false
             }
             const channel = decision.channel ?? 'next'
+            const newPageMetadata = crossGroupPlacement(item) ? undefined : effectiveMetadataDraft(decision, item)
             let applier
             try {
                 const record = sharedApplierRecord({
@@ -1033,7 +1051,7 @@ async function adjudicateProposals({
                         file: plan.contentFile,
                         channel,
                         content: proposedBody,
-                        ...(item.metadata_draft !== undefined && !crossGroupPlacement(item) ? { metadata: item.metadata_draft } : {}),
+                        ...(newPageMetadata !== undefined ? { metadata: newPageMetadata } : {}),
                     },
                 })
                 applier = applySharedDecisions([record]).results[0]
@@ -1054,7 +1072,7 @@ async function adjudicateProposals({
             createdNewPages.add(plan.contentFile)
             const entry = entryFor(decision, { content_file: plan.contentFile, channel })
             decisionEntries.push(entry)
-            queueCanonicalDecision(decision, entry, item.metadata_draft)
+            queueCanonicalDecision(decision, entry, effectiveMetadataDraft(decision, item))
             outcomes.push({
                 id: item.id, page: item.page, kind: item.kind, action: 'accept',
                 target_file: item.target_file, content_file: plan.contentFile, channel,
@@ -1075,12 +1093,13 @@ async function adjudicateProposals({
             let applied
             try {
                 const records = []
-                if (item.metadata_draft !== undefined) {
+                const reportMetadata = effectiveMetadataDraft(decision, item)
+                if (reportMetadata !== undefined) {
                     records.push(sharedApplierRecord({
                         kind: 'update_metadata',
                         item,
                         decision,
-                        details: { metadata: item.metadata_draft },
+                        details: { metadata: reportMetadata },
                     }))
                 }
                 records.push(sharedApplierRecord({
@@ -1111,7 +1130,7 @@ async function adjudicateProposals({
             for (const changedFile of changedFiles) addTouchedGroupFile(changedFile)
             const entry = entryFor(decision)
             decisionEntries.push(entry)
-            queueCanonicalDecision(decision, entry, item.metadata_draft)
+            queueCanonicalDecision(decision, entry, effectiveMetadataDraft(decision, item))
             outcomes.push({
                 id: item.id, page: item.page, kind: item.kind, action: 'accept',
                 target_file: item.target_file, outcome: 'accepted',
@@ -1211,7 +1230,7 @@ async function adjudicateProposals({
         if (plan.pendingReason !== undefined) {
             const item = plan.target
             if (plan.pendingReason === 'metadata_required') {
-                pendingOutcome(decision, 'metadata_required', 'accept requires metadata_draft; the page stays excluded and pending for a later adjudication')
+                pendingOutcome(decision, 'metadata_required', 'accept requires metadata (a metadata draft or inline key=value overrides); the page stays excluded and pending for a later adjudication')
             } else {
                 pendingOutcome(decision, 'cross_group_placement', `placement suggestion targets ${item.placement.group}, not this pull request's group ${snapshot.group}; cross-group placement is advisory only and nothing was written`)
             }
