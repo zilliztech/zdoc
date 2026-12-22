@@ -13,10 +13,14 @@ const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
 const configuration = yaml.load(fs.readFileSync(path.resolve(__dirname, '../..', workflow), 'utf8'))
 const {steps} = configuration.jobs.sync
 const refs = steps.find(step => step.id === 'refs').run
+const checkStep = steps.find(step => step.id === 'guides_current')
+const controller = 'scripts/docs-workflow/master-tooling-sync-guides.js'
+const contract = 'deploy/contracts/master-tooling-sync.json'
+const watermark = 'generated/guides-publish-state.json'
 const en = 'e'.repeat(40)
 const zh = 'a'.repeat(40)
 
-function fixture(t) {
+function fixture(t, sources = []) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'master-guides-'))
   t.after(() => fs.rmSync(root, {recursive: true, force: true}))
   const cwd = path.join(root, 'repo')
@@ -37,6 +41,12 @@ function fixture(t) {
   git('config', 'user.name', 'Test')
   git('config', 'user.email', 'fixture@example.com')
   git('remote', 'add', 'origin', bare)
+  for (const source of sources) {
+    const file = path.resolve(__dirname, '../..', source)
+    fs.mkdirSync(path.dirname(path.join(cwd, source)), {recursive: true})
+    fs.copyFileSync(file, path.join(cwd, source))
+  }
+  git('add', '.')
   git('commit', '--allow-empty', '-m', 'event')
   env.GITHUB_SHA = git('rev-parse', 'HEAD')
   git('branch', 'dev')
@@ -44,21 +54,93 @@ function fixture(t) {
   env.TOOLING_SHA = git('rev-parse', 'HEAD')
   git('push', 'origin', 'master', 'dev')
   env.DEV_SHA = env.GITHUB_SHA
-  return {git, cwd, env}
+  return {git, cwd, env, bare}
+}
+
+// Copy only the checked-in pre-install tooling into an isolated, dependency-free checkout.
+function currentFixture(t, {omitContract = false} = {}) {
+  const {git, cwd, env, bare} = fixture(t, [
+    workflow, controller, 'scripts/docs-workflow/master-tooling-sync.js',
+    'scripts/docs-workflow/master-tooling-sync-guides-state.js',
+    'packages/docs-tooling/src/lark/sharedImageUploader.js',
+    ...(omitContract ? [] : [contract]),
+  ])
+  env.NODE_OPTIONS = '--no-global-search-paths'
+  const state = {
+    schema_version: 1, last_published_master_sha: env.TOOLING_SHA, dev_baseline_sha: env.TOOLING_SHA,
+    route: 'mixed', updated_at: '2026-12-21T00:00:00Z',
+    sites: {en: {affected: true, published: true, toc_tree_sha256: 'b'.repeat(64)},
+      'zh-CN': {affected: false, published: false}},
+  }
+  function sync(payload, mode = '100644') {
+    git('switch', 'dev')
+    git('merge', '--ff-only', env.TOOLING_SHA)
+    if (payload !== undefined) {
+      const file = path.join(cwd, watermark)
+      const bytes = typeof payload === 'string' ? payload : JSON.stringify(payload)
+      fs.mkdirSync(path.dirname(file), {recursive: true})
+      fs.rmSync(file, {force: true})
+      if (mode === '120000') fs.symlinkSync('../unexpected', file)
+      else fs.writeFileSync(file, bytes, {mode: mode === '100755' ? 0o755 : 0o644})
+      git('add', watermark)
+      git('commit', '-m', 'publication state')
+    }
+    git('push', 'origin', 'dev')
+    env.DEV_SHA = git('rev-parse', 'HEAD')
+    git('switch', '--detach', env.TOOLING_SHA)
+  }
+  function check(expected, overrides = {}, command = 'node ' + controller + ' --check-current') {
+    const remoteRefs = () => git('--git-dir', bare, 'show-ref')
+    const before = remoteRefs()
+    fs.writeFileSync(env.GITHUB_OUTPUT, '')
+    fs.writeFileSync(env.GITHUB_STEP_SUMMARY, '')
+    const result = spawnSync('bash', ['-c', command], {cwd, env: {...env, ...overrides}, encoding: 'utf8'})
+    assert.equal(remoteRefs(), before)
+    for (const pathName of ['publication.json', 'guides-checks', 'guides-upstream']) {
+      assert.equal(fs.existsSync(path.join(env.RUNNER_TEMP, pathName)), false)
+    }
+    const output = fs.readFileSync(env.GITHUB_OUTPUT, 'utf8')
+    const summary = fs.readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8')
+    if (expected instanceof RegExp) {
+      assert.notEqual(result.status, 0)
+      assert.match(result.stderr, expected)
+      assert.equal(output, '')
+    } else {
+      assert.equal(result.status, 0, result.stderr)
+      assert.equal(output, 'current=' + expected + '\n')
+    }
+    if (expected === true) {
+      assert.match(summary, /already published/i)
+      assert.ok(summary.includes(env.TOOLING_SHA) && summary.includes(env.DEV_SHA))
+    } else assert.equal(summary, '')
+  }
+  return {git, cwd, env, state, sync, check}
 }
 
 test('only the existing serialized sync job can invoke the opt-in post-merge publisher', () => {
+  assert.deepEqual(Object.keys(configuration.jobs), ['sync'])
   assert.deepEqual(configuration.concurrency, {group: 'docs-production-dev', queue: 'max'})
   assert.equal(configuration.jobs.sync.env.GUIDES_PUBLISH_MODE, "${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}")
+  const automatic = "steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true'"
+  const pending = "steps.guides_current.outputs.current != 'true'"
+  assert.ok(steps.indexOf(checkStep) > steps.findIndex(step => step.id === 'inspect'))
+  assert.equal(checkStep.if, automatic + " && env.GUIDES_PUBLISH_MODE == 'git' && steps.inspect.outputs.needs_sync == 'false'")
+  assert.deepEqual(checkStep.env, {
+    GH_TOKEN: '', TOOLING_SHA: '${{ steps.refs.outputs.tooling_sha }}', DEV_SHA: '${{ steps.refs.outputs.dev_sha }}',
+    IMAGE_BED_URL: '${{ vars.IMAGE_BED_URL }}', ZH_CN_IMAGE_BED_URL: '${{ vars.ZH_CN_IMAGE_BED_URL }}',
+  })
+  assert.equal(checkStep.run, 'node ' + controller + ' --check-current')
   for (const name of ['Install candidate tooling', 'Set up Node.js']) {
-    assert.match(steps.find(step => step.name === name).if, /needs_sync == 'true' \|\| .*refs.outputs.guides == 'true'/)
+    const setup = steps.find(step => step.name === name)
+    assert.ok(steps.indexOf(checkStep) < steps.indexOf(setup))
+    assert.equal(setup.if, "(steps.inspect.outputs.needs_sync == 'true' || (" + automatic + ')) && ' + pending)
   }
   const index = steps.findIndex(step => step.id === 'guides')
   assert.ok(index > steps.findIndex(step => step.name === 'Recheck dev identity and merge the validated PR'))
-  assert.match(steps[index].if, /refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true'/)
-  assert.doesNotMatch(steps[index].if, /needs_sync/)
+  // A missing output (fresh merge or skipped check) must still install and publish.
+  for (const step of [steps[index - 1], steps[index]]) assert.equal(step.if, automatic + ' && ' + pending)
   assert.match(steps[index - 1].run, /git fetch --no-tags origin dev[\s\S]*git switch --detach "\$TOOLING_SHA"[\s\S]*pnpm install --frozen-lockfile/)
-  assert.match(steps[index].run, /node scripts\/docs-workflow\/master-tooling-sync-guides\.js/)
+  assert.equal(steps[index].run, 'node ' + controller)
   assert.doesNotMatch(JSON.stringify(steps[index]), /FEISHU|APP_SECRET|APP_ID|SPACE_ID/)
   for (const key of ['AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY']) {
     assert.match(steps[index].env[key], /env.GUIDES_PUBLISH_MODE == 'git' && secrets\./)
@@ -66,6 +148,7 @@ test('only the existing serialized sync job can invoke the opt-in post-merge pub
   assert.equal(steps[index + 1].if, "steps.guides.outputs.published == 'true'")
   assert.equal(steps[index + 1].with.name, 'guides-git-publication-${{ github.run_id }}-${{ github.run_attempt }}')
   assert.equal(steps[index + 1].with.path, '${{ runner.temp }}/publication.json')
+  assert.equal(steps[index + 2].if, "always() && steps.guides.outcome != 'skipped' && steps.refs.outputs.guides == 'true'")
 })
 
 test('locked resolution batches reviewed commits, preserves exact dispatch and rejects unsafe activation', t => {
@@ -94,6 +177,173 @@ test('locked resolution batches reviewed commits, preserves exact dispatch and r
   git('commit', '-m', 'changed queued workflow')
   git('push', 'origin', 'HEAD:master')
   resolve({}, false)
+})
+
+test('push and schedule prove a later published master before install and qualify as no-write', async t => {
+  const {syncDisposition, syncId} = (await import('../../packages/docs-tooling/src/shared-docs/adapters/updates/git-publisher.js')).default
+  const {git, cwd, env, sync, state, check} = currentFixture(t)
+  sync(state)
+  for (const event of ['push', 'schedule']) {
+    env.GITHUB_EVENT_NAME = event
+    git('switch', '--detach', env.GITHUB_SHA)
+    for (const [id, expected] of [['refs', 'guides=true'], ['bootstrap', 'bootstrapped=true'], ['inspect', 'needs_sync=false']]) {
+      fs.writeFileSync(env.GITHUB_OUTPUT, '')
+      execFileSync('bash', ['-c', steps.find(step => step.id === id).run], {cwd, env, stdio: 'pipe'})
+      const output = fs.readFileSync(env.GITHUB_OUTPUT, 'utf8').trim().split('\n')
+      assert.ok(output.includes(expected))
+      if (id === 'refs') assert.deepEqual(output, [expected, 'tooling_sha=' + env.TOOLING_SHA, 'dev_sha=' + env.DEV_SHA])
+    }
+    assert.notEqual(env.TOOLING_SHA, env.GITHUB_SHA)
+    assert.equal(git('rev-parse', 'HEAD'), env.TOOLING_SHA)
+    check(true, {}, checkStep.run)
+    const repository = {id: 660446555}, actor = {id: 123}
+    const run = {id: Number(env.GITHUB_RUN_ID), workflow_id: syncId, path: workflow, head_sha: env.GITHUB_SHA,
+      repository, head_repository: repository, head_branch: 'master', run_attempt: 1, actor, triggering_actor: actor,
+      event, status: 'completed', conclusion: 'success'}
+    const job = {name: configuration.jobs.sync.name, head_sha: run.head_sha, run_id: run.id, run_attempt: 1,
+      status: 'completed', conclusion: 'success', steps: steps.map(({id, name}) => ({
+        name, conclusion: ['refs', 'bootstrap', 'inspect', 'guides_current'].includes(id) ? 'success' : 'skipped',
+      }))}
+    assert.equal(syncDisposition(run, [job]), 'no-write')
+  }
+})
+
+test('an initial or lagging dev watermark still requires publication even after tooling sync', t => {
+  const {cwd, env, sync, state, check} = currentFixture(t)
+  sync()
+  fs.mkdirSync(path.dirname(path.join(cwd, watermark)), {recursive: true})
+  fs.writeFileSync(path.join(cwd, watermark), JSON.stringify(state))
+  check(false)
+  fs.unlinkSync(path.join(cwd, watermark))
+  sync({...state, last_published_master_sha: env.GITHUB_SHA, dev_baseline_sha: env.GITHUB_SHA})
+  check(false)
+})
+
+test('a current watermark must authenticate as a regular file with both site declarations and valid history', t => {
+  const {env, git, sync, state, check} = currentFixture(t)
+  const otherDev = git('commit-tree', 'HEAD^{tree}', '-p', env.TOOLING_SHA, '-m', 'other dev history')
+  git('tag', '-a', 'baseline', '-m', 'not a commit', env.TOOLING_SHA)
+  const badState = /Guides publish state/
+  for (const [payload, error, mode] of [
+    [state, /state file type/, '100755'], [state, /state file type/, '120000'],
+    ['{', badState], [{...state, schema_version: 2}, badState],
+    [{...state, last_published_master_sha: 'HEAD'}, /last_published_master_sha/],
+    [{...state, dev_baseline_sha: 'abc'}, /dev_baseline_sha/],
+    [{...state, dev_baseline_sha: env.GITHUB_SHA}, badState],
+    [{...state, dev_baseline_sha: otherDev}, badState],
+    [{...state, dev_baseline_sha: git('rev-parse', 'baseline')}, badState],
+    [{...state, last_published_master_sha: otherDev}, badState],
+    [{...state, last_published_master_sha: en}, badState],
+    [{...state, route: 'tooling-only'}, badState], [{...state, updated_at: 'invalid'}, badState],
+    [{...state, sites: {en: state.sites.en}}, badState],
+    [{...state, sites: {...state.sites, en: {...state.sites.en, toc_tree_sha256: 'abc'}}}, badState],
+    [{...state, sites: {...state.sites, 'zh-CN': {affected: false, published: true}}}, badState],
+  ]) {
+    sync(payload, mode)
+    check(error)
+  }
+})
+
+for (const field of ['updated_at', 'toc_tree_sha256']) {
+  test('a matching watermark rejects array coercion of ' + field, t => {
+    const {sync, state, check} = currentFixture(t)
+    const target = field === 'updated_at' ? state : state.sites.en
+    target[field] = [target[field]]
+    sync(state)
+    check(/Invalid Guides publish state metadata/)
+  })
+}
+
+for (const [list, entry] of [['devOwnedPaths', null], ['masterAuthoritativePaths', 'content/unsafe\nname']]) {
+  test('a matching watermark cannot hide an invalid entry in ' + list, t => {
+    const {cwd, env, git, sync, state, check} = currentFixture(t)
+    const file = path.join(cwd, contract)
+    const ownership = JSON.parse(fs.readFileSync(file, 'utf8'))
+    ownership[list].push(entry)
+    fs.writeFileSync(file, JSON.stringify(ownership))
+    git('commit', '-m', 'malformed ownership', '--', contract)
+    env.TOOLING_SHA = git('rev-parse', 'HEAD')
+    git('push', 'origin', 'master')
+    sync({...state, last_published_master_sha: env.TOOLING_SHA, dev_baseline_sha: env.TOOLING_SHA})
+    check(/selected master ownership contract/)
+  })
+}
+
+test('both production path lists reject malformed entries while the offline reader preserves fallback', () => {
+  const {createGuidesStateReader} = require('./master-tooling-sync-guides-state')
+  const valid = {devOwnedPaths: ['content'], masterAuthoritativePaths: ['content/home.md']}
+  let ownership = valid
+  const reader = createGuidesStateReader(() => ({status: 0, stdout: JSON.stringify(ownership)}))
+  assert.deepEqual(reader.requireProductionOwnership('.', en), valid)
+  for (const list of Object.keys(valid)) {
+    for (const entry of [null, 1, ['content'], '', '  ', '.', './', '/absolute', 'a/../b', 'a\\..\\b',
+      'a\0b', 'a\tb', 'a\x7fb', './' + valid[list][0] + '/']) {
+      ownership = {...valid, [list]: [...valid[list], entry]}
+      assert.throws(() => reader.requireProductionOwnership('.', en), /selected master ownership contract/, JSON.stringify(ownership))
+    }
+  }
+  ownership = {}
+  assert.throws(() => reader.requireProductionOwnership('.', en), /selected master ownership contract/)
+  assert.deepEqual(reader.loadOwnershipContractFromCommit('.', en), {devOwnedPaths: undefined, masterAuthoritativePaths: undefined})
+})
+
+test('a matching state cannot bypass run identity, checkout, input validation or an unexpected candidate', t => {
+  const {env, git, sync, state, check} = currentFixture(t)
+  check(/merge-base/)
+  sync(state)
+  for (const override of [{GITHUB_EVENT_NAME: 'workflow_dispatch'}, {GITHUB_RUN_ATTEMPT: '2'},
+    {GITHUB_REF: 'refs/heads/dev'}, {GITHUB_REF_PROTECTED: 'false'}, {GITHUB_WORKFLOW_REF: 'other'},
+    {GUIDES_TOC_SOURCE: 'feishu'}, {GUIDES_PUBLISH_MODE: 'fetch'}, {GUIDES_PUBLISH_MODE: 'shadow'}]) {
+    check(/Automatic Guides|Git mode/, override)
+  }
+  check(/candidate/, {CANDIDATE_SHA: env.TOOLING_SHA})
+  check(/explicit HTTPS/, {IMAGE_BED_URL: ''})
+  check(/explicit HTTPS/, {ZH_CN_IMAGE_BED_URL: 'http://images.invalid'})
+  check(/merge-base/, {GITHUB_SHA: env.DEV_SHA})
+  check(/Wrong Guides tooling checkout/, {TOOLING_SHA: env.GITHUB_SHA})
+  for (const args of ['--unknown', '--check-current --other']) check(/Usage/, {}, 'node ' + controller + ' ' + args)
+  git('remote', 'set-url', 'origin', path.join(env.RUNNER_TEMP, 'missing.git'))
+  check(/fetch|remote repository/)
+})
+
+test('the precheck refreshes dev and stops on drift even with a matching local tracking ref', t => {
+  const {env, git, sync, state, check} = currentFixture(t)
+  sync(state)
+  check(true)
+  const original = env.DEV_SHA
+  git('switch', 'dev')
+  git('commit', '--allow-empty', '-m', 'later dev')
+  git('push', 'origin', 'dev')
+  git('switch', '--detach', env.TOOLING_SHA)
+  git('update-ref', 'refs/remotes/origin/dev', original)
+  check(/dev changed/)
+})
+
+test('a Git read error on the dev watermark cannot bootstrap or claim success', t => {
+  const {cwd, env, git, sync, state, check} = currentFixture(t)
+  sync(state)
+  const blob = git('rev-parse', env.DEV_SHA + ':' + watermark)
+  fs.renameSync(path.join(cwd, '.git/objects', blob.slice(0, 2), blob.slice(2)), path.join(env.RUNNER_TEMP, 'unreadable'))
+  check(/fatal|bad object|unable to read/i)
+})
+
+test('selected master must carry the production ownership contract', async t => {
+  const {cwd, env, sync, state, check} = currentFixture(t, {omitContract: true})
+  sync(state)
+  fs.mkdirSync(path.dirname(path.join(cwd, contract)), {recursive: true})
+  fs.copyFileSync(path.resolve(__dirname, '../..', contract), path.join(cwd, contract))
+  check(/selected master ownership contract/)
+
+  // The full publisher reports the authenticated diff base even when ownership stops planning.
+  const {publishPureGitGuides} = require('./pure-git-guides-publish')
+  const result = await publishPureGitGuides({
+    production: true, dryRun: true, repositoryRoot: cwd, runnerTemp: env.RUNNER_TEMP,
+    masterSha: env.TOOLING_SHA, expectedDevSha: env.DEV_SHA,
+  })
+  assert.equal(result.failure.code, 'GUIDES_PLAN_FAILED')
+  assert.match(result.failure.message, /selected master ownership contract/)
+  assert.equal(result.diffBaseSource, 'publish_state')
+  assert.equal(result.baseMasterSha, env.TOOLING_SHA)
 })
 
 test('exact merge produces the versioned receipt only for a confirmed publication', async t => {

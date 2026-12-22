@@ -173,6 +173,81 @@ test('pre-consolidation receipts authenticate under the superseded overlay proje
   assert.equal(renderIdentity.retainedReceiptIdentity(inputs, 'search', 'node').legacy, null)
 })
 
+const manualToolFiles = [
+  {path: 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts', sha256: sha('manual')},
+  {path: 'packages/docs-tooling/src/shared-docs/README.md', sha256: sha('prose')},
+]
+
+test('only the two manual tooling files can change or disappear without changing the production engine', () => {
+  const base = renderIdentity.engineDigest(engineFiles)
+  for (const files of [[manualToolFiles[0]], [manualToolFiles[1]], manualToolFiles]) {
+    const inventory = [...engineFiles, ...files]
+    assert.deepEqual(renderIdentity.productionEngineFiles(inventory), engineFiles)
+    assert.equal(renderIdentity.engineDigest(inventory), base)
+    assert.equal(renderIdentity.engineDigest([...engineFiles, ...files.map(file => ({...file, sha256: sha('edited')}))]), base)
+  }
+  for (const name of ['core/cloud-adjudication.js', 'core/cloud-next.ts', 'core/README.md', 'README.md.bak',
+    'adapters/updates/new.ts', 'commands/build.ts']) {
+    const file = {path: 'packages/docs-tooling/src/shared-docs/' + name, sha256: sha('production')}
+    const inventory = [...manualToolFiles, file]
+    assert.deepEqual(renderIdentity.productionEngineFiles(inventory), [file])
+    assert.notEqual(renderIdentity.engineDigest(inventory), renderIdentity.engineDigest([{...file, sha256: sha('edited')}]))
+  }
+})
+
+test('pinned engine integrity still covers the complete inventory including the ignored files', () => {
+  const fetch = require('./sharedPageFetch')
+  assert.deepEqual(renderIdentity.ENGINE_PATHS, [
+    'packages/docs-tooling/src/manuals', 'packages/docs-tooling/src/markdown',
+    'packages/docs-tooling/src/shared-docs', 'packages/docs-ui/src/shared/utils/docHeadingTags.ts',
+  ])
+  const pin = fetch.git(REPOSITORY_ROOT, ['rev-parse', 'HEAD']).toString().trim()
+  const inventory = fetch.gitInventory(REPOSITORY_ROOT, pin, renderIdentity.ENGINE_PATHS)
+  for (const {path} of manualToolFiles) {
+    const pinned = inventory.find(file => file.path === path)
+    assert.ok(pinned, path)
+    fetch.assertInventory(REPOSITORY_ROOT, [pinned])
+    assert.throws(() => fetch.assertInventory(REPOSITORY_ROOT, [{...pinned, sha256: sha('different pin')}]),
+      {message: 'Pinned input drift: ' + path})
+  }
+})
+
+test('a retained engine digest authenticates its own receipt but cannot match the new planning identity', () => {
+  const {validatePublishedReceipt} = require('./sharedPagePublication')
+  const files = [...engineFiles, ...manualToolFiles]
+  // The old recipe included every non-test path. Compute it independently of the new filter.
+  const oldDigest = sha(JSON.stringify([...files].sort((a, b) => a.path.localeCompare(b.path))))
+  const projection = planningProjection()
+  const identityFor = inventory_sha256 => renderIdentity.renderIdentity({
+    ...projection, engine: {...projection.engine, inventory_sha256},
+  })
+  const old = identityFor(oldDigest)
+  const currentDigest = renderIdentity.engineDigest(files)
+  const fresh = identityFor(currentDigest)
+  const nav = {record_id: 'rec0', table_id: 'guides', placement_type: 'canonical', slug: 'search',
+    source_kind: 'shared-page', shared_page: {group: 'guides', page: 'search'},
+    doc_link: 'https://github.com/zilliztech/zdoc/tree/master/shared-docs/guides/pages/search'}
+  const bytes = Buffer.from('---\ntoken: shared-search\n---\n# Search\n')
+  const output = {manual: 'guides', path: 'content/en/guides/tutorials/search.mdx', sha256: sha(bytes)}
+  const evidence = {workspace: REPOSITORY_ROOT, snapshot: {navigation_records: [nav]}, read: () => bytes}
+  const record = {...nav, shared_page: old, doc_token: null, source_file: null, source_hash: null,
+    node_metadata: null, outgoing_tokens: [], output_paths: [output.path]}
+  const inputs = receiptInputs()
+  inputs.fetch.navigation = {navigationRecords: [nav], tableDigests: {}}
+  inputs.tools.engine_sha256 = oldDigest
+  const retained = {schema_version: 1, page: 'search', token: 'shared-search', inputs, outputs: [output], channel: null, notes: []}
+  assert.equal(validatePublishedReceipt(retained, record, evidence), retained)
+  assert.throws(() => validatePublishedReceipt(retained, record, {...evidence, read: () => Buffer.from('edited')}),
+    /output digest mismatch/)
+  assert.notEqual(fresh.inputs_sha256, old.inputs_sha256)
+  const next = {...record, shared_page: fresh}
+  assert.throws(() => validatePublishedReceipt(retained, next, evidence), /receipt input identity mismatch/)
+  const regenerated = structuredClone(retained)
+  regenerated.inputs.tools.engine_sha256 = currentDigest
+  assert.equal(validatePublishedReceipt(regenerated, next, evidence), regenerated)
+  assert.deepEqual(renderIdentity.renderIdentity(renderIdentity.receiptProjection(regenerated.inputs, 'search')), fresh)
+})
+
 test('engine digest canonicalizes inventory order', () => {
   const a = renderIdentity.engineDigest(engineFiles)
   const b = renderIdentity.engineDigest([...engineFiles].reverse())

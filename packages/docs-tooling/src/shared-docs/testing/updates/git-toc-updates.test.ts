@@ -19,7 +19,7 @@ import {
   batchSha256,
 } from '../../adapters/updates/batch-collection-contract'
 import { readBatchPublicationInventory, type BatchPublishedOutput } from '../../adapters/updates/batch-discovery'
-import { isBatchMasterProtectedPath } from '../../adapters/updates/batch-github'
+import { assertScopedForwardCompare, isBatchMasterProtectedPath } from '../../adapters/updates/batch-github'
 import { collectBatchPublishedDependencies } from '../../adapters/updates/batch-scope-published-dependencies'
 import { BatchGitStore, batchBudget } from '../../adapters/updates/batch-source'
 import { SHARED_DOC_GROUPS } from '../../core/groups'
@@ -218,6 +218,16 @@ describe('TOC-WP3b shared-guides update boundaries', () => {
     expect(isBatchMasterProtectedPath('releases/features/launch.yaml')).toBe(true)
     expect(isBatchMasterProtectedPath('packages/docs-tooling/src/features/schema.ts')).toBe(true)
     expect(isBatchMasterProtectedPath('README.md')).toBe(false)
+  })
+
+  it('rejects a forward master change to just the Guides publication state reader', () => {
+    const compare = {
+      status: 'ahead', ahead_by: 1, behind_by: 0, total_commits: 1,
+      base_commit: { sha: oid }, merge_base_commit: { sha: oid },
+      files: [{ filename: 'scripts/docs-workflow/master-tooling-sync-guides-state.js', status: 'modified' }],
+    }
+    expect(() => assertScopedForwardCompare(compare, oid, 'b'.repeat(40), isBatchMasterProtectedPath))
+      .toThrow('BATCH_PIN_CHANGED')
   })
 
   it('excludes toc/zh-CN from English fetch producer profile while keeping toc/en and src/toc bound', () => {

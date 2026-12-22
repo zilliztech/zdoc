@@ -292,9 +292,14 @@ exercise. For diagnosis with legacy Fetch, select `publish=false` and
    reviewed commits. A controller change requires a fresh run. The validated sync PR
    still carries authoring sources and tooling. The publisher checks the merge
    parents or an already synchronized dev tip before planning against
-   `generated/guides-publish-state.json` on dev. Missing state triggers an initial
-   two-site build. An invalid state or divergent history stops the run. Never edit
-   the watermark manually.
+   `generated/guides-publish-state.json` on dev. When tooling is already synchronized
+   in `git` mode, the workflow fetches dev again before installing dependencies.
+   If the dev tip is unchanged and its verified watermark names the exact selected
+   master, the summary shows **already published, no write** with both SHAs.
+   Setup, publication and evidence upload are skipped. An older watermark keeps
+   the normal planner active so it can recover pending changes. Missing state
+   triggers an initial two-site build. A moved tip, invalid state or divergent
+   history stops the run. Never edit the watermark manually.
 4. Inspect the summary for the exact master, dev baseline, route and result. Each
    affected site must pass candidate inventory, sidebar and site checks. English
    includes the Japanese build and the real snapshot replay canary. English and
