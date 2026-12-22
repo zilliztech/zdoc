@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "5a5dc564db3636e3e0a698ac98a0518ba8c40a271ac7f79ce2b9c06aab029645",
+  "effective_sha256": "145ea5686176f9a78ab66f4dcd8d5b1e5863ccd2bf46d8d66c9670b7d0f2108a",
   "pages": [
     {
       "page": "access-control-overview",
@@ -351,7 +351,7 @@
       "page": "create-annual-subscription-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-annual-subscription-cluster.json",
-      "output_sha256": "a94e3aa18f5dbc1c63fb7e913aabb60318c3d72b36b54a52adfe3b83cb55462b"
+      "output_sha256": "f3c50a938f16ab19deeb4334d8add0b88da6282e7bd7c33ca2d619b18ecad5f7"
     },
     {
       "page": "create-backup",
@@ -375,7 +375,7 @@
       "page": "create-global-cluster",
       "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
-      "output_sha256": "e445b951c2cb68ded3d7b9e3c67da4f923f21b84d318eeb143d7e2c163139a54"
+      "output_sha256": "2697db9d2dc9a80603f0c5ab643c5003a1390d0afa0b2ebaa173836a7ed12ded"
     },
     {
       "page": "create-lake-search-cluster",
@@ -387,7 +387,7 @@
       "page": "create-pay-as-you-go-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-pay-as-you-go-cluster.json",
-      "output_sha256": "e4b9b68ff17eaa2bd16be1e9290d5a60e29383088883a78911636c808f0b0a04"
+      "output_sha256": "d89b5bce882296d2e8bf206f4e6dfe0905de0ce694ef27f27d79a5720ee6d656"
     },
     {
       "page": "create-struct-array",
@@ -753,7 +753,7 @@
       "page": "global-cluster-explained",
       "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
-      "output_sha256": "b56e29989b863b13bc3cce793c93f2bf316b6e9681c3ea13519d1d4da1cb0f11"
+      "output_sha256": "6efc872973b0344947373f48958b4d6488d8b820860f7bdc599fa6bd0bf889db"
     },
     {
       "page": "google-antigravity-plugin",
@@ -1011,7 +1011,7 @@
       "page": "manage-cluster",
       "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
-      "output_sha256": "cae66552c337be893a48445a7570bd42757028788eb713634234591958209923"
+      "output_sha256": "93449fb51e7ae149048bbda6b8d2b761ce543492c5d0b0ad4369d81c43b9cc03"
     },
     {
       "page": "manage-collections",

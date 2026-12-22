@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "040ead97a035ec4b53e6266ce2956518c367b574",
-  "dev_baseline_sha": "74b18c61564afe3ac5a3299a5d4cbb040e7a938e",
+  "last_published_master_sha": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
+  "dev_baseline_sha": "d0bea2d22312281a147332575894f7e8c64d4c29",
   "route": "guides-only",
   "sites": {
     "en": {
@@ -15,8 +15,7 @@
         "create-cluster",
         "create-global-cluster",
         "global-cluster-explained",
-        "manage-cluster",
-        "release-notes-2612"
+        "manage-cluster"
       ],
       "toc_tree_sha256": "14745d73004a13106dcc8e0c3fe39c8298e6ee68882bc5e46097ab2cfb5cc920",
       "shared_skipped": false,
@@ -37,15 +36,14 @@
         "create-global-cluster",
         "create-pay-as-you-go-cluster",
         "global-cluster-explained",
-        "manage-cluster",
-        "release-notes-2612"
+        "manage-cluster"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 361,
-        "success": 6
+        "reused": 362,
+        "success": 5
       }
     }
   },
-  "updated_at": "2026-12-22T03:39:01.857Z"
+  "updated_at": "2026-12-22T06:19:31.413Z"
 }
