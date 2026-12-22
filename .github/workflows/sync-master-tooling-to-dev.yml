@@ -109,6 +109,17 @@ jobs:
           --tooling-sha "$TOOLING_SHA"
           --github-output "$GITHUB_OUTPUT"
 
+      - name: Check whether Git Guides are already published
+        id: guides_current
+        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && env.GUIDES_PUBLISH_MODE == 'git' && steps.inspect.outputs.needs_sync == 'false'
+        env:
+          GH_TOKEN: ''
+          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
+          IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
+          ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
+        run: node scripts/docs-workflow/master-tooling-sync-guides.js --check-current
+
       - name: Compose exact merge candidate
         id: compose
         if: steps.inspect.outputs.needs_sync == 'true'
@@ -140,11 +151,11 @@ jobs:
           printf 'sync_branch=%s\n' "$sync_branch" >> "$GITHUB_OUTPUT"
 
       - name: Install candidate tooling
-        if: steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')
+        if: (steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')) && steps.guides_current.outputs.current != 'true'
         uses: pnpm/action-setup@v5
 
       - name: Set up Node.js
-        if: steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')
+        if: (steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')) && steps.guides_current.outputs.current != 'true'
         uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -313,7 +324,7 @@ jobs:
         run: echo 'The exact master tooling SHA is already contained in dev; no PR was created.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Pin post-sync Guides tooling and dev
-        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true'
+        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && steps.guides_current.outputs.current != 'true'
         env:
           TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
         run: |
@@ -331,7 +342,7 @@ jobs:
 
       - name: Validate and publish Git Guides
         id: guides
-        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true'
+        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && steps.guides_current.outputs.current != 'true'
         env:
           GH_TOKEN: ''
           TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}

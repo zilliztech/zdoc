@@ -299,6 +299,7 @@ const batchMasterProtectedExact = new Set([
   '.github/workflows/shared-guides-update.yml',
   '.github/workflows/sync-master-tooling-to-dev.yml',
   'scripts/docs-workflow/master-tooling-sync-guides.js',
+  'scripts/docs-workflow/master-tooling-sync-guides-state.js',
   'scripts/docs-workflow/pure-git-guides-publish.js',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',

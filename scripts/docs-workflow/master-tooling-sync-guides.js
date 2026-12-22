@@ -99,20 +99,47 @@ function receipt(run, dev, result) {
   }
 }
 
-async function main(env = process.env, root = process.cwd(), deps = {}) {
+async function main(env = process.env, root = process.cwd(), deps = {}, argv = []) {
+  const checkCurrent = argv.length === 1 && argv[0] === '--check-current'
+  if (argv.length && !checkCurrent) throw new Error('Usage: master-tooling-sync-guides.js [--check-current]')
   const run = identity(env)
   const dryRun = run.mode === 'shadow'
+  if (checkCurrent && (run.mode !== 'git' || env.CANDIDATE_SHA)) {
+    throw new Error('The Guides precheck requires Git mode without a sync candidate')
+  }
   // Keep storage credentials out of upstream clone, compiler and build subprocesses.
   const imageUploadEnvironment = {}
   for (const key of uploadKeys) {
-    if (!dryRun && env[key]) imageUploadEnvironment[key] = env[key]
+    if (!checkCurrent && !dryRun && env[key]) imageUploadEnvironment[key] = env[key]
     delete env[key]
   }
-  const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8', env}).trim()
+  function runGit(cwd, args, {allowFailure = false} = {}) {
+    try {
+      return {status: 0, stdout: execFileSync('git', args, {cwd, encoding: 'utf8', env, maxBuffer: 64 * 1024 * 1024})}
+    } catch (error) {
+      if (!allowFailure || !Number.isInteger(error.status)) throw error
+      return error
+    }
+  }
+  const git = (...args) => runGit(root, args).stdout.trim()
+  if (checkCurrent) git('fetch', '--no-tags', 'origin', '+refs/heads/dev:refs/remotes/origin/dev')
   const dev = syncedBaseline(env, run, git)
   const {validateImageBaseUrl} = require('../../packages/docs-tooling/src/lark/sharedImageUploader')
   const enImageBaseUrl = validateImageBaseUrl(env.IMAGE_BED_URL)
   const zhImageBaseUrl = validateImageBaseUrl(env.ZH_CN_IMAGE_BED_URL)
+  if (checkCurrent) {
+    const {createGuidesStateReader} = require('./master-tooling-sync-guides-state')
+    const reader = createGuidesStateReader(runGit)
+    const {diffBase} = reader.readBaseline({
+      repositoryRoot: root, masterSha: run.master_sha, devBaselineSha: dev, production: true,
+    })
+    reader.requireProductionOwnership(root, run.master_sha)
+    const current = !diffBase.forceBootstrap && diffBase.baseMasterSha === run.master_sha
+    if (current) fs.appendFileSync(env.GITHUB_STEP_SUMMARY,
+      `### Guides (git) — already published, no write\n\nMaster: ${run.master_sha}, dev: ${dev}\n`)
+    fs.appendFileSync(env.GITHUB_OUTPUT, 'current=' + current + '\n')
+    return
+  }
   const publish = deps.publish || require('./pure-git-guides-publish').publishPureGitGuides
   const result = await publish({
     production: true, repositoryRoot: root, dependencyRoot: root, runnerTemp: env.RUNNER_TEMP,
@@ -145,7 +172,7 @@ async function main(env = process.env, root = process.cwd(), deps = {}) {
 }
 
 if (require.main === module) {
-  main().catch(error => {
+  main(process.env, process.cwd(), {}, process.argv.slice(2)).catch(error => {
     console.error(error.message)
     process.exitCode = 1
   })
