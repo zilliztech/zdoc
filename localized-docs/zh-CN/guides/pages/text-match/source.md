@@ -517,7 +517,7 @@ TEXT_MATCH(field_name, text)
 
 - `text`：要搜索的关键词。多个关键词可以用空格或根据语言和配置的分词器使用其他适当的分隔符进行分隔。
 
-默认情况下，`TEXT_MATCH` 使用“OR”匹配逻辑，即会返回包含任意指定关键词的文档。例如，搜索 `docs` 字段中包含关键词 `"machine"` 或 `"deep"` 的文档，使用以下表达式：
+默认情况下，`TEXT_MATCH` 使用“OR”匹配逻辑，即会返回包含任意指定关键词的文档。例如，搜索 `text` 字段中包含关键词 `"machine"` 或 `"deep"` 的文档，使用以下表达式：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -582,8 +582,8 @@ export filter="\"TEXT_MATCH(text, 'machine deep')\""
 # Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
-# Query documents containing both "machine" and "deep"
-zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'deep')" --output-fields "id,text" 
+# Query documents containing "machine" or "deep"
+zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(text, 'machine deep')" --output-fields "id,text"
 ```
 
 </TabItem>
@@ -656,8 +656,8 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(tex
     # Zilliz CLI
     # Prerequisite: run zilliz login and select your cluster with zilliz context set.
     
-    # Query documents containing "machine" and "learning" but not "deep"
-    zilliz collection query --collection-name my_collection --filter "not TEXT_MATCH(text, 'deep') and TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'learning')" --output-fields "id,text" 
+    # Query documents containing both "machine" and "deep"
+    zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'deep')" --output-fields "id,text"
     ```
 
     </TabItem>
@@ -728,8 +728,8 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(tex
     # Zilliz CLI
     # Prerequisite: run zilliz login and select your cluster with zilliz context set.
     
-    # Query documents containing "keyword1" or "keyword2"
-    zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(text, 'keyword1 keyword2')" --output-fields "id,text" 
+    # Query documents containing "machine" and "learning" but not "deep"
+    zilliz collection query --collection-name my_collection --filter "not TEXT_MATCH(text, 'deep') and TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'learning')" --output-fields "id,text"
     ```
 
     </TabItem>
@@ -1018,8 +1018,8 @@ curl --request POST \
 # Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
-# Query documents with fuzzy matching (tolerates spelling differences)
-zilliz collection query --collection-name my_collection --filter "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)" --output-fields "id,text" 
+# Search documents containing "keyword1" or "keyword2" by vector similarity
+zilliz collection search --collection-name my_collection --vector-field embeddings --vectors '[[0.1,0.2,0.3,0.4,0.5]]' --filter "TEXT_MATCH(text, 'keyword1 keyword2')" --limit 10 --output-fields "id,text"
 ```
 
 </TabItem>
@@ -1027,9 +1027,9 @@ zilliz collection query --collection-name my_collection --filter "TEXT_MATCH_FUZ
 
 ### Query 时使用 Text Match\{#query-with-text-match}
 
-Text Match 还可以用于查询操作中的标量过滤。通过在 `query()` 方法的 `expr` 参数中指定 `TEXT_MATCH` 表达式，可以检索到匹配给定关键词的文档。
+使用 Text Match 进行标量查询时，可以将 `TEXT_MATCH` 表达式传给 `query()` 方法的 `filter` 参数。
 
-以下示例中，查询 `text` 字段中包含关键词 `"keyword1"` 和 `"keyword2"`的文档：
+以下示例查询 `text` 字段中同时包含 `"keyword1"` 和 `"keyword2"` 的文档：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1162,8 +1162,8 @@ curl --request POST \
 # Zilliz CLI
 # Prerequisite: run zilliz login and select your cluster with zilliz context set.
 
-# Search documents containing "machine deep" with vector similarity
-zilliz collection search --collection-name my_collection --vector-field embeddings --vectors '[[0.1,0.2,0.3,0.4,0.5]]' --filter "TEXT_MATCH(text, 'machine deep')" --limit 10 --output-fields "id,text" 
+# Query documents containing both "keyword1" and "keyword2"
+zilliz collection query --collection-name my_collection --filter "TEXT_MATCH(text, 'keyword1') and TEXT_MATCH(text, 'keyword2')" --output-fields "id,text"
 ```
 
 </TabItem>
