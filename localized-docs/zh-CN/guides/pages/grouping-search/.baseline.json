@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "grouping-search",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/search-and-query/grouping-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-    "file_sha256": "19ba5751c03219ae417eb250afad315066307ce133d48971c222acaadc54e50b",
+    "file_sha256": "948cb35ac0101ea09231365c50d5fbbbb63b5e78953c1ad06b487af24af4ec1e",
     "channels": {
-      "current_sha256": "c9097226d728ad3729f8f0a4c3e8d41251b7b79e5e38b38e9ea7616220989891",
-      "next_sha256": "c9097226d728ad3729f8f0a4c3e8d41251b7b79e5e38b38e9ea7616220989891"
+      "current_sha256": "68752b019601cae4209c24f28fb5064e5760f441bb74046f4168f2b68048605d",
+      "next_sha256": "68752b019601cae4209c24f28fb5064e5760f441bb74046f4168f2b68048605d"
     }
   },
   "zh_reviewed": {
     "source_sha256": "7cb6cbabf99767fad55ef8305f1275e305fbca79b16acf3fc77e4e35d4b846b5",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -143,8 +143,8 @@
     },
     {
       "anchor": "order-groups-by-a-scalar-field",
-      "en_sha256": "7f925bed95bd9e3fcea0affe271fc262f05487534f2d3bc4d7fceb361ff2b625",
-      "zh_sha256": "e88f82a2db930cd09b15ea5f220d16fe19499b586a15bddaed106d798db22cf7",
+      "en_sha256": "8918d2778640d16d38066cbaa896674172392b55ce56e34c2d854743e04471cf",
+      "zh_sha256": "da063680f36cf14c83344ec025b23e8d0698849f19a4ed4fb87dc738649d533a",
       "code_blocks": [
         {
           "lang": "python",
