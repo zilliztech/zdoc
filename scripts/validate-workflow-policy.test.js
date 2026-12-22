@@ -4669,6 +4669,52 @@ test('the CLI and Terraform prose agent refresh wiring rejects default-on, priva
   }
 })
 
+test('the exact-head write review approval workflow rejects gate-weakening mutations', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github', 'workflows')
+  const file = 'write-review-approval.yml'
+  const mutations = [
+    ['a missing head binding', source => source.replace('            --head-sha "$SOURCE_SHA" \\\n', ''),
+      'must grade the exact dispatched head through the tested script with github.token only and no continue-on-error'],
+    ['a continue-on-error escape hatch', source => source.replace(
+      '      - name: Check the exact-head write review approval\n',
+      '      - name: Check the exact-head write review approval\n        continue-on-error: true\n'),
+      'must grade the exact dispatched head through the tested script with github.token only and no continue-on-error'],
+    ['elevated permissions', source => source.replace(
+      'permissions:\n  contents: read\n  pull-requests: read\n',
+      'permissions:\n  contents: write\n  pull-requests: write\n'),
+      'must stay read-only with only contents and pull-requests read permissions'],
+    ['a repository secret', source => source.replace('          GH_API_URL: ${{ github.api_url }}\n          GH_TOKEN: ${{ github.token }}\n', '          GH_API_URL: ${{ github.api_url }}\n          GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}\n'),
+      'must not receive repository secrets (the read-only github.token is the only credential)'],
+    ['a serialized queue', source => source.replace(
+      '  group: write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}\n  cancel-in-progress: true\n',
+      '  group: docs-production-dev\n  queue: max\n'),
+      'must supersede in-flight verdicts per pull request and head without the production queue'],
+    ['a persistent checkout', source => source.replace('          persist-credentials: false\n', ''),
+      'must check out the pinned gate tooling without credential persistence'],
+    ['a review-trigger removal', source => source.replace(
+      '  pull_request_review:\n    types: [submitted, dismissed]\n',
+      ''),
+      'must rerun on master pull requests and on submitted/dismissed reviews with workflow_dispatch fallback'],
+    ['a job timeout removal', source => source.replace('    timeout-minutes: 10\n', ''),
+      'must ignore review events from non-master pull requests and carry a job timeout'],
+  ]
+  for (const [name, mutate, expected] of mutations) {
+    const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'write-review-approval-policy-'))
+    try {
+      fs.cpSync(sourceDirectory, directory, {recursive: true})
+      const destination = path.join(directory, file)
+      const original = fs.readFileSync(path.join(process.cwd(), '.github', 'workflows', file), 'utf8')
+      const mutated = mutate(original)
+      assert.notEqual(mutated, original, `${name} mutation must change source`)
+      fs.writeFileSync(destination, mutated)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(errors.some(error => error.includes(expected)), `${name}: expected "${expected}"; got:\n${errors.join('\n')}`)
+    } finally {
+      fs.rmSync(directory, {recursive: true, force: true})
+    }
+  }
+})
+
 test('the cloud-sdk English curation workflow rejects default-on, private-credential, delivery and Draft-PR mutations', () => {
   const sourceDirectory = path.join(process.cwd(), '.github', 'workflows')
   const file = 'cloud-sdk-english-curation.yml'
@@ -4702,8 +4748,8 @@ test('the cloud-sdk English curation workflow rejects default-on, private-creden
       ''),
       'cloud-sdk-english-curation.yml: delivery must run the cloud-sdk publication contract and upstream gates before committing'],
     ['a non-draft curation PR', source => source.replace(
-      '            --label \'cloud-sdk-english-curation\' \\\n            --draft\n',
-      '            --label \'cloud-sdk-english-curation\'\n'),
+      "            --label 'cloud-sdk-english-curation' \\\n            --label 'awaiting-adjudication' \\\n            --draft\n",
+      "            --label 'cloud-sdk-english-curation'\n"),
       'cloud-sdk-english-curation.yml: the curation PR must be opened as a Draft PR'],
     ['an auto-merge curation PR', source => source.replace(
       '            --draft\n',

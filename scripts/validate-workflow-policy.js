@@ -1963,6 +1963,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === 'cli-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'CLI_UPSTREAM_AGENT'})
     if (file === 'terraform-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'TERRAFORM_UPSTREAM_AGENT'})
     if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
+    if (file === 'write-review-approval.yml') validateWriteReviewApprovalWorkflow(workflow, source, file, errors)
     const primaryJobs = Object.values(workflow.jobs || {}).filter(job => job?.['runs-on'])
     if (primaryJobs.some(job => !Number.isFinite(job?.['timeout-minutes']))) {
       errors.push(`${file}: every primary job must have a timeout`)
@@ -3969,6 +3970,65 @@ function validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
 // dispatch-only, default off, whitelisted mode/max-items/candidate-set/paths
 // resolution, the shared D6 provider chain, and a Draft-PR delivery limited to
 // the non-reviewed proposal channel + canonical decisions store.
+function validateWriteReviewApprovalWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: write-review-approval ${message}`)
+  const jobs = workflow.jobs || {}
+  const job = jobs['write-review-approval']
+  const stepsOf = job?.steps || []
+  const step = name => stepsOf.find(item => item.name === name)
+  const allSteps = stepsOf
+
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'}) ||
+      Object.keys(jobs).join(',') !== 'write-review-approval' ||
+      JSON.stringify(job?.permissions) !== JSON.stringify({contents: 'read', 'pull-requests': 'read'})) {
+    fail('must stay read-only with only contents and pull-requests read permissions')
+  }
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,pull_request_review,workflow_dispatch' ||
+      JSON.stringify(workflow.on?.pull_request_review) !== JSON.stringify({types: ['submitted', 'dismissed']}) ||
+      JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
+      JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(['opened', 'synchronize', 'reopened', 'ready_for_review'])) {
+    fail('must rerun on master pull requests and on submitted/dismissed reviews with workflow_dispatch fallback')
+  }
+  const inputs = workflow.on?.workflow_dispatch?.inputs || {}
+  if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true)) {
+    fail('dispatch must expose the immutable pr/head/base identities')
+  }
+  if (workflow.concurrency?.group !== 'write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}' ||
+      workflow.concurrency?.['cancel-in-progress'] !== true ||
+      workflow.concurrency?.queue !== undefined ||
+      Object.values(jobs).some(entry => entry.concurrency !== undefined)) {
+    fail('must supersede in-flight verdicts per pull request and head without the production queue')
+  }
+  if (job?.if !== "github.event_name != 'pull_request_review' || github.event.pull_request.base.ref == 'master'" ||
+      job?.['timeout-minutes'] !== 10) {
+    fail('must ignore review events from non-master pull requests and carry a job timeout')
+  }
+  const identity = step('Validate immutable PR identities')
+  const check = step('Check the exact-head write review approval')
+  const checkRun = String(check?.run || '')
+  if (identity?.env?.PR_NUMBER !== '${{ github.event.pull_request.number || inputs.pr_number }}' ||
+      identity?.env?.SOURCE_SHA !== '${{ github.event.pull_request.head.sha || inputs.source_sha }}') {
+    fail('must bind the run to the immutable PR number and head identity')
+  }
+  if (check === undefined || checkRun.includes("write-review-approval.js check") === false ||
+      checkRun.includes('--head-sha "$SOURCE_SHA"') === false ||
+      check.env?.GH_TOKEN !== '${{ github.token }}' ||
+      check.env?.GH_API_URL !== '${{ github.api_url }}' ||
+      check?.['continue-on-error'] === true) {
+    fail('must grade the exact dispatched head through the tested script with github.token only and no continue-on-error')
+  }
+  const checkouts = allSteps.filter(item => String(item?.uses || '').startsWith('actions/checkout@'))
+  if (checkouts.length !== 1 || checkouts[0].with?.ref !== '${{ github.sha }}' || checkouts[0].with?.['persist-credentials'] !== false) {
+    fail('must check out the pinned gate tooling without credential persistence')
+  }
+  if (/git\s+push|gh\s+pr\s+(merge|close|edit)|gh\s+api\s+-X\s+(POST|PUT|PATCH|DELETE)/.test(source)) {
+    fail('must stay a read-only verdict: no push, PR mutation, or write API call')
+  }
+  if (/secrets\./.test(JSON.stringify(workflow)) || /secrets\./.test(source)) {
+    fail('must not receive repository secrets (the read-only github.token is the only credential)')
+  }
+}
+
 function validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors) {
   const fail = message => errors.push(`${file}: ${message}`)
   const triggers = workflow.on ?? workflow[true] ?? {}
