@@ -10,14 +10,18 @@
 //        pages never store them.
 //
 // The generator is intentionally simpler than the CLI one: one provider, one
-// release track, no titles.json, no ja-JP lane (D8), and the structural schema
-// is a flat tree of attributes and nested blocks rather than a command tree.
+// release track, no titles.json, and the structural schema is a flat tree of
+// attributes and nested blocks rather than a command tree. Locales: en from
+// the fragments, zh-CN and (once the lane enables it) ja-JP from the
+// `meta/i18n/<locale>.json` overlay — ja pages land in the Docusaurus i18n
+// tree through `EXTRA_LOCALE_ROOTS`, never in a `content/ja-JP` tree.
 
 const fs = require('node:fs')
 const path = require('node:path')
 const nunjucks = require('nunjucks')
 
 const {
+  EXTRA_LOCALE_ROOTS,
   LOCALES,
   LOCALE_ROOTS,
   NEXT_CHANNEL_VOCABULARY,
@@ -38,6 +42,11 @@ const META_DIR = path.join(__dirname, 'meta')
 const TEMPLATES_DIR = path.join(__dirname, 'templates')
 const PAGE_TEMPLATE = 'page.md'
 
+// Static per-locale natural-language section/type/marker labels (H16: these
+// generator dictionaries are the only localized static text; resource names,
+// attribute paths, code blocks and schema identifiers stay invariant). The
+// ja-JP entries (PR-11) keep the zh-CN precedent of leaving `Schema` and the
+// type names' Latin half unlocalized where the zh dictionary does.
 const SECTION_LABELS = Object.freeze({
   en: {
     example: 'Example Usage',
@@ -57,6 +66,15 @@ const SECTION_LABELS = Object.freeze({
     resource: '资源',
     dataSource: '数据源',
   },
+  'ja-JP': {
+    example: '使用例',
+    schema: 'Schema',
+    import: 'インポート',
+    importIntro: '次の構文を使用してインポートできます：',
+    provider: 'Provider',
+    resource: 'リソース',
+    dataSource: 'データソース',
+  },
 })
 
 // Inline requirement markers (2026-12-10 format ruling): Required / Read-only
@@ -65,11 +83,13 @@ const SECTION_LABELS = Object.freeze({
 const MARKER_LABELS = Object.freeze({
   en: {required: 'Required', readOnly: 'Read-only'},
   'zh-CN': {required: '必填', readOnly: '只读'},
+  'ja-JP': {required: '必須', readOnly: '読み取り専用'},
 })
 
 const TYPE_LABELS = Object.freeze({
   en: {string: 'String', number: 'Number', bool: 'Boolean', list: 'List', set: 'Set', map: 'Map', attributes: 'Attributes', block: 'Block'},
   'zh-CN': {string: '字符串', number: '数字', bool: '布尔值', list: '列表', set: '集合', map: '映射', attributes: '属性', block: '块'},
+  'ja-JP': {string: '文字列', number: '数値', bool: 'ブール値', list: 'リスト', set: 'セット', map: 'マップ', attributes: '属性', block: 'ブロック'},
 })
 
 const environment = new nunjucks.Environment(
@@ -117,7 +137,8 @@ function mdxSafeText(text) {
 function titleFor(page, locale) {
   if (page.kind === 'provider') return 'zillizcloud Provider'
   if (locale === 'en') return page.title
-  const label = page.kind === 'resource' ? SECTION_LABELS['zh-CN'].resource : SECTION_LABELS['zh-CN'].dataSource
+  const labels = SECTION_LABELS[locale] ?? SECTION_LABELS['zh-CN']
+  const label = page.kind === 'resource' ? labels.resource : labels.dataSource
   return `${page.name}（${label}）`
 }
 
@@ -274,7 +295,7 @@ function renderPage(page, locale, translations) {
 }
 
 function renderSidebar(categories, pages, locale) {
-  if (!['en', 'zh-CN'].includes(locale)) throw new Error(`TERRAFORM_GEN_SIDEBAR_LOCALE: ${locale}`)
+  if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`TERRAFORM_GEN_SIDEBAR_LOCALE: ${locale}`)
   // Docusaurus keys sidebar translations by the item label, and resource vs
   // data source names collide for six pages (cluster, project, partitions, ...).
   // The explicit `key` attributes keep every translation key unique while the
@@ -328,6 +349,10 @@ function generateReference(options) {
     writeManifests = true,
   } = options
   if (!outputRoot) throw new Error('TERRAFORM_GEN_OUTPUT_ROOT_REQUIRED: pass outputRoot')
+  // ja-JP rides the Docusaurus i18n tree (the CLI/cloud-sdk lane model), so an
+  // explicit `localeRoots` for the content-tree locales merges over the extra
+  // i18n roots and never disables them.
+  const effectiveLocaleRoots = {...LOCALE_ROOTS, ...EXTRA_LOCALE_ROOTS, ...localeRoots}
   const {pages} = loadPages(fragmentRoot)
   const categories = loadCategories(categoriesPath)
   for (const category of categories.categories) {
@@ -335,7 +360,8 @@ function generateReference(options) {
     if (!pages.some(page => page.kind === kind)) throw new Error(`TERRAFORM_GEN_CATEGORY_EMPTY: ${category.dir}`)
   }
   for (const locale of locales) {
-    if (!Object.hasOwn(localeRoots, locale)) throw new Error(`TERRAFORM_GEN_LOCALE_ROOT_MISSING: ${locale}`)
+    if (!SUPPORTED_LOCALES.includes(locale)) throw new Error(`TERRAFORM_GEN_LOCALE_INVALID: ${locale}`)
+    if (!Object.hasOwn(effectiveLocaleRoots, locale)) throw new Error(`TERRAFORM_GEN_LOCALE_ROOT_MISSING: ${locale}`)
   }
   const translationsByLocale = {}
   for (const locale of locales) {
@@ -350,7 +376,7 @@ function generateReference(options) {
 
   const files = []
   for (const locale of locales) {
-    const root = path.join(outputRoot, localeRoots[locale])
+    const root = path.join(outputRoot, effectiveLocaleRoots[locale])
     for (const page of pages) {
       const target = path.join(root, page.file)
       fs.mkdirSync(path.dirname(target), {recursive: true})

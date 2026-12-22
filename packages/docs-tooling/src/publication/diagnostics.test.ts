@@ -27,6 +27,8 @@ import {
   restDerivationManifestTargets,
   readAndValidatePublicationDiagnostics,
   sharedManualRecordTarget,
+  terraformDerivationManifestTargets,
+  terraformJaPublicationEnabled,
   writePublicationAnchor,
   writePublicationDiagnostics,
 } from './diagnostics.ts';
@@ -93,6 +95,47 @@ describe('cloud-sdk derivation manifest targets', () => {
     // The activation gate reads the committed lane config: the summaries
     // default resolves to disabled, and an unreadable lane keeps it off.
     expect(cloudSdkP3bJaPublicationEnabled()).toBe(false);
+  });
+});
+
+describe('terraform derivation manifest targets (PR-11 ja gate)', () => {
+  it('derives the en manifest from the terraform publication and nothing else by default', () => {
+    const {publication} = resolveManualPublication('terraform', 'en');
+    const en = terraformDerivationManifestTargets('en', publication);
+    expect(en).toHaveLength(1);
+    expect(en[0]).toEqual({locale: 'en', manifestPath: 'generated/en/manifests/terraform-derivation.json'});
+    expect(publicationOwnedTargets('en', publication).filter(target => target.includes('terraform-derivation')))
+      .toEqual(['generated/en/manifests/terraform-derivation.json']);
+    expect(terraformDerivationManifestTargets('en', {sidebarPath: 'generated/en/sidebars/python.sidebar.js'} as never)).toEqual([]);
+    // The committed zh-CN-only lane default also keeps the ja gate off.
+    expect(terraformJaPublicationEnabled()).toBe(false);
+    expect(localizedRestTargets('en', publication)).toEqual([]);
+  });
+
+  it('adds the ja-JP manifest and i18n output only while the lane config enables ja (PR-11)', () => {
+    // Tests pin the gate explicitly via `terraformJaEnabled`, exactly like the
+    // cloud-sdk `cloudSdkP3bJaEnabled` precedent, so the enabled case is
+    // deterministic without mutating the lane file.
+    const {publication} = resolveManualPublication('terraform', 'en');
+    const enabled = {terraformJaEnabled: true};
+    const manifests = terraformDerivationManifestTargets('en', publication, enabled);
+    expect(manifests).toEqual([
+      {locale: 'en', manifestPath: 'generated/en/manifests/terraform-derivation.json'},
+      {locale: 'ja-JP', manifestPath: 'generated/ja-JP/manifests/terraform-derivation.json'},
+    ]);
+    expect(localizedRestTargets('en', publication, enabled)).toEqual([
+      {lang: 'ja-JP', outputDir: 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform'},
+    ]);
+    const owned = publicationOwnedTargets('en', publication, enabled);
+    expect(owned).toContain('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform');
+    expect(owned).toContain('generated/ja-JP/manifests/terraform-derivation.json');
+    // A zh-CN site never gains the ja target: the gate is en-site only, like
+    // the cloud-sdk activation.
+    const zhCn = resolveManualPublication('terraform', 'zh-CN').publication;
+    expect(terraformDerivationManifestTargets('zh-CN', zhCn, enabled)).toEqual([
+      {locale: 'zh-CN', manifestPath: 'generated/zh-CN/manifests/terraform-derivation.json'},
+    ]);
+    expect(localizedRestTargets('zh-CN', zhCn, enabled)).toEqual([]);
   });
 });
 

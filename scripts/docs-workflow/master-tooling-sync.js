@@ -28,6 +28,7 @@ const SUPPORTED_CANDIDATE_DERIVED_PATHS = Object.freeze([
   'generated/en/sidebars/terraform.sidebar.js',
   'generated/ja-JP/manifests/cli-derivation.json',
   'generated/ja-JP/manifests/rest-derivation.json',
+  'generated/ja-JP/manifests/terraform-derivation.json',
   'generated/zh-CN/manifests/cli-derivation.json',
   'generated/zh-CN/manifests/cloud-sdk-derivation.json',
   'generated/zh-CN/manifests/reference-translations.json',
@@ -39,6 +40,7 @@ const SUPPORTED_CANDIDATE_DERIVED_PATHS = Object.freeze([
   'generated/zh-CN/sidebars/terraform.sidebar.js',
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
+  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
 ]);
 const CONTRACT_KEYS = Object.freeze([
   'schemaVersion',

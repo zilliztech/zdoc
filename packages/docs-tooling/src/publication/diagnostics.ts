@@ -21,7 +21,7 @@ import {
 // The cloud-sdk lane config gates the PR-8 ja-JP publication activation; the
 // CJS reference module is required (not imported) to share the exact loader
 // the CLI and refresh lane use.
-const {laneConfigPath, loadLaneConfig: loadCloudSdkLaneConfig} = createRequire(import.meta.url)(
+const {laneConfigPath, loadLaneConfig: loadLaneConfigForGate} = createRequire(import.meta.url)(
   '../reference/common/upstream/lane-config.js',
 ) as {
   laneConfigPath: (id: string, options?: {repositoryRoot?: string}) => string;
@@ -195,7 +195,7 @@ export function optionalGuidesSidebarTargets(site: SiteId, publication: Publicat
   return Object.freeze([`generated/${site}/sidebars/releases.sidebar.js`]);
 }
 
-export function publicationOwnedTargets(site: SiteId, publication: PublicationIdentityInput, localizationOptions: CloudSdkLocalizationGate = {}): readonly string[] {
+export function publicationOwnedTargets(site: SiteId, publication: PublicationIdentityInput, localizationOptions: ReferenceLocalizationGate = {}): readonly string[] {
   return Object.freeze([
     publication.outputDir,
     publication.sidebarPath,
@@ -203,7 +203,7 @@ export function publicationOwnedTargets(site: SiteId, publication: PublicationId
     ...localizedRestTargets(site, publication, localizationOptions).map(target => target.outputDir),
     ...restDerivationManifestTargets(site, publication).map(target => target.manifestPath),
     ...cliDerivationManifestTargets(site, publication).map(target => target.manifestPath),
-    ...terraformDerivationManifestTargets(site, publication).map(target => target.manifestPath),
+    ...terraformDerivationManifestTargets(site, publication, localizationOptions).map(target => target.manifestPath),
     ...cloudSdkDerivationManifestTargets(site, publication, localizationOptions).map(target => target.manifestPath),
     ...(publication.preservedPaths ?? []),
     ...(publication.retiredPaths ?? []).map(retiredPath => `content/${site}/${retiredPath}`),
@@ -230,12 +230,15 @@ export function cliDerivationManifestTargets(site: SiteId, publication: Publicat
   })));
 }
 
-// The Terraform reference ships English first (Terraform P0). ja-JP stays
-// deferred (D8) and zh-CN joins when its publication is enabled, so the locale
-// set is derived from the publishing site rather than the REST/CLI pattern.
-export function terraformDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
+// The Terraform reference ships English first (Terraform P0) and gained zh-CN
+// at P3, so the locale set is derived from the publishing site rather than the
+// REST/CLI pattern. PR-11 (H14) adds the ja-JP docusaurus-i18n output on the
+// English site while the Terraform lane config enables ja
+// (`translation.locales` contains `ja-JP`); the committed zh-CN-only default
+// keeps every target set byte-identical.
+export function terraformDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput, options: ReferenceLocalizationGate = {}): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
   if (!publication.sidebarPath.endsWith('/terraform.sidebar.js')) return Object.freeze([]);
-  const locales = site === 'en' ? ['en'] : [site];
+  const locales = site === 'en' ? (terraformJaGateActive(site, options) ? ['en', 'ja-JP'] : ['en']) : [site];
   return Object.freeze(locales.map(locale => Object.freeze({
     locale: locale as 'en' | 'zh-CN' | 'ja-JP',
     manifestPath: `generated/${locale}/manifests/terraform-derivation.json`,
@@ -255,7 +258,14 @@ export function terraformDerivationManifestTargets(site: SiteId, publication: Pu
 // `cloudSdkP3bJaEnabled` instead of mutating the lane file.
 export type CloudSdkLocalizationGate = {cloudSdkP3bJaEnabled?: boolean};
 
+// PR-11 (H14): the Terraform lane config gates its ja-JP publication the same
+// way — `translation.locales` containing `ja-JP` flips the English site's
+// owned-target set to include the ja docusaurus-i18n output and derivation
+// manifest. Tests pin the gate explicitly via `terraformJaEnabled`.
+export type ReferenceLocalizationGate = CloudSdkLocalizationGate & {terraformJaEnabled?: boolean};
+
 const cloudSdkJaGateCache = new Map<string, boolean>();
+const terraformJaGateCache = new Map<string, boolean>();
 
 export function cloudSdkP3bJaPublicationEnabled({repositoryRoot}: {repositoryRoot?: string} = {}): boolean {
   const cacheKey = repositoryRoot ?? '';
@@ -263,7 +273,7 @@ export function cloudSdkP3bJaPublicationEnabled({repositoryRoot}: {repositoryRoo
   if (cached !== undefined) return cached;
   let enabled = false;
   try {
-    const laneConfig = loadCloudSdkLaneConfig(laneConfigPath('cloud-sdk', {repositoryRoot}), {
+    const laneConfig = loadLaneConfigForGate(laneConfigPath('cloud-sdk', {repositoryRoot}), {
       ...(repositoryRoot ? {repositoryRoot} : {}),
       expectedId: 'cloud-sdk',
     }) as {translation?: {overlay?: {scope?: string}}};
@@ -282,6 +292,34 @@ function cloudSdkJaGateActive(site: SiteId, options: CloudSdkLocalizationGate): 
   return options.cloudSdkP3bJaEnabled ?? cloudSdkP3bJaPublicationEnabled();
 }
 
+/** Terraform ja-JP publication gate (PR-11): enabled only while the committed
+ * lane config lists `ja-JP` in `translation.locales`. A missing/unreadable
+ * lane config keeps the zh-CN-only default — activation never happens by
+ * accident. */
+export function terraformJaPublicationEnabled({repositoryRoot}: {repositoryRoot?: string} = {}): boolean {
+  const cacheKey = repositoryRoot ?? '';
+  const cached = terraformJaGateCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+  let enabled = false;
+  try {
+    const laneConfig = loadLaneConfigForGate(laneConfigPath('terraform', {repositoryRoot}), {
+      ...(repositoryRoot ? {repositoryRoot} : {}),
+      expectedId: 'terraform',
+    }) as {translation?: {locales?: readonly unknown[]}};
+    enabled = Array.isArray(laneConfig?.translation?.locales)
+      && laneConfig.translation.locales.includes('ja-JP');
+  } catch {
+    enabled = false;
+  }
+  terraformJaGateCache.set(cacheKey, enabled);
+  return enabled;
+}
+
+function terraformJaGateActive(site: SiteId, options: ReferenceLocalizationGate): boolean {
+  if (site !== 'en') return false;
+  return options.terraformJaEnabled ?? terraformJaPublicationEnabled();
+}
+
 export function cloudSdkDerivationManifestTargets(site: SiteId, publication: PublicationIdentityInput, options: CloudSdkLocalizationGate = {}): readonly Readonly<{locale: 'en' | 'zh-CN' | 'ja-JP'; manifestPath: string}>[] {
   if (!publication.sidebarPath.endsWith('/cloud-sdk.sidebar.js')) return Object.freeze([]);
   const jaEnabled = cloudSdkJaGateActive(site, options);
@@ -298,15 +336,20 @@ export function cloudSdkDerivationManifestTargets(site: SiteId, publication: Pub
 // rather than `content/<site>/...`, so it is not derived from the publication path
 // convention alone. REST and CLI are localized from the English source; the
 // cloud-sdk reference joins the same docusaurus-i18n output family only while
-// the P3b full translation scope is enabled (PR-8 activation gate).
-export function localizedRestTargets(site: SiteId, publication: PublicationIdentityInput, options: CloudSdkLocalizationGate = {}): readonly Readonly<{lang: string; outputDir: string}>[] {
+// the P3b full translation scope is enabled (PR-8 activation gate), and the
+// Terraform reference joins it only while the Terraform lane config lists
+// `ja-JP` in `translation.locales` (PR-11 activation gate).
+export function localizedRestTargets(site: SiteId, publication: PublicationIdentityInput, options: ReferenceLocalizationGate = {}): readonly Readonly<{lang: string; outputDir: string}>[] {
   if (site !== 'en') return Object.freeze([]);
   const cloudSdk = /(?:^|\/)cloud-sdk\.sidebar\.js$/u.test(publication.sidebarPath);
+  const terraform = /(?:^|\/)terraform\.sidebar\.js$/u.test(publication.sidebarPath);
   // Only spec-generated manuals (REST `restful`, CLI `cli`) are localized from the
   // English source; the SDK reference manuals are translated, not generated
-  // (cloud-sdk gains the ja-JP i18n output only through the PR-8 activation gate).
-  if (!cloudSdk && !/(?:restful|cli)\.sidebar\.js$/u.test(publication.sidebarPath)) return Object.freeze([]);
+  // (cloud-sdk gains the ja-JP i18n output only through the PR-8 activation gate,
+  // terraform through the PR-11 activation gate).
+  if (!cloudSdk && !terraform && !/(?:restful|cli)\.sidebar\.js$/u.test(publication.sidebarPath)) return Object.freeze([]);
   if (cloudSdk && !cloudSdkJaGateActive(site, options)) return Object.freeze([]);
+  if (terraform && !terraformJaGateActive(site, options)) return Object.freeze([]);
   const profile = resolveSiteProfile('en');
   const content = profile.content.find(entry => entry.sourcePath === publication.contentRoot);
   if (!content) return Object.freeze([]);

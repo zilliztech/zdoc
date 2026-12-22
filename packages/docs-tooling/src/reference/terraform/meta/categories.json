@@ -4,7 +4,8 @@
     "documentId": "terraform/index",
     "labels": {
       "en": "zillizcloud Provider",
-      "zh-CN": "zillizcloud Provider"
+      "zh-CN": "zillizcloud Provider",
+      "ja-JP": "zillizcloud Provider"
     }
   },
   "categories": [
@@ -12,14 +13,16 @@
       "dir": "resources",
       "labels": {
         "en": "Resources",
-        "zh-CN": "资源"
+        "zh-CN": "资源",
+        "ja-JP": "リソース"
       }
     },
     {
       "dir": "data-sources",
       "labels": {
         "en": "Data Sources",
-        "zh-CN": "数据源"
+        "zh-CN": "数据源",
+        "ja-JP": "データソース"
       }
     }
   ]

@@ -113,7 +113,7 @@ const {generateReference: generateCloudSdkReference} = requireFromCli('./referen
 const {laneConfigPath, loadLaneConfig} = requireFromCli('./reference/common/upstream/lane-config.js') as {
   laneConfigPath: (id: string, options?: {repositoryRoot?: string}) => string;
   loadLaneConfig: (filePath: string, options?: {repositoryRoot?: string; expectedId?: string}) => {
-    translation?: {overlay?: {scope?: string}};
+    translation?: {overlay?: {scope?: string}; locales?: readonly unknown[]};
   };
 };
 const {validateCloudSdkDerivationManifest} = requireFromCli('./reference/cloud-sdk/cloudSdkDerivationManifest.js') as {
@@ -1747,12 +1747,27 @@ async function defaultFetch(context: CommandContext, runner: GeneratorRunner, en
     const toolingSha = restToolingSha(context.repositoryRoot, environment);
     const generatedAt = new Date().toISOString();
     const isEnglish = context.request.site === 'en';
+    // PR-11 (H14) ja-JP activation: while the Terraform lane config lists
+    // `ja-JP` in `translation.locales`, the English site publication also
+    // generates the ja-JP docusaurus-i18n output (the CLI/cloud-sdk lane
+    // model), so ja generated pages and the ja derivation manifest ride the
+    // same fetch/publish contract. The committed zh-CN-only default keeps
+    // every staged output byte-identical; the ja overlay completeness gate
+    // inside the generator fails closed before anything stages.
+    const laneConfig = loadLaneConfig(laneConfigPath('terraform', {repositoryRoot: context.repositoryRoot}), {
+      repositoryRoot: context.repositoryRoot,
+      expectedId: 'terraform',
+    });
+    const jaEnabled = isEnglish && Array.isArray(laneConfig?.translation?.locales)
+      && laneConfig.translation.locales.includes('ja-JP');
     generateTerraformReference({
       outputRoot: context.stagePath,
       fragmentRoot,
       categoriesPath,
-      locales: [isEnglish ? 'en' : 'zh-CN'],
-      localeRoots: isEnglish ? {en: 'content/en/reference/terraform'} : {'zh-CN': 'content/zh-CN/reference/terraform'},
+      locales: isEnglish ? (jaEnabled ? ['en', 'ja-JP'] : ['en']) : ['zh-CN'],
+      localeRoots: isEnglish
+        ? {en: 'content/en/reference/terraform'}
+        : {'zh-CN': 'content/zh-CN/reference/terraform'},
       sidebarLocales: [context.request.site],
       toolingSha,
       generatedAt,

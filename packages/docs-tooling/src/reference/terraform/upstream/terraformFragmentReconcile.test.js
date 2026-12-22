@@ -589,3 +589,177 @@ test('enabled agent apply updates staged prose, feeds the zh overlay stage, and 
     installTerraformMetaTree({from: stageRoot, to: targetRoot, lockPath, lock: {schemaVersion: '1.0'}})
     assert.equal(fs.readFileSync(path.join(targetRoot, 'upstream', 'decisions.jsonl'), 'utf8'), fs.readFileSync(storePath, 'utf8'))
 })
+
+// PR-11 (H14): ja-JP rides the same refresh/PR as zh-CN once the lane config
+// enables it (translationLocales), with per-locale overlays, provenance,
+// pending artifacts and the same fail-closed gates.
+
+test('ja-JP translates in the same apply run: overlay, provenance and smoke pages land together', async () => {
+    const metaRoot = tempDir('tf-reconcile-ja-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const nextSkeleton = (await loadProjection()).skeletonFromProjection((await loadProjection()).projectSchema(schema))
+    const stageRoot = path.join(tempDir('tf-reconcile-ja-stage-'), 'meta')
+    const calls = []
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema,
+        skeleton: nextSkeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        translationMode: 'apply',
+        translationLocales: ['zh-CN', 'ja-JP'],
+        translation: {client: fakeTranslationClient({calls, translations: text => `訳:${text}`})},
+    })
+    assert.deepEqual(report.translationLocales, ['zh-CN', 'ja-JP'])
+    assert.equal(report.translationsComplete, true, 'aggregate completeness is the AND over enabled locales')
+    assert.equal(report.localeRuns['zh-CN'].complete, true)
+    assert.equal(report.localeRuns['ja-JP'].complete, true)
+    const jaOverlay = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'ja-JP.json'), 'utf8'))
+    assert.equal(jaOverlay.locale, 'ja-JP')
+    assert.equal(jaOverlay.identityDescriptions, true, 'ja overlay is written in the PR-9 identity format')
+    assert.equal(jaOverlay.summaries['/terraform/resources/zillizcloud_cluster'], '訳:Reviewed cluster summary')
+    assert.ok(Object.keys(jaOverlay.descriptions).length > 0)
+    const jaProvenance = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'ja-JP.provenance.json'), 'utf8'))
+    assert.equal(jaProvenance.locale, 'ja-JP')
+    assert.equal(jaProvenance.descriptionsKey, 'identity')
+    const nameKey = '/terraform/resources/zillizcloud_cluster#name'
+    assert.equal(jaProvenance.descriptions[nameKey].sourceHash, require('node:crypto').createHash('sha256').update('The name of the cluster.').digest('hex'))
+    // The zh overlay keeps its own reviewed bytes; ja never touches it.
+    const zhOverlay = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'))
+    assert.equal(zhOverlay.summaries['/terraform/resources/zillizcloud_cluster'], '集群资源')
+    // The smoke gate generated ja pages under the Docusaurus i18n tree.
+    const generatedRoot = path.join(path.dirname(stageRoot), 'generated')
+    const jaPages = []
+    const visit = directory => {
+        for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
+            const full = path.join(directory, entry.name)
+            if (entry.isDirectory()) visit(full)
+            else jaPages.push(full)
+        }
+    }
+    visit(path.join(generatedRoot, 'i18n'))
+    assert.ok(jaPages.length > 0)
+    assert.ok(jaPages.every(file => file.includes('docusaurus-plugin-content-docs-reference')))
+})
+
+test('an incomplete ja run fails stage/apply closed with the exact pending keys', async () => {
+    const metaRoot = tempDir('tf-reconcile-ja-pending-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const nextSkeleton = (await loadProjection()).skeletonFromProjection((await loadProjection()).projectSchema(schema))
+    const stageRoot = path.join(tempDir('tf-reconcile-ja-pending-stage-'), 'meta')
+    // The fake client refuses ja items (its prompt payload carries the locale),
+    // so the ja keys stay pending and the lane gate aborts the run.
+    const calls = []
+    const client = {
+        model: 'test-translate-model',
+        async decide({user}) {
+            calls.push(user)
+            const parsed = JSON.parse(user)
+            if (parsed.locale === 'ja-JP') throw new Error('ja refused')
+            return JSON.stringify({translations: (parsed.items || []).map(item => ({id: item.id, translation: `訳:${item.text}`}))})
+        },
+    }
+    await assert.rejects(
+        reconcileTerraformFragments({
+            metaRoot,
+            schema,
+            skeleton: nextSkeleton,
+            generatedAt: '2026-12-20T00:00:00.000Z',
+            stageRoot,
+            translationMode: 'apply',
+            translationLocales: ['zh-CN', 'ja-JP'],
+            translation: {client},
+        }),
+        error => {
+            assert.equal(error.code, 'TRANSLATION_INCOMPLETE')
+            assert.match(error.message, /terraform ja-JP full has \d+ pending key\(s\)/)
+            assert.equal(error.pending?.locale, 'ja-JP', 'the pending artifact names the ja keys precisely')
+            assert.equal(error.pending?.complete, false)
+            assert.ok(error.pending?.pending.length > 0)
+            return true
+        },
+    )
+    // zh ran first: its staged overlay is complete even though the ja slice
+    // aborted the run; nothing is installed because the refresh fails closed.
+    const zhOverlay = JSON.parse(fs.readFileSync(path.join(stageRoot, 'i18n', 'zh-CN.json'), 'utf8'))
+    assert.equal(zhOverlay.summaries['/terraform/resources/zillizcloud_cluster'], '集群资源')
+    // No ja smoke pages are generated for a failed run.
+    const generatedRoot = path.join(path.dirname(stageRoot), 'generated')
+    assert.equal(fs.existsSync(path.join(generatedRoot, 'i18n')), false)
+})
+
+test('translationLocales fail closed on unknown values or a dropped primary locale', async () => {
+    const metaRoot = tempDir('tf-reconcile-ja-invalid-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const nextSkeleton = (await loadProjection()).skeletonFromProjection((await loadProjection()).projectSchema(schema))
+    const base = {
+        metaRoot,
+        schema,
+        skeleton: nextSkeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot: path.join(tempDir('tf-reconcile-ja-invalid-stage-'), 'meta'),
+    }
+    await assert.rejects(
+        () => reconcileTerraformFragments({...base, translationLocales: ['fr-FR']}),
+        /TERRAFORM_TRANSLATION_LOCALES_INVALID/,
+    )
+    await assert.rejects(
+        () => reconcileTerraformFragments({...base, translationLocales: ['ja-JP']}),
+        /translationLocales must include the primary locale zh-CN/,
+    )
+    await assert.rejects(
+        () => reconcileTerraformFragments({...base, translationLocales: ['zh-CN', 'zh-CN']}),
+        /translationLocales must be unique/,
+    )
+})
+
+test('the default run stays zh-only and reports no ja slice', async () => {
+    const metaRoot = tempDir('tf-reconcile-ja-default-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const nextSkeleton = (await loadProjection()).skeletonFromProjection((await loadProjection()).projectSchema(schema))
+    const stageRoot = path.join(tempDir('tf-reconcile-ja-default-stage-'), 'meta')
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema,
+        skeleton: nextSkeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        translationMode: 'apply',
+        translation: {client: fakeTranslationClient()},
+    })
+    assert.deepEqual(report.translationLocales, ['zh-CN'])
+    assert.equal(report.localeRuns['ja-JP'], undefined)
+    assert.equal(fs.existsSync(path.join(stageRoot, 'i18n', 'ja-JP.json')), false)
+    assert.equal(report.translationsComplete, true)
+})
+
+test('report mode with ja enabled lists the ja pending keys without writing or calling a model', async () => {
+    const metaRoot = tempDir('tf-reconcile-ja-report-')
+    const schema = makeSchema()
+    const skeleton = await writeMeta(metaRoot, schema)
+    const nextSkeleton = (await loadProjection()).skeletonFromProjection((await loadProjection()).projectSchema(schema))
+    const stageRoot = path.join(tempDir('tf-reconcile-ja-report-stage-'), 'meta')
+    const calls = []
+    const report = await reconcileTerraformFragments({
+        metaRoot,
+        schema,
+        skeleton: nextSkeleton,
+        generatedAt: '2026-12-20T00:00:00.000Z',
+        stageRoot,
+        translationMode: 'report',
+        translationLocales: ['zh-CN', 'ja-JP'],
+        translation: {client: fakeTranslationClient({calls})},
+    })
+    assert.equal(calls.length, 0, 'report mode never calls the model')
+    assert.equal(report.translationsComplete, false, 'the missing ja overlay keeps the aggregate gate open')
+    assert.equal(report.localeRuns['zh-CN'].complete, true)
+    assert.equal(report.localeRuns['ja-JP'].complete, false)
+    const jaPending = report.localeRuns['ja-JP'].pendingTranslations
+    assert.ok(jaPending.some(label => label.includes('zillizcloud_cluster')), 'pending labels name the exact pages')
+    assert.ok(jaPending.every(label => !label.startsWith('译文')), 'labels stay identity/source labels, not translations')
+    assert.equal(fs.existsSync(path.join(stageRoot, 'i18n', 'ja-JP.json')), false, 'report mode writes nothing')
+})
