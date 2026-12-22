@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud の復元機能を使用すると、偶発的な損失、破損、システム障害が発生した場合にバックアップファイルからデータを復元でき、ビジネス継続性を確保できます。インシデントからの復旧、意図しない変更のロールバック、テスト用のクラスターの複製を、最小限の中断で行える信頼性の高い方法です。 | Cloud"
+description: "Zilliz Cloud の復元機能を使用すると、偶発的なデータ損失、データ破損、システム障害が発生した場合に、バックアップファイルからデータを復旧でき、ビジネスの継続性を確保できます。インシデントからの復旧、意図しない変更の取り消し、テスト用のクラスターのクローンを最小限の中断で行うための信頼できる方法です。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: cloud-restore-from-backup-files
@@ -22,14 +22,14 @@ import Procedures from '@site/src/components/Procedures';
 
 # バックアップファイルからの復元
 
-Zilliz Cloud の復元機能を使用すると、偶発的な損失、破損、システム障害が発生した場合にバックアップファイルからデータを復元でき、ビジネス継続性を確保できます。インシデントからの復旧、意図しない変更のロールバック、テスト用のクラスターの複製を、最小限の中断で行える信頼性の高い方法です。
+Zilliz Cloud の復元機能を使用すると、偶発的なデータ損失、データ破損、システム障害が発生した場合に、バックアップファイルからデータを復旧でき、ビジネスの継続性を確保できます。インシデントからの復旧、意図しない変更の取り消し、テスト用のクラスターのクローンを最小限の中断で行うための信頼できる方法です。
 
-このガイドでは、バックアップファイルからクラスター全体または一部を復元する方法について説明します。
+このガイドでは、バックアップファイルからクラスター全体またはクラスターの一部を復元する方法について説明します。
 
 
 <Admonition type="info" title="Notes">
 
-この機能は、**Dedicated** クラスターでのみ使用できます。
+この機能は **Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
 
@@ -38,24 +38,26 @@ Zilliz Cloud の復元機能を使用すると、偶発的な損失、破損、�
 
 - **アクセス制御**: Project Admin、Organization Owner、またはバックアップ権限を持つカスタムロールである必要があります。
 
-- **暗号化**: ターゲットクラスターが Milvus 3.0.x を実行している場合、CMEK を有効にできません。
+- **暗号化**: ターゲットクラスターが Milvus 3.0.x を実行している場合は、CMEK（カスタマー管理の暗号化キー）を有効にできません。
 
 ## クラスター全体を復元する\{#restore-a-full-cluster}
 
-すべてのデータベースとコレクションを含むクラスター全体を、**新規**クラスターに復元できます。これは、テストまたはリカバリ用に環境を複製する場合に便利です。クラスター全体を復元するには、バックアップファイルがクラスターバックアップである必要があります。
+すべてのデータベースとコレクションを含むクラスター全体を、**新しい**クラスターに復元できます。これは、テストまたは復旧のために環境をクローンする場合に役立ちます。クラスター全体を復元するには、バックアップファイルがクラスターバックアップである必要があります。
 
-復元時に、次の項目も構成できます。
+Milvus 3.0.x で実行されているクラスターのバックアップでは、Zilliz Cloud はバックアップ内の互換性のある構築済みインデックスファイルを再利用してそれらのインデックスを再構築せずに済むため、復元時間を短縮できます。
+
+復元時には、次の項目も設定できます。
 
 - RBAC 設定を含めるかどうかを選択します。
 
-- 復元後の新しいクラスターの Milvus バージョンを選択します。
+- 復元先の新しいクラスターの Milvus バージョンを選択します。
 
-    - 使用可能なオプションは、バックアップ、ソースクラスターのリージョン、バックアップと機能の互換性によって異なります。オプションには、安定版（GA）、パブリックプレビュー版、バックアップに記録された元のバージョンが含まれる場合があります。
+    - 利用可能なオプションは、バックアップ、ソースクラスターのリージョン、バックアップと機能の互換性によって異なります。オプションには、安定版（GA）またはバックアップに記録された元のバージョンが含まれる場合があります。
 
-    - 元のバージョンは、バックアップがサポート対象の復元期間内にあり、互換性要件を満たしている場合にのみ使用できます。
+    - 元のバージョンは、バックアップがサポート対象の復元期間内にあり、互換性要件を満たしている場合にのみ利用できます。
 
 
-- CMEK による保存時の暗号化を有効にするかどうかを選択します。詳細については、[顧客管理の暗号化キー](/docs/cmek) を参照してください。
+- CMEK による保存時の暗号化を有効にするかどうかを選択します。詳細は、[カスタマー管理の暗号化キー](/docs/cmek) を参照してください。
 
 
 
@@ -69,21 +71,21 @@ Zilliz Cloud の復元機能を使用すると、偶発的な損失、破損、�
 
 <Procedures>
 
-1. 対象のプロジェクトに移動します。
+1. ターゲットプロジェクトに移動します。
 
 1. 左側のナビゲーションで **Backups** をクリックします。
 
 1. 復元するクラスターバックアップファイルを見つけ、**Actions** の下にある **...** をクリックします。
 
-1. **Restore** をクリックし、**Full クラスター** を選択します。
+1. **Restore** をクリックし、続いて **Full クラスター** を選択します。
 
-1. 復元するクラスターの Milvus バージョンなどの設定を構成し、**Restore** をクリックします。使用可能なバージョンは、バックアップと互換性要件によって異なります。
+1. 復元するクラスターの Milvus バージョンを含む設定を構成し、**Restore** をクリックします。利用可能なバージョンは、バックアップと互換性要件によって異なります。
 
 </Procedures>
 
 ### RESTful API を使用する\{#via-restful-api}
 
-次の例では、既存のバックアップファイルから、`Dedicated-01-backup` という名前の新しいクラスターにクラスター全体を復元します。RESTful API の詳細については、[Restore クラスター Backup](/reference/restful/restore-cluster-backup-v2) を参照してください。
+次の例では、既存のバックアップファイルから、`Dedicated-01-backup` という名前の新しいクラスターにクラスター全体を復元します。RESTful API の詳細は、[Restore Cluster Backup](/reference/restful/restore-cluster-backup-v2) を参照してください。
 
 ```bash
 export API_KEY="YOUR_API_KEY"
@@ -114,7 +116,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code>projectId</code></p></td>
-     <td><p>復元されたクラスターが作成される対象プロジェクトの ID です。</p></td>
+     <td><p>復元されたクラスターが作成されるターゲットプロジェクトの ID です。</p></td>
    </tr>
    <tr>
      <td><p><code>clusterName</code></p></td>
@@ -126,16 +128,16 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code>collectionStatus</code></p></td>
-     <td><p>復元後にコレクションのロードステータスを保持するかどうかです。使用可能なオプションは次のとおりです。</p><ul><li><p><code>KEEP</code>: 元のコレクションステータスを保持します。</p></li><li><p><code>RELEASE</code>: すべてのコレクションをリリースします。</p></li></ul></td>
+     <td><p>復元後にコレクションのロード状態を保持するかどうかを指定します。利用可能なオプションは次の通りです。</p><ul><li><p><code>KEEP</code>: 元のコレクション状態を保持します。</p></li><li><p><code>RELEASE</code>: すべてのコレクションをリリースします。</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code>restoreVersionPolicy</code></p></td>
-     <td><p>復元されたクラスターの互換性のある Milvus バージョンです。使用可能なオプションは次のとおりです。</p><ul><li><p><code>ORIGINAL</code>: クラスターを元の互換性のある Milvus バージョンに復元します。</p></li><li><p><code>LATEST</code>: クラスターを利用可能な最新の GA Milvus バージョンに復元します。</p></li></ul><p><code>version</code> と相互排他的です。特定の Milvus バージョンを選択するには、以下の<a href="./restore-from-backup-files#restore-with-a-specific-milvus-version">特定の Milvus バージョンで復元する</a>を参照してください。</p></td>
+     <td><p>復元されたクラスターの互換性のある Milvus バージョンです。利用可能なオプションは次の通りです。</p><ul><li><p><code>ORIGINAL</code>: クラスターを元の互換性のある Milvus バージョンに復元します。</p></li><li><p><code>LATEST</code>: 利用可能な最新の GA Milvus バージョンにクラスターを復元します。</p></li></ul><p><code>version</code> と相互排他的です。特定の Milvus バージョンを選択するには、後述の <a href="./restore-from-backup-files#restore-with-a-specific-milvus-version">特定の Milvus バージョンで復元する</a> を参照してください。</p></td>
    </tr>
 </table>
 
 
-以下は出力例です。復元ジョブが生成され、進行状況は[プロジェクトのジョブセンター](/docs/job-center) で確認できます。
+出力例は次のとおりです。復元ジョブが生成され、[プロジェクトのジョブセンター](/docs/job-center) で進捗を確認できます。
 
 
 
@@ -153,7 +155,7 @@ curl --request POST \
 
 #### 特定の Milvus バージョンで復元する\{#restore-with-a-specific-milvus-version}
 
-特定の Milvus バージョンでクラスターを復元するには、まずバックアップで使用可能なバージョンオプションを取得します。
+特定の Milvus バージョンでクラスターを復元するには、まずバックアップで利用可能なバージョンオプションを取得します。
 
 ```bash
 curl --request GET \
@@ -162,7 +164,7 @@ curl --request GET \
      --header "Accept: application/json"
 ```
 
-返された `versions` リストからオプションを選択し、復元リクエストの `version` オブジェクトとして含めます。たとえば、応答に次のオプションが含まれている場合:
+返された `versions` リストからオプションを選択し、復元リクエストに `version` オブジェクトとして含めます。たとえば、レスポンスに次のオプションが含まれているとします。
 
 ```json
 {
@@ -180,7 +182,7 @@ curl --request GET \
 }
 ```
 
-`ORIGIN` チャネルは、バックアップに記録された正確な Milvus バージョンを復元します。その他の使用可能なチャネルには `GA` と `PUBLIC_PREVIEW` があります。復元するバックアップで返されたオプションのみを使用してください。
+`ORIGIN` チャネルは、バックアップに記録された正確な Milvus バージョンを復元します。その他の利用可能なチャネルには `GA` と `PUBLIC_PREVIEW` があります。復元するバックアップに対して返されたオプションのみを使用してください。
 
 <Admonition type="info" title="Notes">
 
@@ -188,13 +190,13 @@ curl --request GET \
 
 - `version` を省略すると、既存の復元ポリシーが適用されます。
 
-- 復元されたクラスターの Milvus バージョンと互換性のある SDK バージョンを使用してください。詳細については、[SDK の互換性](/docs/install-sdks#sdk-compatibility) を参照してください。
+- 復元されたクラスターの Milvus バージョンと互換性のある SDK バージョンを使用してください。詳細は、[SDK の互換性](/docs/install-sdks#sdk-compatibility) を参照してください。
 
 </Admonition>
 
 ## クラスターの一部を復元する\{#restore-a-partial-cluster}
 
-特定のデータベースとコレクションのみを**既存のクラスター**に復元することもできます。
+特定のデータベースとコレクションのみを**既存のクラスター**に復元することも選択できます。
 
 ### Web コンソールを使用する\{#via-web-console-1}
 
@@ -204,7 +206,7 @@ curl --request GET \
 
 <Procedures>
 
-1. 対象のプロジェクトに移動します。
+1. ターゲットプロジェクトに移動します。
 
 1. 左側のナビゲーションで **Backups** をクリックします。
 
@@ -212,13 +214,13 @@ curl --request GET \
 
 1. **Restore** **コレクション** をクリックします。
 
-1. 復元するコレクションを構成し、**Restore** をクリックします。
+1. 復元するコレクションを設定し、**Restore** をクリックします。
 
 </Procedures>
 
 ### RESTful API を使用する\{#via-restful-api-1}
 
-次の例では、バックアップファイルから既存のクラスター `inxx-xxxxxxxxxxxxxxx` にコレクションを復元します。RESTful API の詳細については、[Restore コレクション Backup](/reference/restful/restore-collection-backup-v2) を参照してください。
+次の例では、バックアップファイルから既存のクラスター `inxx-xxxxxxxxxxxxxxx` にコレクションを復元します。RESTful API の詳細は、[Restore コレクション Backup](/reference/restful/restore-collection-backup-v2) を参照してください。
 
 ```bash
 curl --request POST \
@@ -242,7 +244,7 @@ curl --request POST \
 ```
 
 
-以下は出力例です。復元ジョブが生成され、進行状況は[プロジェクトのジョブセンター](/docs/job-center) で確認できます。
+出力例は次のとおりです。復元ジョブが生成され、[プロジェクトのジョブセンター](/docs/job-center) で進捗を確認できます。
 
 
 
@@ -258,17 +260,17 @@ curl --request POST \
 
 ## 暗号化されたバックアップファイルから復元する\{#restore-from-an-encrypted-backup-file}
 
-暗号化されたバックアップを新しいクラスターに復元する場合、Zilliz Cloud は復元前に、バックアップファイルに関連付けられた KMS キーを使用してデータを復号します。したがって、暗号化を有効または無効にして、バックアップを新しいクラスターに復元できます。
+暗号化されたバックアップを新しいクラスターに復元する場合、Zilliz Cloud はバックアップファイルに関連付けられた KMS キーを使用して、復元前にデータを復号します。したがって、暗号化を有効にするか無効にするかにかかわらず、バックアップを新しいクラスターに復元できます。
 
 <Admonition type="info" title="Notes">
 
-この機能は、**Business Critical** プロジェクト内の **Dedicated** クラスターでのみ使用できます。
+この機能は、**Business Critical** プロジェクト内の **Dedicated** クラスターでのみ利用できます。
 
 </Admonition>
 
 ![WaApbDlaYoywaMxxUMxcQLAOnDe](https://zdoc-images.s3.us-west-2.amazonaws.com/waapbdlayoywamxxumxcqlaonde.png "WaApbDlaYoywaMxxUMxcQLAOnDe")
 
-暗号化されたバックアップからの復元手順は、**Encryption at Rest with CMEK** を有効にするかどうかを除き、通常の復元とほぼ同じです。
+暗号化されたバックアップからの復元手順は、**Encryption at Rest with CMEK** を有効にするかどうかを除いて、通常の復元とほぼ同じです。
 
 ![V1QJb3SK1oGa11xLljhcxKQEnkc](https://zdoc-images.s3.us-west-2.amazonaws.com/v1qjb3sk1oga11xlljhcxkqenkc.png "V1QJb3SK1oGa11xLljhcxKQEnkc")
 
@@ -281,4 +283,4 @@ curl --request POST \
 
 **復元されたクラスターでは、どの Milvus バージョンが実行されますか？**
 
-復元されたクラスターの Milvus バージョンは、復元ポリシーまたは明示的なバージョン選択によって異なります。API で特定のバージョンを選択するには、バックアップで使用可能なオプションをクエリし、選択したオプションを復元リクエストに含めます。詳細については、[クラスター全体を復元する](./restore-from-backup-files#restore-a-full-cluster) を参照してください。
+復元されたクラスターの Milvus バージョンは、復元ポリシーまたは明示的なバージョン選択によって異なります。API で特定のバージョンを選択するには、バックアップで利用可能なオプションを照会し、選択したオプションを復元リクエストに含めます。詳細は、[クラスター全体を復元する](./restore-from-backup-files#restore-a-full-cluster) を参照してください。

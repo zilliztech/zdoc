@@ -82,38 +82,6 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-### パブリックプレビュー\{#public-preview}
-
-<Admonition type="info" title="Notes">
-
-以下の機能にアクセスするには、クラスターの Milvus バージョンをアップグレードしてください。詳細は、[プレビュー機能のためにクラスターをアップグレードする](/docs/manage-cluster#upgrade-cluster-for-preview-features) を参照してください。
-
-</Admonition>
-
-- [クエリ](/docs/get-and-scalar-query) と [検索](/docs/single-vector-search) での ORDER BY
-
-- [クエリ集約](/docs/get-and-scalar-query)
-
-- [検索集約](/docs/search-aggregation)
-
-- [正規表現フィルタリング](/docs/pattern-match)
-
-- [Membership Match フィルタリング](/docs/membership-match)
-
-- [MinHash 関数](/docs/minhash-function)
-
-- [`TEXT`](/docs/use-text-field)[ データ型](/docs/use-text-field)
-
-- [既存のコレクションに Function とそのフィールドを追加する](/docs/add-fields-to-an-existing-collection)
-
-- [フィールドと Function を削除する](/docs/add-fields-to-an-existing-collection)
-
-- [StructArray の要素レベルの検索](/docs/use-array-of-structs)
-
-- [StructArray のマッチフィルター](/docs/struct-array-filtering)
-
-- [エンティティレベルの TTL](/docs/set-collection-ttl)
-
 ### 非推奨のお知らせ\{#deprecation-notice}
 
 - [NumPy ファイルからのデータインポート](./data-import-numpy)

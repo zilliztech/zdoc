@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "最終更新日: 2026年12月7日 | Cloud"
+description: "最終更新日: 2026年12月21日 | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-changelogs
@@ -20,7 +20,7 @@ import Grid from '@site/src/components/Grid';
 
 # 変更履歴
 
-最終更新日: 2026年12月7日
+最終更新日: 2026年12月21日
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -39,6 +39,24 @@ import Grid from '@site/src/components/Grid';
 </Grid>
 
 ## 2026\{#2026}
+
+<Grid columnSize="2" widthRatios="25,74">
+
+    <div>
+
+        **[2026年12月21日](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**
+
+    </div>
+
+    <div>
+
+        - 🚀 **[Dedicated クラスターで Milvus 3.0 が一般提供になりました](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**: 対象の Dedicated クラスターを作成するときに選択できるバージョンは Milvus 3.0 のみになりました。コレクションスナップショットを含め、Milvus 3.0 のすべての Public Preview 機能が一般提供になりました。
+
+        - 💾 **[Milvus 3.0 のバックアップに構築済みインデックスファイルが含まれるようになりました](./release-notes-2612#milvus-30-backups-include-built-index-files)**: Milvus 3.0 を実行するクラスターの新しいバックアップには、構築済みインデックスファイルがすべて含まれます。これにより、復元を短縮できる一方で、バックアップストレージの料金が増加する可能性があります。
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="25,74">
 
@@ -200,7 +218,7 @@ import Grid from '@site/src/components/Grid';
 
         - [エンティティレベル TTL](/docs/set-collection-ttl#set-entity-level-ttl)
 
-        - 既存のコレクションからの[フィールドと関数の削除](/docs/add-fields-to-an-existing-collection#drop-fields-and-functions-from-an-existing-collection)
+        - 既存のコレクションからの[フィールドと関数の削除](/docs/add-fields-to-an-existing-collection#drop-fields-from-an-existing-collection)
 
     </div>
 

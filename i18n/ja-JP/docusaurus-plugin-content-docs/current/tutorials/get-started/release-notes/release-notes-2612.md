@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "(placeholder) | Cloud"
+description: "（プレースホルダー） | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-release-notes-2612
@@ -16,9 +16,50 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Grid from '@site/src/components/Grid';
 
 # 2026年12月リリースノート
+
+<Grid columnSize="2" widthRatios="20,80">
+
+    <div>
+
+        **2026-12-21**
+
+    </div>
+
+    <div>
+
+        ## Dedicated クラスターで Milvus 3.0 が一般提供開始
+
+        Zilliz Cloud で対象となる Dedicated クラスターを作成する場合、選択できるバージョンは Milvus 3.0 のみになりました。
+
+        <Admonition type="info" title="Note">
+
+        Milvus 3.0.x と互換性のあるクラスターは、まだ[カスタマーマネージド暗号化キー（CMEK）](./cmek) をサポートしていません。
+
+        </Admonition>
+
+        - **Milvus 3.0 のすべての Public Preview 機能が一般提供されるようになりました。** 詳細については、[10月29日](./release-notes-2610#milvus-v30x-public-preview) と [12月7日](#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview) のリリースノートを参照してください。
+
+        - **コレクションスナップショット。** スナップショットを手動で取得するか、スケジュールを設定できます。同じクラスター内の新しいコレクションにスナップショットを復元できます。詳細については、[スナップショットの管理（コンソール）](./manage-snapshots-console) を参照してください。
+
+        - **グローバルクラスターの制限。** Milvus 3.0.x と互換性のあるクラスターはグローバルクラスターに変換できず、Milvus 3.0.x ではグローバルクラスターを作成できません。詳細については、[グローバルクラスターの概要](./global-cluster-explained) を参照してください。
+
+        ## Milvus 3.0 のバックアップに構築済みインデックスファイルが含まれる
+
+        Milvus 3.0 を実行しているクラスターの新しいバックアップには、データ、インデックス定義、および構築済みインデックスファイルがすべて含まれます。インデックスファイルを除外することはできません。
+
+        - **復元が高速になる場合があります。** 復元中、Zilliz Cloud は、それらのインデックスを再構築する代わりに、バックアップ内の互換性のあるインデックスファイルを再利用できます。短縮できる時間は、ワークロードとインデックスの種類によって異なります。
+
+        - **バックアップストレージの料金が増加する場合があります。** お使いのリージョンにおける GB 月額料金は変わりません。インデックスファイルは課金対象のバックアップストレージに含まれるため、データ量と保持期間が同じであっても料金が増加する場合があります。詳細については、[ストレージコスト](./storage-cost) を参照してください。
+
+        既存の Milvus 2.6 バックアップに変更はありません。データとインデックス定義のみが含まれます。
+
+    </div>
+
+</Grid>
 
 <Grid columnSize="2" widthRatios="20,80">
 
@@ -30,19 +71,19 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Service Accounts でアプリケーション ID と API キーを管理する
+        ## サービスアカウントでアプリケーション ID と API キーを管理する
 
-        Service Accounts を使用すると、アプリケーションと自動化に専用の ID を付与できます。各 Service Account にロールを割り当て、個々のユーザーとは独立してその API キーを管理できます。
+        サービスアカウントを使用すると、アプリケーションと自動化に専用の ID を付与できます。各サービスアカウントにロールを割り当て、個々のユーザーとは独立してその API キーを管理できます。
 
-        - **既存のアプリケーションを稼働し続ける。** Zilliz Cloud は、既存のカスタマイズ済み API キーをそれぞれ Service Account に関連付け、その値、有効期限、アクセス権を保持します。アプリケーションは、移行中も既存のキーを引き続き使用できます。
+        - **既存のアプリケーションを稼働し続ける。** Zilliz Cloud は、既存のカスタマイズ済み API キーをそれぞれサービスアカウントに関連付け、その値、有効期限、アクセス権を保持します。アプリケーションは、移行中も既存のキーを引き続き使用できます。
 
-        - **アプリケーションを中断せずにキーをローテーションする。** 同じ Service Account で代替キーを作成し、アプリケーションをそのキーに切り替えてから、古いキーを削除します。キーは、Service Account に割り当てられたロールを共有します。
+        - **アプリケーションを中断せずにキーをローテーションする。** 同じサービスアカウントに代替キーを作成し、アプリケーションをそのキーに切り替えてから、古いキーを削除します。キーは、サービスアカウントに割り当てられたロールを共有します。
 
-        - **キーを管理できるユーザーを確認する。** Project Admin は、自分のプロジェクトに割り当てられた Service Account のキーを管理できます。
+        - **キーを管理できるユーザーを確認する。** Project Admin は、自分のプロジェクトに割り当てられたサービスアカウントのキーを管理できます。
 
         既存の個人用 API キーは、引き続き各ユーザーに関連付けられています。変更後、個人用 API キーが必要な新規ユーザーは、キーを申請する必要があります。
 
-        詳細については、[Service Accounts の管理](/docs/manage-service-accounts) と [API キー](/docs/manage-api-keys) を参照してください。
+        詳細については、[サービスアカウントの管理](/docs/manage-service-accounts) と [API キー](/docs/manage-api-keys) を参照してください。
 
         ## Dedicated クラスターの作成時に Milvus バージョンを選択する
 
@@ -60,7 +101,7 @@ import Grid from '@site/src/components/Grid';
 
         - **フィルタリングされた結果をダウンロードする。** 一度に最大 90 日分をクエリし、エクスポートごとに最大 100,000 件の一致レコードを CSV または JSON Lines としてダウンロードできます。
 
-        - **組織全体のログを転送する。** Organization Owner は、利用可能な Amazon S3、Google Cloud Storage、Azure Blob Storage、HTTPS Endpoint の連携を使用して、組織ごとに 1 つの転送先を構成できます。出力形式として JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）を選択します。
+        - **組織全体のログを転送する。** Organization Owner は、利用可能な Amazon S3、Google Cloud Storage、Azure Blob Storage、HTTPS Endpoint の連携を使用して、組織ごとに 1つの転送先を構成できます。出力形式として JSON、Elastic Common スキーマ（ECS）、OpenTelemetry（OTel）を選択します。
 
         - **保持されているイベントを含める。** 転送設定には、まだ保持されていて未配信の履歴レコードを含めることができます。
 
@@ -92,7 +133,7 @@ import Grid from '@site/src/components/Grid';
 
         プレビューに参加するには、Milvus 3.0 を実行する Dedicated クラスターを作成するか、対象となる Dedicated クラスターを Milvus 3.0 にアップグレードします。詳細については、[StructArray フィールドの作成](/docs/create-struct-array) と [StructArray の制限](/docs/struct-array-limits) を参照してください。
 
-        ## Dedicated コレクションを External コレクション のソースとして使用する（Public Preview）
+        ## Dedicated コレクションを外部コレクションのソースとして使用する（Public Preview）
 
         Lake-Search では、オブジェクトストレージへエクスポートすることなく、Dedicated クラスター内の通常のコレクションをクエリできます。ターゲットの Lake-Search データベースとソースクラスターは、同じプロジェクトおよびリージョンにある必要があります。この機能は、サポート対象の AWS リージョンにおける Enterprise SaaS で利用できます。
 
@@ -100,9 +141,9 @@ import Grid from '@site/src/components/Grid';
 
         - **選択したフィールドを射影する。** ソースコレクションから、サポートされている Struct フィールドおよび Array フィールドをマッピングし、StructArray サブフィールドを選択できます。
 
-        - **コレクションを更新する。** ソースの変更を反映するために External コレクション を更新します。ソースへの読み取りアクセスと、ターゲットへの読み取りおよび書き込みアクセスを持つ API キーを使用します。
+        - **コレクションを更新する。** ソースの変更を反映するために外部コレクションを更新します。ソースへの読み取りアクセスと、ターゲットへの読み取りおよび書き込みアクセスを持つ API キーを使用します。
 
-        詳細については、[Dedicated クラスターのコレクションをデータソースとして使用する](/docs/use-collection-from-a-dedicated-cluster-as-data-source) と [External コレクション の制限](/docs/external-collection-limits) を参照してください。
+        詳細については、[Dedicated クラスターのコレクションをデータソースとして使用する](/docs/use-collection-from-a-dedicated-cluster-as-data-source) と [外部コレクションの制限](/docs/external-collection-limits) を参照してください。
 
         ## BYOC の暗号化、ストレージ、移行
 
@@ -112,19 +153,19 @@ import Grid from '@site/src/components/Grid';
 
         - **ベクトル Transport Service。** Qdrant、Chroma、Elasticsearch から BYOC クラスターにベクトルデータを移行します。
 
-        - **External Volume のインポートと移行。** コンソールまたは REST API を使用して External Volume からデータをインポートするか、コンソールを使用して External Volume に保存されている Milvus バックアップファイルを移行します。ボリュームの設定については、[External Volumes](/docs/byoc/external-volume) を参照してください。
+        - **外部ボリュームのインポートと移行。** コンソールまたは REST API を使用して外部ボリュームからデータをインポートするか、コンソールを使用して外部ボリュームに保存されている Milvus バックアップファイルを移行します。ボリュームの設定については、[外部ボリューム](/docs/byoc/external-volume) を参照してください。
 
         ## 機能強化
 
         - **グローバルクラスターへのデータのインポート。** インポートはプライマリクラスターで実行します。Zilliz Cloud は、インポートされたデータをセカンダリクラスターにレプリケートします。詳細については、[グローバルクラスターの概要](/docs/global-cluster-explained) を参照してください。
 
-        - **コンソールから Managed Volume にファイルをアップロードする。** ボリュームの **Files** タブで **Upload Files** をクリックし、ローカルファイルまたはフォルダーをアップロードします。詳細については、[Managed Volumes](/docs/managed-volume) を参照してください。
+        - **コンソールからマネージドボリュームにファイルをアップロードする。** ボリュームの **Files** タブで **Upload Files** をクリックし、ローカルファイルまたはフォルダーをアップロードします。詳細については、[マネージドボリューム](/docs/managed-volume) を参照してください。
 
         - **オフライン移行中にインデックス構築レベルを選択する。** 同じアカウント内の Zilliz Cloud 組織間で移行する場合、対象となるインデックス付きの FloatVector、Float16Vector、BFloat16Vector フィールドに対して、Capacity-first、Balanced、Precision-first を選択できます。詳細については、[オフライン移行](/docs/offline-migration#getting-started) を参照してください。
 
         - **クラスターリストからクラスターのアクティビティを比較する。** 既存のクラスターリストでクラスターの負荷とステータスを確認し、詳細を確認するには、クラスターまたはコレクションのメトリクスを開きます。詳細については、[メトリクスチャートの表示](/docs/view-cluster-metric-charts) を参照してください。
 
-        - **Microsoft Azure 上の External コレクション。** サポート対象の Microsoft Azure リージョンで、オブジェクトストレージの External コレクション へのアクセスを申請できます。詳細については、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions#feature-availability-by-region) を参照してください。
+        - **Microsoft Azure 上の外部コレクション。** サポート対象の Microsoft Azure リージョンで、オブジェクトストレージの外部コレクションへのアクセスを申請できます。詳細については、[クラウドプロバイダーとリージョン](/docs/cloud-providers-and-regions#feature-availability-by-region) を参照してください。
 
         - **Google Cloud および Microsoft Azure での Lake-Search のメータリング。** Lake-Search は、サポート対象の Google Cloud および Microsoft Azure リージョンで、ストレージとストレージリクエストを従量計測するようになりました。詳細については、[Lake-Search のコスト](/docs/lake-search-cost) を参照してください。
 
@@ -132,7 +173,7 @@ import Grid from '@site/src/components/Grid';
 
         - **ベクトルの可用性でフィルタリングする。** サポート対象の Milvus 3.0.x クラスターでは、通常のベクトルフィールドに対するクエリおよび検索のフィルターで `IS NULL` と `IS NOT NULL` を使用します。たとえば、`embedding IS NULL` でクエリを実行すると、埋め込みがまだ必要なエンティティを見つけることができます。詳細については、[基本演算子](/docs/basic-filtering-operators) を参照してください。
 
-        - **Function Chain を使用した多段階の再ランキング（Public Preview）。** Dedicated クラスター向けの Milvus 3.0 Public Preview では、Python SDK を使用して、ベクトル類似度を人気度や鮮度などのシグナルと 1つの検索リクエストで組み合わせ、その後、結果を並べ替えて件数を制限できます。詳細については、[多段階の再ランキング](/docs/multi-stage-reranking) を参照してください。
+        - **Function Chain を使用したマルチステージ再ランキング（Public Preview）。** Dedicated クラスター向けの Milvus 3.0 Public Preview では、Python SDK を使用して、ベクトル類似度を人気度や鮮度などのシグナルと 1つの検索リクエストで組み合わせ、その後、結果を並べ替えて件数を制限できます。詳細については、[マルチステージ再ランキング](/docs/multi-stage-reranking) を参照してください。
 
     </div>
 
