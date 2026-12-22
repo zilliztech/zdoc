@@ -125,6 +125,17 @@ test('a schema 2 snapshot accepts a matching Python shared record', t => {
   assert.doesNotThrow(() => validateCandidateSnapshot({...snapshot, manual: 'python', schema_version: 2,
     records: [pythonRecord(snapshot.records[0])]}))
 })
+for (const [manual, schema, group, mixed] of [
+  ['python', 2, 'guides', false], ['guides', 3, 'python', false], ['guides', 3, 'python', true],
+]) {
+  test(`${manual} rejects a ${group} record${mixed ? ' after a matching record' : ''}`, t => {
+    const snapshot = guidesSnapshot(t)
+    const [guides] = snapshot.records
+    const foreign = group === 'guides' ? guides : pythonRecord(guides)
+    assert.throws(() => validateCandidateSnapshot({...snapshot, manual, schema_version: schema,
+      records: mixed ? [guides, foreign] : [foreign]}), /Shared snapshot group does not match manual/)
+  })
+}
 for (const graph of ['current', 'baseline']) {
   test(`requested closure refuses a cross-table shared alias from ${graph} links before returning fetch tokens`, t => {
     const {canonicalTokenSet} = require('./incrementalFetchPlanner')
