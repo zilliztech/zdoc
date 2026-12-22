@@ -15,45 +15,39 @@ description: "(placeholder)"
 
     <div>
 
-        ## Milvus 3.0 面向 Dedicated 集群正式可用
+        ## Dedicated 集群现已支持 Milvus 3.0 正式版\{#milvus-30-is-generally-available-for-dedicated-clusters}
 
-        现在，在 Zilliz Cloud 上创建符合条件的 Dedicated 集群时，Milvus 3.0 是唯一可选版本。
+        在 Zilliz Cloud 上自助创建符合条件的 Dedicated 集群时，您现在只能选择 Milvus 3.0。
 
-        <Admonition type="info" title="说明">
+        - <strong>Milvus 3.0 公测版中的所有功能现已正式发布。</strong>详情可参阅 [10 月 29 日](./release-notes-2610#milvus-v30x-public-preview)和 [12 月 7 日](#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)的版本说明。
 
-        与 Milvus 3.0.x 兼容的集群尚不支持[客户管理的加密密钥（CMEK）](./cmek)。
+        - <strong>Collection 现已支持 Snapshot。</strong>您可以手动创建 Snapshot 或设置定时策略，并将 Snapshot 恢复到同一集群中的新 Collection。更多内容，可以查看[管理 Snapshot（控制台）](./manage-snapshots-console)。
 
-        </Admonition>
+        - <strong>全球集群限制。</strong>兼容 Milvus 3.0.x 的集群不支持转换为全球集群，也不能在 Milvus 3.0.x 上创建全球集群。更多内容，可以查看[全球集群说明](./global-cluster-explained)。
 
-        - **所有 Milvus 3.0 Public Preview 功能现均正式可用。** 有关详细信息，请参阅 [10 月 29 日](./release-notes-2610#milvus-v30x-public-preview) 和 [12 月 7 日](#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview) 发布说明。
+        ## Milvus 3.0 备份包含已构建的 Index 文件\{#milvus-30-backups-include-built-index-files}
 
-        - **Collection 快照。** 您可以手动创建快照或设置计划。您可以将快照恢复到同一集群中的新 Collection。有关详细信息，请参阅 [管理快照（控制台）](./manage-snapshots-console)。
+        Milvus 3.0 的每份新备份都包含数据、Index 定义和已构建的 Index 文件。备份时无法排除 Index 文件。
 
-        - **Global Cluster 限制。** 与 Milvus 3.0.x 兼容的集群无法转换为 Global Cluster，也无法在 Milvus 3.0.x 上创建 Global Cluster。有关详细信息，请参阅 [Global Cluster 说明](./global-cluster-explained)。
+        - <strong>恢复时间可能缩短。</strong>恢复时，Milvus 可以直接复用备份中兼容的 Index 文件，无需重建这些 Index。实际节省的时间取决于工作负载和 Index 类型。
 
-        ## Milvus 3.0 备份包含已构建的索引文件
+        - <strong>备份存储费用可能增加。</strong>您所在地域的备份存储单价（每 GB 每月）保持不变。由于 Index 文件占用的空间计入备份存储用量，即使数据量和保留时长不变，费用也可能增加。更多内容，可以查看[存储费用](./storage-cost)。
 
-        运行 Milvus 3.0 的集群的每次新备份都会包含您的数据、索引定义和已构建的索引文件。您无法排除这些索引文件。
+        已有的 Milvus 2.6 备份保持不变，仍只包含数据和 Index 定义。
 
-        - **恢复可能更快。** 在恢复过程中，Zilliz Cloud 可以复用备份中兼容的索引文件，而无需重建这些索引。节省的时间取决于您的工作负载和索引类型。
-
-        - **备份存储费用可能增加。** 您所在区域的每 GB/月价格保持不变。索引文件计入可计费的备份存储，因此即使数据量和保留期保持不变，费用也可能增加。有关详细信息，请参阅 [存储成本](./storage-cost)。
-
-现有的 Milvus 2.6 备份保持不变，其中仅包含数据和索引定义。
-
-</div>
+    </div>
 
 </Grid>
 
 <Grid columnSize="2" widthRatios="20,80">
 
-<div>
+    <div>
 
-**2026-12-07**
+        **2026 年 12 月 7 日**
 
-</div>
+    </div>
 
-<div>
+    <div>
 
         ## 使用服务账号管理应用身份和 API 密钥\{#manage-application-identities-and-api-keys-with-service-accounts}
 
@@ -91,6 +85,12 @@ description: "(placeholder)"
 
         更多内容，可以查看[平台审计日志](/docs/view-activities)。
 
+        ## StructArray 支持标量 Array 和可空子字段（公测版）\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
+
+        在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
+
+        如需加入公测，可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
+
         ## 监控湖检索型集群和查看用量\{#monitor-lake-search-activity-and-usage}
 
         您可以在控制台查看集群活动，分析单次请求，并下载账单中的计算用量明细。
@@ -104,12 +104,6 @@ description: "(placeholder)"
         - <strong>下载用量明细。</strong>按账单导出 Query CU 或 Indexing CU 用量的 CSV 文件。
 
         更多内容，可以查看[监控湖检索型集群](./monitor-lake-search-clusters)和[了解湖检索型用量](./understand-lake-search-usage)。
-
-        ## StructArray 支持标量 Array 和可空子字段（公测版）\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
-
-        在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
-
-        如需加入公测，可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
 
         ## 功能增强（Enhancements）\{#enhancements}
 

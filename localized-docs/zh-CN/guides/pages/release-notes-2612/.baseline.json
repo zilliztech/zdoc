@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "448d1665015d5bfa833b7900466a1323c2873a50e402b54882b5c98daa0fd803",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "source_sha256": "2efca150b5994c7070f12d0a2ee620b960485ddc61f327d5d6ae33f3cd4ab177",
+    "reviewed_pr": 2602,
+    "updated_at": "2026-12-22T02:06:15.450Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -27,15 +27,15 @@
       "code_blocks": []
     },
     {
-      "anchor": "milvus-30-面向-dedicated-集群正式可用",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "cf1020c9100f7d53cbb1ef9f15db04c39312aeca993bf22cc14ff71a5ac30cc9",
+      "anchor": "milvus-30-is-generally-available-for-dedicated-clusters",
+      "en_sha256": "1321093b3168f19c709b50ca2d9cb5441312c90fa755094479c57621622a7487",
+      "zh_sha256": "6c9866b1688c4b312634b9fb2b27b4ccb1a7559c8835bec0e5b784bc77e11ed9",
       "code_blocks": []
     },
     {
-      "anchor": "milvus-30-备份包含已构建的索引文件",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "6a0d50dcc3389a77ab3997f50d458bc13f8e3e6a923e13b4b19cc709e3d2878d",
+      "anchor": "milvus-30-backups-include-built-index-files",
+      "en_sha256": "09389309d1ddd9e965b2016bcd97d2ff7e25c171e318a1927acf938bf98f6396",
+      "zh_sha256": "46f0791d474014dc1274ad99237041b6ff8bf8c8baeac7515ab32367871c336c",
       "code_blocks": []
     },
     {
@@ -57,15 +57,15 @@
       "code_blocks": []
     },
     {
-      "anchor": "monitor-lake-search-activity-and-usage",
-      "en_sha256": "f4c616df2d3d0cf02d41399838c46f6df977ca0af39c1c9eeb92c7b151ab9e1c",
-      "zh_sha256": "a7c6ffed3e75b53664a78cf4e9eb1e6a62f921fc0cc961db38b6663dad072630",
-      "code_blocks": []
-    },
-    {
       "anchor": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
       "en_sha256": "958bb6687c5600ade4511514962ff2633d786428e206e352e0446e73ccc77cfb",
       "zh_sha256": "0018ecf3b2e241e3fbde244b0213530cad2722894887b2d16c5e3846ac512a1c",
+      "code_blocks": []
+    },
+    {
+      "anchor": "monitor-lake-search-activity-and-usage",
+      "en_sha256": "f4c616df2d3d0cf02d41399838c46f6df977ca0af39c1c9eeb92c7b151ab9e1c",
+      "zh_sha256": "a7c6ffed3e75b53664a78cf4e9eb1e6a62f921fc0cc961db38b6663dad072630",
       "code_blocks": []
     },
     {
