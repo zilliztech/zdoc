@@ -110,6 +110,7 @@ test('exact merge produces the versioned receipt only for a confirmed publicatio
     assert.equal(options.production, true)
     assert.equal(options.dryRun, false)
     assert.equal(options.expectedDevSha, merged)
+    assert.equal(typeof options.onTiming, 'function')
     assert.equal(options.maxAttempts, 1)
     assert.equal(options.environment.AWS_SECRET_ACCESS_KEY, undefined)
     assert.equal(options.imageUploadEnvironment.AWS_SECRET_ACCESS_KEY, 'isolated')

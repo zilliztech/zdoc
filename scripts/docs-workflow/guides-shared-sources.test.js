@@ -8,7 +8,8 @@ const yaml = require('js-yaml')
 const {loadTypeScript} = require('../lib/load-typescript')
 const {git, write, pageYaml} = loadTypeScript(path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/testing/build/demo.ts'))
 const adapter = require('../../packages/docs-tooling/src/lark/sharedPageFetch')
-const {generateSharedSources: productionGenerateSharedSources} = require('./guides-shared-sources')
+const {createFirstRenderReplay} = require('./guides-shared-sources-replay')
+const {inspectSharedReuse, generateSharedSources: productionGenerateSharedSources} = require('./guides-shared-sources')
 const generateSharedSources = (options, dependencies = {}) => productionGenerateSharedSources(options, {assertToolIdentity: () => {}, ...dependencies})
 const {createSourceSnapshot} = require('../../packages/docs-tooling/src/lark/sourceSnapshot')
 const {validateSourceCompleteness} = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
@@ -251,7 +252,7 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
     options.baselineRoot = workspace
     return published[published.length - 1]
   }
-  const round = async label => {
+  const round = async (label, expectedReuse) => {
     const prepared = adapter.prepareSharedSources({records: options.records, repositoryRoot: options.repositoryRoot,
       baselineRoot: options.baselineRoot, masterCommit: options.masterCommit, devCommit: published.at(-1)?.devCommit || options.devCommit,
       sourceDir: options.sourceDir})
@@ -265,6 +266,50 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
     options.plan = {mode: 'incremental', affected_tables: [], changed_records: structuredClone(options.candidate.records)}
     options.out = path.join(options.root, `bundle-${label}`)
     options.scratch = path.join(options.root, `scratch-${label}`)
+    if (expectedReuse) {
+      const frozen = JSON.stringify([options.preparation, options.candidate])
+      const report = await inspectSharedReuse({...options, forceRebuild: true})
+      assert.equal(JSON.stringify([options.preparation, options.candidate]), frozen)
+      assert.equal(fs.existsSync(options.out), false)
+      assert.equal(fs.existsSync(options.scratch), false)
+      assert.equal(report.forced, true)
+      assert.equal(report.results.length, 1)
+      const [result] = report.results
+      assert.equal(result.page, 'sample')
+      assert.equal(result.reason, expectedReuse)
+      if (expectedReuse === 'eligible') {
+        assert.equal(result.outputCount, 2)
+        assert.equal(result.engineMatches, true)
+        assert.doesNotMatch(JSON.stringify(report), /content\/en|rec0|receipt\.json/)
+        const forced = await generateSharedSources({...options, candidate: structuredClone(options.candidate),
+          plan: structuredClone(options.plan), preparation: structuredClone(options.preparation),
+          forceRebuild: true, out: options.out + '-full', scratch: options.scratch + '-full'}, {fetchOld})
+        assert.equal(forced.outcomes[0].status, 'success')
+        const outputs = forced.outcomes[0].outputs.map(({manual, path, sha256}) => [manual, path, sha256])
+        outputs.sort(([a], [b]) => a.localeCompare(b))
+        assert.equal(result.outputDigest, adapter.digest(JSON.stringify(outputs)))
+        const audit = []
+        const replay = createFirstRenderReplay(audit)
+        const compare = (name, replayFirstRender) => generateSharedSources({...structuredClone(options),
+          forceRebuild: true, out: options.out + name, scratch: options.scratch + name}, {fetchOld, replayFirstRender})
+        const shadow = await compare('-shadow', replay)
+        assert.deepEqual(audit, [{page: 'sample', reason: 'candidate', outputs: 2}])
+        assert.deepEqual(shadow.effective_active, forced.effective_active)
+        assert.deepEqual(shadow.effective_active.pages[0].feishu_aliases, activationEntry.feishu_aliases)
+        assert.deepEqual(shadow.outcomes, forced.outcomes)
+        assert.deepEqual(shadow.notices, forced.notices)
+        const mismatch = await compare('-invalid', input => {
+          const pages = replay(input)
+          pages[0].mdx += 'unverified text'
+          return pages
+        })
+        assert.equal(mismatch.outcomes[0].status, 'fallback')
+        assert.equal(mismatch.outcomes[0].code, 'PUBLISH_REGEN_MISMATCH')
+        await assert.rejects(inspectSharedReuse({...options, repo: path.join(options.root, 'absent-repo')}), /^Error: Unable to verify Shared reuse inputs$/)
+      } else {
+        assert.equal(result.outputDigest, undefined)
+      }
+    }
     logs.length = 0
     const bundle = await capture(() => generateSharedSources(options, {fetchOld}))
     return {bundle, lines: logs}
@@ -286,7 +331,7 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
   const receipt2Bytes = fs.readFileSync(path.join(published[1].workspace, 'generated/en/manifests/shared-pages/guides/sample.json'))
   const receipt2 = JSON.parse(receipt2Bytes)
   // Round 3: zero drift replays the pinned receipt; no build or activation runs.
-  const third = await round(3)
+  const third = await round(3, 'eligible')
   const outcome3 = third.bundle.outcomes[0]
   assert.equal(outcome3.status, 'reused', JSON.stringify(third.bundle.outcomes))
   assert.ok(third.lines.some(line => line.includes('[shared-reuse]')), third.lines.join('\n'))
@@ -341,14 +386,14 @@ test('zero-drift replay republishes the pinned receipt without building', {timeo
   await write(options.repositoryRoot, 'config/guides/en/Variables.json', JSON.stringify({example_endpoint: 'https://changed.example.test', example_token: 'CHANGED'}))
   await git(options.repositoryRoot, 'add', '.'); await git(options.repositoryRoot, 'commit', '--quiet', '-m', 'Variables change')
   options.masterCommit = await git(options.repositoryRoot, 'rev-parse', 'HEAD')
-  const fifth = await round(5)
+  const fifth = await round(5, 'identity')
   assert.equal(fifth.bundle.outcomes[0].status, 'success', JSON.stringify(fifth.bundle.outcomes))
   assert.ok(fifth.lines.some(line => line.includes('[shared-regen] page=sample')), fifth.lines.join('\n'))
   await publishRound('r5')
   // Round 6: a canonical row change outside the identity (Base display name)
   // blocks reuse, because the published receipt navigation could not authenticate.
   options.records[0].fields.Docs = {text: 'Renamed display', link: options.records[0].fields.Docs.link}
-  const sixth = await round(6)
+  const sixth = await round(6, 'record')
   assert.equal(sixth.bundle.outcomes[0].status, 'success', JSON.stringify(sixth.bundle.outcomes))
   assert.ok(sixth.lines.some(line => line.includes('[shared-regen] page=sample')), sixth.lines.join('\n'))
   assert.ok(sixth.lines.every(line => !line.includes('[shared-reuse]')), sixth.lines.join('\n'))
@@ -1782,6 +1827,25 @@ test('active shared pages cannot silently retire a previously published target',
 })
 const originUrl = 'https://origin.test/diagram.png'
 const changedImage = Buffer.from([137, 80, 78, 71, 9, 8, 7])
+test('forced replay rechecks image origins and preserves both manuals and change notices', {timeout: 120000}, async t => {
+  const options = await fixture(t, {externalImage: true})
+  const deps = {fetcher: {fetch: async () => image}, readAcceptedImage: async () => image}
+  await publishedBaseline(options, deps)
+  await publishedBaseline(options, deps)
+  const audit = []
+  const run = (label, replayFirstRender) => generateSharedSources({...structuredClone(options),
+    out: options.out + label, scratch: options.scratch + label, forceRebuild: true},
+  {...deps, fetcher: {fetch: async () => changedImage}, replayFirstRender})
+  const full = await run('-full')
+  const shadow = await run('-shadow', createFirstRenderReplay(audit))
+  assert.deepEqual(audit, [{page: 'sample', reason: 'images'}])
+  assert.equal(full.outcomes[0].status, 'success')
+  assert.equal(full.outcomes[0].outputs.length, 2)
+  assert.deepEqual(shadow.outcomes, full.outcomes)
+  assert.deepEqual(shadow.notices, full.notices)
+  assert.deepEqual(shadow.notices.map(item => item.code), ['IMAGE_SOURCE_CHANGED'])
+})
+
 test('[IMAGE_SOURCE_CHANGED] recorded images retain authenticated acceptance across both manuals and repeated occurrences', {timeout: 120000}, async t => {
   for (const mode of ['changed', 'unchanged', 'missing', 'corrupt', 'unavailable-origin']) await t.test(mode, async t => {
     const options = await fixture(t, {externalImage: true})

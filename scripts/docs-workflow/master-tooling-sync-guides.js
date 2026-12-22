@@ -120,6 +120,7 @@ async function main(env = process.env, root = process.cwd(), deps = {}) {
     environment: env, runId: run.run_id, dryRun, maxAttempts: 1, imageUploadEnvironment,
     enImageBaseUrl, zhImageBaseUrl,
     prepareMilvusRepo: () => prepareMilvusRepo(root, env.RUNNER_TEMP, require('./guides-shared-sources').prepareUpstream),
+    onTiming: event => console.info('[guides-timing]', JSON.stringify(event)),
     siteValidationCommands: {en: validation('en'), 'zh-CN': validation('zh-CN')},
   })
   fs.appendFileSync(env.GITHUB_STEP_SUMMARY, [

@@ -43,6 +43,58 @@ Use this pilot for English Cloud Guides prose and individual page entries in the
 
 For a withdrawal, return the stage to `next` in a reviewed PR and check dependents. Rebuild and repeat acceptance. If urgent, restore the previously accepted image through the existing operational process. Keep legacy pages on their existing channel workflow until migrated deliberately.
 
+### Compare a feature change offline
+
+Run `pnpm docs-tooling features impact --base <full-sha> --head <full-sha>` with two local commit IDs. Use the last published master commit as the base and the proposed master commit as the head. The base must be an ancestor. The command reads both committed trees and ignores uncommitted changes. Invalid declarations or missing objects stop the comparison. Keep the full build if the comparison fails.
+
+Review `featureIds`, `bodies`, and `navigation` for references from either revision, including dependent features and removed mounts. Compare `mounts.base` and `mounts.head` for page names, bindings and feature IDs within the same table. Check `changedPaths` for unrelated changes. `bodyManuals` lists the combined publication targets of each page. Product filters can still hide individual paragraphs. `tocFingerprints` shows each site's catalog-sensitive hashes before and after the change, even when no mount changes. Only a stage change confined to English Cloud bodies can select the `english-body-only` offline experiment. Other changes return `full` with `fallbackReasons`. Both manuals, links, translations, and localization still require validation.
+
+Run `pnpm test:replay:pure-git-publish` for the isolated comparison. It uses a fixed fixture and separate local bare repositories, independently of the commits passed to the CLI. The test compares the English and final two-site Git trees for promotion and withdrawal. It also tests a bad cache signature, missing regeneration proof, and a retained image. Shared candidates still go through activation, fresh receipt construction and independent regeneration. Image sources are observed again on every forced render.
+
+Look for `[feature-replay]` in a passing run. Compare `full.ms` with the sum of `restore.ms`, `incremental.ms` and `retained.ms`. Cache import and export use local files. Each group includes Node CPU time and, on Linux runners with process accounting, child CPU time. Missing counters are null. The publication times include `validationMs` for validation setup, sidebar checks and localization inventory checks. Count Cloud hits and Shared candidates separately. The measurements exclude production uploads, deployment, and full site builds. A small fixture cannot predict production savings.
+
+The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
+
+### Read Guides timings
+
+In the tooling sync job, filter the **Validate and publish Git Guides** log for
+`[guides-timing]`. Each JSON line gives the attempt, stage, elapsed milliseconds
+and outcome. Intervals within an attempt do not overlap. They exclude cleanup
+and the earlier sync PR checks. Compare runs with the same route and affected
+sites. A missing stage has no measurement.
+
+- `en.prepare` includes checkout setup and input preparation. `en.shared-plan`
+  includes the upstream checkout when needed. `en.shared-generate` includes
+  per-page build and regeneration. Do not add the existing `[shared-regen]`
+  times again. `en.cloud-generate` and `en.assembly` follow separately.
+- `zh-CN.prepare-and-build` covers Chinese source preparation and assembly.
+  `composition` prepares the candidate commits. `validation.<site>.build`
+  measures the site build before push. English includes Japanese. Other
+  validation steps use `links` or `check-N` in command order.
+- The outcome describes only the timed operation. A failed `push` may be
+  followed by a `push_probe`. Use the final publisher status and authenticated
+  publication evidence for delivery. Stop on `REMOTE_STATE_UNKNOWN`.
+
+### Inspect Shared reuse offline
+
+Use the zero-drift test in `scripts/docs-workflow/guides-shared-sources.test.js`
+to compare the existing reuse predicate with a forced build. The local
+`inspectSharedReuse` helper takes the same trusted preparation, candidate
+and pinned repositories as generation. It reports the first reason per page
+and the engine comparison. `forced` records the caller's rebuild policy.
+Eligibility predicts potential reuse only. Keep the forced build and compare
+both manuals and their proofs independently. No production switch is exposed.
+
+### Replay the cross-run cache
+
+Run `node --test --test-name-pattern='Guides feature page cache' scripts/docs-workflow/replay-pure-git-publish.test.js`. The initial publication compiles all pages once. The test controller checks the published receipts and signs the retained bytes with a disposable key. Later runs verify the previous publication, promote the feature and withdraw it on isolated bare remotes. Each stage compares the full Git trees at a fixed snapshot time. Both sites still run. The earlier narrowed-plan test is a negative control.
+
+The offline `createFeatureRun` adapter returns a page builder and an audit. After a successful publication, `finish` takes an independently collected map of page IDs to receipt digests and the published commit ID. It emits unsigned bytes. The controller owns retention and signing. On restore, supply an independently pinned public key, successful run identity, exact published commit, original and latest receipt inventories, and a bounded reader. Derive the original inventory from the trusted previous record for hits and the current publication for newly compiled pages. The producer baseline must be an ancestor of its published result, and that result must be an ancestor of the next dev baseline or equal to it. The local replay uses `replay-pure-git-publish-artifact.js` to write each payload and signature into a new directory. The bounded reader rejects oversized files before allocation. Never load trust material from the download. The expected repository, workflow, master ref, run, attempt and revisions must match. The compiler fingerprint covers the executing sources, package inputs and Node runtime. Use a controlled checkout and a frozen install.
+
+A cold, ineligible or rejected cache compiles in full. Missing candidate history or invalid source still stops the comparison. On a hit, `compiled` identifies the original compiler receipt through successive runs and `published` identifies the fresh candidate receipt. Check actual hits in the audit because both hits and misses count as successful generations. Omit the adapter for the original full build.
+
+This is offline replay only. No production workflow signs or downloads these artifacts. Trusted producer verification, remote transfer, CI timing and rollout require a separate integration review. Cache success never authorizes deployment.
+
 ## Staging and promoting a split or restructure (RETIRE-IN-NEXT)
 
 To split one legacy page into two new pages (or restructure a section) without disturbing production URLs:

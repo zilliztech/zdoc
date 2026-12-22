@@ -154,6 +154,190 @@ function receiptNotes(built) {
   return [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([text, manuals]) => manuals.size === built.length ? text : `${[...manuals].sort().join(', ')}: ${text}`)
 }
 
+// Keep observation outside generation. A forced publication must never
+// depend on an optional baseline proof or a diagnostic result.
+function createPagePlanner(options, data, imageBaseUrl) {
+  const {repositoryRoot, baselineRoot, repo, sourceDir, candidate, rootToken, group = 'guides'} = options
+  const groupPaths = groupConfig(group)
+  // Zero-drift replay: a page whose planning identity equals the published
+  // identity and whose canonical records are unchanged republishes the pinned
+  // baseline receipt and bytes verbatim instead of rebuilding. Every doubt
+  // returns a reason and the page takes the full build path below, so reuse can
+  // never weaken the guarantees the build path authenticates.
+  const rowsEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+  let baselinePublication = null
+  const upstreamLagMemo = new Map()
+  const stripIdentity = row => {const copy = structuredClone(row); delete copy.shared_page; delete copy.output_paths; return copy}
+  const stripNavIdentity = row => {const copy = structuredClone(row); if (copy.shared_page) copy.shared_page = {group: copy.shared_page.group, page: copy.shared_page.page}; return copy}
+  const upstreamLagCounts = (repo, lock, track) => {
+    const count = version => {
+      const key = `${version}:${lock[version]}:${track}`
+      if (!upstreamLagMemo.has(key)) {
+        try { upstreamLagMemo.set(key, Number(fetch.git(repo, ['rev-list', '--count', `${lock[version]}..origin/${track}`]).toString().trim()) || 0) }
+        catch { upstreamLagMemo.set(key, null) }
+      }
+      return upstreamLagMemo.get(key)
+    }
+    return {current: count('current'), next: count('next')}
+  }
+  const planReuse = (record, input, targets, activeEntry, previousReceipt, previousSnapshot) => {
+    if (!activeEntry || !previousReceipt || !previousSnapshot) return {reason: 'no-baseline'}
+    const previous = previousSnapshot.records?.find(row => row.record_id === record.record_id)
+    const candidateRecord = candidate.records.find(row => row.record_id === record.record_id)
+    const candidateNav = candidate.navigation_records?.find(row => row.record_id === record.record_id)
+    const previousNav = previousSnapshot.navigation_records?.find(row => row.record_id === record.record_id)
+    if (!previous || !candidateRecord || !candidateNav || !previousNav) return {reason: 'record-missing'}
+    if (!rowsEqual(input.identity, previous.shared_page)) return {reason: 'identity'}
+    if (!rowsEqual(stripIdentity(candidateRecord), stripIdentity(previous))) return {reason: 'record'}
+    if (!rowsEqual(stripNavIdentity(candidateNav), stripNavIdentity(previousNav))) return {reason: 'navigation'}
+    if (!Array.isArray(previousReceipt.inputs.fetch.render_targets?.targets)) return {reason: 'targets-missing'}
+    if (previousReceipt.inputs.images?.length > 0 && previousReceipt.inputs.fetch.image_base_url !== imageBaseUrl) return {reason: 'image-base'}
+    if (!rowsEqual(targets, previousReceipt.inputs.fetch.render_targets.targets)) return {reason: 'targets'}
+    if (!data.dev_files.some(row => row.path === groupPaths.publicationPath)) return {reason: 'authority'}
+    // One memoized read of the pinned authority: it embeds the entire previous
+    // snapshot, so per-page re-parses would dominate the replay round.
+    if (!baselinePublication) {
+      baselinePublication = JSON.parse(fetch.regularBytes(baselineRoot, groupPaths.publicationPath))
+    }
+    const proof = baselinePublication.regeneration?.[record.record_id] || null
+    if (!proof) return {reason: 'proof'}
+    const outputs = []
+    for (const output of previousReceipt.outputs) {
+      const bytes = fetch.regularBytes(baselineRoot, output.path)
+      if (fetch.digest(bytes) !== output.sha256) return {reason: 'output'}
+      outputs.push({manual: output.manual, path: output.path, file: `reused/${record.record_id}/${output.path}`, sha256: output.sha256})
+    }
+    const receiptBytes = fetch.regularBytes(baselineRoot, previous.shared_page.record)
+    const receipt = {path: previous.shared_page.record, file: `reused/${record.record_id}/receipt.json`, sha256: fetch.digest(receiptBytes)}
+    return {reason: 'eligible', reuse: {outputs, receiptBytes, receipt, proof}}
+  }
+  // Cache immutable read-only checks/indexes within this run while preserving per-record
+  // fallback isolation if any record carries distinct evidence or invalid state.
+  const verifiedInventories = new Set()
+  const assertInventoryOnce = (root, inventory) => {
+    if (!Array.isArray(inventory)) return fetch.assertInventory(root, inventory)
+    const key = `${root}\0${fetch.digest(JSON.stringify(inventory))}`
+    if (verifiedInventories.has(key)) return
+    fetch.assertInventory(root, inventory)
+    verifiedInventories.add(key)
+  }
+  let sharedSourceIndex = null
+  if (sourceDir) {
+    try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
+  }
+  let baselineActiveCache = {loaded: false, value: null}
+  const getBaselineActiveState = () => {
+    if (!baselineActiveCache.loaded) baselineActiveCache = {loaded: true, value: readActiveState(baselineRoot, group)}
+    return baselineActiveCache.value
+  }
+  let baselineSnapshotCache = {loaded: false, value: null}
+  const getBaselineSnapshot = () => {
+    if (!baselineSnapshotCache.loaded) baselineSnapshotCache = {loaded: true, value: JSON.parse(fetch.regularBytes(baselineRoot, groupPaths.snapshotPath))}
+    return baselineSnapshotCache.value
+  }
+  return async function prepare(record, {checkReuse, inspect = false}) {
+    const input = data.inputs[record.record_id], page = input.identity.page
+    if (options.upstreamStatus?.status === 'unavailable') {
+      if (options.upstreamStatus.code !== 'SHARED_UPSTREAM_REF_MISSING') throw Object.assign(new Error('Invalid upstream setup status'), {hardStop: true})
+      throw Object.assign(new Error(options.upstreamStatus.message), {code: options.upstreamStatus.code})
+    }
+    assertInventoryOnce(repositoryRoot, input.evidence.files); assertInventoryOnce(baselineRoot, input.evidence.dev_files)
+    const expectedOverlayPaths = ['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml', `pages/${page}/page.yaml`, `pages/${page}/lock.yaml`]
+    for (const file of expectedOverlayPaths) if (!input.evidence.files.some(entry => entry.path === `${groupPaths.overlayRoot}/${file}`)) {
+      throw Object.assign(new Error(`Missing pinned input: ${file}`), file === `pages/${page}/page.yaml` ? {code: 'OWNERSHIP_CONFIG_MISSING'} : {})
+    }
+    const expectedSharedConfigPaths = group === 'guides'
+      ? ['config/guides/en/Variables.json', 'config/guides/en/product-names.yaml']
+      : [`${groupPaths.overlayRoot}/Variables.json`, `${groupPaths.overlayRoot}/product-names.yaml`]
+    for (const filePath of expectedSharedConfigPaths) if (!input.evidence.files.some(entry => entry.path === filePath)) {
+      throw new Error(`Missing pinned input: ${filePath}`)
+    }
+    const shared = await readSharedDocs(path.join(repositoryRoot, groupPaths.overlayRoot), repositoryRoot, [page])
+    if ('errors' in shared) throw Object.assign(new Error('Shared config validation failed'), {detail: shared.errors})
+    const source = parseSourceConfig(shared.sourceYaml, {page, channel: 'both'})
+    if ('errors' in source) throw new Error(JSON.stringify(source.errors))
+    const lockText = shared.pages.get(page)?.lockYaml
+    if (!lockText) throw new Error('Fetch requires a committed lock.yaml; branch HEAD cannot replace a lock')
+    const parsedLock = parseLock(lockText, {page, channel: 'both'})
+    if ('errors' in parsedLock) throw new Error(JSON.stringify(parsedLock.errors))
+    const lock = parsedLock.lock
+    // source.yaml stores the clone URL; receipts pin the owner/repo identity.
+    const upstreamRepository = String(source.config.repository ?? '').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '')
+    if (upstreamRepository !== groupPaths.upstreamRepository) throw Object.assign(new Error(`Overlay upstream ${source.config.repository} does not match the ${group} lane`), {code: 'SHARED_UPSTREAM_MISMATCH'})
+    const upstreamLayout = source.config.source_dir ?? 'site/en'
+    const upstream = Object.fromEntries(['current', 'next'].map(version => [version, lockedInventory(repo, lock[version], upstreamLayout)]))
+    // Observability only: how far each pin trails its upstream tracking branch.
+    // Never gates the lane and never triggers a re-pin (that is the repin bot's
+    // separate change entry).
+    const upstreamLag = inspect ? null : upstreamLagCounts(repo, lock, source.config.track)
+    const targets = fetch.planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, navigation: data.navigation, previousSnapshot: data.previous_snapshot, group, sourceIndex: sharedSourceIndex})
+    const active = getBaselineActiveState()?.pages.find(entry => entry.record === record.record_id && entry.page === page)
+    let previousReceipt = null
+    let previousSnapshot = null
+    if (active) {
+      previousSnapshot = getBaselineSnapshot()
+      const previous = previousSnapshot.records?.find(row => row.record_id === active.record && row.shared_page?.page === page)
+      if (!previous) throw new Error('Active shared page has no corresponding baseline snapshot record')
+      previousReceipt = readSharedReceipt(baselineRoot, previous.shared_page)
+      require('../../packages/docs-tooling/src/lark/sharedPagePublication').validatePublishedReceipt(previousReceipt, previous,
+        {workspace: baselineRoot, snapshot: previousSnapshot})
+      const previousManuals = previousReceipt.outputs.map(output => output.manual).sort()
+      if (JSON.stringify(previousManuals) !== JSON.stringify(targets.map(target => target.manual).sort())) {
+        throw Object.assign(new Error('Changing an active shared page target set requires an explicit migration'), {code: 'OWNERSHIP_PATH_MISMATCH'})
+      }
+    }
+    const inspectReuse = () => planReuse(record, input, targets, active, previousReceipt, previousSnapshot)
+    const decision = checkReuse ? inspectReuse() : {reason: 'forced'}
+    return {shared, upstream, upstreamLag, targets, previousReceipt, lock, upstreamRepository, decision, inspectReuse}
+  }
+}
+
+// For isolated replay of a trusted, freshly synthesized candidate only.
+// This never selects an execution path or authenticates an external artifact.
+async function inspectSharedReuse(options) {
+  try {
+    return await inspectPreparedPages(options)
+  } catch {
+    // The preparation and its errors may include internal paths or tokens.
+    throw new Error('Unable to verify Shared reuse inputs')
+  }
+}
+
+async function inspectPreparedPages(options) {
+  const {repositoryRoot, baselineRoot, preparation: data} = options
+  fetch.pinnedCommit(repositoryRoot, data.master_commit)
+  fetch.pinnedCommit(baselineRoot, data.dev_commit)
+  if (data.errors.length || data.retired?.length || data.leftover_directories?.length) {
+    throw new Error('Shared inspection requires a complete preparation')
+  }
+  const engine = fetch.gitInventory(repositoryRoot, data.master_commit, renderIdentity.ENGINE_PATHS)
+  fetch.assertInventory(repositoryRoot, engine)
+  const engineSha = renderIdentity.engineDigest(engine)
+  const prepare = createPagePlanner(options, data, validateImageBaseUrl(options.imageBaseUrl))
+  const results = []
+  for (const record of data.records) {
+    const input = data.inputs[record.record_id]
+    if (!input) continue
+    const {decision, previousReceipt} = await prepare(record, {checkReuse: true, inspect: true})
+    const engineMatches = previousReceipt ? previousReceipt.inputs.tools.engine_sha256 === engineSha : null
+    const result = {page: input.identity.page, reason: decision.reason, engineMatches}
+    if (decision.reuse) {
+      regeneration.validateRegenerationEvidence(decision.reuse.proof, previousReceipt)
+      if (!engineMatches) result.reason = 'engine'
+      else {
+        const outputs = previousReceipt.outputs.map(({manual, path, sha256}) => [manual, path, sha256])
+        outputs.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+        result.outputCount = outputs.length
+        result.outputDigest = fetch.digest(JSON.stringify(outputs))
+      }
+    }
+    results.push(result)
+  }
+  if (new Set(results.map(row => row.page)).size !== Object.keys(data.inputs).length ||
+      results.length !== Object.keys(data.inputs).length) throw new Error('Incomplete Shared inspection')
+  return {forced: Boolean(options.forceRebuild), results}
+}
+
 /** One success/fallback transaction per record. Only scratch holds image bodies; this does not upload or publish. */
 async function generateSharedSources(options, dependencies = {}) {
   const {preparation: preparation, repositoryRoot, baselineRoot, repo, sourceDir, candidate, rootToken, out, scratch, runId} = options
@@ -182,141 +366,17 @@ async function generateSharedSources(options, dependencies = {}) {
     return oldReads.get(token)
   }
   const selected = data.records.filter(record => data.inputs[record.record_id])
-  // Zero-drift replay: a page whose planning identity equals the published
-  // identity and whose canonical records are unchanged republishes the pinned
-  // baseline receipt and bytes verbatim instead of rebuilding. Every doubt
-  // returns null and the page takes the full build path below, so reuse can
-  // never weaken the guarantees the build path authenticates.
-  const rowsEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b)
-  let baselinePublication = null
-  const upstreamLagMemo = new Map()
-  const stripIdentity = row => {const copy = structuredClone(row); delete copy.shared_page; delete copy.output_paths; return copy}
-  const stripNavIdentity = row => {const copy = structuredClone(row); if (copy.shared_page) copy.shared_page = {group: copy.shared_page.group, page: copy.shared_page.page}; return copy}
-  const upstreamLagCounts = (repo, lock, track) => {
-    const count = version => {
-      const key = `${version}:${lock[version]}:${track}`
-      if (!upstreamLagMemo.has(key)) {
-        try { upstreamLagMemo.set(key, Number(fetch.git(repo, ['rev-list', '--count', `${lock[version]}..origin/${track}`]).toString().trim()) || 0) }
-        catch { upstreamLagMemo.set(key, null) }
-      }
-      return upstreamLagMemo.get(key)
-    }
-    return {current: count('current'), next: count('next')}
-  }
-  const planReuse = (record, input, page, targets, activeEntry, previousReceipt, previousSnapshot) => {
-    if (!activeEntry || !previousReceipt || !previousSnapshot) return null
-    const previous = previousSnapshot.records?.find(row => row.record_id === record.record_id)
-    const candidateRecord = candidate.records.find(row => row.record_id === record.record_id)
-    const candidateNav = candidate.navigation_records?.find(row => row.record_id === record.record_id)
-    const previousNav = previousSnapshot.navigation_records?.find(row => row.record_id === record.record_id)
-    if (!previous || !candidateRecord || !candidateNav || !previousNav) return null
-    if (!rowsEqual(input.identity, previous.shared_page)) return null
-    if (!rowsEqual(stripIdentity(candidateRecord), stripIdentity(previous))) return null
-    if (!rowsEqual(stripNavIdentity(candidateNav), stripNavIdentity(previousNav))) return null
-    if (!Array.isArray(previousReceipt.inputs.fetch.render_targets?.targets)) return null
-    if (previousReceipt.inputs.images?.length > 0 && previousReceipt.inputs.fetch.image_base_url !== imageBaseUrl) return null
-    if (!rowsEqual(targets, previousReceipt.inputs.fetch.render_targets.targets)) return null
-    if (!data.dev_files.some(row => row.path === groupPaths.publicationPath)) return null
-    // One memoized read of the pinned authority: it embeds the entire previous
-    // snapshot, so per-page re-parses would dominate the replay round.
-    if (!baselinePublication) {
-      baselinePublication = JSON.parse(fetch.regularBytes(baselineRoot, groupPaths.publicationPath))
-    }
-    const proof = baselinePublication.regeneration?.[record.record_id] || null
-    if (!proof) return null
-    const outputs = []
-    for (const output of previousReceipt.outputs) {
-      const bytes = fetch.regularBytes(baselineRoot, output.path)
-      if (fetch.digest(bytes) !== output.sha256) return null
-      outputs.push({manual: output.manual, path: output.path, file: `reused/${record.record_id}/${output.path}`, sha256: output.sha256})
-    }
-    const receiptBytes = fetch.regularBytes(baselineRoot, previous.shared_page.record)
-    return {outputs, receiptBytes, receipt: {path: previous.shared_page.record, file: `reused/${record.record_id}/receipt.json`, sha256: fetch.digest(receiptBytes)}, proof}
-  }
   const scratchRoot = path.resolve(scratch)
   fs.mkdirSync(scratchRoot, {recursive: true})
-  // Cache immutable read-only checks/indexes within this run while preserving per-record
-  // fallback isolation if any record carries distinct evidence or invalid state.
-  const verifiedInventories = new Set()
-  const assertInventoryOnce = (root, inventory) => {
-    if (!Array.isArray(inventory)) return fetch.assertInventory(root, inventory)
-    const key = `${root}\0${fetch.digest(JSON.stringify(inventory))}`
-    if (verifiedInventories.has(key)) return
-    fetch.assertInventory(root, inventory)
-    verifiedInventories.add(key)
-  }
-  let sharedSourceIndex = null
-  if (selected.length && sourceDir) {
-    try { sharedSourceIndex = SourceIndex.load(sourceDir) } catch { sharedSourceIndex = null }
-  }
-  let baselineActiveCache = {loaded: false, value: null}
-  const getBaselineActiveState = () => {
-    if (!baselineActiveCache.loaded) baselineActiveCache = {loaded: true, value: readActiveState(baselineRoot, group)}
-    return baselineActiveCache.value
-  }
-  let baselineSnapshotCache = {loaded: false, value: null}
-  const getBaselineSnapshot = () => {
-    if (!baselineSnapshotCache.loaded) baselineSnapshotCache = {loaded: true, value: JSON.parse(fetch.regularBytes(baselineRoot, groupPaths.snapshotPath))}
-    return baselineSnapshotCache.value
-  }
+  const prepare = createPagePlanner(options, data, imageBaseUrl)
   for (const record of selected) {
     const input = data.inputs[record.record_id], page = input.identity.page
     const buildOut = path.join(scratchRoot, `build-${page}`)
     const recordStart = performance.now()
     let stage = 'setup'
     try {
-      if (options.upstreamStatus?.status === 'unavailable') {
-        if (options.upstreamStatus.code !== 'SHARED_UPSTREAM_REF_MISSING') throw Object.assign(new Error('Invalid upstream setup status'), {hardStop: true})
-        throw Object.assign(new Error(options.upstreamStatus.message), {code: options.upstreamStatus.code})
-      }
-      assertInventoryOnce(repositoryRoot, input.evidence.files); assertInventoryOnce(baselineRoot, input.evidence.dev_files)
-      const expectedOverlayPaths = ['source.yaml', 'links.yaml', 'presentation/cloud-sdk-tabs.yaml', `pages/${page}/page.yaml`, `pages/${page}/lock.yaml`]
-      for (const file of expectedOverlayPaths) if (!input.evidence.files.some(entry => entry.path === `${groupPaths.overlayRoot}/${file}`)) {
-        throw Object.assign(new Error(`Missing pinned input: ${file}`), file === `pages/${page}/page.yaml` ? {code: 'OWNERSHIP_CONFIG_MISSING'} : {})
-      }
-      const expectedSharedConfigPaths = group === 'guides'
-        ? ['config/guides/en/Variables.json', 'config/guides/en/product-names.yaml']
-        : [`${groupPaths.overlayRoot}/Variables.json`, `${groupPaths.overlayRoot}/product-names.yaml`]
-      for (const filePath of expectedSharedConfigPaths) if (!input.evidence.files.some(entry => entry.path === filePath)) {
-        throw new Error(`Missing pinned input: ${filePath}`)
-      }
-      const shared = await readSharedDocs(path.join(repositoryRoot, groupPaths.overlayRoot), repositoryRoot, [page])
-      if ('errors' in shared) throw Object.assign(new Error('Shared config validation failed'), {detail: shared.errors})
-      const source = parseSourceConfig(shared.sourceYaml, {page, channel: 'both'})
-      if ('errors' in source) throw new Error(JSON.stringify(source.errors))
-      const lockText = shared.pages.get(page)?.lockYaml
-      if (!lockText) throw new Error('Fetch requires a committed lock.yaml; branch HEAD cannot replace a lock')
-      const parsedLock = parseLock(lockText, {page, channel: 'both'})
-      if ('errors' in parsedLock) throw new Error(JSON.stringify(parsedLock.errors))
-      const lock = parsedLock.lock
-      // source.yaml stores the clone URL; receipts pin the owner/repo identity.
-      const upstreamRepository = String(source.config.repository ?? '').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '')
-      if (upstreamRepository !== groupPaths.upstreamRepository) throw Object.assign(new Error(`Overlay upstream ${source.config.repository} does not match the ${group} lane`), {code: 'SHARED_UPSTREAM_MISMATCH'})
-      const upstreamLayout = source.config.source_dir ?? 'site/en'
-      const upstream = Object.fromEntries(['current', 'next'].map(version => [version, lockedInventory(repo, lock[version], upstreamLayout)]))
-      // Observability only: how far each pin trails its upstream tracking branch.
-      // Never gates the lane and never triggers a re-pin (that is the repin bot's
-      // separate change entry).
-      const upstreamLag = upstreamLagCounts(repo, lock, source.config.track)
-      const targets = fetch.planFetchTargets({record, sourceDir, baselineRoot, rootToken, page, navigation: data.navigation, previousSnapshot: data.previous_snapshot, group, sourceIndex: sharedSourceIndex})
-      const active = getBaselineActiveState()?.pages.find(entry => entry.record === record.record_id && entry.page === page)
-      let previousReceipt = null
-      let previousSnapshot = null
-      if (active) {
-        previousSnapshot = getBaselineSnapshot()
-        const previous = previousSnapshot.records?.find(row => row.record_id === active.record && row.shared_page?.page === page)
-        if (!previous) throw new Error('Active shared page has no corresponding baseline snapshot record')
-        previousReceipt = readSharedReceipt(baselineRoot, previous.shared_page)
-        require('../../packages/docs-tooling/src/lark/sharedPagePublication').validatePublishedReceipt(previousReceipt, previous,
-          {workspace: baselineRoot, snapshot: previousSnapshot})
-        const previousManuals = previousReceipt.outputs.map(output => output.manual).sort()
-        if (JSON.stringify(previousManuals) !== JSON.stringify(targets.map(target => target.manual).sort())) {
-          throw Object.assign(new Error('Changing an active shared page target set requires an explicit migration'), {code: 'OWNERSHIP_PATH_MISMATCH'})
-        }
-      }
-      const reuse = options.forceRebuild
-        ? null
-        : planReuse(record, input, page, targets, active, previousReceipt, previousSnapshot)
+      const {shared, upstream, upstreamLag, targets, previousReceipt, lock, upstreamRepository,
+        decision: {reuse}, inspectReuse} = await prepare(record, {checkReuse: !options.forceRebuild})
       if (reuse) {
         for (const output of reuse.outputs) write(out, output.file, fetch.regularBytes(baselineRoot, output.path))
         write(out, reuse.receipt.file, reuse.receiptBytes)
@@ -341,7 +401,12 @@ async function generateSharedSources(options, dependencies = {}) {
       const buildErrors = []
       stage = 'build'
       const buildStart = performance.now()
-      const code = await runBuild({sharedDocs: path.join(repositoryRoot, groupPaths.overlayRoot), repo, dev: baselineRoot, out: buildOut, page,
+      // The isolated comparison can supply only the first render. Activation,
+      // fresh receipt construction and independent regeneration still run below.
+      if (group === 'guides' && options.forceRebuild && dependencies.replayFirstRender) {
+        built = dependencies.replayFirstRender({page, inspectReuse, previousReceipt, targets, baselineRoot, engineSha256})
+      }
+      const code = built ? 0 : await runBuild({sharedDocs: path.join(repositoryRoot, groupPaths.overlayRoot), repo, dev: baselineRoot, out: buildOut, page,
         imageTimeout: options.imageTimeout ?? 120}, text => { log += text }, {repositoryRoot, fetchContext, fetcher: dependencies.fetcher, readAcceptedImage, onErrors: errors => buildErrors.push(...errors), onBuilt: pages => { built = pages }})
       if (code || !built || built.length !== targets.length
         || new Set(built.map(output => output.manual)).size !== targets.length
@@ -553,4 +618,4 @@ async function main(argv, dependencies = {}) {
   }
 }
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.stack); process.exitCode = 1 })
-module.exports = {prepareUpstream, lockedInventory, generateSharedSources, readCurrentSources, receiptDraft, receiptNotes, baselineFallback, main}
+module.exports = {inspectSharedReuse, prepareUpstream, lockedInventory, generateSharedSources, readCurrentSources, receiptDraft, receiptNotes, baselineFallback, main}
