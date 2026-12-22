@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "get-and-scalar-query",
-    "dev_commit": "8d627b355ef6f8d9ec1aae685f7dab709f6766d3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/search-and-query/get-and-scalar-query.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-    "file_sha256": "d0a2717bccacfd5835b2683e6e56e5bfcd4d1b5213207d6186c5f2605f1cca9d",
+    "file_sha256": "1fe75ce140c794c4aec7bd17a32a0df4042b570828bc2feea8f8bbc554264135",
     "channels": {
-      "current_sha256": "84ab74164c83b5f13d6f7af333cb4876bdef72bd753e2a5636ae3f0def3bff40",
-      "next_sha256": "84ab74164c83b5f13d6f7af333cb4876bdef72bd753e2a5636ae3f0def3bff40"
+      "current_sha256": "8ef6e972acb64cdbf8581babd71d95128751950d2ca9a92bab963fe2fa409972",
+      "next_sha256": "8ef6e972acb64cdbf8581babd71d95128751950d2ca9a92bab963fe2fa409972"
     }
   },
   "zh_reviewed": {
     "source_sha256": "0d3fe2c7e343c2617732570d1a023003ade1854d11f46b2309f414ea87eed315",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -149,8 +149,8 @@
     },
     {
       "anchor": "sort-query-results",
-      "en_sha256": "67cfeae5b012c88a74f6393a1848e5b3fc90e7234866f3c12d887dd2f2675a9f",
-      "zh_sha256": "f6012f57ea01deed45d4c8d0b9b44a2702e989590e7aeda39e98bec5a12357f3",
+      "en_sha256": "b8a6c88688648741923d4e03b2a250e04af8fed1acc6386ced4aaf7bd32dde22",
+      "zh_sha256": "02c0314f0aa0c7e0fb17b29d840f495132a81b6cffd1d7d300ad72274f099929",
       "code_blocks": []
     },
     {
@@ -311,8 +311,8 @@
     },
     {
       "anchor": "aggregate-query-results",
-      "en_sha256": "9657999252a96e38c3ba8161eb5c1e01b8f73e579bda73550700ddf81dbc4d0e",
-      "zh_sha256": "28c0298a1bc5fc8f779b9518e6daaaf23e9bb01185ab5808dcdb166c85e8d864",
+      "en_sha256": "29bb916b2a49374bc5a318b3243ae137d0ed42a27eefde965360e2210c19a4c3",
+      "zh_sha256": "1821f8370b043140ec4e45f0fc3186552647de6945353e7465f170aafcdb94b3",
       "code_blocks": [
         {
           "lang": "python",

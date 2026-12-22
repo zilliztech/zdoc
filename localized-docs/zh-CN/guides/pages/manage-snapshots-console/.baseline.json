@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-snapshots-console",
-    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-snapshots-console.json",
-    "file_sha256": "312e6eb6f7ef9dec12cd5eac1e98e9dcdc4a44f3a2b720a121a02c20a4265313",
+    "file_sha256": "02ea7ec964a42ffdbd06e8aae775df22c2bc669fdd7cc6069a4166f286cdcaca",
     "channels": {
-      "current_sha256": "2d88870a931eec600fe464a43cfb439cf64a6597f829c0b5e76ea90e536aa6f5",
-      "next_sha256": "2d88870a931eec600fe464a43cfb439cf64a6597f829c0b5e76ea90e536aa6f5"
+      "current_sha256": "c8cf2e105ff2ced610417780dccbb12ae13f4e2394177ea660631feb3144cef5",
+      "next_sha256": "c8cf2e105ff2ced610417780dccbb12ae13f4e2394177ea660631feb3144cef5"
     }
   },
   "zh_reviewed": {
     "source_sha256": "b9f043cc218f6d86d6c63163ed9f2b703fae78b9d379140c0472c6968dd3d64e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "9b5870bc1797d003d5877839f138a819599d4db81a5184d8be1f07b0cf753cee",
-      "zh_sha256": "34d81da1014ca8a6306b67f07beec09b3dcff013397756e29a77917abb8f5604",
+      "en_sha256": "bc070b35f244b1e200a3b446e0b487ce02cbb2985d53dc4e23cf8a453ec07dd2",
+      "zh_sha256": "b2001871a45137c5d5c98d44ca6ac662dfbf661b3eccf59cfe2f22a97afdac64",
       "code_blocks": []
     },
     {

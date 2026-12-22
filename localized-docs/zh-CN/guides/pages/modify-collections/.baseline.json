@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "modify-collections",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/collection/modify-collections.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/modify-collections.json",
-    "file_sha256": "920702a950e594fb5fe6e321278de53fa938f6d8c64eab053f3109aaf1c42a39",
+    "file_sha256": "f0357226a001f8619cde869211aee97a15a8157fccdbaaf2333436b2c5a1a900",
     "channels": {
-      "current_sha256": "d5885a137b579885e1104723bff804140a49c2fac4ccdcf3a6e1df9735a0038a",
-      "next_sha256": "d5885a137b579885e1104723bff804140a49c2fac4ccdcf3a6e1df9735a0038a"
+      "current_sha256": "b809a79519d96d78640696b586b4bf676421fc3a0181d563272cdecd8bad6bf7",
+      "next_sha256": "b809a79519d96d78640696b586b4bf676421fc3a0181d563272cdecd8bad6bf7"
     }
   },
   "zh_reviewed": {
     "source_sha256": "a1a70feb5ef2be45a440df0b08720a71428a4155cb63f58dae42097f0e237821",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -135,7 +135,7 @@
     {
       "anchor": "example-2-set-entity-ttl",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "fb63f80f297b97040df0da83de48855fc0e0dae54e56934eafa97f37e75e59fc",
+      "zh_sha256": "05110527f6b05f0fb0bc63d6b01193b2ef25cc803b22e9717787b88a12d91fe2",
       "code_blocks": [
         {
           "lang": "python",

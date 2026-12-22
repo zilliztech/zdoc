@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "pattern-match",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/pattern-match.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/pattern-match.json",
-    "file_sha256": "b274fca0551adc5d292963f7d2a4e57a287e1fec2896655a42a24d4317fca61e",
+    "file_sha256": "210a12ca38e15aeda599777a790e9f575f6c888d61f4a58f6b82326342da2c2f",
     "channels": {
-      "current_sha256": "3fc869e0de522b12ac08eaf9329b4eed50f13b40884fb451b87f9797a42ceeb0",
-      "next_sha256": "3fc869e0de522b12ac08eaf9329b4eed50f13b40884fb451b87f9797a42ceeb0"
+      "current_sha256": "86dee600a8a5c526ce1238a9b5771aadf951c1c28f102c74d18c55b311eeff87",
+      "next_sha256": "86dee600a8a5c526ce1238a9b5771aadf951c1c28f102c74d18c55b311eeff87"
     }
   },
   "zh_reviewed": {
     "source_sha256": "6ab2de425b40c5986673d5dbf6aedaf421831102700ef96267ebcef5449d526b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -111,7 +111,7 @@
     {
       "anchor": "use-regex-or-public",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "6bb1b1c0845a9db60225b37e48967f9a4e4726be2a713a09c95d690f98bd8bc9",
+      "zh_sha256": "ccc4b3b47788695677140ad5c182275f5111565206a0cc3aedd7d4dc5684b20b",
       "code_blocks": []
     },
     {
