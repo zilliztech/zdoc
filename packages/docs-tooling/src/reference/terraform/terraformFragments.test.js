@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
+const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
@@ -10,6 +11,7 @@ const {
   assertInventoryMatches,
   assertTranslationsComplete,
   buildInventory,
+  loadCategories,
   loadPages,
   loadTranslations,
   walkAttributes,
@@ -147,6 +149,37 @@ test('every committed zh description preserves the key Markdown byte structure',
     if (typeof value !== 'string' || value.trim() === '') failures.push(`empty: ${key.slice(0, 60)}`)
   }
   assert.deepEqual(failures, [])
+})
+
+test('ja-JP joins the supported locale surfaces with the Docusaurus i18n root (PR-11)', () => {
+  const {EXTRA_LOCALE_ROOTS, SUPPORTED_LOCALES, TRANSLATED_LOCALES} = require('./terraformFragments')
+  assert.deepEqual(SUPPORTED_LOCALES, ['en', 'zh-CN', 'ja-JP'])
+  assert.deepEqual(TRANSLATED_LOCALES, ['zh-CN', 'ja-JP'])
+  assert.deepEqual(EXTRA_LOCALE_ROOTS['ja-JP'], 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform')
+  // The content-tree roots stay byte-identical: the committed inventory
+  // records exactly en + zh-CN, and ja never joins it (its pages are
+  // publication-owned i18n output, not committed inventory state).
+  assert.deepEqual(LOCALE_ROOTS, {
+    en: 'content/en/reference/terraform',
+    'zh-CN': 'content/zh-CN/reference/terraform',
+  })
+  const {pages} = committedPages()
+  const inventory = buildInventory(pages)
+  assert.deepEqual(Object.keys(inventory.locales).sort(), ['en', 'zh-CN'])
+})
+
+test('the ja locale contract mirrors zh in the loader, and categories carry ja labels', () => {
+  const categories = loadCategories()
+  assert.equal(categories.landing.labels['ja-JP'], 'zillizcloud Provider')
+  assert.equal(categories.categories.find(category => category.dir === 'resources').labels['ja-JP'], 'リソース')
+  assert.equal(categories.categories.find(category => category.dir === 'data-sources').labels['ja-JP'], 'データソース')
+  // The loader is locale-generic: a document declaring the wrong locale
+  // fails closed the same way for ja as it does for zh-CN.
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'terraform-fragments-ja-'))
+  fs.mkdirSync(path.join(scratch, 'i18n'), {recursive: true})
+  fs.writeFileSync(path.join(scratch, 'i18n', 'ja-JP.json'), JSON.stringify({locale: 'zh-CN', summaries: {}, descriptions: {}}))
+  assert.throws(() => loadTranslations(scratch, 'ja-JP'), /TERRAFORM_TRANSLATION_LOCALE/)
+  fs.rmSync(scratch, {recursive: true, force: true})
 })
 test('identity overlays resolve descriptions by <page-slug>#<attribute-path> and fail closed when a key is missing', () => {
   const {attributeDescription, isIdentityDescriptions, descriptionIdentityKey} = require('./terraformFragments')

@@ -67,8 +67,9 @@ The PR moves the provider fragments, examples, `fragment-inventory.json`,
 `meta/upstream/terraform-upstream-skeleton.json` and
 `meta/upstream/terraform-upstream-lock.json` in one commit (lock last). Its
 body **is** `refresh-plan.md` from the run artifact: the skeleton diff, the
-narrative layer (preserved / seeded / removed pages, pending zh overlay keys)
-and, when resources were added or changed, the UAT3 validation checklist.
+narrative layer (preserved / seeded / removed pages, per-locale pending
+overlay keys — zh-CN always, ja-JP when enabled) and, when resources were
+added or changed, the UAT3 validation checklist.
 Absorption is not a rubber-stamp merge; work through:
 
 1. **Read the diff and narrative sections** (`+added / ~changed / -removed`
@@ -93,14 +94,51 @@ Absorption is not a rubber-stamp merge; work through:
    committed overlay that is still incomplete after generation fails closed
    with `TERRAFORM_TRANSLATION_INCOMPLETE`; that is the designed guardrail, not
    a build bug — do not weaken the keying. Examples/import code blocks and
-   the generator's static section labels are locale-invariant. ja-JP is a
-   follow-up slice: the translation adapter is locale-parameterized, and the
-   ja publication surfaces (generator locales, section labels, derivation
-   manifests, sync-candidate paths) land with its enablement.
+   the generator's static section labels are locale-invariant. When the lane
+   config enables ja-JP (see below), the same staged tree also completes the
+   ja overlay (`translation-pending.ja-JP.json` lists its pending keys, and
+   the aggregate gate fails closed while any enabled locale is incomplete) —
+   each locale keeps its own pending list and completeness gate (H14).
 4. **Gate the schema face**: `node scripts/verify-terraform-schema-parity.mjs`
    (add `--schema <providers schema -json>` to re-derive the skeleton first, so
    a stale baseline cannot pass), then `pnpm test:terraform-publication-contract`
    and `pnpm test:terraform-upstream`, and `git diff --check`.
+
+### ja-JP enablement (PR-11, default off)
+
+The ja publication surfaces are fully wired but dormant: the committed lane
+config keeps `translation.locales: [zh-CN]`, and every ja target set stays
+byte-identical. ja rides the same identity-key model as zh-CN (H13), the same
+shared translation stage in the same refresh/PR (H14), and the same
+fail-closed gates: a missing, changed or invalid ja overlay key blocks
+`stage`/`apply`/`publish` with the exact pending keys. Generated ja pages land
+in the Docusaurus i18n tree
+(`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`,
+like REST/CLI) and own `generated/ja-JP/manifests/terraform-derivation.json`;
+the English site publication and the sync candidate generate them only while
+the gate is on (`terraformJaPublicationEnabled` reads the lane config).
+
+Activation is one reviewed change that lands **together**:
+
+1. a complete, reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`
+   (produced by a refresh run's translation stage — a real model run needs
+   the usual cost authorization),
+2. `translation.locales: [zh-CN, ja-JP]` in `lane.yaml`, and
+3. the two ja entries (`generated/ja-JP/manifests/terraform-derivation.json`,
+   `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`)
+   restored under `candidateDerivedPaths` in
+   `deploy/contracts/master-tooling-sync.json`.
+
+The sync candidate enforces this lockstep mechanically:
+`assertPhasesMatchContract` compares the contract against the lane-gated
+regeneration phases, so flipping the gate without item 3 — or keeping item 3
+while the gate is dormant — fails the sync candidate loudly instead of
+building a tree that misses (or invents) ja outputs.
+
+Enabling ja without the overlay is safe: the refresh `report` lists every
+missing ja key, `stage`/`apply` fail closed, and the generator rejects ja
+generation with `TERRAFORM_TRANSLATION_MISSING: ja-JP` — production stays on
+the zh-CN behavior until the overlay is complete.
 
 ### Optional prose-patch agent stage
 

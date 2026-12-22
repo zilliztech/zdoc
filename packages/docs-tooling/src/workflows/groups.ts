@@ -1,7 +1,7 @@
 import {manualRegistry, publicationPreservedPaths, resolveManualPublication} from '../manuals/registry.ts';
 import {SHARED_DOC_GROUPS} from '../shared-docs/core/groups.ts';
 import type {ManualDefinition, SiteId} from '../manuals/schema.ts';
-import {localizedRestTargets} from '../publication/diagnostics.ts';
+import {localizedRestTargets, terraformJaPublicationEnabled} from '../publication/diagnostics.ts';
 
 export type PublicationGroupStage = 'fetch' | 'validate' | 'publish';
 
@@ -186,8 +186,14 @@ function createGroup(site: SiteId, group: string): PublicationGroup {
       ...(group === 'cli' ? (site === 'en'
         ? ['generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json']
         : ['generated/zh-CN/manifests/cli-derivation.json']) : []),
+      // PR-11 (H14): while the Terraform lane config lists `ja-JP` in
+      // `translation.locales`, the English site fetch also owns the ja
+      // derivation manifest; without it the manifest would be generated but
+      // silently dropped from every publication commit (the localized
+      // outputDir itself rides localizedRestTargets above). The committed
+      // zh-CN-only lane default keeps this list byte-identical.
       ...(group === 'terraform' ? (site === 'en'
-        ? ['generated/en/manifests/terraform-derivation.json']
+        ? ['generated/en/manifests/terraform-derivation.json', ...(terraformJaPublicationEnabled() ? ['generated/ja-JP/manifests/terraform-derivation.json'] : [])]
         : ['generated/zh-CN/manifests/terraform-derivation.json']) : []),
       ...(group === 'cloud-sdk' ? (site === 'en'
         ? ['generated/en/manifests/cloud-sdk-derivation.json']

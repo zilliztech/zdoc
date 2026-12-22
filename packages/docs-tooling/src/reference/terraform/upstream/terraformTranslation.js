@@ -43,9 +43,11 @@ const PROVENANCE_FILE = 'zh-CN.provenance.json'
 const DESCRIPTION_IDENTITY_SEPARATOR = '#'
 
 function fail(code, message) {
+    // Throws (the terraformFragments/shared-stage precedent): the locale and
+    // provenance guards below are fail-closed gates, not error factories.
     const error = new Error(`${code}: ${message}`)
     error.code = code
-    return error
+    throw error
 }
 
 function nonEmptyString(value) {

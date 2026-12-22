@@ -211,6 +211,49 @@ test('renderRefreshReportMarkdown: UAT3 checklist tracks added or changed resour
     assert.doesNotMatch(noDiff, /UAT3 validation checklist/)
 })
 
+test('renderRefreshReportMarkdown: the ja slice adds per-locale pending lines only while enabled (PR-11)', () => {
+    const base = {
+        schemaVersion: '1.0',
+        generatedAt: '2026-12-21T00:00:00Z',
+        status: 'applied',
+        source: {id: 'zillizcloud-provider', repository: 'zilliztech/terraform-provider-zillizcloud'},
+        from: {version: '0.6.47', tag: 'v0.6.47', commit: '9f67b4c80443b497c0604e6cdef4590930895bc2'},
+        diff: {providerChanged: false, resources: {added: [], removed: [], changed: []}, dataSources: {added: [], removed: [], changed: []}},
+    }
+    const zhOnly = renderRefreshReportMarkdown({
+        ...base,
+        narrative: {
+            preservedPages: 47, seededPages: [], removedPages: [],
+            pendingTranslations: ['zillizcloud_cluster summary'],
+            translationsComplete: false,
+            translation: {mode: 'report', complete: false},
+            removedTranslations: {summaries: [], descriptions: []},
+            translationLocales: ['zh-CN'],
+            localeRuns: {'zh-CN': {pendingTranslations: ['zillizcloud_cluster summary'], complete: false, counts: null, removedKeys: {summaries: [], descriptions: []}}},
+        },
+    })
+    assert.match(zhOnly, /pending zh-CN overlay keys .*: 1/)
+    assert.doesNotMatch(zhOnly, /ja-JP/)
+    const withJa = renderRefreshReportMarkdown({
+        ...base,
+        narrative: {
+            preservedPages: 47, seededPages: [], removedPages: [],
+            pendingTranslations: [],
+            translationsComplete: false,
+            translation: {mode: 'report', complete: true},
+            removedTranslations: {summaries: [], descriptions: []},
+            translationLocales: ['zh-CN', 'ja-JP'],
+            localeRuns: {
+                'zh-CN': {pendingTranslations: [], complete: true, counts: null, removedKeys: {summaries: [], descriptions: []}},
+                'ja-JP': {pendingTranslations: ['zillizcloud_cluster summary', 'zillizcloud_cluster#name description'], complete: false, counts: null, removedKeys: {summaries: [], descriptions: []}},
+            },
+        },
+    })
+    assert.match(withJa, /pending ja-JP overlay keys .*: 2/)
+    assert.match(withJa, /- \[ \] pending ja-JP overlay keys listed above are completed in the same refresh before merge/)
+    assert.doesNotMatch(withJa, /pending ja translations.*zillizcloud_project/)
+})
+
 test('runRefresh: --apply atomically updates lock and skeleton together', async () => {
     const fixture = await setupFixture()
     try {
