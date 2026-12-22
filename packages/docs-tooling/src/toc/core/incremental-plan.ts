@@ -133,6 +133,18 @@ function matchesPathRoot(filePath: string, root: string): boolean {
   return filePath === normalizedRoot || filePath.startsWith(`${normalizedRoot}/`)
 }
 
+// Only these CLI modules consume the compiler without feeding it. The import
+// direction is checked in replay-feature-guides.test.js. New adapters,
+// including the catalog reader, remain compiler inputs by default.
+export const FEATURE_RELEASE_TOOL_PATHS: readonly string[] = Object.freeze([
+  'packages/docs-tooling/src/features/release.ts',
+  'packages/docs-tooling/src/features/adapters/github.ts',
+  'packages/docs-tooling/src/features/adapters/pilot.ts',
+  'packages/docs-tooling/src/features/adapters/release.ts',
+  'packages/docs-tooling/src/features/adapters/review.ts',
+  'packages/docs-tooling/src/features/adapters/uat.ts',
+])
+
 function isTestOnlyPath(filePath: string): boolean {
   return TEST_ONLY_PATH_RE.test(filePath)
 }
@@ -306,7 +318,7 @@ export function planGuidesIncrementalPublish(
 
     // 7. Production compiler kernels -> tooling + Guides site full rebuild (mixed route)
     //    Test-only files (*.test.*, *.spec.*, */testing/*) stay tooling-only.
-    if (!isTestOnlyPath(filePath)) {
+    if (!isTestOnlyPath(filePath) && !FEATURE_RELEASE_TOOL_PATHS.includes(filePath)) {
       if (
         matchesPathRoot(filePath, 'packages/docs-tooling/src/shared-docs') ||
         matchesPathRoot(filePath, 'packages/docs-tooling/src/mdx')

@@ -55,6 +55,52 @@ Look for `[feature-replay]` in a passing run. Compare `full.ms` with the sum of 
 
 The English Cloud cache and both TOC fingerprints include the declaration catalog. A narrower plan can leave stale publication evidence even when the rendered source is identical. Production continues to rebuild both sites. Never pass the report to a writer or use it as deployment approval.
 
+### Compare a Feature on real Guides inputs
+
+Changes to the six Feature release CLI modules (the release command and its
+GitHub, pilot, plan, review and UAT adapters) still go through tooling sync and
+candidate validation. On their own they do not regenerate Guides. A mixed
+batch keeps the content's own rebuild scope. New Feature modules default to
+compiler inputs. Changes to declarations still rebuild both sites in production.
+Run `pnpm test:replay:feature-guides` for the fast dependency and report checks.
+
+To compare the StructArray pilot, select **replay tests** on a reviewed branch
+and set `feature_dev_sha` to the full current upstream `dev` SHA. For example,
+from the repository running the experiment, with `REPLAY_REF` set to that branch:
+
+```bash
+dev=$(git ls-remote --exit-code https://github.com/zilliztech/zdoc.git refs/heads/dev | cut -f1)
+gh workflow run replay-tests.yml --ref "$REPLAY_REF" -f feature_dev_sha="$dev"
+```
+
+An empty input keeps the normal replay suites. With the input set, the workflow
+checks the tip once and runs two read-only jobs in parallel. A stale tip fails
+preflight. Review the newer input before starting a fresh comparison. If the
+pilot is no longer at `next` or its affected pages have changed, update the
+fixture and its checks in a reviewed PR before using the results.
+
+Both jobs fetch the pinned dev commit with its full history. Before generating
+Guides, they check that the English and Chinese reference manifests' source
+commits and trees are available. The site builds still validate their contents.
+Both jobs import the same source and dev trees into local Git repositories.
+They generate a cold seed, promote only the pilot, then withdraw it. Each
+transition runs the regular site checks and builds English, Japanese and
+Chinese. Chromium verifies both channel views of the two pilot pages in
+Cloud and BYOC. The comparison requires identical English split and final
+publication trees, hydrated validation trees, and route inventories.
+
+Download the two run- and attempt-specific JSON reports within 14 days.
+`totalMs` includes setup inside the stage worker, site checks, cache handoff
+and the separate localized probe. The comparison table subtracts that probe
+from `incrementalMs` and retains the raw duration as `incrementalWithProbeMs`.
+The incremental job still builds Chinese
+in full. Its `localized` counts describe an independent incremental generation,
+including any older receipts. Shared hits reuse only the first render and
+retain independent regeneration. Compare `timing` entries by stage and keep
+the two jobs' elapsed times separate. A missing report, failed comparison or
+rejected cache is inconclusive for speed. Start both lanes together for a new
+attempt. No job writes to upstream, uploads images or grants release approval.
+
 ### Read Guides timings
 
 In the tooling sync job, filter the **Validate and publish Git Guides** log for

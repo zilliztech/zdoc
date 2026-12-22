@@ -333,8 +333,9 @@ The offline P3b contract (PR-7) extends the overlay beyond `summaries` to
 curated docstrings, per-parameter descriptions keyed by stable
 method/parameter identity and the shared `transportParameters` prose for both
 `zh-CN` and `ja-JP`. It is opt-in through `translation.overlay.scope: full`
-(lane config default, overridable with `--translation-scope` /
-`CLOUD_SDK_TRANSLATION_SCOPE`) and only translates merged reviewed English:
+in the lane config — the committed default stays `summaries`, and the
+`--translation-scope` / `CLOUD_SDK_TRANSLATION_SCOPE` override for one run
+defaults to that lane config value — and only translates merged reviewed English:
 missing curation or `seed`/`agent_proposed` entries are reported as
 `pending-english-review` and block `stage`/`apply`/`publish`. Translation
 provenance is section-keyed with `sourceHash`/`sourceKind` stale detection;
