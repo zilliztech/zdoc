@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "4545e4bc808e68f09529386b2b89e27506ffdf77a5e519de132c7ae7137253f9",
+  "effective_sha256": "2cf6092e011cfe9635e86fd7fc40bfc47961fa313b77b0dd41a8553c45b55caf",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1863,7 +1863,7 @@
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
-      "output_sha256": "2af23fb4261f31e88c22b54c3e5bfef5b1cadfa9dc1d91c1d90b3fba763427a9"
+      "output_sha256": "c4debc848e6de908ecf39ff66252ab5021aebfdca52ed78da009c655c9085c06"
     },
     {
       "page": "thai-analyzer",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "18a2bd64dcb310ea637bd77264d6774a9857f081",
-  "dev_baseline_sha": "89e678b941d81d939f2d2739c935a18ca4202fcd",
+  "last_published_master_sha": "c7cf0444a06abaa962acfcb64f8bb352193d72ff",
+  "dev_baseline_sha": "7d9032e8b2f8ab61bc0c7c798d8b7b9d4bbb7dbc",
   "route": "mixed",
   "sites": {
     "en": {
@@ -24,33 +24,18 @@
     "zh-CN": {
       "affected": true,
       "published": true,
-      "rebuild_all": true,
+      "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "add-fields-to-an-existing-collection",
-        "basic-filtering-operators",
-        "changelogs",
-        "create-cluster",
-        "create-global-cluster",
-        "feature-availability",
-        "get-and-scalar-query",
-        "global-cluster-explained",
-        "grouping-search",
-        "manage-cluster",
-        "manage-snapshots-console",
-        "modify-collections",
-        "multi-stage-reranking",
-        "pattern-match",
-        "restore-from-backup-files",
-        "set-collection-ttl",
-        "single-vector-search",
-        "snapshots"
+        "release-notes-2612",
+        "text-match"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "success": 367
+        "reused": 365,
+        "success": 2
       }
     }
   },
-  "updated_at": "2026-12-22T02:26:49.699Z"
+  "updated_at": "2026-12-22T03:03:21.933Z"
 }
