@@ -282,7 +282,7 @@ curl --request POST \
 
 <Admonition type="info" title="说明">
 
-- 将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群暂不支持。
+- 组织已开通对应能力时，可将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群。若尚未开通，控制台会提示您的组织尚未开通将 Milvus 3.0 及以上版本的集群转换为 Global Cluster 的功能。
 
 - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
 
