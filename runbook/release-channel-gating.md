@@ -88,7 +88,9 @@ publication trees, hydrated validation trees, and route inventories.
 
 Download the two run- and attempt-specific JSON reports within 14 days.
 `totalMs` includes setup inside the stage worker, site checks, cache handoff
-and the separate localized probe. The incremental job still builds Chinese
+and the separate localized probe. The comparison table subtracts that probe
+from `incrementalMs` and retains the raw duration as `incrementalWithProbeMs`.
+The incremental job still builds Chinese
 in full. Its `localized` counts describe an independent incremental generation,
 including any older receipts. Shared hits reuse only the first render and
 retain independent regeneration. Compare `timing` entries by stage and keep

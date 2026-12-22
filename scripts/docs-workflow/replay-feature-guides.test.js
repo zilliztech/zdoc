@@ -20,23 +20,35 @@ const compiler = /^packages\/docs-tooling\/src\/(?:features|cloud-docs|toc|share
 function checkImports(file, source) {
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
   const bad = []
+  const directory = path.posix.dirname(file)
+  const check = target => {
+    if (tools.has(target.replace(/\.[cm]?[jt]s$/, '') + '.ts')) bad.push(target)
+  }
+  function staticPath(call) {
+    if (!ts.isCallExpression(call) || !/^path\.(join|resolve)$/.test(call.expression.getText(ast))) return false
+    const [anchor, ...segments] = call.arguments
+    if (!anchor || !segments.length || !segments.every(ts.isStringLiteralLike)) return false
+    const tooling = file === 'packages/docs-tooling/src/shared-docs/adapters/initial-validation.cjs' &&
+      anchor.getText(ast) === 'tooling' && source.includes("const tooling = path.resolve(__dirname, '../../../../..')")
+    if (!tooling && anchor.getText(ast) !== '__dirname') return false
+    check(path.posix.join(tooling ? '' : directory, ...segments.map(item => item.text)))
+    return true
+  }
   function visit(node) {
     if (file === 'packages/docs-tooling/src/toc/core/incremental-plan.ts' &&
         ts.isVariableDeclaration(node) && node.name.getText(ast) === 'FEATURE_RELEASE_TOOL_PATHS') return
     if (ts.isStringLiteralLike(node)) {
-      const relative = node.text.replace(/\.[cm]?[jt]s$/, '') + '.ts'
-      const target = path.posix.join(path.posix.dirname(file), relative)
-      if (tools.has(target) || tools.has(relative)) bad.push(node.text)
+      check(path.posix.join(directory, node.text))
+      check(node.text)
     }
+    if (ts.isCallExpression(node) && !compiler.test(file)) staticPath(node)
     if (ts.isCallExpression(node) && compiler.test(file)) {
       const loader = node.expression.getText(ast)
       if (['import', 'require', 'require.resolve', 'loadTypeScript'].includes(loader)) {
         const arg = node.arguments[0]
-        const pinnedPath = arg && ts.isCallExpression(arg) && /^path\.(join|resolve)$/.test(arg.expression.getText(ast)) &&
-          arg.arguments.length > 1 && arg.arguments.slice(1).every(ts.isStringLiteralLike)
         const localeLoader = file === 'packages/docs-tooling/src/localized-docs/adapters/contract.ts' &&
           node.getText(ast) === 'require(contractLoaderPath)' && source.includes("join(repoRoot, 'scripts/translation/localeContract.js')")
-        if (!arg || (!ts.isStringLiteralLike(arg) && !pinnedPath && !localeLoader)) bad.push(node.getText(ast))
+        if (!arg || (!ts.isStringLiteralLike(arg) && !staticPath(arg) && !localeLoader)) bad.push(node.getText(ast))
       }
     }
     ts.forEachChild(node, visit)
@@ -59,7 +71,7 @@ test('only the CLI, its release tools and tests may consume the six release-only
     if (file === cli || tools.has(file) || !/\.[cm]?[jt]sx?$/.test(file) ||
         /(?:\.(test|spec)\.[cm]?[jt]sx?$|\/(?:testing|__tests__|dist)\/)/.test(file)) continue
     const source = fs.readFileSync(path.join(root, file), 'utf8')
-    if (!compiler.test(file) && !source.includes('features/')) continue
+    if (!compiler.test(file) && !source.includes('features')) continue
     for (const name of checkImports(file, source)) failures.push([file, name])
   }
   assert.deepEqual(failures, [])
@@ -70,7 +82,12 @@ test('guard catches compiler back-edges and unresolved dynamic dependencies', ()
     "export * from './adapters/pilot'", "import './release.ts'", "require.resolve('./adapters/review.js')",
     "import('./adapters/uat')", "require('./adapters/github')", 'import(variable)',
     "loadTypeScript(path.join(__dirname, './adapters/release'))",
+    "require(path.resolve(__dirname, 'adapters', 'pilot.ts'))",
+    "loadTypeScript(path.join(__dirname, 'adapters', 'release.ts'))",
+    "loadTypeScript(path.join(dynamicDir, 'release.ts'))",
   ]) assert.ok(checkImports('packages/docs-tooling/src/features/parser.ts', source).length, source)
+  assert.ok(checkImports('packages/docs-tooling/src/other/module.ts',
+    "require(path.join(__dirname, '..', 'features', 'release.ts'))").length)
 })
 
 test('CLI, ordinary content, translations and compiler changes keep distinct rebuild scopes', () => {
@@ -105,9 +122,11 @@ function report(lane) {
         routes: { en: digest, 'ja-JP': digest, 'zh-CN': digest },
       },
       timing: { 'en.shared-generate': 1, 'en.cloud-generate': 2, 'zh-CN.prepare-and-build': 3,
-        'validation.en.build': 4, 'validation.zh-CN.build': 5 },
+        'en.assembly': 1, composition: 1, restore: 1, seal: 1,
+        'validation.en.build': 4, 'validation.zh-CN.build': 5, 'validation.en.links': 1, 'validation.zh-CN.links': 1 },
       cloudHits: Number(candidate), shared: Number(candidate),
-      localized: candidate ? { reused: 1, compiled: 0, outputsChanged: 0, ms: 4 } : null,
+      sharedReasons: candidate ? { candidate: 1 } : {},
+      localized: candidate ? { reused: 1, compiled: 0, outputsChanged: 0, receiptsChanged: 1, ms: 4 } : null,
     }
   })
   return { lane, identity, results }
@@ -116,11 +135,15 @@ function report(lane) {
 test('comparison requires two complete bound reports and both directions including fallback and route gates', () => {
   const full = report('full')
   const check = other => compareReports(full, other, { dev: full.identity.dev, run: '10', attempt: 1 })
-  assert.equal(check(report('incremental')).length, 3)
+  assert.deepEqual(check(report('incremental')).map(row => row.incrementalMs), [100, 96, 96])
   for (const change of [
     x => { x.lane = 'full' }, x => { x.identity.run = '9' }, x => { x.identity.attempt++ },
     x => { x.results.pop() }, x => { x.results[2] = x.results[1] }, x => { x.results[1].cloudHits = 0 },
     x => { x.results[1].shared = 0 }, x => { x.results[1].localized.outputsChanged++ },
+    x => { Object.assign(x.results[1].localized, { reused: -1, compiled: 2 }) },
+    x => { x.results[1].localized.ms = 'n/a' }, x => { delete x.results[2].localized.receiptsChanged },
+    x => { x.results[1].sharedReasons.images = 1 }, x => { delete x.results[1].sharedReasons },
+    x => { delete x.results[2].timing['validation.en.links'] },
     x => { x.results[1].proof.validation = 'f'.repeat(40) }, x => { x.results[2].proof.tree = 'e'.repeat(40) },
     x => { delete x.results[1].proof.routes['ja-JP'] }, x => { delete x.results[2].timing['validation.zh-CN.build'] },
   ]) {

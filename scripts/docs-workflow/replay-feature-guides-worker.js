@@ -89,7 +89,6 @@ function seal({ cache, producer }, input, final, authority) {
 // Probe the real zero-drift decision independently. Reused receipts retain
 // their original provenance and cannot replace a fresh full publication.
 async function probeLocalized({ dir, master, dev, run }, final) {
-  const start = performance.now()
   const baseline = path.join(dir, 'localized-baseline')
   git('worktree', 'add', '-q', '--detach', baseline, dev)
   try {
@@ -120,7 +119,7 @@ async function probeLocalized({ dir, master, dev, run }, final) {
       if (row.receipt.sha256 !== digest(actual)) receiptsChanged++
     }
     assert.equal(expected.size, 0)
-    return { reused, compiled: bundle.outcomes.length - reused, receiptsChanged, outputsChanged: 0, ms: elapsed(start) }
+    return { reused, compiled: bundle.outcomes.length - reused, receiptsChanged, outputsChanged: 0 }
   } finally {
     git('worktree', 'remove', baseline)
   }
@@ -206,11 +205,13 @@ async function runStage(input) {
     assert.deepEqual(handoff.cache.impact.tocFingerprints.head, proof.toc)
     assert.equal(audit.length, counts.shared)
   }
+  const probeStart = performance.now()
+  const localized = probe ? { ...await probeLocalized(input, final), ms: elapsed(probeStart) } : null
   const summary = {
     step, proof, timing, cloudHits: handoff?.cache.audit.filter(row => row.reason === 'hit').length || 0,
     shared: audit.filter(row => row.reason === 'candidate').length,
     sharedReasons: Object.fromEntries(Object.entries(Object.groupBy(audit, row => row.reason)).map(([k, v]) => [k, v.length])),
-    localized: probe ? await probeLocalized(input, final) : null,
+    localized,
   }
   fs.writeFileSync(path.join(dir, 'result.json'), JSON.stringify({ summary, retained }), { flag: 'wx' })
 }
