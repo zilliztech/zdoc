@@ -151,4 +151,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = {identity, syncedBaseline, prepareMilvusRepo, receipt, main}
+module.exports = {identity, syncedBaseline, validation, prepareMilvusRepo, receipt, main}

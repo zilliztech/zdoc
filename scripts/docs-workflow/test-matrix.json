@@ -2427,6 +2427,30 @@
       "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff (with multi-output publish support across content/zh-CN/guides/ and content/zh-CN/byoc/), Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides/BYOC write-boundary isolation and per-page fallback."
     },
     {
+      "id": "guides-feature-comparison",
+      "paths": [
+        "scripts/docs-workflow/replay-feature-guides*",
+        "packages/docs-tooling/src/toc/core/incremental-plan.ts",
+        "packages/docs-tooling/src/features/**",
+        "scripts/docs-workflow/master-tooling-sync-guides.js",
+        ".github/workflows/replay-tests.yml"
+      ],
+      "focusedTests": [
+        "pnpm test:replay:feature-guides",
+        "pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts"
+      ],
+      "harnesses": [
+        "pnpm test:replay:pure-git-publish"
+      ],
+      "gates": [
+        "pnpm test:replay:contract",
+        "pnpm test:workflow-matrix",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "Guard the release CLI import direction and scope, bind full and incremental reports to one input, and check the read-only Feature replay against the isolated publisher."
+    },
+    {
       "id": "guides-feature-release",
       "paths": [
         "packages/docs-tooling/src/features/**",
