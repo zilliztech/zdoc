@@ -23,7 +23,7 @@ description: "本指南介绍如何创建全球集群。"
 
 - 请确保具备项目管理员权限。
 
-- 全球集群现已兼容 Milvus 3.0.x。创建全球集群时可选择 Milvus 3.0。将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群暂不支持。
+- 全球集群现已兼容 Milvus 3.0.x。创建全球集群时可选择 Milvus 3.0。组织已开通对应能力时，可将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群。若尚未开通，控制台会提示您的组织尚未开通将 Milvus 3.0 及以上版本的集群转换为 Global Cluster 的功能。
 
 ## 创建全球集群\{#create-a-global-cluster}
 
