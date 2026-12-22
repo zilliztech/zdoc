@@ -5,8 +5,8 @@
   "page": "create-annual-subscription-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
   "inputs": {
-    "master_commit": "18a2bd64dcb310ea637bd77264d6774a9857f081",
-    "dev_commit": "89e678b941d81d939f2d2739c935a18ca4202fcd",
+    "master_commit": "040ead97a035ec4b53e6266ce2956518c367b574",
+    "dev_commit": "74b18c61564afe3ac5a3299a5d4cbb040e7a938e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -18,7 +18,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-annual-subscription-cluster/source.md",
-        "sha256": "cd4d3625d2f466cd86a7f72874f4dcad83ce44fef7aa3632fc1314ab2c2a6e78"
+        "sha256": "6fb89ee35b2273d2790fb406a7303ce34fb9d9ff608f67a08c3b1d0cd16a315c"
       }
     ],
     "md2md_version": "1.3.0",
@@ -28,16 +28,16 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster.md",
-    "sha256": "cda8723e5060539f39728130aeac6d56b1624ef63495583ed56c73020ca934d0"
+    "sha256": "a94e3aa18f5dbc1c63fb7e913aabb60318c3d72b36b54a52adfe3b83cb55462b"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster.md",
-      "sha256": "cda8723e5060539f39728130aeac6d56b1624ef63495583ed56c73020ca934d0"
+      "sha256": "a94e3aa18f5dbc1c63fb7e913aabb60318c3d72b36b54a52adfe3b83cb55462b"
     }
   ],
   "channel": null,
-  "fetch_run_id": "50944968320",
+  "fetch_run_id": "50948492321",
   "reference_record_id": "toc06affcc608ff2d79642e4e91"
 }

@@ -37,7 +37,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - 请确保具备项目管理员权限。
 
-- 不能在 Milvus 3.0.x 上创建全球集群。兼容 Milvus 3.0.x 的集群也不支持转换为全球集群。
+- 全球集群现已兼容 Milvus 3.0.x。创建全球集群时可选择 Milvus 3.0。将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群暂不支持。
 
 ## 创建全球集群\{#create-a-global-cluster}
 

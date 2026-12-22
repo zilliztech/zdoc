@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-22T02:59:38.675Z",
+  "generated_at": "2026-12-22T03:35:08.858Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -334,7 +334,7 @@
         "group": "guides",
         "page": "create-annual-subscription-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
-        "inputs_sha256": "c731c7e0c07927f5f162998281c6d32097b978b93455eea3f64a7fac6432264b",
+        "inputs_sha256": "3d2fcba3c9546fa1adf8423f763ab07d531623fc68dda9dc8f2ccac3b055b6f1",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-annual-subscription-cluster.json",
         "publish": [
           {
@@ -827,7 +827,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "38451ad8ae179637f311ea4e818754a682f63b6449498168cfe7da074eaae603",
+        "inputs_sha256": "d8f6e1dfb0c864f38a2510d895de4a0e1a58cec57c3b9caa1968313b06ca744b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -1741,7 +1741,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "479f76527dd6bf360dd6622438d3275b0ec34027c96f39689fa3505210d19a30",
+        "inputs_sha256": "9ced70d29b3fe59a4cee8a142bacbdf4abaa4cce8da11739f2d85844c066b185",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {
@@ -3779,7 +3779,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "513860ef67e07b094f4ca7bb02ebf32ab679c859018c9705c90bc046dbb78a05",
+        "inputs_sha256": "f55dc39038bfaaeba429a5d77b99792226f4a6e1dd9468065660a61ae0de19d4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -5756,7 +5756,7 @@
         "group": "guides",
         "page": "create-pay-as-you-go-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
-        "inputs_sha256": "a97ab8da4055ee1b99d60df2be99a92f5e61e9132f8a444f4b07787f813adc4a",
+        "inputs_sha256": "57723b0c94f1f578ae6d702045fd398318c17e4df7fb173b96d6b5722343e5df",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-pay-as-you-go-cluster.json",
         "publish": [
           {
@@ -11018,7 +11018,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "ab1c5cc540547fd93e10ee9fd0e658fcd5254dbfcfe0d66554a4ebe87d7ec79a",
+        "inputs_sha256": "216ce7698524f34badb3bfa35c6433d5b800a693884a88495976e01996005047",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -24527,7 +24527,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "ab1c5cc540547fd93e10ee9fd0e658fcd5254dbfcfe0d66554a4ebe87d7ec79a",
+        "inputs_sha256": "216ce7698524f34badb3bfa35c6433d5b800a693884a88495976e01996005047",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -24845,7 +24845,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "38451ad8ae179637f311ea4e818754a682f63b6449498168cfe7da074eaae603",
+        "inputs_sha256": "d8f6e1dfb0c864f38a2510d895de4a0e1a58cec57c3b9caa1968313b06ca744b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -25194,7 +25194,7 @@
         "group": "guides",
         "page": "create-pay-as-you-go-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster",
-        "inputs_sha256": "a97ab8da4055ee1b99d60df2be99a92f5e61e9132f8a444f4b07787f813adc4a",
+        "inputs_sha256": "57723b0c94f1f578ae6d702045fd398318c17e4df7fb173b96d6b5722343e5df",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-pay-as-you-go-cluster.json",
         "publish": [
           {
@@ -25798,7 +25798,7 @@
         "group": "guides",
         "page": "create-annual-subscription-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
-        "inputs_sha256": "c731c7e0c07927f5f162998281c6d32097b978b93455eea3f64a7fac6432264b",
+        "inputs_sha256": "3d2fcba3c9546fa1adf8423f763ab07d531623fc68dda9dc8f2ccac3b055b6f1",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-annual-subscription-cluster.json",
         "publish": [
           {
@@ -26938,7 +26938,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "513860ef67e07b094f4ca7bb02ebf32ab679c859018c9705c90bc046dbb78a05",
+        "inputs_sha256": "f55dc39038bfaaeba429a5d77b99792226f4a6e1dd9468065660a61ae0de19d4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -27984,7 +27984,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "479f76527dd6bf360dd6622438d3275b0ec34027c96f39689fa3505210d19a30",
+        "inputs_sha256": "9ced70d29b3fe59a4cee8a142bacbdf4abaa4cce8da11739f2d85844c066b185",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {

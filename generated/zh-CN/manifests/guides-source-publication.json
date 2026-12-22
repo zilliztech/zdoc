@@ -1876,7 +1876,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "3ce72d28d131ab868204b62c89acdf43436440383d289a765b5f0a3a61a088f1",
+      "sha256": "dbff092a8f285494568e6ab61f1d1ee6a1e054994c07f54495422b724e65236e",
       "docToken": "zh-create-pay-as-you-go-cluster",
       "revisionId": null
     },
@@ -1936,13 +1936,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "812b2a94c1d5643b408576c131a7ff48f9626bf901c55fcf4354898b785a04df",
+      "sha256": "4d110a7856cb0ae42a427b136808cb3efaddd8831682bdb6eb13ccf339007d2f",
       "docToken": "zh-create-global-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "79edee1176c0e82efbb86006810984796a503e8bcc769df0743409f310bed767",
+      "sha256": "c2461a27ed12a6d6c46c4beba87ce88f3f0c492688b3a4dc5b21c5bbc3b435e5",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },
@@ -3628,7 +3628,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2612.md",
-      "sha256": "b0c6835e7fd6a360d303672447b39cfb29adc445247ccf7a0326334930aeb93d",
+      "sha256": "4179f3fe3dbfc2ddfd4f55e666392f4eb9feb76db73bfe7ac11791fad17fef59",
       "docToken": "zh-release-notes-2612",
       "revisionId": null
     },
@@ -3880,7 +3880,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster.md",
-      "sha256": "cda8723e5060539f39728130aeac6d56b1624ef63495583ed56c73020ca934d0",
+      "sha256": "a94e3aa18f5dbc1c63fb7e913aabb60318c3d72b36b54a52adfe3b83cb55462b",
       "docToken": "zh-create-annual-subscription-cluster",
       "revisionId": null
     },
@@ -3892,13 +3892,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/create-pay-as-you-go-cluster.md",
-      "sha256": "6224ee2593d456e6ec438646ce9d3b809c33254a8a7696316906ceb415cc028d",
+      "sha256": "e4b9b68ff17eaa2bd16be1e9290d5a60e29383088883a78911636c808f0b0a04",
       "docToken": "zh-create-pay-as-you-go-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "381169c4125fa9755ef115cc1ce8fb48ca12c398278dfddfc2a9d992ec5a9921",
+      "sha256": "cae66552c337be893a48445a7570bd42757028788eb713634234591958209923",
       "docToken": "zh-manage-cluster",
       "revisionId": null
     },
@@ -3952,13 +3952,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
-      "sha256": "befbfabf9f66268494c2508d8e8e590b4b85a2ca11d0127721b470fbe9124b56",
+      "sha256": "e445b951c2cb68ded3d7b9e3c67da4f923f21b84d318eeb143d7e2c163139a54",
       "docToken": "zh-create-global-cluster",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
-      "sha256": "81594889c47b6d15b5d016e71a9eeb6fc10f7be7f6c4443c1dca4871af8163e8",
+      "sha256": "b56e29989b863b13bc3cce793c93f2bf316b6e9681c3ea13519d1d4da1cb0f11",
       "docToken": "zh-global-cluster-explained",
       "revisionId": null
     },

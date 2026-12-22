@@ -240,7 +240,7 @@ curl --request POST \
 
 ## 升级集群兼容版本以试用公测版功能\{#upgrade-cluster-for-preview-features}
 
-如需升级已有 Dedicated 集群的兼容 Milvus 版本，请参考以下 Demo。控制台当前将该操作标记为 **试用公测版新功能**。
+如需升级已有 Dedicated 集群或全球集群的兼容 Milvus 版本，请参考以下 Demo。控制台当前将该操作标记为 **试用公测版新功能**。
 
 如果您准备创建新的 Dedicated 集群，符合条件的集群会默认选择 Milvus 3.0，无需在创建后额外升级。具体操作，请参见[创建按量计费集群](./create-pay-as-you-go-cluster)。
 
@@ -249,6 +249,8 @@ curl --request POST \
 - 升级后不支持降级至较早的 Milvus 版本。
 
 - 升级前，请检查 SDK 版本并按需更新。详情请参见[安装 SDK](./install-sdks)。
+
+- 您可以将已有的 Milvus 2.6.x 全球集群升级到 Milvus 3.0.x。
 
 </Admonition>
 
@@ -270,7 +272,7 @@ curl --request POST \
 
 <Admonition type="info" title="说明">
 
-- 兼容 Milvus 3.0.x 的集群不支持转换为全球集群。
+- 将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群暂不支持。
 
 - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。
 

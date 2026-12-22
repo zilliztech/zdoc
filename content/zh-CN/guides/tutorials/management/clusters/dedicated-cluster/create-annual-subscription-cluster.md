@@ -66,7 +66,7 @@ import Admonition from '@theme/Admonition';
 
     - 请使用与集群 Milvus 版本兼容的 SDK。具体兼容关系，请参见[安装 SDK](./install-sdks#sdk-compatibility)。
 
-    - 兼容 Milvus 3.0.x 的集群不支持转换为[全球集群](./global-cluster-explained)（Global Cluster）。
+    - 将已运行 Milvus 3.0.x 的 Dedicated 集群转换为[全球集群](./global-cluster-explained)（Global Cluster）暂不支持。
 
     </Admonition>
 

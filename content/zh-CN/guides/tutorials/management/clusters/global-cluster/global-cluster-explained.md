@@ -104,6 +104,8 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 
 - **访问控制**:  需要具备项目管理员权限
 
+- **Milvus 版本**：全球集群现已兼容 Milvus 3.0.x。创建全球集群时可选择 Milvus 3.0，也可将已有的 Milvus 2.6.x 全球集群升级到 Milvus 3.0.x。
+
 - **集群配置**：
 
     - 最多可添加 5 个从集群。
@@ -136,6 +138,6 @@ Zilliz Cloud 全球集群支持优雅切换（switchover）和强切（failover�
 
     - 全球 Endpoint 不支持通过 Private Link 访问和设置私有 Endpoint。
 
-    - 兼容 Milvus 3.0.x 的集群不能创建为全球集群，也不支持转换为全球集群。
+    - 将已运行 Milvus 3.0.x 的 Dedicated 集群转换为全球集群暂不支持。
 
     - 全球集群不支持 Snapshot。将 Dedicated 集群转换为全球集群后，转换前创建的所有 Snapshot 将不可用。

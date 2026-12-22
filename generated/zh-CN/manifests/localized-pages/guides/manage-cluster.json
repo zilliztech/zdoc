@@ -5,8 +5,8 @@
   "page": "manage-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
   "inputs": {
-    "master_commit": "18a2bd64dcb310ea637bd77264d6774a9857f081",
-    "dev_commit": "89e678b941d81d939f2d2739c935a18ca4202fcd",
+    "master_commit": "040ead97a035ec4b53e6266ce2956518c367b574",
+    "dev_commit": "74b18c61564afe3ac5a3299a5d4cbb040e7a938e",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-cluster/.baseline.json",
-        "sha256": "4615b6136c342b74d912664a52ab6ec2f801147990ae9925adb5b95c87f0a562"
+        "sha256": "bde5fbd484e61ba643079d838cc3fec5d96f8747fda0c003d9381027b7850864"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-cluster/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-cluster/source.md",
-        "sha256": "c55db7301ada8888503051dd0317211fdb3e23aee3d68a3d28e4b16ea2ab2a6a"
+        "sha256": "a702bd4fbdf252e88cdc86f4cf4bd02ed521ef0c48eb4caf2bcca5bfa177e969"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,13 +32,13 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-    "sha256": "381169c4125fa9755ef115cc1ce8fb48ca12c398278dfddfc2a9d992ec5a9921"
+    "sha256": "cae66552c337be893a48445a7570bd42757028788eb713634234591958209923"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "381169c4125fa9755ef115cc1ce8fb48ca12c398278dfddfc2a9d992ec5a9921"
+      "sha256": "cae66552c337be893a48445a7570bd42757028788eb713634234591958209923"
     },
     {
       "manual": "guides-byoc",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50944968320",
+  "fetch_run_id": "50948492321",
   "reference_record_id": "toc370fddce49d257bbacd7a6c5"
 }
