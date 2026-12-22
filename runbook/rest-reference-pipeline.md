@@ -275,8 +275,9 @@ mode while the evidence artifact still uploads. `rest/lane.yaml` splits
 sources by `api_surface`: only `zilliz-cloud-control-plane` enables the four
 paid agent stages (`decide-batches`, `branch-plan`,
 `describe-additions`/`describe-backfill`, `translate-additions`);
-`milvus-data-plane` keeps deterministic diff/lifecycle and the legacy
-translation path only. Every paid stage runs on the shared agent runtime with
+`milvus-data-plane` keeps deterministic diff/lifecycle and rides the same
+shared translation stage (PR-9 retired the legacy `translateChangeSetLegacy`
+data-plane path). Every paid stage runs on the shared agent runtime with
 shared budgets and D6 provider accounting: optional repository variables
 `REST_UPSTREAM_AGENT_MAX_ITEMS`, `REST_UPSTREAM_AGENT_DEADLINE_MS`,
 `REST_UPSTREAM_AGENT_MAX_CONCURRENCY` and `REST_UPSTREAM_AGENT_MAX_COST_USD`
@@ -425,8 +426,10 @@ master-side files; explicit-path runs skip this check)
 shared-docs grouped-gate run produces a warning, since overlapping runs
 flake). Fragment edits then run the integrated-spec generation smoke
 (`scripts/rest-upstream/smoke-integrated-spec.mjs`) — generation is the only
-check that fails on a missing `titles.json` mapping, and master PRs skip
-site builds — and print the informational fragment audit
+check that fails on a missing `titles.json` mapping for a hand-edited
+fragment PR (master PRs skip site builds; the upstream refresh lane instead
+proposes missing mappings in its land step, see the upstream section) — and
+print the informational fragment audit
 (`scripts/rest-upstream/fragment-audit-report.mjs`) covering misplaced
 example blocks, placeholder/opaque `data` descriptions, success envelopes
 that declare no `data`, and response examples whose payload shape

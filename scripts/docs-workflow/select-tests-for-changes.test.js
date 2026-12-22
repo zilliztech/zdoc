@@ -429,7 +429,9 @@ test('selector maps dependency manifests and the lockfile to the replay toolchai
 
 test('workflow and replay infrastructure changes select structural and aggregate gates', () => {
   const selected = selectTests(['.github/workflows/replay-tests.yml', 'package.json'])
-  assert.deepEqual(selected.areas.map(area => area.id), ['workflow-yaml', 'replay-infrastructure', 'grouped-vitest-harness'])
+  assert.deepEqual(selected.areas.map(area => area.id), [
+    'workflow-yaml', 'replay-infrastructure', 'grouped-vitest-harness', 'guides-feature-comparison',
+  ])
   assert.equal(selected.commands.includes('pnpm test:replay:all'), true)
   assert.equal(selected.commands.includes('node --test deploy/contracts/fetch-translation-workflow.test.mjs deploy/contracts/site-validation-workflow.test.mjs deploy/contracts/master-tooling-sync-workflow.test.mjs'), true)
 })
@@ -440,6 +442,23 @@ test('selector maps publication workflow design specifications to replay infrast
   assert.equal(selected.commands.includes('pnpm test:replay:contract'), true)
   assert.equal(selected.commands.includes('pnpm test:replay:all'), true)
   assert.equal(selected.commands.includes('pnpm test:workflow-policy'), true)
+})
+
+test('release scope and real comparison paths select the fast PR checks and publisher replay', () => {
+  for (const file of [
+    'scripts/docs-workflow/replay-feature-guides-worker.js',
+    'packages/docs-tooling/src/toc/core/incremental-plan.ts',
+    'packages/docs-tooling/src/features/adapters/uat.ts',
+    'packages/docs-tooling/src/features/testing/release-fixture.ts',
+    '.github/workflows/replay-tests.yml',
+  ]) {
+    const selected = selectTests([file])
+    assert.ok(selected.commands.includes('pnpm test:replay:feature-guides'), file)
+    assert.ok(selected.commands.includes('pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts'), file)
+    const publisher = selected.commands.includes('pnpm test:replay:all') ||
+      selected.commands.includes('pnpm test:replay:pure-git-publish')
+    assert.ok(publisher, file)
+  }
 })
 
 test('selector rejects unsafe or unmapped paths so matrix gaps cannot pass silently', () => {

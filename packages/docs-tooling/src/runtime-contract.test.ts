@@ -31,8 +31,13 @@ const sourceRoot = path.join(packageRoot, 'src');
 function isTestSupport(file: string): boolean {
   const relative = path.relative(sourceRoot, file).split(path.sep).join('/');
   return /\.test\.(?:js|ts)$/.test(relative)
+    || relative === 'features/testing/release-fixture.ts'
     || relative.startsWith('shared-docs/testing/')
     || relative === 'shared-docs/adapters/contract/suites.ts';
+}
+
+function isRequire(expression: ts.Expression): boolean {
+  return ts.isIdentifier(expression) && ['require', 'requireFromDocsTooling'].includes(expression.text);
 }
 
 function literalModuleReferences(file: string, source: string): string[] {
@@ -48,7 +53,9 @@ function literalModuleReferences(file: string, source: string): string[] {
     } else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) {
       add(node.argument.literal);
     } else if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword
-      || (ts.isIdentifier(node.expression) && node.expression.text === 'require'))) {
+      || isRequire(node.expression)
+      || (ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'resolve'
+        && isRequire(node.expression.expression)))) {
       add(node.arguments[0]);
     }
     ts.forEachChild(node, visit);
@@ -129,12 +136,29 @@ describe('docs-tooling runtime contract', () => {
 
   it('classifies only explicit test support and test suffixes, keeping other contract files in runtime coverage', () => {
     for (const file of ['shared-docs/testing/reader-fixture.ts', 'shared-docs/testing/merge/helpers.ts',
-      'shared-docs/adapters/contract/suites.ts', 'ordinary.test.ts', 'nested/ordinary.test.js']) {
+      'shared-docs/adapters/contract/suites.ts', 'features/testing/release-fixture.ts',
+      'ordinary.test.ts', 'nested/ordinary.test.js']) {
       expect(isTestSupport(path.join(sourceRoot, file)), file).toBe(true);
     }
     for (const file of ['shared-docs/adapters/contract/index.ts', 'shared-docs/adapters/contract/suites-extra.ts',
-      'shared-docs/core/merge/index.ts', 'shared-docs/testing-extra/runtime.ts', 'ordinary-runtime.ts']) {
+      'shared-docs/core/merge/index.ts', 'shared-docs/testing-extra/runtime.ts', 'ordinary-runtime.ts',
+      'features/testing/release-fixture-extra.ts', 'features/release.ts', 'features/adapters/uat.ts']) {
       expect(isTestSupport(path.join(sourceRoot, file)), file).toBe(false);
+    }
+  });
+
+  it('rejects imports of the Feature release fixture from runtime tools and CLI resolvers', () => {
+    const fixture = 'features/testing/release-fixture.ts';
+    const files = new Set([path.join(sourceRoot, fixture)]);
+    for (const [file, source] of [
+      ['features/release.ts', "import {repository} from './testing/release-fixture'"],
+      ['features/adapters/uat.ts', "require('../testing/release-fixture.js')"],
+      ['features/adapters/release.ts', "require.resolve('../testing/release-fixture')"],
+      ['cli-main.ts', "requireFromDocsTooling('./features/testing/release-fixture')"],
+      ['cli-main.ts', "loadTypeScript(requireFromDocsTooling.resolve('./features/testing/release-fixture.ts'))"],
+    ]) {
+      const violations = runtimeImportViolations(path.join(sourceRoot, file), source, files, new Set());
+      expect(violations.testSupportImports, file).toEqual([expect.stringContaining(' -> ' + fixture)]);
     }
   });
 
