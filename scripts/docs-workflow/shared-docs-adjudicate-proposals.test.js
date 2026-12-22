@@ -1208,6 +1208,33 @@ test('L1 reject keeps the page excluded, records suppression in canonical and le
     } finally { await cleanup() }
 })
 
+test('the L1 accept transition clears the pending set: a later revival run proposes nothing', async () => {
+    const { root, cleanup } = await temp('adjudicate-l1-accept-revival-')
+    try {
+        const item = manualItemL1()
+        const fixture = await makeL1Fixture(root, { manualItems: [item] })
+        const result = await run(fixture, reply(fixture, [{ id: item.id, action: 'accept' }]), {
+            mode: 'shared-page', buildProver: okBuild,
+        })
+        assert.equal(result.status, 'applied', JSON.stringify(result.report))
+        const manualAfter = await readFile(path.join(fixture.group, 'manual.yaml'), 'utf8')
+        assert.doesNotMatch(manualAfter, new RegExp(`- ${L1_PAGE.replace(/[.]/g, '\\.')}`))
+        // PR-12: the revival pass on the next up-to-date scheduled run reads the merged
+        // canonical state and the adopted manual. The accepted page is neither suppressed nor
+        // excluded any more, so the pending set is empty and no revival candidate is written —
+        // without editing the frozen legacy ledger.
+        const state = { group: 'node', mode: 'shared-page', decisions: mergedDecisionsOf(fixture, 'shared-page') }
+        assert.equal(state.decisions[0].action, 'accept')
+        const revived = buildManualSnapshotItems({
+            groupDir: fixture.group, group: 'node', manualText: manualAfter,
+            ledgerText: fs.readFileSync(path.join(fixture.group, 'ledger.json'), 'utf8'),
+            laneReport: { addedPending: [], from: SHA('d'), to: SHA('d') },
+            state,
+        })
+        assert.deepEqual(revived, [])
+    } finally { await cleanup() }
+})
+
 test('L1 defer keeps the page excluded, preserves the source range and re-proposes next round', async () => {
     const { root, cleanup } = await temp('adjudicate-l1-defer-')
     try {

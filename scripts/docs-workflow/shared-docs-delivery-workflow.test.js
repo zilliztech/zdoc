@@ -19,6 +19,7 @@ const DELIVERY_STEPS = Object.freeze([
   {file: 'shared-docs-cloud-pages-refresh.yml', job: 'lane', step: 'Deliver the refresh as a PR'},
   {file: 'shared-docs-cloud-pages-register.yml', job: 'register', step: 'Register the staged pages that are still missing from manual.yaml'},
   {file: 'shared-docs-manual-update.yml', job: 'lane', step: 'Deliver the candidate as a PR'},
+  {file: 'shared-docs-manual-update.yml', job: 'lane', step: 'Deliver the deferred-addition revival as a PR'},
 ])
 
 function loadWorkflow(file) {

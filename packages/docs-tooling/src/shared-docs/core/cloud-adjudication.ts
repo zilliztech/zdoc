@@ -1794,6 +1794,12 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     if (item.evidence && item.evidence.length > 0) {
       lines.push(`- Evidence: ${item.evidence.map(entry => `${quote(entry.source)} ${quote(entry.ref)}`).join(', ')}`)
     }
+    if (item.metadata_draft !== undefined) {
+      const fields = Object.entries(item.metadata_draft)
+        .map(([field, value]) => `${field}=${Array.isArray(value) ? value.join(', ') : String(value)}`)
+        .join('; ')
+      lines.push(`- Metadata draft: ${sanitizeInline(fields)} — an \`accept\` also writes these page fields into \`manual.yaml\`.`)
+    }
     if (item.gate !== undefined) lines.push(`- Gate: ${sanitizeInline(item.gate)}`)
     if (item.matched_by !== undefined) lines.push(`- Matched by: ${quote(item.matched_by)}`)
     if (item.preservation !== undefined) lines.push(`- Preservation: ${renderPreservation(item.preservation)}`)
