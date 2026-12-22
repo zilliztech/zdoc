@@ -1,7 +1,5 @@
 'use strict'
 const crypto = require('node:crypto')
-const {S3Client, GetObjectCommand, PutObjectCommand} = require('@aws-sdk/client-s3')
-const {NodeHttpHandler} = require('@smithy/node-http-handler')
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 const missing = error => error.$metadata?.httpStatusCode === 404 || ['NoSuchKey', 'NotFound'].includes(error.name)
 function validateImageBaseUrl(baseUrl) {
@@ -19,9 +17,13 @@ class SharedImageUploader {
     this.baseUrl = validateImageBaseUrl(baseUrl); this.bucket = bucket; this.mode = mode; this.client = client; this.verified = new Map()
   }
   store() {
-    if (!this.client) this.client = new S3Client({region: process.env.AWS_REGION,
-      credentials: {accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY},
-      requestHandler: new NodeHttpHandler({connectionTimeout: 15000, socketTimeout: 60000})})
+    if (!this.client) {
+      const {S3Client} = require('@aws-sdk/client-s3')
+      const {NodeHttpHandler} = require('@smithy/node-http-handler')
+      this.client = new S3Client({region: process.env.AWS_REGION,
+        credentials: {accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY},
+        requestHandler: new NodeHttpHandler({connectionTimeout: 15000, socketTimeout: 60000})})
+    }
     return this.client
   }
   async upload({group, key, sha256, bytes}) {
@@ -32,6 +34,7 @@ class SharedImageUploader {
       if (this.mode === 'skip') return address
       if (this.verified.has(key)) return await this.verified.get(key)
       const operation = (async () => {
+        const {GetObjectCommand, PutObjectCommand} = require('@aws-sdk/client-s3')
         const input = {Bucket: this.bucket, Key: key}
         const read = async () => {
           const response = await this.store().send(new GetObjectCommand(input))
