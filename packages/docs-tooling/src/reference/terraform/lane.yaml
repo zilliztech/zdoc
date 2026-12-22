@@ -30,6 +30,18 @@ pages:
   model: fragments-skeleton
   pubspec: packages/docs-tooling/src/reference/terraform/meta
 translation:
+  # PR-11 (H14): the committed lane default stays zh-CN-only, which keeps
+  # every publication target byte-identical. Adding `ja-JP` to `locales` is
+  # the ja activation step: the refresh translates ja in the same run (its own
+  # overlay `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`, pending
+  # artifact `translation-pending.ja-JP.json`, fail-closed report/stage/
+  # apply/publish gates), the English site publication starts generating the
+  # ja Docusaurus-i18n pages and the ja derivation manifest, and the ja paths
+  # below join the publication-owned/sync-derived target set. Enabling ja
+  # without a complete ja overlay fails closed with the exact pending keys —
+  # the same gate zh-CN already enforces. Descriptions stay keyed by the
+  # `<page-slug>#<attribute-path>` identity (H13) for every locale; examples,
+  # import code blocks and schema identifiers stay locale-invariant (H13/H16).
   locales:
     - zh-CN
   primary: zh-CN
@@ -39,16 +51,6 @@ translation:
     files:
       - packages/docs-tooling/src/reference/terraform/meta/i18n/zh-CN.json
     scope: full
-    # PR-9 (H13): attribute descriptions are keyed by the stable
-    # `<page-slug>#<attribute-path>` identity instead of the English source
-    # string; legacy string-key overlays stay readable and migrate on the
-    # first stage/apply run. The English source stays bound per key through
-    # the provenance sidecar's sourceHash. Examples/import code blocks and
-    # the generator's static section labels are locale-invariant. ja-JP
-    # (H14) is a follow-up slice: the translation module is
-    # locale-parameterized, and the ja publication surfaces (generator
-    # locales, section labels, derivation manifests, sync-candidate paths)
-    # must land with it.
     descriptions_key: identity
   gate:
     report: pending-list
@@ -120,11 +122,18 @@ delivery:
     - localized-docs-validate.yml
   kill_switch_blocks_delivery: true
 ownership:
+  # The ja-JP paths are dormant while `translation.locales` stays zh-CN-only
+  # (PR-11): nothing writes them until the ja activation flip above, and the
+  # publication-owned-target set gains them through the same lane-config gate
+  # (`terraformJaPublicationEnabled`), so the declarative list and the runtime
+  # targets cannot drift.
   publication_outputs:
     - content/en/reference/terraform
     - content/zh-CN/reference/terraform
+    - i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform
     - generated/en/manifests/terraform-derivation.json
     - generated/en/sidebars/terraform.sidebar.js
+    - generated/ja-JP/manifests/terraform-derivation.json
     - generated/zh-CN/manifests/terraform-derivation.json
     - generated/zh-CN/sidebars/terraform.sidebar.js
   sync:
@@ -132,8 +141,10 @@ ownership:
     derived_paths:
       - content/en/reference/terraform
       - content/zh-CN/reference/terraform
+      - i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform
       - generated/en/manifests/terraform-derivation.json
       - generated/en/sidebars/terraform.sidebar.js
+      - generated/ja-JP/manifests/terraform-derivation.json
       - generated/zh-CN/manifests/terraform-derivation.json
       - generated/zh-CN/sidebars/terraform.sidebar.js
     commands:

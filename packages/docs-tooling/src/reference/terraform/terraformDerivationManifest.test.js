@@ -80,7 +80,11 @@ test('detects an example edit as derivation drift', () => {
 test('rejects an invalid tooling sha or timestamp', () => {
   assert.throws(() => buildTerraformDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: 'nope', generatedAt: GENERATED_AT}), /TERRAFORM_DERIVATION_TOOLING_SHA_INVALID/)
   assert.throws(() => buildTerraformDerivationManifest({fragmentRoot: META_DIR, locale: 'en', toolingSha: TOOLING_SHA, generatedAt: '2026-12-10'}), /TERRAFORM_DERIVATION_GENERATED_AT_INVALID/)
-  assert.throws(() => buildTerraformDerivationManifest({fragmentRoot: META_DIR, locale: 'ja-JP', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}), /TERRAFORM_DERIVATION_LOCALE_INVALID/)
+  // PR-11 (H14) added ja-JP as a valid manifest locale; anything outside the
+  // en/zh-CN/ja-JP family still fails closed.
+  assert.throws(() => buildTerraformDerivationManifest({fragmentRoot: META_DIR, locale: 'fr-FR', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT}), /TERRAFORM_DERIVATION_LOCALE_INVALID/)
+  const ja = buildTerraformDerivationManifest({fragmentRoot: META_DIR, locale: 'ja-JP', toolingSha: TOOLING_SHA, generatedAt: GENERATED_AT})
+  assert.equal(ja.locale, 'ja-JP')
 })
 
 test('rejects a manifest with unexpected keys or a locale mismatch', () => {

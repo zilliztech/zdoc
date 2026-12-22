@@ -59,9 +59,32 @@ test('the Terraform refresh script parses the agent mode, limits and replay arti
     '--agent-max-items', '9',
     '--agent-deadline-ms', '12000',
     '--agent-decisions', 'tmp/terraform-upstream-refresh/agent-decisions.jsonl',
+    '--translation-locales', 'zh-CN,ja-JP',
   ])
   assert.equal(parsed.agentMode, 'apply')
   assert.equal(parsed.agentMaxItems, '9')
   assert.equal(parsed.agentDeadlineMs, '12000')
   assert.equal(parsed.agentDecisions, 'tmp/terraform-upstream-refresh/agent-decisions.jsonl')
+  assert.equal(parsed.translationLocales, 'zh-CN,ja-JP')
+})
+
+test('PR-11 (H14): translation locales resolve from the lane config with an explicit per-run override', () => {
+  const {resolveTranslationLocales, DEFAULT_TRANSLATION_LOCALES} = require('./refresh')
+  // The committed lane default stays zh-CN-only.
+  assert.deepEqual(DEFAULT_TRANSLATION_LOCALES, ['zh-CN'])
+  const zhOnlyLane = {translation: {locales: ['zh-CN']}}
+  assert.deepEqual(resolveTranslationLocales({laneConfig: zhOnlyLane}), ['zh-CN'])
+  // Adding ja-JP to the lane config is the activation: the same refresh run
+  // processes both locales.
+  const jaLane = {translation: {locales: ['zh-CN', 'ja-JP']}}
+  assert.deepEqual(resolveTranslationLocales({laneConfig: jaLane}), ['zh-CN', 'ja-JP'])
+  // A per-run flag overrides the lane for exactly one run.
+  assert.deepEqual(resolveTranslationLocales({flag: 'zh-CN', laneConfig: jaLane}), ['zh-CN'])
+  assert.deepEqual(resolveTranslationLocales({flag: ' zh-CN, ja-JP ', laneConfig: zhOnlyLane}), ['zh-CN', 'ja-JP'])
+  // A missing/unreadable lane config degrades to the committed default…
+  assert.deepEqual(resolveTranslationLocales({laneConfig: null}), ['zh-CN'])
+  assert.deepEqual(resolveTranslationLocales({}), ['zh-CN'])
+  // …while unknown locales or a dropped primary fail closed.
+  assert.throws(() => resolveTranslationLocales({flag: 'zh-CN,fr-FR'}), /TERRAFORM_TRANSLATION_LOCALES_INVALID/)
+  assert.throws(() => resolveTranslationLocales({laneConfig: {translation: {locales: ['ja-JP']}}}), /zh-CN is the primary locale/)
 })

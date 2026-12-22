@@ -26,7 +26,33 @@ const {
     renderRefreshReportMarkdown,
     runRefresh,
 } = require(path.join(DEFAULT_ROOT, 'upstream', 'terraformUpstreamRefresh'))
+const {TERRAFORM_TRANSLATION_LOCALES} = require(path.join(DEFAULT_ROOT, 'upstream', 'terraformTranslation'))
 const {createGatewayClient} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'gateway-client'))
+const {laneConfigPath, loadLaneConfig} = require(path.join(DEFAULT_ROOT, '..', 'common', 'upstream', 'lane-config'))
+
+const DEFAULT_TRANSLATION_LOCALES = Object.freeze(['zh-CN'])
+
+// PR-11 (H14): the lane config's `translation.locales` decides which locales
+// the refresh translates in the same run (committed default: zh-CN only;
+// adding `ja-JP` there activates the ja same-batch slice). An explicit
+// `--translation-locales` value overrides for one run. Values outside the
+// adapter's supported set fail closed; zh-CN must stay in the set because it
+// is the lane's primary gate.
+function resolveTranslationLocales({flag, laneConfig} = {}) {
+    const source = flag !== undefined && flag !== null && String(flag).trim() !== ''
+        ? String(flag).split(',').map(value => value.trim()).filter(Boolean)
+        : (Array.isArray(laneConfig?.translation?.locales) ? laneConfig.translation.locales : null)
+    if (!source) return [...DEFAULT_TRANSLATION_LOCALES]
+    for (const locale of source) {
+        if (!TERRAFORM_TRANSLATION_LOCALES.includes(locale)) {
+            throw new Error(`TERRAFORM_TRANSLATION_LOCALES_INVALID: ${JSON.stringify(locale)} is not one of ${TERRAFORM_TRANSLATION_LOCALES.join(', ')}`)
+        }
+    }
+    if (!source.includes('zh-CN')) {
+        throw new Error('TERRAFORM_TRANSLATION_LOCALES_INVALID: zh-CN is the primary locale and cannot be dropped')
+    }
+    return [...new Set(source)]
+}
 
 function parseArgs(argv) {
     const args = {
@@ -44,6 +70,7 @@ function parseArgs(argv) {
         agentMaxItems: null,
         agentDeadlineMs: null,
         agentDecisions: null,
+        translationLocales: null,
         help: false,
     }
     for (let index = 0; index < argv.length; index += 1) {
@@ -67,6 +94,7 @@ function parseArgs(argv) {
             case '--agent-max-items': args.agentMaxItems = next(); break
             case '--agent-deadline-ms': args.agentDeadlineMs = next(); break
             case '--agent-decisions': args.agentDecisions = next(); break
+            case '--translation-locales': args.translationLocales = next(); break
             case '--apply': args.apply = true; break
             case '--help': args.help = true; break
             default: throw new Error(`unknown argument: ${arg}`)
@@ -90,13 +118,15 @@ function parsePositiveIntegerArg(value, flag) {
 async function main(argv) {
     const args = parseArgs(argv)
     if (args.help) {
-        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--mode report|stage|apply|publish] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--meta DIR] [--platform os_arch] [--terraform-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-max-items N] [--agent-deadline-ms MS] [--agent-decisions PATH]\n')
+        process.stdout.write('Usage: refresh.js [--release X.Y.Z] [--mode report|stage|apply|publish] [--apply] [--out DIR] [--lock PATH] [--skeleton PATH] [--meta DIR] [--platform os_arch] [--terraform-bin BIN] [--token-env NAME] [--agent-mode off|proposals|apply] [--agent-max-items N] [--agent-deadline-ms MS] [--agent-decisions PATH] [--translation-locales zh-CN,ja-JP]\n')
         return 0
     }
     const token = process.env[args.tokenEnv] || process.env.GITHUB_TOKEN || null
     const mode = args.mode || (args.apply ? 'apply' : undefined)
     const maxItems = parsePositiveIntegerArg(args.agentMaxItems, '--agent-max-items')
     const deadlineMs = parsePositiveIntegerArg(args.agentDeadlineMs, '--agent-deadline-ms')
+    const laneConfig = loadLaneConfig(laneConfigPath('terraform'), {expectedId: 'terraform'})
+    const translationLocales = resolveTranslationLocales({flag: args.translationLocales, laneConfig})
     const report = await runRefresh({
         lockPath: args.lock,
         skeletonPath: args.skeleton,
@@ -104,6 +134,7 @@ async function main(argv) {
         targetVersion: args.release,
         apply: args.apply,
         ...(mode ? {mode} : {}),
+        translationLocales,
         translation: {
             env: process.env,
             createClient: wiring => createGatewayClient({...wiring, fetchImpl: globalThis.fetch}),
@@ -142,4 +173,4 @@ if (require.main === module) {
         })
 }
 
-module.exports = {DEFAULT_LOCK, DEFAULT_META, DEFAULT_SKELETON, main, parseArgs}
+module.exports = {DEFAULT_LOCK, DEFAULT_META, DEFAULT_SKELETON, DEFAULT_TRANSLATION_LOCALES, main, parseArgs, resolveTranslationLocales}

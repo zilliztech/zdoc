@@ -26,11 +26,14 @@ const {
 const {generateReference} = require('../terraformGen')
 const {resolveTranslationMode} = require('../../common/upstream/lane-translation')
 const {
+    TERRAFORM_TRANSLATION_LOCALES,
     provenancePathFor,
     readProvenanceFile,
     runTerraformTranslation,
 } = require('./terraformTranslation')
 const {runTerraformProsePatchStage} = require('./terraformProsePatchAgent')
+
+const PRIMARY_TRANSLATION_LOCALE = 'zh-CN'
 
 const PROJECTION = path.join(__dirname, '..', 'scripts', 'schema-projection.mjs')
 const VERIFY = path.join(__dirname, '..', '..', '..', '..', '..', '..', 'scripts', 'verify-terraform-schema-parity.mjs')
@@ -233,6 +236,29 @@ function missingTranslations(pages, translations) {
     return [...new Set(missing)].sort()
 }
 
+/** Resolve the per-refresh translation locales: `zh-CN` always, `ja-JP` when
+ * the caller (the lane config gate) enables it. Unknown or duplicate locales
+ * fail closed; a list without zh-CN fails closed (the primary gate is never
+ * dropped). */
+function resolveTranslationLocales(translationLocales) {
+    if (translationLocales === null || translationLocales === undefined) return [PRIMARY_TRANSLATION_LOCALE]
+    if (!Array.isArray(translationLocales) || translationLocales.length === 0) {
+        fail('TERRAFORM_TRANSLATION_LOCALES_INVALID', 'translationLocales must be a non-empty array')
+    }
+    for (const locale of translationLocales) {
+        if (!TERRAFORM_TRANSLATION_LOCALES.includes(locale)) {
+            fail('TERRAFORM_TRANSLATION_LOCALES_INVALID', `${JSON.stringify(locale)} is not one of ${TERRAFORM_TRANSLATION_LOCALES.join(', ')}`)
+        }
+    }
+    if (new Set(translationLocales).size !== translationLocales.length) {
+        fail('TERRAFORM_TRANSLATION_LOCALES_INVALID', 'translationLocales must be unique')
+    }
+    if (!translationLocales.includes(PRIMARY_TRANSLATION_LOCALE)) {
+        fail('TERRAFORM_TRANSLATION_LOCALES_INVALID', `translationLocales must include the primary locale ${PRIMARY_TRANSLATION_LOCALE}`)
+    }
+    return TERRAFORM_TRANSLATION_LOCALES.filter(locale => translationLocales.includes(locale))
+}
+
 function pruneRemovedExamples(stageRoot, pages) {
     const keep = new Set(pages.map(page => page.example?.file).filter(Boolean))
     const examplesRoot = path.join(stageRoot, 'examples')
@@ -264,6 +290,13 @@ async function reconcileTerraformFragments({
     fetchProviderSource = null,
     translation = {},
     translationMode = undefined,
+    // PR-11 (H14): `['zh-CN']` (the committed lane default) keeps every staged
+    // byte and report field identical to the single-locale behavior; adding
+    // `ja-JP` runs the same shared translation stage for ja in the same
+    // refresh/PR (its own overlay, provenance, pending artifact and
+    // fail-closed gate). zh-CN is always processed — it is the lane's primary
+    // gate and publication must never regress to ja-only.
+    translationLocales = null,
     changedKeys = [],
     agent = null,
     ...options
@@ -273,6 +306,7 @@ async function reconcileTerraformFragments({
         {translationMode, translation, mode: options.mode},
         {defaultMode: 'report'},
     )
+    const locales = resolveTranslationLocales(translationLocales)
     copyDir(metaRoot, stageRoot)
     const {projectSchema} = await import(pathToFileURL(PROJECTION).href)
     const projection = projectSchema(schema)
@@ -382,42 +416,64 @@ async function reconcileTerraformFragments({
     writeJsonAtomic(path.join(stageRoot, 'upstream', 'terraform-upstream-skeleton.json'), skeleton)
     assertInventoryMatches(inventory, staged.pages)
 
-    const existingTranslations = loadTranslations(stageRoot, 'zh-CN')
-    const provenanceState = readProvenanceFile(provenancePathFor(stageRoot))
     const translationOptions = {...translation}
     const mergedChangedKeys = [...new Set([...(changedKeys ?? translation.changedKeys ?? []), ...agentChangedKeys])].sort()
-    const translationRun = await runTerraformTranslation({
-        pages: staged.pages,
-        translations: existingTranslations,
-        provenanceState,
-        mode,
-        changedKeys: mergedChangedKeys,
-        ...translationOptions,
-    })
-
-    if (mode === 'stage' || mode === 'apply') {
-        writeJsonIfChanged(path.join(stageRoot, 'i18n', 'zh-CN.json'), translationRun.overlay)
-        writeJsonIfChanged(provenancePathFor(stageRoot), translationRun.provenance)
+    // One shared-stage run per locale in the same refresh/PR (H14). Each
+    // locale keeps its own overlay, provenance sidecar, pending artifact and
+    // completeness gate; the aggregate completeness is the AND over all
+    // enabled locales, so stage/apply/publish fail closed while any enabled
+    // locale has missing or changed keys.
+    const localeRuns = []
+    for (const locale of locales) {
+        const existingTranslations = loadTranslations(stageRoot, locale)
+        const provenanceState = readProvenanceFile(provenancePathFor(stageRoot, locale), {locale})
+        const run = await runTerraformTranslation({
+            pages: staged.pages,
+            translations: existingTranslations,
+            provenanceState,
+            mode,
+            changedKeys: mergedChangedKeys,
+            locale,
+            ...translationOptions,
+        })
+        if (mode === 'stage' || mode === 'apply') {
+            writeJsonIfChanged(path.join(stageRoot, 'i18n', `${locale}.json`), run.overlay)
+            writeJsonIfChanged(provenancePathFor(stageRoot, locale), run.provenance)
+        }
+        if (run.translationsComplete) {
+            const written = loadTranslations(stageRoot, locale)
+            assertTranslationsComplete(staged.pages, written, locale)
+        }
+        localeRuns.push({locale, run})
     }
-    if (translationRun.translationsComplete) {
-        const written = loadTranslations(stageRoot, 'zh-CN')
-        assertTranslationsComplete(staged.pages, written, 'zh-CN')
-    }
+    const primaryRun = localeRuns.find(entry => entry.locale === PRIMARY_TRANSLATION_LOCALE)?.run ?? localeRuns[0].run
+    const translationsComplete = localeRuns.every(entry => entry.run.translationsComplete === true)
 
     const {verify} = await import(pathToFileURL(VERIFY).href)
     const parity = verify({
         meta: stageRoot,
         skeletonPath: path.join(stageRoot, 'upstream', 'terraform-upstream-skeleton.json'),
     })
-    const complete = translationRun.translationsComplete === true
+    const complete = translationsComplete === true
     const bilingual = complete && (mode === 'stage' || mode === 'apply' || mode === 'publish')
+    // The staging smoke mirrors the publication locales: English always, and
+    // each complete translated locale (zh-CN from the content tree, ja-JP from
+    // the Docusaurus i18n root). An incomplete locale stays ungenerated —
+    // `translationsComplete` is what fails the lane gate closed.
+    const generatedLocales = bilingual ? ['en', ...localeRuns.map(entry => entry.locale)] : ['en']
     const generated = generateReference({
         outputRoot: path.join(path.dirname(stageRoot), 'generated'),
         fragmentRoot: stageRoot,
         categoriesPath: path.join(stageRoot, 'categories.json'),
-        locales: bilingual ? ['en', 'zh-CN'] : ['en'],
-        localeRoots: {en: 'content/en/reference/terraform', 'zh-CN': 'content/zh-CN/reference/terraform'},
-        sidebarLocales: bilingual ? ['en', 'zh-CN'] : ['en'],
+        locales: generatedLocales,
+        localeRoots: {
+            en: 'content/en/reference/terraform',
+            'zh-CN': 'content/zh-CN/reference/terraform',
+            ...(localeRuns.some(entry => entry.locale === 'ja-JP')
+                ? {'ja-JP': 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform'}
+                : {}),
+        },
+        sidebarLocales: bilingual ? ['en', ...localeRuns.map(entry => entry.locale)] : ['en'],
         toolingSha: '0'.repeat(40),
         generatedAt,
         writeManifests: false,
@@ -426,17 +482,33 @@ async function reconcileTerraformFragments({
         preservedPages: pending.preservedPages,
         seededPages: pending.seededPages.sort(),
         removedPages: pending.removedPages.sort(),
-        pendingTranslations: translationRun.pendingTranslations,
-        translationsComplete: translationRun.translationsComplete,
-        translationPending: translationRun.result.pending,
+        // zh-CN stays the primary report surface exactly as before PR-11;
+        // `localeRuns` carries the per-locale detail (pending labels,
+        // completeness, counts) the ja slice adds.
+        pendingTranslations: primaryRun.pendingTranslations,
+        translationsComplete,
+        translationPending: primaryRun.result.pending,
         translation: {
             mode,
-            status: translationRun.result.status,
-            complete: translationRun.translationsComplete,
-            counts: translationRun.result.pending?.counts ?? null,
-            provenance: translationRun.result.pending?.provenance ?? null,
+            status: primaryRun.result.status,
+            complete: primaryRun.translationsComplete,
+            counts: primaryRun.result.pending?.counts ?? null,
+            provenance: primaryRun.result.pending?.provenance ?? null,
         },
-        removedTranslations: translationRun.removedKeys,
+        removedTranslations: primaryRun.removedKeys,
+        translationLocales: localeRuns.map(entry => entry.locale),
+        localeRuns: Object.fromEntries(localeRuns.map(entry => [entry.locale, {
+            pendingTranslations: entry.run.pendingTranslations,
+            complete: entry.run.translationsComplete,
+            counts: entry.run.result.pending?.counts ?? null,
+            removedKeys: entry.run.removedKeys,
+        }])),
+        // Per-locale pending artifacts: the primary zh artifact stays in
+        // `translationPending` (the canonical `translation-pending.json`),
+        // secondary locales get `translation-pending.<locale>.json`.
+        translationPendingByLocale: Object.fromEntries(localeRuns
+            .filter(entry => entry.locale !== PRIMARY_TRANSLATION_LOCALE)
+            .map(entry => [entry.locale, entry.run.result.pending])),
         ...(agentState?.report && agentState.report.status !== 'off' ? {agent: agentState.report} : {}),
         ...(agentState?.decisionStore ? {agentDecisionStore: agentState.decisionStore} : {}),
         parity,

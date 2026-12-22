@@ -14,7 +14,12 @@ const path = require('node:path')
 
 const FULL_SHA = /^[a-f0-9]{40}$/
 const SHA256 = /^[a-f0-9]{64}$/
-const LOCALES = new Set(['en', 'zh-CN'])
+// ja-JP joins at PR-11: the manifest only records the locale that generated
+// it, and the ja overlay file is already a derivation input through the
+// `i18n/<locale>.json` input rule below. Provenance sidecars stay out of the
+// hash set exactly like the zh-CN one (the overlay hash already registers
+// translation drift).
+const LOCALES = new Set(['en', 'zh-CN', 'ja-JP'])
 
 function sha256(bytes) {
   return crypto.createHash('sha256').update(bytes).digest('hex')

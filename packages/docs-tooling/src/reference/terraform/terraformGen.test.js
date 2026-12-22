@@ -6,7 +6,7 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
-const {formatAttributeType, generateReference, renderAttributeRows, renderPage, renderSidebar, titleFor} = require('./terraformGen')
+const {formatAttributeType, generateReference, renderAttributeRows, renderPage, renderSidebar, titleFor, MARKER_LABELS, SECTION_LABELS, TYPE_LABELS} = require('./terraformGen')
 const {loadCategories, loadPages} = require('./terraformFragments')
 
 const META_DIR = path.join(__dirname, 'meta')
@@ -187,6 +187,139 @@ test('zh-CN generation without an overlay fails closed', () => {
     }),
     /TERRAFORM_TRANSLATION_MISSING: zh-CN/,
   )
+})
+
+test('ja-JP static labels are natural-language only and keep code/schema invariants', () => {
+  // H13/H16: only the generator's section/type/marker dictionaries localize;
+  // resource names, attribute paths, code blocks and required flags' invariants
+  // stay untouched. `Schema` keeps its zh-CN precedent of staying unlocalized.
+  assert.deepEqual(SECTION_LABELS['ja-JP'], {
+    example: '使用例',
+    schema: 'Schema',
+    import: 'インポート',
+    importIntro: '次の構文を使用してインポートできます：',
+    provider: 'Provider',
+    resource: 'リソース',
+    dataSource: 'データソース',
+  })
+  assert.deepEqual(MARKER_LABELS['ja-JP'], {required: '必須', readOnly: '読み取り専用'})
+  assert.equal(TYPE_LABELS['ja-JP'].string, '文字列')
+  assert.equal(TYPE_LABELS['ja-JP'].list, 'リスト')
+  assert.equal(formatAttributeType({type: 'list', elementType: 'string'}, 'ja-JP'), 'リスト of 文字列')
+  // English and zh-CN dictionaries keep their committed bytes.
+  assert.equal(SECTION_LABELS.en.example, 'Example Usage')
+  assert.equal(SECTION_LABELS['zh-CN'].example, '示例')
+  assert.equal(MARKER_LABELS['zh-CN'].required, '必填')
+})
+
+test('renders a ja-JP page with localized labels while names and code stay invariant', () => {
+  const page = loadPages(META_DIR).byName.get('resource:zillizcloud_cluster')
+  const attributes = []
+  const collect = list => {
+    for (const attribute of list) {
+      if (attribute.description) attributes.push([attribute.description, '訳文'])
+      if (attribute.attributes) collect(attribute.attributes)
+      if (attribute.blocks) collect(attribute.blocks)
+    }
+  }
+  collect([...(page.attributes ?? []), ...(page.blocks ?? [])])
+  const translations = {
+    locale: 'ja-JP',
+    identityDescriptions: true,
+    summaries: {[page.slug]: 'クラスタリソース。'},
+    descriptions: {},
+  }
+  // Identity-keyed descriptions: bind every referenced identity to a ja value.
+  const {descriptionIdentityKey, walkAttributes} = require('./terraformFragments')
+  walkAttributes([...(page.attributes ?? []), ...(page.blocks ?? [])], (attribute, attributePath) => {
+    if (attribute.description) {
+      translations.descriptions[descriptionIdentityKey(page.slug, attributePath)] = '訳文'
+    }
+  })
+  const text = renderPage(page, 'ja-JP', translations)
+  assert.match(text, /^---\ntitle: "zillizcloud_cluster（リソース） \| Cloud"/)
+  assert.match(text, /# zillizcloud_cluster（リソース）\n\nクラスタリソース。/)
+  assert.match(text, /## 使用例\\\{#example-usage\}/)
+  assert.match(text, /\*\*必須\*\*/)
+  assert.match(text, /訳文/)
+  // Resource name and example HCL stay verbatim.
+  assert.match(text, /zillizcloud_cluster/)
+  assert.match(text, /```terraform/)
+})
+
+test('ja-JP sidebar renders ja category labels from categories.json', () => {
+  const {pages} = loadPages(META_DIR)
+  const categories = loadCategories()
+  const sidebar = renderSidebar(categories, pages, 'ja-JP')
+  assert.match(sidebar, /"リソース"/)
+  assert.match(sidebar, /"データソース"/)
+})
+
+test('ja-JP generation without an overlay fails closed with the missing locale', () => {
+  const stripped = path.join(os.tmpdir(), `terraform-gen-ja-stripped-${process.pid}-${Date.now()}`)
+  fs.cpSync(META_DIR, stripped, {recursive: true})
+  fs.rmSync(path.join(stripped, 'i18n', 'ja-JP.json'), {force: true})
+  const root = tempRoot()
+  assert.throws(
+    () => generateReference({
+      fragmentRoot: stripped,
+      outputRoot: root,
+      locales: ['en', 'ja-JP'],
+      sidebarLocales: [],
+      toolingSha: TOOLING_SHA,
+      generatedAt: GENERATED_AT,
+      writeManifests: false,
+    }),
+    /TERRAFORM_TRANSLATION_MISSING: ja-JP/,
+  )
+})
+
+test('ja-JP generation writes the Docusaurus i18n tree and a ja derivation manifest', () => {
+  const ja = {
+    locale: 'ja-JP',
+    identityDescriptions: true,
+    summaries: {},
+    descriptions: {},
+  }
+  const {pages: allPages} = loadPages(META_DIR)
+  const {descriptionIdentityKey, walkAttributes} = require('./terraformFragments')
+  for (const page of allPages) {
+    ja.summaries[page.slug] = '要約。'
+    walkAttributes([...(page.attributes ?? []), ...(page.blocks ?? [])], (attribute, attributePath) => {
+      if (attribute.description) {
+        ja.descriptions[descriptionIdentityKey(page.slug, attributePath)] = '訳文'
+      }
+    })
+  }
+  const source = path.join(os.tmpdir(), `terraform-gen-ja-meta-${process.pid}-${Date.now()}`)
+  fs.cpSync(META_DIR, source, {recursive: true})
+  fs.writeFileSync(path.join(source, 'i18n', 'ja-JP.json'), `${JSON.stringify(ja, null, 2)}\n`)
+  const root = tempRoot()
+  const result = generateReference({
+    fragmentRoot: source,
+    outputRoot: root,
+    locales: ['en', 'ja-JP'],
+    sidebarLocales: ['en'],
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+    writeManifests: true,
+  })
+  const jaPages = result.files.filter(file => file.includes('docusaurus-plugin-content-docs-reference'))
+  assert.equal(jaPages.length, allPages.length, 'one ja page per fragment under the i18n tree')
+  assert.ok(jaPages.every(file => file.includes('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform')))
+  assert.ok(fs.existsSync(path.join(root, 'generated/ja-JP/manifests/terraform-derivation.json')))
+  // No content/ja-JP tree is ever produced.
+  assert.equal(result.files.some(file => file.includes('content/ja-JP')), false)
+  // The en+zh committed default keeps its exact locale set.
+  const committed = generateReference({
+    outputRoot: tempRoot(),
+    locales: ['en', 'zh-CN'],
+    sidebarLocales: ['en', 'zh-CN'],
+    toolingSha: TOOLING_SHA,
+    generatedAt: GENERATED_AT,
+    writeManifests: false,
+  })
+  assert.equal(committed.files.some(file => file.includes('ja-JP')), false)
 })
 
 test('formats primitive, nested and block types without extra markers', () => {
