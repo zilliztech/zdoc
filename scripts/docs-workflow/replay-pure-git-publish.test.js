@@ -21,6 +21,8 @@ const {
   stripLarkCredentials,
 } = require('./pure-git-guides-publish')
 const cloudSources = require('./guides-cloud-sources')
+const { createFirstRenderReplay } = require('./guides-shared-sources-replay')
+const { validateRegenerationEvidence } = require('./guides-shared-regeneration')
 const { hashSnapshot } = require('../../packages/docs-tooling/src/lark/sourceCompleteness')
 const { resolvePublishedSourceUnit } = require('./build-manual-translation-handoff')
 
@@ -109,7 +111,7 @@ function copyRealConfigAssets(targetRoot) {
   }
 }
 
-function createIsolatedPureGitFixture(t, { sharedImage = false } = {}) {
+function createIsolatedPureGitFixture(t, { sharedImage = false, historicalAlias = false } = {}) {
   const root = makeTempDir(t, 'replay-pure-git-publish-')
   const remoteGit = path.join(root, 'remote.git')
   const masterRoot = path.join(root, 'master')
@@ -403,6 +405,15 @@ function createIsolatedPureGitFixture(t, { sharedImage = false } = {}) {
       ],
     }, null, 2)}\n`,
   )
+  if (historicalAlias) {
+    const { tocRecordId } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts'))
+    const snapshot = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+    const legacy = { record_id: tocRecordId('en', 'shared-intro'), slug: 'shared-intro',
+      doc_token: 'legacy-doc', node_token: 'legacy-node' }
+    writeRel(devRoot, snapshot, JSON.stringify({
+      schema_version: 3, manual: 'guides', build_env: 'uat', records: [legacy],
+    }) + '\n')
+  }
   const initialDevSha = commitAll(devRoot, 'seed dev baseline fixture')
   git(devRoot, 'push', 'replay', 'dev')
 
@@ -550,7 +561,8 @@ test('[WP4b-1] Production requires synced master, a trustworthy dev watermark an
 test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-run performs no writes and replay is idempotent', { timeout }, async t => {
   const fx = createIsolatedPureGitFixture(t)
   const baseline = syncFixtureMaster(fx)
-  const options = { ...productionOptions(fx), expectedDevSha: baseline }
+  const events = []
+  const options = { ...productionOptions(fx), expectedDevSha: baseline, onTiming: e => events.push(e) }
   let preparations = 0
   options.prepareMilvusRepo = () => {
     preparations++
@@ -566,6 +578,18 @@ test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-ru
   assert.equal(dry.commitShas.length, 2)
   assert.equal(dry.resultSha, dry.zhCommitSha)
   assert.equal(dry.sites.en.sharedImages.mode, 'skip')
+  assert.deepEqual(events.map(e => e.stage).filter(s => /^en[.]/.test(s)),
+    ['en.prepare', 'en.shared-plan', 'en.shared-generate', 'en.cloud-generate', 'en.assembly'])
+  assert.ok(events.every(e => e.attempt === 1 && e.outcome === 'completed' &&
+    Number.isInteger(e.elapsedMs) && e.elapsedMs >= 0))
+  assert.equal(events.some(e => e.stage === 'push'), false)
+  for (const site of ['en', 'zh-CN']) {
+    const stages = events.filter(e => e.stage.startsWith(`validation.${site}.`)).map(e => e.stage)
+    assert.equal(stages[0], `validation.${site}.setup`)
+  }
+  assert.equal(events.filter(e => e.stage.startsWith('validation.en.check-')).length, 4)
+  assert.equal(events.filter(e => e.stage.startsWith('validation.zh-CN.check-')).length, 4)
+  assert.doesNotMatch(JSON.stringify(events), /FIXTURE_ROOT|GH_TOKEN|never-sent|test -z/)
   for (const site of ['en', 'zh-CN']) {
     assert.equal(fs.readFileSync(path.join(fx.root, 'validated-' + site), 'utf8').trim(), dry.resultSha)
   }
@@ -632,9 +656,16 @@ test('[WP4b-4] Production stops on drift before writing, never retries a rejecte
   const rejected = await publishPureGitGuides(options)
   assert.equal(rejected.failure.code, 'TARGET_DRIFT_EXHAUSTED')
   assert.equal(pushes, 1)
-  options.dependencies.probeRemoteCandidate = () => { throw new Error('unreachable') }
+  const events = []
+  options.onTiming = event => {
+    events.push(event)
+    if (event.stage === 'push') throw new Error('observer failed')
+    return Promise.reject(new Error('observer rejected'))
+  }
+  options.dependencies.probeRemoteCandidate = async () => { throw new Error('unreachable') }
   const unknown = await publishPureGitGuides(options)
   assert.equal(unknown.failure.code, 'REMOTE_STATE_UNKNOWN')
+  assert.deepEqual(events.filter(e => e.outcome === 'failed').map(e => e.stage), ['push', 'push_probe'])
   assert.equal(unknown.remoteState, 'unknown')
   assert.equal(unknown.resultSha, null)
   assert.equal(unknown.commitShas.length, 2)
@@ -642,7 +673,7 @@ test('[WP4b-4] Production stops on drift before writing, never retries a rejecte
   assert.equal(pushes, 2)
 })
 
-async function bootstrapBaseline(fx, runId = '100') {
+async function bootstrapBaseline(fx, runId = '100', dependencies = offlineDeps()) {
   // Round 1: initial activation of shared-intro, cloud pages, and localized pages.
   const first = await publishPureGitGuides({
     repositoryRoot: fx.masterRoot,
@@ -654,7 +685,7 @@ async function bootstrapBaseline(fx, runId = '100') {
     runId,
     forceBootstrap: true,
     environment: cleanLarkEnv(),
-    dependencies: offlineDeps(),
+    dependencies,
   })
   assert.equal(first.status, 'published', `Bootstrap activation failed: ${JSON.stringify(first.failure)}`)
   assert.equal(first.commitShas.length, 2)
@@ -673,7 +704,7 @@ async function bootstrapBaseline(fx, runId = '100') {
     runId: String(Number(runId) + 1),
     forceBootstrap: true,
     environment: cleanLarkEnv(),
-    dependencies: offlineDeps(),
+    dependencies,
   })
   assert.equal(converged.status, 'published', `Bootstrap convergence failed: ${JSON.stringify(converged.failure)}`)
   const devTip = syncDevCheckout(fx)
@@ -1230,7 +1261,9 @@ test('[WP4a-4] Routing separation skips tooling-only (Nginx 301 & SDK shared-doc
     { 'generated/en/sidebars/guides.sidebar.js': 'module.exports = []\n' },
     'bad: touch dev-owned sidebar on master',
   )
+  const planningEvents = []
   const forbiddenRes = await publishPureGitGuides({
+    onTiming: event => planningEvents.push(event),
     repositoryRoot: fx.masterRoot,
     remote: 'replay',
     targetBranch: 'dev',
@@ -1241,6 +1274,8 @@ test('[WP4a-4] Routing separation skips tooling-only (Nginx 301 & SDK shared-doc
     environment: cleanLarkEnv(),
     dependencies: offlineDeps(),
   })
+  assert.equal(planningEvents.at(-1).stage, 'plan')
+  assert.equal(planningEvents.at(-1).outcome, 'failed')
   assert.equal(forbiddenRes.status, 'publish_failed')
   assert.equal(forbiddenRes.failure.code, 'FORBIDDEN_DEV_OWNED_PATH')
   assert.equal(syncDevCheckout(fx), devAfterZero)
@@ -2095,47 +2130,484 @@ test('[WP4a-11] Activate a minimal translation and revert a Chinese original to 
   assert.equal(fs.existsSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/get-started/cloud-guide.md')), false)
 })
 
-test('Guides feature release replays a manifest-only promotion without exposing another preview', { timeout }, async t => {
+function featureReplayOptions(fx, masterSha, runId) {
+  return {
+    repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev',
+    masterSha, milvusRepo: fx.upstream.workDir, runnerTemp: fx.runnerTemp,
+    runId, environment: cleanLarkEnv(), dependencies: offlineDeps(),
+  }
+}
+
+async function checkFeatureRoutes(fx, promoted) {
+  const plugin = require('../../apps/docs/plugins/release-channel-routes')
+  const folder = path.join(fx.devRoot, 'content/en/guides')
+  const outDir = fs.mkdtempSync(path.join(fx.runnerTemp, 'routes-'))
+  const routesPaths = []
+  for (const id of ['second-cloud', 'new-cloud']) {
+    const file = path.join(folder, 'tutorials/get-started', id + '.md')
+    if (id === 'second-cloud' && promoted) {
+      assert.equal(fs.existsSync(file), false, 'retired route must leave the generated site')
+      continue
+    }
+    const slug = fs.readFileSync(file, 'utf8').match(/^slug:\s*(\S+)/m)?.[1]
+    assert.equal(slug, '/' + id)
+    routesPaths.push('/docs' + slug)
+  }
+  await plugin({}, { sources: [{ id: 'guides', folder, route: 'docs' }] })
+    .postBuild({ outDir, routesPaths, baseUrl: '/' })
+  const read = name => fs.readFileSync(path.join(outDir, name), 'utf8').trim()
+  assert.equal(read('release-channel-routes.txt'), promoted ? '' : '/docs/new-cloud')
+  assert.equal(read('release-channel-retired-routes.txt'), promoted ? '' : '/docs/second-cloud')
+}
+
+test('Guides feature release promotes and withdraws A across pages and routes while B stays pending', { timeout }, async t => {
   const { fx } = await cloneConvergedFixture(t)
   const { projectCurrentNext } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/core/project-channel.ts'))
+  const { collectHeadings, withoutFrontMatter } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/shared-docs/core/links/anchors.ts'))
+  const { releaseReport } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/features/report.ts'))
   const declaration = 'releases/features/account.yaml'
-  const pending = 'id: account\nstage: next\nsummary: Accounts\n'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
   const publish = async (files, runId) => {
     const masterSha = commitMasterChange(fx, files, 'docs: update feature state')
-    const result = await publishPureGitGuides({
-      repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev',
-      masterSha, milvusRepo: fx.upstream.workDir, runnerTemp: fx.runnerTemp,
-      runId, environment: cleanLarkEnv(), dependencies: offlineDeps(),
-    })
+    const result = await publishPureGitGuides(featureReplayOptions(fx, masterSha, runId))
     assert.equal(result.status, 'published', JSON.stringify(result.failure))
-    syncDevCheckout(fx)
+    assert.equal(syncDevCheckout(fx), result.resultSha)
+    t.diagnostic(JSON.stringify({ runId, masterSha, resultSha: result.resultSha }))
     return result
   }
-  const check = promoted => {
-    const readPage = page => fs.readFileSync(path.join(fx.devRoot, 'content/en/guides/tutorials/get-started', page + '.md'), 'utf8')
-    const content = readPage('cloud-guide')
-    assert.doesNotMatch(content, /<Feature/)
-    const { currentMarkdown, nextMarkdown } = projectCurrentNext(content)
-    assert.match(currentMarkdown, /Public correction/)
-    assert.equal(currentMarkdown.includes('Account instructions'), promoted)
-    assert.doesNotMatch(currentMarkdown, /Backup preview/)
-    assert.match(nextMarkdown, /Account instructions/)
-    assert.match(nextMarkdown, /Backup preview/)
-    assert.equal(/^channel:\s*['"]?next/m.test(readPage('second-cloud')), !promoted)
+  const read = file => fs.readFileSync(path.join(fx.devRoot, file), 'utf8')
+  const shared = read('content/en/guides/tutorials/get-started/shared-intro.mdx')
+  // A promoted first paragraph can also populate the SEO description.
+  // Count occurrences in the page body and check metadata separately.
+  const check = async promoted => {
+    const views = []
+    for (const manual of ['guides', 'byoc']) {
+      const saas = manual === 'guides'
+      const content = read('content/en/' + manual + '/tutorials/get-started/cloud-guide.md')
+      assert.doesNotMatch(content, /<Feature/)
+      const { currentMarkdown, nextMarkdown } = projectCurrentNext(content)
+      for (const [markdown, preview] of [[currentMarkdown, false], [nextMarkdown, true]]) {
+        assert.match(markdown, /Public correction/)
+        const count = text => markdown.split(text).length - 1
+        assert.equal(count('Account instructions'), Number(promoted || preview))
+        assert.equal(count('Old instructions'), Number(!promoted && !preview))
+        assert.equal(count('Backup preview'), Number(preview))
+        assert.equal(count('SaaS note'), Number(saas && (promoted || preview)))
+        assert.deepEqual(collectHeadings(markdown).filter(h => h.level === 2).map(h => h.cloud), ['account-settings'])
+        views.push(markdown)
+      }
+      const sidebarFile = path.join(fx.devRoot, 'generated/en/sidebars', (saas ? 'guides' : 'guides-byoc') + '.sidebar.js')
+      delete require.cache[require.resolve(sidebarFile)]
+      const items = require(sidebarFile)[0].items
+      const find = id => items.find(item => item.id === 'tutorials/get-started/' + id)
+      assert.equal(find('cloud-guide')?.label, 'Cloud Guide')
+      assert.equal(Boolean(find('new-cloud')), saas)
+      assert.equal(Boolean(find('second-cloud')), saas && !promoted)
+      if (!saas) {
+        for (const page of ['new-cloud', 'second-cloud']) {
+          assert.equal(fs.existsSync(path.join(fx.devRoot, 'content/en/byoc/tutorials/get-started', page + '.md')), false)
+        }
+      } else {
+        assert.equal(find('new-cloud').customProps?.channel, promoted ? undefined : 'next')
+        if (!promoted) assert.equal(find('second-cloud').customProps.channel, 'retire-in-next')
+      }
+    }
+    const releaseNotes = read('content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md')
+    if (!promoted) assert.doesNotMatch(releaseNotes, /^description:.*Account launch/m)
+    const notes = projectCurrentNext(withoutFrontMatter(releaseNotes))
+    assert.equal(notes.currentMarkdown.split('Account launch').length - 1, Number(promoted))
+    assert.equal(notes.nextMarkdown.split('Account launch').length - 1, 1)
+    views.push(notes.currentMarkdown, notes.nextMarkdown)
+    assert.equal(read('content/en/guides/tutorials/get-started/shared-intro.mdx'), shared)
+    const legacy = projectCurrentNext(read('content/en/guides/tutorials/get-started/legacy-cloud.md'))
+    assert.doesNotMatch(legacy.currentMarkdown, /Legacy preview/)
+    assert.match(legacy.nextMarkdown, /Legacy preview/)
+    await checkFeatureRoutes(fx, promoted)
+    return views
   }
+
   await publish({
     [declaration]: pending,
-    'releases/features/backup.yaml': 'id: backup\nstage: next\nsummary: Backups\n',
+    'releases/features/backup.yaml': 'id: backup\nstage: next\nsummary: Backups\nsites: [en]\n',
     'cloud-docs/guides/pages/cloud-guide/source.md': [
-      '# Cloud Guide', 'Public correction.',
-      '<Feature id="account">Account instructions.</Feature>',
+      '# Cloud Guide', 'Public correction.', '## Account settings',
+      '<Feature id="account"><Current>Old instructions.</Current><Next>Account instructions.</Next></Feature>',
+      '<Feature id="account">\n\n<include target="saas">\n\nSaaS note.\n\n</include>\n\n</Feature>',
       '<Feature id="backup">Backup preview.</Feature>',
     ].join('\n\n'),
-    'toc/en/guides/get-started.yaml': 'pages: [shared-intro, cloud-guide, {page: second-cloud, feature: account}]\n',
+    'cloud-docs/guides/pages/release-notes-2604/source.md': '# April 2026\n\n<Feature id="account">Account launch.</Feature>\n',
+    'cloud-docs/guides/pages/legacy-cloud/page.yaml': 'schema_version: 1\npublish: [{manual: guides, path: tutorials/get-started/legacy-cloud}]\n',
+    'cloud-docs/guides/pages/legacy-cloud/source.md': '# Legacy Guide\n\nStable.\n\n<NextChannel action="include">Legacy preview.</NextChannel>\n',
+    'cloud-docs/guides/pages/new-cloud/page.yaml': 'schema_version: 1\npublish: [{manual: guides, path: tutorials/get-started/new-cloud}]\n',
+    'cloud-docs/guides/pages/new-cloud/source.md': '# New Cloud Guide\n\nNew instructions.\n',
+    'toc/en/guides/get-started.yaml': 'pages: [shared-intro, cloud-guide, {page: second-cloud, retired_by: account}, {page: new-cloud, feature: account}, legacy-cloud]\n',
   }, '4801')
-  check(false)
+  const before = await check(false)
+  const report = releaseReport(fx.masterRoot, 'account')
+  assert.deepEqual(report.changedCurrentBodies, ['cloud-guide', 'release-notes-2604'].map(id => 'cloud-docs/guides/pages/' + id + '/source.md'))
+  assert.deepEqual(report.features.find(f => f.id === 'account').navigation.map(n => [n.page, n.binding]),
+    [['second-cloud', 'retired_by'], ['new-cloud', 'feature']])
   const promoted = await publish({ [declaration]: pending.replace('stage: next', 'stage: current') }, '4802')
   assert.equal(promoted.plan.en.tocChanged, true)
   assert.equal(promoted.plan.zh.tocChanged, true)
-  check(true)
+  await check(true)
+  await publish({ [declaration]: pending }, '4803')
+  assert.deepEqual(await check(false), before)
+})
+
+test('Guides feature impact compares a body-only stage edit against the full publication', { timeout }, async t => {
+  const { fx } = await cloneConvergedFixture(t)
+  const { featureImpact } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/features/impact.ts'))
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
+  const source = 'cloud-docs/guides/pages/cloud-guide/source.md'
+  const base = commitMasterChange(fx, {
+    [declaration]: pending,
+    [source]: '# Cloud Guide\n\nStable.\n\n<Feature id="account">Accounts.</Feature>\n',
+  }, 'docs: preview accounts')
+  const initial = await publishPureGitGuides(featureReplayOptions(fx, base, '4901'))
+  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
+  const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: current') }, 'docs: release accounts')
+  const impact = featureImpact(fx.masterRoot, base, head)
+  assert.equal(impact.experiment, 'english-body-only')
+  assert.deepEqual(impact.bodies, [source])
+
+  // Fork the local bare remote before either run. Only the offline replay
+  // accepts a changedPaths override. Production always uses the actual diff.
+  const shadow = path.join(fx.root, 'comparison.git')
+  git(fx.root, 'clone', '--bare', fx.remoteGit, shadow)
+  git(fx.masterRoot, 'remote', 'add', 'comparison', shadow)
+  async function run(remote, changedPaths) {
+    const start = performance.now()
+    const result = await publishPureGitGuides({
+      ...featureReplayOptions(fx, head, '4902'), remote, changedPaths,
+    })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    assert.equal(result.baseMasterSha, base)
+    const state = JSON.parse(git(fx.masterRoot, 'show', result.resultSha + ':' + PUBLISH_STATE_PATH))
+    assert.equal(state.last_published_master_sha, head)
+    assert.equal(state.dev_baseline_sha, initial.resultSha)
+    t.diagnostic(JSON.stringify({ remote, elapsedMs: Math.round(performance.now() - start), sites: state.sites }))
+    return result
+  }
+  const full = await run('replay')
+  const candidate = await run('comparison', impact.bodies)
+  assert.equal(full.plan.en.rebuildAll, true)
+  assert.equal(full.plan.zh.rebuildAll, true)
+  assert.equal(candidate.plan.en.rebuildAll, false)
+  assert.equal(candidate.sites.en.sharedSkipped, true)
+  assert.equal(candidate.sites['zh-CN'], null)
+  const diff = git(fx.masterRoot, 'diff', '--name-only', full.resultSha, candidate.resultSha)
+  // The same global catalog digest still invalidates all three Cloud pages.
+  assert.deepEqual(candidate.sites.en.cloudOutcomes, full.sites.en.cloudOutcomes)
+  assert.deepEqual(full.sites.en.cloudOutcomes, { success: 3 })
+  const metadata = 'packages/docs-tooling/src/lark/meta'
+  const zhSnapshot = metadata + '/snapshots/guides-zh-CN-uat-last-success.json'
+  const sharedReceipt = 'generated/en/manifests/shared-pages/guides/shared-intro.json'
+  const readAt = (sha, file) => JSON.parse(git(fx.masterRoot, 'show', sha + ':' + file))
+  const fingerprint = sha => readAt(sha, zhSnapshot).toc_tree_sha256
+  assert.equal(fingerprint(initial.resultSha), impact.tocFingerprints.base['zh-CN'])
+  assert.equal(fingerprint(full.resultSha), impact.tocFingerprints.head['zh-CN'])
+  assert.equal(fingerprint(candidate.resultSha), fingerprint(initial.resultSha))
+  assert.notEqual(fingerprint(full.resultSha), fingerprint(candidate.resultSha))
+  assert.equal(readAt(full.resultSha, sharedReceipt).inputs.zdoc.commit, head)
+  assert.equal(readAt(candidate.resultSha, sharedReceipt).inputs.zdoc.commit, base)
+  // Require byte parity everywhere else, including bodies, sidebars, Cloud
+  // receipts, translation caches and localization inventory. Keep the observed
+  // evidence mismatch visible as a blocker, never a production allowlist.
+  const differences = diff.split('\n')
+  t.diagnostic(JSON.stringify({ decision: 'retain-full', differences }))
+  assert.deepEqual(differences, [
+    'generated/en/manifests/shared-pages/guides/_publication.json',
+    sharedReceipt,
+    PUBLISH_STATE_PATH,
+    ...['_publication', 'quick-start', 'release-notes-2604', 'terraform-provider']
+      .map(id => 'generated/zh-CN/manifests/localized-pages/guides/' + id + '.json'),
+    metadata + '/reports/guides-en-incremental-fetch-plan.json',
+    metadata + '/snapshots/guides-uat-last-success.json',
+    zhSnapshot,
+  ])
+})
+
+// Linux runners expose accumulated CPU time for reaped children, including
+// Git, in clock ticks. A missing counter must not be reported as zero.
+function replayMeter() {
+  let ticks
+  if (process.platform === 'linux') {
+    const result = spawnSync('getconf', ['CLK_TCK'], { encoding: 'utf8' })
+    if (result.status === 0) ticks = Number(result.stdout)
+  }
+  function childrenMs() {
+    if (!Number.isSafeInteger(ticks) || ticks < 1) return null
+    try {
+      const stat = fs.readFileSync('/proc/self/stat', 'utf8')
+      // Field 3 follows the final parenthesis. cutime and cstime are 16 and 17.
+      const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
+      const value = Number(fields[13]) + Number(fields[14])
+      return Number.isSafeInteger(value) ? value * 1000 / ticks : null
+    } catch {
+      return null
+    }
+  }
+  return () => {
+    const children = childrenMs()
+    const cpu = process.cpuUsage()
+    const start = performance.now()
+    return () => {
+      const ms = Math.round(performance.now() - start)
+      const used = process.cpuUsage(cpu)
+      const end = childrenMs()
+      return { ms, nodeCpuMs: Math.round((used.user + used.system) / 1000),
+        childCpuMs: children === null || end === null ? null : Math.round(end - children) }
+    }
+  }
+}
+
+function checkSharedCandidate(fx, sha, head, dev) {
+  const root = 'generated/en/manifests/shared-pages/guides/'
+  const read = file => execFileSync('git', ['show', sha + ':' + file], { cwd: fx.masterRoot })
+  const authority = JSON.parse(read(root + '_publication.json'))
+  const receipt = JSON.parse(read(root + 'shared-intro.json'))
+  assert.equal(authority.dev_commit, dev)
+  assert.equal(receipt.inputs.zdoc.commit, head)
+  assert.equal(receipt.inputs.tools.zdoc, head)
+  assert.deepEqual(authority.active, JSON.parse(read(root + 'active.json')))
+  assert.deepEqual(authority.active, JSON.parse(git(fx.masterRoot, 'show', dev + ':' + root + 'active.json')))
+  assert.ok(authority.alias_evidence)
+  const record = authority.active.pages.find(entry => entry.page === receipt.page).record
+  assert.deepEqual(receipt.outputs.map(row => row.manual).sort(), ['guides', 'guides-byoc'])
+  validateRegenerationEvidence(authority.regeneration[record], receipt,
+    receipt.outputs.map(row => ({ ...row, bytes: read(row.path) })))
+  return receipt
+}
+
+test('Guides feature replay rejects production and non-isolated push targets before a write', async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const dependencies = offlineDeps({ sharedDependencies: { replayFirstRender: createFirstRenderReplay([]) } })
+  const options = { ...featureReplayOptions(fx, fx.initialMasterSha, '4949'), dependencies }
+  const error = /isolated local bare remote/
+  await assert.rejects(publishPureGitGuides({ ...options, production: true }), error)
+  git(fx.masterRoot, 'remote', 'add', 'origin', fx.remoteGit)
+  await assert.rejects(publishPureGitGuides({ ...options, remote: 'origin' }), error)
+  git(fx.masterRoot, 'remote', 'set-url', '--push', 'replay', fx.devRoot)
+  await assert.rejects(publishPureGitGuides(options), error)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), fx.initialDevSha)
+})
+
+function forkReplayRemote(fx, remote) {
+  const fork = path.join(fx.root, remote + '.git')
+  git(fx.root, 'clone', '--bare', fx.remoteGit, fork)
+  git(fx.masterRoot, 'remote', 'add', remote, fork)
+}
+
+test('Guides feature replay retains accepted image bytes on a full-render miss', { timeout: 2 * timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t, { sharedImage: true, historicalAlias: true })
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
+  const image = Buffer.from([137, 80, 78, 71, 1, 2, 3])
+  const sharedDependencies = { readAcceptedImage: async () => image }
+  const initialMasterSha = commitMasterChange(fx, {
+    [declaration]: pending,
+    'cloud-docs/guides/pages/cloud-guide/source.md': '# Cloud Guide\n\n<Feature id="account">Accounts.</Feature>\n',
+  }, 'docs: preview while retaining a shared image')
+  const { devTip } = await bootstrapBaseline({ ...fx, initialMasterSha }, '4930', offlineDeps({ sharedDependencies }))
+  const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: current') }, 'docs: current')
+  forkReplayRemote(fx, 'image-control')
+  const audit = []
+  const run = async (remote, replayFirstRender) => {
+    const result = await publishPureGitGuides({ ...featureReplayOptions(fx, head, '4932'), remote,
+      dependencies: offlineDeps({ sharedDependencies: { ...sharedDependencies, replayFirstRender } }) })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    return result.resultSha
+  }
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
+  const full = await run('image-control')
+  const shadow = await run('replay', createFirstRenderReplay(audit))
+  assert.deepEqual(audit, [{ page: 'shared-intro', reason: 'images' }])
+  assert.equal(git(fx.masterRoot, 'diff', '--name-only', full, shadow), '')
+  const receipt = checkSharedCandidate(fx, shadow, head, devTip)
+  const shared = 'generated/en/manifests/shared-pages/guides/'
+  const active = JSON.parse(git(fx.masterRoot, 'show', shadow + ':' + shared + 'active.json'))
+  assert.deepEqual(active.pages[0].feishu_aliases, ['legacy-doc', 'legacy-node'])
+  assert.deepEqual(receipt.inputs.images.map(row => row.sha256),
+    [require('node:crypto').createHash('sha256').update(image).digest('hex')])
+})
+
+test('Guides feature page cache preserves both sites on promotion and withdrawal', { timeout: 2 * timeout }, async t => {
+  const { fx, devTip } = await cloneConvergedFixture(t)
+  const { createHash, generateKeyPairSync, sign } = require('node:crypto')
+  const { retainArtifact, readArtifact } = require('./replay-pure-git-publish-artifact')
+  const { publicKey, privateKey } = generateKeyPairSync('ed25519')
+  const { createFeatureRun } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/cloud-docs/adapters/handoff/feature-artifact.ts'),
+  )
+  const producer = (master, dev, run) => ({
+    repository: 'zilliztech/zdoc', workflow: '.github/workflows/sync-master-tooling-to-dev.yml',
+    ref: 'refs/heads/master', master, dev, run, attempt: 1,
+  })
+  function retain(cache, expected, published, previous) {
+    const read = file => execFileSync('git', ['show', published + ':' + file], { cwd: fx.masterRoot })
+    const authority = JSON.parse(read('generated/en/manifests/cloud-pages/guides/_publication.json'))
+    assert.equal(authority.master_commit, expected.master)
+    assert.equal(authority.dev_baseline_commit, expected.dev)
+    const receipts = new Map(authority.pages.map(row =>
+      [row.page, createHash('sha256').update(read(row.record)).digest('hex')]))
+    const compiled = new Map(cache.audit.map(row =>
+      [row.page, row.reason === 'hit' ? previous.compiled.get(row.page) : receipts.get(row.page)]))
+    const bytes = cache.finish(receipts, published)
+    const dir = retainArtifact(fx.root, bytes, sign(null, bytes, privateKey))
+    return { publicKey, expected, published, receipts, compiled, conclusion: 'success', read: limit => readArtifact(dir, limit) }
+  }
+  const declaration = 'releases/features/account.yaml'
+  const pending = 'id: account\nstage: next\nsummary: Accounts\nsites: [en]\n'
+  let base = commitMasterChange(fx, {
+    [declaration]: pending,
+    'cloud-docs/guides/pages/cloud-guide/source.md': '# Cloud Guide\n\nStable.\n\n<Feature id="account">Accounts.</Feature>\n',
+  }, 'docs: preview accounts')
+  const seed = producer(base, devTip, '4950')
+  const cold = createFeatureRun({ repositoryRoot: fx.masterRoot, producer: seed })
+  const initial = await publishPureGitGuides({
+    ...featureReplayOptions(fx, base, seed.run), dependencies: offlineDeps({ buildCloudPageFn: cold.buildPageFn }),
+  })
+  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
+  let dev = initial.resultSha
+  let prior = retain(cold, seed, dev)
+  const startMeter = replayMeter()
+  for (const [stage, runId] of [['current', '4951'], ['next', '4952']]) {
+    const head = commitMasterChange(fx, { [declaration]: pending.replace('stage: next', 'stage: ' + stage) }, 'docs: ' + stage)
+    const remote = 'cache-' + stage
+    forkReplayRemote(fx, remote)
+    if (stage === 'current') {
+      forkReplayRemote(fx, 'invalid-cache')
+      forkReplayRemote(fx, 'invalid-render')
+    }
+    const endRestore = startMeter()
+    const current = producer(head, dev, runId)
+    const cache = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current, prior })
+    assert.equal(cache.status, 'verified')
+    const restore = endRestore()
+    // The TOC snapshot includes wall time in the authenticated Shared and
+    // localized digests. Pin Date in the test only. Keep performance.now real.
+    t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-21T00:00:00.000Z') })
+    async function run(options) {
+      const events = []
+      const checks = [
+        'node "$REPLAY_TOOLING/scripts/validate-generated-sidebars.js" --site "$ZDOC_SITE"',
+        `node --input-type=module -e '
+          import assert from "node:assert/strict"
+          import { readFileSync } from "node:fs"
+          import { pathToFileURL } from "node:url"
+          const module = pathToFileURL(process.env.REPLAY_TOOLING + "/scripts/build/write-provenance.mjs")
+          const { localizationInputInventoryFile, localizationInputInventoryPaths } = await import(module)
+          const inventory = JSON.parse(readFileSync(localizationInputInventoryFile))
+          assert.deepEqual(inventory, { schemaVersion: 1, paths: localizationInputInventoryPaths(process.cwd()) })
+        '`,
+      ]
+      const endPublish = startMeter()
+      const result = await publishPureGitGuides({
+        ...featureReplayOptions(fx, head, runId), ...options,
+        environment: cleanLarkEnv({ REPLAY_TOOLING: repoRoot }),
+        siteValidationCommands: { en: checks, 'zh-CN': checks },
+        onTiming: event => events.push(event),
+      })
+      assert.equal(result.status, 'published', JSON.stringify(result.failure))
+      const sha = result.resultSha
+      const state = JSON.parse(git(fx.masterRoot, 'show', sha + ':' + PUBLISH_STATE_PATH))
+      assert.equal(state.last_published_master_sha, head)
+      assert.equal(state.dev_baseline_sha, dev)
+      for (const site of ['en', 'zh-CN']) {
+        assert.equal(state.sites[site].toc_tree_sha256, cache.impact.tocFingerprints.head[site])
+        assert.equal(state.sites[site].published, true)
+      }
+      assert.equal(state.sites.en.shared_skipped, false)
+      assert.deepEqual(state.sites.en.cloud_outcomes, { success: 3 })
+      const usage = endPublish()
+      for (const site of ['en', 'zh-CN']) {
+        assert.ok(events.some(e => e.stage === 'validation.' + site + '.check-2' && e.outcome === 'completed'))
+      }
+      const validationMs = events.filter(e => e.stage.startsWith('validation.')).reduce((sum, e) => sum + e.elapsedMs, 0)
+      return { sha, en: result.enCommitSha, ...usage, validationMs }
+    }
+    const shared = []
+    const full = await run({ remote })
+    const incremental = await run({ dependencies: offlineDeps({
+      buildCloudPageFn: cache.buildPageFn,
+      sharedDependencies: { replayFirstRender: createFirstRenderReplay(shared) },
+    }) })
+    if (stage === 'current') {
+      let pushes = 0
+      const verified = createFirstRenderReplay([])
+      const stopped = await publishPureGitGuides({
+        ...featureReplayOptions(fx, head, runId), remote: 'invalid-render',
+        dependencies: offlineDeps({
+          pushCandidate() { pushes++ },
+          sharedDependencies: { replayFirstRender(input) {
+            const pages = verified(input)
+            pages[0].mdx += 'unverified change'
+            return pages
+          } },
+        }),
+      })
+      assert.equal(stopped.failure?.code, 'GUIDES_FALLBACK_ABORT')
+      assert.match(stopped.failure.message, /PUBLISH_REGEN_MISMATCH/)
+      assert.equal(pushes, 0)
+      assert.equal(git(path.join(fx.root, 'invalid-render.git'), 'rev-parse', 'dev'), dev)
+      const rejected = createFeatureRun({ repositoryRoot: fx.masterRoot, base, producer: current,
+        prior: { ...prior, read: limit => ({ ...prior.read(limit), signature: Buffer.alloc(64) }) } })
+      assert.equal(rejected.status, 'rejected')
+      const fallback = []
+      const firstRender = createFirstRenderReplay(fallback)
+      const rebuilt = await run({ remote: 'invalid-cache', dependencies: offlineDeps({
+        buildCloudPageFn: rejected.buildPageFn,
+        sharedDependencies: { replayFirstRender: input => firstRender({
+          ...input, inspectReuse: () => {
+            const { reuse } = input.inspectReuse()
+            return { reuse: { ...reuse, proof: null } }
+          },
+        }) },
+      }) })
+      assert.deepEqual(rejected.audit.map(row => row.reason), ['rejected', 'rejected', 'rejected'])
+      assert.deepEqual(fallback, [{ page: 'shared-intro', reason: 'unverified' }])
+      assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + '^{tree}'),
+        git(fx.masterRoot, 'rev-parse', rebuilt.sha + '^{tree}'))
+    }
+    t.mock.timers.reset()
+    assert.deepEqual(shared, [{ page: 'shared-intro', reason: 'candidate', outputs: 2 }])
+    checkSharedCandidate(fx, incremental.sha, head, dev)
+    assert.equal(git(fx.masterRoot, 'rev-parse', full.en + '^{tree}'),
+      git(fx.masterRoot, 'rev-parse', incremental.en + '^{tree}'))
+    assert.equal(git(fx.masterRoot, 'diff', '--name-only', full.sha, incremental.sha), '')
+    assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + '^{tree}'),
+      git(fx.masterRoot, 'rev-parse', incremental.sha + '^{tree}'))
+    assert.equal(cache.audit.length, 3)
+    assert.deepEqual(cache.audit.filter(row => row.reason !== 'hit').map(row => row.page), ['cloud-guide'])
+    for (const row of cache.audit) {
+      assert.equal(row.compiled.master, row.page === 'cloud-guide' ? head : seed.master)
+      assert.equal(row.published.master, head)
+      assert.equal(row.published.dev, dev)
+      const file = 'generated/en/manifests/cloud-pages/guides/' + row.page + '.json'
+      assert.equal(git(fx.masterRoot, 'rev-parse', full.sha + ':' + file),
+        git(fx.masterRoot, 'rev-parse', incremental.sha + ':' + file))
+    }
+    const endExport = startMeter()
+    prior = retain(cache, current, incremental.sha, prior)
+    const retained = endExport()
+    t.diagnostic('[feature-replay] ' + JSON.stringify({ stage, restore, retained, full, incremental, shared,
+      cloud: cache.audit.map(({ page, reason }) => ({ page, reason })) }))
+    base = head
+    dev = incremental.sha
+  }
+})
+
+test('Guides feature file transport bounds reads and never follows a downloaded symlink', t => {
+  const { retainArtifact, readArtifact } = require('./replay-pure-git-publish-artifact')
+  const root = makeTempDir(t, 'feature-artifact-test-')
+  const dir = retainArtifact(root, Buffer.from('first'), Buffer.alloc(64))
+  const other = retainArtifact(root, Buffer.from('second'), Buffer.alloc(64))
+  assert.notEqual(dir, other)
+  assert.equal(readArtifact(dir, 5).bytes.toString(), 'first')
+  assert.throws(() => readArtifact(dir, 4), /Invalid feature artifact file/)
+  fs.renameSync(path.join(dir, 'payload.json'), path.join(dir, 'original'))
+  fs.symlinkSync(path.join(other, 'payload.json'), path.join(dir, 'payload.json'))
+  assert.throws(() => readArtifact(dir, 100), { code: 'ELOOP' })
 })

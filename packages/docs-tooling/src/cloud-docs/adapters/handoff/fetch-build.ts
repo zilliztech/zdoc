@@ -120,7 +120,7 @@ function materializePinnedConfigTempDir(configTexts: PinnedCloudConfigTexts): {
   return { tempRoot, sharedConfigRoot, hasFragmentsDir }
 }
 
-function loadDefaultBetaValues(repositoryRoot: string): readonly string[] {
+export function loadDefaultBetaValues(repositoryRoot: string): readonly string[] {
   const path = join(repositoryRoot, 'packages', 'docs-tooling', 'src', 'lark', 'meta', 'schema', 'meta.json')
   try {
     const meta = JSON.parse(readFileSync(path, 'utf8'))

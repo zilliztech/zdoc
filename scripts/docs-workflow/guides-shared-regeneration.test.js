@@ -18,11 +18,11 @@ async function candidate(t) {
   const outputs = outcome.outputs.map(row => ({...row, bytes: fs.readFileSync(path.join(options.out, row.file))}))
   return {options, bundle, outcome, receipt, outputs}
 }
-function replay(value) {
+function replay(value, readAcceptedImage = async () => image) {
   return regeneration.regenerateReceipt({receipt: value.receipt, navigation: value.bundle.navigation,
     repositoryRoot: value.options.repositoryRoot, baselineRoot: value.options.baselineRoot, repo: value.options.repo,
     scratch: value.options.scratch, outputs: value.outputs,
-    readAcceptedImage: async () => image}, {assertToolIdentity: () => {}})
+    readAcceptedImage}, {assertToolIdentity: () => {}})
 }
 for (const mutation of ['digest', 'bytes', 'missing', 'extra', 'inventory']) test(`[PUBLISH_REGEN_MISMATCH] independent replay rejects ${mutation} with file evidence`, async t => {
   const value = await candidate(t)
@@ -66,6 +66,90 @@ function finalize(options, bundle) {
   put(options.baselineRoot, snapshotPath, JSON.stringify(result.snapshot))
   return result
 }
+function draftFromSharedBodies(options, inherited, previous, outputs) {
+  const {receiptDraft} = require('./guides-shared-sources')
+  const {ENGINE_PATHS, engineDigest} = require('../../packages/docs-tooling/src/lark/sharedPageRenderIdentity')
+  const {page, record_id, targets} = inherited
+  return receiptDraft({
+    page, input: options.preparation.inputs[record_id], upstream: inherited.input_context.upstream,
+    lock: {current: options.upstreamCommit, next: options.upstreamCommit},
+    outputs: outputs.map(({manual, path, bytes}) => ({manual, path, sha256: digest(bytes)})),
+    images: previous.inputs.images.map(({source, object, sha256}) => ({original: source, address: object, sha256})),
+    channel: targets[0].channel, imageBaseUrl: options.imageBaseUrl, renderTargets: targets, variants: {},
+    active: options.preparation.active.pages.find(entry => entry.record === record_id),
+    engineSha256: engineDigest(gitInventory(options.repositoryRoot, options.masterCommit, ENGINE_PATHS)),
+  })
+}
+
+async function activatedSample(t, images) {
+  const {options, bundle} = await candidate(t)
+  // Activation changes the planning identity once. Publish that stable baseline first.
+  finalize(options, bundle)
+  options.devCommit = commit(options.baselineRoot, 'Activate sample')
+  await prepare(options)
+  const stable = await regenerate(options, images)
+  assert.equal(stable.outcomes[0].status, 'success')
+  finalize(options, stable)
+  options.devCommit = commit(options.baselineRoot, 'Retain active sample')
+  const previousFile = path.join(options.baselineRoot, publication.MANIFEST, 'sample.json')
+  const previousBytes = fs.readFileSync(previousFile)
+  const previous = JSON.parse(previousBytes)
+  assert.equal(previous.outputs.length, 2)
+  assert.ok(previous.inputs.images.length)
+  return {options, previousFile, previousBytes, previous}
+}
+
+test('eligible Shared bodies can be independently verified under new release inputs', async t => {
+  const {inspectSharedReuse} = require('./guides-shared-sources')
+  const images = {readAcceptedImage: async () => image, fetcher: {fetch: async () => image}}
+  const {options, previousFile, previousBytes, previous} = await activatedSample(t, images)
+  put(options.repositoryRoot, 'unrelated.md', 'Content outside the render inputs')
+  options.masterCommit = commit(options.repositoryRoot, 'Advance the tooling commit')
+  await prepare(options)
+  const inspected = await inspectSharedReuse({...options, forceRebuild: true})
+  assert.equal(inspected.results[0].reason, 'eligible')
+  const reused = await regenerate(options)
+  const inherited = reused.outcomes[0]
+  assert.equal(inherited.status, 'reused')
+  const handoff = loadBundle(options.out)
+  const outputs = inherited.outputs.map(row => ({...row, bytes: handoff.files.get(row.file)}))
+  regeneration.validateRegenerationEvidence(inherited.regeneration, previous, outputs)
+
+  const receipt = draftFromSharedBodies(options, inherited, previous, outputs)
+  assert.notEqual(receipt.inputs.dev.commit, previous.inputs.dev.commit)
+  assert.notEqual(receipt.inputs.zdoc.commit, previous.inputs.zdoc.commit)
+  assert.throws(() => regeneration.validateRegenerationEvidence(inherited.regeneration, receipt, outputs), /PUBLISH_REGEN_MISMATCH/)
+  const replayInput = {options, bundle: reused, receipt, outputs}
+  const proof = await replay(replayInput)
+  await assert.rejects(replay(replayInput, async () => { throw Error('Missing accepted image') }), /Missing accepted image/)
+  await assert.rejects(replay(replayInput, async () => Buffer.from('changed')), /PUBLISH_REGEN_MISMATCH/)
+  const changed = [{...outputs[0], bytes: Buffer.from('changed')}, ...outputs.slice(1)]
+  assert.throws(() => regeneration.validateRegenerationEvidence(proof, receipt, changed), /PUBLISH_REGEN_MISMATCH/)
+
+  const wrongNavigation = {...reused.navigation, navigationRecords: []}
+  await assert.rejects(replay({...replayInput, bundle: {navigation: wrongNavigation}}), /Navigation digest mismatch/)
+
+  // The forced path must independently reach the same draft and proof.
+  await prepare(options)
+  options.forceRebuild = true
+  const full = await regenerate(options, images)
+  const rebuilt = full.outcomes[0]
+  assert.equal(rebuilt.status, 'success')
+  assert.deepEqual(proof, rebuilt.regeneration)
+  assert.deepEqual(receipt, JSON.parse(fs.readFileSync(path.join(options.out, rebuilt.receipt))))
+  for (const output of outputs) {
+    const forced = rebuilt.outputs.find(row => row.manual === output.manual)
+    assert.deepEqual(output.bytes, fs.readFileSync(path.join(options.out, forced.file)))
+  }
+  assert.deepEqual(fs.readFileSync(previousFile), previousBytes)
+  assert.equal(git(options.baselineRoot, ['rev-parse', 'HEAD']).toString().trim(), options.devCommit)
+  assert.equal(git(options.baselineRoot, ['status', '--porcelain', '--untracked-files=all']).length, 0)
+  finalize(options, full)
+  receipt.inputs.fetch.navigation = reused.navigation
+  assert.deepEqual(JSON.parse(fs.readFileSync(previousFile)), receipt)
+  regeneration.validateRegenerationEvidence(proof, receipt, outputs)
+})
+
 for (const baseline of ['legacy', 'new', 'active']) test(`[PUBLISH_REGEN_MISMATCH] real broad image replacement falls back ${baseline} page and preserves successful sibling`, async t => {
   const options = await fixture(t, {pages: ['sample', 'sibling'], old: baseline !== 'new'})
   options.imageBaseUrl = 'https://images.example.test'; options.sequence = 0
