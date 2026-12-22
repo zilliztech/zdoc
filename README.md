@@ -10,7 +10,7 @@ This file is the operator runbook: setup, branch ownership, the publication runb
 - [Cloud SDK reference pipeline](runbook/cloud-sdk-reference-pipeline.md) — zilliz-sdk release watchdog, refresh PR absorption (curated summaries, sidebar order, NEXT gate), kill switches
 - [web-content RESTful mirror](runbook/web-content-restful-mirror.md) — milvus.io RESTful reference sync channel: drift check, regeneration, sanity gates, PR conventions
 - [Replay harnesses](runbook/replay-harnesses.md) — long-form replay evidence modes
-- [Translation operations](runbook/translation-operations.md) — quality assets, the scheduled dispatcher, manifest migration, fast-path precheck, reconciliation card
+- [Translation operations](runbook/translation-operations.md) — quality assets, the scheduled dispatcher, the shared-docs post-merge translation handoff, manifest migration, fast-path precheck, reconciliation card
 - [Shared Guides generation](runbook/shared-guides-generation.md) — source generation, publication evidence, requirement accounting
 - [Single-feature release checks](runbook/feature-release.md) — prepare one stage change, verify lead review and rehearse English Cloud Guides UAT
 - [Release Channel gating](runbook/release-channel-gating.md) — CURRENT / NEXT / RETIRE-IN-NEXT and `<NextChannel>`
@@ -254,7 +254,7 @@ The default Fetch entry point is [`fetch-docs.yml`](.github/workflows/fetch-docs
 
 Incremental Translation reuses unchanged published semantic-unit translations only when it is explicitly enabled. Set the Actions repository variable `TRANSLATION_SEMANTIC_SEEDS=true` to turn it on for pipeline-triggered runs (or pass the `semantic_seeds` input on a manual dispatch); remove the variable to fall back to full per-file retranslation. Each run's translation report shows `Seeded files` and `Seeded units` so the reuse rate is observable.
 
-Japanese translation quality assets (house style guides, the translation-memory helper, the experimental agentic provider with its surgical incremental lane) and the hourly translation dispatcher (pending budgets, arming, the source build gate, dispatch backoff, guard alerts) are documented in [runbook/translation-operations.md](runbook/translation-operations.md). In short: the dispatcher dispatches only when armed with the repository variable `TRANSLATION_DISPATCHER_DISPATCH=true` (or a manual dispatch with the `dispatch` input), and a failed producer run's completed batches are usually salvageable through [`recover-translation.yml`](.github/workflows/recover-translation.yml) with `publish=false` rather than a fresh paid dispatch.
+Japanese translation quality assets (house style guides, the translation-memory helper, the experimental agentic provider with its surgical incremental lane), the hourly translation dispatcher (pending budgets, arming, the source build gate, dispatch backoff, guard alerts), and the shared-docs post-merge translation handoff (a master push touching `shared-docs/**` dispatches Fetch for the affected groups and then the dispatcher, which still owns every paid-run decision) are documented in [runbook/translation-operations.md](runbook/translation-operations.md). In short: the dispatcher dispatches only when armed with the repository variable `TRANSLATION_DISPATCHER_DISPATCH=true` (or a manual dispatch with the `dispatch` input), and a failed producer run's completed batches are usually salvageable through [`recover-translation.yml`](.github/workflows/recover-translation.yml) with `publish=false` rather than a fresh paid dispatch.
 
 ### Git Guides publication and rollback
 
@@ -503,7 +503,7 @@ git commit -am "hotfix(dev): repair <path> (<incident reference>)"
 git push origin HEAD:dev
 ```
 
-Translation-side operator procedures — the Japanese publication manifest migration, the fast-path precheck for hand-validated translated diffs, the Feishu reconciliation approval card consumer, and hosting that consumer — live in [runbook/translation-operations.md](runbook/translation-operations.md). Never infer success from a green producer job, an artifact-only run, or a Chinese Reference no-candidate Translation run. Those can be useful evidence for their own boundaries, but they do not by themselves prove a complete all-locale Translation FIFO. For workflow changes, keep the local replay root, artifact identities, logs, final SHA, and ancestry checks as the handoff package. This makes a later recovery auditable and avoids repeating paid work merely to reconstruct missing evidence.
+Translation-side operator procedures — the shared-docs post-merge translation handoff, the Japanese publication manifest migration, the fast-path precheck for hand-validated translated diffs, the Feishu reconciliation approval card consumer, and hosting that consumer — live in [runbook/translation-operations.md](runbook/translation-operations.md). Never infer success from a green producer job, an artifact-only run, or a Chinese Reference no-candidate Translation run. Those can be useful evidence for their own boundaries, but they do not by themselves prove a complete all-locale Translation FIFO. For workflow changes, keep the local replay root, artifact identities, logs, final SHA, and ancestry checks as the handoff package. This makes a later recovery auditable and avoids repeating paid work merely to reconstruct missing evidence.
 
 ## Analytics
 

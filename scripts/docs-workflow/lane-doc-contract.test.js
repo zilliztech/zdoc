@@ -167,7 +167,7 @@ test('documented test commands and generated-lane operator knobs exist in code o
   const codeFiles = codeRoots.flatMap(root => walkFiles(root, ['.js', '.mjs', '.cjs', '.ts', '.yml', '.yaml']))
   const codeHaystack = codeFiles.map(read).join('\n')
 
-  const tokenPattern = /\b(?:(?:CLOUD_SDK|CLI|TERRAFORM|REST)_UPSTREAM_[A-Z0-9_]+|AGENTIC_[A-Z0-9_]+|DEEPSEEK_[A-Z0-9_]+)\b/gu
+  const tokenPattern = /\b(?:(?:CLOUD_SDK|CLI|TERRAFORM|REST)_UPSTREAM_[A-Z0-9_]+|AGENTIC_[A-Z0-9_]+|DEEPSEEK_[A-Z0-9_]+|CLOUD_SDK_P3B_[A-Z0-9_]+|CLOUD_SDK_ENGLISH_POLISH_[A-Z0-9_]+|CLOUD_SDK_TRANSLATION_(?:SCOPE|LOCALES)|SHARED_DOCS_[A-Z0-9_]+|UPSTREAM_MARKER_PAT|TRANSLATION_DISPATCHER_DISPATCH)\b/gu
   const documentedTokens = new Set()
   for (const file of [...docs, HUMAN_MATRIX]) {
     for (const match of read(file).matchAll(tokenPattern)) documentedTokens.add(match[0])
@@ -218,8 +218,87 @@ test('shared-docs operator documentation names the current cloud-source config a
   assert.equal(/`source_globs`/u.test(readme), false,
     'shared-docs README must not present legacy source_globs as the current config field')
   assert.equal(readme.includes('decisions.jsonl'), true, 'shared-docs README must document the canonical decision store')
+  assert.equal(readme.includes('/adjudicate'), true, 'shared-docs README must document the short-command adjudication surface')
   assert.equal(discovery.includes('decisions.jsonl'), true, 'discovery runbook must document the canonical decision store')
   assert.equal(discovery.includes('ledger.json'), true, 'discovery runbook must keep the legacy ledger compatibility note')
+  // The D2/H.9 and H.3 surfaces must stay documented where operators look.
+  for (const token of ['shared-docs-deliver-marker-pr.yml', 'UPSTREAM_MARKER_PAT', 'write-review-approval.yml']) {
+    assert.equal(discovery.includes(token), true, `discovery runbook must document ${token}`)
+  }
+})
+
+test('operator docs and lane configs reference only existing workflow files', () => {
+  const configs = loadAllLaneConfigs()
+  const referenced = new Set()
+  for (const config of Object.values(configs)) {
+    for (const name of [
+      config.delivery?.watchdog_workflow,
+      config.delivery?.refresh_workflow,
+      config.curation?.english?.workflow,
+      ...(config.delivery?.validation_workflows ?? []),
+    ]) {
+      if (typeof name === 'string' && name !== '') referenced.add(name)
+    }
+  }
+  assert.ok(referenced.size > 0, 'lane configs must reference their delivery workflows')
+
+  const docs = documentationFiles()
+  for (const file of [...docs, HUMAN_MATRIX]) {
+    const text = read(file)
+    for (const match of text.matchAll(/\.github\/workflows\/([A-Za-z0-9._-]+\.yml)/gu)) referenced.add(match[1])
+    for (const match of text.matchAll(/gh workflow run\s+([A-Za-z0-9._-]+\.yml)/gu)) referenced.add(match[1])
+  }
+  for (const name of [...referenced].sort()) {
+    assert.equal(fs.existsSync(path.join(ROOT, '.github/workflows', name)), true,
+      `workflow ${name} referenced by a lane config or operator doc does not exist under .github/workflows`)
+  }
+})
+
+test('documented gh workflow run dispatch inputs exist in the target workflow', () => {
+  const dispatchInputs = new Map()
+  const inputsOf = name => {
+    if (!dispatchInputs.has(name)) {
+      const lines = read(path.join('.github/workflows', name)).split('\n')
+      const start = lines.findIndex(line => line.trim() === 'workflow_dispatch:')
+      if (start === -1) {
+        dispatchInputs.set(name, null)
+        return null
+      }
+      let inputsAt = -1
+      for (let index = start + 1; index < Math.min(start + 6, lines.length); index += 1) {
+        if (lines[index] === '    inputs:') { inputsAt = index; break }
+        if (/^ {2}\S/u.test(lines[index])) break
+      }
+      const names = []
+      if (inputsAt !== -1) {
+        for (let index = inputsAt + 1; index < lines.length; index += 1) {
+          const match = /^ {6}([a-z_]+):\s*$/u.exec(lines[index])
+          if (match) { names.push(match[1]); continue }
+          if (/^ {8}/u.test(lines[index]) || lines[index].trim() === '') continue
+          break
+        }
+      }
+      dispatchInputs.set(name, names)
+    }
+    return dispatchInputs.get(name)
+  }
+
+  let documentedCommands = 0
+  for (const file of documentationFiles()) {
+    const text = read(file)
+    for (const match of text.matchAll(/gh workflow run ([A-Za-z0-9._-]+\.yml)([\s\S]{0,500}?)(?=\n\n|gh workflow run|$)/gu)) {
+      const flags = [...match[2].matchAll(/-f\s+([a-z_]+)=/gu)].map(flag => flag[1])
+      if (flags.length === 0) continue
+      documentedCommands += 1
+      const inputs = inputsOf(match[1])
+      assert.notEqual(inputs, null, `${file}: ${match[1]} has no workflow_dispatch trigger`)
+      for (const flag of flags) {
+        assert.equal(inputs.includes(flag), true,
+          `${file}: documented dispatch input -f ${flag} is not an input of ${match[1]}`)
+      }
+    }
+  }
+  assert.ok(documentedCommands >= 5, 'operator docs must keep documenting runnable dispatch examples')
 })
 
 test('the lane documentation contract test is integrated into package scripts, the matrix and the human matrix', () => {

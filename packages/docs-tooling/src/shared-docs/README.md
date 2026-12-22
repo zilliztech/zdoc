@@ -1102,43 +1102,78 @@ remain B4 work; local synthetic tests do not close those gaps.
 
 ## Adjudicating a proposal PR
 
-The two cloud lanes (`shared-docs-manual-update.yml` and
-`shared-docs-cloud-pages-refresh.yml`) draft advisory proposals and stage the ones that pass a
-full `shared-docs build` into a candidate PR. A human decides what ships by posting a reply
-block as a **PR comment**; the executor
+The two cloud proposal lanes (`shared-docs-manual-update.yml` for L1 upstream
+pages and `shared-docs-cloud-pages-refresh.yml` for L2 cloud pages) draft
+advisory proposals and stage the ones that pass a full `shared-docs build` into
+a candidate PR. L1 stages the schema-v2
+snapshot with `manual_items`: every pending upstream addition from
+`ledger.json` (plus `manual-decide`'s `adopt`/`exclude`/`defer` advice and its
+`metadata_draft`) becomes an item, so a human no longer hand-edits the ledger
+to adopt a page. A human decides what ships by posting a reply as a **PR
+comment**; the executor
 (`scripts/docs-workflow/shared-docs-adjudicate-proposals.js`, workflow
-`shared-docs-proposals-adjudicate.yml`) turns that comment into a deterministic commit on the
-candidate branch. The block and its template are rendered from the snapshot, pre-filled
-`accept`, so posting it unchanged is a no-op in staging mode.
+`shared-docs-proposals-adjudicate.yml`) turns that comment into a deterministic
+commit on the candidate branch. The PR body renders a short "How to adjudicate"
+summary with a copyable default command; the reply has two equivalent surfaces,
+one engine:
 
-- **Comment only.** The PR body carries the same block as inert template text; editing the body
-  does nothing. The commenter must be on the repository variable
+- **Short commands (preferred).** `/adjudicate accept all` (the staged default),
+  `/adjudicate accept <id>[,<id>…] [content_file=<name.md>]
+  [channel=next|current|retire-in-next] [description="…"] [keywords="a,b"]`,
+  `/adjudicate reject <id>[,<id>…] reason="why"`, and
+  `/adjudicate defer <id>[,<id>…]`. Commands bind to the current snapshot and
+  head automatically — a human never copies a hash — and expand into exactly the
+  same decisions the JSON block produces.
+- **Canonical JSON block.** The machine-audit format, rendered in the PR body's
+  collapsible "Decision block" section. A comment carrying both a block and
+  commands is refused wholesale.
+
+- **Comment only.** The PR body carries the same template as inert text; editing
+  the body — including any checkbox — does nothing. The executor reads PR
+  comments only. The commenter must be on the repository variable
   `SHARED_DOCS_ADJUDICATION_ALLOWLIST` (comma or space separated, case-insensitive). The
   variable being unset disables the executor entirely; bot identities and fork PRs are refused.
+- **Exact-head review gate (H.3).** Shared-docs candidate PRs (lane branches or
+  the `shared-docs-lane` label) additionally carry the `write-review-approval.yml`
+  check: the current head commit needs one APPROVED review from a real,
+  non-author reviewer with write/admin/maintain permission; any new push
+  invalidates older approvals. The gate is additive — comment commands, the
+  validation checks and the manual merge work exactly as before.
 - **Silence ships in staging mode, and must not in report mode.** With the proposed bytes
   already in the PR diff (`staged: true`), `accept` writes nothing and `reject`/`defer` remove
   the item's file (restored from the PR merge base) after a fresh build proof. In report mode
   (`stage_cloud_patches=false`, nothing written yet) `accept` lands the body and the template
   defaults to `defer`, because silence must never mean "publish".
-- **`defer` is not `reject`.** A `defer` removes the bytes now and records the source range in
-  the ledger; the next lane run re-reads that range and proposes the item again, even when no
-  new upstream change exists. A `reject` records a suppression key — the page, kind and target
+- **`defer` is not `reject`.** A `defer` removes the bytes now and records the
+  source range in the canonical decision store; the next lane run re-reads that
+  range and proposes the item again, even when no new upstream change exists. A
+  `reject` records a suppression key — the page, kind and target
   file for a body item, the page and kind for an advisory finding — and the lanes never propose
-  it again. Both decisions are append-only in the adjudication file.
+  it again.
 - **New pages need an explicit `content_file`.** The filename decides the published URL, so an
   `accept` of a `new_page` item must name it (the template pre-fills the host-derived name) and
   may set `channel` to `current`, `next` (the default) or `retire-in-next`. `both` is rejected:
   it is the description of an absent `manual.yaml` declaration, not a value that can be written.
-  The executor creates `content/<content_file>` and inserts exactly three lines into the
-  existing `cloud_pages:` block; it never parses and reserializes `manual.yaml`.
+  An L1 item accepted with a `metadata_draft` writes that whitelisted metadata into
+  `manual.yaml` in the same apply; an accept with neither metadata nor an explicit override
+  stays `pending`. The executor creates `content/<content_file>` and inserts exactly the
+  needed lines into the existing `manual.yaml` blocks; it never parses and reserializes the file.
 - **The reply binds to one revision.** `proposals_sha256` covers the proposal identities, and
   `pr_head` in the snapshot is the commit the proposals were written on top of (the tip's
   parent). A reply whose hash differs, or that arrives after a later push, is refused wholesale
   and the confirmation says why; nothing is ever applied to different bytes. Duplicate
   deliveries of the same comment are a no-op.
-- **Files.** `shared-docs/<group>/cloud-proposals-adjudication.json` (shared-page lane) and
-  `shared-docs/<group>/cloud-pages-adjudication.json` (cloud-pages lane) hold both the current
-  snapshot and the append-only decision ledger, so the two lanes can hold PRs for one group
-  without conflicting. The lane re-run replaces the snapshot fields and preserves `decisions`.
-  Final decisions are also dual-read from the canonical `shared-docs/<group>/decisions.jsonl`
-  store described above; the legacy files become read-only inputs once migrated.
+- **Canonical decisions only (D4).** Every applied human decision appends to the
+  canonical `shared-docs/<group>/decisions.jsonl` store described above; the
+  legacy snapshot `decisions[]` and `ledger.json` stay frozen read-only
+  compatibility inputs. An accepted `propose_upstream_marker` advisory is
+  recorded with its validated marker request in `details`, and the apply job
+  dispatches the dispatch-only
+  [`shared-docs-deliver-marker-pr.yml`](../../../../.github/workflows/shared-docs-deliver-marker-pr.yml)
+  workflow, which opens the human-approved marker-only upstream Draft PR (see
+  the [discovery runbook](../../../../runbook/shared-docs-cloud-discovery.md#upstream-marker-delivery-h9-d2)).
+- **One writer per group.** All workflows that write a group's files —
+  manual-update, cloud-pages refresh/register, discovery, adjudication apply,
+  guides promote — join the unified `shared-docs-group-<group>` lock (PR-4/H6),
+  so two candidate PRs for one group can no longer race on `manual.yaml`;
+  distinct groups stay parallel and nothing writes `dev`.
