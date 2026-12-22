@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "snapshots",
-    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/snapshots/snapshots.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/snapshots.json",
-    "file_sha256": "1a9a001572a52c60d7d1fb138af6bd23c4b25c82765eb1a85e2c1748a7e2d7a4",
+    "file_sha256": "ba140ae2de45be7ace56d2eec9039344e32f06fa4c9202019e68e9e5165ea9d9",
     "channels": {
-      "current_sha256": "fd902a3350aea2d679642b0fd96bcfd5c4ad7b3dd808695ee81cacb450ac69cc",
-      "next_sha256": "fd902a3350aea2d679642b0fd96bcfd5c4ad7b3dd808695ee81cacb450ac69cc"
+      "current_sha256": "79047707fac4cdc800682a958b3c125c583f9c65781747e166c8bf7743356e2c",
+      "next_sha256": "79047707fac4cdc800682a958b3c125c583f9c65781747e166c8bf7743356e2c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "3e6f04e46fd42258b3cfbb7a479167b72d52f1f83b73234b49d0dca397e5a1b3",
+    "source_sha256": "3aa1b4962f46ae21628545b6e0ee3dc90271599a8fc52870a7f15067310393c0",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
       "en_sha256": "b8b6977f529c5f1be424eb965ed4a8e405399c0030e0eca8cc96c83442e7bc6c",
-      "zh_sha256": "2b5e88f70b8b5e4dfd56dd8a7823fe7815a88abebf72bf84d446dbbd396da8f2",
+      "zh_sha256": "188ad2c4dd8de3ff4a7a46b2c6e0df2001e52b519174061c7230de9478330735",
       "code_blocks": []
     },
     {
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "limits-and-restrictions",
-      "en_sha256": "e26586f9797c0b9923d4d5c9d1de79dd1394dcc381f5b7f155e5d4f390a4eaa4",
-      "zh_sha256": "04f6e628c611bcb16a098c12cd06aac84eefa3d429ca81ef5d4f38c7e1eac89a",
+      "en_sha256": "2ca045c86684071e06b25743483e44050be1ff23756733cbab4000cdd0db966e",
+      "zh_sha256": "dc2455d594876e48f7510f029a59ffb8db2a4271a23f7bb20e46166b6bf3bcfd",
       "code_blocks": []
     },
     {
