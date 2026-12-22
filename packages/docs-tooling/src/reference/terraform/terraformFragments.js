@@ -41,7 +41,19 @@ const categoriesSchema = {
       required: ['documentId', 'labels'],
       properties: {
         documentId: {type: 'string', minLength: 1},
-        labels: {type: 'object', additionalProperties: false, required: ['en', 'zh-CN'], properties: {en: {type: 'string', minLength: 1}, 'zh-CN': {type: 'string', minLength: 1}}},
+        // The generator falls back to `en` for a missing locale label, so
+        // `zh-CN` (P3) and `ja-JP` (PR-11) stay optional properties; the
+        // committed file carries both.
+        labels: {
+          type: 'object',
+          additionalProperties: false,
+          required: ['en', 'zh-CN'],
+          properties: {
+            en: {type: 'string', minLength: 1},
+            'zh-CN': {type: 'string', minLength: 1},
+            'ja-JP': {type: 'string', minLength: 1},
+          },
+        },
       },
     },
     categories: {
@@ -53,23 +65,42 @@ const categoriesSchema = {
         required: ['dir', 'labels'],
         properties: {
           dir: {enum: ['resources', 'data-sources']},
-          labels: {type: 'object', additionalProperties: false, required: ['en', 'zh-CN'], properties: {en: {type: 'string', minLength: 1}, 'zh-CN': {type: 'string', minLength: 1}}},
+          labels: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['en', 'zh-CN'],
+            properties: {
+              en: {type: 'string', minLength: 1},
+              'zh-CN': {type: 'string', minLength: 1},
+              'ja-JP': {type: 'string', minLength: 1},
+            },
+          },
         },
       },
     },
   },
 }
 
-// Both locales generate from the same fragments: English from the fragments'
-// own prose, zh-CN from meta/i18n/zh-CN.json (fail-closed completeness + the
-// derivation-manifest hash). ja-JP stays deferred (D8).
+// Locales generate from the same fragments: English from the fragments' own
+// prose, zh-CN and ja-JP from meta/i18n/<locale>.json (fail-closed
+// completeness + the derivation-manifest hash). zh-CN is the committed
+// default; ja-JP (H14, PR-11) is wired through every publication surface but
+// stays dormant until the lane config adds `ja-JP` to `translation.locales`
+// together with a complete ja overlay — the same fail-closed gate as zh-CN.
+// Like the CLI/cloud-sdk lanes, the ja pages ride the Docusaurus i18n tree
+// (`EXTRA_LOCALE_ROOTS`) rather than `content/<site>`; `LOCALE_ROOTS` keeps
+// only the content-tree locales so the committed fragment inventory and every
+// disabled-path output stay byte-identical.
 const LOCALE_ROOTS = Object.freeze({
   en: 'content/en/reference/terraform',
   'zh-CN': 'content/zh-CN/reference/terraform',
 })
+const EXTRA_LOCALE_ROOTS = Object.freeze({
+  'ja-JP': 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
+})
 const LOCALES = Object.freeze(['en', 'zh-CN'])
-const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN'])
-const TRANSLATED_LOCALES = Object.freeze(['zh-CN'])
+const SUPPORTED_LOCALES = Object.freeze(['en', 'zh-CN', 'ja-JP'])
+const TRANSLATED_LOCALES = Object.freeze(['zh-CN', 'ja-JP'])
 
 const validatePage = new Ajv2020({allErrors: true, strict: false}).compile(pageSchema)
 const validateInventory = new Ajv2020({allErrors: true, strict: false}).compile(inventorySchema)
@@ -325,6 +356,7 @@ function assertInventoryMatches(inventory, pages, localeRoots = LOCALE_ROOTS) {
 }
 
 module.exports = {
+  EXTRA_LOCALE_ROOTS,
   LOCALES,
   LOCALE_ROOTS,
   META_DIR,

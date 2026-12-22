@@ -28,16 +28,21 @@ const CLI_DERIVED_PATHS = Object.freeze([
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
 ]);
 
-// Terraform is zh-CN-localized since P3 (ja-JP stays deferred, D8): the sync
-// candidate regenerates the zh pages, sidebar and derivation manifest from the
-// same committed fragments + i18n overlay.
+// Terraform is zh-CN-localized since P3; PR-11 (H14) wires the ja-JP output
+// (Docusaurus i18n pages + ja derivation manifest) behind the lane config's
+// `translation.locales` gate: the committed zh-CN-only default never
+// generates these paths, and enabling ja makes the sync candidate
+// regenerate them alongside en+zh from the same committed fragments +
+// per-locale overlays.
 const TERRAFORM_DERIVED_PATHS = Object.freeze([
   'content/en/reference/terraform',
   'content/zh-CN/reference/terraform',
   'generated/en/manifests/terraform-derivation.json',
   'generated/en/sidebars/terraform.sidebar.js',
+  'generated/ja-JP/manifests/terraform-derivation.json',
   'generated/zh-CN/manifests/terraform-derivation.json',
   'generated/zh-CN/sidebars/terraform.sidebar.js',
+  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
 ]);
 
 // Cloud-sdk is en-only at P0 (`localizedSites: []`, design 15): the sync
@@ -104,9 +109,10 @@ function cloudSdkPublicationCommands() {
 }
 
 function terraformPublicationCommands() {
-  // Terraform is zh-CN-localized since P3 (ja-JP stays deferred, D8): the sync
-  // candidate regenerates the zh pages, sidebar and derivation manifest from
-  // the same committed fragments + i18n overlay, mirroring rest/cli.
+  // Terraform is zh-CN-localized since P3; PR-11 (H14) adds the ja-JP output
+  // behind the lane config's `translation.locales` gate: the en site
+  // publication also generates the ja docusaurus-i18n pages and derivation
+  // manifest while the gate is enabled, mirroring rest/cli.
   return REST_PUBLICATION_SITES.flatMap(site => REST_PUBLICATION_STAGES.map(stage => Object.freeze({
     command: 'pnpm',
     args: Object.freeze(['docs-tooling', 'publish-group', '--site', site, '--group', 'terraform', '--stage', stage]),

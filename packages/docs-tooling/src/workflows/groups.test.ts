@@ -103,6 +103,20 @@ describe('site-owned publication groups', () => {
     expect(resolvePublicationGroup('zh-CN', 'rest').ownedPaths).not.toContain(localizedOutputDir);
   });
 
+  it('keeps the Terraform ja-JP manifest out of the group ownership while the lane gate is off (PR-11)', () => {
+    // The committed lane config stays zh-CN-only, so the en Terraform group
+    // owns exactly the en manifest; flipping `translation.locales` to include
+    // ja-JP adds the ja manifest through the same gate.
+    const enOwned = resolvePublicationGroup('en', 'terraform').ownedPaths;
+    expect(enOwned).toContain('generated/en/manifests/terraform-derivation.json');
+    expect(enOwned).not.toContain('generated/ja-JP/manifests/terraform-derivation.json');
+    expect(resolvePublicationGroup('zh-CN', 'terraform').ownedPaths).toEqual([
+      'content/zh-CN/reference/terraform',
+      'generated/zh-CN/sidebars/terraform.sidebar.js',
+      'generated/zh-CN/manifests/terraform-derivation.json',
+    ]);
+  });
+
   it('returns deeply immutable registry values', () => {
     const group = resolvePublicationGroup('zh-CN', 'guides');
     expect(Object.isFrozen(group)).toBe(true);
