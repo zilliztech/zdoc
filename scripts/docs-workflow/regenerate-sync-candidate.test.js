@@ -7,15 +7,19 @@ const path = require('node:path');
 const test = require('node:test');
 const {execFileSync} = require('node:child_process');
 
-const {loadContract, verifySyncCandidate} = require('./master-tooling-sync');
+const {SUPPORTED_CANDIDATE_DERIVED_PATHS, loadContract, verifySyncCandidate} = require('./master-tooling-sync');
 const {
   CLI_DERIVED_PATHS,
   RECONCILE_COMMIT_SUBJECT,
   RECONCILE_DERIVED_PATHS,
   REST_DERIVED_PATHS,
   TERRAFORM_DERIVED_PATHS,
+  TERRAFORM_JA_DERIVED_PATHS,
   CLOUD_SDK_DERIVED_PATHS,
+  assertPhasesMatchContract,
+  effectiveTerraformDerivedPaths,
   regenerateSyncCandidate,
+  terraformJaPublicationEnabled,
 } = require('./regenerate-sync-candidate');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
@@ -273,7 +277,7 @@ test('requires the contract to declare every supported candidate-derived path an
   const partial = {...contract, candidateDerivedPaths: [INVENTORY]};
   assert.throws(
     () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: partial, environment: ENVIRONMENT, run: runner.run}),
-    /must declare every supported candidate-derived path/,
+    /must declare exactly the lane-gated regeneration phases/,
   );
   git(root, 'switch', '-q', '--detach', dev);
   assert.throws(
@@ -283,8 +287,47 @@ test('requires the contract to declare every supported candidate-derived path an
   assert.deepEqual(runner.calls, []);
 });
 
-test('phase path sets partition the contract exactly', () => {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...TERRAFORM_DERIVED_PATHS, ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+test('phase path sets partition the contract exactly under the live lane gate', () => {
+  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...effectiveTerraformDerivedPaths(), ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
   assert.deepEqual(phases, [...contract.candidateDerivedPaths].sort());
   assert.equal(new Set(phases).size, phases.length);
+});
+
+test('the committed lane keeps the terraform ja publication gate off', () => {
+  // The 2026-12-22 sync regression landed because PR-11 declared the ja
+  // candidate-derived paths while the gate stayed dormant: generation
+  // produced no ja outputs and validate-reference then required files
+  // nobody generated. Pin the dormant default explicitly.
+  assert.equal(terraformJaPublicationEnabled(), false);
+});
+
+test('a dormant terraform ja gate rejects ja candidate-derived declarations', () => {
+  // Regression for the sync failure: the contract must not demand ja paths
+  // the dormant generator never produces, at any layer.
+  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_DERIVED_PATHS].sort()};
+  assert.throws(() => assertPhasesMatchContract(jaContract, {terraformJa: false}), /terraform ja gate: off/);
+  const {root, dev, tooling} = fixture();
+  const runner = fakeRunner(root);
+  assert.throws(
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: jaContract, environment: ENVIRONMENT, run: runner.run, terraformJa: false}),
+    /terraform ja gate: off/,
+  );
+  assert.deepEqual(runner.calls, []);
+});
+
+test('an enabled terraform ja gate requires the ja candidate-derived declarations', () => {
+  // Flipping the lane without the module/contract lockstep update fails on
+  // the coverage guard first.
+  assert.throws(() => assertPhasesMatchContract(contract, {terraformJa: true}), /phases do not cover the supported candidate-derived paths.*gate: on/);
+  assert.throws(
+    () => assertPhasesMatchContract({...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_DERIVED_PATHS].sort()}, {terraformJa: true}),
+    /phases do not cover the supported candidate-derived paths.*gate: on/,
+  );
+  // After the flip completes (the post-flip supported universe re-includes
+  // the ja paths), a contract missing the ja declarations still fails the
+  // equality branch, and the complete flip passes.
+  const flippedSupported = [...SUPPORTED_CANDIDATE_DERIVED_PATHS, ...TERRAFORM_JA_DERIVED_PATHS];
+  assert.throws(() => assertPhasesMatchContract(contract, {terraformJa: true, supported: flippedSupported}), /terraform ja gate: on/);
+  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_DERIVED_PATHS].sort()};
+  assert.doesNotThrow(() => assertPhasesMatchContract(jaContract, {terraformJa: true, supported: flippedSupported}));
 });

@@ -28,7 +28,12 @@ const SUPPORTED_CANDIDATE_DERIVED_PATHS = Object.freeze([
   'generated/en/sidebars/terraform.sidebar.js',
   'generated/ja-JP/manifests/cli-derivation.json',
   'generated/ja-JP/manifests/rest-derivation.json',
-  'generated/ja-JP/manifests/terraform-derivation.json',
+  // The terraform ja paths follow the lane's `translation.locales` gate
+  // (regenerate-sync-candidate.js `TERRAFORM_JA_DERIVED_PATHS`): they are
+  // supported — and declared in candidateDerivedPaths — exactly while the
+  // gate is on. Declaring them while dormant made the 2026-12-22 sync
+  // candidate require ja outputs nobody generated. The ja activation flip
+  // re-adds them here, in the contract, and flips the lane together.
   'generated/zh-CN/manifests/cli-derivation.json',
   'generated/zh-CN/manifests/cloud-sdk-derivation.json',
   'generated/zh-CN/manifests/reference-translations.json',
@@ -40,7 +45,6 @@ const SUPPORTED_CANDIDATE_DERIVED_PATHS = Object.freeze([
   'generated/zh-CN/sidebars/terraform.sidebar.js',
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
-  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
 ]);
 const CONTRACT_KEYS = Object.freeze([
   'schemaVersion',
