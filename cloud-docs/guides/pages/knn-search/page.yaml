@@ -1,0 +1,7 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/development/batch-jobs/knn-search
+metadata:
+  beta: ON REQUEST
+  deprecate_since: false
