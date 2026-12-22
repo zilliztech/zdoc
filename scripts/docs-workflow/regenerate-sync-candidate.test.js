@@ -18,6 +18,7 @@ const {
   CLOUD_SDK_DERIVED_PATHS,
   assertPhasesMatchContract,
   effectiveTerraformDerivedPaths,
+  laneTranslationLocales,
   regenerateSyncCandidate,
   terraformJaPublicationEnabled,
 } = require('./regenerate-sync-candidate');
@@ -299,6 +300,26 @@ test('the committed lane keeps the terraform ja publication gate off', () => {
   // produced no ja outputs and validate-reference then required files
   // nobody generated. Pin the dormant default explicitly.
   assert.equal(terraformJaPublicationEnabled(), false);
+});
+
+test('the dependency-free lane reader reads exactly the translation.locales block', () => {
+  // The sync rehearsal runs without workspace deps, so the reader must stay
+  // dependency-free and consume only the `translation.locales` block.
+  assert.deepEqual(
+    laneTranslationLocales('translation:\n  primary: zh-CN\n  locales:\n    - zh-CN\n    - ja-JP\n  pipeline: shared-translation\ngate:\n  apply: fail-closed\n'),
+    ['zh-CN', 'ja-JP'],
+  );
+  assert.deepEqual(laneTranslationLocales('translation:\n  locales: [zh-CN, ja-JP]\n'), ['zh-CN', 'ja-JP']);
+  assert.deepEqual(laneTranslationLocales('source:\n  adapter: x\ntranslation:\n  primary: zh-CN\n  locales:\n    - zh-CN\n'), ['zh-CN']);
+  assert.deepEqual(laneTranslationLocales('translation:\n  primary: zh-CN\n'), null);
+  assert.deepEqual(laneTranslationLocales(''), null);
+  assert.deepEqual(laneTranslationLocales(undefined), null);
+  // A top-level key after the block ends the scan; later `locales:`-shaped
+  // lines outside the translation block never leak in.
+  assert.deepEqual(
+    laneTranslationLocales('translation:\n  primary: zh-CN\ncuration:\n  english:\n    locales:\n      - ja-JP\n'),
+    null,
+  );
 });
 
 test('a dormant terraform ja gate rejects ja candidate-derived declarations', () => {

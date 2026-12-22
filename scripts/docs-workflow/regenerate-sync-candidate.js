@@ -12,10 +12,6 @@ const {
   pathMatches,
 } = require('./master-tooling-sync.js');
 
-// The terraform ja publication gate reads the committed lane config through
-// the same plain-JS loader the refresh lane uses.
-const {laneConfigPath, loadLaneConfig} = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'lane-config'));
-
 const COMMIT_SHA = /^[0-9a-f]{40}$/;
 
 // Phase 1 regenerates the REST reference publication from the candidate's
@@ -60,9 +56,61 @@ const TERRAFORM_JA_DERIVED_PATHS = Object.freeze([
   'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
 ]);
 
-function terraformJaPublicationEnabled({laneConfig} = {}) {
-  const config = laneConfig ?? loadLaneConfig(laneConfigPath('terraform'), {expectedId: 'terraform'});
-  return Array.isArray(config?.translation?.locales) && config.translation.locales.includes('ja-JP');
+const TERRAFORM_LANE_PATH = path.join('packages', 'docs-tooling', 'src', 'reference', 'terraform', 'lane.yaml');
+
+// The sync rehearsal runs this module without workspace dependencies
+// installed (the first fix attempt failed in CI on `require('ajv/dist/2020')`
+// pulled in through the shared lane-config loader), so the gate reader parses
+// the committed terraform lane.yaml with a targeted block-style scan instead
+// of importing the schema-validating loader. `lane.schema.json` stays the
+// authority for the file's shape; this reader only consumes the one
+// `translation.locales` block the gate needs.
+function laneTranslationLocales(yamlText) {
+  if (typeof yamlText !== 'string') return null;
+  const lines = yamlText.split(/\r?\n/);
+  let inTranslation = false;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (/^translation:\s*(?:#.*)?$/.test(line)) {
+      inTranslation = true;
+      continue;
+    }
+    if (/^[^\s#]/.test(line)) {
+      inTranslation = false;
+      continue;
+    }
+    if (!inTranslation) continue;
+    const inline = line.match(/^\s+locales:\s*\[([^\]]*)\]\s*(?:#.*)?$/);
+    if (inline) {
+      return inline[1].split(',').map(entry => entry.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+    }
+    if (/^\s+locales:\s*(?:#.*)?$/.test(line)) {
+      const locales = [];
+      for (let scan = index + 1; scan < lines.length; scan += 1) {
+        const item = lines[scan].match(/^\s+-\s+(.+?)\s*(?:#.*)?$/);
+        if (!item) break;
+        locales.push(item[1].replace(/^['"]|['"]$/g, ''));
+      }
+      return locales;
+    }
+  }
+  return null;
+}
+
+function terraformJaPublicationEnabled({cwd = process.cwd(), laneConfig, laneYaml} = {}) {
+  if (laneConfig) {
+    return Array.isArray(laneConfig?.translation?.locales) && laneConfig.translation.locales.includes('ja-JP');
+  }
+  let text = laneYaml;
+  if (text === undefined) {
+    try {
+      text = fs.readFileSync(path.join(cwd, TERRAFORM_LANE_PATH), 'utf8');
+    } catch (error) {
+      throw new Error(`CLOUD_SYNC_TERRAFORM_LANE_UNREADABLE: cannot read ${TERRAFORM_LANE_PATH} from ${cwd}: ${error.message}`);
+    }
+  }
+  const locales = laneTranslationLocales(text);
+  return Array.isArray(locales) && locales.includes('ja-JP');
 }
 
 function effectiveTerraformDerivedPaths({terraformJa = terraformJaPublicationEnabled()} = {}) {
@@ -388,6 +436,7 @@ module.exports = {
   referenceManifestCommand,
   assertPhasesMatchContract,
   effectiveTerraformDerivedPaths,
+  laneTranslationLocales,
   terraformJaPublicationEnabled,
   regenerateSyncCandidate,
   restPublicationCommands,
