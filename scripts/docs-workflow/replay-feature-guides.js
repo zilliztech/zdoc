@@ -14,12 +14,34 @@ const { compareReports, pilot, steps } = require('./replay-feature-guides-compar
 const root = path.resolve(__dirname, '../..')
 const declaration = 'releases/features/' + pilot + '.yaml'
 const git = (cwd, ...args) => execFileSync('git', ['--no-replace-objects', ...args], {
-  cwd, encoding: 'utf8', env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' },
+  cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+  env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' },
 }).trim()
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 
+// The replay roots are parentless, but the site validators still read historical
+// objects. Check the data repository itself before either expensive generation.
+function verifyReferenceHistory(data, dev, runGit = git) {
+  assert.equal(runGit(data, 'rev-parse', '--is-shallow-repository'), 'false',
+    'Feature replay needs full dev history for reference validation')
+  const manifest = file => JSON.parse(runGit(data, 'cat-file', 'blob', dev + ':' + file))
+  const en = manifest('generated/en/manifests/reference.json')
+  const zh = manifest('generated/zh-CN/manifests/reference-translations.json')
+  const commits = new Set([en.sourceCommit])
+  for (const row of [...zh.records, ...(zh.pendingRecords ?? []), ...(zh.languageExcludedRecords ?? [])]) {
+    commits.add(row.sourceCommit)
+  }
+  for (const sha of commits) {
+    assert.match(sha, /^[0-9a-f]{40}$/)
+    assert.equal(runGit(data, 'cat-file', '-t', sha), 'commit')
+    assert.equal(runGit(data, 'cat-file', '-t', sha + ':content/en/reference'), 'tree')
+  }
+  return commits.size
+}
+
 function prepareSandbox(parent, data, dev) {
   assert.match(dev, /^[0-9a-f]{40}$/)
+  console.info('Checked reference source revisions', verifyReferenceHistory(data, dev))
   const workspace = path.join(parent, 'master')
   const bare = path.join(parent, 'replay.git')
   const tree = git(data, 'rev-parse', '--verify', dev + '^{tree}')
@@ -146,4 +168,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { prepareSandbox, changeStage }
+module.exports = { prepareSandbox, changeStage, verifyReferenceHistory }

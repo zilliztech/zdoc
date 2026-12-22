@@ -79,6 +79,9 @@ preflight. Review the newer input before starting a fresh comparison. If the
 pilot is no longer at `next` or its affected pages have changed, update the
 fixture and its checks in a reviewed PR before using the results.
 
+Both jobs fetch the pinned dev commit with its full history. Before generating
+Guides, they check that the English and Chinese reference manifests' source
+commits and trees are available. The site builds still validate their contents.
 Both jobs import the same source and dev trees into local Git repositories.
 They generate a cold seed, promote only the pilot, then withdraw it. Each
 transition runs the regular site checks and builds English, Japanese and

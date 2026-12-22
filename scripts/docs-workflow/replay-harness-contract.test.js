@@ -59,6 +59,10 @@ test('the real Feature replay is optional, compares one pinned input and has no 
   assert.equal(jobs.feature_replay.needs, 'feature_baseline')
   assert.equal(jobs.feature_replay['runs-on'], 'ubuntu-24.04')
   assert.deepEqual(jobs.feature_replay.strategy.matrix.lane, ['full', 'incremental'])
+  const fetch = jobs.feature_replay.steps.find(step => step.run?.includes('git init --bare')).run
+  assert.match(fetch, /fetch --no-tags --no-recurse-submodules https:\/\/github\.com\/zilliztech\/zdoc\.git "\$DEV_SHA"/)
+  assert.doesNotMatch(fetch, /--(?:depth|shallow|filter)/)
+  assert.match(fetch, /rev-parse FETCH_HEAD\)" = "\$DEV_SHA"/)
   assert.deepEqual(jobs.feature_comparison.needs, ['feature_baseline', 'feature_replay'])
   for (const job of [jobs.feature_replay, jobs.feature_comparison]) {
     assert.deepEqual(job.permissions, { contents: 'read' })

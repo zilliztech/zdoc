@@ -121,7 +121,8 @@ jobs:
         run: |
           set -euo pipefail
           git init --bare "$RUNNER_TEMP/data.git"
-          git -C "$RUNNER_TEMP/data.git" fetch --depth=1 --no-tags https://github.com/zilliztech/zdoc.git "$DEV_SHA"
+          # Site builds authenticate reference sources at earlier dev commits.
+          git -C "$RUNNER_TEMP/data.git" fetch --no-tags --no-recurse-submodules https://github.com/zilliztech/zdoc.git "$DEV_SHA"
           test "$(git -C "$RUNNER_TEMP/data.git" rev-parse FETCH_HEAD)" = "$DEV_SHA"
           git clone --no-checkout --no-tags https://github.com/milvus-io/milvus-docs.git "$RUNNER_TEMP/milvus-docs"
       - name: Replay seed, promotion and withdrawal on a local bare repository

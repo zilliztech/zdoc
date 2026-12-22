@@ -8,6 +8,7 @@ const test = require('node:test')
 const ts = require('typescript')
 const { loadTypeScript } = require('../lib/load-typescript')
 const { compareReports, steps } = require('./replay-feature-guides-compare')
+const { verifyReferenceHistory } = require('./replay-feature-guides')
 const root = path.resolve(__dirname, '../..')
 const { FEATURE_RELEASE_TOOL_PATHS, planGuidesIncrementalPublish } = loadTypeScript(
   path.join(root, 'packages/docs-tooling/src/toc/core/incremental-plan.ts'))
@@ -56,6 +57,36 @@ function checkImports(file, source) {
   visit(ast)
   return bad
 }
+
+test('reference preflight rejects shallow or incomplete dev inputs before generating Guides', () => {
+  const dev = 'a'.repeat(40)
+  const en = { sourceCommit: 'b'.repeat(40) }
+  const zh = { records: [en, { sourceCommit: 'c'.repeat(40) }] }
+  const seen = []
+  const runGit = (cwd, cmd, flag, object) => {
+    assert.equal(cwd, 'data.git')
+    if (cmd === 'rev-parse') return 'false'
+    assert.equal(cmd, 'cat-file')
+    if (flag === 'blob') {
+      assert.ok(object.startsWith(dev + ':generated/'))
+      return JSON.stringify(object.includes('/en/') ? en : zh)
+    }
+    if (object.endsWith(':content/en/reference')) return 'tree'
+    seen.push(object)
+    return 'commit'
+  }
+  const check = () => verifyReferenceHistory('data.git', dev, runGit)
+  assert.throws(() => verifyReferenceHistory('data.git', dev, () => 'true'), /full dev history/)
+  assert.equal(check(), 2)
+  assert.deepEqual(seen, [en.sourceCommit, zh.records[1].sourceCommit])
+  zh.pendingRecords = [{ sourceCommit: 'd'.repeat(40) }]
+  zh.languageExcludedRecords = [{ sourceCommit: 'e'.repeat(40) }]
+  assert.equal(check(), 4)
+  assert.throws(() => verifyReferenceHistory('data.git', dev, (...args) =>
+    args[3] === en.sourceCommit + ':content/en/reference' ? 'missing' : runGit(...args)), /missing/)
+  zh.records.push({ sourceCommit: 'HEAD' })
+  assert.throws(check, /HEAD/)
+})
 
 test('only the CLI, its release tools and tests may consume the six release-only modules', () => {
   const files = execFileSync('git', ['ls-files', '-z', '--', 'packages', 'scripts', 'apps'], {
