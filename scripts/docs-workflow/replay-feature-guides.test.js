@@ -67,6 +67,7 @@ function knownLoader(file, node, ast, source) {
 function checkImports(file, source, observed = new Set()) {
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
   const bad = []
+  const pathAliases = new Set()
   const directory = path.posix.dirname(file)
   const runtime = compiler.test(file) || publisher.test(file) || file.startsWith('packages/publication-adapters/src/') ||
     file === 'packages/docs-ui/src/shared/utils/docHeadingTags.ts'
@@ -100,20 +101,28 @@ function checkImports(file, source, observed = new Set()) {
   function visit(node) {
     if (file === 'packages/docs-tooling/src/toc/core/incremental-plan.ts' &&
         ts.isVariableDeclaration(node) && node.name.getText(ast) === 'FEATURE_RELEASE_TOOL_PATHS') return
+    if ((ts.isImportSpecifier(node) || ts.isBindingElement(node)) &&
+        ['join', 'resolve'].includes(node.propertyName?.text)) pathAliases.add(node.name.text)
     if (ts.isStringLiteralLike(node)) {
       // Only bare entries of these exact path lists describe policy. Imports
       // nested inside their declarations are still runtime dependencies.
       const declaration = ts.isArrayLiteralExpression(node.parent) && ts.findAncestor(node.parent, ts.isVariableDeclaration)
       const policyLiteral = declaration && declaration.name.getText(ast) === pathLists.get(file)
       check(path.posix.join(directory, node.text), policyLiteral)
-      check(node.text, policyLiteral)
+      check(path.posix.normalize(node.text), policyLiteral)
     }
     if (ts.isCallExpression(node)) {
       const loader = node.expression.getText(ast)
-      if (loader === 'path.join' || loader === 'path.resolve') {
-        // Check both possible working directories for file reads. A guessed
-        // working directory must never make an unresolved loader acceptable.
+      if (/(?:^|\.)(?:join|resolve)$/.test(loader) || pathAliases.has(loader)) {
+        // A dynamic workspace can still have a literal repository-relative
+        // suffix. Check it for reads only. Never resolve a loader by guessing.
         const targets = new Set([staticPath(node, '.'), staticPath(node, directory)])
+        const start = node.arguments.findLastIndex(arg => !ts.isStringLiteralLike(arg)) + 1
+        const tail = node.arguments.slice(start).map(arg => arg.text)
+        if (tail.length) {
+          targets.add(path.posix.join('.', ...tail))
+          targets.add(path.posix.join(directory, ...tail))
+        }
         for (const target of targets) if (target) check(target)
       }
       if (!tools.has(file) && runtime &&
@@ -216,19 +225,30 @@ test('the planner and engine exempt exactly the same two files already outside t
   assert.deepEqual(engine.productionEngineFiles([{ path: neighbor }]), [{ path: neighbor }])
 })
 
-test('publisher reads cannot assemble exempt paths from repository-relative literals or the working directory', () => {
+test('publisher reads cannot assemble exempt paths from literals, the working directory or a dynamic root', () => {
   const file = 'scripts/docs-workflow/pure-git-guides-publish.js'
   const missed = []
-  for (const target of [review, prose]) {
+  for (const target of [review, prose, state, manual]) {
     const dir = path.posix.dirname(target)
     const name = path.posix.basename(target)
     const relative = path.posix.relative(path.posix.dirname(file), dir)
+    const parts = target.split('/').map(segment => JSON.stringify(segment)).join(', ')
+    const sources = [`fs.readFileSync('./${target}')`, `const input = './${dir}/./${name}'; readFile(input)`]
     for (const method of ['join', 'resolve']) {
-      for (const base of [`'${dir}'`, `'./${dir}'`, `process.cwd(), '${dir}'`, `'${relative}'`]) {
-        const source = `fs.readFileSync(path.${method}(${base}, '${name}'))`
-        if (!checkImports(file, source).includes(target)) missed.push(source)
+      for (const base of [`'${dir}'`, `'./${dir}'`, `process.cwd(), '${dir}'`, `'${relative}'`,
+        `workspace, '${dir}'`, `buildWorktree, './${dir}'`]) {
+        sources.push(`fs.readFileSync(path.${method}(${base}, '${name}'))`)
       }
+      sources.push(
+        `const p = require('node:path'); fs.readFileSync(p.${method}(buildWorktree, ${parts}))`,
+        `const { ${method}: compose } = require('path'); readFileSync(compose(root, checkout, ${parts}))`,
+        `import { ${method} } from 'node:path'; readFileSync(${method}(workspace, ${parts}))`,
+        `import { ${method} as ${method}Path } from 'node:path'; readFile(${method}Path(root, ${parts}))`,
+      )
+      assert.ok(checkImports(file, `require(path.${method}(workspace, 'ordinary', 'file.js'))`).length)
+      assert.deepEqual(checkImports(file, `fs.readFileSync(path.${method}(workspace, '${dir}', '${name}.bak'))`), [])
     }
+    for (const source of sources) if (!checkImports(file, source).includes(target)) missed.push(source)
   }
   assert.deepEqual(missed, [])
 })

@@ -244,6 +244,49 @@ test('a current watermark must authenticate as a regular file with both site dec
   }
 })
 
+for (const field of ['updated_at', 'toc_tree_sha256']) {
+  test('a matching watermark rejects array coercion of ' + field, t => {
+    const {sync, state, check} = currentFixture(t)
+    const target = field === 'updated_at' ? state : state.sites.en
+    target[field] = [target[field]]
+    sync(state)
+    check(/Invalid Guides publish state metadata/)
+  })
+}
+
+for (const [list, entry] of [['devOwnedPaths', null], ['masterAuthoritativePaths', 'content/unsafe\nname']]) {
+  test('a matching watermark cannot hide an invalid entry in ' + list, t => {
+    const {cwd, env, git, sync, state, check} = currentFixture(t)
+    const file = path.join(cwd, contract)
+    const ownership = JSON.parse(fs.readFileSync(file, 'utf8'))
+    ownership[list].push(entry)
+    fs.writeFileSync(file, JSON.stringify(ownership))
+    git('commit', '-m', 'malformed ownership', '--', contract)
+    env.TOOLING_SHA = git('rev-parse', 'HEAD')
+    git('push', 'origin', 'master')
+    sync({...state, last_published_master_sha: env.TOOLING_SHA, dev_baseline_sha: env.TOOLING_SHA})
+    check(/selected master ownership contract/)
+  })
+}
+
+test('both production path lists reject malformed entries while the offline reader preserves fallback', () => {
+  const {createGuidesStateReader} = require('./master-tooling-sync-guides-state')
+  const valid = {devOwnedPaths: ['content'], masterAuthoritativePaths: ['content/home.md']}
+  let ownership = valid
+  const reader = createGuidesStateReader(() => ({status: 0, stdout: JSON.stringify(ownership)}))
+  assert.deepEqual(reader.requireProductionOwnership('.', en), valid)
+  for (const list of Object.keys(valid)) {
+    for (const entry of [null, 1, ['content'], '', '  ', '.', './', '/absolute', 'a/../b', 'a\\..\\b',
+      'a\0b', 'a\tb', 'a\x7fb', './' + valid[list][0] + '/']) {
+      ownership = {...valid, [list]: [...valid[list], entry]}
+      assert.throws(() => reader.requireProductionOwnership('.', en), /selected master ownership contract/, JSON.stringify(ownership))
+    }
+  }
+  ownership = {}
+  assert.throws(() => reader.requireProductionOwnership('.', en), /selected master ownership contract/)
+  assert.deepEqual(reader.loadOwnershipContractFromCommit('.', en), {devOwnedPaths: undefined, masterAuthoritativePaths: undefined})
+})
+
 test('a matching state cannot bypass run identity, checkout, input validation or an unexpected candidate', t => {
   const {env, git, sync, state, check} = currentFixture(t)
   check(/merge-base/)

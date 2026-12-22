@@ -11,6 +11,22 @@ function requireSha40(value, label) {
   return value
 }
 
+// Check the workflow's repository-relative lists before the pre-install path
+// can skip the planner. The planner also rejects non-strings and controls.
+function validOwnershipPaths(paths) {
+  if (!Array.isArray(paths) || !paths.length) return false
+  const seen = new Set()
+  for (const entry of paths) {
+    if (typeof entry !== 'string' || /[\x00-\x1f\x7f]/u.test(entry)) return false
+    const relative = entry.trim().replaceAll('\\', '/').replace(/^\.\//u, '')
+    if (relative.startsWith('/') || relative.includes('..')) return false
+    const normalized = relative.split('/').filter(part => part && part !== '.').join('/')
+    if (!normalized || seen.has(normalized)) return false
+    seen.add(normalized)
+  }
+  return true
+}
+
 // Run the same commit reads before dependency setup and in the publisher.
 // The caller supplies its Git runner so publication retains its sanitized environment.
 function createGuidesStateReader(git) {
@@ -110,10 +126,12 @@ function createGuidesStateReader(git) {
     }
     const sites = [publishState.sites?.en, publishState.sites?.['zh-CN']]
     if (!['guides-only', 'mixed'].includes(publishState.route) ||
-        !Number.isFinite(Date.parse(publishState.updated_at)) ||
+        typeof publishState.updated_at !== 'string' || !Number.isFinite(Date.parse(publishState.updated_at)) ||
         !sites.some(site => site?.affected) ||
         sites.some(site => typeof site?.affected !== 'boolean' || typeof site?.published !== 'boolean' ||
-          (site.affected ? !/^[a-f0-9]{64}$/u.test(site.toc_tree_sha256) : site.published))) {
+          (site.affected
+            ? typeof site.toc_tree_sha256 !== 'string' || !/^[a-f0-9]{64}$/u.test(site.toc_tree_sha256)
+            : site.published))) {
       throw new Error('Invalid Guides publish state metadata')
     }
     return { baseMasterSha, source: 'publish_state', forceBootstrap: false }
@@ -142,7 +160,7 @@ function createGuidesStateReader(git) {
 
   function requireProductionOwnership(repositoryRoot, masterSha) {
     const ownership = loadOwnershipContractFromCommit(repositoryRoot, masterSha)
-    if (!ownership?.devOwnedPaths?.length || !ownership.masterAuthoritativePaths?.length) {
+    if (!validOwnershipPaths(ownership?.devOwnedPaths) || !validOwnershipPaths(ownership?.masterAuthoritativePaths)) {
       throw new Error('Production Guides require the selected master ownership contract')
     }
     return ownership
