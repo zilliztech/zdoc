@@ -5,8 +5,8 @@
   "page": "use-bulkwriter",
   "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
   "inputs": {
-    "master_commit": "ecbd72cda69b3ff9d5411b4848aeeee4eede0585",
-    "dev_commit": "10deb39f1db167d8e586c6b1bcbd320698205eb9",
+    "master_commit": "5ffb55338e64a70fe5c4f64c61cc92cd20f36279",
+    "dev_commit": "2e02b6a3550a07a72cccbd1ff1da787ffd6bfbf5",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50758878059",
+  "fetch_run_id": "50943944577",
   "reference_record_id": "toc210a82a7c76562cc5bb966f6"
 }
