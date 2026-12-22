@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "manage-cluster",
-    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",
-    "file_sha256": "bd21926b1cfdedfa98abe31bc2b548710e286c64f3aa7755f97252266660746b",
+    "file_sha256": "10a15e6b0666430813edcf077c9c52cbec7f52cc5622fab05a1b15d69f9b81f9",
     "channels": {
-      "current_sha256": "28edafebf7718e459a3d312aed82e665bc39b5f9d4c307258e328df17f934671",
-      "next_sha256": "28edafebf7718e459a3d312aed82e665bc39b5f9d4c307258e328df17f934671"
+      "current_sha256": "e457aa287bc1a0d7b7069a319fdebef3c86e5de217488e115deb4f43c51456bc",
+      "next_sha256": "e457aa287bc1a0d7b7069a319fdebef3c86e5de217488e115deb4f43c51456bc"
     }
   },
   "zh_reviewed": {
     "source_sha256": "c55db7301ada8888503051dd0317211fdb3e23aee3d68a3d28e4b16ea2ab2a6a",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -70,14 +70,14 @@
     },
     {
       "anchor": "upgrade-cluster-for-preview-features",
-      "en_sha256": "9ce86ffb7ae641ede450d7ef5cfa6a2e713760c16eee33b056649286d47c247d",
-      "zh_sha256": "86d782058140507c8cf9b12d32a44a65757d6655ff50be01e87521badae25676",
+      "en_sha256": "bb05a6ea77903f417527278eae295a9478d4e5c09c7aaab0961ff6be7494f80a",
+      "zh_sha256": "f42020e6282c43c950393154843231b9d8e60162c008b8a468fbdd62dca1f55a",
       "code_blocks": []
     },
     {
       "anchor": "convert-to-a-global-cluster",
-      "en_sha256": "d83bada371324a64f5b121fce2919d8708a17a04ae0ed12c0a22f250b6d0a130",
-      "zh_sha256": "114aae287a7dfb5c670b558032d46cc3b9ba12b6e25ba7540aca21b8f7655db6",
+      "en_sha256": "8d887d3bfc9b7f8f38ac7ed6b9bede9bb5d5f499f43b9da694f3ea0f24860220",
+      "zh_sha256": "6badc524948dbd10b7dfdc5ea86bc7917431aa33b9e3adc24b89e450aee5354d",
       "code_blocks": []
     },
     {
