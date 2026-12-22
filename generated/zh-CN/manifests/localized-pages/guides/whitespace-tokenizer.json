@@ -5,8 +5,8 @@
   "page": "whitespace-tokenizer",
   "page_url": "tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer",
   "inputs": {
-    "master_commit": "18a2bd64dcb310ea637bd77264d6774a9857f081",
-    "dev_commit": "89e678b941d81d939f2d2739c935a18ca4202fcd",
+    "master_commit": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
+    "dev_commit": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50944968320",
+  "fetch_run_id": "50985010546",
   "reference_record_id": "toc1e54adf7df06f63ca8a62288"
 }

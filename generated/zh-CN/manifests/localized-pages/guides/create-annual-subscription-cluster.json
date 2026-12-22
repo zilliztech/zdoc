@@ -5,8 +5,8 @@
   "page": "create-annual-subscription-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/create-annual-subscription-cluster",
   "inputs": {
-    "master_commit": "d6856f0264eaf4344bebe7309d9091ac5e628eb4",
-    "dev_commit": "d0bea2d22312281a147332575894f7e8c64d4c29",
+    "master_commit": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
+    "dev_commit": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -38,6 +38,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "50984769891",
+  "fetch_run_id": "50985010546",
   "reference_record_id": "toc06affcc608ff2d79642e4e91"
 }
