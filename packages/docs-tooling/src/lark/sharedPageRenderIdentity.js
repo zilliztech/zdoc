@@ -89,11 +89,18 @@ function devMdPaths(files, group = 'guides') {
  *  test-only shared-docs/manuals PR re-render all shared pages with byte-identical
  *  outputs, so the digest projects the production inventory only. The pinned
  *  worktree integrity check still covers the full ENGINE_PATHS tree — only the
- *  identity ignores test files. */
+ *  identity ignores these files. */
 const ENGINE_TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/
 const ENGINE_TEST_PATH = /(?:^|\/)testing\//
+// Keep this exact list in sync with the pure Guides planner. Neither manual
+// proposal decisions nor package documentation participate in any render.
+const SHARED_DOCS_TOOL_PATHS = Object.freeze([
+  'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts',
+  'packages/docs-tooling/src/shared-docs/README.md',
+])
 function productionEngineFiles(files) {
-  return (files || []).filter(file => !ENGINE_TEST_FILE.test(file.path) && !ENGINE_TEST_PATH.test(file.path))
+  return (files || []).filter(file => !ENGINE_TEST_FILE.test(file.path) && !ENGINE_TEST_PATH.test(file.path)
+    && !SHARED_DOCS_TOOL_PATHS.includes(file.path))
 }
 /** Canonical engine inventory digest; receipt inputs carry it as tools.engine_sha256
  *  so every validation context can recompute the identity without a master checkout. */
@@ -177,4 +184,4 @@ function retainedReceiptIdentity(inputs, page, group = 'guides') {
   return {current, legacy: preConsolidation ? renderIdentity({...projection, overlay: preConsolidationOverlayInventory(inventory, page)}).inputs_sha256 : null}
 }
 
-module.exports = {ENGINE_PATHS, renderIdentity, receiptProjection, overlayInventory, devMdPaths, productionEngineFiles, engineDigest, receiptImages, resolveMd2mdVersion, legacyReceiptInputsDigest, retainedReceiptIdentity}
+module.exports = {ENGINE_PATHS, SHARED_DOCS_TOOL_PATHS, renderIdentity, receiptProjection, overlayInventory, devMdPaths, productionEngineFiles, engineDigest, receiptImages, resolveMd2mdVersion, legacyReceiptInputsDigest, retainedReceiptIdentity}

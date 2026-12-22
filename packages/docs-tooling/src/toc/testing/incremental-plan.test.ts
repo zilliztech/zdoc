@@ -250,6 +250,84 @@ describe('planGuidesIncrementalPublish', () => {
     }
   })
 
+  const review = 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts'
+  const prose = 'packages/docs-tooling/src/shared-docs/README.md'
+  const zh = 'localized-docs/zh-CN/guides/pages/text-match/source.md'
+  const batchReason = 'shared-docs-tooling-batch'
+
+  it.each([
+    { paths: [review] }, { paths: [prose] }, { paths: [review, prose] },
+    { paths: ['./' + review, review.replaceAll('/', '\\'), '/' + prose, '.', ''] },
+  ])('syncs only the normalized manual tooling paths $paths without publishing', ({ paths }) => {
+    const expected = paths.length === 1 ? paths : [prose, review]
+    expect(planGuidesIncrementalPublish({ changedPaths: paths })).toMatchObject({
+      route: 'tooling-only', needsToolingSync: true, needsGuidesPublish: false,
+      changedPaths: expected, toolingPaths: expected, guidesPaths: [], compilerKernelPaths: [],
+      en: { affected: false, rebuildAll: false, needsUpstreamMilvusRepo: false, reasons: [] },
+      zh: { affected: false, reasons: [] },
+    })
+  })
+
+  it.each([
+    { tooling: [review, 'scripts/helper.js'], localized: [], pages: [] },
+    { tooling: [prose], localized: [zh], pages: ['text-match'] },
+    { tooling: [prose, review], localized: [zh], pages: ['text-match'] },
+    { tooling: [prose, review], localized: ['localized-docs/zh-CN/guides/pages/quick-start/.baseline.json', zh],
+      pages: ['quick-start', 'text-match'] },
+  ])('refreshes Cloud with a companion and preserves localized pages $pages', ({ tooling, localized, pages }) => {
+    const plan = planGuidesIncrementalPublish({ changedPaths: [...tooling, ...localized] })
+    expect(plan).toMatchObject({
+      route: 'mixed', needsToolingSync: true, needsGuidesPublish: true,
+      toolingPaths: tooling, guidesPaths: localized, compilerKernelPaths: [],
+      en: { affected: true, rebuildAll: true, needsUpstreamMilvusRepo: false, tocChanged: false,
+        cloudPages: [], sharedPages: [], reasons: [batchReason] },
+      zh: { affected: pages.length > 0, rebuildAll: false, tocChanged: false, localizedPages: pages,
+        reasons: pages.map(page => 'localized-page:' + page) },
+    })
+  })
+
+  it('keeps English page IDs, inherited paths and independent upstream requirements in mixed batches', () => {
+    const cloud = 'cloud-docs/guides/pages/cloud-guide/page.yaml'
+    const shared = 'shared-docs/guides/pages/insert-entities/lock.yaml'
+    for (const paths of [[cloud], [cloud, shared, zh], [shared], ['toc/en/guides/index.yaml'],
+      ['config/guides/en/product-names.yaml'], ['releases/features/dynamic-schema-v2.yaml']]) {
+      const content = planGuidesIncrementalPublish({ changedPaths: paths })
+      const plan = planGuidesIncrementalPublish({ changedPaths: [review, prose, ...paths] })
+      expect(plan, paths.join(', ')).toMatchObject({
+        route: 'mixed', toolingPaths: [prose, review], guidesPaths: content.guidesPaths,
+        compilerKernelPaths: [], zh: content.zh,
+        en: { ...content.en, rebuildAll: true, reasons: [...content.en.reasons, batchReason].sort() },
+      })
+    }
+  })
+
+  it('leaves adjacent and unknown shared-docs compiler inputs bound even with exempt paths', () => {
+    for (const file of ['core/cloud-proposal.ts', 'core/cloud-adjudication.tsx', 'core/cloud-adjudication.ts/other',
+      'core/README.md', 'README.md.bak', 'adapters/updates/new.ts']) {
+      const input = 'packages/docs-tooling/src/shared-docs/' + file
+      expect(planGuidesIncrementalPublish({ changedPaths: [review, prose, input] }), input).toMatchObject({
+        route: 'mixed', compilerKernelPaths: [input], toolingPaths: [review, prose, input].sort(),
+        en: { affected: true, rebuildAll: true, needsUpstreamMilvusRepo: true,
+          reasons: ['compiler-kernel:shared-docs', batchReason] }, zh: { affected: false },
+      })
+    }
+  })
+
+  it('checks ownership before manual tooling classification and preserves bootstrap', () => {
+    const forbidden = 'content/en/forbidden.md'
+    expect(planGuidesIncrementalPublish({ changedPaths: [review, forbidden] }).forbiddenDevOwned).toEqual([forbidden])
+    expect(planGuidesIncrementalPublish({
+      changedPaths: [review, prose, zh], devOwnedPaths: [review, prose], masterAuthoritativePaths: [prose],
+    })).toMatchObject({
+      forbiddenDevOwned: [review], toolingPaths: [prose], en: { affected: false, reasons: [] },
+    })
+    expect(planGuidesIncrementalPublish({ changedPaths: [review, prose], forceBootstrap: true })).toMatchObject({
+      route: 'mixed', forceBootstrap: true, toolingPaths: [prose, review], compilerKernelPaths: [],
+      en: { affected: true, rebuildAll: true, needsUpstreamMilvusRepo: true, reasons: ['force-bootstrap'] },
+      zh: { affected: true, rebuildAll: true, reasons: ['force-bootstrap'] },
+    })
+  })
+
   const featureRoot = 'packages/docs-tooling/src/features/'
   const releaseTools = [
     'release.ts', 'adapters/github.ts', 'adapters/pilot.ts',

@@ -10,46 +10,107 @@ const { loadTypeScript } = require('../lib/load-typescript')
 const { compareReports, steps } = require('./replay-feature-guides-compare')
 const { verifyReferenceHistory } = require('./replay-feature-guides')
 const root = path.resolve(__dirname, '../..')
-const { FEATURE_RELEASE_TOOL_PATHS, planGuidesIncrementalPublish } = loadTypeScript(
+const { FEATURE_RELEASE_TOOL_PATHS, SHARED_DOCS_TOOL_PATHS, planGuidesIncrementalPublish } = loadTypeScript(
   path.join(root, 'packages/docs-tooling/src/toc/core/incremental-plan.ts'))
 const tools = new Set(FEATURE_RELEASE_TOOL_PATHS)
-const cli = 'packages/docs-tooling/src/cli-main.ts'
-const compiler = /^packages\/docs-tooling\/src\/(?:features|cloud-docs|toc|shared-docs|localized-docs|mdx|markdown|manuals)\//
+const review = 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts'
+const prose = 'packages/docs-tooling/src/shared-docs/README.md'
+const state = 'scripts/lib/cloud-adjudication-state.js'
+const manual = 'scripts/lib/shared-docs-manual-adjudication.js'
 
-// Check literals as well as import declarations. The CJS adapters also use
-// loadTypeScript(path.join(__dirname, ...)) and require.resolve(...).
-function checkImports(file, source) {
-  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest)
+const cli = 'packages/docs-tooling/src/cli-main.ts'
+const compiler = /^packages\/docs-tooling\/src\/(?:features|cloud-docs|toc|shared-docs|localized-docs|mdx|markdown|manuals|lark|workflows)\//
+const publisher = /^scripts\/docs-workflow\/(?:guides-|pure-git-guides-publish|master-tooling-sync-guides|generate-guides-sidebars)/
+const manualWorkflows = ['adjudicate-proposals', 'cloud-pages-propose', 'cloud-pages-register', 'cloud-pages-stage',
+  'manual-cloud-propose', 'manual-stage-cloud-patches'].map(name => 'scripts/docs-workflow/shared-docs-' + name)
+const manualEdges = new Set([
+  state + ' -> ' + review, manual + ' -> ' + review,
+  ...manualWorkflows.map(file => file + '.js -> ' + state),
+  'scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js -> ' + manual,
+])
+const pathLists = new Map([
+  ['packages/docs-tooling/src/toc/core/incremental-plan.ts', 'SHARED_DOCS_TOOL_PATHS'],
+  ['packages/docs-tooling/src/lark/sharedPageRenderIdentity.js', 'SHARED_DOCS_TOOL_PATHS'],
+  ['packages/docs-tooling/src/shared-docs/adapters/updates/fetch-producer-profile.ts', 'NON_GUIDES_FETCH_EXACT'],
+  ['packages/docs-tooling/src/shared-docs/adapters/updates/batch-github.ts', 'batchMasterExcludedExact'],
+  ['scripts/docs-workflow/shared-guides-update/discover.mjs', 'batchMasterExcludedExact'],
+])
+const moduleKey = target => target.replace(/[?#].*$/, '').replace(/\.[cm]?[jt]s$/, '')
+const manualModules = new Map([review, prose, state, manual].map(file => [moduleKey(file), file]))
+
+// The publisher loads generated sidebars and two fixed modules through variables.
+// Do not allow an unknown dynamic import to bypass the dependency check.
+function knownLoader(file, node, ast, source) {
+  const call = node.getText(ast)
+  const scope = ts.findAncestor(node, ts.isFunctionDeclaration)?.name?.text
+  if (file === 'packages/docs-tooling/src/localized-docs/adapters/contract.ts') {
+    return scope === 'loadLocalizedContractSupport' && call === 'require(contractLoaderPath)' &&
+      source.includes("join(repoRoot, 'scripts/translation/localeContract.js')")
+  }
+  if (file === 'scripts/docs-workflow/pure-git-guides-publish.js') {
+    return (scope === 'loadWriteProvenance' && call === 'import(moduleUrl)' &&
+      source.includes("const moduleUrl = pathToFileURL(path.resolve(__dirname, '../build/write-provenance.mjs')).href")) ||
+      (scope === 'freshLoadSidebar' && call === 'require(resolved)' &&
+        source.includes('const resolved = path.resolve(filePath)'))
+  }
+  if (file === 'scripts/docs-workflow/generate-guides-sidebars.js') {
+    return scope === 'writeChineseToolsSidebar' && ['require.resolve(guidesFile)', 'require(guidesFile)'].includes(call) &&
+      source.includes('const guidesFile = requireRepoRelativeRegularFile(workspace, guidesSidebarPath,')
+  }
+  return file === 'scripts/docs-workflow/guides-toc-shadow-compare.js' &&
+    scope === 'loadShadowCompareCommand' && call === 'loadTypeScript(SHADOW_COMPARE_MODULE_PATH)' &&
+    source.includes('../../packages/docs-tooling/src/toc/commands/shadow-compare.ts')
+}
+
+// Keep the Feature literal guard. For manual tooling, distinguish actual imports
+// and file reads from path lists in the planner, render engine and producer policy.
+function checkImports(file, source, observed = new Set()) {
+  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
   const bad = []
   const directory = path.posix.dirname(file)
-  const check = target => {
-    if (tools.has(target.replace(/\.[cm]?[jt]s$/, '') + '.ts')) bad.push(target)
+  const runtime = compiler.test(file) || publisher.test(file) || file.startsWith('packages/publication-adapters/src/') ||
+    file === 'packages/docs-ui/src/shared/utils/docHeadingTags.ts'
+  const check = (target, policyLiteral = false) => {
+    const key = moduleKey(target)
+    if (file !== cli && !tools.has(file) && tools.has(key + '.ts')) bad.push(target)
+    if (runtime && manualWorkflows.includes(key)) bad.push(target)
+    if (policyLiteral || !manualModules.has(key)) return
+    const edge = file + ' -> ' + manualModules.get(key)
+    if (manualEdges.has(edge)) observed.add(edge)
+    else bad.push(target)
   }
   function staticPath(call) {
-    if (!ts.isCallExpression(call) || !/^path\.(join|resolve)$/.test(call.expression.getText(ast))) return false
+    if (!ts.isCallExpression(call) || !/^path\.(join|resolve)$/.test(call.expression.getText(ast))) return
     const [anchor, ...segments] = call.arguments
-    if (!anchor || !segments.length || !segments.every(ts.isStringLiteralLike)) return false
+    if (!anchor || !segments.length || !segments.every(ts.isStringLiteralLike)) return
+    const name = anchor.getText(ast)
     const tooling = file === 'packages/docs-tooling/src/shared-docs/adapters/initial-validation.cjs' &&
-      anchor.getText(ast) === 'tooling' && source.includes("const tooling = path.resolve(__dirname, '../../../../..')")
-    if (!tooling && anchor.getText(ast) !== '__dirname') return false
-    check(path.posix.join(tooling ? '' : directory, ...segments.map(item => item.text)))
-    return true
+      name === 'tooling' && source.includes("const tooling = path.resolve(__dirname, '../../../../..')")
+    const repo = name === 'REPOSITORY_ROOT' && source.includes("const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..')")
+    const base = tooling ? '.' : repo ? path.posix.join(directory, '../..') : name === '__dirname' ? directory : staticPath(anchor)
+    if (base !== undefined) return path.posix.join(base, ...segments.map(item => item.text))
   }
   function visit(node) {
     if (file === 'packages/docs-tooling/src/toc/core/incremental-plan.ts' &&
         ts.isVariableDeclaration(node) && node.name.getText(ast) === 'FEATURE_RELEASE_TOOL_PATHS') return
     if (ts.isStringLiteralLike(node)) {
-      check(path.posix.join(directory, node.text))
-      check(node.text)
+      // Only bare entries of these exact path lists describe policy. Imports
+      // nested inside their declarations are still runtime dependencies.
+      const declaration = ts.isArrayLiteralExpression(node.parent) && ts.findAncestor(node.parent, ts.isVariableDeclaration)
+      const policyLiteral = declaration && declaration.name.getText(ast) === pathLists.get(file)
+      check(path.posix.join(directory, node.text), policyLiteral)
+      check(node.text, policyLiteral)
     }
-    if (ts.isCallExpression(node) && !compiler.test(file)) staticPath(node)
-    if (ts.isCallExpression(node) && compiler.test(file)) {
+    if (ts.isCallExpression(node)) {
+      const target = staticPath(node)
+      if (target) check(target)
       const loader = node.expression.getText(ast)
-      if (['import', 'require', 'require.resolve', 'loadTypeScript'].includes(loader)) {
+      if (!tools.has(file) && runtime &&
+          ['import', 'require', 'require.resolve', 'loadTypeScript'].includes(loader)) {
         const arg = node.arguments[0]
-        const localeLoader = file === 'packages/docs-tooling/src/localized-docs/adapters/contract.ts' &&
-          node.getText(ast) === 'require(contractLoaderPath)' && source.includes("join(repoRoot, 'scripts/translation/localeContract.js')")
-        if (!arg || (!ts.isStringLiteralLike(arg) && !staticPath(arg) && !localeLoader)) bad.push(node.getText(ast))
+        if (!arg || (!ts.isStringLiteralLike(arg) && !staticPath(arg) && !knownLoader(file, node, ast, source))) {
+          bad.push(node.getText(ast))
+        }
       }
     }
     ts.forEachChild(node, visit)
@@ -88,24 +149,26 @@ test('reference preflight rejects shallow or incomplete dev inputs before genera
   assert.throws(check, /HEAD/)
 })
 
-test('only the CLI, its release tools and tests may consume the six release-only modules', () => {
+test('tracked production sources keep the six Feature tools and manual adapters outside Guides', () => {
   const files = execFileSync('git', ['ls-files', '-z', '--', 'packages', 'scripts', 'apps'], {
     cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
   }).split('\0')
-  assert.equal(tools.size, 6)
+  assert.deepEqual(FEATURE_RELEASE_TOOL_PATHS, ['release.ts', 'adapters/github.ts', 'adapters/pilot.ts',
+    'adapters/release.ts', 'adapters/review.ts', 'adapters/uat.ts'].map(file => 'packages/docs-tooling/src/features/' + file))
   for (const file of tools) {
     assert.ok(files.includes(file), file)
     assert.equal(planGuidesIncrementalPublish({ changedPaths: [file] }).route, 'tooling-only')
   }
   const failures = []
+  const observed = new Set()
   for (const file of files) {
-    if (file === cli || tools.has(file) || !/\.[cm]?[jt]sx?$/.test(file) ||
+    if (!/\.[cm]?[jt]sx?$/.test(file) ||
         /(?:\.(test|spec)\.[cm]?[jt]sx?$|\/(?:testing|__tests__|dist)\/)/.test(file)) continue
     const source = fs.readFileSync(path.join(root, file), 'utf8')
-    if (!compiler.test(file) && !source.includes('features')) continue
-    for (const name of checkImports(file, source)) failures.push([file, name])
+    for (const name of checkImports(file, source, observed)) failures.push([file, name])
   }
   assert.deepEqual(failures, [])
+  assert.deepEqual(observed, manualEdges)
 })
 
 test('guard catches compiler back-edges and unresolved dynamic dependencies', () => {
@@ -119,6 +182,49 @@ test('guard catches compiler back-edges and unresolved dynamic dependencies', ()
   ]) assert.ok(checkImports('packages/docs-tooling/src/features/parser.ts', source).length, source)
   assert.ok(checkImports('packages/docs-tooling/src/other/module.ts',
     "require(path.join(__dirname, '..', 'features', 'release.ts'))").length)
+})
+
+test('the planner and engine exempt exactly the same two files already outside the Guides producer profile', () => {
+  const engine = require('../../packages/docs-tooling/src/lark/sharedPageRenderIdentity')
+  const { isNonGuidesFetchProfilePath } = loadTypeScript(
+    path.join(root, 'packages/docs-tooling/src/shared-docs/adapters/updates/fetch-producer-profile.ts'))
+  assert.deepEqual(SHARED_DOCS_TOOL_PATHS, [review, prose])
+  assert.deepEqual(engine.SHARED_DOCS_TOOL_PATHS, SHARED_DOCS_TOOL_PATHS)
+  for (const file of SHARED_DOCS_TOOL_PATHS) {
+    assert.equal(isNonGuidesFetchProfilePath(file, 'blob'), true, file)
+    assert.equal(planGuidesIncrementalPublish({ changedPaths: [file] }).route, 'tooling-only')
+    assert.deepEqual(engine.productionEngineFiles([{ path: file }]), [])
+  }
+  const neighbor = 'packages/docs-tooling/src/shared-docs/core/cloud-next.ts'
+  assert.equal(isNonGuidesFetchProfilePath(neighbor, 'blob'), true)
+  assert.deepEqual(planGuidesIncrementalPublish({ changedPaths: [neighbor] }).compilerKernelPaths, [neighbor])
+  assert.deepEqual(engine.productionEngineFiles([{ path: neighbor }]), [{ path: neighbor }])
+})
+
+test('the compiler and publishers cannot load manual adjudication, its adapters or tooling prose', () => {
+  for (const file of ['packages/docs-tooling/src/shared-docs/core/compile.ts',
+    'packages/docs-tooling/src/lark/sharedPageFetch.js', 'scripts/docs-workflow/pure-git-guides-publish.js',
+    'scripts/docs-workflow/guides-shared-sources.js', 'scripts/docs-workflow/master-tooling-sync-guides.js']) {
+    for (const target of [review, prose, state, manual]) {
+      const relative = './' + path.posix.relative(path.posix.dirname(file), target)
+      const short = relative.replace(/\.[jt]s$/, '')
+      const parts = relative.split('/').map(segment => JSON.stringify(segment)).join(', ')
+      for (const source of [
+        "import '" + relative + "'", "export * from '" + short + "'", "require('" + short + "')",
+        "require.resolve('" + relative + "')", "import('" + relative + "')", "loadTypeScript('" + relative + "')",
+        'loadTypeScript(path.join(__dirname, ' + parts + '))', 'require(path.resolve(__dirname, ' + parts + '))',
+        'fs.readFileSync(path.join(__dirname, ' + parts + '))',
+        "const input = '" + relative + "'; fs.readFileSync(input)",
+      ]) assert.ok(checkImports(file, source).length, file + ' ' + source)
+    }
+    for (const source of ['import(variable)', 'require(variable)', 'loadTypeScript(path.join(dynamicDir, name))']) {
+      assert.ok(checkImports(file, source).length, file + ' ' + source)
+    }
+  }
+  assert.ok(checkImports('scripts/docs-workflow/pure-git-guides-publish.js',
+    "require('./shared-docs-cloud-pages-stage')").length)
+  assert.deepEqual(checkImports('packages/docs-tooling/src/toc/core/incremental-plan.ts',
+    'const SHARED_DOCS_TOOL_PATHS = Object.freeze(' + JSON.stringify([review, prose]) + ')'), [])
 })
 
 test('CLI, ordinary content, translations and compiler changes keep distinct rebuild scopes', () => {

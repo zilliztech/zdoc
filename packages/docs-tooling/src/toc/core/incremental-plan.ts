@@ -145,6 +145,13 @@ export const FEATURE_RELEASE_TOOL_PATHS: readonly string[] = Object.freeze([
   'packages/docs-tooling/src/features/adapters/uat.ts',
 ])
 
+// Manual proposal decisions and package prose are not render inputs. The
+// Feature replay checks the import boundary and matching engine exclusions.
+export const SHARED_DOCS_TOOL_PATHS: readonly string[] = Object.freeze([
+  'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts',
+  'packages/docs-tooling/src/shared-docs/README.md',
+])
+
 function isTestOnlyPath(filePath: string): boolean {
   return TEST_ONLY_PATH_RE.test(filePath)
 }
@@ -167,6 +174,7 @@ export function planGuidesIncrementalPublish(
     .map(normalizePath)
     .filter(entry => entry.length > 0)
   const forceBootstrap = Boolean(input?.forceBootstrap)
+  const hasCompanion = changedPaths.some(file => !SHARED_DOCS_TOOL_PATHS.includes(file))
 
   const guidesPaths: string[] = []
   const toolingPaths: string[] = []
@@ -209,6 +217,17 @@ export function planGuidesIncrementalPublish(
     // Master-authoritative exceptions (e.g., content/en/guides/tutorials/home.md) always route to tooling-only.
     if (isMasterAuthoritative) {
       toolingPaths.push(filePath)
+      continue
+    }
+
+    if (SHARED_DOCS_TOOL_PATHS.includes(filePath)) {
+      toolingPaths.push(filePath)
+      // Other changes may invalidate the preceding English producer profile.
+      // Refresh Cloud and let the publisher prove Shared reuse independently.
+      if (hasCompanion) {
+        enRebuildAll = true
+        enReasons.add('shared-docs-tooling-batch')
+      }
       continue
     }
 
