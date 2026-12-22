@@ -88,7 +88,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-          cache: false
 
       # Read-only live API reads; no write credential exists in this workflow. The script prints
       # a JSON verdict plus a `::error::` reason and exits non-zero when the gate is not
