@@ -1,34 +1,6 @@
----
-title: "create_volume() | Python"
-slug: /python/python/VolumeManager-create_volume
-sidebar_label: "create_volume()"
-beta: false
-added_since: false
-last_modified: false
-deprecate_since: false
-notebook: false
-description: "This operation creates a volume in the specified project and region. | Python"
-type: docx
-token: GtNKdyeDCoPxQXxvohIcYQ47nee
-sidebar_position: 1
-keywords: 
-  - vector database
-  - IVF
-  - knn
-  - Image Search
-  - zilliz
-  - zilliz cloud
-  - cloud
-  - create_volume()
-  - pymilvus30
-displayed_sidebar: pythonSidebar
-
----
-
-
 # create_volume()
 
-This operation creates a volume in the specified project and region.
+This operation creates a volume in the specified project and region. It is available only in Zilliz Cloud.
 
 ## Request Syntax\{#request-syntax}
 
