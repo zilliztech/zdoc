@@ -40,6 +40,7 @@ function minimalInputs(overrides = {}) {
     describeReport: null,
     translateReport: null,
     retireReport: null,
+    titlesReport: null,
     opTitles: {},
     source: 'zilliz-cloud-control-plane',
     upstreamCommit: UPSTREAM_COMMIT,
@@ -633,6 +634,24 @@ test('full-cap stress payload stays strictly under GitHub 65536 cap with balance
       retired: Array.from({length: 40}, (_, i) => ({fragment: '04.json', jsonPointer: `/paths/~1v2~1r-${i}/post/requestBody/content/application~1json/schema/properties/f${i}`, retiredBy: 'mirror'})),
       added: Array.from({length: 40}, (_, i) => ({fragment: '04.json', jsonPointer: `/paths/~1v2~1a-${i}/post/requestBody/content/application~1json/schema/properties/f${i}`, addedBy: 'mirror'})),
     },
+    titlesReport: (() => {
+      const proposals = Array.from({length: 60}, (_, i) => ({
+        key: `titles|post /v2/tp-${i}`,
+        file: '22.json',
+        method: 'post',
+        url: `/v2/tp-${i}`,
+        zhTitle: `标题 ${i}`,
+        slug: `tp-${i}`,
+        source: 'model',
+      }))
+      return titlesProposalFixture({
+        missing: proposals.length,
+        pages: 500,
+        proposals,
+        writtenTitles: proposals.map(({zhTitle, slug}) => ({zhTitle, slug})),
+        writtenFragments: proposals.map(({file, method, url}) => `${file} ${method.toUpperCase()} ${url}`),
+      })
+    })(),
   })
   const body = buildRefreshPrBody(inputs)
   assertBodyIntegrity(body)
@@ -672,6 +691,20 @@ test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream-spec.yaml
     const assembleFixture = {...minimalInputs().assembleReports, pendingConfirmation: [pendingEntry(0)]}
     fs.writeFileSync(path.join(stagingDir, 'assemble-reports.json'), JSON.stringify(assembleFixture))
     fs.writeFileSync(path.join(stagingDir, 'decisions.jsonl'), '{"id":"adopt-0","action":"adopt"}\n{"id":"skip-0","action":"skip","diffEntryId":"entry-0","reason":"r"}\n')
+    fs.writeFileSync(path.join(stagingDir, 'titles-proposals-report.json'), JSON.stringify({
+      mode: 'apply',
+      scope: 'titles',
+      pages: 3,
+      missing: 1,
+      conflicts: [],
+      deterministicProposals: [],
+      modelProposals: [],
+      writtenTitles: [{zhTitle: '新建集群', slug: 'create-cluster'}],
+      writtenFragments: [],
+      complete: true,
+      pending: {schemaVersion: '1.0', lane: 'rest', locale: 'zh-CN', scope: 'titles', complete: true, counts: {total: 3, pending: 0, missing: 0, changed: 0, seed: 0, complete: 3}, pending: []},
+      proposals: [{key: 'titles|post /v2/clusters/create', file: '22-clusters.json', method: 'post', url: '/v2/clusters/create', zhTitle: '新建集群', slug: 'create-cluster', source: 'model'}],
+    }))
     fs.writeFileSync(path.join(appliedDir, 'applied.json'), JSON.stringify({
       ...minimalInputs().applied,
       ledgerDrafts: [{opKey: 'get /v2/new-op', classification: 'deferred'}],
@@ -683,10 +716,12 @@ test('loadRefreshBodyInputs reads diff.json, fragment titles, upstream-spec.yaml
     assert.equal(loaded.opTitles['get /v2/new-op'], 'List New Things', 'upstream-spec.yaml fills newly added op title')
     assert.equal(loaded.opTitles['post /v2/vectordb/snap'], 'createSnap', 'skeleton handler fills newly added data-plane op')
     assert.equal(loaded.report, null)
+    assert.equal(loaded.titlesReport?.proposals?.length, 1, 'the staged titles-proposals report is loaded for the PR body')
     const body = buildRefreshPrBody({...loaded, source: 's', upstreamCommit: UPSTREAM_COMMIT, runId: RUN_ID, repository: REPO})
     assertBodyIntegrity(body)
     assert.equal(body.includes('- `POST /v2/ops/op-0` (Create Op Zero)'), true)
     assert.equal(body.includes('  - `GET /v2/new-op` (List New Things) — `deferred`'), true)
+    assert.equal(body.includes('| `POST /v2/clusters/create` | `22-clusters.json` | 新建集群 | `create-cluster` | `model` | `landed` (merging approves) |'), true, 'staged titles report renders through the real loader path')
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
   }
@@ -747,4 +782,204 @@ test('both REST sources require complete standing evidence and no decisions to s
     delete inputs.diffDocument.delta
     assert.equal(quiet(), false)
   }
+})
+
+// ---- PR-13: zh-CN titles.json proposal visibility in the refresh PR body ----
+
+function titlesProposalFixture(overrides = {}) {
+  return {
+    mode: 'apply',
+    scope: 'titles',
+    pages: 50,
+    missing: 0,
+    conflicts: [],
+    deterministicProposals: [],
+    modelProposals: [],
+    writtenTitles: [],
+    writtenFragments: [],
+    complete: true,
+    pending: {
+      schemaVersion: '1.0',
+      lane: 'rest',
+      locale: 'zh-CN',
+      scope: 'titles',
+      complete: true,
+      counts: {total: 50, pending: 0, missing: 0, changed: 0, seed: 0, complete: 50},
+      pending: [],
+    },
+    ...overrides,
+  }
+}
+
+test('zero missing titles mappings render no proposals section and only the checked-empty label', () => {
+  const titlesReport = titlesProposalFixture({pages: 42})
+  const summary = {}
+  const body = buildRefreshPrBody(minimalInputs({titlesReport, summary}))
+  assertBodyIntegrity(body)
+  assert.equal(body.includes('titles.json` proposals'), false, 'no proposal section when nothing is missing')
+  assert.equal(body.includes('zh-CN title proposal(s)'), false, 'no verdict callout when nothing is missing')
+  assert.equal(summary.openCategoryCount, 0, 'zero-proposal titles report adds no decision category')
+  assert.equal(body.includes('> No decisions required this round — all categories are empty.'), true)
+  // With any other decision section present, the explicit zero label proves the titles check ran.
+  const withLedgerDraft = minimalInputs({
+    titlesReport,
+    applied: {
+      ...minimalInputs().applied,
+      ledgerDrafts: [{opKey: 'post /v2/new', classification: 'deferred', reason: 'New upstream operation post /v2/new; operation field absent from fragments — needs placement review'}],
+    },
+  })
+  const otherBody = buildRefreshPrBody(withLedgerDraft)
+  assertBodyIntegrity(otherBody)
+  assert.equal(otherBody.includes('zh-CN titles.json mappings (0 missing across 42 pages)'), true, 'empty label records the checked-clean titles pass')
+  assert.equal(otherBody.includes('| zh-CN titles.json proposals |'), false)
+})
+
+test('landed titles proposals render identity, mapping, source, status, write-back count, callout, and checklist item', () => {
+  const titlesReport = titlesProposalFixture({
+    missing: 2,
+    proposals: [
+      {key: 'titles|post /v2/ops/create-op', file: '22-cluster-operations-v2.json', method: 'post', url: '/v2/ops/create-op', zhTitle: '创建操作', slug: 'create-op', source: 'deterministic'},
+      {key: 'titles|get /v2/ops/list', file: '22-cluster-operations-v2.json', method: 'get', url: '/v2/ops/list', zhTitle: '列出操作', slug: 'list-ops', source: 'model'},
+    ],
+    modelProposals: [{key: 'titles|get /v2/ops/list', file: '22-cluster-operations-v2.json', method: 'get', url: '/v2/ops/list', zhTitle: '列出操作', slug: 'list-ops', source: 'model'}],
+    writtenTitles: [
+      {zhTitle: '创建操作', slug: 'create-op'},
+      {zhTitle: '列出操作', slug: 'list-ops'},
+    ],
+    writtenFragments: ['22-cluster-operations-v2.json GET /v2/ops/list'],
+  })
+  const inputs = minimalInputs({
+    opTitles: {'post /v2/ops/create-op': 'Create Op', 'get /v2/ops/list': 'List Ops'},
+    applied: {...minimalInputs().applied, appliedLog: [{diffEntryId: 'e1', kind: 'mirror', targetFragment: '22-cluster-operations-v2.json'}]},
+    titlesReport,
+  })
+  const body = buildRefreshPrBody(inputs)
+  assertBodyIntegrity(body)
+  const secText = section(body, 'zh-CN `titles.json` proposals (merging this PR approves them)').join('\n')
+  assert.equal(secText.includes('| `POST /v2/ops/create-op` (Create Op) | `22-cluster-operations-v2.json` | 创建操作 | `create-op` | `deterministic` | `landed` (merging approves) |'), true)
+  assert.equal(secText.includes('| `GET /v2/ops/list` (List Ops) | `22-cluster-operations-v2.json` | 列出操作 | `list-ops` | `model` | `landed` (merging approves) |'), true)
+  assert.equal(secText.includes('merging the PR is the human approval of every mapping'), true)
+  assert.equal(secText.includes('wrote the matching `x-i18n.zh-CN.summary` into **1** fragment operation(s)'), true, 'fragment write-back count surfaced')
+  assert.equal(body.includes('**2** zh-CN title proposal(s)'), true, 'verdict callout counts the proposals')
+  assert.equal(body.includes('| zh-CN titles.json proposals | 2 |'), true, 'at-a-glance row carries the count and jump link')
+  assert.equal(section(body, 'Review checklist').join('\n').includes('- [ ] The zh-CN `titles.json` proposal mappings above are correct'), true, 'checklist asks the reviewer to confirm the mappings')
+  assert.equal(body.includes('Full titles proposal listing'), false, 'small set renders inline without a collapsed listing')
+})
+
+test('large titles proposal sets cap the visible table, collapse the tail under details, and link the run artifact', () => {
+  const proposals = Array.from({length: 205}, (_, i) => ({
+    key: `titles|post /v2/ops/op-${i}`,
+    file: '22-ops.json',
+    method: 'post',
+    url: `/v2/ops/op-${i}`,
+    zhTitle: `操作 ${i}`,
+    slug: `op-${i}`,
+    source: i % 2 === 0 ? 'deterministic' : 'model',
+  }))
+  const titlesReport = titlesProposalFixture({
+    missing: proposals.length,
+    proposals,
+    writtenTitles: proposals.map(({zhTitle, slug}) => ({zhTitle, slug})),
+  })
+  const body = buildRefreshPrBody(minimalInputs({titlesReport}))
+  assertBodyIntegrity(body)
+  const sec = section(body, 'zh-CN `titles.json` proposals (merging this PR approves them)')
+  const detailsStart = sec.findIndex(line => line === '<details>')
+  const visiblePart = detailsStart === -1 ? sec : sec.slice(0, detailsStart)
+  const secText = sec.join('\n')
+  const visibleRows = visiblePart.filter(line => /^\| `POST /u.test(line))
+  assert.equal(visibleRows.length, 40, 'visible table capped at LIMITS.titlesProposals')
+  assert.equal(visiblePart.join('\n').includes('`op-40`'), false, 'entries beyond the keep stay out of the visible table')
+  assert.equal(secText.includes('- … (165 more proposal(s) in [run artifact'), true, 'visible overflow note links the run artifact')
+  const fullListing = detailsBlock(body, 'Full titles proposal listing (205 entries)').join('\n')
+  assert.equal(fullListing.includes('`op-40`'), true, 'collapsed listing carries the tail entries')
+  assert.equal(fullListing.includes('`op-199`'), true, 'collapsed listing renders up to its own keep')
+  assert.equal(fullListing.includes('`op-204`'), false, 'collapsed listing itself stays capped')
+  assert.equal(fullListing.includes('- … (5 more proposal(s) in [run artifact'), true, 'collapsed listing overflow also points at the artifact')
+})
+
+test('titles proposal cells escape pipes, HTML, and newlines, balance code spans, and conflicts render escaped', () => {
+  const riskyTitle = '创建 | 删除 <script>alert(1)</script> `odd\n第二行'
+  const titlesReport = titlesProposalFixture({
+    missing: 2,
+    proposals: [
+      {key: 'titles|post /v2/ops/risky', file: '22.json', method: 'post', url: '/v2/ops/risky', zhTitle: riskyTitle, slug: 'create-ops', source: 'model'},
+    ],
+    writtenTitles: [{zhTitle: riskyTitle, slug: 'create-ops'}],
+    conflicts: [
+      {zhTitle: '冲突 <em>标题</em>', detail: '"冲突 <em>标题</em>" would map to both "a" (post /x) and "b" (post /y) | decide the mapping by hand'},
+    ],
+    complete: false,
+  })
+  const body = buildRefreshPrBody(minimalInputs({titlesReport}))
+  assertBodyIntegrity(body)
+  assert.equal(body.includes('<script>'), false, 'raw HTML never reaches the PR body')
+  assert.equal(body.includes('&lt;script&gt;alert(1)&lt;/script&gt;'), true, 'HTML escaped, not stripped')
+  const secText = section(body, 'zh-CN `titles.json` proposals (merging this PR approves them)').join('\n')
+  assert.equal(secText.includes('创建 \\| 删除'), true, 'pipe escaped inside the table cell')
+  assert.equal(secText.includes('第二行'), true, 'newline collapsed so the row stays one line')
+  const row = secText.split('\n').find(line => line.includes('`create-ops`'))
+  assert.ok(row)
+  assert.equal((row.match(/`/gu) ?? []).length % 2, 0, 'odd backtick count in the zh title stays balanced')
+  assert.equal(secText.includes('#### zh title conflicts — never auto-resolved (1)'), true, 'conflicts render under their own sub-heading')
+  assert.equal(body.includes('&lt;em&gt;标题&lt;/em&gt;'), true, 'conflict detail HTML escaped')
+  assert.equal(secText.includes('(post /y) \\| decide the mapping by hand'), true, 'conflict detail pipe escaped')
+})
+
+test('report-mode titles runs render pending statuses, the untranslated remainder, and zero-write wording', () => {
+  const titlesReport = titlesProposalFixture({
+    mode: 'report',
+    missing: 2,
+    deterministicProposals: [
+      {key: 'titles|post /v2/ops/known', file: '22.json', method: 'post', url: '/v2/ops/known', zhTitle: '已知操作', slug: 'known-op', source: 'deterministic'},
+    ],
+    complete: false,
+  })
+  const body = buildRefreshPrBody(minimalInputs({titlesReport}))
+  assertBodyIntegrity(body)
+  const secText = section(body, 'zh-CN `titles.json` proposals (merging this PR approves them)').join('\n')
+  assert.equal(secText.includes('This run was `report` mode: nothing was written'), true)
+  assert.equal(secText.includes('`pending` (not written)'), true, 'report-mode entries never claim to be landed')
+  assert.equal(secText.includes('`landed`'), false)
+  assert.equal(secText.includes('**1** untranslated operation(s) still need a shared-stage model proposal'), true, 'remainder without a zh summary is explicit')
+  assert.equal(secText.includes('`titles-pending.json` only'), true, 'untranslated remainder points at the pending artifact')
+  assert.equal(section(body, 'Review checklist').join('\n').includes('merging this PR approves every mapping'), false, 'report mode wrote nothing, so no approval checklist item')
+})
+
+test('loadRefreshBodyInputs defaults titlesReport to null when the stage did not run', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-pr-body-notitles-'))
+  try {
+    const stagingDir = path.join(root, 'rest-upstream-staging')
+    const appliedDir = path.join(root, 'rest-upstream-applied')
+    fs.mkdirSync(path.join(stagingDir, 'diff'), {recursive: true})
+    fs.mkdirSync(appliedDir, {recursive: true})
+    fs.writeFileSync(path.join(stagingDir, 'diff', 'diff.md'), '# diff\n')
+    fs.writeFileSync(path.join(appliedDir, 'applied.json'), JSON.stringify(minimalInputs().applied))
+    const loaded = loadRefreshBodyInputs({root, stagingDir: path.basename(stagingDir), appliedDir: path.basename(appliedDir)})
+    assert.equal(loaded.titlesReport, null, 'report-mode runs and older artifacts keep rendering without a titles section')
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true})
+  }
+})
+
+test('oversized titles proposal tables fall back to an artifact pointer inside the caller budget', () => {
+  const proposals = Array.from({length: 45}, (_, i) => ({
+    key: `titles|post /v2/ops/op-${i}`,
+    file: '22.json',
+    method: 'post',
+    url: `/v2/ops/op-${i}`,
+    zhTitle: `操作 ${'很长的标题'.repeat(30)} ${i}`,
+    slug: `op-${i}`,
+    source: 'model',
+  }))
+  const titlesReport = titlesProposalFixture({
+    missing: proposals.length,
+    proposals,
+    writtenTitles: proposals.map(({zhTitle, slug}) => ({zhTitle, slug})),
+  })
+  const body = buildRefreshPrBody(minimalInputs({titlesReport, bodyBudget: 4000}))
+  assert.equal(body.length <= 4000, true, `body respects the caller budget (got ${body.length})`)
+  assert.equal(body.includes("Proposal table omitted to stay within GitHub's PR body limit"), true, 'compact fallback replaces the table when over budget')
+  assert.equal(body.includes('titles-proposals-report.json'), true, 'fallback points at the retained artifact report')
+  assertBodyIntegrity(body)
 })
