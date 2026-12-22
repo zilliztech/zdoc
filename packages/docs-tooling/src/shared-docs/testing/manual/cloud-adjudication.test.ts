@@ -429,6 +429,24 @@ it('pre-fills accept in staging mode and defer in report mode, never reject', ()
   expect(withNotProposed).toContain('not** part of the "unreviewed" arithmetic')
 })
 
+it('renders an item metadata draft only when one is present, and keeps it out of the identity hash', () => {
+  // PR-12: an L2 new-page metadata suggestion is display on the template (the accept applies it
+  // through the shared applier) but never part of the proposal identity: adding or rewording a
+  // suggestion must not invalidate pending replies for the same body.
+  const withoutDraft = computeProposalsSha256({ items: [bodyItem()], advisory: [] })
+  expect(computeProposalsSha256({
+    items: [{ ...bodyItem(), metadata_draft: { description: 'Snapshot API.', keywords: ['snapshot'] } }],
+    advisory: [],
+  })).toBe(withoutDraft)
+
+  const withDraft = renderAdjudicationTemplate(snapshotOf({
+    items: [{ ...bodyItem(), metadata_draft: { description: 'Snapshot API.', keywords: ['snapshot'] } }],
+  }))
+  expect(withDraft).toContain('Metadata draft: description=Snapshot API.; keywords=snapshot')
+  expect(withDraft).toContain('writes these page fields into')
+  expect(renderAdjudicationTemplate(snapshotOf())).not.toContain('Metadata draft:')
+})
+
 it('renders a confirmation that is recognisably executor output', () => {
   const outcomes = [
     { id: 'cp-001', page: 'Volume/VolumeManager.md', kind: 'update_cloud_page', action: 'accept' as const, target_file: 'VolumeManager.md', outcome: 'unchanged' as const, matched_by: 'semantic:volume @ src/Volume.ts:12' },

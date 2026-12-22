@@ -968,7 +968,17 @@ test('drafts and build-proves an unregistered page, marked for manual registrati
         assert.equal(outcome.gate.status, 'validated')
         assert.equal(result.report.summary.new_pages, 1)
         assert.deepEqual(result.report.new_pages,
-            [{ page: newPage, content_file: deriveNewPageFile(newPage), id: deriveItemId(newPage), channel: 'next' }])
+            [{ page: newPage, content_file: deriveNewPageFile(newPage), id: deriveItemId(newPage), channel: 'next', metadata: true }])
+
+        // PR-12: the build-proven new page's draft body also earns a host-composed metadata
+        // draft — here the definition paragraph, with keywords omitted (a bare `# Title` body
+        // has no section names to draw from).
+        assert.deepEqual(item.metadata_draft, { description: 'A draft cloud page.' })
+        assert.deepEqual(result.report.metadata_suggestions.drafts,
+            [{ page: newPage, id: deriveItemId(newPage), metadata_draft: { description: 'A draft cloud page.' } }])
+        assert.deepEqual(result.report.metadata_suggestions.omitted, [])
+        assert.equal(result.report.summary.metadata_drafts, 1)
+        assert.equal(result.report.summary.metadata_omitted, 0)
 
         // The human-facing artifact makes it impossible to miss, after the shared renderer's own
         // output rather than by changing that contract.
@@ -981,6 +991,90 @@ test('drafts and build-proves an unregistered page, marked for manual registrati
         assert.equal(await readFile(path.join(fixture.groupDir, 'manual.yaml'), 'utf8'), manualBefore)
         assert.deepEqual(await hashTree(path.join(fixture.groupDir, 'content')), contentBefore)
         assert.equal(existsSync(path.join(fixture.groupDir, 'content', deriveNewPageFile(newPage))), false)
+    } finally { await cleanup() }
+})
+
+test('a new-page metadata draft gains keywords from the section names and rides the snapshot pipeline', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-metadata-keywords-')
+    try {
+        const newPage = 'Volume/VolumeDraft.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [TS.page, newPage],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({
+            [TS.page]: draftedBody(TS),
+            [newPage]: [
+                '# VolumeDraft',
+                '',
+                'A **VolumeDraft** stages volume changes before they are applied.',
+                '',
+                '## createDraft',
+                '',
+                'Creates a volume draft.',
+                '',
+                '## removeDraft',
+                '',
+                'Removes a volume draft.',
+                '',
+            ].join('\n'),
+        })
+        const result = await run(fixture, { runThread: thread })
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        const item = document.items.find(candidate => candidate.page === newPage)
+        // Description = the page's own definition paragraph; keywords = the title stem plus the
+        // level-2 section names, deduped and capped. Sorted field order keeps the value stable.
+        assert.deepEqual(item.metadata_draft,
+            { description: 'A VolumeDraft stages volume changes before they are applied.', keywords: ['VolumeDraft', 'createDraft', 'removeDraft'] })
+        const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8')
+        assert.match(markdown, /An `accept` also writes the metadata draft \(description, keywords\) into `manual\.yaml`\./)
+    } finally { await cleanup() }
+})
+
+test('metadata the draft body cannot support is omitted, never fabricated', SLOW, async() => {
+    const { root, cleanup } = await temp('cloud-pages-metadata-omit-')
+    try {
+        const newPage = 'Volume/VolumeDraft.md'
+        const quotedPage = 'Volume/VolumeQuote.md'
+        const fixture = await writeFixture(root, {
+            cloudPages: [{ logical: TS.page, file: TS.file, body: TS.body }],
+            watcherPages: [TS.page, newPage, quotedPage],
+        })
+        process.env[API_KEY_ENV] = 'k'
+        const thread = fakeThread({
+            [TS.page]: draftedBody(TS),
+            // Case A: no definition paragraph below the confidence floor and no section names.
+            [newPage]: '# Bare\n\nShort.\n',
+            // Case B: a definition paragraph the real manual-config validator refuses (a
+            // description must be plain prose without wrapping quotes).
+            [quotedPage]: '# VolumeQuote\n\n"Quoted" opens this body and the sentence keeps going well past the floor.\n',
+        })
+        const result = await run(fixture, { runThread: thread })
+        const document = JSON.parse(await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.json'), 'utf8'))
+        const bare = document.items.find(candidate => candidate.page === newPage)
+        const quoted = document.items.find(candidate => candidate.page === quotedPage)
+        const registered = document.items.find(candidate => candidate.page === TS.page)
+        assert.equal(bare.validation.passed, true, JSON.stringify(bare))
+        assert.equal(bare.metadata_draft, undefined)
+        assert.equal(quoted.validation.passed, true, JSON.stringify(quoted))
+        assert.equal(quoted.metadata_draft, undefined)
+        // Case C: an existing page's metadata belongs to its human authors — even a describable
+        // build-proven body never earns a suggestion, so there is nothing to overwrite.
+        assert.equal(registered.validation.passed, true, JSON.stringify(registered))
+        assert.equal(registered.metadata_draft, undefined)
+        const omitted = result.report.metadata_suggestions.omitted
+        assert.deepEqual(omitted.map(entry => entry.page).sort(), [newPage, quotedPage])
+        assert.match(omitted.find(entry => entry.page === newPage).reason, /no definition paragraph/)
+        assert.match(omitted.find(entry => entry.page === quotedPage).reason, /manual-config validator refused/)
+        assert.equal(result.report.summary.metadata_drafts, 0)
+        assert.equal(result.report.summary.metadata_omitted, 2)
+        // Both drafts stay actionable: a metadata omission never suppresses the page itself,
+        // and the registration appendix flags them without a metadata note.
+        assert.deepEqual(result.report.new_pages.map(entry => [entry.page, entry.metadata]).sort(),
+            [[newPage, false], [quotedPage, false]])
+        const markdown = await readFile(path.join(fixture.outDir, 'cloud-pages-proposals.md'), 'utf8')
+        assert.doesNotMatch(markdown, /An `accept` also writes the metadata draft/)
     } finally { await cleanup() }
 })
 
