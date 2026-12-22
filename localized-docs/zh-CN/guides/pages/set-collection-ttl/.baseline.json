@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "set-collection-ttl",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/collection/set-collection-ttl.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/set-collection-ttl.json",
-    "file_sha256": "4023d3b7b68648979fb48a33204f01d62b5fe664b8a53390784503bde64afc94",
+    "file_sha256": "868e2cc4d2471c11ab67ffa64186ae386df48f7e4510c4204ba67674dac5326c",
     "channels": {
-      "current_sha256": "2ae21f27e048729d2a3c3a7002bb61859d114ce3bacbc99f55918b93e59215d2",
-      "next_sha256": "2ae21f27e048729d2a3c3a7002bb61859d114ce3bacbc99f55918b93e59215d2"
+      "current_sha256": "a7efb93baa910f289031b548b3d07cdab7b57317f0584fa843e910ec96ca9cce",
+      "next_sha256": "a7efb93baa910f289031b548b3d07cdab7b57317f0584fa843e910ec96ca9cce"
     }
   },
   "zh_reviewed": {
     "source_sha256": "4cfb18d8ce0a960920d9436b40f65c47f0a43b6e263c8a4c9b8bc23ef9cfe182",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -200,13 +200,13 @@
     {
       "anchor": "set-entity-ttl",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "96f5098937a19a9319227d8f8fc2a9ccf92cc062375c5a4bbbda989897d9521f",
+      "zh_sha256": "8311d5a71e258e51de21e8b06a63ef2bdeaf8faf7f42d03b780ecb6c781952a7",
       "code_blocks": []
     },
     {
       "anchor": "enable-entity-ttl-on-a-new-collection",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "d81dc1ade64680e7218d2870e02fd004f5e93222377475d4fdba2996356b7bde",
+      "zh_sha256": "39296fabba98ba17a5ddd23c19dbb0d99b2c1707e2fdceff0ad094ce5d34fc5b",
       "code_blocks": [
         {
           "lang": "python",
@@ -467,7 +467,7 @@
     {
       "anchor": "migrate-between-the-two-modes",
       "en_sha256": "ae9445b57f03c01be2eaecb44f5e2922275e35aa0fa13038b05ece1b19305689",
-      "zh_sha256": "81f2ed93a8ada9ab2de1f2966c5828fdb0219f7417f2dc839ad8c68df63de166",
+      "zh_sha256": "0472299a2e66b09392e3f79c93f3ca73416cdbcdc39c9e0a50f53b494c103c8f",
       "code_blocks": []
     },
     {
