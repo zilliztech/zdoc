@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
-  "dev_baseline_sha": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
+  "last_published_master_sha": "0bce9646863f3287197b089713cc1ccd6d8bdf47",
+  "dev_baseline_sha": "eafbfa5de2d1bf0619b2d2002fdff9601130f2bd",
   "route": "mixed",
   "sites": {
     "en": {
@@ -22,16 +22,12 @@
       }
     },
     "zh-CN": {
-      "affected": true,
-      "published": true,
-      "rebuild_all": true,
+      "affected": false,
+      "published": false,
+      "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": [],
-      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
-      "localized_outcomes": {
-        "success": 367
-      }
+      "localized_pages": []
     }
   },
-  "updated_at": "2026-12-22T07:12:58.249Z"
+  "updated_at": "2026-12-22T11:04:21.940Z"
 }

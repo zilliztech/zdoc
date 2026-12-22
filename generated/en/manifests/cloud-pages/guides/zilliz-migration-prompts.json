@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-migration-prompts",
-  "master_sha": "57a3ffaf72f00594aca1b1255a54b82732a1a6e1",
-  "dev_commit": "056c5fd161eca9579feceebf37b0e94fb2fb376c",
+  "master_sha": "0bce9646863f3287197b089713cc1ccd6d8bdf47",
+  "dev_commit": "eafbfa5de2d1bf0619b2d2002fdff9601130f2bd",
   "channel": null,
   "source_sha256": "d8129fe1d91193b1b9577b8d3b49c0dae0324fc02a8b9189843b495ba7a9e4b8",
   "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
