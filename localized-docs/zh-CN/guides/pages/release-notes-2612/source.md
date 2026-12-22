@@ -23,7 +23,7 @@ description: "(placeholder)"
 
         - <strong>Collection 现已支持 Snapshot。</strong>您可以手动创建 Snapshot 或设置定时策略，并将 Snapshot 恢复到同一集群中的新 Collection。更多内容，可以查看[管理 Snapshot（控制台）](./manage-snapshots-console)。
 
-        - <strong>全球集群限制。</strong>兼容 Milvus 3.0.x 的集群不支持转换为全球集群，也不能在 Milvus 3.0.x 上创建全球集群。更多内容，可以查看[全球集群说明](./global-cluster-explained)。
+        - <strong>全球集群兼容性。</strong>全球集群现已兼容 Milvus 3.0.x。更多内容，可以查看[全球集群说明](./global-cluster-explained)。
 
         ## Milvus 3.0 备份包含已构建的 Index 文件\{#milvus-30-backups-include-built-index-files}
 
