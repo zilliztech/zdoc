@@ -87,7 +87,7 @@ The following demo shows how to create a **Dedicated** cluster.
 
     - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](./install-sdks).
 
-    - Clusters compatible with Milvus 3.0.x cannot be converted to [global clusters](./global-cluster-explained).
+    - Converting a Dedicated cluster that already runs Milvus 3.0.x to a [global cluster](./global-cluster-explained) is not yet supported.
 
     </Admonition>
 
@@ -227,7 +227,7 @@ When the cluster status turns into "Running", the cluster is created successfull
 
     - Use an SDK version compatible with your cluster’s Milvus version. For details, see [Install SDKs](./install-sdks).
 
-    - Clusters compatible with Milvus 3.0.x cannot be converted to [global clusters](./global-cluster-explained).
+    - Converting a Dedicated cluster that already runs Milvus 3.0.x to a [global cluster](./global-cluster-explained) is not yet supported.
 
     </Admonition>
 

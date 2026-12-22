@@ -29,7 +29,7 @@ description: "(placeholder)"
 
         - **Collection snapshots.** You can take a snapshot manually or set a schedule. You can restore a snapshot to a new collection in the same cluster. For details, see [Manage Snapshots (Console)](./manage-snapshots-console).
 
-        - **Global Cluster restrictions.** Clusters compatible with Milvus 3.0.x cannot be converted to a Global Cluster, and you cannot create a Global Cluster on Milvus 3.0.x. For details, see [Global Cluster Explained](./global-cluster-explained).
+        - **Global Cluster compatibility.** Global Clusters are compatible with Milvus 3.0.x now. For details, see [Global Cluster Explained](./global-cluster-explained).
 
         ## Milvus 3.0 backups include built index files
 
