@@ -1065,8 +1065,10 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       position('Draft cloud-content proposals') > position('Merge the advisory proposals') ||
       position('Merge the advisory proposals') > position('Apply the candidate to the group') ||
       position('Apply the candidate to the group') > position('Stage the validated cloud fragments') ||
-      position('Stage the validated cloud fragments') > position('Deliver the candidate as a PR')) {
-    fail('single-flight gating must precede install, proposals must be drafted and merged before the candidate is applied, and cloud fragments must stage before delivery')
+      position('Stage the validated cloud fragments') > position('Deliver the candidate as a PR') ||
+      position('Deliver the candidate as a PR') > position('Revive deferred pending additions') ||
+      position('Revive deferred pending additions') > position('Deliver the deferred-addition revival as a PR')) {
+    fail('single-flight gating must precede install, proposals must be drafted and merged before the candidate is applied, cloud fragments must stage before delivery, and the revival pass must sit between the candidate delivery and the lane summary')
   }
   const applyStep = step('lane', 'Apply the candidate to the group')
   const apply = run('lane', 'Apply the candidate to the group')
@@ -1088,12 +1090,21 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   }
   if (/secrets\./.test(deliver) ||
       !deliver.includes('git push "$push_url" "HEAD:refs/heads/$branch"') ||
-      /--force|credential.helper|remote set-url/.test(deliver) ||
-      stepsOf('lane').filter(item => /\bgit push\b/.test(item.run || '')).length !== 1 ||
+      /--force|credential\.helper|remote set-url/.test(deliver) ||
       !deliver.includes('gh pr create \\') ||
       !deliver.includes("--repo \"$GITHUB_REPOSITORY\" --base \"$BASE_REF\" --head \"$branch\"") ||
       !deliver.includes('--body-file')) {
-    fail('delivery must push one candidate branch non-forcefully and open its PR as github-actions[bot] through the built-in token')
+    fail('delivery must push its candidate branch non-forcefully and open its PR as github-actions[bot] through the built-in token')
+  }
+  // PR-12: the lane has exactly two pushers — the update candidate and the deferred-addition
+  // revival — and both must keep the same non-forceful, built-in-token delivery contract.
+  const pushers = stepsOf('lane').filter(item => /\bgit push\b/.test(item.run || ''))
+  const deliverRevivalStep = step('lane', 'Deliver the deferred-addition revival as a PR')
+  const deliverRevival = run('lane', 'Deliver the deferred-addition revival as a PR')
+  if (pushers.length !== 2 ||
+      pushers.some(item => /--force|credential\.helper|remote set-url/.test(String(item.run || ''))) ||
+      pushers.some(item => !String(item.run || '').includes('git push "$push_url" "HEAD:refs/heads/$branch"'))) {
+    fail('the lane must keep exactly the candidate and revival delivery pushers, both non-forceful on their deterministic branch')
   }
   if (!deliver.includes('dispatch-pr-validation.js') || !deliver.includes('--execute') ||
       !deliver.includes('gh workflow run localized-docs-validate.yml')) {
@@ -1107,9 +1118,45 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       !deliver.includes('append_pr_section "$CANDIDATE_OUT/cloud-patch-staging.md"') || !deliver.includes('PR body truncated')) {
     fail('the candidate PR body must append the cloud-content sections under the PR-body budget with a truncation notice')
   }
+  // PR-12: the deferred-addition revival pass. It runs only when the group produced no update
+  // candidate (up-to-date or no-op), feeds the snapshot-only staging gate with the group's
+  // current ledger and the up-to-date lane report, and never stages a fragment or a lock.
+  const revivalGuard = `${proceedGuard} && env.MODE == 'update' && (steps.classify.outputs.result == 'up-to-date' || steps.classify.outputs.result == 'no-op')`
+  const reviveStep = step('lane', 'Revive deferred pending additions')
+  const revive = run('lane', 'Revive deferred pending additions')
+  if (reviveStep?.id !== 'revive' || reviveStep?.if !== revivalGuard ||
+      !revive.includes('shared-docs-manual-stage-cloud-patches.js') ||
+      !revive.includes('--ledger "shared-docs/$GROUP/ledger.json"') ||
+      !revive.includes('--lane-report "$out/report.json"') ||
+      !revive.includes('--pr-head "$(git rev-parse HEAD)"') ||
+      !revive.includes('--candidate') ||
+      revive.includes('--stage') ||
+      !revive.includes(`echo 'deliver=false' >> "$GITHUB_OUTPUT"`) ||
+      !revive.includes('.adjudication.manual_items // 0') ||
+      !revive.includes(`jq -e '.schema_version == 1 and (.entries | type == "array")'`) ||
+      /\bgit (?:push|commit|add)\b/.test(revive)) {
+    fail('the deferred revival must run the snapshot-only staging gate against the group ledger on an up-to-date/no-op run and gate delivery on the surviving manual items')
+  }
+  const revivalDeliveryGuard = `${proceedGuard} && env.MODE == 'update' && steps.revive.outputs.deliver == 'true'`
+  if (deliverRevivalStep?.id !== 'deliver_revival' || deliverRevivalStep?.if !== revivalDeliveryGuard ||
+      deliverRevivalStep?.env?.GITHUB_TOKEN !== '${{ github.token }}' ||
+      deliverRevivalStep?.env?.GH_TOKEN !== '${{ github.token }}' ||
+      /secrets\./.test(deliverRevival) ||
+      !deliverRevival.includes('gh pr create \\') ||
+      !deliverRevival.includes('--body-file') ||
+      !deliverRevival.includes('delivery.js rearm') ||
+      deliverRevival.indexOf('delivery.js rearm') > deliverRevival.indexOf('git push') ||
+      !deliverRevival.includes("--repo \"$GITHUB_REPOSITORY\" --base \"$BASE_REF\" --head \"$branch\"") ||
+      !deliverRevival.includes('--label \'awaiting-adjudication\'') ||
+      !deliverRevival.includes('dispatch-pr-validation.js') || !deliverRevival.includes('--execute') ||
+      !deliverRevival.includes('gh workflow run localized-docs-validate.yml') ||
+      !deliverRevival.includes('cloud-proposals-adjudication.json')) {
+    fail('the revival delivery must mirror the candidate delivery: built-in token, shared rearm before its push, the bot-authored PR and the explicit bot-PR validation dispatch')
+  }
   const summary = run('lane', 'Summarize the lane outcome')
-  if (!summary.includes('[ "$CLASSIFY_RESULT" = blocked ]') || !summary.includes('[ "$CLASSIFY_RESULT" = no-op ]')) {
-    fail('the lane summary must report the blocked outcome and point at the adjudication recipe, and must explain the zero-diff no-op outcome')
+  if (!summary.includes('[ "$CLASSIFY_RESULT" = blocked ]') || !summary.includes('[ "$CLASSIFY_RESULT" = no-op ]') ||
+      !summary.includes('$DELIVERED_REVIVAL')) {
+    fail('the lane summary must report the blocked outcome and point at the adjudication recipe, explain the zero-diff no-op outcome, and say when a revival candidate was delivered')
   }
   const retainStep = step('lane', 'Retain the lane evidence')
   if (retainStep?.if !== `always() && ${proceedGuard}` ||

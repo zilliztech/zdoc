@@ -1158,6 +1158,14 @@ one engine:
   `manual.yaml` in the same apply; an accept with neither metadata nor an explicit override
   stays `pending`. The executor creates `content/<content_file>` and inserts exactly the
   needed lines into the existing `manual.yaml` blocks; it never parses and reserializes the file.
+- **L2 metadata drafts are host-composed (PR-12).** For a build-proven **new** cloud page the
+  drafting lane composes a `metadata_draft` from the proven body itself: the description is the
+  page's own definition paragraph and keywords are its title stem plus level-2 section names.
+  `sidebar_position` is never derived (the body carries nothing that pins a sidebar order
+  confidently). Everything is validated through the real manual-config parser before it rides
+  the proposal, and anything missing, below the confidence floor, or refused by the validator is
+  omitted — an accept of a metadata-less new page stays a plain registration instead of shipping
+  a fabricated value. An existing page's metadata is never suggested over.
 - **The reply binds to one revision.** `proposals_sha256` covers the proposal identities, and
   `pr_head` in the snapshot is the commit the proposals were written on top of (the tip's
   parent). A reply whose hash differs, or that arrives after a later push, is refused wholesale
@@ -1177,3 +1185,21 @@ one engine:
   guides promote — join the unified `shared-docs-group-<group>` lock (PR-4/H6),
   so two candidate PRs for one group can no longer race on `manual.yaml`;
   distinct groups stay parallel and nothing writes `dev`.
+
+### Deferred-addition revival on an up-to-date run (PR-12)
+
+A `defer` on an L1 pending addition promises "re-propose it on the next scheduled
+run", but a run with no fresh upstream diff stages no candidate at all — so the
+deferral would sit unreviewable until some unrelated change staged a pin bump.
+`shared-docs-manual-update.yml` therefore closes the loop: when a group
+classifies `up-to-date` or `no-op` (and no lane PR is open), the lane runs the
+deterministic staging gate in its snapshot-only candidate mode against the
+group's current `ledger.json`. Every deferred addition that is still excluded
+becomes a `manual_items` entry with its recorded source range; rejected
+additions stay suppressed and adopted pages (the exclusion is gone) are skipped.
+The lane then delivers an adjudication-only Draft PR carrying exactly the
+snapshot (`shared-docs-update/<group>-<head>`), with the same rearm helper,
+built-in token, adjudication labels and explicit validation dispatch as a normal
+candidate. It never bumps the lock and never merges itself; a human adjudicates
+it with the same `/adjudicate` commands. Because a revival PR holds the group's
+single-flight slot, the next real candidate opens only after it is resolved.

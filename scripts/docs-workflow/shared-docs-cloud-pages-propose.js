@@ -96,7 +96,7 @@ const { execFileSync, spawnSync } = require('node:child_process')
 const crypto = require('node:crypto')
 const yaml = require('js-yaml')
 const { parseArgs } = require('../rest-upstream/decide-batches')
-const { parseGroupManual, DEFAULT_MAX_PROMPT_BYTES } = require('./shared-docs-manual-decide')
+const { parseGroupManual, DEFAULT_MAX_PROMPT_BYTES, validateMetadataDraft } = require('./shared-docs-manual-decide')
 const { createTurnBudget, MAX_CONCURRENCY: MAX_TURN_CONCURRENCY, runBounded } =
     require('../lib/bounded-turns')
 const {
@@ -136,6 +136,8 @@ const { parseLock } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'lock.ts'))
 const { parseProductNames } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'product-names', 'index.ts'))
+const { DOC_HEADING_TAGS } =
+    loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-ui', 'src', 'shared', 'utils', 'docHeadingTags.ts'))
 const { collectHeadings, resolveAnchor } =
     loadTypeScript(path.join(REPOSITORY_ROOT, 'packages', 'docs-tooling', 'src', 'shared-docs', 'core', 'links', 'anchors.ts'))
 const { collectReferences } =
@@ -1040,6 +1042,103 @@ function composeFlagItem({ page, flag, index }) {
     return item
 }
 
+// ---------------------------------------------------------------------------------------
+// L2 metadata drafts (PR-12 / H.4): deterministic suggestions composed by the host
+// ---------------------------------------------------------------------------------------
+
+// The suggestion is derived ONLY from the build-proven draft body, never invented: a description
+// is the page's own definition paragraph, keywords are the page's own section names, and
+// `sidebar_position` is never derived (the draft body carries nothing that pins a sidebar order
+// confidently, so omitting it is the honest output). Anything the real manual-config validator
+// refuses, or anything below the confidence floor, is omitted — an accept of a metadata-less new
+// page stays a plain registration instead of shipping a fabricated value.
+const METADATA_DESCRIPTION_MIN_CHARS = 16
+const METADATA_DESCRIPTION_MAX_CHARS = 200
+const METADATA_KEYWORD_MIN_COUNT = 2
+const METADATA_KEYWORD_MAX_COUNT = 6
+const METADATA_KEYWORD_MAX_CHARS = 48
+
+/** Strip the light Markdown a definition paragraph may carry (emphasis, inline code spans,
+ * links) and collapse whitespace, so the value is plain prose like every hand-written entry. */
+function proseFromMarkdown(text) {
+    return String(text ?? '')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+}
+
+/** The first prose paragraph after the level-1 heading, or undefined when the body opens with
+ * another heading, a list, a quote or a fence (nothing describable there). */
+function firstDefinitionParagraph(markdown) {
+    const lines = String(markdown ?? '').split('\n')
+    let index = lines.findIndex(line => /^#\s/.test(line))
+    if (index < 0) return undefined
+    index += 1
+    while (index < lines.length && lines[index].trim() === '') index += 1
+    const first = lines[index]
+    if (first === undefined) return undefined
+    if (/^#{1,6}\s/.test(first) || /^\s*(?:[-*+]\s|\d+\.\s|>)/.test(first) || /^\s*(?:```|~~~)/.test(first)) return undefined
+    const paragraph = []
+    while (index < lines.length && lines[index].trim() !== '') { paragraph.push(lines[index]); index += 1 }
+    return proseFromMarkdown(paragraph.join(' '))
+}
+
+/** Truncate at a sentence end inside the cap; a remainder shorter than the confidence floor is
+ * an omission, never a hard cut mid-sentence. */
+function capDescription(paragraph) {
+    if (paragraph.length <= METADATA_DESCRIPTION_MAX_CHARS) return paragraph
+    const window = paragraph.slice(0, METADATA_DESCRIPTION_MAX_CHARS)
+    const end = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '))
+    const sentence = end >= METADATA_DESCRIPTION_MIN_CHARS ? paragraph.slice(0, end + 1) : undefined
+    return sentence
+}
+
+/** Keyword candidates from the page's own title stem and level-2 section names. Below the
+ * two-entry floor (a bare `# Title` with no sections) the answer is undefined. */
+function keywordCandidates(markdown, page) {
+    const headings = collectHeadings(String(markdown ?? ''))
+    const stem = page.slice(page.lastIndexOf('/') + 1).replace(/\.md$/, '')
+    const candidates = [stem, ...headings.filter(heading => heading.level === 2).map(heading => heading.text)]
+    const seen = new Set()
+    const keywords = []
+    for (const candidate of candidates.map(proseFromMarkdown)) {
+        if (candidate.length < 2 || candidate.length > METADATA_KEYWORD_MAX_CHARS) continue
+        const key = candidate.toLowerCase()
+        if (seen.has(key)) continue
+        seen.add(key)
+        keywords.push(candidate)
+        if (keywords.length >= METADATA_KEYWORD_MAX_COUNT) break
+    }
+    return keywords.length >= METADATA_KEYWORD_MIN_COUNT ? keywords : undefined
+}
+
+/**
+ * Compose one new page's metadata draft. Returns `{draft}` (already validated through the real
+ * manual-config parser) or `{draft: undefined, reason}` — a valid omission the reviewer sees in
+ * the report, never a placeholder.
+ */
+function composeMetadataDraft({ page, markdown, manual }) {
+    const context = {
+        manuals: [manual.publish.manual],
+        betaValues: DOC_HEADING_TAGS.filter(tag => tag !== 'BYOC'),
+    }
+    const description = capDescription(firstDefinitionParagraph(markdown) ?? '')
+    const keywords = keywordCandidates(markdown, page)
+    const draft = {
+        ...(description !== undefined && description.length >= METADATA_DESCRIPTION_MIN_CHARS ? { description } : {}),
+        ...(keywords !== undefined ? { keywords } : {}),
+    }
+    if (Object.keys(draft).length === 0) {
+        return { draft: undefined, reason: 'no definition paragraph or section keywords are derivable from the draft body' }
+    }
+    const error = validateMetadataDraft(page, draft, context, manual.source.dir, manual.publish.manual)
+    if (error !== undefined) return { draft: undefined, reason: `the manual-config validator refused the draft: ${error}` }
+    return { draft }
+}
+
 /**
  * Validate one host-composed item end to end against the real contract plus this lane's
  * groundings. Returns {item, rejected, contract}.
@@ -1434,6 +1533,11 @@ async function proposeCloudPages({
     }
 
     const pageOutcomes = new Map()
+    // PR-12 metadata suggestions: pages whose build-proven new-page draft earned a host-composed
+    // metadata draft, and the honest omissions with their reasons. Declared at function scope so
+    // the no-op early return can still report them (always empty there).
+    const metadataDraftPages = []
+    const metadataOmissions = []
     for (const { watcher, page, registered, channel } of watcherPages) {
         // Two watchers naming one page is a configuration smell; the first declaration owns the
         // outcome so the later one cannot silently overwrite its status.
@@ -1633,8 +1737,23 @@ async function proposeCloudPages({
         report.new_pages = [...document.items]
             .filter(item => item.new_page === true && item.validation?.passed === true)
             .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
-            .map(item => ({ page: item.page, content_file: item.target_file, id: item.id, channel: item.channel }))
+            .map(item => ({
+                page: item.page, content_file: item.target_file, id: item.id, channel: item.channel,
+                metadata: item.metadata_draft !== undefined,
+            }))
         report.budget.over_budget_pages = [...overBudgetPages].sort()
+        // PR-12: what the host suggested for each build-proven new page, and what it declined to
+        // fabricate. Derived from the kept (post-suppression) items so a dropped proposal cannot
+        // leave a ghost suggestion, and sorted so the artifact stays deterministic.
+        report.metadata_suggestions = {
+            drafts: [...document.items]
+                .filter(item => item.metadata_draft !== undefined)
+                .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+                .map(item => ({ page: item.page, id: item.id, metadata_draft: item.metadata_draft })),
+            omitted: [...metadataOmissions]
+                .filter(entry => document.items.some(item => item.page === entry.page))
+                .sort((left, right) => (left.page < right.page ? -1 : left.page > right.page ? 1 : 0)),
+        }
         report.deadline = {
             requested_ms: deadlineMs,
             enabled: budget.enabled,
@@ -1665,6 +1784,8 @@ async function proposeCloudPages({
             repair_turns: report.units.reduce((total, unit) => total + (unit.repair_turns ?? 0), 0),
             gate_builds: report.gate.builds.length,
             new_pages: report.new_pages.length,
+            metadata_drafts: report.metadata_suggestions.drafts.length,
+            metadata_omitted: report.metadata_suggestions.omitted.length,
             // T1 discoveries this run would want in the lexicon; the dedicated proposal queue
             // is the read-only audit's artifact, so a run never writes a second shape of it.
             discoveries: diff.watchers.reduce((total, watcher) => total
@@ -2528,6 +2649,19 @@ async function proposeCloudPages({
                     // model no longer grades itself, and nothing weaker than a passing build is.
                     item.confidence = 'high'
                     outcome.actionable = true
+                    // PR-12: a build-proven NEW page also earns a host-composed metadata draft,
+                    // derived only from the proven body and validated through the real
+                    // manual-config parser. An existing page's metadata belongs to the humans
+                    // who wrote it, so this lane never suggests overwriting it.
+                    if (item.new_page === true) {
+                        const verdict = composeMetadataDraft({ page: item.page, markdown: item.proposed_content, manual })
+                        if (verdict.draft !== undefined) {
+                            item.metadata_draft = verdict.draft
+                            metadataDraftPages.push(item.page)
+                        } else {
+                            metadataOmissions.push({ page: item.page, reason: verdict.reason })
+                        }
+                    }
                 } else {
                     const diagnostics = quarantined.get(item.page)?.diagnostics
                         ?? (degradedPages.has(item.page) ? [degradedPages.get(item.page)] : ['the draft was not staged in any passing build'])
@@ -2677,7 +2811,10 @@ function renderNewPagesSection(document, group) {
     if (newPages.length === 0) return ''
     const lines = ['', `## New pages needing manual registration (${newPages.length})`, '']
     for (const item of newPages) {
-        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — the staging step writes this content file into the PR; register it in \`${group}/manual.yaml\` under \`cloud_pages\` with \`channel: ${item.channel}\` (the filename decides the published slug) before merging, or reply \`accept\` so the executor inserts the registration.`)
+        const metadata = item.metadata_draft !== undefined
+            ? ` An \`accept\` also writes the metadata draft (${Object.keys(item.metadata_draft).join(', ')}) into \`manual.yaml\`.`
+            : ''
+        lines.push(`- \`${item.target_file}\` for page \`${item.page}\` (proposal \`${item.id}\`) — the staging step writes this content file into the PR; register it in \`${group}/manual.yaml\` under \`cloud_pages\` with \`channel: ${item.channel}\` (the filename decides the published slug) before merging, or reply \`accept\` so the executor inserts the registration.${metadata}`)
     }
     return `${lines.join('\n')}\n`
 }
@@ -2735,6 +2872,10 @@ module.exports = {
     deriveUnitId,
     deriveSourceEvidence,
     composeItem,
+    composeMetadataDraft,
+    firstDefinitionParagraph,
+    keywordCandidates,
+    proseFromMarkdown,
     collectDraftLinks,
     findLinkProblems,
     buildPageIndex,

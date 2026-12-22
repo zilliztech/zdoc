@@ -681,6 +681,201 @@ test('schema v2 snapshot includes L1 pending additions from ledger + lane report
     } finally { await cleanup() }
 })
 
+// ---------------------------------------------------------------------------------------
+// PR-12: L1 deferred revival on an otherwise up-to-date (or no-op) scheduled run
+// ---------------------------------------------------------------------------------------
+
+const sha = label => require('node:crypto').createHash('sha256').update(label).digest('hex').slice(0, 40)
+
+const deferredLedger = () => `${JSON.stringify({
+    schema_version: 1,
+    entries: [{
+        file: 'Client/NewPage.md',
+        first_seen_pin: sha('first-seen'),
+        first_seen_at: '2026-12-20',
+        classification: 'deferred',
+        reason: 'Upstream addition staged behind an exclude entry.',
+        owner: 'shared-docs-manual-lane',
+        decided_at: '2026-12-20',
+        proposal: {
+            action: 'adopt',
+            reason: 'Public reference page.',
+            metadata_draft: { description: 'Adds a page.', keywords: ['newPage'], sidebar_position: 2 },
+        },
+    }],
+}, null, 2)}\n`
+
+const upToDateReport = (fixture, { noop = false } = {}) => ({
+    schema_version: 1, kind: 'shared-manual-update', group: 'node', manual: 'node',
+    tracking: 'master',
+    from: fixture.pin,
+    to: noop ? sha('advanced-head') : fixture.pin,
+    added: [], addedPending: [], removed: [], removedPublished: [], removedExcluded: [], changed: [],
+    counts: { added: 0, removed: 0, changed: 0, addedPending: 0, removedPublished: 0 },
+    blocked: false, upToDate: !noop, noop,
+})
+
+/** A group snapshot whose only decision is one deferral, with the recorded source range. */
+async function writeDeferredState(fixture, decision) {
+    const built = adjudication.buildAdjudicationSnapshot({
+        group: 'node', mode: 'shared-page', staged: false, prHead: fixture.pin,
+        items: [], advisory: [], bodies: new Map(), decisions: [decision],
+    })
+    if ('errors' in built) throw new Error(built.errors.join('; '))
+    const file = path.join(fixture.group, 'cloud-proposals-adjudication.json')
+    await writeFile(file, adjudication.serializeAdjudicationSnapshot(built.snapshot))
+    // The snapshot ships with the group on master (carried by the last merged candidate PR), so
+    // the fixture commits it: the tree starts clean, exactly like the lane checkout.
+    git(fixture.root, ['add', '--', 'shared-docs/node/cloud-proposals-adjudication.json'])
+    git(fixture.root, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'prior candidate snapshot'])
+}
+
+const revivalFixture = async root => {
+    const fixture = await writeFixture(root, {
+        manual: `${manualFor({ transforms: false })}\nexclude:\n  - Client/NewPage.md\n  - Client/Other.md\n`,
+    })
+    const outDir = path.join(root, 'out')
+    await mkdir(outDir, { recursive: true })
+    const ledgerPath = path.join(outDir, 'ledger.json')
+    await writeFile(ledgerPath, deferredLedger())
+    const laneReportPath = path.join(outDir, 'report.json')
+    await writeFile(laneReportPath, JSON.stringify(upToDateReport(fixture), null, 2))
+    return { ...fixture, outDir, ledgerPath, laneReportPath }
+}
+
+const revivalRun = (fixture, overrides = {}) => stageCloudPatches({
+    sharedDocsPath: fixture.group,
+    repoPath: fixture.repo,
+    devPath: fixture.dev,
+    outDir: fixture.outDir,
+    ledgerPath: fixture.ledgerPath,
+    laneReportPath: fixture.laneReportPath,
+    candidate: true,
+    prHead: git(fixture.root, ['rev-parse', 'HEAD']),
+    buildRunner: acceptingBuild([]),
+    ...overrides,
+})
+
+test('an up-to-date run revives a deferred pending addition with its recorded source range', async () => {
+    const { root, cleanup } = await temp('stage-cloud-revive-')
+    try {
+        const fixture = await revivalFixture(root)
+        const deferDecision = {
+            comment_id: '41', decided_at: '2026-12-21T00:00:00.000Z',
+            proposals_sha256: adjudication.sha256Hex('prior-snapshot'), pr_head: fixture.pin,
+            id: adjudication.manualItemId({ kind: 'adopt_new_page', page: 'Client/NewPage.md' }),
+            page: 'Client/NewPage.md', kind: 'adopt_new_page', action: 'defer',
+            base_pin: sha('defer-base'), head_pin: sha('defer-head'),
+        }
+        await writeDeferredState(fixture, deferDecision)
+        const result = await revivalRun(fixture)
+        const snapshotPath = path.join(fixture.group, 'cloud-proposals-adjudication.json')
+        const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'))
+        assert.equal(snapshot.schema_version, 2)
+        assert.equal(snapshot.items.length, 0)
+        assert.equal(snapshot.manual_items.length, 1)
+        const item = snapshot.manual_items[0]
+        assert.equal(item.id, deferDecision.id)
+        assert.equal(item.page, 'Client/NewPage.md')
+        // The revived source range is the recorded deferral range, not the up-to-date report's
+        // collapsed from==to range: a re-run must re-read exactly what the human deferred.
+        assert.equal(item.base_pin, sha('defer-base'))
+        assert.equal(item.head_pin, sha('defer-head'))
+        assert.deepEqual(item.metadata_draft, { description: 'Adds a page.', keywords: ['newPage'], sidebar_position: 2 })
+        assert.equal(snapshot.decisions.length, 1)
+        assert.equal(result.report.adjudication.manual_items, 1)
+        // Only the snapshot changes on a revival run: no lock or manual byte is staged.
+        assert.deepEqual(git(root, ['status', '--porcelain']).split('\n'), ['M  shared-docs/node/cloud-proposals-adjudication.json'])
+        assert.match(await readFile(path.join(fixture.outDir, 'cloud-patch-staging.md'), 'utf8'), /deferred pending addition\(s\).*revived below for adjudication/s)
+
+        // Report mode still prefills `defer` (silence publishes nothing), and the template lists
+        // the pending addition.
+        const template = await readFile(path.join(fixture.outDir, 'adjudication-template.md'), 'utf8')
+        assert.match(template, /report only/)
+        assert.match(template, new RegExp(`"id": "${item.id}",\\n\\s+"action": "defer"`))
+        assert.match(template, /Pending upstream additions — manual\.yaml/)
+
+        // Stable identity: a later run (different head) must not change proposals_sha256 for an
+        // unchanged identity, so a pending reply stays valid across revival re-runs.
+        const firstHash = snapshot.proposals_sha256
+        await writeFile(path.join(root, 'shared-docs', 'node', 'content', FRAGMENT_A), `${GOOD_A}\n`)
+        git(root, ['add', '--', `shared-docs/node/content/${FRAGMENT_A}`])
+        git(root, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'unrelated commit'])
+        const second = await revivalRun(fixture)
+        assert.equal(second.adjudicationSnapshot.pr_head, git(root, ['rev-parse', 'HEAD']))
+        assert.notEqual(second.adjudicationSnapshot.pr_head, snapshot.pr_head)
+        assert.equal(second.adjudicationSnapshot.proposals_sha256, firstHash)
+    } finally { await cleanup() }
+})
+
+test('a no-op run revives the deferral with the advanced range and repeat deferral keeps it', async () => {
+    const { root, cleanup } = await temp('stage-cloud-revive-noop-')
+    try {
+        const fixture = await revivalFixture(root)
+        await writeFile(fixture.laneReportPath, JSON.stringify(upToDateReport(fixture, { noop: true }), null, 2))
+        const result = await revivalRun(fixture)
+        assert.equal(result.adjudicationSnapshot.manual_items[0].base_pin, fixture.pin)
+        assert.equal(result.adjudicationSnapshot.manual_items[0].head_pin, sha('advanced-head'))
+
+        // A human defers again on the revival PR: the executor records a fresh defer decision
+        // carrying the item's range. The next revival must keep that range, keep the item
+        // non-suppressed, and refresh the decided_at through the newest decision.
+        const item = result.adjudicationSnapshot.manual_items[0]
+        await writeFile(path.join(fixture.group, 'cloud-proposals-adjudication.json'), adjudication.serializeAdjudicationSnapshot({
+            ...result.adjudicationSnapshot,
+            decisions: [{
+                comment_id: '52', decided_at: '2026-12-22T00:00:00.000Z',
+                proposals_sha256: result.adjudicationSnapshot.proposals_sha256, pr_head: result.adjudicationSnapshot.pr_head,
+                id: item.id, page: item.page, kind: item.kind, action: 'defer',
+                base_pin: item.base_pin, head_pin: item.head_pin,
+            }],
+        }))
+        const state = JSON.parse(await readFile(path.join(fixture.group, 'cloud-proposals-adjudication.json'), 'utf8'))
+        const again = await revivalRun(fixture)
+        assert.equal(again.adjudicationSnapshot.manual_items.length, 1)
+        assert.equal(again.adjudicationSnapshot.manual_items[0].base_pin, item.base_pin)
+        assert.equal(again.adjudicationSnapshot.manual_items[0].head_pin, item.head_pin)
+        assert.equal(again.adjudicationSnapshot.decisions.length, 1)
+        assert.equal(again.adjudicationSnapshot.decisions[0].decided_at, state.decisions[0].decided_at)
+    } finally { await cleanup() }
+})
+
+test('a rejected pending addition stays suppressed and a revival run stages nothing', async () => {
+    const { root, cleanup } = await temp('stage-cloud-revive-reject-')
+    try {
+        const fixture = await revivalFixture(root)
+        await writeDeferredState(fixture, {
+            comment_id: '41', decided_at: '2026-12-21T00:00:00.000Z',
+            proposals_sha256: adjudication.sha256Hex('prior-snapshot'), pr_head: fixture.pin,
+            id: adjudication.manualItemId({ kind: 'adopt_new_page', page: 'Client/NewPage.md' }),
+            page: 'Client/NewPage.md', kind: 'adopt_new_page', action: 'reject',
+            reason: 'internal utility page',
+        })
+        const result = await revivalRun(fixture)
+        assert.equal(result.adjudicationSnapshot, undefined)
+        assert.equal(result.report.adjudication, undefined)
+        assert.equal(existsSync(path.join(fixture.outDir, 'adjudication-template.md')), false)
+        assert.equal(git(root, ['status', '--porcelain']), '')
+    } finally { await cleanup() }
+})
+
+test('an adopted addition (the exclude line is gone) is not revived again', async () => {
+    const { root, cleanup } = await temp('stage-cloud-revive-adopted-')
+    try {
+        const fixture = await revivalFixture(root)
+        // The shared applier's accept already removed the exclusion on master (leaving the other
+        // exclusion in place); the frozen legacy ledger still says deferred, and canonical is
+        // the source of truth for the adoption.
+        const manualPath = path.join(fixture.group, 'manual.yaml')
+        await writeFile(manualPath, (await readFile(manualPath, 'utf8')).replace('  - Client/NewPage.md\n', ''))
+        git(root, ['add', '--', 'shared-docs/node/manual.yaml'])
+        git(root, ['-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'adopt the page out of band'])
+        const result = await revivalRun(fixture)
+        assert.equal(result.adjudicationSnapshot, undefined)
+        assert.equal(git(root, ['status', '--porcelain']), '')
+    } finally { await cleanup() }
+})
+
 test('a dry run without --stage or --candidate still writes nothing', { timeout: 60_000 }, async () => {
     const { root, cleanup } = await temp('stage-cloud-pure-dry-')
     try {

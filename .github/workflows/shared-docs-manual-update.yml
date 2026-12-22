@@ -772,6 +772,128 @@ jobs:
           echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
           printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/shared-docs-pr-url")" >> "$GITHUB_STEP_SUMMARY"
 
+      # L1 deferred revival (PR-12, H.8): a `defer` decision re-proposes its pending addition on
+      # the next scheduled run — including a run with no fresh upstream diff at all. When the
+      # group classifies up-to-date or no-op the lane stages no lock candidate, so without this
+      # pass a deferral would sit unreviewable until some unrelated change staged one. The
+      # staging gate runs in its snapshot-only candidate mode over the group's current ledger:
+      # no fragment is staged, no build runs, and the schema-v2 snapshot is written only when at
+      # least one deferred addition survives reject suppression and the adopted-exclusion check.
+      - name: Revive deferred pending additions
+        id: revive
+        if: >-
+          steps.single_flight.outputs.proceed == 'true' && env.MODE == 'update' &&
+          (steps.classify.outputs.result == 'up-to-date' || steps.classify.outputs.result == 'no-op')
+        env:
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          echo 'deliver=false' >> "$GITHUB_OUTPUT"
+          if [ ! -f "shared-docs/$GROUP/ledger.json" ]; then
+            echo 'No ledger.json; the group carries no deferred pending addition.'
+            exit 0
+          fi
+          jq -e '.schema_version == 1 and (.entries | type == "array")' "shared-docs/$GROUP/ledger.json" > /dev/null
+          # Snapshot-only candidate run: the gate reads the decision state (legacy snapshot +
+          # canonical decisions.jsonl), keeps rejected additions suppressed and deferrals pinned
+          # to their recorded source range, and stages exactly one path — the snapshot.
+          node scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js \
+            --shared-docs "shared-docs/$GROUP" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --dev .shared-docs-dev \
+            --out "$out" \
+            --ledger "shared-docs/$GROUP/ledger.json" \
+            --lane-report "$out/report.json" \
+            --pr-head "$(git rev-parse HEAD)" \
+            --candidate
+          items=$(jq -r '.adjudication.manual_items // 0' "$out/cloud-patch-staging.json")
+          if [ "$items" -gt 0 ]; then
+            echo 'deliver=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Every deferred addition is adopted, suppressed or unactionable; nothing to revive.'
+          fi
+
+      # The revival candidate carries exactly one reviewed artifact: the adjudication snapshot
+      # (its parent commit is the `--pr-head` the snapshot recorded, so an executor reply binds
+      # correctly). Delivery mirrors the update candidate: built-in token, shared rearm helper
+      # before the non-forceful push, Draft PR with the adjudication labels, and the same
+      # explicit bot-PR validation dispatch. It never bumps the lock and never merges itself.
+      - name: Deliver the deferred-addition revival as a PR
+        id: deliver_revival
+        if: >-
+          steps.single_flight.outputs.proceed == 'true' && env.MODE == 'update' &&
+          steps.revive.outputs.deliver == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          DRAFT: ${{ inputs.draft_pr || 'true' }}
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+          REPOSITORY: ${{ steps.source.outputs.repository }}
+          TRACK: ${{ steps.source.outputs.track }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          head=$(jq -r '.to' "$out/report.json")
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::revival identity missing from the lane report'; exit 1; }
+          test -f "shared-docs/$GROUP/cloud-proposals-adjudication.json" || { echo '::error::the revival snapshot is missing'; exit 1; }
+          branch="shared-docs-update/$GROUP-${head:0:12}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          git commit -m "chore(shared-docs): revive deferred pending additions for $GROUP at ${head:0:12}"
+          [[ "$(git rev-parse HEAD)" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          push_url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          node packages/docs-tooling/src/reference/common/upstream/delivery.js rearm \
+            --repository "$GITHUB_REPOSITORY" \
+            --branch "$branch" \
+            --mode delete-stale-when-no-open-pr \
+            --token-env GITHUB_TOKEN
+          git push "$push_url" "HEAD:refs/heads/$branch"
+          {
+            echo '## Shared-docs deferred-addition revival'
+            echo ''
+            echo "Group \`$GROUP\` is up to date with \`$REPOSITORY\` branch \`$TRACK\` at \`${head:0:12}\`, so no lock candidate was staged. The deferred pending addition(s) in \`ledger.json\` are re-proposed below; nothing in this pull request publishes by itself."
+            echo "An \`accept\` comment removes the \`exclude\` entry and writes the metadata draft through the shared applier after a full build proof; \`reject\` keeps the page excluded and suppresses it; \`defer\` keeps it excluded and re-proposes it on the next scheduled run."
+            echo ''
+            cat "$out/cloud-patch-staging.md"
+          } > "$RUNNER_TEMP/shared-docs-revival-pr-body.md"
+          body="$RUNNER_TEMP/shared-docs-revival-pr-body.md"
+          template="$out/adjudication-template.md"
+          if [ -f "$template" ]; then
+            printf '\n' >> "$body"
+            cat "$template" >> "$body"
+          fi
+          gh label create shared-docs-lane --color D4C5F9 --description 'Automated shared-docs manual lane' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
+          gh label create awaiting-adjudication --color FBCA04 --description 'Shared-docs/cloud-sdk candidate awaiting human adjudication or review' --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || true
+          draft_args=()
+          [[ "$DRAFT" == true ]] && draft_args=(--draft)
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" --base "$BASE_REF" --head "$branch" "${draft_args[@]}" \
+            --title "shared-docs: revive deferred additions for $GROUP at ${head:0:12}" \
+            --body-file "$body" \
+            --label 'shared-docs-lane' \
+            --label 'awaiting-adjudication' | tee "$RUNNER_TEMP/shared-docs-revival-pr-url"
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the revival PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/shared-docs-revival-dispatch.json \
+            --execute
+          read -r pr_head_sha pr_base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$pr_head_sha" \
+            -f base_sha="$pr_base_sha"
+          echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for revival #${pr_number}"
+          printf 'Revival pull request: %s\n' "$(cat "$RUNNER_TEMP/shared-docs-revival-pr-url")" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Summarize the lane outcome
         if: always()
         env:
@@ -779,6 +901,7 @@ jobs:
           CLASSIFY_RESULT: ${{ steps.classify.outputs.result }}
           APPLY_RESULT: ${{ steps.apply.outputs.result }}
           DELIVERED: ${{ steps.deliver.conclusion }}
+          DELIVERED_REVIVAL: ${{ steps.deliver_revival.conclusion }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -803,8 +926,10 @@ jobs:
             echo 'Update blocked: removed page(s) are still published at the current pin, so no candidate was staged and nothing was delivered. See the blocked-surface section above for the adjudication recipe.' >> "$GITHUB_STEP_SUMMARY"
           elif [ "$APPLY_RESULT" = no-change ]; then
             echo "The $MODE candidate produced no diff against $BASE_REF; nothing was delivered." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$DELIVERED_REVIVAL" = success ]; then
+            echo "The group produced no update candidate ($CLASSIFY_RESULT); the deferred pending addition(s) were re-proposed as a revival candidate above for adjudication." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$CLASSIFY_RESULT" = up-to-date ]; then
-            echo "The group lock is up to date with the tracking head; no candidate was staged." >> "$GITHUB_STEP_SUMMARY"
+            echo "The group lock is up to date with the tracking head; no candidate was staged and no deferred addition needed reviving." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$CLASSIFY_RESULT" = no-op ]; then
             echo "The tracking head advanced past the locked next with a zero tracked-page diff, so no candidate was staged or delivered and the pin stays behind; the next real change is computed from it." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$DELIVERED" != success ] && [ "$APPLY_RESULT" != staged ]; then
