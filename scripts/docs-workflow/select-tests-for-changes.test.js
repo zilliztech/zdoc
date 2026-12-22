@@ -449,10 +449,12 @@ test('release scope and real comparison paths select the fast PR checks and publ
     'scripts/docs-workflow/replay-feature-guides-worker.js',
     'packages/docs-tooling/src/toc/core/incremental-plan.ts',
     'packages/docs-tooling/src/features/adapters/uat.ts',
+    'packages/docs-tooling/src/features/testing/release-fixture.ts',
     '.github/workflows/replay-tests.yml',
   ]) {
     const selected = selectTests([file])
     assert.ok(selected.commands.includes('pnpm test:replay:feature-guides'), file)
+    assert.ok(selected.commands.includes('pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts'), file)
     const publisher = selected.commands.includes('pnpm test:replay:all') ||
       selected.commands.includes('pnpm test:replay:pure-git-publish')
     assert.ok(publisher, file)

@@ -2436,7 +2436,8 @@
         ".github/workflows/replay-tests.yml"
       ],
       "focusedTests": [
-        "pnpm test:replay:feature-guides"
+        "pnpm test:replay:feature-guides",
+        "pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts"
       ],
       "harnesses": [
         "pnpm test:replay:pure-git-publish"

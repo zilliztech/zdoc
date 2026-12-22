@@ -2,11 +2,14 @@
 
 The `guides-feature-comparison` entry covers the six release CLI modules,
 the Guides planner, the read-only comparison harness and its workflow.
-Run `pnpm test:replay:feature-guides` and `pnpm test:replay:pure-git-publish`,
+Run `pnpm test:replay:feature-guides`,
+`pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts`
+and `pnpm test:replay:pure-git-publish`,
 then the selected replay contracts, matrix, workflow policy and diff checks.
 PR CI runs the fast direction, routing and comparison tests through `pnpm test:replay`.
 Use the opt-in [two-site replay](../../runbook/release-channel-gating.md#compare-a-feature-on-real-guides-inputs)
-for real-runner evidence. Each lane compiles a seed and two stage transitions,
+for real-runner evidence. Each lane checks the runtime boundary before it
+compiles a seed and two stage transitions,
 so this workload is separate from the daily and per-PR suites.
 
 The `grouped-vitest-harness` entry covers `package.json` and the whole
@@ -103,8 +106,11 @@ and workflow policy union. Keep the precise dependency expectation, imported
 runtime package coverage, Node engine and real generator-loading checks aligned.
 The contract reads real literal module references with the installed TypeScript
 AST, including type imports, rather than matching regex or generated-code text.
-Test support is limited to `shared-docs/testing/**`, the exact
-`shared-docs/adapters/contract/suites.ts`, and existing `*.test.js/ts` suffixes.
+Test support is limited to `shared-docs/testing/**`, the exact files
+`shared-docs/adapters/contract/suites.ts` and `features/testing/release-fixture.ts`,
+and existing `*.test.js/ts` suffixes. Other Feature helpers stay in runtime
+coverage. The scanner follows literal `require` and `requireFromDocsTooling`
+calls and their `.resolve` forms, including the Feature CLI loader.
 Every included runtime source is also checked for literal local imports into
 those excluded files, using the current relative extension/index conventions;
 `vitest` and other undeclared packages remain forbidden in runtime sources.
@@ -265,7 +271,7 @@ Do not infer ownership merely from the top-level directory: `content/**` is norm
 | Replay scripts, test matrix, package entrypoints, replay CI, publication-workflow design specifications, README, AGENTS, or the `runbook/` operator reference pages | Replay harness contract and matrix selector tests; the contract pins the two real-asset drift surfaces (site-validation's `dev_compat` job routes the dev tip snapshot with the PR harness and BLOCKS the merge on any failure, attributing the break against master's harness on the same bytes so the error names the remedy - PR-caused vs dev drift, whose fix is a harness PR that itself passes the check; `replay-tests.yml` runs the aggregate against the dev tip daily), so an incompatible snapshot never enters dev through a validated merge and a drift freezes merges until the harness fix syncs (recurred 2026-12-14 and 2026-12-16 through cloud-pages CD-WP6-8). The cloud-pages real-head canary routes a 30-record head window with production-parity shared-page availability and must keep its zero-error assertion; shared-page snapshot records end the canary at routing because their render identity belongs to the shared-page fetch pipeline | `pnpm test:replay:all` | workflow policy |
 | Lane configuration and operator-doc anti-drift contract (`scripts/docs-workflow/lane-doc-contract.test.js`; matrix entry `replay-infrastructure` plus the lane-config entries) | `pnpm test:lane-doc-contract`: every `lane.yaml` `source.settlement.test_command` and package-script gate exists in `package.json` and is present in the matrix entries covering that lane config (including each cloud-only lane's own `pnpm test:<lane>-publication-contract` and upstream suite); every documented `pnpm test:*` script exists in `package.json`; documented provider/agent variables exist in workflow/lane/code configuration; each generated lane's runbook names its decision store, short-term artifact, `translation-pending.json`, `--agent-decisions` replay and declared stage variables; shared-docs README documents the v2 cloud-source fields (not legacy `source_globs`) and canonical decision store. | — | `pnpm test:workflow-matrix` + `pnpm test:workflow-policy` + `git diff --check` |
 | Workspace dependency manifests or the shared lockfile (`pnpm-lock.yaml`, any `apps/**/package.json` or `packages/**/package.json` outside `node_modules`) | `pnpm test:replay:contract` + `pnpm vitest run packages/docs-tooling/src/runtime-contract.test.ts`; a manifest edit is exactly the change that can break the docs-tooling runtime contract (the `@zilliz/mdtomd` drift shipped through one) | `pnpm test:replay:all` | `pnpm test:workflow-policy` + `git diff --check` |
-| Docs-tooling runtime contract (`packages/docs-tooling/src/runtime-contract*`) | `pnpm vitest run packages/docs-tooling/src/runtime-contract.test.ts`; the test pins the exact `packages/docs-tooling/package.json` dependency list, so a manifest addition updates the pin in the same change, and its import scanner must keep distinguishing real specifiers from scanner artifacts (double-quoted generated-code templates are masked; escape-bearing captures carved out of regex literals are rejected; test-support modules — shared `testing/**` fixtures and the shared `adapters/contract/suites.ts` suites — are exempt from the runtime scan the same way `*.test` files are, so vitest imports there stay legal while a runtime file importing vitest still fails) | — | `pnpm test:workflow-policy` + `pnpm test:workflow-matrix` + `git diff --check` |
+| Docs-tooling runtime contract (`packages/docs-tooling/src/runtime-contract*`) | `pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts` pins workspace dependencies and scans literal imports. Runtime code must never import test files, `shared-docs/testing/**`, `shared-docs/adapters/contract/suites.ts` or `features/testing/release-fixture.ts`. | — | `pnpm test:typescript-runtime-boundary` + `pnpm test:workflow-policy` + `pnpm test:workflow-matrix` + `git diff --check` |
 | Requested Guides retained-artifact replay (`scripts/docs-workflow/replay-requested-guides*`, `scripts/docs-workflow/fixtures/requested-guides/**`) | `pnpm test:replay:requested`; before enabling requested publish, run the real retained-artifact replay documented in README and preserve `replay-report.json` | `pnpm test:replay:all` | workflow policy |
 | Translation agent, chunking, review, or recovery-artifact runtime under `scripts/translation` | The closest Translation unit test plus `pnpm test:translation` | Add a publication replay only when artifact or workflow behavior changes | Change-proportional workflow gates |
 | Semantic seed reuse (`scripts/translation/semanticSeeds*`, `_translate-content-group.yml` opt-in step, `.claude/specs/2026-09-09-semantic-seed-incremental-translation.md`) | `node --test scripts/translation/semanticSeeds.test.js scripts/translation/loadSheddingWorkflow.test.js scripts/translation/reportSummary.test.js`; cover baseline pairing, every fallback reason, protected-content seed rejection, chunk-limit parity, and runner seed precedence | `pnpm test:replay:translation` | `pnpm test:translation` and `pnpm test:workflow-policy` |

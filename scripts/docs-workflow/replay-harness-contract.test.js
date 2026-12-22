@@ -59,6 +59,8 @@ test('the real Feature replay is optional, compares one pinned input and has no 
   assert.equal(jobs.feature_replay.needs, 'feature_baseline')
   assert.equal(jobs.feature_replay['runs-on'], 'ubuntu-24.04')
   assert.deepEqual(jobs.feature_replay.strategy.matrix.lane, ['full', 'incremental'])
+  assert.ok(jobs.feature_replay.steps.some(step =>
+    step.run === 'pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts'))
   const fetch = jobs.feature_replay.steps.find(step => step.run?.includes('git init --bare')).run
   assert.match(fetch, /fetch --no-tags --no-recurse-submodules https:\/\/github\.com\/zilliztech\/zdoc\.git "\$DEV_SHA"/)
   assert.doesNotMatch(fetch, /--(?:depth|shallow|filter)/)
