@@ -4,26 +4,38 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2612",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2612.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
-    "file_sha256": "248cd2403d5e9f4c89b22fc0a1b8653cdb06525dec7765e5d49ce093cc3c8fe6",
+    "file_sha256": "195a7840b92f494b0d02d0b30964283387779cfa6c7b84de1110e9cea998d36f",
     "channels": {
-      "current_sha256": "415b5856b0704941f199090ca64e7f2c497e7a85b1692d0fc4dd995a580b2fe0",
-      "next_sha256": "415b5856b0704941f199090ca64e7f2c497e7a85b1692d0fc4dd995a580b2fe0"
+      "current_sha256": "9ca7f3bbb8e003afe5bcdbddce7789ed7bedf8a98330230320747d4edff11aaf",
+      "next_sha256": "9ca7f3bbb8e003afe5bcdbddce7789ed7bedf8a98330230320747d4edff11aaf"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2efca150b5994c7070f12d0a2ee620b960485ddc61f327d5d6ae33f3cd4ab177",
+    "source_sha256": "448d1665015d5bfa833b7900466a1323c2873a50e402b54882b5c98daa0fd803",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "updated_at": "2026-12-22T00:11:00.803Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "7f2ab5ad74d0061417c76d222e83d79d4fbadc2e6a45dff846de5090ad2a5d1e",
-      "zh_sha256": "03153693a50f73fa550fb0e887debaf601905a32bfd222ffe9b10a2270f1d7b4",
+      "en_sha256": "26771d925ec15ee3369115988016c0ae1b1c7327f315900758083e7b8d57723c",
+      "zh_sha256": "193b20d3a36a4432faa3e58bcd682b68916d5c8ca6e40ed62e4430053a3dbf57",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-30-面向-dedicated-集群正式可用",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "cf1020c9100f7d53cbb1ef9f15db04c39312aeca993bf22cc14ff71a5ac30cc9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-30-备份包含已构建的索引文件",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "6a0d50dcc3389a77ab3997f50d458bc13f8e3e6a923e13b4b19cc709e3d2878d",
       "code_blocks": []
     },
     {
@@ -45,15 +57,15 @@
       "code_blocks": []
     },
     {
-      "anchor": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
-      "en_sha256": "958bb6687c5600ade4511514962ff2633d786428e206e352e0446e73ccc77cfb",
-      "zh_sha256": "0018ecf3b2e241e3fbde244b0213530cad2722894887b2d16c5e3846ac512a1c",
-      "code_blocks": []
-    },
-    {
       "anchor": "monitor-lake-search-activity-and-usage",
       "en_sha256": "f4c616df2d3d0cf02d41399838c46f6df977ca0af39c1c9eeb92c7b151ab9e1c",
       "zh_sha256": "a7c6ffed3e75b53664a78cf4e9eb1e6a62f921fc0cc961db38b6663dad072630",
+      "code_blocks": []
+    },
+    {
+      "anchor": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+      "en_sha256": "958bb6687c5600ade4511514962ff2633d786428e206e352e0446e73ccc77cfb",
+      "zh_sha256": "0018ecf3b2e241e3fbde244b0213530cad2722894887b2d16c5e3846ac512a1c",
       "code_blocks": []
     },
     {
