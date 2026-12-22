@@ -249,7 +249,7 @@ Once the resume operation is successful, a job record will be generated. You can
 
 ## Upgrade cluster for preview features
 
-To upgrade the compatible Milvus version of an existing Dedicated cluster, follow the demo below. The console currently labels this action **Try Preview Features**.
+To upgrade the compatible Milvus version of an existing Dedicated or Global Cluster, follow the demo below. The console currently labels this action **Try Preview Features**.
 
 If you are creating a new Dedicated cluster, Milvus 3.0 is selected by default for eligible clusters, so you do not need to upgrade afterward. For details, see [Create Cluster](/docs/create-cluster).
 
@@ -258,6 +258,8 @@ If you are creating a new Dedicated cluster, Milvus 3.0 is selected by default f
 - You cannot downgrade a cluster to an earlier Milvus version.
 
 - Before upgrading, check your SDK version and update it if needed. For compatible SDK versions, see [SDK Compatibility](/docs/install-sdks#sdk-compatibility).
+
+- You can upgrade an existing Global Cluster from Milvus 2.6.x to Milvus 3.0.x.
 
 - Clusters with CMEK enabled cannot be upgraded to be compatible with Milvus v3.0.x yet. Zilliz Cloud will skip such clusters during automatic upgrades, and a manual upgrade attempt will return an error.
 
@@ -357,7 +359,7 @@ If you need to convert an existing cluster to a [global cluster](./global-cluste
 
 <Admonition type="info" title="Note">
 
-- Clusters compatible with Milvus 3.0.x cannot be converted to a Global Cluster.
+- Converting a Dedicated cluster that already runs Milvus 3.0.x to a Global Cluster is not yet supported.
 
 - Snapshots are unavailable on Global Clusters. If you convert a Dedicated cluster to a Global Cluster, any snapshots created before the conversion become unavailable.
 
