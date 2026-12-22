@@ -4,26 +4,38 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2612",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2612.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
-    "file_sha256": "248cd2403d5e9f4c89b22fc0a1b8653cdb06525dec7765e5d49ce093cc3c8fe6",
+    "file_sha256": "195a7840b92f494b0d02d0b30964283387779cfa6c7b84de1110e9cea998d36f",
     "channels": {
-      "current_sha256": "415b5856b0704941f199090ca64e7f2c497e7a85b1692d0fc4dd995a580b2fe0",
-      "next_sha256": "415b5856b0704941f199090ca64e7f2c497e7a85b1692d0fc4dd995a580b2fe0"
+      "current_sha256": "9ca7f3bbb8e003afe5bcdbddce7789ed7bedf8a98330230320747d4edff11aaf",
+      "next_sha256": "9ca7f3bbb8e003afe5bcdbddce7789ed7bedf8a98330230320747d4edff11aaf"
     }
   },
   "zh_reviewed": {
     "source_sha256": "2efca150b5994c7070f12d0a2ee620b960485ddc61f327d5d6ae33f3cd4ab177",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-21T11:06:17.188Z"
+    "reviewed_pr": 2602,
+    "updated_at": "2026-12-22T02:06:15.450Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "7f2ab5ad74d0061417c76d222e83d79d4fbadc2e6a45dff846de5090ad2a5d1e",
-      "zh_sha256": "03153693a50f73fa550fb0e887debaf601905a32bfd222ffe9b10a2270f1d7b4",
+      "en_sha256": "26771d925ec15ee3369115988016c0ae1b1c7327f315900758083e7b8d57723c",
+      "zh_sha256": "193b20d3a36a4432faa3e58bcd682b68916d5c8ca6e40ed62e4430053a3dbf57",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-30-is-generally-available-for-dedicated-clusters",
+      "en_sha256": "1321093b3168f19c709b50ca2d9cb5441312c90fa755094479c57621622a7487",
+      "zh_sha256": "6c9866b1688c4b312634b9fb2b27b4ccb1a7559c8835bec0e5b784bc77e11ed9",
+      "code_blocks": []
+    },
+    {
+      "anchor": "milvus-30-backups-include-built-index-files",
+      "en_sha256": "09389309d1ddd9e965b2016bcd97d2ff7e25c171e318a1927acf938bf98f6396",
+      "zh_sha256": "46f0791d474014dc1274ad99237041b6ff8bf8c8baeac7515ab32367871c336c",
       "code_blocks": []
     },
     {

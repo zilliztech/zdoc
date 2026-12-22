@@ -297,7 +297,14 @@ gh workflow run cloud-sdk-english-curation.yml \
 channel and decision results after `pnpm test:cloud-sdk-publication-contract`
 and `pnpm test:cloud-sdk-upstream` pass; reviewing it is the human gate, and
 promoting proposals into `en.json` is a separate explicit human action.
-Long-term final outcomes (`applied`/`accepted`/`rejected`/`deferred` with
+The PR body carries a two-step review recipe: approve the current commit via
+**Files changed → Review changes → Approve** (a reviewer with write
+permission) or request changes — the checkboxes in the body are display-only
+and never execute anything. Because the PR carries the
+`cloud-sdk-english-curation` label, the exact-head **write review approval**
+check (`write-review-approval.yml`, plan H.3) stays red until such an approval
+exists on the current head commit; a new commit invalidates the approval and
+re-runs the check. Long-term final outcomes (`applied`/`accepted`/`rejected`/`deferred` with
 candidate id, input hash, actor, scope, reason/evidence and field identity —
 never raw proposal text) live in `meta/upstream/decisions.jsonl`; short-term
 `agent-candidates.json`, `agent-report.json`, `agent-decisions.jsonl`,

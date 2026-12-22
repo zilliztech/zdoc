@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "text-match",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
     "en_path": "content/en/guides/tutorials/development/search-and-query/text-match.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/text-match.json",
-    "file_sha256": "08afadd00abf8f074a1e3d12e0a7d75b4e199a46308d2949b087f9e441483e4b",
+    "file_sha256": "408f07e51725ad8d6c4197bf9982bba4384f1979c9dda6de80f45720b972ff74",
     "channels": {
-      "current_sha256": "5bdaae00292a21a3d8d95fedad99b554457fe473568ce4957607df4f345b6e26",
-      "next_sha256": "5bdaae00292a21a3d8d95fedad99b554457fe473568ce4957607df4f345b6e26"
+      "current_sha256": "c40b6b7e4cc73a9d7622ecbdd59a9eb61c2e7722941cbc96af0bbdd6da5b5a55",
+      "next_sha256": "c40b6b7e4cc73a9d7622ecbdd59a9eb61c2e7722941cbc96af0bbdd6da5b5a55"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "e91aaeee674007801616c6b1c2e9f553bc7f82e4801279476fbffcac4b7952b3",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "source_sha256": "78d9f47f817475d5760a66091502ed20bfa2eb8cc2654ccac35b66f236874c51",
+    "reviewed_pr": 2607,
+    "updated_at": "2026-12-22T02:11:01.927Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -141,7 +141,7 @@
     {
       "anchor": "textmatch-expression-syntax",
       "en_sha256": "394e9f6e14e7353a02dfffb128fa8a2b82540b018ae5ac578996d4f18312fb67",
-      "zh_sha256": "310fe7a1b1fa237ea87da9ee752ec43bf30f4cef7d6d3b97f01d0095e9bf3a8d",
+      "zh_sha256": "e026bc7935d655a84fd4e518f53d8b51f261c5fdcbf1774ca0002eafcb29ee11",
       "code_blocks": [
         {
           "lang": "plaintext",
@@ -271,9 +271,9 @@
       ]
     },
     {
-      "anchor": "textmatchfuzzy-expression-syntax-or-public",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "36176c592048ed7f09122459585ba19b90e9f45c4e1caf05d088b1ac106a72be",
+      "anchor": "textmatchfuzzy-expression-syntax",
+      "en_sha256": "7c8b234eebe004b7704c68e3aecbae56511ffdc81ac2478f79adb650b1d05138",
+      "zh_sha256": "8bca6a424821a3f4bdcafce1e66bfedbb10425ba1cf9d1db2c82962cc836dc5d",
       "code_blocks": [
         {
           "lang": "python",
@@ -333,61 +333,9 @@
       ]
     },
     {
-      "anchor": "text-match-fuzzy-expression-syntax",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "eada827929261ce0e27a1e1c0b7bdd351650148d726ab15a1ac7ebc2c79a1475",
-      "code_blocks": [
-        {
-          "lang": "plaintext",
-          "customized_for_zh": true,
-          "en_sha256": "6e2a170ff0b6dccb45713dd6d81a6e1ba6d903cc0f21d4b2fb5cc1eaf29b0cd9"
-        },
-        {
-          "lang": "python",
-          "customized_for_zh": false,
-          "en_sha256": "ebb6e3c7175f5c271ae12c67731ca397f6626e526b458aa11ffe379497d3a1e7"
-        },
-        {
-          "lang": "java",
-          "customized_for_zh": false,
-          "en_sha256": "cc28d08d67ff638dcc315e576984641c04c5a8a1a74ff73d4def9990cc7478fc"
-        },
-        {
-          "lang": "go",
-          "customized_for_zh": false,
-          "en_sha256": "eeee2cd3f8881d163282ccd9fcb009489ab80778935c23ce345ee06c5beba382"
-        },
-        {
-          "lang": "rust",
-          "customized_for_zh": false,
-          "en_sha256": "22319b92495f1e1114c4d2559117c2772483d74eadbcadaf91f5c671b1dfa060"
-        },
-        {
-          "lang": "c++",
-          "customized_for_zh": false,
-          "en_sha256": "2c181e0abf2b3cd5f280b898046be54e333b011b498a5b8a24b60a98121ff138"
-        },
-        {
-          "lang": "javascript",
-          "customized_for_zh": false,
-          "en_sha256": "81d3623b13fb77360497e7274896a80ced4c5c40ede492d24916b8e264304ce3"
-        },
-        {
-          "lang": "bash",
-          "customized_for_zh": false,
-          "en_sha256": "90562fe5d485a3fdab40b5a2344913fe11a6aa4c45b7ad1c0bad3f506e507de7"
-        },
-        {
-          "lang": "shell",
-          "customized_for_zh": true,
-          "en_sha256": "cd04bf3fe9091fbc216273585564773f01270bab5bbfc93c8ad29c2f0c3c94e7"
-        }
-      ]
-    },
-    {
       "anchor": "search-with-text-match",
       "en_sha256": "8502eb9c8e0e702054d26104c43dddddb6c72c235b27dd7f94e40e6d441d898f",
-      "zh_sha256": "37f4475f00c67d34c61372a6bf47a59af7f30c55869679dd4191a07d71afd0a9",
+      "zh_sha256": "46e46afb9a1fefef1fedbc5babd5bbf5e31101fb79bad92bd37433c6197282b6",
       "code_blocks": [
         {
           "lang": "python",
@@ -434,7 +382,7 @@
     {
       "anchor": "query-with-text-match",
       "en_sha256": "78a5e7038d50912f12695f72e7c8e0d7154f174e92f2c04198054066ead787f5",
-      "zh_sha256": "e61075f5fcd60e5cb5cc176094d9b115e2cb2a745d678c9ff08e8e883209d6ec",
+      "zh_sha256": "ce495a521a48c15029a122a79132920aaf5764ae4108a7f6bb2ec7f25a5578f6",
       "code_blocks": [
         {
           "lang": "python",
@@ -474,7 +422,7 @@
         {
           "lang": "shell",
           "customized_for_zh": true,
-          "en_sha256": "52e1804d6210972cb63e9da7e660a4f080ef93874bff20448e88e72d34dd0eb6"
+          "en_sha256": "2d2a517cc5d7ffc91ef47b5f891a43aa74dd71646148d86f485c789ce272c484"
         }
       ]
     },
