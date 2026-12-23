@@ -320,6 +320,18 @@ test('site builds keep exact history without hydrating old blobs for rename dete
   }
 });
 
+test('only the one-shot English build opts out of persistent Rspack cache writes', async () => {
+  const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
+  const {jobs} = yaml.load(workflow);
+  const key = 'DOCUSAURUS_NO_PERSISTENT_CACHE';
+  for (const job of [jobs.build_en, jobs.build_zh_cn]) {
+    assert.equal(job.env?.[key], undefined);
+    for (const step of job.steps) {
+      assert.equal(step.env?.[key], step.run === 'pnpm build:en' ? '1' : undefined);
+    }
+  }
+});
+
 test('site validation runs isolated named builds and a stable aggregate gate', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   assert.match(workflow, /^  build_en:$/m);
