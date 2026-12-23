@@ -322,13 +322,15 @@ function refineInheritedPublishPlan(repositoryRoot, baseSha, headSha, changedPat
     })
     const blobs = decodeGitBlobs(batch.stdout, objects)
     const context = { manuals: ['guides', 'guides-byoc'], betaValues: DOC_HEADING_TAGS.filter(tag => tag !== 'BYOC') }
-    const decoder = new TextDecoder('utf-8', { fatal: true })
+    // Keep the BOM for the YAML parser, just like the publication readers.
+    const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
     for (const [index, file] of files.entries()) {
       const parse = file.startsWith('shared-docs/') ? parsePageConfig : parseCloudPageConfig
       const page = file.split('/')[3]
       const before = parse(page, decoder.decode(blobs[index * 2].bytes), context).config
       const after = parse(page, decoder.decode(blobs[index * 2 + 1].bytes), context).config
       if (!before || !after || englishGuidesPublish(before).length !== 1 ||
+          new Set(before.publish.map(target => target.manual)).size !== before.publish.length ||
           !isDeepStrictEqual({ ...before, metadata: null }, { ...after, metadata: null })) return plan
     }
   } catch {
@@ -2528,6 +2530,7 @@ module.exports = {
   loadOwnershipContractFromCommit,
   seedWorktreeFromBaseline,
   canSkipSharedGeneration,
+  refineInheritedPublishPlan,
   siteHasOutputDelta,
   mirrorAndStageSiteOutputs,
   refreshLocalizationInputInventory,

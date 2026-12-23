@@ -17,6 +17,7 @@ const {
   ZH_COMMIT_SUBJECT,
   canSkipSharedGeneration,
   publishPureGitGuides,
+  refineInheritedPublishPlan,
   seedWorktreeFromBaseline,
   stripLarkCredentials,
 } = require('./pure-git-guides-publish')
@@ -609,13 +610,23 @@ test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-ru
   assert.equal(preparations, 2)
 })
 
-test('[WP4b] English metadata edits validate the exact English candidate without rebuilding inherited Chinese paths', { timeout }, async t => {
-  const fx = createIsolatedPureGitFixture(t)
-  const options = productionOptions(fx)
-  const initial = await publishPureGitGuides({ ...options, expectedDevSha: syncFixtureMaster(fx) })
+async function publishInheritedBaseline(fx) {
+  const masterSha = commitMasterChange(fx, {
+    'localized-docs/zh-CN/guides/pages/quick-start/page.yaml':
+      'schema_version: 1\nmode: incremental\nen_source:\n  cloud_page: cloud-guide\n',
+  }, 'inherit cloud-guide under a different Chinese page ID')
+  const initial = await publishPureGitGuides({ ...productionOptions(fx), masterSha, expectedDevSha: syncFixtureMaster(fx) })
   assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
   assert.equal(initial.plan.zh.affected, true)
   git(fx.devRoot, 'pull', '--ff-only', 'replay', 'dev')
+  assert.ok(fs.existsSync(path.join(fx.devRoot, 'content/zh-CN/guides/tutorials/get-started/cloud-guide.md')))
+  return initial
+}
+
+test('[WP4b] English metadata edits validate the exact English candidate without rebuilding inherited Chinese paths', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const options = productionOptions(fx)
+  const initial = await publishInheritedBaseline(fx)
   const cloud = 'cloud-docs/guides/pages/cloud-guide/page.yaml'
   const shared = 'shared-docs/guides/pages/shared-intro/page.yaml'
   const read = file => fs.readFileSync(path.join(fx.masterRoot, file), 'utf8')
@@ -645,9 +656,7 @@ test('[WP4b] English metadata edits validate the exact English candidate without
 test('[WP4b] Incomplete or ambiguous English path evidence always requires Chinese validation', { timeout }, async t => {
   const fx = createIsolatedPureGitFixture(t)
   const options = productionOptions(fx)
-  const initial = await publishPureGitGuides({ ...options, expectedDevSha: syncFixtureMaster(fx) })
-  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
-  git(fx.devRoot, 'pull', '--ff-only', 'replay', 'dev')
+  await publishInheritedBaseline(fx)
   const page = 'cloud-docs/guides/pages/cloud-guide/page.yaml'
   const other = 'shared-docs/guides/pages/shared-intro/page.yaml'
   const added = 'cloud-docs/guides/pages/added/page.yaml'
@@ -659,9 +668,11 @@ test('[WP4b] Incomplete or ambiguous English path evidence always requires Chine
     ['new page', { [added]: original[page] }],
     ['deleted page', { [other]: null }],
     ['malformed page', { [page]: 'publish: [invalid\n' }],
+    ['double byte order mark', { [page]: '\ufeff\ufeff' + metadata }],
     ['duplicate manual', { [page]: original[page] + '  - {manual: guides, path: tutorials/duplicate}\n' }],
     ['invalid metadata', { [page]: original[page] + 'metadata: {unsupported: 1}\n' }],
     ['one moved path', { [other]: original[other].replace('get-started', 'moved') }],
+    ['inherited path under a different ID', { [page]: original[page].replace('get-started', 'moved') }],
     ['BYOC path change', { [page]: original[page].replace(/guides-byoc\n    path: tutorials/u, 'guides-byoc\n    path: moved') }],
     ['Chinese edit', { [zh]: original[zh] + '\n中文内容。\n' }],
   ]) {
@@ -674,6 +685,20 @@ test('[WP4b] Incomplete or ambiguous English path evidence always requires Chine
     assert.match(dry.failure.message, /Missing production site validation commands for zh-CN/, reason)
     assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), expectedDevSha)
   }
+})
+
+test('[WP4b] Ambiguous English paths in both trees cannot prove safe reuse', t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const file = 'shared-docs/guides/pages/shared-intro/page.yaml'
+  const ambiguous = fs.readFileSync(path.join(fx.masterRoot, file), 'utf8') +
+    '  - {manual: guides-byoc, path: tutorials/duplicate}\n'
+  const base = commitMasterChange(fx, { [file]: ambiguous }, 'historical duplicate BYOC manual')
+  const head = commitMasterChange(fx, { [file]: ambiguous + 'metadata: {beta: PUBLIC}\n' }, 'update metadata only')
+  const { planGuidesIncrementalPublish } = loadTypeScript(
+    path.join(repoRoot, 'packages/docs-tooling/src/toc/core/incremental-plan.ts'),
+  )
+  const plan = planGuidesIncrementalPublish({ changedPaths: [file] })
+  assert.equal(refineInheritedPublishPlan(fx.masterRoot, base, head, [file], plan), plan)
 })
 
 test('[WP4b-3] Shared images are authenticated offline for dry-run, and missing upload credentials block publication', { timeout }, async t => {
