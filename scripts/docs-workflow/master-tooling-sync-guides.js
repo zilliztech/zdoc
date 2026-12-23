@@ -57,6 +57,9 @@ function validation(site, env = process.env) {
   // Docusaurus reads path history during the build. Rename detection in the
   // partial clone would download old blobs. Keep any caller Git overrides intact.
   const buildEnv = env.GIT_CONFIG_COUNT ? '' : 'GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.renames GIT_CONFIG_VALUE_0=false '
+  // The validation worktree is discarded after one build per site.
+  const cacheEnv = site === 'en' && env.DOCUSAURUS_NO_PERSISTENT_CACHE === undefined
+    ? 'DOCUSAURUS_NO_PERSISTENT_CACHE=1 ' : ''
   return [
     'pnpm check:localization-input-inventory',
     `node scripts/validate-generated-sidebars.js --site ${site}`,
@@ -64,7 +67,7 @@ function validation(site, env = process.env) {
       'pnpm docs-tooling validate-revision-inventory --site en',
       'node --test scripts/docs-workflow/replay-cloud-pages.test.js',
     ] : []),
-    `mkdir -p ${dir} && ${buildEnv}pnpm build:${site} 2>&1 | tee ${log}`,
+    `mkdir -p ${dir} && ${buildEnv}${cacheEnv}pnpm build:${site} 2>&1 | tee ${log}`,
     `pnpm docs-tooling check-broken-links --site ${site} --log ${log} --output ${dir}/${site}.md`,
     `mkdir -p "$RUNNER_TEMP/guides-checks" && cp ${dir}/${site}.json "$RUNNER_TEMP/guides-checks/"`,
   ]
