@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "557e964e6242650f7d784df8b7582df0d3ff745f",
-  "dev_baseline_sha": "38dd80388903d2d4da162072468c1ba2a7639fdd",
+  "last_published_master_sha": "82643305c4bca674fd572f5abbecbe57cdc67538",
+  "dev_baseline_sha": "0a5bd40eedb6a7208f66dabe969ab8d46531d422",
   "route": "mixed",
   "sites": {
     "en": {
@@ -10,31 +10,8 @@
       "rebuild_all": true,
       "toc_changed": false,
       "needs_upstream_milvus_repo": true,
-      "shared_pages": [
-        "cluster-privileges",
-        "single-vector-search"
-      ],
-      "cloud_pages": [
-        "analyze-cost",
-        "changelogs",
-        "faq-backup-and-restore",
-        "feature-availability",
-        "manage-cluster",
-        "release-notes-2100",
-        "release-notes-2130",
-        "release-notes-2140",
-        "release-notes-2150",
-        "release-notes-2180",
-        "release-notes-2510",
-        "release-notes-2601",
-        "release-notes-2604",
-        "release-notes-2605",
-        "release-notes-2612",
-        "release-notes-291",
-        "search-in-lake-search",
-        "tune-index-build-level",
-        "zero-downtime-migration"
-      ],
+      "shared_pages": [],
+      "cloud_pages": [],
       "toc_tree_sha256": "31c787c76d9a56c9760a18dedb252fec11ee7c533c1e7872ee9fd0f97217bf59",
       "shared_skipped": false,
       "shared_outcomes": {
@@ -47,40 +24,14 @@
     "zh-CN": {
       "affected": true,
       "published": true,
-      "rebuild_all": false,
+      "rebuild_all": true,
       "toc_changed": false,
-      "localized_pages": [
-        "analyze-cost",
-        "changelogs",
-        "cluster-privileges",
-        "faq-backup-and-restore",
-        "feature-availability",
-        "manage-cluster",
-        "release-notes-2100",
-        "release-notes-2130",
-        "release-notes-2140",
-        "release-notes-2150",
-        "release-notes-2180",
-        "release-notes-2510",
-        "release-notes-2511",
-        "release-notes-2601",
-        "release-notes-2604",
-        "release-notes-2605",
-        "release-notes-2611",
-        "release-notes-2612",
-        "release-notes-291",
-        "search-in-lake-search",
-        "single-sign-on-with-okta",
-        "single-vector-search",
-        "tune-index-build-level",
-        "view-invoice"
-      ],
+      "localized_pages": [],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 343,
-        "success": 24
+        "success": 367
       }
     }
   },
-  "updated_at": "2026-12-23T02:00:54.798Z"
+  "updated_at": "2026-12-23T04:53:57.450Z"
 }
