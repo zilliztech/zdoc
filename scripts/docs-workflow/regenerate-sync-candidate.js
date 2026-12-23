@@ -179,24 +179,36 @@ function assertPhasesMatchContract(contract, {cwd = process.cwd(), publicationLo
   }
 }
 
-/** Name the lane and locale on each side of a lockstep drift, so a failed
- * flip tells the operator exactly which declaration to move. */
+/** Name the lane and locale on each side of a lockstep drift, one line per
+ * drifted PATH (a half-applied locale group must name its missing member, not
+ * disappear into a per-group `every`), so a failed flip tells the operator
+ * exactly which declaration to move. The en group is unconditional by
+ * construction and `publication_locales` can never activate it, so en paths
+ * are attributed to their lane without a locale-gate claim. */
 function describeLockstepDrift(contractPaths, phases, declared) {
   const contractSet = new Set(contractPaths);
   const phaseSet = new Set(phases);
-  const parts = [];
-  for (const laneId of GENERATED_LANE_IDS) {
-    const groups = LANE_PUBLICATION_PATH_GROUPS[laneId];
-    const locales = declared[laneId] ?? [];
-    for (const [locale, group] of Object.entries(groups)) {
-      const activated = locales.includes(locale);
-      const inContract = group.every(relative => contractSet.has(relative));
-      const inPhases = group.every(relative => phaseSet.has(relative));
-      if (activated && !inContract) parts.push(`${laneId}: ${locale} publication declared but its paths are missing from candidateDerivedPaths`);
-      if (!activated && inContract) parts.push(`${laneId}: ${locale} paths declared in candidateDerivedPaths but publication_locales does not activate ${locale}`);
-      if (activated && inContract && !inPhases) parts.push(`${laneId}: ${locale} is active in phases but unsupported by the declared universe`);
+  const attribute = (relative, direction) => {
+    for (const laneId of GENERATED_LANE_IDS) {
+      const groups = LANE_PUBLICATION_PATH_GROUPS[laneId];
+      for (const [locale, group] of Object.entries(groups)) {
+        if (group.includes(relative)) {
+          const localeClaim = locale === 'en' ? '' : `: ${locale}`;
+          return `${laneId}${localeClaim} path ${relative} ${direction}`;
+        }
+      }
     }
-    parts.push(`${laneId}: publication_locales=${locales.length > 0 ? locales.join(',') : '(none)'}`);
+    return `${relative} ${direction} (no lane group produces it)`;
+  };
+  const parts = [];
+  for (const relative of phases) {
+    if (!contractSet.has(relative)) parts.push(attribute(relative, 'is active in the publication phases but missing from candidateDerivedPaths'));
+  }
+  for (const relative of contractPaths) {
+    if (!phaseSet.has(relative)) parts.push(attribute(relative, 'is declared in candidateDerivedPaths but the publication does not activate it'));
+  }
+  for (const laneId of GENERATED_LANE_IDS) {
+    parts.push(`${laneId}: publication_locales=${(declared[laneId] ?? []).join(',') || '(none)'}`);
   }
   return parts.join('; ');
 }

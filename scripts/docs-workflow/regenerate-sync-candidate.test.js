@@ -324,3 +324,27 @@ test('a completed flip passes: ja declaration, ja contract entries, full univers
   assert.deepEqual(activeDerivedPaths({publicationLocales: flipped}), [...jaContract.candidateDerivedPaths].sort());
   assert.ok(allDerivedPaths().includes(TERRAFORM_JA_PATHS[0]));
 });
+
+test('lockstep drift names the exact half-applied path and never claims an en gate', () => {
+  // Review findings I-1/I-2: the per-group `every` check missed half-applied
+  // groups and asserted a false en gate state on every drift message.
+  const halfApplied = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, TERRAFORM_JA_PATHS[0]].sort()};
+  let message = '';
+  try {
+    assertPhasesMatchContract(halfApplied);
+  } catch (error) {
+    message = error.message;
+  }
+  assert.match(message, /terraform: ja-JP path generated\/ja-JP\/manifests\/terraform-derivation\.json is declared in candidateDerivedPaths but the publication does not activate it/);
+  assert.doesNotMatch(message, /does not activate en/);
+
+  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  let flipMessage = '';
+  try {
+    assertPhasesMatchContract(contract, {publicationLocales: flipped});
+  } catch (error) {
+    flipMessage = error.message;
+  }
+  assert.match(flipMessage, /terraform: ja-JP path generated\/ja-JP\/manifests\/terraform-derivation\.json is active in the publication phases but missing from candidateDerivedPaths/);
+  assert.match(flipMessage, /terraform: ja-JP path i18n\/ja-JP\/docusaurus-plugin-content-docs-reference\/current\/terraform is active in the publication phases but missing from candidateDerivedPaths/);
+});

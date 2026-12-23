@@ -218,12 +218,12 @@ Logical content ownership above is distinct from Git branch ownership. [`deploy/
 
 Each generated-reference lane declares which localized derivation sets the sync candidate regenerates in its `lane.yaml` under `translation.publication_locales` (`rest`/`cli` are live for zh-CN + ja-JP; `terraform` and `cloud-sdk` are zh-CN-only today). `scripts/docs-workflow/sync-derived-paths.js` derives the regeneration phases and the contract universe from those declarations, and `pnpm check:sync-policy` fails any master PR — and re-verifies at sync time — when the declarations and `deploy/contracts/master-tooling-sync.json` `candidateDerivedPaths` disagree in either direction.
 
-To activate a lane locale (for example the terraform or cloud-sdk ja-JP flip), land **one** reviewed PR with exactly two edits:
+To activate a lane locale (for example the terraform or cloud-sdk ja-JP flip), land **one** reviewed PR that updates these two declarations together:
 
-1. add the locale to that lane's `translation.publication_locales`, and
-2. add the locale's derived paths under `candidateDerivedPaths` in `deploy/contracts/master-tooling-sync.json`.
+1. the locale in that lane's `translation.publication_locales`, and
+2. the locale's derived paths under `candidateDerivedPaths` in `deploy/contracts/master-tooling-sync.json`.
 
-`check:sync-policy` green on that PR proves the lockstep; the lane's ja overlay/precondition work is documented in [runbook/terraform-reference-pipeline.md](runbook/terraform-reference-pipeline.md) and [runbook/cloud-sdk-reference-pipeline.md](runbook/cloud-sdk-reference-pipeline.md).
+`check:sync-policy` green proves the declaration ↔ contract lockstep, but it is not the complete flip: each lane has additional generation gates that the lockstep cannot see. **The lane runbook's activation checklist is normative for the full edit list** — the terraform ja flip must also flip `translation.locales` (the generator's ja gate) and land the reviewed ja overlay ([runbook/terraform-reference-pipeline.md](runbook/terraform-reference-pipeline.md)); the cloud-sdk ja flip must also land the ja path group in `scripts/docs-workflow/sync-derived-paths.js` plus the reviewed English curation and overlays ([runbook/cloud-sdk-reference-pipeline.md](runbook/cloud-sdk-reference-pipeline.md)).
 
 > **Inspecting translation/publication state:** `content`, `generated` and `i18n` trees are dev-owned publication state. A master checkout carries stale dev-owned leftovers, so any page-count or translation-coverage inspection must run against `dev` or a sync candidate — never against `master` (a 2026-12-22 operator survey measured phantom translation gaps this way).
 
