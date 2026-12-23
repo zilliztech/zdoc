@@ -286,6 +286,14 @@ tooling sync PR and merge. Use a local bare repository for an entirely offline
 exercise. For diagnosis with legacy Fetch, select `publish=false` and
 `media_upload_mode=skip` together.
 
+The resolved TOC source controls access to the Guides source jobs on both sites.
+With Git navigation, Fetch withholds `APP_ID`, `APP_SECRET`, `SPACE_ID`,
+`FIGMA_API_KEY` and `MODEL_API_KEY`. The job stops before checkout if it receives
+any of them. If virtual sources contain Feishu or Figma media, inspect the
+snapshot and Git inputs. Keep the separate image storage settings in place.
+Feishu navigation still requires the three app and space settings. Reference
+jobs and progress notifications have separate bindings, so keep their secrets.
+
 1. Before enabling either automatic mode, check the reviewed controller has reached
    master and dev, inspect the production queue and drain older writers. Avoid
    dispatching older revisions or rerunning historical workflows. Check the

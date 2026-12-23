@@ -1885,6 +1885,53 @@ function validateSharedDocsMarkerDispatchWiring(workflow, source, file, errors) 
   if (workflow.jobs?.apply?.permissions?.actions !== 'write') fail('the apply job needs actions: write to queue the delivery workflow')
 }
 
+const guidesSourceSecrets = ['APP_ID', 'APP_SECRET', 'SPACE_ID', 'FIGMA_API_KEY', 'MODEL_API_KEY']
+const guidesSourceWorkflow = './.github/workflows/_fetch-guides-sources.yml'
+
+function validateGuidesSourceCalls(file, workflow, errors) {
+  for (const [id, job] of Object.entries(workflow?.jobs || {})) {
+    const expected = file === 'fetch-docs.yml' && ['produce_guides_sources', 'produce_zh_guides_sources'].includes(id)
+    if (!expected && !job?.uses?.includes('/_fetch-guides-sources.yml')) continue
+    const storage = job?.with?.site === 'en'
+      ? ['AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY']
+      : ['OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET']
+    const bindings = job?.secrets
+    if (job?.uses !== guidesSourceWorkflow ||
+        job?.with?.guides_toc_source !== '${{ needs.prepare.outputs.guides_toc_source }}' ||
+        Object.keys(bindings || {}).length !== guidesSourceSecrets.length + storage.length ||
+        storage.some(key => bindings?.[key] !== `\${{ secrets.${key} }}`) ||
+        guidesSourceSecrets.some(key =>
+          bindings?.[key] !== `\${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.${key} || '' }}`)) {
+      errors.push(`${file}: ${id} must isolate Guides source credentials by resolved TOC source and site`)
+    }
+  }
+}
+
+function validateGuidesSourceSecrets(workflow, steps, feishuOnly, errors) {
+  const guard = steps[0]
+  if (guard?.id !== 'source_credentials' || guard.if !== undefined || guard['continue-on-error'] !== undefined ||
+      !guard.run?.includes('case "$GUIDES_TOC_SOURCE" in') ||
+      guidesSourceSecrets.some(key => workflow.on?.workflow_call?.secrets?.[key]?.required !== false ||
+        guard.env?.['HAS_' + key] !== `\${{ secrets.${key} != '' }}`)) {
+    errors.push('_fetch-guides-sources.yml: require unconditional Guides source credential preflight before checkout')
+  }
+  const checks = [
+    {env: workflow.env}, {env: workflow.jobs?.fetch?.env},
+    ...steps.filter(step => !feishuOnly.includes(step.name)),
+  ]
+  for (const step of checks) {
+    for (const [name, value] of Object.entries(step.env || {})) {
+      if (step === guard && guidesSourceSecrets.some(key => name === 'HAS_' + key)) continue
+      if (!guidesSourceSecrets.includes(name) && name !== 'FEISHU_HOST' &&
+          !/secrets\.(APP_ID|APP_SECRET|SPACE_ID|FIGMA_API_KEY|MODEL_API_KEY)\b/.test(value)) continue
+      const source = name === 'FEISHU_HOST' ? 'vars' : 'secrets'
+      if (value !== `\${{ inputs.guides_toc_source == 'feishu' && ${source}.${name} || '' }}`) {
+        errors.push(`_fetch-guides-sources.yml: Git TOC steps must not expose source credentials via ${name}`)
+      }
+    }
+  }
+}
+
 function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
   const errors = []
   const files = fs.readdirSync(directory).filter(file => /\.ya?ml$/.test(file)).sort()
@@ -1932,6 +1979,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       errors.push(`${file}: invalid YAML: ${error.message}`)
       continue
     }
+    validateGuidesSourceCalls(file, workflow, errors)
     if (file === 'recover-translation.yml') {
       if (workflow.permissions?.contents !== 'write') errors.push('recover-translation.yml: caller must grant contents: write so publish_ready can publish')
       if (workflow.jobs?.prepare_recovery?.permissions?.contents !== 'read' || workflow.jobs?.run_translation?.permissions?.contents !== 'write') {
@@ -3728,6 +3776,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       'Audit canonical links in fetched Guides sources',
       'Report canonical links to table',
     ]
+    validateGuidesSourceSecrets(guidesWorkflow, guidesSteps, feishuOnlyStepNames, errors)
     for (const stepName of feishuOnlyStepNames) {
       const step = guidesSteps.find(item => item.name === stepName)
       if (!step || step.if !== "${{ inputs.guides_toc_source != 'git' }}") {
