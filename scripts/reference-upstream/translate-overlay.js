@@ -122,7 +122,7 @@ function resolveAdapter(lane, adapters) {
     return require(modulePath)
 }
 
-function renderReportMarkdown(report, pending) {
+function renderReportMarkdown(report, pending, pendingEntries = []) {
     const lines = [
         '# Overlay translation run report',
         '',
@@ -137,18 +137,25 @@ function renderReportMarkdown(report, pending) {
         `- generated_at: ${report.generatedAt}`,
         `- written_paths: ${report.writtenPaths.length > 0 ? report.writtenPaths.join(', ') : '(none)'}`,
     ]
-    if (pending.length > 0) {
+    if (pendingEntries.length > 0) {
+        lines.push('', '## Pending keys', '')
+        for (const entry of pendingEntries) {
+            lines.push(`- ${entry.label} — ${entry.reason}${entry.detail ? `: ${entry.detail}` : ''}`)
+        }
+    } else if (pending.length > 0) {
         lines.push('', '## Pending keys', '')
         for (const key of pending) lines.push(`- ${key}`)
+    }
+    if (pending.length > 0 || pendingEntries.length > 0) {
         lines.push('', 'The run is fail-closed: no lane artifacts were written while keys are pending.')
     }
     return `${lines.join('\n')}\n`
 }
 
-function writeEvidence(outDir, report, pending) {
+function writeEvidence(outDir, report, pending, pendingEntries = []) {
     fs.mkdirSync(outDir, {recursive: true})
     fs.writeFileSync(path.join(outDir, 'run-report.json'), `${JSON.stringify(report, null, 2)}\n`)
-    fs.writeFileSync(path.join(outDir, 'run-report.md'), renderReportMarkdown(report, pending))
+    fs.writeFileSync(path.join(outDir, 'run-report.md'), renderReportMarkdown(report, pending, pendingEntries))
 }
 
 /**
@@ -192,8 +199,7 @@ async function runOverlayTranslation({
         estimateCostUsd: ({batch}) => (Array.isArray(batch) ? batch.length : 0) * estimateUsdPerItem,
     }
     const run = await adapter.runLaneOverlay({locale, mode, metaRoot, translation})
-    const report = {
-        schemaVersion: '1.0',
+    const report = {        schemaVersion: '1.0',
         lane,
         locale,
         mode,
@@ -204,8 +210,9 @@ async function runOverlayTranslation({
         estimateUsdPerItem,
         generatedAt: now.toISOString(),
         writtenPaths: run.writtenPaths ?? [],
+        ...(run.pendingEntries ? {pendingEntries: run.pendingEntries} : {}),
     }
-    writeEvidence(outDir, report, run.pending ?? [])
+    writeEvidence(outDir, report, run.pending ?? [], run.pendingEntries ?? [])
     return {
         lane,
         locale,
@@ -213,6 +220,7 @@ async function runOverlayTranslation({
         status: run.status,
         pendingCount: run.pendingCount,
         pending: run.pending ?? [],
+        pendingEntries: run.pendingEntries ?? [],
         writtenPaths: report.writtenPaths,
         report,
     }
@@ -250,7 +258,7 @@ async function main(argv, {adapters = null, env = process.env, createClient = de
     }
     try {
         const result = await runOverlayTranslation({...args, env, createClient, adapters})
-        process.stdout.write(`${renderReportMarkdown(result.report, result.pending)}\n`)
+        process.stdout.write(`${renderReportMarkdown(result.report, result.pending, result.pendingEntries)}\n`)
         return result.status === 'incomplete' ? 1 : 0
     } catch (error) {
         process.stderr.write(`${error.message}\n`)
