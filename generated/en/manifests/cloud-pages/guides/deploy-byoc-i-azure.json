@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "deploy-byoc-i-azure",
-  "master_sha": "557e964e6242650f7d784df8b7582df0d3ff745f",
-  "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
+  "master_sha": "82643305c4bca674fd572f5abbecbe57cdc67538",
+  "dev_commit": "0a5bd40eedb6a7208f66dabe969ab8d46531d422",
   "channel": null,
   "source_sha256": "3c7a5b560bce994ec96a3edfe53518ba2a68ae32e19aac361559c6ec7b4c934a",
   "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
