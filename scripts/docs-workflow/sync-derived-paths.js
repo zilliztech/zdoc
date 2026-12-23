@@ -206,6 +206,7 @@ module.exports = {
   laneYamlRelativePath,
   parsePublicationLocales,
   lanePublicationLocales,
+  resolvePublicationLocales,
   activeDerivedPaths,
   allDerivedPaths,
 };
