@@ -17,6 +17,7 @@ const {
   loadContract,
   pathMatches,
   changedPaths,
+  supportedCandidateDerivedPaths,
   validateContract,
   verifySyncCandidate,
 } = require('./master-tooling-sync');
@@ -105,7 +106,16 @@ test('matches repository roots without matching sibling prefixes', () => {
 test('validates the exact candidate-derived ownership contract', () => {
   const validated = validateContract(contractInput());
   assert.deepEqual(validated.candidateDerivedPaths, [inventoryPath]);
-  assert.deepEqual([...contract.candidateDerivedPaths].sort(), [...SUPPORTED_CANDIDATE_DERIVED_PATHS].sort());
+  assert.deepEqual([...contract.candidateDerivedPaths].sort(), supportedCandidateDerivedPaths());
+
+  // The supported universe still contains the dormant terraform ja paths the
+  // contract omits (#2625): the structural check accepts them, the active
+  // lockstep (assertPhasesMatchContract / check:sync-policy) rejects them.
+  const dormantDelta = [...SUPPORTED_CANDIDATE_DERIVED_PATHS].filter(p => !contract.candidateDerivedPaths.includes(p)).sort();
+  assert.deepEqual(dormantDelta, [
+    'generated/ja-JP/manifests/terraform-derivation.json',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
+  ]);
 
   const missing = contractInput();
   delete missing.candidateDerivedPaths;
@@ -318,4 +328,13 @@ test('treats the retirement registry as master-authoritative and requires bootst
   const tooling = commit(root, 'master', 'config/reference-retirements.json', '{"schemaVersion":2}\n', 'update retirements');
   const inspected = inspectSync({cwd: root, devSha: base, toolingSha: tooling, contract});
   assert.deepEqual(inspected.toolingChanges, ['config/reference-retirements.json']);
+});
+
+test('legacy contracts normalize candidateDerivedPaths to the active universe', () => {
+  const legacyInput = contractInput();
+  delete legacyInput.candidateDerivedPaths;
+  const keys = Object.keys(legacyInput);
+  assert.equal(keys.includes('candidateDerivedPaths'), false);
+  const validated = validateContract(legacyInput, {allowLegacyCandidateDerivedPaths: true});
+  assert.deepEqual([...validated.candidateDerivedPaths].sort(), supportedCandidateDerivedPaths());
 });

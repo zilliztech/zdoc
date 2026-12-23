@@ -7,45 +7,22 @@ const {spawnSync} = require('node:child_process');
 
 const COMMIT_SHA = /^[0-9a-f]{40}$/;
 const DEFAULT_CONTRACT = 'deploy/contracts/master-tooling-sync.json';
-const SUPPORTED_CANDIDATE_DERIVED_PATHS = Object.freeze([
-  'content/en/reference/api/restful/restful',
-  'content/en/reference/cli/cli',
-  'content/en/reference/cloud-sdk',
-  'content/en/reference/terraform',
-  'content/zh-CN/reference/api/restful/restful',
-  'content/zh-CN/reference/cli/cli',
-  'content/zh-CN/reference/cloud-sdk',
-  'content/zh-CN/reference/terraform',
-  'deploy/contracts/localization-inputs.inventory.json',
-  'generated/en/manifests/cli-derivation.json',
-  'generated/en/manifests/cloud-sdk-derivation.json',
-  'generated/en/manifests/reference.json',
-  'generated/en/manifests/rest-derivation.json',
-  'generated/en/manifests/terraform-derivation.json',
-  'generated/en/sidebars/cli.sidebar.js',
-  'generated/en/sidebars/cloud-sdk.sidebar.js',
-  'generated/en/sidebars/restful.sidebar.js',
-  'generated/en/sidebars/terraform.sidebar.js',
-  'generated/ja-JP/manifests/cli-derivation.json',
-  'generated/ja-JP/manifests/rest-derivation.json',
-  // The terraform ja paths follow the lane's `translation.locales` gate
-  // (regenerate-sync-candidate.js `TERRAFORM_JA_DERIVED_PATHS`): they are
-  // supported — and declared in candidateDerivedPaths — exactly while the
-  // gate is on. Declaring them while dormant made the 2026-12-22 sync
-  // candidate require ja outputs nobody generated. The ja activation flip
-  // re-adds them here, in the contract, and flips the lane together.
-  'generated/zh-CN/manifests/cli-derivation.json',
-  'generated/zh-CN/manifests/cloud-sdk-derivation.json',
-  'generated/zh-CN/manifests/reference-translations.json',
-  'generated/zh-CN/manifests/rest-derivation.json',
-  'generated/zh-CN/manifests/terraform-derivation.json',
-  'generated/zh-CN/sidebars/cli.sidebar.js',
-  'generated/zh-CN/sidebars/cloud-sdk.sidebar.js',
-  'generated/zh-CN/sidebars/restful.sidebar.js',
-  'generated/zh-CN/sidebars/terraform.sidebar.js',
-  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
-  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
-]);
+
+// The candidate-derived universe derives from the per-lane per-locale groups
+// in ./sync-derived-paths (see .claude/specs/2026-12-23-sync-locale-policy-lockstep-design.md).
+const {activeDerivedPaths, allDerivedPaths} = require('./sync-derived-paths');
+
+/** The derived-path set the sync candidate regenerates with today's committed
+ * publication declarations (the active lockstep universe). */
+function supportedCandidateDerivedPaths({cwd} = {}) {
+  return activeDerivedPaths({cwd});
+}
+
+// Deprecated compatibility snapshot for pre-#2625 importers: the FULL
+// derivation universe (all groups of all lanes). Structural checks use it;
+// the active-equality lockstep lives in assertPhasesMatchContract and
+// check:sync-policy.
+const SUPPORTED_CANDIDATE_DERIVED_PATHS = allDerivedPaths();
 const CONTRACT_KEYS = Object.freeze([
   'schemaVersion',
   'enabled',
@@ -89,7 +66,7 @@ function validateContract(input, {allowLegacyCandidateDerivedPaths = false} = {}
   const actualKeys = input && typeof input === 'object' && !Array.isArray(input) ? Object.keys(input).sort() : [];
   const legacyKeys = [...LEGACY_CONTRACT_KEYS].sort();
   const normalizedInput = allowLegacyCandidateDerivedPaths && JSON.stringify(actualKeys) === JSON.stringify(legacyKeys)
-    ? {...input, candidateDerivedPaths: [...SUPPORTED_CANDIDATE_DERIVED_PATHS]}
+    ? {...input, candidateDerivedPaths: [...supportedCandidateDerivedPaths({cwd: process.cwd()})]}
     : input;
   exactKeys(normalizedInput, CONTRACT_KEYS, 'Master tooling sync contract');
   if (normalizedInput.schemaVersion !== 1) throw new Error('Master tooling sync contract schemaVersion must be 1');
@@ -125,8 +102,8 @@ function validateContract(input, {allowLegacyCandidateDerivedPaths = false} = {}
     if (contract.masterAuthoritativePaths.some(root => pathMatches(derived, root))) {
       throw new Error(`Candidate-derived path overlaps master-authoritative ownership: ${derived}`);
     }
-    if (!SUPPORTED_CANDIDATE_DERIVED_PATHS.includes(derived)) {
-      throw new Error(`candidateDerivedPaths must contain only explicitly supported candidate-derived paths: ${SUPPORTED_CANDIDATE_DERIVED_PATHS.join(', ')}`);
+    if (!allDerivedPaths().includes(derived)) {
+      throw new Error(`candidateDerivedPaths must contain only explicitly supported candidate-derived paths: ${allDerivedPaths().join(', ')}`);
     }
   }
   return contract;
@@ -335,6 +312,7 @@ module.exports = {
   isMasterAuthoritative,
   loadContract,
   pathMatches,
+  supportedCandidateDerivedPaths,
   validateContract,
   verifySyncCandidate,
 };
