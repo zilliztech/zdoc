@@ -74,6 +74,9 @@ test('called Translation orchestration does not reacquire the queue and still re
   assert.equal(workflow.concurrency.queue, 'max')
   assert.equal(workflow.concurrency.group, "${{ format('translation-readonly-{0}', github.run_id) }}")
   assert.match(source, /Target branch moved after handoff/)
+  assert.match(source, /translation-handoff-revalidate\.js --handoff-json-file "\$HANDOFF_PATH"/)
+  assert.match(source, /"rebaseline" !== verdict\.action/)
+  assert.match(source, /recovery runs must stay on the authenticated baseline/)
   assert.match(source, /recoveryProvenance/)
   assert.match(source, /recovery_bundle_artifact_name/)
   const steps = workflow.jobs.prepare.steps

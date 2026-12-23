@@ -86,7 +86,7 @@ jobs:
       tooling_sha: ${{ github.sha }}
       card_id: ${{ needs.initialize_translation_card.outputs.card_id }}
       card_started_at: ${{ needs.initialize_translation_card.outputs.card_started_at }}
-      handoff_json: ${{ inputs.handoff_json }}
+      handoff_json: ${{ needs.prepare.outputs.handoff_json }}
       request_id: ${{ inputs.request_id }}
       publish_enabled: ${{ inputs.publish }}
       publication_run_attempt: ${{ fromJSON(github.run_attempt) }}
@@ -106,6 +106,7 @@ jobs:
       tooling_sha: ${{ steps.handoff.outputs.tooling_sha }}
       target_branch: ${{ steps.handoff.outputs.target_branch }}
       target_branch_sha: ${{ steps.handoff.outputs.target_branch_sha }}
+      handoff_json: ${{ steps.handoff.outputs.handoff_json }}
       source_checkpoints_json: ${{ steps.handoff.outputs.source_checkpoints_json }}
       sdk_producer_matrix: ${{ steps.handoff.outputs.sdk_producer_matrix }}
       sdk_count: ${{ steps.handoff.outputs.sdk_count }}
@@ -143,7 +144,10 @@ jobs:
         run: |
           set -euo pipefail
           [[ -z "$REQUEST_ID" || "$REQUEST_ID" =~ ^[1-9][0-9]*-[1-9][0-9]*$ ]]
-          HANDOFF_PATH="$RUNNER_TEMP/translation-handoff-input.json" FETCH_LIST_PATH="$RUNNER_TEMP/translation-handoff-fetches.txt" node - <<'NODE'
+          HANDOFF_PATH="$RUNNER_TEMP/translation-handoff-input.json"
+          FETCH_LIST_PATH="$RUNNER_TEMP/translation-handoff-fetches.txt"
+          export HANDOFF_PATH FETCH_LIST_PATH
+          node - <<'NODE'
           const fs = require('node:fs')
           const handoff = JSON.parse(process.env.HANDOFF_JSON)
           fs.writeFileSync(process.env.HANDOFF_PATH, `${JSON.stringify(handoff)}\n`)
@@ -158,7 +162,33 @@ jobs:
           git check-ref-format --branch "$TARGET_BRANCH"
           git fetch --no-tags origin "+refs/heads/$TARGET_BRANCH:refs/remotes/origin/$TARGET_BRANCH"
           target_branch_sha=$(git rev-parse "refs/remotes/origin/$TARGET_BRANCH^{commit}")
-          [[ "$target_branch_sha" == "$EXPECTED_TARGET_SHA" ]] || { echo "Target branch moved after handoff: expected $EXPECTED_TARGET_SHA, got $target_branch_sha" >&2; exit 1; }
+          if [[ "$target_branch_sha" != "$EXPECTED_TARGET_SHA" ]]; then
+            # The handoff pins the target baseline so paid work binds to a known
+            # state. A moved head is only fatal when the movement touches a
+            # unit's target content; irrelevant movement (tooling, other
+            # groups, the English source side) rebaselines the handoff instead
+            # of stranding the batch. Recovery runs carry an authenticated
+            # plan bundle and are never rebaselined.
+            if [[ -n "${RECOVERY_BUNDLE_ARTIFACT_NAME:-}" ]]; then
+              { echo "Target branch moved after handoff: expected $EXPECTED_TARGET_SHA, got $target_branch_sha"
+                echo "recovery runs must stay on the authenticated baseline (never rebaselined)"
+              } >&2
+              exit 1
+            fi
+          node scripts/docs-workflow/translation-handoff-revalidate.js --handoff-json-file "$HANDOFF_PATH" --expected-sha "$EXPECTED_TARGET_SHA" --current-sha "$target_branch_sha" --repository "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/handoff-revalidate.json"
+          HANDOFF_REVALIDATE="$RUNNER_TEMP/handoff-revalidate.json" EXPECTED_TARGET_SHA="$EXPECTED_TARGET_SHA" TARGET_BRANCH_SHA="$target_branch_sha" node - <<'NODE'
+          const fs = require('node:fs')
+          const verdict = JSON.parse(fs.readFileSync(process.env.HANDOFF_REVALIDATE, 'utf8'))
+          if ("rebaseline" !== verdict.action) {
+          for (const entry of verdict.drift) console.error(`DRIFT ${entry.path} (${entry.units.join(', ')})`)
+          throw new Error(`Target branch moved after handoff: expected ${process.env.EXPECTED_TARGET_SHA}, got ${process.env.TARGET_BRANCH_SHA} — the movement touches this handoff's target content; the next dispatch cycle will re-plan`)
+          }
+          fs.writeFileSync(process.env.HANDOFF_PATH, `${JSON.stringify(verdict.rebasedHandoff)}\n`)
+          console.error(`REBASELINED target baseline -> ${verdict.rebasedHandoff.targetBaselineSha} (the movement did not touch any unit target subtree)`)
+          NODE
+            HANDOFF_JSON=$(cat "$HANDOFF_PATH")
+            export HANDOFF_JSON
+          fi
           handoff_recovery_args=()
           if [[ -n "$RECOVERY_BUNDLE_ARTIFACT_NAME" ]]; then
             [[ -n "$RECOVERY_PLAN_SHA256" && -n "$RECOVERY_PROVENANCE_JSON" ]] || { echo "authenticated recovery bundle identity must be complete" >&2; exit 1; }
@@ -199,11 +229,19 @@ jobs:
             guides_recovery_run_id: String(recovery['ja-JP/guides'] || ''),
           }
           fs.appendFileSync(process.env.GITHUB_OUTPUT, Object.entries(lines).map(([key, value]) => `${key}=${value}\n`).join(''))
+          // The resolved handoff (possibly rebaselined above) is what every
+          // downstream job must consume instead of the workflow_call input.
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, [
+            'handoff_json<<HANDOFF_JSON_OUTPUT_EOF',
+            fs.readFileSync(process.env.HANDOFF_PATH, 'utf8').trimEnd(),
+            'HANDOFF_JSON_OUTPUT_EOF',
+            '',
+          ].join('\n'))
           NODE
       - name: Create immutable Translation publication selection
         id: publication_selection
         env:
-          HANDOFF_JSON: ${{ inputs.handoff_json }}
+          HANDOFF_JSON: ${{ steps.handoff.outputs.handoff_json }}
           PUBLISH_ENABLED: ${{ inputs.publish }}
           RECOVERY_BUNDLE_ARTIFACT_NAME: ${{ inputs.recovery_bundle_artifact_name || '' }}
           RECOVERY_PLAN_SHA256: ${{ inputs.recovery_plan_sha256 || '' }}

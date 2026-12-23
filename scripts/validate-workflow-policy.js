@@ -3063,6 +3063,10 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
         [/TRANSLATION_AGENT_API_KEY: \$\{\{ secrets\.TRANSLATION_AGENT_API_KEY \}\}[\s\S]*REVIEW_AGENT_API_KEY: \$\{\{ secrets\.REVIEW_AGENT_API_KEY \}\}/, 'must map only the translation agent secrets'],
         [/translation-handoff\.js --handoff-json "\$HANDOFF_JSON" "\$\{handoff_recovery_args\[@\]\}" --repository "\$GITHUB_WORKSPACE"/, 'must validate the exact translation handoff before paid work'],
         [/target_branch_sha[\s\S]*EXPECTED_TARGET_SHA[\s\S]*Target branch moved after handoff/, 'must fail closed when the target baseline moves'],
+        [/translation-handoff-revalidate\.js --handoff-json-file "\$HANDOFF_PATH"/, 'must re-validate target movement against the unit target subtrees'],
+        [/recovery runs must stay on the authenticated baseline[\s\S]*"rebaseline" !== verdict\.action/, 'must never rebaseline recovery runs and only rebaseline irrelevant movement'],
+        [/handoff_json: \$\{\{ needs\.prepare\.outputs\.handoff_json \}\}/, 'downstream jobs must consume the resolved (possibly rebaselined) handoff output'],
+        [/HANDOFF_JSON: \$\{\{ steps\.handoff\.outputs\.handoff_json \}\}/, 'the publication selection must be computed from the resolved handoff'],
       ]
       for (const [pattern, message] of requiredPatterns) if (!pattern.test(source)) errors.push(`${file}: ${message}`)
 
