@@ -2145,6 +2145,13 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       if (toolingChecks.some((command) => !toolingCheckRuns.includes(command))) {
         errors.push(`${file}: tooling_checks must run every tooling-consistency check`)
       }
+      const toolingJob = workflow.jobs?.tooling_checks
+      const guidesTests = 'node --test scripts/docs-workflow/master-tooling-sync-guides.test.js scripts/docs-workflow/fetch-guides-publish-mode.test.js'
+      if (toolingJob?.if !== undefined || toolingJob?.['continue-on-error'] !== undefined ||
+          !toolingJob?.steps?.some(step => step.run === guidesTests &&
+            step.if === "github.event_name == 'pull_request'" && step['continue-on-error'] === undefined)) {
+        errors.push(`${file}: tooling_checks must enforce the Guides sync and Fetch tests on pull requests`)
+      }
       const referenceCommand = 'pnpm docs-tooling validate-reference --site zh-CN'
       const zhBuildRuns = (workflow.jobs?.build_zh_cn?.steps || []).map(step => String(step?.run || '').trim())
       const referenceJob = workflow.jobs?.reference_coverage
