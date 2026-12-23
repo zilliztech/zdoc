@@ -25,12 +25,6 @@ import Procedures from '@site/src/components/Procedures';
 
 本文介绍如何使用 Okta 启用 SSO。
 
-<Admonition type="info" title="说明">
-
-目前，SSO 功能处于公测阶段，仅对白名单用户开放。如需体验 SSO 功能，请[提交工单](https://support.zilliz.com.cn/hc/zh-cn)。
-
-</Admonition>
-
 ![U4lQb6Zw6oxyb9xAbsFcXwjAncc](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/u4lqb6zw6oxyb9xabsfcxwjancc.png "U4lQb6Zw6oxyb9xAbsFcXwjAncc")
 
 ## 开始前\{#before-you-start}

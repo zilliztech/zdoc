@@ -1138,7 +1138,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "a3431daa69ecbffb8c24ee4878e035743bc4cab2c4f01f0fb5ab9eb5e5300ae2",
+      "sha256": "55c7c447faa1fec8a03d4bb429fcaf22849a8e1d43f895ed13215cf0b3732791",
       "docToken": "zh-tune-index-build-level",
       "revisionId": null
     },
@@ -1468,7 +1468,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/single-vector-search.md",
-      "sha256": "0d0bf83a071e32d5a945ae7fbc6e4a713cb8afeb449df0b4da51d75c19ffe330",
+      "sha256": "d661069ac8f348a440043a86d7e87be417bd427d1a2909978823d63489365550",
       "docToken": "zh-single-vector-search",
       "revisionId": null
     },
@@ -1582,7 +1582,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "1a4288a066a02c7d608bcaea048a2796426e3a9ef3f13fd8de30fca609defe53",
+      "sha256": "5845590742ae26478222dfccd30a81d3f1e59e3a13d0fe6c99d08fc09370fd63",
       "docToken": "zh-faq-backup-and-restore",
       "revisionId": null
     },
@@ -1714,7 +1714,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
-      "sha256": "6e5309d369d49f003765bb577254d72418f18a22fd2011fc0f6d2689644bb632",
+      "sha256": "db007538c649a2ec16f0be96f9e23375b65150946880f553fbb9d6fb7dd28c01",
       "docToken": "zh-cluster-privileges",
       "revisionId": null
     },
@@ -1858,7 +1858,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "9884f95874efd1d99be95cf9d182b841b3caa39454b5dab674b794e47fdcdf14",
+      "sha256": "4ad1a7ad690a178e6e43c8aaec3424789c6f5269e4f2d315a39ad570cf596719",
       "docToken": "zh-view-invoice",
       "revisionId": null
     },
@@ -2002,7 +2002,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "63b640af1fb889c65344768244d0f0e2ce91ed168289f908d9c1b92aa42f58ad",
+      "sha256": "c22f28872413224c5e778ce4e4683fa1b3cb7fb28667e0038a68e1aa696ec2da",
       "docToken": "zh-analyze-cost",
       "revisionId": null
     },
@@ -2038,7 +2038,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "8222dbbd58ce4a7e64a695c581ccd78ffded2e981e141f12c86501cf949348e3",
+      "sha256": "8a69850bd6e3867d33146516f387edfbbcd01c096efaa2657a945a9d1046b8a8",
       "docToken": "zh-single-sign-on-with-okta",
       "revisionId": null
     },
@@ -2872,7 +2872,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "39f25c1a94f2bb9da51d5f756dfe67730b01e43a77020917bc50ba332a1a5320",
+      "sha256": "32052482c262d2bf1a5979988b86d1cc26081f94911c76aac2dd25f4a0cab33b",
       "docToken": "zh-tune-index-build-level",
       "revisionId": null
     },
@@ -3202,7 +3202,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/single-vector-search.md",
-      "sha256": "1a8df4f42c9716512a8a92672a0efa33a22402d4fe3f726df8b43d0f1906a0f8",
+      "sha256": "fdd8516d0a024025fc6a1d61aeddee80dde2304ed2078c1c480ce6f51b113735",
       "docToken": "zh-single-vector-search",
       "revisionId": null
     },
@@ -3346,7 +3346,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "7ee4f27e37647e49ace1c1ccdf5928f71acc65cb9ab9ecab411882d2b7594149",
+      "sha256": "b7552b3f42c5e178abde1f2907e9fc80bf4728d505d3755c9477a9eb5525a684",
       "docToken": "zh-faq-backup-and-restore",
       "revisionId": null
     },
@@ -3418,7 +3418,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/feature-availability.md",
-      "sha256": "b32f64fa55faeb49b26563b8d58b53cc885b5ebb36aeb84ed8bcc369cf6f4e3b",
+      "sha256": "fa1b7fbc451b1ae774c82896b3b98a0d02f56703be7f08787cae25328576e0f7",
       "docToken": "zh-feature-availability",
       "revisionId": null
     },
@@ -3454,7 +3454,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "6178b2f2eb27b3bce0b3a93a93bbbd59bf84a1155c28c377194a579f3c3c8158",
+      "sha256": "e4d9d7adb1183d7d48f83b01a39b0137ef0c3829bd1743d2eedf03edf1c5808c",
       "docToken": "zh-changelogs",
       "revisionId": null
     },
@@ -3472,7 +3472,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2100.md",
-      "sha256": "ffa923856565ba3d4fb80f8f93f81bcbf372636bc5ef5471be5f40da358b03d1",
+      "sha256": "b90a4d4511f0c1461ce05516c2409af8c3ce53b4248085c38261bc7022623946",
       "docToken": "zh-release-notes-2100",
       "revisionId": null
     },
@@ -3490,19 +3490,19 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2130.md",
-      "sha256": "cb97c91861d9daab82996a5e1c900b38d5164867edb0165d2949b49d943f3e53",
+      "sha256": "451b35f44c07e3746b30d1b126481a0df9a3ed4137b3324c4c23efbc2ba7f1a4",
       "docToken": "zh-release-notes-2130",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2140.md",
-      "sha256": "0bedde58642c028fb2c6ece598c91cf49699cb533bf2e1bfdb9aaa057e73dff2",
+      "sha256": "6434d024629496fbc630bb0b9cc722bacbf1c571fad13213600cd029c47b125a",
       "docToken": "zh-release-notes-2140",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2150.md",
-      "sha256": "f382e658ada50aed90af566266e3c9fc764d7383124f4e7157e089d850392ee3",
+      "sha256": "64e47fd0d4e8a3bc4e4f41bf24da61b8c4212ea4746a74359b3098b7f1223fcf",
       "docToken": "zh-release-notes-2150",
       "revisionId": null
     },
@@ -3514,7 +3514,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2180.md",
-      "sha256": "d2f047042eae2f30e7110db792e0c4dd7093ba7ab078ed2355ee03b0c5375d55",
+      "sha256": "a534e381739880ba3e88adf89239b61dd443a7dd32d6d00cf098ee4073ad55b4",
       "docToken": "zh-release-notes-2180",
       "revisionId": null
     },
@@ -3550,13 +3550,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2510.md",
-      "sha256": "acd3d6df0ece0c95bace9e55fbddbd3dc1f59dd5e63f8980863ac70353145da3",
+      "sha256": "baf65b1e4322e40160664e7c27fb07ba3129fdf01789178b8b7300a29d39ecfe",
       "docToken": "zh-release-notes-2510",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2511.md",
-      "sha256": "49016b79970a69f60a3bd8b33d684a22c8756ccf41f1a1048da9ddc8ab6416bb",
+      "sha256": "3d9bb13b5952c06c917f28e73f0c6ffe42d6c9ff9458cd598430363bb6362c9a",
       "docToken": "zh-release-notes-2511",
       "revisionId": null
     },
@@ -3574,7 +3574,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2601.md",
-      "sha256": "5a61c116c20bb82e4968354458b15894b4ef3b32b28319d0af773c6b12c1f31b",
+      "sha256": "29cba11ad9e384a5548bc35bcb5aa8634700bf0ad3b6c219ba4f58754fee79c7",
       "docToken": "zh-release-notes-2601",
       "revisionId": null
     },
@@ -3586,13 +3586,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-      "sha256": "72e12996818845af53803c22d5accf4978711a4253811e76745f295c6709359c",
+      "sha256": "515df37610f7187ba06cbc5fb0f67796d6da80714de4bed3d27089e0db318976",
       "docToken": "zh-release-notes-2604",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2605.md",
-      "sha256": "9fc144f96425e2682c0960b0a457d1962881b85b45f47df84d98c9b6d17d117d",
+      "sha256": "b3719c74736f4254772d03f2f7485c23b35639798ca8782cf2295f2c717de0e8",
       "docToken": "zh-release-notes-2605",
       "revisionId": null
     },
@@ -3622,13 +3622,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2611.md",
-      "sha256": "9658b9980035c29d25328bbc11fff3374667e941447d5b3eed5c7ac5ff43d609",
+      "sha256": "5ddabd77056f3204c7cfe324532874ad6c09c87add178f7d849e9355f358853a",
       "docToken": "zh-release-notes-2611",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2612.md",
-      "sha256": "4179f3fe3dbfc2ddfd4f55e666392f4eb9feb76db73bfe7ac11791fad17fef59",
+      "sha256": "68c034fcc5985495948ea49a187a4951ee535d90c384c260947b7ed511f1d394",
       "docToken": "zh-release-notes-2612",
       "revisionId": null
     },
@@ -3652,7 +3652,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-291.md",
-      "sha256": "18b38c3a51f3e37d371f3bf724d9bef387041628e48d5b5a541f232aac6c3438",
+      "sha256": "f978fb2a96e5663b71af6bdf3e8c6548d2534082373cf50c00c7d189e9c0630e",
       "docToken": "zh-release-notes-291",
       "revisionId": null
     },
@@ -3688,7 +3688,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
-      "sha256": "935904ee7da17284b6d1cf4d5f279639e0082f22c2be437b23352647a0fdc983",
+      "sha256": "51c9e4a83425ce670617291562b325c10d0ebe1f36cecee1be66da5833a9acf1",
       "docToken": "zh-cluster-privileges",
       "revisionId": null
     },
@@ -3868,7 +3868,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/billing-management/view-invoice.md",
-      "sha256": "2722ad9bf7f5c83255d1cf6cc0b557db8fce6d70f5a61c9da228fe7268499c1b",
+      "sha256": "1f9c2c1643ae16acd8c3a2c58e4290bb0019f582cb020f4e61e0caac76020118",
       "docToken": "zh-view-invoice",
       "revisionId": null
     },
@@ -3898,7 +3898,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/clusters/dedicated-cluster/manage-cluster.md",
-      "sha256": "93449fb51e7ae149048bbda6b8d2b761ce543492c5d0b0ad4369d81c43b9cc03",
+      "sha256": "926c5d288eb796345453979bc9d90c8d5520bf74c7828866e6f53b217a6f70d1",
       "docToken": "zh-manage-cluster",
       "revisionId": null
     },
@@ -4018,7 +4018,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "5fa84ddf7f2c70d5f8eebabed3f218db2829e2025fe3bf16e8f76ac48ca74996",
+      "sha256": "06fa5d0646a0b4644ab380b2ab3da6d416c8af297b851d737fa0b9510184c374",
       "docToken": "zh-analyze-cost",
       "revisionId": null
     },
@@ -4102,7 +4102,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "a161d11dd7605d1937f167e879cf3c9bf75c597ec908239a8e69f8629d2d018b",
+      "sha256": "c105aba0429b4b794eb08ef2292f4541e1f6c2ad919f413c1aa1d23dad50316a",
       "docToken": "zh-single-sign-on-with-okta",
       "revisionId": null
     },
@@ -4378,7 +4378,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
-      "sha256": "6fb50346f001814b7c3dc09eb31d626c8483a33ee570feb852354704230ef141",
+      "sha256": "0d42bc1807b751203b398a983b0567d1142fe005251f2e60d41f216616ecdb34",
       "docToken": "zh-search-in-lake-search",
       "revisionId": null
     },

@@ -5,8 +5,8 @@
   "page": "single-sign-on-with-okta",
   "page_url": "tutorials/management/identity-management/single-sign-on-with-okta",
   "inputs": {
-    "master_commit": "34f171baac54e6662afed7cddb8c27211685a9f5",
-    "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+    "master_commit": "557e964e6242650f7d784df8b7582df0d3ff745f",
+    "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-sign-on-with-okta/.baseline.json",
-        "sha256": "676eb8c85a0bd425c760c04a8e009c5fc74ae2b217bfa671afcdd6488b8f7803"
+        "sha256": "4f4b7fc4bc109b963cc67ee2f2e07d8237d51f3591654bf81b3cd9dead423300"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-sign-on-with-okta/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/single-sign-on-with-okta/source.md",
-        "sha256": "9bfecf020fbf175799458e0d651f1bfe664b74cbd58e82e1c53f95b187bc0941"
+        "sha256": "bc4c2869934a821fb1952164e7191859152f96626c4a9ab52631bbfa17e60e39"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-    "sha256": "a161d11dd7605d1937f167e879cf3c9bf75c597ec908239a8e69f8629d2d018b"
+    "sha256": "c105aba0429b4b794eb08ef2292f4541e1f6c2ad919f413c1aa1d23dad50316a"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "a161d11dd7605d1937f167e879cf3c9bf75c597ec908239a8e69f8629d2d018b"
+      "sha256": "c105aba0429b4b794eb08ef2292f4541e1f6c2ad919f413c1aa1d23dad50316a"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/identity-management/single-sign-on-with-okta.md",
-      "sha256": "8222dbbd58ce4a7e64a695c581ccd78ffded2e981e141f12c86501cf949348e3"
+      "sha256": "8a69850bd6e3867d33146516f387edfbbcd01c096efaa2657a945a9d1046b8a8"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51078112630",
+  "fetch_run_id": "51219780045",
   "reference_record_id": "toce10b7d51ce1963b01cb2e603"
 }

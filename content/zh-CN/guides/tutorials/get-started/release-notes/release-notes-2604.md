@@ -60,7 +60,7 @@ import Grid from '@site/src/components/Grid';
 
         更多详情，请参考 [指标快速参考](./metrics-alerts-reference)及 [Prometheus 监控](./prometheus-monitoring)。
 
-        ## 访问日志 | PUBLIC \{#performance-logs-access-logs}
+        ## 访问日志 \{#performance-logs-access-logs}
 
         Zilliz Cloud 现已支持访问日志（Access log），可捕获集群查询活动（Search、Hybrid Search、Query），专为性能分析和业务洞察设计。主要能力：
 

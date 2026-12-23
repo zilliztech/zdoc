@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus  v2.6.x 新特性加入 Zilliz Cloud 公测\{#milvus-v26x-new-features}
+        ## Milvus  v2.6.x 新特性加入 Zilliz Cloud\{#milvus-v26x-new-features}
 
         - **Geometry 类型支持**：存储和查询如 POINT、LINESTRING 或 POLYGON 等复杂的空间形状来进行地理信息检索，适用于地理围栏、路由导航和地图类应用。更多内容，可参考[Geometry 类型](./use-geometry-field)。
 

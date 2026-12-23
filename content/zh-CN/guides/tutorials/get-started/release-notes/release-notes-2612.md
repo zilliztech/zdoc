@@ -80,7 +80,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 创建 Dedicated 集群时选择 Milvus 版本\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
 
-        创建 Dedicated 集群时，可以选择 Milvus 2.6 正式版或已开放的 Milvus 3.0 公测版。默认选择正式版。
+        创建 Dedicated 集群时，可以选择 Milvus 2.6 或已开放的 Milvus 3.0。默认版本会自动选中。
 
         - <strong>控制台。</strong>在创建集群页面的 **Milvus 版本**中选择版本。
 
@@ -100,11 +100,11 @@ import Grid from '@site/src/components/Grid';
 
         更多内容，可以查看[平台审计日志](/docs/view-activities)。
 
-        ## StructArray 支持标量 Array 和可空子字段（公测版）\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
+        ## StructArray 支持标量 Array 和可空子字段\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
 
         在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
 
-        如需加入公测，可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
+        可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
 
         ## 监控湖检索型集群和查看用量\{#monitor-lake-search-activity-and-usage}
 
@@ -130,7 +130,7 @@ import Grid from '@site/src/components/Grid';
 
         - <strong>按向量字段是否为空筛选。</strong>在支持此功能的 Milvus 3.0.x 集群中，您可以在查询和搜索的过滤表达式中，对普通向量字段使用 `IS NULL` 和 `IS NOT NULL`。例如，可以用 `embedding IS NULL` 查询尚未生成向量的 Entity。更多内容，可以查看[基本操作符](/docs/basic-filtering-operators)。
 
-        - <strong>使用 Function Chain 进行多级重排（公测版）。</strong>在运行 Milvus 3.0 公测版的 Dedicated 集群中，您可以通过 Python SDK 在一次向量搜索请求中结合向量相似度、热度和时效性等信号为候选结果重新打分，再进行排序并限制返回数量。更多内容，可以查看[多级重排](./multi-stage-reranking)。
+        - <strong>使用 Function Chain 进行多级重排。</strong>在兼容 Milvus v3.0.x 及以上版本的 Dedicated 集群中，您可以通过 Python SDK 在一次向量搜索请求中结合向量相似度、热度和时效性等信号为候选结果重新打分，再进行排序并限制返回数量。更多内容，可以查看[多级重排](./multi-stage-reranking)。
 
     </div>
 

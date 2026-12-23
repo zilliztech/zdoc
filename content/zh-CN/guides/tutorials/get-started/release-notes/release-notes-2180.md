@@ -28,7 +28,7 @@ import Admonition from '@theme/Admonition';
 
 关于各项功能的可用性，可以参考[当前功能支持情况](./feature-availability)。
 
-## 通过 Merge Data API 实现 Schema 演进 | PRIVATE\{#schema-evolution-via-merge-data-api}
+## 通过 Merge Data API 实现 Schema 演进\{#schema-evolution-via-merge-data-api}
 
 在生成式 AI 时代，业务逻辑的快速迭代导致 Collection Schema 变更比以往更加频繁，然而这些变更仍然成本高昂且操作复杂。更新 Schema 往往意味着需要重建整个 Collection：导出数据、合并新字段、再从头重新导入所有数据。这一手动过程耗时费力，容易出错，并且通常需要长时间的写入停机时间。
 
@@ -42,15 +42,15 @@ import Admonition from '@theme/Admonition';
 
 </Admonition>
 
-该特性当前为**内测版**特性。请[联系我们](https://support.zilliz.com.cn/hc/zh-cn)为您开通访问权限。关于详细的 RESTful 参考文档，可以参考[合并数据](/reference/restful/merge-data-v2)。
+关于详细的 RESTful 参考文档，可以参考[合并数据](/reference/restful/merge-data-v2)。
 
-## 重磅推出 Stage：Zilliz Cloud 的数据层基础能力 | PRIVATE\{#introducing-stage-the-data-layer-of-zilliz-cloud}
+## 重磅推出 Stage：Zilliz Cloud 的数据层基础能力\{#introducing-stage-the-data-layer-of-zilliz-cloud}
 
 我们很高兴向大家介绍 **Stage** —— 一个全新的核心能力，也是 Zilliz Cloud 的基础数据层。
 
 Stage 提供了一个托管式、云原生的数据暂存区域，专为处理非结构化数据而设计。它旨在支持大规模的数据流转操作，包括上传、缓存，并为将数据迁移到向量集群以及导入准备提供统一的数据中转层，是 Zilliz 各项服务中 ETL 工作流的统一数据底座。
 
-在本次初始发布版本（内测版）中，用户可以：
+在本次初始发布版本中，用户可以：
 
 - 通过 RESTful API 管理 Stage，包括[创建](/reference/restful/create-volume-v2)、[查看列表](/reference/restful/list-volumes-v2)和[删除](/reference/restful/delete-volume-v2) Stage；
 
@@ -61,8 +61,6 @@ Stage 提供了一个托管式、云原生的数据暂存区域，专为处理�
     - **导入（Import）**：导入任务现在支持将 Stage 作为暂存后端，减少了对对象存储的依赖，避免了 token 过期问题，使那些无法直接访问云存储的用户也能轻松将数据导入 Zilliz Cloud。详情请参阅[创建导入任务](/reference/restful/create-import-jobs-v2)并查看**请求体**中的**使用 Stage** 选项。
 
 未来，Stage 将进一步集成备份（Backup）、导入（Import）及 ETL 服务，扩展对非结构化数据处理、数据共享以及管道化工作负载的支持，成为 Zilliz Cloud 中数据流动的核心基础设施。
-
-该功能目前处于内测阶段 ，如需在您的账号中启用，请[联系技术支持](https://support.zilliz.com.cn/hc/zh-cn)。
 
 ## 集群定时扩缩容功能上线\{#scheduled-cluster-scaling-now-available}
 
@@ -110,7 +108,7 @@ Zilliz Cloud 现在支持通过 Web 控制台直接创建 JSON Path 索引 ，�
 
     </Admonition>
 
-- 在控制台上提供内测功能的概览及升级按钮，供您在升级前了解相关功能。如需开通，请[联系技术支持](https://support.zilliz.com.cn/hc/zh-cn)。
+- 在控制台上提供新功能的概览及升级按钮，供您在升级前了解相关功能。
 
     ![OzGrbc6Gko9NNfxManxcofc8n6g](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ozgrbc6gko9nnfxmanxcofc8n6g.png "OzGrbc6Gko9NNfxManxcofc8n6g")
 

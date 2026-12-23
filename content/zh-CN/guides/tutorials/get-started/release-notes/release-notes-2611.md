@@ -32,7 +32,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 湖检索型正式开放\{#lake-search-ga}
 
-        湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分用于公测。你可以使用按需计算资源直接在对象存储中搜索数据。
+        湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分推出。你可以使用按需计算资源直接在对象存储中搜索数据。
 
         - **External Collection**。可直接对 Parquet、Lance 与 Iceberg 数据集构建索引并执行搜索。刷新 External Collection 即可同步源数据的变更。更多内容，可以参考 [创建 External Collection](./create-external-collection)。
 

@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "该版本为 Zilliz Cloud 带来了几项关键更新，首先是 Zilliz Cloud Serverless 的 GA，它提供自动扩展功能，可节省高达 50 倍的成本。Milvus 2.4 功能现已实现 GA，引入了 Sparse Vector、多向量 Hybrid Search和带有模糊匹配的倒排索引等功能。该版本还包括公开预览版中的多副本功能，允许用户通过在多个可用区（AZ）的副本间分配工作负载来提高查询吞吐量和可用性。此外，Zilliz Cloud 的新迁移服务支持从开源 Milvus、pgvector 和 Elasticsearch 迁移，并可在 Zilliz Cloud 内实现组织内和跨组织数据迁移。用于备份、恢复、迁移和作业管理的扩展 RESTful API 使用户能够构建自动化操作工作流。进一步增强的功能包括支持项目只读角色以及重命名群集和快照的功能。 | Cloud"
+description: "该版本为 Zilliz Cloud 带来了几项关键更新，首先是 Zilliz Cloud Serverless 的 GA，它提供自动扩展功能，可节省高达 50 倍的成本。Milvus 2.4 功能现已实现 GA，引入了 Sparse Vector、多向量 Hybrid Search和带有模糊匹配的倒排索引等功能。该版本还包括多副本功能，允许用户通过在多个可用区（AZ）的副本间分配工作负载来提高查询吞吐量和可用性。此外，Zilliz Cloud 的新迁移服务支持从开源 Milvus、pgvector 和 Elasticsearch 迁移，并可在 Zilliz Cloud 内实现组织内和跨组织数据迁移。用于备份、恢复、迁移和作业管理的扩展 RESTful API 使用户能够构建自动化操作工作流。进一步增强的功能包括支持项目只读角色以及重命名群集和快照的功能。 | Cloud"
 type: origin
 token: zh-release-notes-2100
 sidebar_position: 23
@@ -18,7 +18,7 @@ displayed_sidebar: releasesSidebar
 
 # 版本说明书（2024/09/12）
 
-该版本为 Zilliz Cloud 带来了几项关键更新，首先是 Zilliz Cloud Serverless 的 GA，它提供自动扩展功能，可节省高达 50 倍的成本。Milvus 2.4 功能现已实现 GA，引入了 Sparse Vector、多向量 Hybrid Search和带有模糊匹配的倒排索引等功能。该版本还包括公开预览版中的多副本功能，允许用户通过在多个可用区（AZ）的副本间分配工作负载来提高查询吞吐量和可用性。此外，Zilliz Cloud 的新迁移服务支持从开源 Milvus、pgvector 和 Elasticsearch 迁移，并可在 Zilliz Cloud 内实现组织内和跨组织数据迁移。用于备份、恢复、迁移和作业管理的扩展 RESTful API 使用户能够构建自动化操作工作流。进一步增强的功能包括支持项目只读角色以及重命名群集和快照的功能。
+该版本为 Zilliz Cloud 带来了几项关键更新，首先是 Zilliz Cloud Serverless 的 GA，它提供自动扩展功能，可节省高达 50 倍的成本。Milvus 2.4 功能现已实现 GA，引入了 Sparse Vector、多向量 Hybrid Search和带有模糊匹配的倒排索引等功能。该版本还包括多副本功能，允许用户通过在多个可用区（AZ）的副本间分配工作负载来提高查询吞吐量和可用性。此外，Zilliz Cloud 的新迁移服务支持从开源 Milvus、pgvector 和 Elasticsearch 迁移，并可在 Zilliz Cloud 内实现组织内和跨组织数据迁移。用于备份、恢复、迁移和作业管理的扩展 RESTful API 使用户能够构建自动化操作工作流。进一步增强的功能包括支持项目只读角色以及重命名群集和快照的功能。
 
 ## Milvus 兼容性\{#milvus-compatibility}
 
@@ -34,7 +34,7 @@ displayed_sidebar: releasesSidebar
 
 ## Zilliz Cloud 上的 Milvus 2.4.x 新功能\{#milvus-v24x-new-features-on-zilliz-cloud}
 
-Milvus 2.4 为 RAG 和多模态数据搜索提供了许多非常实用的功能。如果您想尝试这些新功能，可以将您的集群更新到公开预览版。由于 Milvus 2.4 尚未达到稳定版本，因此请谨慎在生产环境中使用 Milvus 2.4 的这些功能。
+Milvus 2.4 为 RAG 和多模态数据搜索提供了许多非常实用的功能。如果您想尝试这些新功能，可以更新您的集群。由于 Milvus 2.4 尚未达到稳定版本，因此请谨慎在生产环境中使用 Milvus 2.4 的这些功能。
 
 ### Sparse Vector\{#sparse-vector}
 
@@ -86,7 +86,7 @@ Zilliz Cloud现在提供多 Replica 能力，可实现集群级复制，从而�
 
 - **增强可用性**： 多 Replica 通过将 Replica 分布在多个可用区（AZ）来增强可用性。即使在可用区中断的情况下，这种设置也能确保对数据的持续访问，从而为关键任务应用提供更高的可靠性。
 
-目前，多 Replica 功能处于公开预览阶段，在企业计划中可用。
+多 Replica 功能在企业计划中可用。
 
 ## 迁移服务\{#migration-service}
 

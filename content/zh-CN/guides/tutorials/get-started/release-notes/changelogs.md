@@ -70,11 +70,11 @@ import Grid from '@site/src/components/Grid';
 
         - 🔑 **[使用服务账号管理应用身份和 API 密钥](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**：为应用和自动化脚本创建服务账号并分配 Role，独立于个人用户管理 API 密钥；现有自定义 API 密钥会关联到服务账号，并保留密钥值、有效期和访问权限。
 
-        - 🚀 **[创建 Dedicated 集群时选择 Milvus 版本](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**：创建集群时可选择 Milvus 2.6 正式版或已开放的 Milvus 3.0 公测版，默认选择正式版。
+        - 🚀 **[创建 Dedicated 集群时选择 Milvus 版本](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**：创建集群时可选择 Milvus 2.6 或已开放的 Milvus 3.0，默认版本会自动选中。
 
         - 📤 **[下载和自动转发平台审计日志](./release-notes-2612#download-and-forward-platform-audit-logs)**：单次可下载最多 100,000 条匹配记录（单次查询最长 90 天），也可将组织日志持续转发到阿里云 OSS 或 HTTPS Endpoint 等目标。
 
-        - 🪆 **[StructArray 支持标量 Array 和可空子字段（公测版）](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**：可为 StructArray 定义标量 Array 子字段、允许单个 Struct 元素的可空子字段包含空值，并可在现有 StructArray 上新增或删除可空子字段。
+        - 🪆 **[StructArray 支持标量 Array 和可空子字段](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**：可为 StructArray 定义标量 Array 子字段、允许单个 Struct 元素的可空子字段包含空值，并可在现有 StructArray 上新增或删除可空子字段。
 
         - 📊 **[监控湖检索型集群和查看用量](./release-notes-2612#monitor-lake-search-activity-and-usage)**：查看集群活动、排查单次请求的各阶段耗时、查看计算运行轮次，并按账单导出 Query CU 或 Indexing CU 用量。
 
@@ -88,7 +88,7 @@ import Grid from '@site/src/components/Grid';
 
             - 🔍 在 Milvus 3.0.x 集群的查询和搜索过滤表达式中，使用 `IS NULL` 和 `IS NOT NULL` 按向量字段是否为空筛选。
 
-            - 🧩 使用 Function Chain 在同一次搜索请求中结合向量相似度、热度和时效性等信号进行多级重排（公测版）。
+            - 🧩 使用 Function Chain 在同一次搜索请求中结合向量相似度、热度和时效性等信号进行多级重排。
 
     </div>
 
@@ -104,7 +104,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🚀 湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分用于公测。你可以使用按需计算资源直接在对象存储中搜索数据。
+        - 🚀 湖检索型现已在 Zilliz Cloud 支持区域正式开放，适用于企业版及以上套餐的项目。湖检索型最初作为 Vector Lakebase 的一部分推出。你可以使用按需计算资源直接在对象存储中搜索数据。
 
             - 🗄️ **External Collection**。可直接对 Parquet、Lance 与 Iceberg 数据集构建索引并执行搜索。刷新 External Collection 即可同步源数据的变更。更多内容，可以参考 [创建 External Collection](./create-external-collection)。
 
@@ -282,7 +282,7 @@ import Grid from '@site/src/components/Grid';
 
             - [外部数据湖搜索](./create-external-collection)
 
-        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 针对湖检索型能力进入公测（Public Review），主要功能包括：
+        - 🐦 Milvus v3.0.x 在 Zilliz Cloud 湖检索型上线，主要功能包括：
 
             - [外部集合](./create-external-collection)与回填
 
@@ -390,7 +390,7 @@ import Grid from '@site/src/components/Grid';
 
             - [Lexical Highlighter](./text-highlighter)
 
-        - 🤖 基于[模型的 Embedding](./integrate-with-model-providers) 和[重排序 Function](./integrate-with-model-providers) 开始公测。
+        - 🤖 基于[模型的 Embedding](./integrate-with-model-providers) 和[重排序 Function](./integrate-with-model-providers) 上线。
 
         - 🛠️ [智能动态扩缩容](./auto-scaling)上线。
 
@@ -470,7 +470,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        -  🚀  **Milvus v2.6.x** 更多新功能加入 Zilliz Cloud 公测
+        -  🚀  **Milvus v2.6.x** 更多新功能加入 Zilliz Cloud
 
             - [Geometry 类型](./use-geometry-field)和
 
@@ -498,7 +498,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - **🚀   Milvus v2.6.x** 新功能特性在 Zilliz Cloud 公测
+        - **🚀   Milvus v2.6.x** 新功能特性在 Zilliz Cloud 上线
 
             - 不停机[新增字段](./add-fields-to-an-existing-collection)
 
@@ -632,7 +632,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - **🚀  Milvus v2.5.x** 新功能特性在 Zilliz Cloud 公测
+        - **🚀  Milvus v2.5.x** 新功能特性在 Zilliz Cloud 上线
 
             - [Full Text Search](./full-text-search)
 
@@ -860,7 +860,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - **🚀  Milvus v2.3.x** 新功能在 Zilliz Cloud 公测
+        - **🚀  Milvus v2.3.x** 新功能在 Zilliz Cloud 上线
 
             - [Range Search](./range-search)
 

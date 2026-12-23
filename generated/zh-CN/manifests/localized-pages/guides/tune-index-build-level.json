@@ -5,8 +5,8 @@
   "page": "tune-index-build-level",
   "page_url": "tutorials/development/index/vector-index/tune-index-build-level",
   "inputs": {
-    "master_commit": "34f171baac54e6662afed7cddb8c27211685a9f5",
-    "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+    "master_commit": "557e964e6242650f7d784df8b7582df0d3ff745f",
+    "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/.baseline.json",
-        "sha256": "e52354cd03e5ca53507a8f9a2fcbbc39cc912fd4880fe3d4c5f54cdae9d0455a"
+        "sha256": "b9fa72e6b14780a0adb675692e281d14e9793ac8fc30482949ddb3800d60d5e9"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/tune-index-build-level/source.md",
-        "sha256": "a2195a6ed5a343b32e778013ccb9ffdf735557e7481fbc3864ebcde8d326616b"
+        "sha256": "0901f45649c8aa7e8a1282d8bfd317cf749bb329470b77d40bc5975744527d7b"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-    "sha256": "39f25c1a94f2bb9da51d5f756dfe67730b01e43a77020917bc50ba332a1a5320"
+    "sha256": "32052482c262d2bf1a5979988b86d1cc26081f94911c76aac2dd25f4a0cab33b"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "39f25c1a94f2bb9da51d5f756dfe67730b01e43a77020917bc50ba332a1a5320"
+      "sha256": "32052482c262d2bf1a5979988b86d1cc26081f94911c76aac2dd25f4a0cab33b"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "a3431daa69ecbffb8c24ee4878e035743bc4cab2c4f01f0fb5ab9eb5e5300ae2"
+      "sha256": "55c7c447faa1fec8a03d4bb429fcaf22849a8e1d43f895ed13215cf0b3732791"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51078112630",
+  "fetch_run_id": "51219780045",
   "reference_record_id": "toc773fbdb298ddc97f5a93d68d"
 }

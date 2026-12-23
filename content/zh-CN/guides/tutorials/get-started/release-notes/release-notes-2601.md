@@ -56,7 +56,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Function & 模型推理\{#function-and-model-inference}
 
-        Zilliz Cloud 正式推出“基于模型的向量生成与重排能力”的公测版，以及 Zilliz 托管模型（Zilliz Hosted Models）的内测版。
+        Zilliz Cloud 正式推出基于模型的向量生成与重排能力，以及 Zilliz 托管模型（Zilliz Hosted Models）。
 
         本次更新大幅简化了 AI 应用的开发流程。现在，用户可以直接向 Zilliz Cloud 写入原始文本数据，系统将自动完成向量生成（Embedding）与结果重排（Reranking），确保返回最相关的搜索结果。
 
@@ -71,7 +71,7 @@ import Grid from '@site/src/components/Grid';
         - **基于模型的结果重排（Model-Based Reranking）**<br/>
           可根据具体业务场景选择最合适的重排模型，对搜索结果进行二次排序，确保最相关内容优先返回。
 
-        - **Zilliz 托管模型（内测版）**<br/>
+        - **Zilliz 托管模型**<br/>
           可直接在 Zilliz 基础设施上部署全托管模型实例，实现稳定、高性能的推理能力，并且免数据传输费用。模型运行在 Zilliz Cloud 内部网络中，数据始终处于私有网络环境，兼顾更高安全性与超低延迟。
 
         此外，为了进一步简化与第三方模型的集成流程，我们新增了 **第三方模型提供商集成** 功能。该功能支持在 Zilliz Cloud 内集中管理 AI 模型的访问凭证，并可随时轮换 API Key，无需修改应用代码，帮助你实现更灵活、更安全的模型集成。

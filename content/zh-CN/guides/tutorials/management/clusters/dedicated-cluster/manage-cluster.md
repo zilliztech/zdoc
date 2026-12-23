@@ -238,9 +238,9 @@ curl --request POST \
 
 </Procedures>
 
-## 升级集群兼容版本以试用公测版功能\{#upgrade-cluster-for-preview-features}
+## 升级集群兼容的 Milvus 版本\{#upgrade-cluster-for-preview-features}
 
-如需升级已有 Dedicated 集群或全球集群的兼容 Milvus 版本，请参考以下 Demo。控制台当前将该操作标记为 **试用公测版新功能**。
+如需将已有 Dedicated 集群或全球集群升级到兼容最新 Milvus 版本的集群，请参考以下 Demo。控制台当前将该操作标记为 **试用公测版新功能**。
 
 如果您准备创建新的 Dedicated 集群，符合条件的集群会默认选择 Milvus 3.0，无需在创建后额外升级。具体操作，请参见[创建按量计费集群](./create-pay-as-you-go-cluster)。
 

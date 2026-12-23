@@ -5,8 +5,8 @@
   "page": "search-in-lake-search",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
   "inputs": {
-    "master_commit": "34f171baac54e6662afed7cddb8c27211685a9f5",
-    "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+    "master_commit": "557e964e6242650f7d784df8b7582df0d3ff745f",
+    "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/search-in-lake-search/.baseline.json",
-        "sha256": "5cbed06327894f6ba2de747854e34931520c1e997deb3bc24f4c9f032642fe53"
+        "sha256": "82ed198b68728a479bebd27477700148fffcb07bc5a54c39822787b3f9e636d2"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/search-in-lake-search/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/search-in-lake-search/source.md",
-        "sha256": "14a1190710340c7256dd2fc9828bd607e098d36da3e1acccd2b70d293b647251"
+        "sha256": "a38b0702f28e1db89291d2706f8c3016bb147c54f2005481efadfdde991b101e"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,16 +32,16 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
-    "sha256": "6fb50346f001814b7c3dc09eb31d626c8483a33ee570feb852354704230ef141"
+    "sha256": "0d42bc1807b751203b398a983b0567d1142fe005251f2e60d41f216616ecdb34"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
-      "sha256": "6fb50346f001814b7c3dc09eb31d626c8483a33ee570feb852354704230ef141"
+      "sha256": "0d42bc1807b751203b398a983b0567d1142fe005251f2e60d41f216616ecdb34"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51078112630",
+  "fetch_run_id": "51219780045",
   "reference_record_id": "toc4acea4726e0fdbc3893d5139"
 }
