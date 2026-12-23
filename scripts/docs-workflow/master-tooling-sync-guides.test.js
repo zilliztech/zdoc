@@ -379,6 +379,35 @@ test('exact merge produces the versioned receipt only for a confirmed publicatio
   assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, 'utf8'), 'published=true\n')
 })
 
+test('only the site build reads path history without rename detection and preserves caller Git settings', async t => {
+  const {cwd, git, env} = fixture(t)
+  git('push', 'origin', 'master:dev')
+  env.DEV_SHA = env.TOOLING_SHA
+  env.GUIDES_PUBLISH_MODE = 'shadow'
+  git('config', 'diff.renames', 'true')
+  const bin = path.join(env.RUNNER_TEMP, 'bin')
+  fs.mkdirSync(bin)
+  fs.writeFileSync(path.join(bin, 'pnpm'), '#!/bin/sh\necho "$1 $(git config --get diff.renames)"\n', {mode: 0o755})
+  env.PATH = bin + path.delimiter + env.PATH
+  const temp = env.RUNNER_TEMP
+  for (const configured of [false, true]) {
+    env.RUNNER_TEMP = fs.mkdtempSync(path.join(temp, 'validation-'))
+    if (configured) Object.assign(env, {GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'diff.renames', GIT_CONFIG_VALUE_0: 'copies'})
+    await main(env, cwd, {publish: async options => {
+      for (const site of ['en', 'zh-CN']) {
+        const commands = options.siteValidationCommands[site]
+        const builds = commands.filter(command => command.includes(`pnpm build:${site} `))
+        assert.equal(builds.length, 1)
+        const output = execFileSync('bash', ['-eo', 'pipefail', '-c', builds[0]], {cwd, env: options.environment, encoding: 'utf8'})
+        assert.equal(output.trim().split('\n').at(-1), `build:${site} ${configured ? 'copies' : 'false'}`)
+        assert.ok(commands.every(command => command === builds[0] || !command.includes('GIT_CONFIG_')))
+      }
+      assert.equal(git('config', '--get', 'diff.renames'), configured ? 'copies' : 'true')
+      return {status: 'dry_run', remoteState: 'known', resultSha: env.GITHUB_SHA, masterSha: env.TOOLING_SHA, baseSha: env.DEV_SHA}
+    }})
+  }
+})
+
 test('already-synced catch-up validates in shadow without credentials or a publication claim', async t => {
   const {cwd, git, env} = fixture(t)
   git('push', 'origin', 'master:dev')
