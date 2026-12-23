@@ -148,9 +148,10 @@ test('the ownership contract covers every generated publication root and keeps r
     'generated/en/sidebars/terraform.sidebar.js',
     'generated/ja-JP/manifests/cli-derivation.json',
     'generated/ja-JP/manifests/rest-derivation.json',
-    // The terraform ja paths stay out while the Terraform lane config is
-    // zh-CN-only (gate-coupled contract, see master-tooling-sync.js); the
-    // ja activation flip re-adds them together with the lane flip.
+    'generated/ja-JP/manifests/terraform-derivation.json',
+    // The terraform ja paths joined the contract through the ja activation
+    // flip (#2670), together with the lane config's translation and
+    // publication locales.
     'generated/zh-CN/manifests/cli-derivation.json',
     'generated/zh-CN/manifests/cloud-sdk-derivation.json',
     'generated/zh-CN/manifests/reference-translations.json',
@@ -162,6 +163,7 @@ test('the ownership contract covers every generated publication root and keeps r
     'generated/zh-CN/sidebars/terraform.sidebar.js',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful',
     'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cli/cli',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
   ]);
   // Preserved REST landing pages sit inside a candidate-derived directory and
   // must stay master-authoritative so regeneration can never rewrite them.
