@@ -289,6 +289,47 @@ class PublicationTest(unittest.TestCase):
             with self.subTest(skipped=skipped), self.assertRaisesRegex(p.Hold, "GIT_SKIP_INVALID"):
                 p._batch_publication({**q, "skipped": skipped}, {"id": UID}, "git-toc")
 
+    def test_busy_sync_history_cannot_hide_a_newer_publication_behind_an_old_fetch(self):
+        fetch = Fetch()
+        sync = GitPublication()
+        for i in range(101):
+            uid = 500 - i
+            row = dict(sync.run, id=uid, updated_at=(NOW + timedelta(minutes=102 - i)).isoformat())
+            fetch.recent[1].append(row)
+            job = deepcopy(sync.job)
+            job.update(id=1000 + i, run_id=uid)
+            job["steps"][-1]["conclusion"] = "skipped"
+            fetch.jobs[uid] = [job]
+
+        def lookup(count, mutate=lambda data: data):
+            def get(path):
+                if "sync-master-tooling-to-dev.yml/runs" not in path:
+                    return fetch.get(path)
+                page = int(path.split("&page=")[1]) if "&page=" in path else 1
+                self.assertIn(page, range(1, 6))
+                data = {"total_count": count, "workflow_runs": fetch.recent[1][(page - 1) * 20:min(count, page * 20)]}
+                return mutate(data) if page == 2 else data
+            return p.select_fetch(get)["id"]
+
+        fetch.run["updated_at"] = fetch.recent[1][19]["updated_at"]
+        fetch.jobs[481][0]["steps"][-1]["conclusion"] = "success"
+        for count in (20, 21):
+            self.assertEqual(lookup(count), UID)
+        fetch.run["updated_at"] = NOW.isoformat()
+        fetch.jobs[481][0]["steps"][-1]["conclusion"] = "skipped"
+        fetch.jobs[480][0]["steps"][-1]["conclusion"] = "success"
+        self.assertEqual(lookup(21), 480)
+        for change in (lambda d: dict(d, total_count=22), lambda d: dict(d, workflow_runs=[]),
+                       lambda d: dict(d, workflow_runs=fetch.recent[1][:1]),
+                       lambda d: dict(d, workflow_runs=[dict(d["workflow_runs"][0], status="in_progress")]),
+                       lambda d: dict(d, workflow_runs=[dict(d["workflow_runs"][0], updated_at=(NOW + timedelta(days=1)).isoformat())])):
+            with self.assertRaises(p.Hold):
+                lookup(21, change)
+        fetch.jobs[480][0]["steps"][-1]["conclusion"] = "skipped"
+        self.assertEqual(lookup(21), UID)
+        with self.assertRaises(p.Hold):
+            lookup(101)
+
     def test_skip_only_proven_non_publishing_sync_before_fetch_and_on_recheck(self):
         for mode in ("manual", "legacy", "shadow", "skipped", "partial", "duplicate", "failed", "unknown", "published"):
             with self.subTest(mode=mode):

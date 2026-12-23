@@ -8,13 +8,13 @@ export const batchSelectionLimit = 1024 * 1024
 type Row = Record<string, any>
 type InspectGit = (run: Row) => Promise<boolean>
 const publisher = selector as {
-  syncId: number; syncPath: string; syncJob: string; publishStep: string; uploadStep: string; recentSync: string
+  syncId: number; syncPath: string; syncJob: string; publishStep: string; uploadStep: string; recentSync: string; syncPages: readonly string[]
   isFetchRun(run: Row): boolean; isGitRun(run: Row): boolean
   isProvenNonGuidesFetchJobs(jobs: Row[], run: Row): boolean
   syncDisposition(run: Row, jobs: Row[]): string
   selectCandidate(get: ReadonlyGitHub['get'], skipGit?: InspectGit): Promise<Row>
 }
-export const {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, isGitRun, syncDisposition,
+export const {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, syncPages, isGitRun, syncDisposition,
   isFetchRun: isBatchFetchRun, isProvenNonGuidesFetchJobs} = publisher
 export function sameBatchFetchRun(first: Row, second: Row) {
   const git = isGitRun(first)
