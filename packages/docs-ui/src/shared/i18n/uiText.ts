@@ -136,6 +136,7 @@ export interface DocsUiText {
     thanks: string;
   };
   image: {preview: string; closePreview: string; loadFailed: string};
+  carousel: {pause: string; play: string};
   docMeta: {versionInformation: string; minimumSdkVersion: string};
   releaseChannel: {
     /** Floating notice shown on NEXT-channel pages while the next deployment is open. */
@@ -347,6 +348,7 @@ const english: DocsUiText = {
     thanks: 'Thanks for your feedback!',
   },
   image: {preview: 'Image preview', closePreview: 'Close image preview', loadFailed: 'Failed to load image'},
+  carousel: {pause: 'Pause slideshow', play: 'Play slideshow'},
   docMeta: {versionInformation: 'Version information', minimumSdkVersion: 'Minimum SDK version'},
   releaseChannel: {
     banner:
@@ -551,6 +553,7 @@ const chinese: DocsUiText = {
     thanks: '感谢您的反馈！',
   },
   image: {preview: '图片预览', closePreview: '关闭图片预览', loadFailed: '图片加载失败'},
+  carousel: {pause: '暂停轮播', play: '播放轮播'},
   docMeta: {versionInformation: '版本信息', minimumSdkVersion: '最低 SDK 版本'},
   releaseChannel: {
     banner: '本页文档对应的功能尚未正式上线，正式发布前内容可能调整。',
@@ -760,6 +763,7 @@ const japanese: DocsUiText = {
     thanks: 'フィードバックありがとうございます！',
   },
   image: {preview: '画像プレビュー', closePreview: '画像プレビューを閉じる', loadFailed: '画像を読み込めませんでした'},
+  carousel: {pause: 'スライドショーを一時停止', play: 'スライドショーを再生'},
   docMeta: {versionInformation: 'バージョン情報', minimumSdkVersion: '最小 SDK バージョン'},
   releaseChannel: {
     banner: 'このページが説明する機能はまだ正式にリリースされていません。正式提供までに内容が変わる可能性があります。',

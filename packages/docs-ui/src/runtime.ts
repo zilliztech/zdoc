@@ -10,6 +10,7 @@ export {default as FeatureCardGrid, FeatureCard} from './shared/components/Featu
 export {default as FeatureNote} from './shared/components/FeatureNote';
 export {default as Grid} from './shared/components/Grid';
 export {default as Hero} from './shared/components/Hero';
+export {default as ImageCarousel} from './shared/components/ImageCarousel';
 export {default as Procedures} from './shared/components/Procedures';
 export {default as RestSpecs} from './shared/components/RestSpecs';
 export {default as SecondaryNavbar} from './en/navigation/SecondaryNavbar';

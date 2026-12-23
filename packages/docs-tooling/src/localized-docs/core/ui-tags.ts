@@ -47,7 +47,7 @@ export const KNOWN_HTML_TAG_NAMES = new Set([
 
 const KNOWN_JSX_FLOW_CONTAINERS = new Set([
   'Admonition', 'Banner', 'Blocks', 'Cards', 'CodeBlock', 'Details', 'Grid',
-  'Hero', 'NextChannel', 'Procedures', 'TabItem', 'Tabs', 'details', 'div',
+  'Hero', 'ImageCarousel', 'NextChannel', 'Procedures', 'TabItem', 'Tabs', 'details', 'div',
   'section', 'table',
 ])
 
