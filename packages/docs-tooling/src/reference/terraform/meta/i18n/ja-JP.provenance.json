@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "ja-JP",
+  "descriptionsKey": "identity",
+  "summaries": {},
+  "descriptions": {
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.default_key_identifier": {
+      "sourceHash": "c65e6761000d7b58e5b34c3d3b08ca056579a2938bf18169aebbb03188d29475",
+      "provenance": "reviewed"
+    }
+  }
+}
