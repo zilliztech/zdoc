@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "en",
+  "summaries": {
+    "/cloud-sdk/services/volumes": {
+      "provenance": "reviewed",
+      "sourceHash": "3a938bb884c91ec949d5116ae63d9696360bf8d9b720c5e22bb69aac964ed581",
+      "text": "VolumesClient provides volume operations across the control plane and the data plane, including reads and uploads."
+    },
+    "/cloud-sdk/services/volumes/apply_upload_credentials": {
+      "provenance": "reviewed",
+      "sourceHash": "def42e9bdee98af532428abe7678523677b57a6257996bf9c6398dce606026dc",
+      "text": "Obtains temporary direct-upload credentials for a volume through [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2), returning the storage endpoint, bucket name, remote path and time-limited credentials for the upload."
+    },
+    "/cloud-sdk/services/volumes/apply_volume": {
+      "provenance": "reviewed",
+      "sourceHash": "69b9e83e5940793ef60cdd8445b1bdacafe4bebbddd7a5b7f2ad9370f46cc2a7",
+      "text": "Submit a [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) request to obtain volume upload credentials."
+    },
+    "/cloud-sdk/services/volumes/arrow_fs": {
+      "provenance": "reviewed",
+      "sourceHash": "6756f3774e75f5c7a4045eef12f9d710531f53513c39810ce8257b03a0568406",
+      "text": "Return a PyArrow FileSystem backed by the volume, suitable for Ray Data, PyArrow, and Parquet."
+    },
+    "/cloud-sdk/services/volumes/create_volume": {
+      "provenance": "reviewed",
+      "sourceHash": "e1ad6ca29b2b018ab19c3318bd2cbdc574e2cf956bdf924bb509705552bdc957",
+      "text": "Create a volume by calling [`POST /v2/volumes/create`](/reference/restful/create-volume-v2)."
+    },
+    "/cloud-sdk/services/volumes/delete_files": {
+      "provenance": "reviewed",
+      "sourceHash": "7273c9a98141f6040fd3b9c1490f3a71f4bf28f5aa59d51723fd01986dc0a795",
+      "text": "Remove a file or a directory prefix from a managed volume and wait for the deletion to complete."
+    },
+    "/cloud-sdk/services/volumes/delete_volume": {
+      "provenance": "reviewed",
+      "sourceHash": "5e4ad9229f465f250d48217a9d489f665c5365df378a2f9c108e46d40fdf6525",
+      "text": "Delete the specified volume with `DELETE /v2/volumes/{VOLUME_NAME}`."
+    },
+    "/cloud-sdk/services/volumes/delete_volume_files": {
+      "provenance": "reviewed",
+      "sourceHash": "d2242f11f5ddf563362ff31f8b148346d7c52b53b159d4722fe545b24ab76e64",
+      "text": "Delete a file or directory prefix from the specified volume with [`DELETE /v2/volumes/{VOLUME_NAME}/files`](/reference/restful/delete-volume-files-v2)."
+    },
+    "/cloud-sdk/services/volumes/describe_volume": {
+      "provenance": "reviewed",
+      "sourceHash": "f058be7ab4003d3de5494c6320858c56e1a3e777f204f778954dbefb8f48b95f",
+      "text": "Describe the specified volume with [`GET /v2/volumes/{VOLUME_NAME}`](/reference/restful/describe-volume-v2)."
+    },
+    "/cloud-sdk/services/volumes/download": {
+      "provenance": "reviewed",
+      "sourceHash": "56483315d13f2617e3776aa998824b03d2e3b63a0574e70bb46bbe8c0834699d",
+      "text": "Download a single file or a directory prefix recursively from a volume to local disk."
+    },
+    "/cloud-sdk/services/volumes/get_read_url": {
+      "provenance": "reviewed",
+      "sourceHash": "a0161a69a0af86c13d7a494fdd5ef918607c30acb29a0930f56a1e31507ef417",
+      "text": "Produce a presigned read URL string for an object stored in a volume."
+    },
+    "/cloud-sdk/services/volumes/iter_files": {
+      "provenance": "reviewed",
+      "sourceHash": "15dc4b669370d3f2c7d5a9b04847d286c4d6dd4822f8116523e0011b5b399977",
+      "text": "Page through file and directory items in a volume, optionally recursing into subdirectories."
+    },
+    "/cloud-sdk/services/volumes/iter_volumes": {
+      "provenance": "reviewed",
+      "sourceHash": "e3b37cb347cbe34da6ae2f9fefd6ec04a308b7630d8c1dde1051534db867bd44",
+      "text": "Page through all volumes returned by list_volumes."
+    },
+    "/cloud-sdk/services/volumes/list_files": {
+      "provenance": "reviewed",
+      "sourceHash": "ebc849cfb79cf607905aad37347f26a7781882801f251c1c95ebee07c7d15306",
+      "text": "List a single page of files and directories in a volume, accepting explicit arguments or a `volume://` URI."
+    },
+    "/cloud-sdk/services/volumes/presign_read": {
+      "provenance": "reviewed",
+      "sourceHash": "2d2ec00109bb962d4ab5472e2bbee856be762ee0aca63f9b44f660efd9a00412",
+      "text": "Generate a presigned read URL for a Volume file or a `volume://` URI, returning a PresignedReadObject."
+    },
+    "/cloud-sdk/services/volumes/read_bytes": {
+      "provenance": "reviewed",
+      "sourceHash": "f0a0b0f40bf87d8060d04f76acb90d40abc03deadc9f1302225ea8eb73137713",
+      "text": "Download a volume object and return its complete contents as bytes."
+    },
+    "/cloud-sdk/services/volumes/upload": {
+      "provenance": "reviewed",
+      "sourceHash": "89a79b17d54688ee7710269091115f7eb37c68a3247418e42fd580c06eaf37f0",
+      "text": "Uploads a local file or directory into a managed volume, with multipart transfer and retry support."
+    }
+  },
+  "docstrings": {
+    "volumes": {
+      "provenance": "reviewed",
+      "sourceDocstringSha256": "3a938bb884c91ec949d5116ae63d9696360bf8d9b720c5e22bb69aac964ed581",
+      "text": "`VolumesClient`, defined in `zilliz_sdk.data.volumes`, is the unified client for volume operations. It groups control-plane actions together with data-plane reads and uploads."
+    },
+    "volumes#delete_files": {
+      "provenance": "reviewed",
+      "sourceDocstringSha256": "446b0abd14306fde0765564732c8ad6d1df29b5fc7ef3aee8d0bf8ca4e083a1b",
+      "text": "Either pass explicit arguments or supply a `volume://<volume_name>/<path>` URI. When a directory is very large, the server may exhaust its per-request time budget and return `truncated=True`; in that case, the operation repeats the synchronous batch delete call until every object under the prefix has been removed."
+    }
+  },
+  "paramDescriptions": {
+    "volumes#apply_upload_credentials": {
+      "cluster_id": {
+        "provenance": "reviewed",
+        "sourceHash": "e8625549e2dd0568c83d539ae762cfdc235ba094dcec51dc6502a45b89f4db58",
+        "text": "Cluster identifier supplied with the request."
+      },
+      "path": {
+        "provenance": "reviewed",
+        "sourceHash": "aeacaa455824661306f946c9965d38bb96693ad2e856c36e6f358c6c256206a8",
+        "text": "Path within the volume supplied with the request."
+      },
+      "project_id": {
+        "provenance": "reviewed",
+        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+        "text": "Zilliz Cloud project identifier for the request."
+      },
+      "region_id": {
+        "provenance": "reviewed",
+        "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+        "text": "Cloud region identifier, such as `aws-us-west-2`."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume for this request."
+      }
+    },
+    "volumes#apply_volume": {
+      "cluster_id": {
+        "provenance": "reviewed",
+        "sourceHash": "e8625549e2dd0568c83d539ae762cfdc235ba094dcec51dc6502a45b89f4db58",
+        "text": "Cluster identifier included in the request."
+      },
+      "path": {
+        "provenance": "reviewed",
+        "sourceHash": "aeacaa455824661306f946c9965d38bb96693ad2e856c36e6f358c6c256206a8",
+        "text": "Path to a location within the volume."
+      },
+      "project_id": {
+        "provenance": "reviewed",
+        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+        "text": "Identifier for the Zilliz Cloud project."
+      },
+      "region_id": {
+        "provenance": "reviewed",
+        "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+        "text": "Identifier for the cloud region, such as `aws-us-west-2`."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name that identifies the volume."
+      }
+    },
+    "volumes#arrow_fs": {
+      "expire_seconds": {
+        "provenance": "reviewed",
+        "sourceHash": "539bac2a1460e61a784f50fce2a010e0aee6effaddb3e9abaf777127de35d755",
+        "text": "Lifetime of the presigned URL, in seconds (1 to 43200)."
+      },
+      "prefix": {
+        "provenance": "reviewed",
+        "sourceHash": "6dbf24d8eca7e21aa1e64d7614f2d1907c6a32857c4f6dd07dc2633136d646b6",
+        "text": "Relative path to a file or directory prefix."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume to access."
+      }
+    },
+    "volumes#create_volume": {
+      "description": {
+        "provenance": "reviewed",
+        "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+        "text": "Optional descriptive text for the resource."
+      },
+      "path": {
+        "provenance": "reviewed",
+        "sourceHash": "aeacaa455824661306f946c9965d38bb96693ad2e856c36e6f358c6c256206a8",
+        "text": "Optional path within the volume."
+      },
+      "project_id": {
+        "provenance": "reviewed",
+        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+        "text": "Identifier of the Zilliz Cloud project in which the volume is created."
+      },
+      "region_id": {
+        "provenance": "reviewed",
+        "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+        "text": "Identifier of the cloud region where the volume is created, such as `aws-us-west-2`."
+      },
+      "storage_integration_id": {
+        "provenance": "reviewed",
+        "sourceHash": "3c5dc4d8fe812b5cfdfd4c2a6225e816d795665b50a6aab786ec4b002d1928cd",
+        "text": "Optional identifier of the storage integration associated with the volume."
+      },
+      "type": {
+        "provenance": "reviewed",
+        "sourceHash": "e107afb0aa0f59de16bce91b301d527ccc08340ff4719c2c95c00c0f4ed6db4f",
+        "text": "Optional volume category, either `MANAGED` or `EXTERNAL`."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name to assign to the volume."
+      }
+    },
+    "volumes#delete_files": {
+      "dir": {
+        "provenance": "reviewed",
+        "sourceHash": "c8a31439e07612e13383e1523384591aef0eb0b7f4b73d21506a4a4e4b941290",
+        "text": "Set to true to delete a directory prefix recursively; set to false to delete a single file."
+      },
+      "prefix": {
+        "provenance": "reviewed",
+        "sourceHash": "6dbf24d8eca7e21aa1e64d7614f2d1907c6a32857c4f6dd07dc2633136d646b6",
+        "text": "Relative path to a file or a directory prefix."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume whose files are being deleted."
+      }
+    },
+    "volumes#delete_volume": {
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume to delete."
+      }
+    },
+    "volumes#delete_volume_files": {
+      "dir": {
+        "provenance": "reviewed",
+        "sourceHash": "c8a31439e07612e13383e1523384591aef0eb0b7f4b73d21506a4a4e4b941290",
+        "text": "If true, recursively deletes the directory prefix; if false, deletes a single file."
+      },
+      "prefix": {
+        "provenance": "reviewed",
+        "sourceHash": "6dbf24d8eca7e21aa1e64d7614f2d1907c6a32857c4f6dd07dc2633136d646b6",
+        "text": "Relative path to the file or directory prefix to delete."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume that contains the files to delete."
+      }
+    },
+    "volumes#describe_volume": {
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume to describe."
+      }
+    },
+    "volumes#download": {
+      "chunk_size": {
+        "provenance": "reviewed",
+        "sourceHash": "711c734fb136ef1938a7c173c9afefe37761bcee0a90bca3929a108b7effc0e3",
+        "text": "Size in bytes of each chunk used for the download."
+      },
+      "dest": {
+        "provenance": "reviewed",
+        "sourceHash": "830f7623ce73f4ff876dd6ff30c7091113052785eb8a0fcfaed52ce578ccc9fc",
+        "text": "Local path where the downloaded content is placed."
+      },
+      "expire_seconds": {
+        "provenance": "reviewed",
+        "sourceHash": "539bac2a1460e61a784f50fce2a010e0aee6effaddb3e9abaf777127de35d755",
+        "text": "Lifetime, in seconds, of the presigned URL; valid values range from 1 to 43200."
+      },
+      "overwrite": {
+        "provenance": "reviewed",
+        "sourceHash": "770bb2ad5c2e5d28aae785c04c16b8bf03a67ccde30d637c9b7e0d4ea53d9f91",
+        "text": "Whether existing local files are replaced during the download."
+      },
+      "recursive": {
+        "provenance": "reviewed",
+        "sourceHash": "0f00b6d958a4328a65ea1a5d482b9706fa2f3ef1d654ec3e017a0889ee7735c7",
+        "text": "Whether to include subdirectories in the download."
+      },
+      "remote_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2f2c03774f366c47028c0e52ca838be7a29777ce22b002c347b85610d9c069cd",
+        "text": "Remote path within the volume to retrieve."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume to download from."
+      }
+    },
+    "volumes#get_read_url": {
+      "expire_seconds": {
+        "provenance": "reviewed",
+        "sourceHash": "539bac2a1460e61a784f50fce2a010e0aee6effaddb3e9abaf777127de35d755",
+        "text": "Lifetime, in seconds, of the presigned read URL; valid values range from 1 to 43200."
+      },
+      "relative_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2e77b2bc921242bb6095b1857b2eedb7087365c6013710fef01c33238ea25691",
+        "text": "Path of the object, relative to the volume root."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the target volume."
+      }
+    },
+    "volumes#iter_files": {
+      "prefix": {
+        "provenance": "reviewed",
+        "sourceHash": "6dbf24d8eca7e21aa1e64d7614f2d1907c6a32857c4f6dd07dc2633136d646b6",
+        "text": "Relative file path or directory prefix used to narrow the listing."
+      },
+      "recursive": {
+        "provenance": "reviewed",
+        "sourceHash": "0f00b6d958a4328a65ea1a5d482b9706fa2f3ef1d654ec3e017a0889ee7735c7",
+        "text": "Whether to recurse into subdirectories."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume whose files are listed."
+      }
+    },
+    "volumes#iter_volumes": {
+      "current_page": {
+        "provenance": "reviewed",
+        "sourceHash": "ed02667f321b3d25ef8d44ad42486ea5bd427249a381713b9aeaa37129ea4184",
+        "text": "Page number to return, starting at 1."
+      },
+      "page_size": {
+        "provenance": "reviewed",
+        "sourceHash": "60df8f9b83462ed657db491f26ae6cc63e88a2bfac7e0ee770f6b5244a013ca2",
+        "text": "Number of items returned on each page."
+      },
+      "project_id": {
+        "provenance": "reviewed",
+        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+        "text": "Identifier of the Zilliz Cloud project to query."
+      },
+      "type": {
+        "provenance": "reviewed",
+        "sourceHash": "e107afb0aa0f59de16bce91b301d527ccc08340ff4719c2c95c00c0f4ed6db4f",
+        "text": "Volume category to match: `MANAGED` or `EXTERNAL`."
+      }
+    },
+    "volumes#list_files": {
+      "continuation_token": {
+        "provenance": "reviewed",
+        "sourceHash": "1acd1a4b6d1bbc14eac61e3dc986068785dd422223f3be78a5aa5cbceeb9b38e",
+        "text": "Continuation token obtained from an earlier truncated response."
+      },
+      "prefix": {
+        "provenance": "reviewed",
+        "sourceHash": "6dbf24d8eca7e21aa1e64d7614f2d1907c6a32857c4f6dd07dc2633136d646b6",
+        "text": "File path or directory prefix, relative to the volume."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume to list files from."
+      }
+    },
+    "volumes#list_volume_files": {
+      "continuation_token": {
+        "provenance": "reviewed",
+        "sourceHash": "1acd1a4b6d1bbc14eac61e3dc986068785dd422223f3be78a5aa5cbceeb9b38e",
+        "text": "Continuation token from a previous response that was truncated."
+      },
+      "prefix": {
+        "provenance": "reviewed",
+        "sourceHash": "6dbf24d8eca7e21aa1e64d7614f2d1907c6a32857c4f6dd07dc2633136d646b6",
+        "text": "Relative path to a file or directory prefix within the volume."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume whose files are listed."
+      }
+    },
+    "volumes#list_volumes": {
+      "current_page": {
+        "provenance": "reviewed",
+        "sourceHash": "ed02667f321b3d25ef8d44ad42486ea5bd427249a381713b9aeaa37129ea4184",
+        "text": "Page number to fetch, starting at 1."
+      },
+      "page_size": {
+        "provenance": "reviewed",
+        "sourceHash": "60df8f9b83462ed657db491f26ae6cc63e88a2bfac7e0ee770f6b5244a013ca2",
+        "text": "Number of volumes to include per page of results."
+      },
+      "project_id": {
+        "provenance": "reviewed",
+        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+        "text": "Zilliz Cloud project identifier that scopes the volume listing."
+      },
+      "type": {
+        "provenance": "reviewed",
+        "sourceHash": "e107afb0aa0f59de16bce91b301d527ccc08340ff4719c2c95c00c0f4ed6db4f",
+        "text": "Restricts the listing to a volume category, either `MANAGED` or `EXTERNAL`."
+      }
+    },
+    "volumes#modify_volume": {
+      "description": {
+        "provenance": "reviewed",
+        "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+        "text": "Description text assigned to the volume."
+      },
+      "org_id": {
+        "provenance": "reviewed",
+        "sourceHash": "9d2154410ba586d9ffcbdf1b9b134682184b734d03081d8914b8aa1bf27be0de",
+        "text": "Organization identifier associated with the update."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume being modified."
+      }
+    },
+    "volumes#presign_read": {
+      "expire_seconds": {
+        "provenance": "reviewed",
+        "sourceHash": "539bac2a1460e61a784f50fce2a010e0aee6effaddb3e9abaf777127de35d755",
+        "text": "Lifetime of the presigned URL in seconds, ranging from 1 to 43200."
+      },
+      "relative_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2e77b2bc921242bb6095b1857b2eedb7087365c6013710fef01c33238ea25691",
+        "text": "Path to the object inside the volume, relative to the volume root."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume that contains the object to presign for reading."
+      }
+    },
+    "volumes#presign_volume_read": {
+      "expire_seconds": {
+        "provenance": "reviewed",
+        "sourceHash": "539bac2a1460e61a784f50fce2a010e0aee6effaddb3e9abaf777127de35d755",
+        "text": "Lifetime of the presigned URL in seconds, ranging from 1 to 43200."
+      },
+      "relative_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2e77b2bc921242bb6095b1857b2eedb7087365c6013710fef01c33238ea25691",
+        "text": "Path to the object inside the volume, relative to the volume root."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume that contains the file to presign for download."
+      }
+    },
+    "volumes#read_bytes": {
+      "expire_seconds": {
+        "provenance": "reviewed",
+        "sourceHash": "539bac2a1460e61a784f50fce2a010e0aee6effaddb3e9abaf777127de35d755",
+        "text": "Lifetime of the presigned URL in seconds, ranging from 1 to 43200."
+      },
+      "relative_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2e77b2bc921242bb6095b1857b2eedb7087365c6013710fef01c33238ea25691",
+        "text": "Path to the object inside the volume, relative to the volume root."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the volume that contains the object to download."
+      }
+    },
+    "volumes#upload": {
+      "concurrency": {
+        "provenance": "reviewed",
+        "sourceHash": "07659fc77d9e6adfa9bd83d57281b8424557d5c80b159289464c5309035430b6",
+        "text": "Maximum number of upload parts processed concurrently."
+      },
+      "exact_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2ded9284e6a47b9a8006c4914de941785fbaf9544a2fb5e39093e139acde71da",
+        "text": "When set, selects exact object-key semantics (`True`) or directory-prefix semantics (`False`) for the upload."
+      },
+      "max_retries": {
+        "provenance": "reviewed",
+        "sourceHash": "86153a97b6a7f045f51ba6dec1e18eb8323d3d443f9e023bf5e81f3eec55f523",
+        "text": "Caps how many times an upload operation is retried."
+      },
+      "on_bytes": {
+        "provenance": "reviewed",
+        "sourceHash": "eb04609af848d3350e5860f111caf72bb782929435b913fe9eb11fc46e17571c",
+        "text": "Optional callback invoked with the uploaded byte count to report progress."
+      },
+      "options": {
+        "provenance": "reviewed",
+        "sourceHash": "bb7bfd3fcbd0740247a7912c4f9fcead3f7f5b8fa5344e14f39150f3177d2013",
+        "text": "Optional `UploadOptions` bundle; when supplied, it takes precedence over the individual upload tuning parameters."
+      },
+      "part_size": {
+        "provenance": "reviewed",
+        "sourceHash": "654317df716b9a4b6f806d8bb311bf7be797d45eab842b69af10b30f2a70bc01",
+        "text": "Size in bytes for each multipart upload part; a value of 0 selects the default."
+      },
+      "policy": {
+        "provenance": "reviewed",
+        "sourceHash": "725b0021df44f301c2ec3b9e06bbf4b21b677ff30e671b26ff1722214cb8b182",
+        "text": "Conflict-handling policy for uploads, such as `skip-if-same-size` or `overwrite`."
+      },
+      "remote_path": {
+        "provenance": "reviewed",
+        "sourceHash": "2f2c03774f366c47028c0e52ca838be7a29777ce22b002c347b85610d9c069cd",
+        "text": "Path within the target volume where the local file or directory is uploaded."
+      },
+      "retry_interval": {
+        "provenance": "reviewed",
+        "sourceHash": "277e7823aabd65c36d607b2f217adf6efec5319eeb4de0188aa261cbd16ef151",
+        "text": "Delay, in seconds, before each retry of a failed upload attempt."
+      },
+      "source": {
+        "provenance": "reviewed",
+        "sourceHash": "1ac6243a4d51fb12a9103590df6511023c2df21180f3cd837e67a0b4b77a4d9e",
+        "text": "Path to the local file or directory to upload."
+      },
+      "storage_endpoint_override": {
+        "provenance": "reviewed",
+        "sourceHash": "3eda4319cccda34d08287e1c2a497d4ab6aaa70952b9289d49ad9627f4738e74",
+        "text": "Optional storage endpoint that overrides the default endpoint for this upload."
+      },
+      "volume_name": {
+        "provenance": "reviewed",
+        "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+        "text": "Name of the target volume that receives the uploaded content."
+      }
+    }
+  }
+}
