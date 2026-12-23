@@ -1,0 +1,8 @@
+{
+  "locale": "ja-JP",
+  "identityDescriptions": true,
+  "summaries": {},
+  "descriptions": {
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.default_key_identifier": "バージョン指定なしの既存 Azure AES Key Vault キー URL。たとえば https://customer-kms.vault.azure.net/keys/cmek-key を指定します。encrypt、decrypt、get の権限が必要です。RSA および Managed HSM はサポートされていません。"
+  }
+}
