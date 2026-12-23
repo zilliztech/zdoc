@@ -39,7 +39,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## 湖检索型进入公测版（Public Preview）\{#public-preview}
+        ## 湖检索型\{#public-preview}
 
         在这次重要发布中，Zilliz Cloud 从“向量数据库产品”进化为“湖检索型平台”。
 
@@ -79,9 +79,9 @@ description: "(placeholder)"
 
         湖检索型可通过 Zilliz Cloud 控制台、REST API、PyMilvus 与 Zilliz CLI 访问。其引入了基于使用量的计费模型，覆盖计算、存储与存储请求，包括 Query CU、Indexing CU、Project Database Storage 与 Storage Requests。
 
-        ## Milvus 3.0 公测预览（Public Preview）\{#milvus-30-public-preview}
+        ## Milvus 3.0\{#milvus-30-public-preview}
 
-        随着湖检索型发布，Zilliz 同步推出 Milvus 3.0 公测预览。该版本中，Milvus 通过开放数据格式及与现有数据湖和大规模数据处理引擎的更广泛集成，将向量数据库能力扩展到 AI 数据基础设施栈。
+        随着湖检索型发布，Zilliz 同步推出 Milvus 3.0。该版本中，Milvus 通过开放数据格式及与现有数据湖和大规模数据处理引擎的更广泛集成，将向量数据库能力扩展到 AI 数据基础设施栈。
 
         <Admonition type="info" title="说明">
 
@@ -93,9 +93,7 @@ description: "(placeholder)"
 
         - **External Collection** —— 可直接引用对象存储中的数据（Parquet、Lance、Vortex、Iceberg），无需先拷贝到 Milvus。Milvus 仅管理 schema、索引与查询执行。通过增量 Refresh 可保持与源文件变更同步，同一数据集也可被多个实例同时服务。        详情请参见 [创建 External Collection](./create-external-collection)。
 
-        - **External Backfill** *（内测版）* —— 可在不停机的情况下为在线集合升级 embedding 模型。先通过 `AddCollectionField` 添加新向量字段，用 Snapshot 冻结一致性起点，离线运行 embedding 任务，再通过常规写入路径回填数据。新列完成索引后，应用即可切换。
-
-            *如需加入 External Backfill 内测，[请联系我们](https://zilliz.com.cn/contact-sales)。*
+        - **External Backfill** —— 可在不停机的情况下为在线集合升级 embedding 模型。先通过 `AddCollectionField` 添加新向量字段，用 Snapshot 冻结一致性起点，离线运行 embedding 任务，再通过常规写入路径回填数据。新列完成索引后，应用即可切换。
 
         **Schema 与数据建模**
 
@@ -131,13 +129,11 @@ description: "(placeholder)"
 
         **文本与 Spark 驱动的数据处理**
 
-        - **自定义词典与分词器** *（内测版）* —— 可通过 FileResource 机制注册自定义分词词典、同义词表、停用词表与拆词规则，并统一作用于 BM25、分析器与 Text Match，实现集中版本管理而非散落在应用代码中。
+        - **自定义词典与分词器** —— 可通过 FileResource 机制注册自定义分词词典、同义词表、停用词表与拆词规则，并统一作用于 BM25、分析器与 Text Match，实现集中版本管理而非散落在应用代码中。
 
-        - **Spark Semantic Dedup** *（内测版）* —— 支持大规模 Spark 数据处理中的语义去重。
+        - **Spark Semantic Dedup** —— 支持大规模 Spark 数据处理中的语义去重。
 
-        - **Spark Abnormal Detection** *（内测版）* —— 在基于 Spark 的数据处理中识别异常记录或模式。
-
-            *如需加入上述任一能力的私测，[请联系我们](https://zilliz.com.cn/contact-sales)。*
+        - **Spark Abnormal Detection** —— 在基于 Spark 的数据处理中识别异常记录或模式。
 
         ## External Volumes\{#external-volumes}
 

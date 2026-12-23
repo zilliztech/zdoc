@@ -14,8 +14,8 @@ transforms:
   - operation: replace
     target: {block: single-vector-search-toc}
     content: {file: cloud-toc.md}
-  # Two headings carry product/version suffixes; the Cloud page publishes the first
-  # without a suffix and the second with | PUBLIC.
+  # Two headings carry product/version suffixes; the Cloud page publishes both
+  # without leftover availability suffixes.
   - operation: replace
     target: {block: basic-vector-search-primary-key-heading}
     content: {file: cloud-primary-key-heading.md}
@@ -50,7 +50,7 @@ transforms:
   - operation: add
     target: {block: basic-vector-search-timezone, language: shell}
     content: {file: cloud-cli-timezone.md}
-  # Two Cloud-only sections (public preview) are appended after the last shared
+  # Two Cloud-only sections are appended after the last shared
   # section. Their text comes from the fixed dev snapshot with product statements
   # replaced by variables; same-boundary additions keep list order.
   - operation: add

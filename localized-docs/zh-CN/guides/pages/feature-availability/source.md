@@ -23,7 +23,7 @@ description: "最后更新时间：2025 年 10 月 13 日"
 
     - **定义**：公测版功能已接近稳定，进入 GA（正式可用）前一般不会发生重大变更。
 
-    - **功能使用**：通常在升级 Milvus 版本后默认可用。若当前集群版本较旧，可能需[提交工单](http://support.zilliz.com.cn)先进行升级。
+    - **功能使用**：通常在兼容最新 Milvus 版本的集群上默认可用。若当前集群版本较旧，可升级到兼容 Milvus v3.0.x 及以上版本的集群，或[提交工单](http://support.zilliz.com.cn)。
 
     - **使用建议**：不建议在生产环境中使用。
 
@@ -64,6 +64,10 @@ Zilliz Cloud 文档中，每个功能会以标签形式标注其当前支持阶�
 如需使用上述功能，请[提交工单](http://support.zilliz.com.cn)申请开通功能。
 
 </Admonition>
+
+### 公测版\{#public-preview}
+
+- [访问日志](./access-log-overview)
 
 ### 停用预告\{#deprecation-notice}
 

@@ -15,9 +15,9 @@ description: "(placeholder)"
 
     <div>
 
-        ## Milvus 2.6 开始公测\{#milvus-v26x-public-preview}
+        ## Milvus 2.6\{#milvus-v26x-public-preview}
 
-        随着本次发布，Milvus v2.6.x 集群现已在 Zilliz Cloud 上进入**公测**阶段，具备多项增强和优化功能，可提升稳定性、效率和灵活性。
+        随着本次发布，Milvus v2.6.x 集群现已在 Zilliz Cloud 上可用，具备多项增强和优化功能，可提升稳定性、效率和灵活性。
 
         - **支持不停机添加 Collection 字段** - 无须重建 Schema 和 Collection 即可即时在 Collection 中添加新字段。更多内容，可参考[向 Collection 添加字段](./add-fields-to-an-existing-collection)。
 
@@ -29,11 +29,11 @@ description: "(placeholder)"
 
         - **支持 INT8_VECTOR 数据类型** - 存储量化向量数据，提供更加轻量化的深度学习推理。更多内容，可参考[稠密向量](./use-dense-vector)。
 
-        - **MINHASH_LSH 索引类型** - 借助 MinHash 和局部敏感哈希 （LSH）技术，执行高效的大规模消重和相似性检查。该特性为**内测版**特性。如果您想试用该特性，可以联系我们。更多内容，可参考 [MINHASH_LSH](https://milvus.io/docs/zh/minhash-lsh.md)。
+        - **MINHASH_LSH 索引类型** - 借助 MinHash 和局部敏感哈希 （LSH）技术，执行高效的大规模消重和相似性检查。更多内容，可参考 [MINHASH_LSH](https://milvus.io/docs/zh/minhash-lsh.md)。
 
         - **部分 Upsert** - 无须重写整条记录即可刷新指定字段的值。更多内容，可参考[在合并模式下进行 Upsert](./upsert-entities)。
 
-        如需启用公测版特性，可以登录 Zilliz Cloud 控制台，在**集群详情**页面单击**试用测试特性**将您的集群升级到 Milvus v2.6.x。升级后，所有 Milvus v2.5.x 相关能力仍旧可用。
+        可以登录 Zilliz Cloud 控制台，在**集群详情**页面单击**试用测试特性**将您的集群升级到 Milvus v2.6.x。升级后，所有 Milvus v2.5.x 相关能力仍旧可用。
 
         ## 分层存储升级\{#tiered-storage-upgrade}
 

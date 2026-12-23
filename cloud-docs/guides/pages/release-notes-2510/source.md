@@ -15,9 +15,9 @@ description: "(placeholder)"
 
     <div>
 
-        ## Milvus v2.6.x Public Preview
+        ## Milvus v2.6.x\{#milvus-v26x-public-preview}
 
-        With this release, **Milvus v2.6.x clusters** are now available in **Public Preview** on Zilliz Cloud, featuring multiple enhancements and optimizations that improve stability, efficiency, and flexibility.
+        With this release, **Milvus v2.6.x clusters** are now available on Zilliz Cloud, featuring multiple enhancements and optimizations that improve stability, efficiency, and flexibility.
 
         - **Field addition without downtime** — Add new fields to collections on the fly, without schema workarounds. For details, refer to [Add Fields to an Existing Collection](./add-fields-to-an-existing-collection).
 
@@ -29,11 +29,11 @@ description: "(placeholder)"
 
         - **INT8 vector support** — Store quantized vectors for lightweight deep learning inference. For details, refer to [Dense Vector](./use-dense-vector).
 
-        - **MINHASH_LSH index** — Perform efficient large-scale deduplication and similarity checks powered by MinHash and Locality-Sensitive Hashing. This feature is available in **Private Preview**, and you [can contact us](https://support.zilliz.com/hc/en-us) if you are interested. For details, refer to [MINHASH_LSH](./minhash-lsh).
+        - **MINHASH_LSH index** — Perform efficient large-scale deduplication and similarity checks powered by MinHash and Locality-Sensitive Hashing. For details, refer to [MINHASH_LSH](./minhash-lsh).
 
         - **Partial upserts** — Update specific fields without rewriting entire records. For details, refer to [Upsert Entities](./upsert-entities#upsert-in-merge-mode).
 
-        To enable **Public Preview**, you can upgrade your cluster to Milvus v2.6.x on the **Cluster Overview** page in the Zilliz Cloud console by selecting **Try Preview Features**. After upgrading, Milvus v2.5.x features remain available.
+        You can upgrade your cluster to Milvus v2.6.x on the **Cluster Overview** page in the Zilliz Cloud console by selecting **Try Preview Features**. After upgrading, Milvus v2.5.x features remain available.
 
         ## Tiered Storage Upgrade
 
