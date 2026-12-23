@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-studio-key-concepts",
+  "master_sha": "2828fc1c20a040fe8641b54e540acbfd05aa9648",
+  "dev_commit": "57a2ccb59d9e08cad8dbe3df05afb34c25835dde",
+  "channel": "next",
+  "source_sha256": "a2f65a758d2706f307ea089954dee0ffe8b14ff3849f66c096338d82ec0a97d4",
+  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md",
+      "sha256": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",
+      "channels": {
+        "current_sha256": "8d2214c9925bacecdf4135a4889465665869bd37df602338777eab71d437d8e0",
+        "next_sha256": "8d2214c9925bacecdf4135a4889465665869bd37df602338777eab71d437d8e0"
+      }
+    }
+  ]
+}

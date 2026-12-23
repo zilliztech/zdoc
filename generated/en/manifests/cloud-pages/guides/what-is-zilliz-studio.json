@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "what-is-zilliz-studio",
+  "master_sha": "2828fc1c20a040fe8641b54e540acbfd05aa9648",
+  "dev_commit": "57a2ccb59d9e08cad8dbe3df05afb34c25835dde",
+  "channel": "next",
+  "source_sha256": "c878afff3e7d66e401f4bb2ec0a69df349886c24971a6c42da33956fe69e222d",
+  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/what-is-zilliz-studio.md",
+      "sha256": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934",
+      "channels": {
+        "current_sha256": "83bc575d8bab6e3005a72022510a5138067012f1b489ff51ce023963cf7e4ab2",
+        "next_sha256": "83bc575d8bab6e3005a72022510a5138067012f1b489ff51ce023963cf7e4ab2"
+      }
+    }
+  ]
+}

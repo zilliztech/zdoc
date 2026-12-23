@@ -1,33 +1,42 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "e43e8006d4b0c9c5e1391cd948e735a8b2174bd7",
-  "dev_baseline_sha": "673a53d41a2bdd2b88a48dd0a9751b207c58a21c",
+  "last_published_master_sha": "2828fc1c20a040fe8641b54e540acbfd05aa9648",
+  "dev_baseline_sha": "57a2ccb59d9e08cad8dbe3df05afb34c25835dde",
   "route": "mixed",
   "sites": {
     "en": {
       "affected": true,
       "published": true,
-      "rebuild_all": true,
-      "toc_changed": false,
+      "rebuild_all": false,
+      "toc_changed": true,
       "needs_upstream_milvus_repo": true,
       "shared_pages": [],
-      "cloud_pages": [],
-      "toc_tree_sha256": "31c787c76d9a56c9760a18dedb252fec11ee7c533c1e7872ee9fd0f97217bf59",
+      "cloud_pages": [
+        "quick-start-to-zilliz-studio",
+        "what-is-zilliz-studio",
+        "zilliz-studio-key-concepts"
+      ],
+      "toc_tree_sha256": "0720ed8babc1880e666d5d3c5dc935f1b0cb0263de26dd9e94169106c84e1c3a",
       "shared_skipped": false,
       "shared_outcomes": {
-        "success": 134
+        "reused": 134
       },
       "cloud_outcomes": {
-        "success": 295
+        "reused": 295,
+        "success": 3
       }
     },
     "zh-CN": {
-      "affected": false,
+      "affected": true,
       "published": false,
       "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": []
+      "localized_pages": [],
+      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
+      "localized_outcomes": {
+        "reused": 367
+      }
     }
   },
-  "updated_at": "2026-12-23T08:58:41.369Z"
+  "updated_at": "2026-12-23T13:57:52.446Z"
 }

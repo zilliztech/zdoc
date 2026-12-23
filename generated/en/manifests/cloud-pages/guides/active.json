@@ -3602,6 +3602,36 @@
       ]
     },
     {
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+      "page": "quick-start-to-zilliz-studio",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Quickstart: Explore Zilliz Studio": "quickstart-explore-zilliz-studio",
+        "quickstart-explore-zilliz-studio": "quickstart-explore-zilliz-studio",
+        "Open the example notebook": "open-the-example-notebook",
+        "open-the-example-notebook": "open-the-example-notebook",
+        "Load and explore the photos": "load-and-explore-the-photos",
+        "load-and-explore-the-photos": "load-and-explore-the-photos",
+        "Remove near-duplicates": "remove-near-duplicates",
+        "remove-near-duplicates": "remove-near-duplicates",
+        "Search with a photo": "search-with-a-photo",
+        "search-with-a-photo": "search-with-a-photo",
+        "Save your work": "save-your-work",
+        "save-your-work": "save-your-work",
+        "What's next?": "whats-next",
+        "whats-next": "whats-next"
+      },
+      "last_seen_record_id": "toc58f26ed213b51b5c5bcf7a80",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-zilliz-studio.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/get-started/register-with-zilliz-cloud",
       "page": "register-with-zilliz-cloud",
       "feishu_doc_token": "B3JxwyvmHiI8CZkUFp4cvRp9nrh",
@@ -4947,6 +4977,80 @@
         {
           "manual": "guides-byoc",
           "path": "tutorials/get-started/select-zilliz-cloud-service-plans"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/what-is-zilliz-studio",
+      "page": "what-is-zilliz-studio",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "What Is Zilliz Studio?": "what-is-zilliz-studio",
+        "what-is-zilliz-studio": "what-is-zilliz-studio",
+        "What you can do with Zilliz Studio": "what-you-can-do-with-zilliz-studio",
+        "what-you-can-do-with-zilliz-studio": "what-you-can-do-with-zilliz-studio",
+        "When to use Zilliz Studio": "when-to-use-zilliz-studio",
+        "when-to-use-zilliz-studio": "when-to-use-zilliz-studio",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Check service availability": "check-service-availability",
+        "check-service-availability": "check-service-availability",
+        "How the main pieces fit together": "how-the-main-pieces-fit-together",
+        "how-the-main-pieces-fit-together": "how-the-main-pieces-fit-together",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "toc2e7b3e68f229255528e5bee0",
+      "record": "generated/en/manifests/cloud-pages/guides/what-is-zilliz-studio.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/what-is-zilliz-studio"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
+      "page": "zilliz-studio-key-concepts",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Key Concepts": "key-concepts",
+        "key-concepts": "key-concepts",
+        "How the pieces connect": "how-the-pieces-connect",
+        "how-the-pieces-connect": "how-the-pieces-connect",
+        "Concepts": "concepts",
+        "concepts": "concepts",
+        "Notebook draft": "notebook-draft",
+        "notebook-draft": "notebook-draft",
+        "Version": "version",
+        "version": "version",
+        "Pipeline": "pipeline",
+        "pipeline": "pipeline",
+        "Schedule": "schedule",
+        "schedule": "schedule",
+        "Run": "run",
+        "run": "run",
+        "What changes what": "what-changes-what",
+        "what-changes-what": "what-changes-what",
+        "Interactive execution versus automated runs": "interactive-execution-versus-automated-runs",
+        "interactive-execution-versus-automated-runs": "interactive-execution-versus-automated-runs",
+        "Interactive notebook execution": "interactive-notebook-execution",
+        "interactive-notebook-execution": "interactive-notebook-execution",
+        "Automated Pipeline runs": "automated-pipeline-runs",
+        "automated-pipeline-runs": "automated-pipeline-runs",
+        "How a Pipeline Run starts": "how-a-pipeline-run-starts",
+        "how-a-pipeline-run-starts": "how-a-pipeline-run-starts",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "tocaf5eab1fcbfabfe7725eb24a",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-key-concepts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/zilliz-studio-key-concepts"
         }
       ]
     },

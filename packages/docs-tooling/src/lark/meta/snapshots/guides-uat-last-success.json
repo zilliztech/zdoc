@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-23T08:48:16.755Z",
+  "generated_at": "2026-12-23T13:51:48.500Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -7366,6 +7366,52 @@
       ]
     },
     {
+      "record_id": "toc2e7b3e68f229255528e5bee0",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "title": "What Is Zilliz Studio?",
+      "labels": "What Is Zilliz Studio?",
+      "slug": "what-is-zilliz-studio",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/what-is-zilliz-studio",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/what-is-zilliz-studio",
+      "cloud_page": {
+        "group": "guides",
+        "page": "what-is-zilliz-studio",
+        "page_url": "tutorials/get-started/what-is-zilliz-studio",
+        "record": "generated/en/manifests/cloud-pages/guides/what-is-zilliz-studio.json",
+        "inputs_sha256": "11189f5480a56bb7dd543197cda3ea4dabeb2c75862a40d1929c0aa6c21029a9",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/what-is-zilliz-studio"
+          }
+        ],
+        "last_seen_record_id": "toc2e7b3e68f229255528e5bee0"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [],
+      "order": 1,
+      "publish_targets": [
+        "zilliz.saas"
+      ],
+      "publish_status": "Published",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/guides/tutorials/get-started/what-is-zilliz-studio.md"
+      ],
+      "targets": [
+        "zilliz.saas"
+      ]
+    },
+    {
       "record_id": "toc2e889aef560858c9edc1ee01",
       "table_id": "toctblb6524bed8b6d3d994e",
       "table_name": "Development",
@@ -9983,6 +10029,52 @@
       "outgoing_tokens": [],
       "output_paths": [
         "content/en/guides/tutorials/get-started/release-notes/release-notes-280.md"
+      ],
+      "targets": [
+        "zilliz.saas"
+      ]
+    },
+    {
+      "record_id": "toc58f26ed213b51b5c5bcf7a80",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "title": "Quickstart: Explore Zilliz Studio",
+      "labels": "Quickstart",
+      "slug": "quick-start-to-zilliz-studio",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/quick-start-to-zilliz-studio",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+      "cloud_page": {
+        "group": "guides",
+        "page": "quick-start-to-zilliz-studio",
+        "page_url": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+        "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-zilliz-studio.json",
+        "inputs_sha256": "d79b49d18732ebf12c0dcd0bab9095a72d28ab2a991a0e305e0503f57c19aed9",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio"
+          }
+        ],
+        "last_seen_record_id": "toc58f26ed213b51b5c5bcf7a80"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [],
+      "order": 2,
+      "publish_targets": [
+        "zilliz.saas"
+      ],
+      "publish_status": "Published",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md"
       ],
       "targets": [
         "zilliz.saas"
@@ -14893,6 +14985,52 @@
       ]
     },
     {
+      "record_id": "tocaf5eab1fcbfabfe7725eb24a",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "title": "Key Concepts",
+      "labels": "Key Concepts",
+      "slug": "zilliz-studio-key-concepts",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/zilliz-studio-key-concepts",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
+      "cloud_page": {
+        "group": "guides",
+        "page": "zilliz-studio-key-concepts",
+        "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
+        "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-key-concepts.json",
+        "inputs_sha256": "733285069f0039f12cc29837f405c02e613d05e2ca737b3fa5d1d739ecc3832e",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/zilliz-studio-key-concepts"
+          }
+        ],
+        "last_seen_record_id": "tocaf5eab1fcbfabfe7725eb24a"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [],
+      "order": 3,
+      "publish_targets": [
+        "zilliz.saas"
+      ],
+      "publish_status": "Published",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md"
+      ],
+      "targets": [
+        "zilliz.saas"
+      ]
+    },
+    {
       "record_id": "tocb00ede2e19b686f506e82dab",
       "table_id": "toctbl779fffec6e9b107942",
       "table_name": "Get Started",
@@ -19415,6 +19553,120 @@
           }
         ],
         "last_seen_record_id": "toc73d0e0248a83d6a35de27c08"
+      }
+    },
+    {
+      "record_id": "toc2e7b3e68f229255528e5bee0",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "parent_record_ids": [],
+      "order": 1,
+      "title": "What Is Zilliz Studio?",
+      "labels": "What Is Zilliz Studio?",
+      "slug": "what-is-zilliz-studio",
+      "targets": [
+        "zilliz.saas"
+      ],
+      "progress": "Published",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/what-is-zilliz-studio",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/what-is-zilliz-studio",
+      "cloud_page": {
+        "group": "guides",
+        "page": "what-is-zilliz-studio",
+        "page_url": "tutorials/get-started/what-is-zilliz-studio",
+        "record": "generated/en/manifests/cloud-pages/guides/what-is-zilliz-studio.json",
+        "inputs_sha256": "11189f5480a56bb7dd543197cda3ea4dabeb2c75862a40d1929c0aa6c21029a9",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/what-is-zilliz-studio"
+          }
+        ],
+        "last_seen_record_id": "toc2e7b3e68f229255528e5bee0"
+      }
+    },
+    {
+      "record_id": "toc58f26ed213b51b5c5bcf7a80",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "parent_record_ids": [],
+      "order": 2,
+      "title": "Quickstart: Explore Zilliz Studio",
+      "labels": "Quickstart",
+      "slug": "quick-start-to-zilliz-studio",
+      "targets": [
+        "zilliz.saas"
+      ],
+      "progress": "Published",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/quick-start-to-zilliz-studio",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+      "cloud_page": {
+        "group": "guides",
+        "page": "quick-start-to-zilliz-studio",
+        "page_url": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+        "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-zilliz-studio.json",
+        "inputs_sha256": "d79b49d18732ebf12c0dcd0bab9095a72d28ab2a991a0e305e0503f57c19aed9",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio"
+          }
+        ],
+        "last_seen_record_id": "toc58f26ed213b51b5c5bcf7a80"
+      }
+    },
+    {
+      "record_id": "tocaf5eab1fcbfabfe7725eb24a",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "parent_record_ids": [],
+      "order": 3,
+      "title": "Key Concepts",
+      "labels": "Key Concepts",
+      "slug": "zilliz-studio-key-concepts",
+      "targets": [
+        "zilliz.saas"
+      ],
+      "progress": "Published",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/zilliz-studio-key-concepts",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
+      "cloud_page": {
+        "group": "guides",
+        "page": "zilliz-studio-key-concepts",
+        "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
+        "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-key-concepts.json",
+        "inputs_sha256": "733285069f0039f12cc29837f405c02e613d05e2ca737b3fa5d1d739ecc3832e",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/zilliz-studio-key-concepts"
+          }
+        ],
+        "last_seen_record_id": "tocaf5eab1fcbfabfe7725eb24a"
       }
     },
     {
@@ -35167,6 +35419,7 @@
   ],
   "table_digests": {
     "toctbl0993d612e1366e1e04": "93f5bf52f454547845f8ffe8329f1b33eaffc98fdeb828ee07e7ba42200346bf",
+    "toctbl1d3ac1a7c6cb72c1b8": "e2158c6ebe849f3b12336d4949dbe213f537c9ddbc18003bb0ed16449f742371",
     "toctbl1eac4d6d04da4f5d8e": "d87ebf9f78b32971cf36a89ec24fd4bee112d7e532de30ab922e5212257f2817",
     "toctbl284754cffc5f044634": "3ceb075690078c178888c401a35076b9e126395c0d08f7a5a256f56f3c6f1082",
     "toctbl50f53683be512111f9": "f37e222d88e5c4900bd23378ec51a7f9cba4b2762a8bdaf1a8305aaeb751f9a4",
@@ -35178,5 +35431,5 @@
     "toctbld24284967097ff5d48": "bc82f0cd88639491449c6dec6bbb30ec33869a24aba492b44d178aacc7aeb335"
   },
   "control_plane_source": "git-toc",
-  "toc_tree_sha256": "31c787c76d9a56c9760a18dedb252fec11ee7c533c1e7872ee9fd0f97217bf59"
+  "toc_tree_sha256": "0720ed8babc1880e666d5d3c5dc935f1b0cb0263de26dd9e94169106c84e1c3a"
 }

@@ -1452,6 +1452,40 @@ module.exports = [
   },
   {
     "type": "category",
+    "label": "Data Processing",
+    "key": "category:tutorials/data-processing",
+    "items": [
+      {
+        "type": "doc",
+        "id": "tutorials/get-started/what-is-zilliz-studio",
+        "label": "What Is Zilliz Studio?",
+        "key": "doc:tutorials/get-started/what-is-zilliz-studio",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+        "label": "Quickstart",
+        "key": "doc:tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+        "customProps": {
+          "channel": "next"
+        }
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/get-started/zilliz-studio-key-concepts",
+        "label": "Key Concepts",
+        "key": "doc:tutorials/get-started/zilliz-studio-key-concepts",
+        "customProps": {
+          "channel": "next"
+        }
+      }
+    ]
+  },
+  {
+    "type": "category",
     "label": "Management",
     "key": "category:tutorials/management",
     "items": [

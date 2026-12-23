@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "e43e8006d4b0c9c5e1391cd948e735a8b2174bd7",
-  "dev_baseline_commit": "673a53d41a2bdd2b88a48dd0a9751b207c58a21c",
+  "master_commit": "2828fc1c20a040fe8641b54e540acbfd05aa9648",
+  "dev_baseline_commit": "57a2ccb59d9e08cad8dbe3df05afb34c25835dde",
   "cache_eligible": true,
   "pages": [
     {
@@ -1598,6 +1598,20 @@
       "inputs_sha256": "d3bc057145a1d4aead72c95d33cf52e520526479ca2261855a2a9572a6db2630"
     },
     {
+      "page_url": "tutorials/get-started/quickstarts/quick-start-to-zilliz-studio",
+      "page": "quick-start-to-zilliz-studio",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/quick-start-to-zilliz-studio.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md",
+          "sha256": "4d3d28df8f0440feb7ead720f75d0b07980fcb3aebeeaa6f5037fc57c4739cf4"
+        }
+      ],
+      "inputs_sha256": "d79b49d18732ebf12c0dcd0bab9095a72d28ab2a991a0e305e0503f57c19aed9"
+    },
+    {
       "page_url": "tutorials/get-started/register-with-zilliz-cloud",
       "page": "register-with-zilliz-cloud",
       "status": "published",
@@ -2222,6 +2236,34 @@
         }
       ],
       "inputs_sha256": "4fb939c5e05d6c321db1104870d805367f7e3fb1d53a223fd86d900c0651b053"
+    },
+    {
+      "page_url": "tutorials/get-started/what-is-zilliz-studio",
+      "page": "what-is-zilliz-studio",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/what-is-zilliz-studio.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/what-is-zilliz-studio.md",
+          "sha256": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934"
+        }
+      ],
+      "inputs_sha256": "11189f5480a56bb7dd543197cda3ea4dabeb2c75862a40d1929c0aa6c21029a9"
+    },
+    {
+      "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
+      "page": "zilliz-studio-key-concepts",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-key-concepts.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md",
+          "sha256": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8"
+        }
+      ],
+      "inputs_sha256": "733285069f0039f12cc29837f405c02e613d05e2ca737b3fa5d1d739ecc3832e"
     },
     {
       "page_url": "tutorials/management/access-control/access-control-overview",
