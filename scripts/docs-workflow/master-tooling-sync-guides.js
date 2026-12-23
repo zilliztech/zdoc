@@ -51,7 +51,7 @@ function syncedBaseline(env, run, git) {
   return current
 }
 
-function validation(site, env) {
+function validation(site, env = process.env) {
   const dir = 'tmp/guides-validation'
   const log = `${dir}/${site}.log`
   // Docusaurus reads path history during the build. Rename detection in the

@@ -7,7 +7,7 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 const yaml = require('js-yaml')
-const {identity, main, prepareMilvusRepo, receipt} = require('./master-tooling-sync-guides')
+const {identity, main, prepareMilvusRepo, receipt, validation} = require('./master-tooling-sync-guides')
 
 const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
 const configuration = yaml.load(fs.readFileSync(path.resolve(__dirname, '../..', workflow), 'utf8'))
@@ -377,6 +377,12 @@ test('exact merge produces the versioned receipt only for a confirmed publicatio
     en_commit_sha: en, zh_commit_sha: zh, result_sha: zh,
   })
   assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, 'utf8'), 'published=true\n')
+})
+
+test('Feature replay can request site validation with the ambient environment', () => {
+  for (const site of ['en', 'zh-CN']) {
+    assert.deepEqual(validation(site), validation(site, process.env))
+  }
 })
 
 test('only the site build reads path history without rename detection and preserves caller Git settings', async t => {
