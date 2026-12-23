@@ -1,6 +1,7 @@
 # Docs workflow code-to-test matrix
 
-The `guides-feature-comparison` entry covers the six release CLI modules,
+The `guides-feature-comparison` entry covers the release CLI modules,
+including the English hotfix and migration audit,
 the Guides planner, the read-only comparison harness and its workflow.
 Run `pnpm test:replay:feature-guides`,
 `pnpm exec vitest run packages/docs-tooling/src/runtime-contract.test.ts`
@@ -11,6 +12,14 @@ Use the opt-in [two-site replay](../../runbook/release-channel-gating.md#compare
 for real-runner evidence. Each lane checks the runtime boundary before it
 compiles a seed and two stage transitions,
 so this workload is separate from the daily and per-PR suites.
+
+The `guides-feature-uat` entry covers the English-only operator tools in
+`scripts/docs-workflow/feature-uat/`, their replay and the Feature release inputs.
+Run `pnpm test:replay:feature-uat`, the selected Feature tests, comparison replay,
+harness contract, matrix, policy and diff checks. The PR replay tests exclusive
+claims and the browser observation contract without network access or a browser.
+For a rendered site, use the [operator procedure](../../runbook/feature-release.md#collect-page-observations).
+No replay triggers Jenkins or treats page text as proof of a deployment.
 
 The `grouped-vitest-harness` entry covers `package.json` and the whole
 `scripts/testing/**` tree. Its focused command is `pnpm test:vitest-groups`; both complete
