@@ -147,25 +147,48 @@ function dispatchInputsArgs(inputs) {
     return args
 }
 
+// Statuses a dispatched-but-not-yet-running run can report while it waits in
+// the run list. `pending` is what GitHub currently reports for a run blocked
+// on its concurrency group (the dispatched Fetch joins `docs-production-dev`
+// behind the master-to-dev sync), and `requested` is the pre-queue state.
+const ALIVE_RUN_STATUSES = Object.freeze(['requested', 'pending', 'queued', 'in_progress'])
+
+/** Blocking sleep for the real (non-injected) production poll loop: parks
+ * the main thread for `ms` without a busy-wait. Node allows `Atomics.wait`
+ * on the main thread, unlike browsers. */
+function blockingSleep(ms) {
+    if (!(ms > 0)) return
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+}
+
 /** Dispatch a workflow and resolve the created run id from the run list
- * (workflow + event + created-after window). */
-function dispatchWorkflow({workflow, inputs, repository, branch = 'master', afterIso, env, runner, cwd}) {
+ * (workflow + event + created-after window). The just-dispatched run may not
+ * appear in the list immediately and may sit `pending` behind its
+ * concurrency queue, so resolution polls — bounded by the resolve window —
+ * instead of trusting a single listing. */
+function dispatchWorkflow({workflow, inputs, repository, branch = 'master', afterIso, env, runner, cwd, resolveTimeoutSeconds = 300, pollIntervalSeconds = 60, sleep, now = () => new Date()}) {
     runGh(['workflow', 'run', workflow, '--repo', repository, '--ref', branch, ...dispatchInputsArgs(inputs)], {env, runner, cwd})
-    const listing = runGh([
-        'run', 'list', '--repo', repository, '--workflow', workflow, '--event', 'workflow_dispatch',
-        '--created', `>=${afterIso}`, '--limit', '5', '--json', 'databaseId,createdAt,status',
-    ], {env, runner, cwd})
-    let runs = []
-    try {
-        runs = JSON.parse(listing.stdout)
-    } catch (error) {
-        fail('HANDOFF_RUN_ID_UNRESOLVED', `could not parse the ${workflow} run list: ${error.message}`)
+    const deadline = now().getTime() + resolveTimeoutSeconds * 1000
+    for (;;) {
+        const listing = runGh([
+            'run', 'list', '--repo', repository, '--workflow', workflow, '--event', 'workflow_dispatch',
+            '--created', `>=${afterIso}`, '--limit', '5', '--json', 'databaseId,createdAt,status',
+        ], {env, runner, cwd})
+        let runs = []
+        try {
+            runs = JSON.parse(listing.stdout)
+        } catch (error) {
+            fail('HANDOFF_RUN_ID_UNRESOLVED', `could not parse the ${workflow} run list: ${error.message}`)
+        }
+        const run = runs.find(entry => ALIVE_RUN_STATUSES.includes(entry.status))
+        if (run) {
+            return {runId: run.databaseId, url: `https://github.com/${repository}/actions/runs/${run.databaseId}`}
+        }
+        if (now().getTime() >= deadline) {
+            fail('HANDOFF_RUN_ID_UNRESOLVED', `no alive ${workflow} run (${ALIVE_RUN_STATUSES.join('/')}) found within ${resolveTimeoutSeconds}s after ${afterIso}`)
+        }
+        sleep(pollIntervalSeconds * 1000)
     }
-    const run = runs.find(entry => entry.status === 'queued' || entry.status === 'in_progress')
-    if (!run) {
-        fail('HANDOFF_RUN_ID_UNRESOLVED', `no queued/in-progress ${workflow} run found after ${afterIso}`)
-    }
-    return {runId: run.databaseId, url: `https://github.com/${repository}/actions/runs/${run.databaseId}`}
 }
 
 /** Wait for a run to reach a terminal state. Returns 'success',
@@ -186,12 +209,7 @@ function watchRun({runId, repository, env, runner, cwd, timeoutSeconds = 3600, i
         if (view.status === 'completed') {
             return view.conclusion === 'success' ? 'success' : 'failure'
         }
-        if (sleep) sleep(intervalSeconds * 1000)
-        else {
-            // A real `gh run watch` would block; the poll loop without a sleep
-            // hook only runs in tests, so guard against a hot loop.
-            fail('HANDOFF_SLEEP_REQUIRED', 'watchRun requires a sleep hook outside tests')
-        }
+        sleep(intervalSeconds * 1000)
     }
     return 'failure-timeout'
 }
@@ -208,12 +226,16 @@ function runSharedDocsTranslationHandoff({
     env = process.env,
     runner = null,
     cwd = process.cwd(),
-    fetchTimeoutSeconds = 3600,
+    fetchTimeoutSeconds = 10800,
     pollIntervalSeconds = 60,
+    resolveTimeoutSeconds = 300,
     sleep = null,
     now = () => new Date(),
 } = {}) {
     if (!nonEmptyString(repository)) fail('HANDOFF_REPOSITORY_REQUIRED', 'repository is required')
+    // Tests inject a sleep hook; production falls back to a blocking sleep so
+    // the resolve/watch loops actually wait between polls.
+    const loopSleep = sleep ?? blockingSleep
     const plan = buildHandoffPlan({groups, budget, guidesMaxFiles})
     const report = {
         ...plan,
@@ -233,6 +255,10 @@ function runSharedDocsTranslationHandoff({
         env,
         runner,
         cwd,
+        resolveTimeoutSeconds,
+        pollIntervalSeconds,
+        sleep: loopSleep,
+        now,
     })
     report.fetchRun = dispatched
     report.state = 'fetch-dispatched'
@@ -244,7 +270,7 @@ function runSharedDocsTranslationHandoff({
         cwd,
         timeoutSeconds: fetchTimeoutSeconds,
         intervalSeconds: pollIntervalSeconds,
-        sleep,
+        sleep: loopSleep,
     })
     report.fetchWatch = {conclusion: watched}
     if (watched !== 'success') {
@@ -263,6 +289,10 @@ function runSharedDocsTranslationHandoff({
         env,
         runner,
         cwd,
+        resolveTimeoutSeconds,
+        pollIntervalSeconds,
+        sleep: loopSleep,
+        now,
     })
     report.dispatcherRun = dispatcherDispatched
     report.translationHandoff = 'dispatched'
@@ -319,8 +349,9 @@ async function main() {
             repository,
             budget: readFlag('budget') ?? '300',
             guidesMaxFiles: readFlag('guides-max-files') ?? '150',
-            fetchTimeoutSeconds: Number(readFlag('fetch-timeout-seconds') ?? '3600'),
+            fetchTimeoutSeconds: Number(readFlag('fetch-timeout-seconds') ?? '10800'),
             pollIntervalSeconds: Number(readFlag('poll-interval-seconds') ?? '60'),
+            resolveTimeoutSeconds: Number(readFlag('resolve-timeout-seconds') ?? '300'),
         })
     const output = readFlag('out')
     const serialized = `${JSON.stringify(report, null, 2)}\n`

@@ -432,6 +432,17 @@
             ]
           }
         },
+        "publication_locales": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "zh-CN",
+              "ja-JP"
+            ]
+          }
+        },
         "primary": {
           "enum": [
             "zh-CN",
@@ -1082,5 +1093,35 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "id": {
+            "enum": [
+              "rest",
+              "cli",
+              "terraform",
+              "cloud-sdk"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "translation": {
+            "required": [
+              "pipeline",
+              "locales",
+              "publication_locales"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

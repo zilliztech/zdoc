@@ -18,6 +18,7 @@
     "check:lark-config": "node scripts/generate-lark-docs-config.js --check",
     "check:reference-presentation": "node scripts/generate-reference-presentation.js --check",
     "check:reconciliation-policy": "node scripts/generate-reconciliation-policy.js --check",
+    "check:sync-policy": "node scripts/docs-workflow/sync-policy.js --check",
     "typecheck": "tsc",
     "check:static-env": "node scripts/check-static-env-placeholder.js",
     "test:frontend": "node scripts/testing/run-vitest-groups.mjs --scope all --continue-on-failure",

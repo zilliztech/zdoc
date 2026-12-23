@@ -44,6 +44,11 @@ translation:
   # import code blocks and schema identifiers stay locale-invariant (H13/H16).
   locales:
     - zh-CN
+  # The sync candidate regenerates these locales' derived paths (see README
+  # "Locale activation lockstep"); keep in lockstep with
+  # deploy/contracts/master-tooling-sync.json candidateDerivedPaths.
+  publication_locales:
+    - zh-CN
   primary: zh-CN
   pipeline: shared-translation
   surface: overlay-json

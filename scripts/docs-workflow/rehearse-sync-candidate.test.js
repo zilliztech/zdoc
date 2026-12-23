@@ -10,6 +10,12 @@ const {execFileSync} = require('node:child_process');
 const {loadContract} = require('./master-tooling-sync');
 const {parseArgs, rehearseSyncCandidate} = require('./rehearse-sync-candidate');
 
+const LIVE_DECLARATIONS = Object.freeze({
+  rest: ['zh-CN', 'ja-JP'],
+  cli: ['zh-CN', 'ja-JP'],
+  terraform: ['zh-CN'],
+  'cloud-sdk': ['zh-CN'],
+});
 const repositoryRoot = path.resolve(__dirname, '../..');
 const contract = loadContract({cwd: repositoryRoot});
 
@@ -90,6 +96,7 @@ test('composes the exact dev-plus-tooling candidate, pins authoritative paths, a
   const fake = fakeRunner(root);
 
   const result = rehearseSyncCandidate({
+    publicationLocales: LIVE_DECLARATIONS,
     cwd: root,
     devSha: dev,
     toolingSha: tooling,
@@ -141,6 +148,7 @@ test('the regenerated candidate keeps the working tree clean and the candidate S
   };
 
   const result = rehearseSyncCandidate({
+    publicationLocales: LIVE_DECLARATIONS,
     cwd: root,
     devSha: dev,
     toolingSha: tooling,
@@ -160,6 +168,7 @@ test('fails closed on a merge conflict between dev and the rehearsed tooling', (
   const {root, dev, tooling} = fixture({divergeSharedFile: true});
 
   assert.throws(() => rehearseSyncCandidate({
+    publicationLocales: LIVE_DECLARATIONS,
     cwd: root,
     devSha: dev,
     toolingSha: tooling,
@@ -174,6 +183,7 @@ test('propagates a regeneration failure from the injected runner', () => {
   const {root, dev, tooling} = fixture();
 
   assert.throws(() => rehearseSyncCandidate({
+    publicationLocales: LIVE_DECLARATIONS,
     cwd: root,
     devSha: dev,
     toolingSha: tooling,
@@ -189,6 +199,7 @@ test('propagates a regeneration failure from the injected runner', () => {
 test('rejects non-SHA arguments', () => {
   const {root, dev} = fixture();
   assert.throws(() => rehearseSyncCandidate({
+    publicationLocales: LIVE_DECLARATIONS,
     cwd: root,
     devSha: dev,
     toolingSha: 'master',
@@ -221,6 +232,7 @@ test('treats a tooling SHA already contained in the dev tip as an up-to-date no-
 
   const fake = fakeRunner(root);
   const result = rehearseSyncCandidate({
+    publicationLocales: LIVE_DECLARATIONS,
     cwd: root,
     devSha: devTip,
     toolingSha: tooling,
