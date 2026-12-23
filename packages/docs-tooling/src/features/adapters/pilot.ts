@@ -18,12 +18,12 @@ export type Stage = Feature['stage']
 export const pinned = /^(?!0{40}$)[0-9a-f]{40}$/
 
 // Never run candidate code, check out its files or download missing objects.
-export function readGit(root: string, args: string[]) {
+export function readGit(root: string, args: string[], input?: string) {
   const clean = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
   try {
     return execFileSync('git', ['--no-replace-objects', '-C', root, ...args], {
       env: { ...clean, GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0', GIT_TERMINAL_PROMPT: '0' },
-      stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000, maxBuffer: 16 * 1024 * 1024,
+      input, stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'], timeout: 30_000, maxBuffer: 16 * 1024 * 1024,
     })
   } catch (error) {
     if (args[0] === 'grep' && (error as { status?: number }).status === 1) return Buffer.alloc(0)
@@ -50,14 +50,19 @@ export class OutsidePilot extends Error {}
 
 export const decode = (bytes: Uint8Array) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
 
-function checkNavigation(root: string, sha: string, id: string) {
-  function visit(value: unknown, seen: Set<object>) {
+export function visitNavigation(document: unknown, check: (node: Record<string, unknown>) => void) {
+  const seen = new Set<object>()
+  function visit(value: unknown) {
     if (!value || typeof value !== 'object' || seen.has(value)) return
     seen.add(value)
     const node = value as Record<string, unknown>
-    if (node.feature === id || node.retired_by === id) throw new OutsidePilot('Navigation changes require manual review')
-    for (const child of Object.values(node)) visit(child, seen)
+    check(node)
+    for (const child of Object.values(node)) visit(child)
   }
+  visit(document)
+}
+
+function checkNavigation(root: string, sha: string, id: string) {
   const files = readGit(root, ['ls-tree', '-rz', sha, '--', 'toc/en/guides', 'toc/zh-CN/guides'])
   for (const row of decode(files).split('\0').filter(Boolean)) {
     const [metadata, file] = row.split('\t')
@@ -65,7 +70,9 @@ function checkNavigation(root: string, sha: string, id: string) {
     if (!file.endsWith('.yaml')) continue
     const input = parseYaml(decode(readGit(root, ['cat-file', 'blob', sha + ':' + file])), 'TOC_SCHEMA_INVALID', { file })
     if ('errors' in input) throw new Error('Invalid navigation YAML')
-    visit(input.document.value, new Set())
+    visitNavigation(input.document.value, node => {
+      if (node.feature === id || node.retired_by === id) throw new OutsidePilot('Navigation changes require manual review')
+    })
   }
 }
 

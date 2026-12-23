@@ -169,11 +169,12 @@ test('reference preflight rejects shallow or incomplete dev inputs before genera
   assert.throws(check, /HEAD/)
 })
 
-test('tracked production sources keep the six Feature tools and manual adapters outside Guides', () => {
+test('tracked production sources keep the Feature CLI modules and manual adapters outside Guides', () => {
   const files = execFileSync('git', ['ls-files', '-z', '--', 'packages', 'scripts', 'apps'], {
     cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
   }).split('\0')
-  assert.deepEqual(FEATURE_RELEASE_TOOL_PATHS, ['release.ts', 'adapters/github.ts', 'adapters/pilot.ts',
+  assert.deepEqual(FEATURE_RELEASE_TOOL_PATHS, ['release.ts', 'hotfix.ts', 'adapters/audit.ts',
+    'adapters/github.ts', 'adapters/pilot.ts',
     'adapters/release.ts', 'adapters/review.ts', 'adapters/uat.ts'].map(file => 'packages/docs-tooling/src/features/' + file))
   for (const file of tools) {
     assert.ok(files.includes(file), file)
