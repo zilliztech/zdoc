@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate file and directory items across pages in a volume (optionally expanding directories recursively). | Cloud"
+description: "Page through file and directory items in a volume, optionally recursing into subdirectories. | Cloud"
 sidebar_position: 485
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_files()
 
-Iterate file and directory items across pages in a volume (optionally expanding directories recursively).
+Page through file and directory items in a volume, optionally recursing into subdirectories.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,13 +39,13 @@ iter_files(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume whose files are listed.
 - **prefix** (*str | None*) -
 
-    Relative file path or directory prefix.
+    Relative file path or directory prefix used to narrow the listing.
 - **recursive** (*bool*) -
 
-    Recurse into subdirectories.
+    Whether to recurse into subdirectories.
 
 **TRANSPORT PARAMETERS:**
 

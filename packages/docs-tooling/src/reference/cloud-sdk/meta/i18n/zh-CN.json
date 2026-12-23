@@ -475,7 +475,7 @@
     "/cloud-sdk/services/spark/jobs/submit_jar": "从 ``volume://<volume>/<path>.jar`` URI 或产物映射提交 Spark JAR 批处理作业。",
     "/cloud-sdk/services/spark/jobs/submit_kmeans": "提交托管 Spark K-Means 聚类作业。",
     "/cloud-sdk/services/spark/jobs/submit_pyspark": "从 ``volume://<volume>/<path>.py`` URI 或产物映射提交 PySpark 批处理作业。",
-    "/cloud-sdk/services/volumes": "统一 Volume 客户端，合并 Z02 控制面操作和 Z06 数据面读取/上传。",
+    "/cloud-sdk/services/volumes": "统一 Volume 客户端，提供覆盖控制面与数据面的 Volume 操作，包括读取和上传。",
     "/cloud-sdk/services/volumes/apply_upload_credentials": "通过 POST /v2/volumes/apply 请求临时对象存储上传凭证。",
     "/cloud-sdk/services/volumes/apply_volume": "申请 Volume 上传凭证（POST /v2/volumes/apply）。",
     "/cloud-sdk/services/volumes/arrow_fs": "返回由此 Volume 支持的 PyArrow FileSystem（用于 Ray Data、PyArrow 和 Parquet）。",

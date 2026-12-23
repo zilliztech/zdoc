@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download and return the full bytes of a volume object. | Cloud"
+description: "Download a volume object and return its complete contents as bytes. | Cloud"
 sidebar_position: 493
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # read_bytes()
 
-Download and return the full bytes of a volume object.
+Download a volume object and return its complete contents as bytes.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,13 +36,13 @@ read_bytes(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume that contains the object to download.
 - **relative_path** (*str | None*) -
 
-    Object path relative to the volume root.
+    Path to the object inside the volume, relative to the volume root.
 - **expire_seconds** (*int | None*) -
 
-    Presigned URL lifetime in seconds (1 to 43200).
+    Lifetime of the presigned URL in seconds, ranging from 1 to 43200.
 
 **TRANSPORT PARAMETERS:**
 

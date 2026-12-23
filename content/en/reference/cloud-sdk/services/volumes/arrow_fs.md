@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return a PyArrow FileSystem backed by this Volume (for Ray Data, PyArrow, and Parquet). | Cloud"
+description: "Return a PyArrow FileSystem backed by the volume, suitable for Ray Data, PyArrow, and Parquet. | Cloud"
 sidebar_position: 477
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # arrow_fs()
 
-Return a PyArrow FileSystem backed by this Volume (for Ray Data, PyArrow, and Parquet).
+Return a PyArrow FileSystem backed by the volume, suitable for Ray Data, PyArrow, and Parquet.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,13 +36,13 @@ arrow_fs(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume to access.
 - **prefix** (*str*) -
 
-    Relative file path or directory prefix.
+    Relative path to a file or directory prefix.
 - **expire_seconds** (*int | None*) -
 
-    Presigned URL lifetime in seconds (1 to 43200).
+    Lifetime of the presigned URL, in seconds (1 to 43200).
 
 **TRANSPORT PARAMETERS:**
 

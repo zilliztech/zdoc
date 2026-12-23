@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Synchronously delete a file or directory prefix inside a managed volume. | Cloud"
+description: "Remove a file or a directory prefix from a managed volume and wait for the deletion to complete. | Cloud"
 sidebar_position: 479
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_files()
 
-Synchronously delete a file or directory prefix inside a managed volume.
+Remove a file or a directory prefix from a managed volume and wait for the deletion to complete.
 
-Accepts explicit args or a ``volume://<volume_name>/<path>`` URI. For very large directories
-where the server hits its per-request time budget and returns ``truncated=True``, repeats the
-synchronous batch delete call until all objects under the prefix are removed.
+Either pass explicit arguments or supply a `volume://<volume_name>/<path>` URI. When a directory is very large, the server may exhaust its per-request time budget and return `truncated=True`; in that case, the operation repeats the synchronous batch delete call until every object under the prefix has been removed.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,13 +41,13 @@ delete_files(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume whose files are being deleted.
 - **prefix** (*str | None*) -
 
-    Relative file path or directory prefix.
+    Relative path to a file or a directory prefix.
 - **dir** (*bool*) -
 
-    When true, delete a directory prefix recursively; false deletes a single file.
+    Set to true to delete a directory prefix recursively; set to false to delete a single file.
 
 **TRANSPORT PARAMETERS:**
 

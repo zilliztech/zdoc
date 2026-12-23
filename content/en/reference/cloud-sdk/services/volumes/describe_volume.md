@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Volume (GET /v2/volumes/\\{VOLUME_NAME\\}). | Cloud"
+description: "Describe the specified volume with [`GET /v2/volumes/{VOLUME_NAME}`](/reference/restful/describe-volume-v2). | Cloud"
 sidebar_position: 482
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_volume()
 
-Describe Volume (GET /v2/volumes/\{VOLUME_NAME\}).
+Describe the specified volume with [`GET /v2/volumes/{VOLUME_NAME}`](/reference/restful/describe-volume-v2).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ describe_volume(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume to describe.
 
 **TRANSPORT PARAMETERS:**
 

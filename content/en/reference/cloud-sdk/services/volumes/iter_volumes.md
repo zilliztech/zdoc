@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_volumes across pages. | Cloud"
+description: "Page through all volumes returned by list_volumes. | Cloud"
 sidebar_position: 486
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_volumes()
 
-Iterate all items from list_volumes across pages.
+Page through all volumes returned by list_volumes.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,16 +38,16 @@ iter_volumes(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to query.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items returned on each page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to return, starting at 1.
 - **type** (*str | None*) -
 
-    Volume category: `MANAGED` or `EXTERNAL`.
+    Volume category to match: `MANAGED` or `EXTERNAL`.
 
 **TRANSPORT PARAMETERS:**
 

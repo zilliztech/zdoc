@@ -42,15 +42,15 @@ presign_volume_read(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume that contains the file to presign for download.
 - **relative_path** (*str*) -
 
     **[REQUIRED]**
 
-    Object path relative to the volume root.
+    Path to the object inside the volume, relative to the volume root.
 - **expire_seconds** (*int | None*) -
 
-    Presigned URL lifetime in seconds (1 to 43200).
+    Lifetime of the presigned URL in seconds, ranging from 1 to 43200.
 
 **TRANSPORT PARAMETERS:**
 

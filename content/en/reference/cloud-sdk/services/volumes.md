@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Unified Volume client combining Z02 control-plane operations and Z06 data-plane read/upload. | Cloud"
+description: "VolumesClient provides volume operations across the control plane and the data plane, including reads and uploads. | Cloud"
 sidebar_position: 474
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # volumes
 
-Unified Volume client combining Z02 control-plane operations and Z06 data-plane read/upload.
+VolumesClient provides volume operations across the control plane and the data plane, including reads and uploads.
+
+`VolumesClient`, defined in `zilliz_sdk.data.volumes`, is the unified client for volume operations. It groups control-plane actions together with data-plane reads and uploads.
 
 ## Client\{#client}
 

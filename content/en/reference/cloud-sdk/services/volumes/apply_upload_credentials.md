@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Request temporary object-storage upload credentials via POST /v2/volumes/apply. | Cloud"
+description: "Obtains temporary direct-upload credentials for a volume through [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2), returning the storage endpoint, bucket name, remote path and time-limited credentials for the upload. | Cloud"
 sidebar_position: 475
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # apply_upload_credentials()
 
-Request temporary object-storage upload credentials via POST /v2/volumes/apply.
+Obtains temporary direct-upload credentials for a volume through [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2), returning the storage endpoint, bucket name, remote path and time-limited credentials for the upload.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,19 +40,19 @@ apply_upload_credentials(
 
 - **volume_name** (*str | None*) -
 
-    Name of the volume.
+    Name of the volume for this request.
 - **path** (*str | None*) -
 
-    Path inside the volume.
+    Path within the volume supplied with the request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Cluster identifier supplied with the request.
 
 **TRANSPORT PARAMETERS:**
 

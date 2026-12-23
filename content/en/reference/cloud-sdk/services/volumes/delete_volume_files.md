@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Volume Files (DELETE /v2/volumes/\\{VOLUME_NAME\\}/files). | Cloud"
+description: "Delete a file or directory prefix from the specified volume with [`DELETE /v2/volumes/{VOLUME_NAME}/files`](/reference/restful/delete-volume-files-v2). | Cloud"
 sidebar_position: 481
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_volume_files()
 
-Delete Volume Files (DELETE /v2/volumes/\{VOLUME_NAME\}/files).
+Delete a file or directory prefix from the specified volume with [`DELETE /v2/volumes/{VOLUME_NAME}/files`](/reference/restful/delete-volume-files-v2).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,17 +41,17 @@ delete_volume_files(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume that contains the files to delete.
 - **prefix** (*str*) -
 
     **[REQUIRED]**
 
-    Relative file path or directory prefix.
+    Relative path to the file or directory prefix to delete.
 - **dir** (*bool*) -
 
     **[REQUIRED]**
 
-    When true, delete a directory prefix recursively; false deletes a single file.
+    If true, recursively deletes the directory prefix; if false, deletes a single file.
 
 **TRANSPORT PARAMETERS:**
 
