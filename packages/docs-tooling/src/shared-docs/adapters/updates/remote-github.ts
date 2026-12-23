@@ -10,7 +10,7 @@ import { ApprovedProducerDefinitionSchema, REMOTE_IO_LIMITS as IO, REMOTE_LIMITS
   type ApprovedProducerDefinition, type RemoteCommit, type RemotePolicy, type RemotePull,
   type RemoteReadResult, type RemoteRef, type RemoteRepository } from '../../core/updates/remote'
 import { rawSha256, writeOwnedBlob, type EvidenceStore } from './evidence'
-import { batchSelectionLimit, latestBatchFetchRunPath, recentBatchFetchRunsPath, recentSync } from './guides-run-metadata'
+import { batchSelectionLimit, latestBatchFetchRunPath, recentBatchFetchRunsPath, syncPages } from './guides-run-metadata'
 
 const fail = (code: string): never => { throw new Error(code) }
 const integer = (value: unknown): number => z.number().int().positive().max(Number.MAX_SAFE_INTEGER).parse(value)
@@ -35,7 +35,7 @@ export function createRemoteTransport(options: { repositoryFullName: string; tok
     // Only these historical listing queries need percent-encoded comparison operators.
     const lifecycleList = options.repositoryFullName === 'zilliztech/zdoc' && /^\/repos\/zilliztech\/zdoc\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D[0-9]{4}-[0-9]{2}-[0-9]{2}&per_page=100&page=(?:[1-9]|10)$/.test(input.path)
     const batchFetch = options.repositoryFullName === 'zilliztech/zdoc' &&
-      (input.path === '/' + latestBatchFetchRunPath || input.path === '/' + recentBatchFetchRunsPath || input.path === '/' + recentSync)
+      (input.path === '/' + latestBatchFetchRunPath || input.path === '/' + recentBatchFetchRunsPath || syncPages.some(page => input.path === '/' + page))
     const lifecycleTip = options.repositoryFullName === 'zilliztech/zdoc' && (input.path === prefix + '/branches/dev' || input.path === prefix + '/branches/master')
     // The single reviewed Milvus track ref (dotted, so it does not match the generic ref shape).
     const milvusRef = options.repositoryFullName === 'milvus-io/milvus-docs' && input.path === prefix + '/git/ref/heads/v3.0.x'
