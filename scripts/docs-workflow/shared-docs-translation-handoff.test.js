@@ -178,6 +178,112 @@ test('a gh dispatch failure fails closed without chaining', () => {
     )
 })
 
+test('run resolution accepts a concurrency-blocked (pending) dispatched run', () => {
+    // A dispatched Fetch joins the docs-production-dev queue behind the
+    // master-to-dev sync and reports `pending` (not `queued`) while it waits.
+    const calls = []
+    const runner = (args) => {
+        calls.push(args.join(' '))
+        if (args[0] === 'run' && args[1] === 'list') {
+            return {status: 0, stdout: JSON.stringify([{databaseId: 45, createdAt: new Date().toISOString(), status: 'pending'}]), stderr: ''}
+        }
+        if (args[0] === 'run' && args[1] === 'view') {
+            return {status: 0, stdout: JSON.stringify({status: 'completed', conclusion: 'success'}), stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['cli'],
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+    })
+    assert.equal(report.translationHandoff, 'dispatched')
+    assert.equal(report.fetchRun.runId, 45)
+})
+
+test('run resolution retries the listing until the dispatched run appears', () => {
+    let listCalls = 0
+    const calls = []
+    const runner = (args) => {
+        calls.push(args.join(' '))
+        if (args[0] === 'run' && args[1] === 'list') {
+            listCalls += 1
+            if (listCalls === 1) return {status: 0, stdout: '[]', stderr: ''}
+            return {status: 0, stdout: JSON.stringify([{databaseId: 46, createdAt: new Date().toISOString(), status: 'pending'}]), stderr: ''}
+        }
+        if (args[0] === 'run' && args[1] === 'view') {
+            return {status: 0, stdout: JSON.stringify({status: 'completed', conclusion: 'success'}), stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['python'],
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+        resolveTimeoutSeconds: 30,
+        pollIntervalSeconds: 1,
+    })
+    assert.equal(report.translationHandoff, 'dispatched')
+    assert.equal(report.fetchRun.runId, 46)
+    assert.ok(listCalls >= 2, 'the resolution must poll again instead of failing after one listing')
+})
+
+test('run resolution fails closed only after the resolve window elapses', () => {
+    let fakeNowMs = 0
+    const calls = []
+    const runner = (args) => {
+        calls.push(args.join(' '))
+        if (args[0] === 'run' && args[1] === 'list') {
+            return {status: 0, stdout: '[]', stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    assert.throws(
+        () => runSharedDocsTranslationHandoff({
+            groups: ['python'],
+            repository: 'zilliztech/zdoc',
+            runner,
+            sleep: ms => { fakeNowMs += ms },
+            now: () => new Date(fakeNowMs),
+            resolveTimeoutSeconds: 30,
+            pollIntervalSeconds: 10,
+        }),
+        /HANDOFF_RUN_ID_UNRESOLVED/,
+    )
+    const listCalls = calls.filter(call => call.startsWith('run list')).length
+    assert.ok(listCalls >= 2, `expected at least two listings before failing, got ${listCalls}`)
+})
+
+test('without an injected sleep the watch loop uses a real blocking sleep', () => {
+    // Production main() cannot inject a sleep hook: the watch loop must fall
+    // back to a blocking sleep instead of failing with HANDOFF_SLEEP_REQUIRED.
+    // pollIntervalSeconds 0 keeps the test instant.
+    let viewCalls = 0
+    const runner = (args) => {
+        if (args[0] === 'run' && args[1] === 'list') {
+            return {status: 0, stdout: JSON.stringify([{databaseId: 47, createdAt: new Date().toISOString(), status: 'pending'}]), stderr: ''}
+        }
+        if (args[0] === 'run' && args[1] === 'view') {
+            viewCalls += 1
+            return viewCalls === 1
+                ? {status: 0, stdout: JSON.stringify({status: 'in_progress', conclusion: null}), stderr: ''}
+                : {status: 0, stdout: JSON.stringify({status: 'completed', conclusion: 'success'}), stderr: ''}
+        }
+        return {status: 0, stdout: '', stderr: ''}
+    }
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['cli'],
+        repository: 'zilliztech/zdoc',
+        runner,
+        pollIntervalSeconds: 0,
+    })
+    assert.equal(report.translationHandoff, 'dispatched')
+    assert.equal(report.dispatcherRun.runId, 47)
+    assert.ok(viewCalls >= 2, 'the watch loop polled again')
+})
+
 test('the handoff workflow stays single-flight, least-privilege, and never arms paid runs', () => {
     const workflow = yaml.load(fs.readFileSync(WORKFLOW_PATH, 'utf8'))
     assert.deepEqual(workflow.concurrency, {group: 'shared-docs-translation-handoff', 'cancel-in-progress': false})
