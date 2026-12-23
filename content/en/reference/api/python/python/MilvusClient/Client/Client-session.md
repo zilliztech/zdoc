@@ -25,11 +25,9 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # session()
 
-This operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `cluster_id`, ensuring requests are routed to the correct cluster in a multi-cluster deployment.
+This Zilliz Cloud operation creates a lightweight DQL session bound to a specific on-demand cluster. All operations performed through the session automatically include the target `cluster_id`, ensuring requests are routed to the correct cluster in a multi-cluster deployment.
 
 ## Request Syntax\{#request-syntax}
 
@@ -89,8 +87,6 @@ entities = session.get(
 )
 ```
 
-<Admonition type="info" title="Notes">
+**Notes**
 
-This method applies only to on-demand compute. Create `MilvusClient` with the project endpoint, for example `https://{project-id}.{region}.api.zillizcloud.com`, and pass the target on-demand cluster ID to `session()`.
-
-</Admonition>
+This method is available only on Zilliz Cloud and applies only to on-demand compute. Create `MilvusClient` with the project endpoint, for example `https://{project-id}.{region}.api.zillizcloud.com`, and pass the target on-demand cluster ID to `session()`.

@@ -12,7 +12,7 @@
       "next": "b806f9e7589680ab11304a1af1045af49b0d37cc"
     },
     "tools": {
-      "zdoc": "584b07ccb684836f7e08a770245aea76d08e0411"
+      "zdoc": "9dfc1ae60e35c70306b0301a6a70a1785c985df6"
     },
     "config": {
       "files": [
@@ -22,27 +22,27 @@
         },
         {
           "path": "content/Client-session.md",
-          "sha256": "81713c7da9374d4dace275cb6fcd8a9790638160b3021e6bcc135499cd4058f1"
+          "sha256": "8a676fda0bae31092b183c0e0591b1c4398bfb40508c52bc811ba567d3e5c53f"
         },
         {
           "path": "content/VolumeFileManager-upload_file_to_volume.md",
-          "sha256": "660c0c32851443d0dfa7fb74e068ca298c0968802760f71707a0a55360352908"
+          "sha256": "e63f792168dc165ef6420ceb043227f25447ac38c6c72a5c39549c3d224d29db"
         },
         {
           "path": "content/VolumeManager-create_volume.md",
-          "sha256": "33e852ce638d4e5f878fc5f43c9c95ff619abe8bee528a7dc2cded1f103ef6b5"
+          "sha256": "cc3c2b69bbd10ea3829e2e8f9f63de03c434256163eefc9527b58899f4faef56"
         },
         {
           "path": "content/VolumeManager-delete_volume.md",
-          "sha256": "38d730ba107bb6c5a4d14fac0e071c696a79b48378db371c3887e099dec76c31"
+          "sha256": "0ba6f572eafeda49f701f5fae893c09b36b8b61293995a2a476632af5f88a8b6"
         },
         {
           "path": "content/VolumeManager-describe_volume.md",
-          "sha256": "dd1d89cdb725ae387b3c5178393cfe8cc06d44a43939f16b789c63333ae725fd"
+          "sha256": "f86484364bcc25315b20e55248a2f6966a7843e86dde0120897b1345ac0cbb2f"
         },
         {
           "path": "content/VolumeManager-list_volumes.md",
-          "sha256": "e94fd69b9599b6446b3a99864175f5693ac3106e43d2c70352176fc682761554"
+          "sha256": "f5df4cdb496ad6862f0078089b075eec75ab7524a9b8b3cc871c6c5adcbdc766"
         },
         {
           "path": "manual.yaml",
@@ -1780,7 +1780,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Client/Client-session.md",
-        "sha256": "982849567bce10f6092fbe73fb256d1870ddb995c34012193c4a48022dc4397b"
+        "sha256": "2e74bbbd4c867d353b5f883471ae835c28ec4abf920acd3a54f2dc02cb2c0b6e"
       }
     },
     {
@@ -3997,7 +3997,7 @@
       "channel": "current",
       "output": {
         "path": "python/Volume/VolumeFileManager/VolumeFileManager-upload_file_to_volume.md",
-        "sha256": "e59725d41e76a4e93e9e0b6c8c0141144fe2841a80fe1b8443ade1436332b4bd"
+        "sha256": "4bb01f8040ff88d01666a5940433d05fe91a1a580d8c50c9b33da82b6e86bee3"
       }
     },
     {
@@ -4010,7 +4010,7 @@
       "channel": "current",
       "output": {
         "path": "python/Volume/VolumeManager/VolumeManager-create_volume.md",
-        "sha256": "cde11fe389a076c41028142f2a467ce080b664f4b0db419180de1c85117a99a9"
+        "sha256": "b99f29bb4ffedfc256cc162853ecad94c9dcf7587bd9b6e49050a9bd4e5d0786"
       }
     },
     {
@@ -4023,7 +4023,7 @@
       "channel": "current",
       "output": {
         "path": "python/Volume/VolumeManager/VolumeManager-delete_volume.md",
-        "sha256": "a7f77e1a73d2a4be0bf3de4aa21b100b7ae6a3149152b805e8b325c2e172f70f"
+        "sha256": "0e619a2c0e0f88ae9421d875e2154d63dfbe7da7733c537e7b7f3c370dc7b61d"
       }
     },
     {
@@ -4036,7 +4036,7 @@
       "channel": "current",
       "output": {
         "path": "python/Volume/VolumeManager/VolumeManager-describe_volume.md",
-        "sha256": "c895290a0d347f0c0ff0e5d3082a461c0bc57b0f7fe5047449c8a96d05b4c591"
+        "sha256": "eaedab7eae438647bd4336aae95fa5ef06e063fa514c6e079dfe32eb8bcf16b3"
       }
     },
     {
@@ -4049,7 +4049,7 @@
       "channel": "current",
       "output": {
         "path": "python/Volume/VolumeManager/VolumeManager-list_volumes.md",
-        "sha256": "61fb81bc1d69f4c2b0da05c8cab405f9aa985cfd7328a7ed32d0fd83e6cbedee"
+        "sha256": "79e945f161cf2172f1ad70425ca30ff78e9eb4b4eb2674eaeba44a2acd3f7919"
       }
     }
   ],
@@ -4556,7 +4556,7 @@
     },
     {
       "path": "python/MilvusClient/Client/Client-session.md",
-      "sha256": "982849567bce10f6092fbe73fb256d1870ddb995c34012193c4a48022dc4397b"
+      "sha256": "2e74bbbd4c867d353b5f883471ae835c28ec4abf920acd3a54f2dc02cb2c0b6e"
     },
     {
       "path": "python/MilvusClient/Collections/CollectionSchema/CollectionSchema-CollectionSchema.md",
@@ -5196,23 +5196,23 @@
     },
     {
       "path": "python/Volume/VolumeFileManager/VolumeFileManager-upload_file_to_volume.md",
-      "sha256": "e59725d41e76a4e93e9e0b6c8c0141144fe2841a80fe1b8443ade1436332b4bd"
+      "sha256": "4bb01f8040ff88d01666a5940433d05fe91a1a580d8c50c9b33da82b6e86bee3"
     },
     {
       "path": "python/Volume/VolumeManager/VolumeManager-create_volume.md",
-      "sha256": "cde11fe389a076c41028142f2a467ce080b664f4b0db419180de1c85117a99a9"
+      "sha256": "b99f29bb4ffedfc256cc162853ecad94c9dcf7587bd9b6e49050a9bd4e5d0786"
     },
     {
       "path": "python/Volume/VolumeManager/VolumeManager-delete_volume.md",
-      "sha256": "a7f77e1a73d2a4be0bf3de4aa21b100b7ae6a3149152b805e8b325c2e172f70f"
+      "sha256": "0e619a2c0e0f88ae9421d875e2154d63dfbe7da7733c537e7b7f3c370dc7b61d"
     },
     {
       "path": "python/Volume/VolumeManager/VolumeManager-describe_volume.md",
-      "sha256": "c895290a0d347f0c0ff0e5d3082a461c0bc57b0f7fe5047449c8a96d05b4c591"
+      "sha256": "eaedab7eae438647bd4336aae95fa5ef06e063fa514c6e079dfe32eb8bcf16b3"
     },
     {
       "path": "python/Volume/VolumeManager/VolumeManager-list_volumes.md",
-      "sha256": "61fb81bc1d69f4c2b0da05c8cab405f9aa985cfd7328a7ed32d0fd83e6cbedee"
+      "sha256": "79e945f161cf2172f1ad70425ca30ff78e9eb4b4eb2674eaeba44a2acd3f7919"
     }
   ]
 }

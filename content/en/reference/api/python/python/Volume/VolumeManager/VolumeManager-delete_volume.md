@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # delete_volume()
 
-This operation deletes a volume.
+This operation deletes a volume. This operation is supported only on Zilliz Cloud.
 
 ## Request Syntax\{#request-syntax}
 
@@ -71,4 +71,3 @@ print(f"\nVolume my_volume deleted")
 
 # Volume my_volume deleted
 ```
-

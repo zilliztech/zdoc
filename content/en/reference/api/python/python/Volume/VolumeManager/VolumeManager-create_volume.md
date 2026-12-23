@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # create_volume()
 
-This operation creates a volume in the specified project and region.
+This operation creates a volume in the specified project and region. It is available only in Zilliz Cloud.
 
 ## Request Syntax\{#request-syntax}
 

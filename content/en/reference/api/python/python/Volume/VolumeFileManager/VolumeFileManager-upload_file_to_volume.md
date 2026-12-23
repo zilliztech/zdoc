@@ -25,17 +25,13 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # upload_file_to_volume()
 
 This operation uploads the local file at the specified source path to the target file path within the specified managed volume.
 
-<Admonition type="info" title="Notes">
-
-This applies only to managed volumes. External volumes are read-only.
-
-</Admonition>
+> **Notes**
+>
+> This operation is available only on Zilliz Cloud and applies only to managed volumes. External volumes are read-only.
 
 ## Request Syntax\{#request-syntax}
 

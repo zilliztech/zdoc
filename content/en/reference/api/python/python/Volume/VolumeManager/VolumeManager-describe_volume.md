@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # describe_volume()
 
-This operation returns detailed information about a specific volume.
+This operation returns detailed information about a specific volume. It is only available on Zilliz Cloud.
 
 ## Request Syntax\{#request-syntax}
 

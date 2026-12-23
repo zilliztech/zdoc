@@ -29,6 +29,8 @@ displayed_sidebar: pythonSidebar
 
 This operation lists volumes under a project with pagination.
 
+This operation is available only on Zilliz Cloud.
+
 ## Request Syntax\{#request-syntax}
 
 ```python
