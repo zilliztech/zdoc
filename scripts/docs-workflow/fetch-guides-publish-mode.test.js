@@ -42,6 +42,37 @@ function selection(selectedGroup, publish = true, targetBranch = 'dev') {
   })
 }
 
+test('Git TOC sends no source credentials in either site and Feishu rollback keeps its explicit bindings', () => {
+  const workflow = load('_fetch-guides-sources.yml')
+  const credentials = ['APP_ID', 'APP_SECRET', 'SPACE_ID', 'FIGMA_API_KEY', 'MODEL_API_KEY']
+  for (const name of ['produce_guides_sources', 'produce_zh_guides_sources']) {
+    const job = ordinary.jobs[name]
+    for (const key of credentials) {
+      assert.equal(job.secrets[key], `\${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.${key} || '' }}`)
+      assert.equal(workflow.on.workflow_call.secrets[key].required, false)
+    }
+    assert.equal(job.with.guides_toc_source, '${{ needs.prepare.outputs.guides_toc_source }}')
+  }
+  assert.equal(ordinary.jobs.produce_sdk_reference.secrets.APP_ID, '${{ secrets.APP_ID }}')
+  assert.equal(ordinary.jobs.monitor_docs_progress.secrets.APP_SECRET, '${{ secrets.APP_SECRET }}')
+})
+
+test('Guides credential preflight rejects leaks and missing Feishu access before checkout', () => {
+  const guard = load('_fetch-guides-sources.yml').jobs.fetch.steps[0]
+  assert.equal(guard.id, 'source_credentials')
+  const keys = ['APP_ID', 'APP_SECRET', 'SPACE_ID', 'FIGMA_API_KEY', 'MODEL_API_KEY']
+  for (const key of keys) assert.equal(guard.env['HAS_' + key], `\${{ secrets.${key} != '' }}`)
+  const check = (source, supplied) => bash(guard.run, {
+    GUIDES_TOC_SOURCE: source, ...Object.fromEntries(keys.map(key => ['HAS_' + key, String(supplied.includes(key))])),
+  })
+  assert.equal(check('git', []).status, 0)
+  for (const key of keys) assert.equal(check('git', [key]).status, 2)
+  assert.equal(check('feishu', keys).status, 0)
+  assert.equal(check('feishu', keys.slice(0, 3)).status, 0)
+  for (const key of keys.slice(0, 3)) assert.equal(check('feishu', keys.filter(k => k !== key)).status, 2)
+  for (const mode of ['GIT', 'default', '', 'bad']) assert.equal(check(mode, []).status, 2)
+})
+
 test('the Fetch entry point defaults to fetch and rejects invalid owner names before resolving refs', () => {
   assert.equal(ordinary.env.GUIDES_PUBLISH_MODE, "${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}")
   assert.equal(ordinary.on.workflow_dispatch.inputs.guides_publish_mode, undefined)

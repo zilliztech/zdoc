@@ -47,6 +47,52 @@ function writeSource(root, name, blocks) {
   fs.writeFileSync(path.join(root, name), JSON.stringify({ blocks: { items: blocks } }))
 }
 
+test('Git TOC media CLI never initializes a downloader and rejects unexpected external media before resolution', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-git-media-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  const source = path.join(root, 'sources')
+  const snapshot = path.join(root, 'snapshot.json')
+  const output = path.join(root, 'manifest.json')
+  const report = path.join(root, 'report.json')
+  fs.writeFileSync(snapshot, JSON.stringify({ records: [{ source_file: null }] }))
+  const plan = path.join(root, 'plan.json')
+  fs.writeFileSync(plan, JSON.stringify({ mode: 'incremental', expanded_tokens: [] }))
+  const run = (sourceMode, incremental = false) => spawnSync(process.execPath, [path.resolve(__dirname, 'guides-media-prefetch.js'),
+    '--source-dir', source, '--output', output, '--report', report, '--snapshot', snapshot,
+    '--upload-mode', 'skip', ...(incremental
+      ? ['--mode', 'incremental', '--cache-state', 'valid', '--plan', plan, '--previous-manifest', output]
+      : ['--mode', 'recovery', '--cache-state', 'missing']),
+  ], {
+    cwd: root, encoding: 'utf8',
+    // Importing the legacy downloader would reject this timeout before any network call.
+    env: { PATH: process.env.PATH, GUIDES_TOC_SOURCE: sourceMode, GUIDES_MEDIA_FETCH_TIMEOUT_MS: '0' },
+  })
+  writeSource(source, 'root.json', [])
+  const git = run('git')
+  assert.equal(git.status, 0, git.stderr)
+  assert.equal(JSON.parse(fs.readFileSync(report)).metrics.resolvedByNetwork, 0)
+  const empty = fs.readFileSync(output, 'utf8')
+  assert.deepEqual(JSON.parse(empty).entries, [])
+  assert.match(run('feishu').stderr, /GUIDES_MEDIA_FETCH_TIMEOUT_MS/)
+  fs.writeFileSync(snapshot, JSON.stringify({ control_plane_source: 'git-toc', records: [{ source_file: null }] }))
+  const diagnostic = run(undefined, true)
+  assert.equal(diagnostic.status, 0, diagnostic.stderr)
+  for (const block of [
+    { image: { token: 'must-not-leak' } },
+    { board: { token: 'must-not-leak' } },
+    { iframe: { component: { iframe_type: 8, url: 'https://www.figma.com/file/fileKey/name?node-id=2-3' } } },
+  ]) {
+    writeSource(source, 'root.json', [block])
+    for (const incremental of [true, false]) {
+      const invalid = run('git', incremental)
+      assert.notEqual(invalid.status, 0)
+      assert.match(invalid.stderr, /Git TOC.*media/)
+      assert.doesNotMatch(invalid.stderr, /must-not-leak|GUIDES_MEDIA_FETCH_TIMEOUT_MS/)
+      assert.equal(fs.readFileSync(output, 'utf8'), empty)
+    }
+  }
+})
+
 test('collects and deduplicates Feishu images, boards, and Figma nodes', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'guides-media-'))
   writeSource(root, 'a.json', [
