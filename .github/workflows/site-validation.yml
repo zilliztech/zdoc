@@ -241,6 +241,9 @@ jobs:
       - run: pnpm check:reference-presentation
       - run: pnpm check:reconciliation-policy
       - run: pnpm check:sync-policy
+      - name: Check Guides sync and Fetch ownership before merge
+        if: github.event_name == 'pull_request'
+        run: node --test scripts/docs-workflow/master-tooling-sync-guides.test.js scripts/docs-workflow/fetch-guides-publish-mode.test.js
       - run: pnpm test:translation
       - run: pnpm test:replay
 
