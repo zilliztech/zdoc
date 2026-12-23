@@ -7,6 +7,7 @@ const syncJob = 'Merge exact master tooling into dev through a validated PR'
 const publishStep = 'Validate and publish Git Guides'
 const uploadStep = 'Retain Git Guides publication evidence'
 const recentSync = root + '/workflows/sync-master-tooling-to-dev.yml/runs?branch=master&per_page=20'
+const syncPages = Object.freeze([recentSync, ...[2, 3, 4, 5].map(page => recentSync + '&page=' + page)])
 const recentFetch = root + '/workflows/fetch-docs.yml/runs?branch=master&per_page=20'
 const positive = n => Number.isSafeInteger(n) && n > 0
 const actor = run => positive(run.actor?.id) && run.triggering_actor?.id === run.actor.id
@@ -91,23 +92,47 @@ async function attemptJobs(get, run) {
   throw Error('BATCH_FETCH_UNAVAILABLE')
 }
 
-async function selectCandidate(get, skipGit) {
-  const rows = [], seen = new Set()
-  for (const [path, workflow] of [[recentFetch, 83360731], [recentSync, syncId]]) {
-    const data = await get(path)
-    if (!Array.isArray(data.workflow_runs) || data.workflow_runs.length > 20 ||
-        !Number.isSafeInteger(data.total_count) || data.workflow_runs.length !== Math.min(data.total_count, 20))
-      throw Error('BATCH_FETCH_UNAVAILABLE')
-    for (const run of data.workflow_runs) {
+// A burst of tooling-only syncs can push the last publication off page one.
+// Defer older Fetch rows until the sync timeline reaches them. A moving,
+// incomplete or exhausted inventory cannot establish a fallback candidate.
+async function* recentPublishers(get) {
+  const seen = new Set()
+  async function read(path, workflow, offset = 0, expectedTotal, ceiling = Infinity) {
+    const {workflow_runs: rows, total_count: total} = await get(path)
+    if (!Number.isSafeInteger(total) || total < offset || (expectedTotal !== undefined && total !== expectedTotal) ||
+        !Array.isArray(rows) || rows.length !== Math.min(total - offset, 20)) throw Error('BATCH_FETCH_UNAVAILABLE')
+    for (const run of rows) {
       if (!positive(run?.id) || seen.has(run.id) || run.workflow_id !== workflow ||
-          !Number.isFinite(Date.parse(run.updated_at))) throw Error('BATCH_FETCH_UNAVAILABLE')
+          !Number.isFinite(Date.parse(run.updated_at)) || Date.parse(run.updated_at) > ceiling)
+        throw Error('BATCH_FETCH_UNAVAILABLE')
       seen.add(run.id)
       if (workflow === syncId && run.event === 'workflow_dispatch' && run.path === syncPath) continue
       if (run.status !== 'completed') throw Error('BATCH_FETCH_UNAVAILABLE')
-      rows.push(run)
     }
+    return {rows, total}
   }
-  for (const run of rows.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))) {
+  let pending = (await read(recentFetch, 83360731)).rows
+  let total, ceiling = Infinity
+  for (const [index, path] of syncPages.entries()) {
+    const page = await read(path, syncId, index * 20, total, ceiling)
+    total = page.total
+    const more = total > (index + 1) * 20
+    ceiling = more ? Math.min(...page.rows.map(run => Date.parse(run.updated_at))) : -Infinity
+    const rows = [...pending, ...page.rows].sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
+    pending = []
+    for (const run of rows) {
+      if (run.workflow_id === syncId) {
+        if (run.event !== 'workflow_dispatch' || run.path !== syncPath) yield run
+      } else if (Date.parse(run.updated_at) <= ceiling) pending.push(run)
+      else yield run
+    }
+    if (!more) return
+  }
+  throw Error('BATCH_FETCH_UNAVAILABLE')
+}
+
+async function selectCandidate(get, skipGit) {
+  for await (const run of recentPublishers(get)) {
     if (!base(run)) throw Error('BATCH_FETCH_UNAVAILABLE')
     const jobs = await attemptJobs(get, run)
     if (run.workflow_id === syncId) {
@@ -124,5 +149,5 @@ async function selectCandidate(get, skipGit) {
   throw Error('BATCH_FETCH_UNAVAILABLE')
 }
 
-export default {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, isGitRun, isFetchRun,
+export default {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, syncPages, isGitRun, isFetchRun,
   isProvenNonGuidesFetchJobs, syncDisposition, selectCandidate}

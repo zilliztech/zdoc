@@ -26,6 +26,51 @@ function preview({workflow_runs}, skipped = [], sync = []) {
   })
 }
 
+test('preview looks past a full page of no-write syncs before selecting an older Fetch', async () => {
+  const sync = {...run, workflow_id: 325883305, path: '.github/workflows/sync-master-tooling-to-dev.yml',
+    event: 'push', actor: {id: 1}, triggering_actor: {id: 1}}
+  const query = 'repos/zilliztech/zdoc/actions/workflows/sync-master-tooling-to-dev.yml/runs?branch=master&per_page=20'
+  const history = Array.from({length: 101}, (_, i) => ({...sync, id: 500 - i,
+    updated_at: new Date(Date.parse(run.updated_at) + (102 - i) * 1000).toISOString()}))
+  const lookup = async (winner, count, mutate = page => page, older = run) => {
+    const pages = []
+    const result = await previewBatchFetch(path => {
+      if (path.includes('/workflows/fetch-docs.yml/')) return {total_count: 1, workflow_runs: [older]}
+      if (path.startsWith(query)) {
+        const page = path === query ? 1 : Number(path.slice((query + '&page=').length))
+        pages.push(page)
+        const data = {total_count: count, workflow_runs: history.slice((page - 1) * 20, Math.min(page * 20, count))}
+        return page === 2 ? mutate(data) : data
+      }
+      const id = Number(path.split('/runs/')[1].split('/')[0])
+      const job = {id: 10, run_id: id, run_attempt: 1, head_sha: sync.head_sha, status: 'completed', conclusion: 'success'}
+      if (id === older.id) return {total_count: 1, jobs: [{...job, name: 'produce_guides_sources / fetch'}]}
+      return {total_count: 1, jobs: [{...job, name: 'Merge exact master tooling into dev through a validated PR', steps: [
+        {name: 'Validate and publish Git Guides', conclusion: 'success'},
+        {name: 'Retain Git Guides publication evidence', conclusion: id === winner ? 'success' : 'skipped'},
+      ]}]}
+    })
+    return {result, pages}
+  }
+  const selected = id => ({status: 'check', runId: id, head: run.head_sha})
+  assert.deepEqual(await lookup(480, 21), {result: selected(480), pages: [1, 2]})
+  assert.deepEqual(await lookup(500, 21), {result: selected(500), pages: [1]})
+  assert.deepEqual(await lookup(0, 21), {result: selected(101), pages: [1, 2]})
+  assert.deepEqual(await lookup(480, 21, undefined, {...run, updated_at: '2026-12-18T00:00:00Z'}),
+    {result: selected(101), pages: [1]})
+  assert.deepEqual(await lookup(401, 100), {result: selected(401), pages: [1, 2, 3, 4, 5]})
+  const capped = await lookup(400, 101)
+  assert.equal(capped.result.status, 'held')
+  assert.deepEqual(capped.pages, [1, 2, 3, 4, 5])
+  for (const change of [
+    data => ({...data, total_count: 22}),
+    data => ({...data, workflow_runs: []}),
+    data => ({...data, workflow_runs: [history[0]]}),
+    data => ({...data, workflow_runs: [{...history[20], updated_at: '2026-12-18T00:00:00Z'}]}),
+    data => ({...data, workflow_runs: [{...history[20], status: 'in_progress'}]}),
+  ]) assert.equal((await lookup(480, 21, change)).result.status, 'held')
+})
+
 test('preview considers both producers on master and holds on unsupported attempts', async () => {
   assert.deepEqual(await preview({workflow_runs: [run]}), {status: 'check', runId: run.id, head: run.head_sha})
   const manual = {...run, event: 'workflow_dispatch', actor: {id: 100}, triggering_actor: {id: 100}}

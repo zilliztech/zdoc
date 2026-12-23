@@ -266,26 +266,55 @@ def inspect_publication(root, tool, node, dev, run):
     return value["skip"]
 
 
-def select_fetch(get, expected_job=None, *, inspect=None, skipped=None):
-    # Pilot Fetch remains schedule-only. Git publication is possible on either
-    # a push or a schedule. The full history is rechecked before every write.
-    recent = []
+def recent_publishers(get):
+    # Keep the same bounded sync lookup as the batch preview. The pilot's
+    # Fetch timeline remains schedule-only. Never fall back across a gap.
     ids = set()
-    for workflow, filters in ((FETCH, "event=schedule&"), (SYNC, "")):
-        data = get(f"/actions/workflows/{WORKFLOWS[workflow]}/runs?{filters}branch=master&per_page=20")
+
+    def read(workflow, page=1, expected_total=None, ceiling=None):
+        filters = "event=schedule&" if workflow == FETCH else ""
+        suffix = f"&page={page}" if page > 1 else ""
+        data = get(f"/actions/workflows/{WORKFLOWS[workflow]}/runs?{filters}branch=master&per_page=20{suffix}")
         rows, total = data["workflow_runs"], data["total_count"]
-        require(type(rows) is list and type(total) is int and len(rows) == min(20, total), "FETCH_INVENTORY_INCOMPLETE")
+        offset = (page - 1) * 20
+        require(type(rows) is list and type(total) is int and total >= offset and len(rows) == min(20, total - offset)
+                and (expected_total is None or expected_total == total), "FETCH_INVENTORY_INCOMPLETE")
         for run in rows:
             require(positive(run["id"]) and run["id"] not in ids and run["workflow_id"] == workflow
-                    and run["path"] == ".github/workflows/" + WORKFLOWS[workflow], "FETCH_INVENTORY_AMBIGUOUS")
+                    and run["path"] == ".github/workflows/" + WORKFLOWS[workflow]
+                    and (ceiling is None or instant(run["updated_at"]) <= ceiling), "FETCH_INVENTORY_AMBIGUOUS")
             ids.add(run["id"])
             if workflow == SYNC and run["event"] == "workflow_dispatch":
                 continue
             require(workflow == SYNC or run["event"] == "schedule", "SCHEDULED_FETCH_UNAVAILABLE")
             require(run["status"] == "completed", "FETCH_SUPERSEDED")
-            recent.append(run)
+        return rows, total
+
+    pending, _ = read(FETCH)
+    total = ceiling = None
+    for page in range(1, 6):
+        rows, total = read(SYNC, page, total, ceiling)
+        more = total > page * 20
+        ceiling = min(instant(r["updated_at"]) for r in rows) if more else None
+        recent = sorted(pending + rows, key=lambda r: instant(r["updated_at"]), reverse=True)
+        pending = []
+        for run in recent:
+            if run["workflow_id"] == SYNC:
+                if run["event"] != "workflow_dispatch":
+                    yield run
+            elif more and instant(run["updated_at"]) <= ceiling:
+                pending.append(run)
+            else:
+                yield run
+        if not more:
+            return
+    raise Hold("FETCH_INVENTORY_INCOMPLETE")
+
+
+def select_fetch(get, expected_job=None, *, inspect=None, skipped=None):
+    # The full history is rechecked before every write.
     pending = dict(skipped or {})
-    for run in sorted(recent, key=lambda r: instant(r["updated_at"]), reverse=True):
+    for run in recent_publishers(get):
         job = publication_job(get, run)
         if not job:
             continue
