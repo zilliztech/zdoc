@@ -7,6 +7,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
+const { isDeepStrictEqual } = require('node:util')
 const yaml = require('js-yaml')
 
 const { loadTypeScript } = require('../lib/load-typescript')
@@ -47,6 +48,21 @@ const { resolvePublicationGroupWorkflow } = loadTypeScript(
 )
 const { executePublicationGroup } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/workflows/run.ts'),
+)
+const { decodeGitBlobs } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/toc/adapters/git-blobs.ts'),
+)
+const { parsePageConfig } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/core/config.ts'),
+)
+const { parseCloudPageConfig } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/core/config.ts'),
+)
+const { englishGuidesPublish } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/localized-docs/core/publish.ts'),
+)
+const { DOC_HEADING_TAGS } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-ui/src/shared/utils/docHeadingTags.ts'),
 )
 
 const GIT_MAX_BUFFER = 64 * 1024 * 1024
@@ -179,6 +195,7 @@ function realDirectory(value, label) {
 function runCommand(cwd, executable, args, options = {}) {
   const result = spawnSync(executable, args, {
     cwd,
+    input: options.input,
     encoding: options.encoding ?? 'utf8',
     env: options.environment || stripLarkCredentials(process.env, { GIT_TERMINAL_PROMPT: '0' }),
     maxBuffer: GIT_MAX_BUFFER,
@@ -275,6 +292,55 @@ function diffChangedPaths(repositoryRoot, baseSha, headSha) {
   if (!baseSha || baseSha === headSha) return []
   const output = git(repositoryRoot, ['diff', '--name-only', '-z', '--no-renames', `${baseSha}..${headSha}`]).stdout
   return output.split('\0').filter(Boolean).sort(compareCodePoints)
+}
+
+// The path-only planner must assume any English page.yaml could move a
+// translation, including one with an unrelated ID. Only the publisher has
+// both immutable trees and a verified last-published master watermark.
+function refineInheritedPublishPlan(repositoryRoot, baseSha, headSha, changedPaths, plan) {
+  if (plan.forceBootstrap || plan.compilerKernelPaths.length || !plan.en.affected ||
+      !isDeepStrictEqual(plan.zh.reasons, ['inherited-english-publish']) ||
+      !isDeepStrictEqual(plan.changedPaths, changedPaths)) return plan
+
+  const files = plan.guidesPaths.filter(file => /^(?:shared|cloud)-docs\/guides\/pages\/[^/]+\/page\.yaml$/u.test(file))
+  if (!files.length) return plan
+  try {
+    // Reject adds, removals, type changes and incomplete reads. Resolve all
+    // blob IDs together so a batch edit costs a constant number of Git calls.
+    const raw = git(repositoryRoot, [
+      '--literal-pathspecs', 'diff', '--raw', '--no-abbrev', '--no-renames', '-z', baseSha, headSha, '--', ...files,
+    ]).stdout.split('\0')
+    if (raw.length !== 2 * files.length + 1 || raw.at(-1) !== '') return plan
+    const objects = []
+    for (const [index, file] of files.entries()) {
+      const change = /^:100644 100644 ([a-f0-9]{40}) ([a-f0-9]{40}) M$/u.exec(raw[index * 2])
+      if (!change || raw[index * 2 + 1] !== file) return plan
+      objects.push({ path: file, oid: change[1] }, { path: file, oid: change[2] })
+    }
+    const batch = git(repositoryRoot, ['cat-file', '--batch'], {
+      input: Buffer.from(objects.map(object => object.oid + '\n').join('')), encoding: 'buffer',
+    })
+    const blobs = decodeGitBlobs(batch.stdout, objects)
+    const context = { manuals: ['guides', 'guides-byoc'], betaValues: DOC_HEADING_TAGS.filter(tag => tag !== 'BYOC') }
+    // Keep the BOM for the YAML parser, just like the publication readers.
+    const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+    for (const [index, file] of files.entries()) {
+      const parse = file.startsWith('shared-docs/') ? parsePageConfig : parseCloudPageConfig
+      const page = file.split('/')[3]
+      const before = parse(page, decoder.decode(blobs[index * 2].bytes), context).config
+      const after = parse(page, decoder.decode(blobs[index * 2 + 1].bytes), context).config
+      if (!before || !after || englishGuidesPublish(before).length !== 1 ||
+          new Set(before.publish.map(target => target.manual)).size !== before.publish.length ||
+          !isDeepStrictEqual({ ...before, metadata: null }, { ...after, metadata: null })) return plan
+    }
+  } catch {
+    // A missing object, oversized diff or unreadable config cannot prove reuse.
+    return plan
+  }
+  return Object.freeze({
+    ...plan,
+    zh: Object.freeze({ ...plan.zh, affected: false, reasons: Object.freeze([]) }),
+  })
 }
 
 function mirrorDevTreeRespectingMasterAuthoritative({ sourceRoot, targetRoot, relativeRoot, preservedPaths }) {
@@ -1909,6 +1975,9 @@ async function publishPureGitGuides(options = {}) {
       }
 
       if (production) {
+        if (diffBaseInfo.source === 'publish_state') {
+          plan = refineInheritedPublishPlan(repositoryRoot, diffBaseInfo.baseMasterSha, masterSha, changedPaths, plan)
+        }
         phase = 'validation'
         timing('validation.preflight')
         for (const [site, affected] of [['en', plan.en.affected], ['zh-CN', plan.zh.affected]]) {
@@ -2461,6 +2530,7 @@ module.exports = {
   loadOwnershipContractFromCommit,
   seedWorktreeFromBaseline,
   canSkipSharedGeneration,
+  refineInheritedPublishPlan,
   siteHasOutputDelta,
   mirrorAndStageSiteOutputs,
   refreshLocalizationInputInventory,

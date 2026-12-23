@@ -285,6 +285,8 @@ async function generateLocalizedSources(options) {
     .filter(([, route]) => route.kind === 'localized-page')
     .map(([pageUrl]) => pageUrl)
     .sort((a, b) => a.localeCompare(b))
+  const readPage = localized.createPinnedLocalizedPageReader(repositoryRoot, masterCommit,
+    localizedUrls.map(pageUrl => routingContext.routesByPageUrl.get(pageUrl).page))
 
   const activeEntries = baselineActive?.pages || []
   const missingActiveEntries = activeEntries.filter(entry => !routingContext.recordsByPageUrl.has(entry.page_url))
@@ -376,7 +378,7 @@ async function generateLocalizedSources(options) {
     }
 
     try {
-      const pinnedDigests = localized.computePinnedLocalizedInputDigests(repositoryRoot, masterCommit, page)
+      const { pinnedDigests, pinnedPageConfig } = readPage(page)
       const cacheIdentity = localized.computeLocalizedCacheIdentity({
         page,
         pageUrl,
@@ -386,7 +388,6 @@ async function generateLocalizedSources(options) {
         imageBaseUrl,
         promoteExpectedEnNextSha: promote?.expectedEnNextSha ?? null,
       })
-      const pinnedPageConfig = localized.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page)
       if (!pinnedPageConfig) {
         throw Object.assign(new Error(`Invalid pinned page.yaml for "${page}"`), { code: 'OWNERSHIP_CONFIG_MISSING' })
       }

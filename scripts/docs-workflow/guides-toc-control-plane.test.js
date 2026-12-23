@@ -440,6 +440,7 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
       'packages/docs-tooling/src/localized-docs/core/publish.ts',
       'packages/docs-tooling/src/localized-docs/core/legacy-publish.ts',
       'packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts',
+      'packages/docs-tooling/src/localized-docs/adapters/handoff/routing.ts',
     ]) {
       const gitZh = fingerprint('zh-CN', 'git')
       const feishuZh = fingerprint('zh-CN', 'feishu')
@@ -449,6 +450,12 @@ test('guides-assembly-identity folds toc YAML and source mode under git while ke
       assert.notEqual(fingerprint('zh-CN', 'feishu'), feishuZh, module)
       assert.equal(fingerprint('en', 'git'), gitEn, module)
     }
+
+    const gitZh = fingerprint('zh-CN', 'git')
+    const feishuZh = fingerprint('zh-CN', 'feishu')
+    fs.appendFileSync(path.join(copyRoot, 'packages/docs-tooling/src/toc/adapters/git-blobs.ts'), '\n// batch decoder\n')
+    assert.notEqual(fingerprint('zh-CN', 'git'), gitZh)
+    assert.notEqual(fingerprint('zh-CN', 'feishu'), feishuZh)
   } finally {
     fs.rmSync(copyRoot, { recursive: true, force: true })
   }
