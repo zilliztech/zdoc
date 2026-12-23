@@ -13,6 +13,7 @@ import Admonition from '@theme/Admonition';
 import Mermaid from '@theme/Mermaid';
 import FeatureCardGrid, {FeatureCard} from '../../components/FeatureCardGrid';
 import FeatureNote from '../../components/FeatureNote';
+import ImageCarousel from '../../components/ImageCarousel';
 import NextChannel from '../../components/NextChannel';
 import UI from '../../components/UI';
 import CloudRegions from '../../components/CloudRegions';
@@ -86,6 +87,7 @@ const MDXComponents = {
   FeatureCardGrid,
   FeatureCard,
   FeatureNote,
+  ImageCarousel,
   // Live Zilliz Cloud region/feature/IP tables backed by the cloud-data CMS.
   CloudRegions,
   CloudFeatures,
