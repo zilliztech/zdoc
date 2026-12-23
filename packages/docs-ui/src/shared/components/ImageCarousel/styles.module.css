@@ -1,0 +1,128 @@
+/* Chip tabs and the in-chip progress sweep follow the home hero's slide picker
+   (Hero/styles.module.css) and the shared --zd-tab-chip-* tokens. */
+.carousel {
+  margin: 1.25rem 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tab {
+  position: relative;
+  overflow: hidden;
+  padding: 5px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--zd-tab-chip-bg);
+  color: var(--zd-tab-chip-ink);
+  font-family: var(--ifm-font-family-base);
+  font-size: 14px;
+  font-weight: var(--zd-tab-chip-weight);
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab:hover {
+  background: var(--zd-tab-chip-bg-hover);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--zd-tab-chip-bg-active);
+  color: var(--zd-tab-chip-ink-active);
+  cursor: default;
+}
+
+.tabLabel {
+  position: relative;
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.18);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.progressRunning {
+  animation-name: carouselSweep;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--zd-tab-chip-bg);
+  color: var(--zd-tab-chip-ink);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.toggle:hover {
+  background: var(--zd-tab-chip-bg-hover);
+}
+
+.viewport {
+  overflow: hidden;
+  border-radius: var(--zd-doc-image-radius);
+  box-shadow: 0 0 0 1px var(--zd-doc-image-stroke);
+  touch-action: pan-y;
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.5s var(--zd-hover-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.slide > p,
+.slide > p > span {
+  margin: 0;
+}
+
+/* The viewport draws the rounded stroke, so each image frame drops its own. */
+.slide > p > span {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@keyframes carouselSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}
