@@ -191,6 +191,7 @@
       "ws@>=8 <9": "8.23.3"
     },
     "patchedDependencies": {
+      "react-dom@18.3.1": "patches/react-dom@18.3.1.patch",
       "sockjs@0.3.24": "patches/sockjs@0.3.24.patch"
     }
   },
