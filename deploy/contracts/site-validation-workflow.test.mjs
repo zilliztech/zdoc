@@ -303,6 +303,23 @@ test('pull requests run the post-sync Guides checks before merge', async () => {
     .some(line => line.trim() === 'test "$TOOLING_RESULT" = success')));
 });
 
+test('site builds keep exact history without hydrating old blobs for rename detection', async () => {
+  const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
+  const {jobs} = yaml.load(workflow);
+  for (const [job, site] of [['build_en', 'en'], ['build_zh_cn', 'zh-CN']]) {
+    const {steps} = jobs[job];
+    const checkout = steps.find(step => step.uses === 'actions/checkout@v5');
+    assert.equal(checkout.with.ref, '${{ needs.classify.outputs.source_sha }}');
+    assert.equal(checkout.with['fetch-depth'], 0);
+    assert.equal(checkout.with.filter, 'blob:none');
+    const build = steps.find(step => step.run === `pnpm build:${site}`);
+    assert.equal(build.env.GIT_CONFIG_COUNT, '1');
+    assert.equal(build.env.GIT_CONFIG_KEY_0, 'diff.renames');
+    assert.equal(build.env.GIT_CONFIG_VALUE_0, 'false');
+    assert.doesNotMatch(jobBlock(workflow, job), /Fetch immutable Reference source commit|git fetch --no-tags --depth=1/);
+  }
+});
+
 test('site validation runs isolated named builds and a stable aggregate gate', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   assert.match(workflow, /^  build_en:$/m);
@@ -313,11 +330,6 @@ test('site validation runs isolated named builds and a stable aggregate gate', a
   assert.match(workflow, /test -s build\/en\/ja-JP\/docs\/home\.html/);
   assert.match(workflow, /^  build_zh_cn:$/m);
   assert.match(workflow, /if: needs\.classify\.outputs\.build_zh_cn == 'true' && needs\.classify\.outputs\.skip_content != 'true'/);
-  for (const job of ['build_zh_cn']) {
-    const block = jobBlock(workflow, job);
-    assert.match(block, /uses: actions\/checkout@v5\n\s+with:\n(?:\s+ref:.*\n)?\s+fetch-depth: 0/);
-    assert.doesNotMatch(block, /Fetch immutable Reference source commit|git fetch --no-tags --depth=1/);
-  }
   assert.match(workflow, /run: pnpm build:zh-CN/);
   assert.doesNotMatch(jobBlock(workflow, 'build_zh_cn'), /pnpm check:/);
   assert.match(jobBlock(workflow, 'build_zh_cn'), /pnpm docs-tooling validate-reference --site zh-CN[\s\S]*pnpm build:zh-CN/);
