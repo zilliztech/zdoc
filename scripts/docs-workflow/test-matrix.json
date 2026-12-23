@@ -2688,6 +2688,29 @@
       "reason": "The Terraform upstream lane rides the shared upstream loop (design 13 section 6 P2, design 14): daily release watchdog with auto-refresh dispatch, pinned-schema reproducibility gate, and reviewed draft-PR refresh workflow. Registered in common/upstream/lanes.js and enforced by lane-contract.test.js. US-08C/PR-8b adds same-batch zh-CN overlay completion through the shared translation stage (full overlay format preserved, existing reviewed values kept, removed keys cleaned, report pending vs stage/apply/publish fail-closed, bilingual generation smoke). US-10 (PR-10) adds the Terraform prose-patch agent stage adapter (default off) over the shared runtime/provider: existing page summaries and attribute/block descriptions only (existing page schema + structural projection checked), proposals write nothing and apply writes only the isolated staged meta tree then feeds the zh-CN overlay translation stage; short-term artifacts stay in the 14-day refresh evidence and final applied/rejected decisions append to the new empty meta/upstream/decisions.jsonl store. The refresh workflow exposes whitelisted agent_mode/agent_max_items inputs plus TERRAFORM_UPSTREAM_AGENT_MODE/TERRAFORM_UPSTREAM_AGENT_MAX_ITEMS vars on the shared D6 provider chain. PR-9 (H13) migrates the Terraform description overlay keys from the English source string to the stable `<page-slug>#<attribute-path>` identity (`identityDescriptions: true`, schema `translation.overlay.descriptions_key`), with legacy string-key overlays still readable and migrated on the first stage/apply run, stale-key cleanup and per-key sourceHash provenance preserved, and locale-invariant examples/import/static labels unchanged. PR-11 (H14) completes the ja-JP same-batch slice behind the lane-config gate (`translation.locales` lists `ja-JP`; committed default zh-CN-only): the refresh CLI resolves translation locales from the lane config (`--translation-locales` overrides one run, unknown/dropped-primary values fail closed), the reconcile runs the shared stage per locale in one refresh with per-locale overlays (`i18n/ja-JP.json`), provenance sidecars, `translation-pending.ja-JP.json` and the aggregate fail-closed gate, the smoke gate generates ja pages only while ja is complete, and the refresh report renders per-locale pending lines. The publication-side ja wiring (generator locales, `terraformJaPublicationEnabled` owned-target gate, fetch group ownership, sync-candidate/contract paths) lands in the same PR and stays byte-identical while disabled; producing the actual ja overlay needs a real paid translation run under the usual cost authorization."
     },
     {
+      "id": "reference-translate-overlay",
+      "paths": [
+        "scripts/reference-upstream/**",
+        "scripts/terraform-upstream/translate-overlay-adapter.js",
+        "scripts/terraform-upstream/translate-overlay-adapter.test.js",
+        "scripts/terraform-upstream/translate-overlay-workflow.test.js",
+        ".github/workflows/terraform-translate-overlay.yml"
+      ],
+      "focusedTests": [
+        "node --test scripts/reference-upstream/translate-overlay.test.js",
+        "node --test scripts/terraform-upstream/translate-overlay-adapter.test.js",
+        "node --test scripts/terraform-upstream/translate-overlay-workflow.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:terraform-upstream",
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The standalone overlay translation runner (design .claude/specs/2026-12-23-reference-translate-overlay-design.md): a shared lane-parametric core with a static adapter registry drives each cloud-only lane's existing translation module directly against the committed state, bypassing the release-bump coupling (terraform first: the ja-JP backfill; cloud-sdk P3b rides the same core later). The core validates lane/locale/mode against the shared stage guards, passes budget/item caps through to the stage's own accounting, and always retains run evidence (run-report.json/md, including the pending list of a failed run); the terraform adapter mirrors the reconcile per-locale flow (committed pages, per-locale overlay + provenance sidecar) and writes `meta/i18n/<locale>.json` + `i18n/<locale>.provenance.json` only when an apply run is complete — an incomplete run writes nothing and keeps the lane tree byte-identical, and other locales' artifacts are never touched. The dispatch-only workflow defaults to the free report mode, gates the paid apply behind an explicit choice with the TERRAFORM_TRANSLATE_OVERLAY_DISABLED kill switch, whole-value input validation and single-flight concurrency, rides the shared D6 provider chain, delivers a path-scoped Draft PR (meta i18n only) with the built-in GITHUB_TOKEN, and never auto-merges; the ja activation flip (lane.yaml translation locales/publication locales/overlay files) stays a separate human-approved PR. Tests inject fake clients only (zero network/paid calls)."
+    },
+    {
       "id": "cloud-sdk-upstream-watchdog",
       "paths": [
         "scripts/cloud-sdk-upstream/**",

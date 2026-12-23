@@ -134,6 +134,7 @@ test('every dispatch-pr-validation caller writes a repository-relative plan', ()
     'shared-docs-cloud-pages-refresh.yml',
     'shared-docs-cloud-pages-register.yml',
     'shared-docs-manual-update.yml',
+    'terraform-translate-overlay.yml',
     'terraform-upstream-refresh.yml',
   ])
   for (const { file, invocations } of callers) {

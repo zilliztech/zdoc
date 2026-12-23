@@ -47,6 +47,12 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // the non-reviewed proposal channel + decisions store only; it never pushes
   // master or dev and never auto-merges.
   ['cloud-sdk-english-curation.yml', new Set(['curate'])],
+  // The dispatch-only terraform overlay translation workflow pushes one
+  // run-scoped branch with the built-in GITHUB_TOKEN and opens a Draft PR with
+  // the translated lane overlay + provenance sidecar only (path-scoped to the
+  // terraform meta i18n tree); it never pushes master or dev and never
+  // auto-merges.
+  ['terraform-translate-overlay.yml', new Set(['translate-overlay'])],
   // The GA4 404 remediation pushes one remediation branch per classified
   // batch with the built-in GITHUB_TOKEN (remediation job) and applies triage
   // replies to that branch with the PAT so the synchronize event keeps re-running
@@ -118,6 +124,10 @@ const publishingWorkflows = new Set([
   // the non-reviewed proposal channel + decisions store only, using the
   // built-in GITHUB_TOKEN and explicit validation dispatch.
   'cloud-sdk-english-curation.yml',
+  // The dispatch-only terraform overlay translation workflow delivers a Draft
+  // PR with the translated lane overlay + provenance sidecar only, using the
+  // built-in GITHUB_TOKEN and explicit validation dispatch.
+  'terraform-translate-overlay.yml',
   // The following lanes deliver their PR with the built-in GITHUB_TOKEN (PR author
   // github-actions[bot]) and dispatch the validation workflows explicitly, so they carry a
   // real contents: write ceiling like the REST refresh lane. The remediation pair keeps the
@@ -2007,6 +2017,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (file === '_shared-docs-adjudicate-apply.yml') validateSharedDocsMarkerDispatchWiring(workflow, source, file, errors)
     if (file === 'cloud-sdk-upstream-refresh.yml') validateCloudSdkUpstreamRefreshWorkflow(workflow, source, file, errors)
     if (file === 'cloud-sdk-english-curation.yml') validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors)
+    if (file === 'terraform-translate-overlay.yml') validateTerraformTranslateOverlayWorkflow(workflow, source, file, errors)
     if (file === 'cli-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'CLI_UPSTREAM_AGENT'})
     if (file === 'terraform-upstream-refresh.yml') validateProseAgentRefreshWorkflow(workflow, source, file, errors, {laneVarPrefix: 'TERRAFORM_UPSTREAM_AGENT'})
     if (file === 'shared-docs-promote-guides.yml') validateSharedDocsPromoteGuidesWorkflow(workflow, source, file, errors)
@@ -4225,6 +4236,127 @@ function validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors)
   }
   if (/REST_UPSTREAM_REFRESH_PAT/.test(source)) fail('the curation workflow never reads the refresh dispatch PAT')
   if (/--promote\b/.test(source)) fail('the curation workflow must never promote proposals into reviewed en.json')
+}
+
+// The dispatch-only terraform overlay translation workflow (design:
+// .claude/specs/2026-12-23-reference-translate-overlay-design.md): default
+// report mode never calls a model, the paid apply run is fail-closed with
+// budget/item caps, delivery is path-scoped to the terraform meta i18n tree
+// and lands in a Draft PR that never auto-merges. The ja publication flip is
+// a separate human-approved PR.
+function validateTerraformTranslateOverlayWorkflow(workflow, source, file, errors) {
+  const fail = message => errors.push(`${file}: ${message}`)
+  const triggers = workflow.on ?? workflow[true] ?? {}
+  if (JSON.stringify(Object.keys(triggers)) !== JSON.stringify(['workflow_dispatch'])) {
+    fail('the overlay translation workflow must be dispatch-only (workflow_dispatch)')
+  }
+  const inputs = triggers.workflow_dispatch?.inputs ?? {}
+  const mode = inputs.mode
+  if (!mode || mode.type !== 'choice' || mode.default !== 'report' ||
+      JSON.stringify(mode.options) !== JSON.stringify(['report', 'apply'])) {
+    fail('mode must be a choice input with options [report, apply] defaulting to report')
+  }
+  if (!inputs.budget_usd || inputs.budget_usd.type !== 'string' || inputs.budget_usd.default !== '5') {
+    fail('budget_usd must be an optional string input defaulting to 5')
+  }
+  if (!inputs.max_items || inputs.max_items.type !== 'string' || inputs.max_items.default !== '600') {
+    fail('max_items must be an optional string input defaulting to 600')
+  }
+  const job = workflow.jobs?.['translate-overlay']
+  if (!job || !Number.isFinite(job['timeout-minutes'])) {
+    fail('the translate-overlay job must declare a bounded timeout')
+    return
+  }
+  const steps = job.steps ?? []
+  const byName = name => steps.find(step => step.name === name)
+  const modeStep = byName('Resolve the overlay run mode')
+  if (!modeStep || modeStep.id !== 'overlay_mode') {
+    fail('the run mode must be resolved by the dedicated "Resolve the overlay run mode" step with id overlay_mode')
+  } else {
+    const env = modeStep.env ?? {}
+    if (env.OVERLAY_MODE_INPUT !== "${{ inputs.mode || 'report' }}") fail('the mode dispatch input must reach the resolver through env')
+    if (env.OVERLAY_KILL_SWITCH !== "${{ vars.TERRAFORM_TRANSLATE_OVERLAY_DISABLED || '' }}") fail('the kill switch repo variable must reach the resolver through env')
+    const run = modeStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the mode resolver script')
+    if (!run.includes('report|apply)')) fail('the mode value must be whitelisted by a whole-value case glob before anything echoes it')
+    if (!run.includes('TERRAFORM_TRANSLATE_OVERLAY_DISABLED') || !run.includes("mode='off'")) {
+      fail('the mode resolver must honor the TERRAFORM_TRANSLATE_OVERLAY_DISABLED kill switch')
+    }
+  }
+  const capsStep = byName('Resolve the overlay run caps')
+  if (!capsStep || capsStep.id !== 'overlay_caps') {
+    fail('the run caps must be resolved by the dedicated "Resolve the overlay run caps" step with id overlay_caps')
+  } else {
+    const env = capsStep.env ?? {}
+    if (env.BUDGET_USD_INPUT !== "${{ inputs.budget_usd || '5' }}") fail('the budget_usd dispatch input must reach the resolver through env')
+    if (env.MAX_ITEMS_INPUT !== "${{ inputs.max_items || '600' }}") fail('the max_items dispatch input must reach the resolver through env')
+    const run = capsStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the caps resolver script')
+    if (!run.includes('*[!0-9]*|0)')) fail('the caps resolver must reject non-integer and non-positive values with a whole-value case glob')
+  }
+  const runStep = byName('Run the overlay translation stage')
+  if (!runStep || runStep.id !== 'overlay_run') {
+    fail('the stage must run in the dedicated "Run the overlay translation stage" step with id overlay_run')
+  } else {
+    if (String(runStep.if || '').trim() !== "${{ steps.overlay_mode.outputs.mode != 'off' }}") {
+      fail('the stage run step must be skipped when the resolved mode is off')
+    }
+    const env = runStep.env ?? {}
+    if (env.OVERLAY_MODE !== '${{ steps.overlay_mode.outputs.mode }}') fail('the mode must come from the resolved step output')
+    if (env.OVERLAY_BUDGET_USD !== '${{ steps.overlay_caps.outputs.budget_usd }}') fail('the budget cap must come from the resolved step output')
+    if (env.OVERLAY_MAX_ITEMS !== '${{ steps.overlay_caps.outputs.max_items }}') fail('the item cap must come from the resolved step output')
+    if (env.AGENTIC_PROVIDER_API_KEY !== '${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}') {
+      fail('the gateway key rides the exact provisioned chain (AGENTIC_PROVIDER_API_KEY || DEEPSEEK_API_KEY)')
+    }
+    if (env.REST_UPSTREAM_AGENT_MODEL !== '${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}') {
+      fail('the agent model must ride the provisioned shared chain')
+    }
+    if (env.REST_UPSTREAM_AGENT_BASE_URL !== '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}') {
+      fail('the agent base URL must ride the provisioned shared chain')
+    }
+    const run = runStep.run || ''
+    if (run.includes('${{')) fail('no GitHub expression is substituted inside the overlay run script')
+    if (!run.includes('--lane terraform')) fail('the runner must target the terraform lane')
+    if (!run.includes('--locale ja-JP')) fail('the overlay stage must run the authorized ja-JP locale scope')
+    if (!run.includes('--mode "$OVERLAY_MODE"')) fail('the runner must receive the resolved mode with the report default')
+    if (!run.includes('--budget-usd "$OVERLAY_BUDGET_USD"') || !run.includes('--max-items "$OVERLAY_MAX_ITEMS"')) {
+      fail('the runner must receive the resolved budget and item caps')
+    }
+    if (!run.includes('--out-dir tmp/terraform-translate-overlay')) fail('the runner must retain its evidence in tmp/terraform-translate-overlay')
+  }
+  const deliveryStep = byName('Guard the overlay delivery scope')
+  if (!deliveryStep || deliveryStep.id !== 'delivery') {
+    fail('delivery must run in the dedicated "Guard the overlay delivery scope" step with id delivery')
+  } else {
+    if (String(deliveryStep.if || '').trim() !== "${{ steps.overlay_mode.outputs.mode == 'apply' }}") {
+      fail('delivery to the repository tree must be restricted to apply mode')
+    }
+    const env = deliveryStep.env ?? {}
+    if (env.META !== 'packages/docs-tooling/src/reference/terraform/meta') fail('delivery must target the terraform meta tree only')
+    const run = deliveryStep.run || ''
+    if (!run.includes("grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/terraform/meta/i18n/'")) {
+      fail('delivery must be path-scoped to the terraform meta i18n tree')
+    }
+    if (!run.includes('pnpm test:terraform-upstream') || !run.includes('pnpm test:terraform-publication-contract')) {
+      fail('delivery must run the terraform upstream and publication contract gates')
+    }
+    if (!run.includes('git add "$META/i18n"')) fail('delivery must stage only the terraform meta i18n tree')
+    if (!run.includes('git diff --cached --check')) fail('delivery must run git diff --check before committing')
+  }
+  const prStep = byName('Open the overlay translation Draft PR')
+  if (!prStep) {
+    fail('the overlay workflow must open its Draft PR in a dedicated step')
+  } else {
+    const env = prStep.env ?? {}
+    if (env.GITHUB_TOKEN !== '${{ github.token }}' || env.GH_TOKEN !== '${{ github.token }}') {
+      fail('the Draft PR delivery must use the built-in GITHUB_TOKEN')
+    }
+    const run = prStep.run || ''
+    if (!run.includes('--draft')) fail('the overlay PR must be opened as a Draft PR')
+    if (/--auto-merge|gh pr merge/.test(run)) fail('the overlay PR must never auto-merge')
+    if (!run.includes('dispatch-pr-validation.js')) fail('the overlay PR must dispatch validation workflows explicitly')
+  }
+  if (/REST_UPSTREAM_REFRESH_PAT/.test(source)) fail('the overlay workflow never reads the refresh dispatch PAT')
 }
 
 // The CLI and Terraform refresh lanes' prose-patch agent stage (US-10, PR-10)

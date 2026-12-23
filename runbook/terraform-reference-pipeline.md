@@ -124,8 +124,9 @@ still keys off `translation.locales`).
 Activation is one reviewed change that lands **together**:
 
 1. a complete, reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`
-   (produced by a refresh run's translation stage — a real model run needs
-   the usual cost authorization),
+   (produced by a refresh run's translation stage or by the standalone
+   overlay runner below — a real model run needs the usual cost
+   authorization),
 2. `translation.locales: [zh-CN, ja-JP]` (translation stage) **and**
    `translation.publication_locales: [zh-CN, ja-JP]` (sync publication) in
    `lane.yaml`, and
@@ -144,6 +145,39 @@ Enabling ja without the overlay is safe: the refresh `report` lists every
 missing ja key, `stage`/`apply` fail closed, and the generator rejects ja
 generation with `TERRAFORM_TRANSLATION_MISSING: ja-JP` — production stays on
 the zh-CN behavior until the overlay is complete.
+
+### Standalone overlay translation (no bump required)
+
+Lane translation normally runs only inside a refresh apply, which requires a
+new provider release: when the pin is already current, the refresh returns
+`status: current` before any translation runs. The dispatch-only
+`terraform-translate-overlay.yml` workflow runs the shared standalone runner
+(`scripts/reference-upstream/translate-overlay.js` with the terraform adapter)
+against the **committed** meta tree instead, so translation work that became
+ready after the last bump (the ja-JP first run) is not stranded on the next
+release.
+
+- **Free dry run** (no model calls, no repo writes): dispatch
+  `terraform-translate-overlay.yml` with `mode=report`. The run summary and
+  the `terraform-translate-overlay-<run_id>` artifact carry the exact pending
+  keys (`run-report.json`/`run-report.md`).
+- **Paid run**: dispatch with `mode=apply` (caps: `budget_usd` default 5,
+  `max_items` default 600; the kill switch
+  `vars.TERRAFORM_TRANSLATE_OVERLAY_DISABLED=true` disables the workflow). A
+  complete run delivers ONLY `meta/i18n/ja-JP.json` +
+  `i18n/ja-JP.provenance.json` into a Draft PR (branch
+  `terraform-translate-overlay/<run_id>`); an incomplete run fails closed,
+  writes nothing into the lane tree, and retains its evidence. The workflow
+  never merges; a human merges the Draft PR.
+- **Activation stays separate**: after the overlay lands, apply the ja-JP
+  enablement checklist above as its own reviewed PR (lane.yaml
+  `translation.locales` + `translation.publication_locales` + the contract
+  ja paths — `check:sync-policy` enforces the lockstep).
+
+The runner core is lane-parametric (`--lane` over the four cloud-only lanes);
+other lanes register adapters only when they have a real stranded-translation
+need (cloud-sdk P3b rides the same core when its first reviewed-English batch
+lands).
 
 ### Optional prose-patch agent stage
 

@@ -4759,6 +4759,59 @@ test('the exact-head write review approval workflow rejects gate-weakening mutat
   }
 })
 
+test('the terraform overlay translation workflow rejects default-paid, private-credential, kill-switch and delivery mutations', () => {
+  const sourceDirectory = path.join(process.cwd(), '.github', 'workflows')
+  const file = 'terraform-translate-overlay.yml'
+  const mutations = [
+    ['a default-paid mode input', source => source.replace(
+      "        description: 'report lists the exact pending keys without model calls or repo writes; apply is the paid run that writes the ja overlay'\n        required: false\n        default: 'report'",
+      "        description: 'report lists the exact pending keys without model calls or repo writes; apply is the paid run that writes the ja overlay'\n        required: false\n        default: 'apply'"),
+      'terraform-translate-overlay.yml: mode must be a choice input with options [report, apply] defaulting to report'],
+    ['a lane-private provider key', source => source.replace(
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}',
+      'AGENTIC_PROVIDER_API_KEY: ${{ secrets.TERRAFORM_OVERLAY_KEY }}'),
+      'terraform-translate-overlay.yml: the gateway key rides the exact provisioned chain (AGENTIC_PROVIDER_API_KEY || DEEPSEEK_API_KEY)'],
+    ['a mode resolver without the kill switch', source => source.replace(
+      "          if [ \"$OVERLAY_KILL_SWITCH\" = 'true' ]; then\n            echo '::notice::TERRAFORM_TRANSLATE_OVERLAY_DISABLED is true; the overlay translation run is disabled'\n            mode='off'\n          fi\n", ''),
+      'terraform-translate-overlay.yml: the mode resolver must honor the TERRAFORM_TRANSLATE_OVERLAY_DISABLED kill switch'],
+    ['a delivery that escapes the meta i18n path scope', source => source.replace(
+      "grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/terraform/meta/i18n/'",
+      "grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/terraform/meta/'"),
+      'terraform-translate-overlay.yml: delivery must be path-scoped to the terraform meta i18n tree'],
+    ['a delivery without the publication contract gate', source => source.replace(
+      '          pnpm test:terraform-publication-contract\n',
+      ''),
+      'terraform-translate-overlay.yml: delivery must run the terraform upstream and publication contract gates'],
+    ['a non-draft overlay PR', source => source.replace(
+      "            --label 'terraform-translate-overlay' \\\n            --label 'awaiting-adjudication' \\\n            --draft\n",
+      "            --label 'terraform-translate-overlay'\n"),
+      'terraform-translate-overlay.yml: the overlay PR must be opened as a Draft PR'],
+    ['an auto-merge overlay PR', source => source.replace(
+      '            --draft\n',
+      '            --draft\n          gh pr merge --auto\n'),
+      'terraform-translate-overlay.yml: the overlay PR must never auto-merge'],
+    ['a locale other than the authorized ja-JP scope', source => source.replace(
+      '            --locale ja-JP \\',
+      '            --locale fr-FR \\'),
+      'terraform-translate-overlay.yml: the overlay stage must run the authorized ja-JP locale scope'],
+  ]
+  for (const [name, mutate, expected] of mutations) {
+    const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'terraform-overlay-policy-'))
+    try {
+      fs.cpSync(sourceDirectory, directory, { recursive: true })
+      const destination = path.join(directory, file)
+      const original = fs.readFileSync(path.join(process.cwd(), '.github', 'workflows', file), 'utf8')
+      const mutated = mutate(original)
+      assert.notEqual(mutated, original, `${name} mutation must change source`)
+      fs.writeFileSync(destination, mutated)
+      const errors = validateWorkflowPolicies(directory)
+      assert.ok(errors.some(error => error.includes(expected)), `${name}: expected "${expected}"; got:\n${errors.join('\n')}`)
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true })
+    }
+  }
+})
+
 test('the cloud-sdk English curation workflow rejects default-on, private-credential, delivery and Draft-PR mutations', () => {
   const sourceDirectory = path.join(process.cwd(), '.github', 'workflows')
   const file = 'cloud-sdk-english-curation.yml'
