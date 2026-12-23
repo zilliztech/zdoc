@@ -2657,7 +2657,7 @@ ANN 検索を最適化するため、Zilliz Cloud は、検索の最適化を簡
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> `level` パラメーターは現在も **Public Preview** です。`5` より大きい値を設定できない場合、クラスターがこの機能を完全にはサポートしていない可能性があります。回避策として、代わりに `1` から `5` の範囲内の値を設定するか、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) にお問い合わせください。
+> `5` より大きい値を `level` パラメーターに設定できない場合、クラスターがこの機能を完全にはサポートしていない可能性があります。回避策として、代わりに `1` から `5` の範囲内の値を設定するか、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) にお問い合わせください。
 
 </Admonition>
 
@@ -2913,7 +2913,7 @@ zilliz vector search \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> `enable_recall_calculation` パラメーターは現在も **Public Preview** であり、互換性の問題により使用できない場合があります。サポートが必要な場合は、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) までお問い合わせください。
+> 互換性の問題により、`enable_recall_calculation` パラメーターを使用できない場合があります。サポートが必要な場合は、[Zilliz Cloud サポート](https://zilliz.com/contact-sales) までお問い合わせください。
 
 </Admonition>
 

@@ -561,9 +561,9 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "eba14bb3afd765364c9536d2996da6f992a0eec747e5a24fa41cae6417d9fdcc",
+      "sourceHash": "d1da3a92358ec654305682c6603daac11f9cdb795c03ff78a5e6c50ff48b5daa",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-12-16T08:49:38.390Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/count-entities.md": {
       "sourceHash": "dad02a276d99e6595b4bceb5765caa05c734a8736020c6825d5f758f1151f833",
@@ -841,9 +841,9 @@
       "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "257dd9d314f20471214828fb98807a4882c6bf5daa33d4ce2bdacc55570ae9b0",
+      "sourceHash": "3621ecbd46bf29e780ce516d702ff5f03f0ad7da9d5b521c3c45b6848c29a06e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-21T10:37:28.056Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "29b69f6a1c179d0ff84c7fe15cfd41c726c34f7782bf92b949152c4172580035",
@@ -936,9 +936,9 @@
       "translatedAt": "2026-12-16T08:51:04.139Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md": {
-      "sourceHash": "9b86b4e25b1d060d47fe4ea06fb3c2b0c748522d8659ec268b5de41731cae736",
+      "sourceHash": "c3c4dd681518e1b83e73f5af584470857fe7818b1000d860612609eccd98468b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "translatedAt": "2026-12-16T08:51:04.139Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/byoc/tutorials/get-started/faqs/faq-cluster.md": {
       "sourceHash": "f2ca5634b057caf9cd48d57d758eaa3d92c197057d620be14cb126d1a2982677",
@@ -1046,9 +1046,9 @@
       "translatedAt": "2026-12-16T08:55:47.443Z"
     },
     "content/en/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md": {
-      "sourceHash": "8e0f4e7e61a227434b44a4c027b46a1a6dec1977bc0f5439d90f1063649e2278",
+      "sourceHash": "98974886684213af0b3f8f4b3e5915ee8cd8985806f054ec0e25932081bfe805",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
-      "translatedAt": "2026-12-07T17:44:34.297Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/byoc/tutorials/management/access-control/privilege-reference/platform-privileges.md": {
       "sourceHash": "22e73c03a37f8b7fd23128596b38ed87e783c53a4c37866e3697b3c2416d4412",
@@ -1331,9 +1331,9 @@
       "translatedAt": "2026-12-16T19:54:01.059Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
-      "sourceHash": "82b932777780f747ba173b0ac19bb00a30f343a11a2f79c0c94953824332fbe3",
+      "sourceHash": "3ee0c3af58c51ed2ba2c063bcbacd8b1a6181990d4c3255b84ab5e61c94da64c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cost-management/analyze-cost.md",
-      "translatedAt": "2026-12-16T09:01:23.298Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/byoc/tutorials/management/identity-management/identity-management-overview.md": {
       "sourceHash": "b1a52a5538d172cb0def4b123867d95ab59057c22b3c45085b297c36be60c03b",
@@ -2146,9 +2146,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md": {
-      "sourceHash": "0e8d011d012fb3c2f9841690021f730894ccbe7c098dc83d9a1aff71a78957fc",
+      "sourceHash": "3bffd4d424ce22e9728843c784346a60e412396b5f66c16450a3037e4e0d801e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "translatedAt": "2026-12-16T18:16:59.032Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/count-entities.md": {
       "sourceHash": "dd7e747eeb74675293a590cdca9f0fb263c2d36bbb375e00ac6478d83594979b",
@@ -2426,9 +2426,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "0a2380f8d318d1647ee656e291b7aae5aa32b98b10871a7d9bf0d9c4cd930721",
+      "sourceHash": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-22T04:01:15.265Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "7c12104dc28fc5ecd32b04c3606ca9d631d8f831e1c111f6c1e6ba6574349870",
@@ -2551,9 +2551,9 @@
       "translatedAt": "2026-12-16T18:24:08.040Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-backup-and-restore.md": {
-      "sourceHash": "fd3bac700bacc32cd1a75f272fc2cded59bbecf736db557c5c6a23572da86a26",
+      "sourceHash": "36b8e6a568a1d8d6f46b28c25224f13252c845f7752407f66075d84b972d1632",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "translatedAt": "2026-12-16T18:24:08.040Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/faqs/faq-cluster.md": {
       "sourceHash": "d74695f443eb362cc6268b09e16666ced186a4afc2a3b1ed1390791a076a8a86",
@@ -2611,9 +2611,9 @@
       "translatedAt": "2026-12-16T18:24:08.040Z"
     },
     "content/en/guides/tutorials/get-started/feature-availability.md": {
-      "sourceHash": "f9cff93d10cfb3b8167f86e45886e56bf018c44d0d7acef3a2c9f478fcd21fcc",
+      "sourceHash": "5d88027257b6fcc79e17f5560f4311b61d50c05b7837f52cc5e422342a116cd8",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/feature-availability.md",
-      "translatedAt": "2026-12-22T04:14:40.923Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md": {
       "sourceHash": "241ace75d1ee49d839dfb21a39c566212b3acc0ae21f493f70eeee35ca04faa7",
@@ -2641,9 +2641,9 @@
       "translatedAt": "2026-12-16T18:34:21.789Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/changelogs.md": {
-      "sourceHash": "6e11b6889c15373f95bf68683b625550cfd8aecea2ce777e17694ccbdff1b1d2",
+      "sourceHash": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/changelogs.md",
-      "translatedAt": "2026-12-22T04:14:40.923Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-008.md": {
       "sourceHash": "03533638901b57da078c9942b61d3193f4141efbc25ba4f3c3a6725a08163b9b",
@@ -2686,9 +2686,9 @@
       "translatedAt": "2026-12-16T05:56:30.072Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md": {
-      "sourceHash": "2c2a641b4185207f4dd621160b3598c34ce90c15c21abbe2624f01ea8ecf42d4",
+      "sourceHash": "5990a72d02e107de6db487e6ff66c1228fec4d07f478034268891c9f744f9c4e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2100.md",
-      "translatedAt": "2026-12-16T05:56:30.072Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2102.md": {
       "sourceHash": "e89db2d79a01f7e3a1b4d34e4b6fbe62dd2bb8d4233ad64b64b8d4bf93f4b56c",
@@ -2706,19 +2706,19 @@
       "translatedAt": "2026-12-16T06:01:24.239Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2130.md": {
-      "sourceHash": "5feff8b85994f41a9dd803a5961f01a82f41a9a0d7f4339f574049255d7dc923",
+      "sourceHash": "46ac1e25bedaca99fcecef06d06b4f79bf2a9451dcc3b40f9afe1e96ab0f9cf3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2130.md",
-      "translatedAt": "2026-12-16T06:01:24.239Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2140.md": {
-      "sourceHash": "0ab320e2c87305a8624086d46fb983f3f5315a0c578adec93c701d56f1eb6978",
+      "sourceHash": "48a2523c86558bef2fead60b1cd9f9891c6ff5ce0cbd31408cad024c584a4dcb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2140.md",
-      "translatedAt": "2026-12-16T06:01:24.239Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2150.md": {
-      "sourceHash": "50b705fb465a0822222b1ac20e63610fc992198067f57ca6d71a85f8e0439eef",
+      "sourceHash": "2299b7c9b2646a951cbdb32fef93c7f99493716d6b90f30266854846d741b866",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2150.md",
-      "translatedAt": "2026-12-16T06:01:24.239Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2170.md": {
       "sourceHash": "6fe0fe2aeecb66fb2829fad77feb9c4b72134b9626d550b56487c3244499ddf0",
@@ -2726,9 +2726,9 @@
       "translatedAt": "2026-12-16T06:01:24.239Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2180.md": {
-      "sourceHash": "2a3c319412ddcb6d79df31cda438db44bd339f68b4d630150b23326f9ec00624",
+      "sourceHash": "949f1633eeabc7a8f5cf8b5f8d83195da3f2506dce487d9ba0689cad242d508c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2180.md",
-      "translatedAt": "2026-12-16T06:01:24.239Z"
+      "translatedAt": "2026-12-23T03:49:58.109Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-220.md": {
       "sourceHash": "27dd3a84521f8275641f14518a15a9e7b7c94a3998bb8a8ba84b19e56c5235d8",

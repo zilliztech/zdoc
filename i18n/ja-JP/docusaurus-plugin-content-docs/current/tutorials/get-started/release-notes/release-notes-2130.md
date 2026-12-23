@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud は現在、Public Preview で Milvus 2.5 をサポートしており、セマンティック検索を補完する全文検索を導入しています。効率的な保存と検索のために BM25 メトリックとスパースベクトルを使用することで、この機能によりユーザーは変換なしで直接テキストをクエリできます。このアップデートでは、Private Link により BYOC デプロイメントも強化され、セキュリティの向上、コンプライアンス対応の容易化、ネットワーク設定の簡素化が実現されています。さらに、AWS CloudFormation による自動デプロイもサポートされ、大規模な小容量ファイルのインポート処理が最適化されて、より高速なデータ取り込みが可能になりました。 | Cloud"
+description: "Zilliz Cloud は Milvus 2.5 をサポートするようになり、セマンティック検索を補完する全文検索を導入しました。この機能では、効率的な保存と検索を実現する BM25 メトリクスとスパースベクトルを使用し、テキストを変換せずに直接クエリできます。また、今回のアップデートにより、Private Link を使用して BYOC デプロイメントのセキュリティを強化し、コンプライアンス対応を容易にし、ネットワーク設定を簡素化しています。さらに、AWS CloudFormation による自動デプロイメントがサポートされるようになり、大規模な小容量ファイルのインポート処理が最適化され、データ取り込みが高速化されました。 | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-release-notes-2130
@@ -18,19 +18,19 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 # リリースノート（2025年1月27日）
 
-Zilliz Cloud は現在、**Public Preview** で Milvus 2.5 をサポートしており、セマンティック検索を補完する全文検索を導入しています。効率的な保存と検索のために BM25 メトリックとスパースベクトルを使用することで、この機能によりユーザーは変換なしで直接テキストをクエリできます。このアップデートでは、Private Link により BYOC デプロイメントも強化され、セキュリティの向上、コンプライアンス対応の容易化、ネットワーク設定の簡素化が実現されています。さらに、AWS CloudFormation による自動デプロイもサポートされ、大規模な小容量ファイルのインポート処理が最適化されて、より高速なデータ取り込みが可能になりました。
+Zilliz Cloud は Milvus 2.5 をサポートするようになり、セマンティック検索を補完する全文検索を導入しました。この機能では、効率的な保存と検索を実現する BM25 メトリクスとスパースベクトルを使用し、テキストを変換せずに直接クエリできます。また、今回のアップデートにより、Private Link を使用して BYOC デプロイメントのセキュリティを強化し、コンプライアンス対応を容易にし、ネットワーク設定を簡素化しています。さらに、AWS CloudFormation による自動デプロイメントがサポートされるようになり、大規模な小容量ファイルのインポート処理が最適化され、データ取り込みが高速化されました。
 
 ## Milvus 互換性\{#milvus-compatibility}
 
 このリリースは **Milvus v2.4.x** と互換性があります。
 
-クラスターを **Public Preview** にアップグレードしたい場合、アップグレード後に **Milvus 2.5.x** の機能を利用できます。Zilliz Cloud コンソールの **クラスター Details** ページで **Try Preview Features** をクリックすると、**Public Preview** の機能の詳細を確認できます。
+クラスターをアップグレードする場合は、アップグレード後に **Milvus 2.5.x** の機能を利用できます。利用可能な機能の詳細を確認するには、Zilliz Cloud コンソールの **クラスター Details** ページで **Try Preview Features** をクリックしてください。
 
 ![KkqKbUfwwomTRBxKSwTcVjv0nLf](https://zdoc-images.s3.us-west-2.amazonaws.com/kkqkbufwwomtrbxkswtcvjv0nlf.png "KkqKbUfwwomTRBxKSwTcVjv0nLf")
 
-## Zilliz Cloud が Public Preview で Milvus 2.5 をサポートし、全文検索を導入\{#zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search}
+## Zilliz Cloud が Milvus 2.5 をサポートし、全文検索を導入\{#zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search}
 
-Zilliz Cloud は現在、**Public Preview** として提供される Milvus 2.5 と互換性があります。このアップデートでは、主要な新機能である **全文検索**（語彙検索またはキーワード検索とも呼ばれます）が導入されます。検索に不慣れな場合、全文検索では、Google で検索するのと同じように、ドキュメント内の特定の単語やフレーズを探してドキュメントを見つけることができます。これは、単に完全一致する単語を照合するのではなく意味の理解に重点を置く、既存の **セマンティック検索** 機能を補完するものです。
+Zilliz Cloud は Milvus 2.5 と互換性を持つようになりました。このアップデートでは、**全文検索**という主要な新機能が導入されています。これは、レキシカル検索またはキーワード検索とも呼ばれます。検索を始めたばかりの場合でも、全文検索を使用すれば、ドキュメント内の特定の単語やフレーズを探してドキュメントを見つけることができます。これは、Google で検索する場合と同様です。これは、単に単語の完全一致を探すのではなく、意味を理解することに重点を置く既存の**セマンティック検索**機能を補完します。
 
 この実装では、ドキュメント類似性のために **業界標準の BM25** メトリックを使用し、**スパースベクトル** をベースとしているため、効率的な保存と検索が可能です。簡単に言うと、スパースベクトルはほとんどの値がゼロになる形でテキストを表現します。大きなスプレッドシートの中で、いくつかのセルにだけ数値が入り、残りは空である状態を想像してください。この効率性は、ベクトルを検索の基盤とする Milvus の中核思想に沿ったものです。
 

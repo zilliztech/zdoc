@@ -28,7 +28,7 @@ import Admonition from '@theme/Admonition';
 
 機能の提供状況の詳細については、[現在の機能提供状況](/docs/feature-availability) を参照してください。
 
-## Merge Data API によるスキーマ進化 | PRIVATE\{#schema-evolution-via-merge-data-api}
+## Merge Data API によるスキーマ進化\{#schema-evolution-via-merge-data-api}
 
 GenAI 時代には、ビジネスロジックの迅速な反復により、これまで以上に頻繁にスキーマが変更されますが、そうした変更には依然として高いコストと運用上の複雑さが伴います。スキーマの更新では、多くの場合コレクションを再構築する必要があり、データのエクスポート、新しいフィールドのマージ、すべてのデータのゼロからの再インポートを行わなければなりません。この手作業は時間がかかり、エラーが発生しやすく、多くの場合、長時間の書き込み停止も必要です。
 
@@ -42,15 +42,15 @@ GenAI 時代には、ビジネスロジックの迅速な反復により、こ�
 
 </Admonition>
 
-この機能は現在 **Private Preview** です。アカウントで有効にするには、[サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。関連する RESTful API リファレンスページについては、[Merge Data](/reference/restful/merge-data-v2) を参照してください。
+関連する RESTful API リファレンスページについては、[Merge Data](/reference/restful/merge-data-v2) を参照してください。
 
-## Stage の導入：Zilliz Cloud のデータレイヤー | PRIVATE\{#introducing-stage-the-data-layer-of-zilliz-cloud}
+## Stage の紹介：Zilliz Cloud のデータレイヤー\{#introducing-stage-the-data-layer-of-zilliz-cloud}
 
 **Stage** を導入できることをうれしく思います。Stage はまったく新しい機能であり、**Zilliz Cloud の基盤となるデータレイヤー** です。
 
 Stage は、非構造化データ向けのマネージドかつクラウドネイティブなステージング領域を提供します。Stage は、ベクトルクラスターへの移行およびインポートに備えたデータのアップロード、キャッシュ、準備を含む、スケーラブルなデータ移動をサポートするために特別に設計されており、Zilliz の各種サービスにわたる ETL ワークフローの統合レイヤーとして機能します。
 
-この最初のリリース（**Private Preview**）では、ユーザーは次のことができます。
+この初期リリースでは、ユーザーは次のことができます：
 
 - **Stage の管理**：RESTful API を使用して、Stage の [Create](/reference/restful/create-volume-v2)、[list](/reference/restful/list-volumes-v2)、[delete](/reference/restful/delete-volume-v2) を実行できます。
 
@@ -61,8 +61,6 @@ Stage は、非構造化データ向けのマネージドかつクラウドネ�
     - **Import**：インポートジョブはステージングバックエンドとして Stage を受け入れるようになり、オブジェクトストレージへの依存を減らし、トークンの有効期限切れを回避できるほか、クラウドストレージに直接アクセスできないユーザーも簡単にデータを Zilliz Cloud に移動できます。詳細については、[Create Import Jobs](/reference/restful/create-import-jobs-v2) を参照し、**Request Body** で **Use Stage** を選択してください。
 
 Stage は間もなく、Backup、Import、ETL サービスなどの追加サービスと統合され、Zilliz Cloud 内での非構造化データ処理、データ共有、パイプライン駆動型のワークロードへのサポートを拡張する予定です。
-
-この機能は現在 **Private Preview** です。アカウントで有効にするには、[サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。
 
 ## スケジュールされたクラスタースケーリングが利用可能になりました\{#scheduled-cluster-scaling-now-available}
 
@@ -118,7 +116,7 @@ BYOC プロジェクト向けに、**Zilliz Cloud がカスタムインスタン
 
     </Admonition>
 
-- **Private Preview** と **Public Preview** の機能は、使用する前に確認できます。これらの機能を使用するには、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。
+- 新しくリリースされた機能は、使用する前にコンソールで確認できます。
 
 - インポートリクエストあたりの合計ファイルサイズが 100 GB から 1 TB に増加しました。
 

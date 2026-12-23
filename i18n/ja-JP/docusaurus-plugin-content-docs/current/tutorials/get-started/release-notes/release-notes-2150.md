@@ -28,7 +28,7 @@ Zilliz BYOC に複数の機能強化が導入され、BYOC プロジェクトの
 
 - このリリースより前に作成されたクラスターでは、Milvus v2.5.x の機能を試すために、次の図に示す黄色い四角のボタンをクリックする必要がある場合があります。
 
-現在、Milvus v2.5.x のすべての機能は引き続き **PUBLIC PREVIEW** です。
+アップグレード後、Milvus v2.5.x の機能を利用できるようになります。
 
 ![GeJSbANVto14OtxFg6zcPFAYnZz](https://zdoc-images.s3.us-west-2.amazonaws.com/gejsbanvto14otxfg6zcpfaynzz.png "GeJSbANVto14OtxFg6zcPFAYnZz")
 

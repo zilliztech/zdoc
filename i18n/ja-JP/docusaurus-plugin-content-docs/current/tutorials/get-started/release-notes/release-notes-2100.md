@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "今回のリリースでは、Zilliz Cloud にいくつかの重要なアップデートが加えられています。まず、自動スケーリングを提供し、最大 50 倍のコスト削減を可能にする Zilliz Cloud Serverless が GA となりました。Milvus 2.4 の機能が GA となり、スパースベクトル、マルチベクトルのハイブリッド検索、ファジーマッチング対応の転置インデックスなどの機能が導入されました。今回のリリースには、パブリックプレビュー版のマルチレプリカ機能も含まれており、複数のアベイラビリティゾーン（AZ）のレプリカにワークロードを分散することで、クエリのスループットと可用性を向上できます。さらに、Zilliz Cloud の新しい Migration Service は、オープンソース Milvus、pgvector、Elasticsearch からの移行をサポートし、Zilliz Cloud 内での組織内および組織間のデータ移行を可能にします。バックアップ、リストア、移行、ジョブ管理用に拡張された RESTful API により、ユーザーは自動化された運用ワークフローを構築できます。その他の機能強化には、Project Read-only Role のサポートと、クラスターおよびスナップショットの名前変更機能が含まれています。 | Cloud"
+description: "今回のリリースには、Zilliz Cloud Serverless の一般提供（GA）をはじめ、Zilliz Cloud の複数の重要なアップデートが含まれています。同サービスは自動スケーリングを提供し、最大 50 倍のコスト削減を可能にします。Milvus 2.4 の機能が一般提供（GA）となり、スパースベクトル、マルチベクトルハイブリッド検索、ファジーマッチング対応の転置インデックスなどが導入されました。今回のリリースには、マルチレプリカ機能も含まれています。ユーザーは、複数のアベイラビリティゾーン（AZ）にあるレプリカにワークロードを分散することで、クエリのスループットと可用性を向上できます。さらに、Zilliz Cloud の新しい Migration Service は、オープンソース Milvus、pgvector、Elasticsearch からの移行をサポートし、Zilliz Cloud 内での組織内および組織間のデータ移行を可能にします。バックアップ、リストア、移行、ジョブ管理向けに拡張された RESTful API により、ユーザーは自動化された運用ワークフローを構築できるようになります。その他の機能強化には、Project Read-only Role のサポートと、クラスターおよびスナップショットの名前変更機能が含まれています。 | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-release-notes-2100
@@ -18,7 +18,7 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 # リリースノート（2024年9月4日）
 
-今回のリリースでは、Zilliz Cloud にいくつかの重要なアップデートが加えられています。まず、**Zilliz Cloud Serverless の GA** により、自動スケーリングを提供し、最大 50 倍のコスト削減が可能になりました。**Milvus 2.4 の機能**が GA となり、スパースベクトル、マルチベクトルのハイブリッド検索、ファジーマッチング対応の転置インデックスなどの機能が導入されました。今回のリリースには、パブリックプレビュー版の**マルチレプリカ機能**も含まれており、複数のアベイラビリティゾーン（AZ）のレプリカにワークロードを分散することで、クエリのスループットと可用性を向上できます。さらに、Zilliz Cloud の新しい **Migration Service** は、オープンソース Milvus、pgvector、Elasticsearch からの移行をサポートし、Zilliz Cloud 内での組織内および組織間のデータ移行を可能にします。バックアップ、リストア、移行、ジョブ管理用に拡張された **RESTful API** により、ユーザーは自動化された運用ワークフローを構築できます。その他の機能強化として、Project Read-only ロールのサポートと、クラスターおよびスナップショットの名前変更機能が含まれています。
+今回のリリースには、**Zilliz Cloud Serverless の一般提供（GA）** をはじめ、Zilliz Cloud の複数の重要なアップデートが含まれています。同サービスは自動スケーリングを提供し、最大 50 倍のコスト削減を可能にします。**Milvus 2.4 の機能** が一般提供（GA）となり、スパースベクトル、マルチベクトルハイブリッド検索、ファジーマッチング対応の転置インデックスなどが導入されました。今回のリリースには、**マルチレプリカ機能** も含まれています。ユーザーは、複数のアベイラビリティゾーン（AZ）にあるレプリカにワークロードを分散することで、クエリのスループットと可用性を向上できます。さらに、Zilliz Cloud の新しい **Migration Service** は、オープンソース Milvus、pgvector、Elasticsearch からの移行をサポートし、Zilliz Cloud 内での組織内および組織間のデータ移行を可能にします。バックアップ、リストア、移行、ジョブ管理向けに拡張された **RESTful API** により、ユーザーは自動化された運用ワークフローを構築できるようになります。その他の機能強化には、Project Read-only Role のサポートと、クラスターおよびスナップショットの名前変更機能が含まれています。
 
 ### Milvus 互換性\{#milvus-compatibility}
 
@@ -34,7 +34,7 @@ Dedicated クラスターとは異なり、Serverless サービスでは使用�
 
 ### Zilliz Cloud における Milvus 2.4.x 新機能の GA\{#milvus-24x-new-features-ga-on-zilliz-cloud}
 
-Milvus 2.4 には、RAG やマルチモーダルデータ検索に役立つ実用的な機能が多数用意されています。これらの新機能を試す場合は、クラスターを Public Preview に更新できます。Milvus 2.4 はまだ安定版に達していないため、本番環境で Milvus 2.4 の機能を採用する際は注意してください。
+Milvus 2.4 は、RAG やマルチモーダルデータ検索向けの非常に実用的な機能を多数提供しています。これらの新機能を試す場合は、クラスターを更新できます。Milvus 2.4 はまだ安定版に達していないため、本番環境で Milvus 2.4 の機能を採用する際は注意してください。
 
 #### スパースベクトル\{#sparse-vector}
 
@@ -86,7 +86,7 @@ Zilliz Cloud でマルチレプリカを利用できるようになり、クラ�
 
 - **可用性の強化**: マルチレプリカは、複数のアベイラビリティゾーン（AZ）にレプリカを分散することで可用性を強化します。この構成により、AZ に障害が発生した場合でもデータへの継続的なアクセスが確保され、ミッションクリティカルなアプリケーションの信頼性が向上します。
 
-現在、マルチレプリカ機能はパブリックプレビュー中であり、Enterprise プランで利用できます。詳細は、[クラスタースケーリングの計画](/docs/plan-cluster-scaling) を参照してください。
+マルチレプリカ機能は Enterprise プランで利用できます。詳細は、[クラスタースケーリングの計画](/docs/plan-cluster-scaling) を参照してください。
 
 ### Migration Service\{#migration-service}
 

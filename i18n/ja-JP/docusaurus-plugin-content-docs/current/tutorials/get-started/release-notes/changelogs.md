@@ -70,15 +70,15 @@ import Grid from '@site/src/components/Grid';
 
         - 🔑 **[サービスアカウントによるアプリケーション ID と API キーの管理](./release-notes-2612#manage-application-identities-and-api-keys-with-service-accounts)**: アプリケーションと自動化に専用のアイデンティティを付与し、各サービスアカウントにロールを割り当て、個々のユーザーとは独立してその API キーを管理します。既存のカスタマイズ済み API キーは、値、有効期限、アクセス権を保持したままサービスアカウントにリンクされます。
 
-        - 🚀 **[Dedicated クラスターの作成時に Milvus バージョンを選択する](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**: Dedicated クラスターの作成時に、Milvus 2.6（GA）または利用可能な場合は Milvus 3.0（Public Preview）を選択します。GA バージョンがデフォルトで選択されます。
+        - 🚀 **[Dedicated クラスター作成時に Milvus バージョンを選択する](./release-notes-2612#choose-the-milvus-version-when-creating-a-dedicated-cluster)**: Dedicated クラスターを作成するときに、Milvus 2.6 または、利用可能な場合は Milvus 3.0 を選択します。デフォルトのバージョンは自動的に選択されます。
 
         - 📤 **[プラットフォーム監査ログのダウンロードと転送](./release-notes-2612#download-and-forward-platform-audit-logs)**: エクスポートごとに最大 100,000 件の条件に一致する組織監査レコードをダウンロードできます（クエリごとに最大 90 日間）。また、組織全体のイベントを Amazon S3、Google Cloud Storage、Azure Blob Storage、HTTPS エンドポイントのいずれかの宛先に継続的に転送できます。
 
         - 📊 **[Lake-Search のアクティビティと使用状況を監視する](./release-notes-2612#monitor-lake-search-activity-and-usage)**: クラスターのアクティビティとリクエストフェーズを確認し、各コンピュートアクティベーションが処理したリクエストを把握し、請求書用に Query CU または Indexing CU の使用状況をエクスポートします。
 
-        - 🪆 **[StructArray サブフィールドのネスト配列とスキーマ変更（Public Preview）](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**: スカラー配列サブフィールドを定義し、要素レベルで null 値を許可し、Milvus v3.0.x の Dedicated クラスターで既存の StructArray フィールドに null 許容サブフィールドを追加または削除します。
+        - 🪆 **[StructArray サブフィールドのネストされた配列とスキーマ変更](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**: スカラー配列サブフィールドを定義し、要素レベルで null 値を許可し、Milvus v3.0.x の Dedicated クラスターにある既存の StructArray フィールドで null 許容サブフィールドを追加または削除できます。
 
-        - 🗄️ **[Dedicated コレクションを外部コレクションのソースとして使用する（Public Preview）](./release-notes-2612#use-a-dedicated-collection-as-an-external-collection-source-public-preview)**: オブジェクトストレージにエクスポートせずに、Dedicated クラスター内の通常のコレクションをクエリします。ソースクラスターとターゲットの Lake-Search データベースは、同じプロジェクトおよびリージョンに存在する必要があります。
+        - 🗄️ **[Dedicated コレクションを外部コレクションのソースとして使用する](./release-notes-2612#use-a-dedicated-collection-as-an-external-collection-source-public-preview)**: オブジェクトストレージにエクスポートせずに、Dedicated クラスター内の通常のコレクションをクエリできます。ソースクラスターとターゲットの Lake-Search データベースは、同じプロジェクトおよびリージョンにある必要があります。
 
         - 🔐 **[BYOC の暗号化、ストレージ、移行](./release-notes-2612#byoc-encryption-storage-and-migration)**: Terraform の `bucket_info` 設定を使用して Dedicated BYOC クラスターごとに既存の Azure Blob Storage コンテナーを割り当て、ベクトル Transport Service でベクトルデータを移行し、外部ボリュームからデータをインポートします。
 
@@ -96,11 +96,11 @@ import Grid from '@site/src/components/Grid';
 
             - 💰 Lake-Search は、Google Cloud と Microsoft Azure でストレージとストレージリクエストを計測します。
 
-            - 🕐 対象となる Dedicated クラスター（On Request）でコレクションスナップショットをスケジュールし、最大 30 日間保持できます。
+            - 🕐 対象の Dedicated クラスターで、最大 30 日間の保持期間でコレクションスナップショットをスケジュールします。
 
             - 🔍 `IS NULL` と `IS NOT NULL` を使用してベクトルの可用性でフィルタリングします。
 
-            - 🧩 Function Chain（Public Preview）を使用して、ベクトル類似度と人気度や鮮度などのシグナルを組み合わせます。
+            - 🧩 Function Chain を使用して、ベクトル類似度を人気度や鮮度などのシグナルと組み合わせます。
 
     </div>
 
@@ -542,9 +542,9 @@ import Grid from '@site/src/components/Grid';
 
             - [テキストハイライター](./text-highlighter)
 
-        - 🤖 [OpenAI](./openai)、[Voyage AI](./voyage-ai)、[Cohere](./cohere) などのモデルベースの埋め込み関数、および [Cohere reranker](./cohere-model-ranker) や [Voyage AI reranker](./voyage-ai-model-ranker) などの再ランキング関数をパブリックプレビューで利用できます。
+        - 🤖 [OpenAI](./openai)、[Voyage AI](./voyage-ai)、[Cohere](./cohere) などのモデルベースの埋め込み関数と、[Cohere リランカー](./cohere-model-ranker)、[Voyage AI リランカー](./voyage-ai-model-ranker) などのリランキング関数。
 
-        - 🤖 ホスト型モデルをプライベートプレビューで利用できます。
+        - 🤖 ホスト型モデル。
 
         - 🛠️ インテリジェントな[動的レプリカオートスケーリング](/docs/auto-scaling)。
 
@@ -904,7 +904,7 @@ import Grid from '@site/src/components/Grid';
 
         - ☁️  Serverless クラスターが一般提供になりました
 
-        - 🔄  [マルチレプリカ](/docs/auto-scaling) がパブリックプレビューで利用可能になりました。
+        - 🔄  [マルチレプリカ](/docs/auto-scaling) が利用可能になりました
 
         - 📦  Zilliz Cloud にデータを移行するための移行サービス:
 
@@ -938,7 +938,7 @@ import Grid from '@site/src/components/Grid';
 
         - バックアップ、復元、移行、データインポート用の[📋  一元化されたジョブ監視](/docs/job-center)
 
-        - [📈  オートスケーリング](/docs/manage-cluster) がプライベートプレビューで利用可能になりました。
+        - [📈  オートスケーリング](/docs/manage-cluster) が利用可能になりました
 
         - 🖼️  画像検索で強化された Pipelines
 
@@ -1098,7 +1098,7 @@ import Grid from '@site/src/components/Grid';
 
         - **新しいリージョン**: 🇩🇪 AWS フランクフルト（aws-en-central-1）
 
-        - 🚀  Milvus v2.3.x がパブリックプレビューで利用可能になりました
+        - 🚀  Milvus v2.3.x が利用可能になりました
 
             - [範囲検索](./range-search)
 

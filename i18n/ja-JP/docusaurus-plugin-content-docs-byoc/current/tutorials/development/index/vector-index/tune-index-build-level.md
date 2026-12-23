@@ -27,7 +27,7 @@ Zilliz Cloud では、`build_level` というパラメーターが導入され�
 
 <Admonition type="info" title="Notes">
 
-この機能は現在 **PUBLIC REVIEW** 段階にあり、次の条件を満たす Dedicated クラスターにのみ適用されます。
+この機能は、次の条件を満たす Dedicated クラスターにのみ適用されます。
 
 - クラスターが **Performance-optimized**、**Capacity-optimized**、**Tiered-storage** タイプであること。
 
@@ -411,12 +411,12 @@ curl --request POST \
 
 <Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
-1. Click **+ Create コレクション** on the Collection tab in the target cluster.
+1. 対象クラスターの コレクション タブで、**+ Create Collection** をクリックします。
 
-1. On the **Create Collection** page, set up the スキーマ.
+1. **Create Collection** ページで、スキーマを設定します。
 
     ベクトルフィールドのデータ型が、有効なオプションである **FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかであることを確認してください。
 
-1. In the **Create インデックス** section, click **Edit Index**.
+1. **Create インデックス** セクションで、**Edit Index** をクリックします。
 
-1. In the prompted Edit ベクトル Index field, you can set **Metric Type** and **Index Build Level**.
+1. 表示された Edit ベクトル Index フィールドでは、**Metric Type** と **Index Build Level** を設定できます。

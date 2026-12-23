@@ -27,7 +27,7 @@ Zilliz Cloud では `build_level` というパラメーターが導入されて�
 
 <Admonition type="info" title="Notes">
 
-この機能は現在 **PUBLIC REVIEW** であり、次の条件をすべて満たす Dedicated クラスターにのみ適用されます：
+この機能は、次の条件を満たす Dedicated クラスターにのみ適用されます。
 
 - クラスターが **Performance-optimized**、**Capacity-optimized**、**Tiered-storage** タイプであること、および
 
@@ -417,6 +417,6 @@ curl --request POST \
 
     ベクトルフィールドのデータ型が、**FLOAT_VECTOR**、**FLOAT16_VECTOR**、**BFLOAT16_VECTOR** のいずれかの有効なオプションであることを確認してください。
 
-1. **Create インデックス** セクションで **Edit Index** をクリックします。
+1. **Create インデックス** セクションで、**Edit Index** をクリックします。
 
-1. 表示された Edit ベクトル Index フィールドで、**Metric Type** と **Index Build Level** を設定できます。
+1. 表示された Edit ベクトル Index フィールドでは、**Metric Type** と **Index Build Level** を設定できます。
