@@ -57,7 +57,7 @@ description: "(placeholder)"
 
         You can access collection-level metrics from the Console UI, Prometheus endpoint, or RESTful API.For details, refer to [Metrics Reference](/docs/metrics-alerts-reference) and [Integrate with Prometheus](/docs/prometheus-monitoring).
 
-        ## Access Logs | PUBLIC
+        ## Access Logs
 
         Zilliz Cloud now supports Access Logs for capturing query-level activity (Search, Hybrid Search, Query) on your clusters, designed for performance analysis and business insights. Key capabilities:
 

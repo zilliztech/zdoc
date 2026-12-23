@@ -9,7 +9,7 @@ Zilliz Cloud 引入了一个名为 `build_level` 的参数，该参数允许用�
 
 <Admonition type="info" title="注释">
 
-此功能为**公测版**特性，仅在满足以下情况下适用于 Dedicated 集群：
+此功能仅在满足以下情况下适用于 Dedicated 集群：
 
 - 集群类型为 **性能型** 或 **容量型**，并且
 

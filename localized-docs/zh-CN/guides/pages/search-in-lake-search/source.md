@@ -212,7 +212,6 @@ description: "(placeholder)"
 
 ## 必须应用的重要 Zilliz Cloud 事实
 
-- On-demand search 处于 Public Preview。
 - On-demand clusters 仅适用于 Enterprise projects。
 - On-demand 集群目前仅在部分地域可用。具体可用地域请参阅[《云服务提供商和地域》](https://docs.zilliz.com.cn/docs/cloud-providers-and-regions)。
 - On-demand databases 是 project-level resources，由 project 中所有 On-demand clusters 共享。

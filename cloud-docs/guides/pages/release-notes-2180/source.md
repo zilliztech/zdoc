@@ -13,7 +13,7 @@ All Zilliz Cloud clusters created after this release are compatible with **Milvu
 
 For details on feature availabilities, refer to [Current Feature Availability](/docs/feature-availability).
 
-## Schema Evolution via Merge Data API | PRIVATE
+## Schema Evolution via Merge Data API
 
 In the GenAI era, rapid iteration on business logic drives more frequent schema changes than ever, yet they remain costly and operationally complex. Updating a schema often means rebuilding the Collection: exporting data, merging new fields, and reimporting everything from scratch. This manual process is time-consuming, error-prone, and often requires prolonged write downtime.
 
@@ -27,15 +27,15 @@ During the merge process, writes to the base Collection must be suspended to ens
 
 </Admonition>
 
-This feature is currently in **Private Preview**. Please [contact support](https://support.zilliz.com/hc/en-us) to enable it for your account. For the related RESTful API reference page, refer to [Merge Data](/reference/restful/merge-data-v2).
+For the related RESTful API reference page, refer to [Merge Data](/reference/restful/merge-data-v2).
 
-## Introducing Stage: The Data Layer of Zilliz Cloud | PRIVATE
+## Introducing Stage: The Data Layer of Zilliz Cloud
 
 We're excited to introduce **Stage**, a brand-new capability and the foundational **Data Layer of Zilliz Cloud**.
 
 Stage provides a managed, cloud-native staging area for unstructured data. It is purpose-built to support scalable data movement, including uploading, caching, and preparing data for migration and import into vector clusters, serving as a unified layer for ETL workflows across Zilliz services.
 
-In this initial release (**Private Preview**), users can:
+In this initial release, users can:
 
 - **Manage stages** via RESTful APIs, including [Create](/reference/restful/create-volume-v2), [list](/reference/restful/list-volumes-v2), and [delete](/reference/restful/delete-volume-v2) stages
 
@@ -46,8 +46,6 @@ In this initial release (**Private Preview**), users can:
     - **Import**: Import jobs now accept Stage as a staging backend, reducing dependency on object storage, avoiding token expiration, and helping users without direct cloud storage access move data into Zilliz Cloud with ease. For details, refer to [Create Import Jobs](/reference/restful/create-import-jobs-v2) and select **Use Stage** in **Request Body**.
 
 Stage will soon be integrated with additional services like Backup, Import, and the ETL service, extending support to unstructured data processing, data sharing, and pipeline-driven workloads within Zilliz Cloud.
-
-This feature is currently in **Private Preview**. Please [contact support](https://support.zilliz.com/hc/en-us) to enable it for your account.
 
 ## Scheduled Cluster Scaling Now Available
 
@@ -103,7 +101,7 @@ For details, refer to [Deploy BYOC on AWS](/docs/byoc/deploy-byoc-aws), [Deploy 
 
     </Admonition>
 
-- You can learn about the features in **Private Preview** and **Public Preview** before you use them. To use these features, contact [Zilliz Cloud support](https://support.zilliz.com/hc/en-us).
+- You can review newly released features in the console before you use them.
 
 - The total file size per import request has been increased from 100 GB to 1 TB.
 
