@@ -7,24 +7,28 @@ const path = require('node:path');
 const test = require('node:test');
 const {execFileSync} = require('node:child_process');
 
-const {SUPPORTED_CANDIDATE_DERIVED_PATHS, loadContract, verifySyncCandidate} = require('./master-tooling-sync');
+const {loadContract, verifySyncCandidate} = require('./master-tooling-sync');
 const {
-  CLI_DERIVED_PATHS,
+  LANE_PUBLICATION_PATH_GROUPS,
+  activeDerivedPaths,
+  allDerivedPaths,
+} = require('./sync-derived-paths');
+const {
   RECONCILE_COMMIT_SUBJECT,
-  RECONCILE_DERIVED_PATHS,
-  REST_DERIVED_PATHS,
-  TERRAFORM_DERIVED_PATHS,
-  TERRAFORM_JA_DERIVED_PATHS,
-  CLOUD_SDK_DERIVED_PATHS,
   assertPhasesMatchContract,
-  effectiveTerraformDerivedPaths,
-  laneTranslationLocales,
   regenerateSyncCandidate,
-  terraformJaPublicationEnabled,
 } = require('./regenerate-sync-candidate');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const contract = loadContract({cwd: repositoryRoot});
+const LIVE_DECLARATIONS = Object.freeze({
+  rest: ['zh-CN', 'ja-JP'],
+  cli: ['zh-CN', 'ja-JP'],
+  terraform: ['zh-CN'],
+  'cloud-sdk': ['zh-CN'],
+});
+const TERRAFORM_JA_PATHS = Object.freeze([...LANE_PUBLICATION_PATH_GROUPS.terraform['ja-JP']]);
+
 
 const EN_PAGE = 'content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx';
 const EN_NEW_PAGE = 'content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/describe-project-v2.mdx';
@@ -164,7 +168,7 @@ function commandLines(calls) {
 test('regenerates REST outputs into the amended merge commit and reconciles reference state in a child commit', () => {
   const {root, dev, tooling, merge} = fixture();
   const runner = fakeRunner(root);
-  const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run});
+  const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS});
 
   const lines = commandLines(runner.calls);
   assert.deepEqual(lines.slice(0, 24), [
@@ -228,7 +232,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
 test('skips reference reconciliation and the child commit when only derivation manifests change', () => {
   const {root, dev, tooling} = fixture();
   const runner = fakeRunner(root, {pagesChange: false, inventoryChanges: false});
-  const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run});
+  const result = regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS});
 
   const lines = commandLines(runner.calls);
   assert.equal(lines.some(line => line.includes('reference-manifest')), false);
@@ -245,7 +249,7 @@ test('fails closed when regeneration touches paths outside the candidate-derived
   const {root, dev, tooling, merge} = fixture();
   const runner = fakeRunner(root, {extraWrite: 'content/en/guides/page.md'});
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
     /Generated publication changed paths outside its candidate-derived set: content\/en\/guides\/page\.md/,
   );
   assert.equal(git(root, 'rev-parse', 'HEAD'), merge, 'nothing is committed when the gate fails');
@@ -255,18 +259,18 @@ test('requires the Chinese publication adapter environment and a clean composed 
   const {root, dev, tooling} = fixture();
   const runner = fakeRunner(root);
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: {IMAGE_BED_URL: 'https://example.invalid'}, run: runner.run}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: {IMAGE_BED_URL: 'https://example.invalid'}, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
     /DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER is required/,
   );
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: {DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: 'p.mjs'}, run: runner.run}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: {DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER: 'p.mjs'}, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
     /IMAGE_BED_URL is required/,
   );
   assert.deepEqual(runner.calls, []);
 
   write(root, 'scripts/tool.js', 'dirty\n');
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
     /not clean before regeneration: scripts\/tool\.js/,
   );
   assert.deepEqual(runner.calls, []);
@@ -277,78 +281,70 @@ test('requires the contract to declare every supported candidate-derived path an
   const runner = fakeRunner(root);
   const partial = {...contract, candidateDerivedPaths: [INVENTORY]};
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: partial, environment: ENVIRONMENT, run: runner.run}),
-    /must declare exactly the lane-gated regeneration phases/,
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: partial, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
+    /must declare exactly the publication-gated regeneration phases/,
   );
   git(root, 'switch', '-q', '--detach', dev);
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
     /master tooling SHA is not contained in the merge candidate/,
   );
   assert.deepEqual(runner.calls, []);
 });
 
-test('phase path sets partition the contract exactly under the live lane gate', () => {
-  const phases = [...REST_DERIVED_PATHS, ...CLI_DERIVED_PATHS, ...effectiveTerraformDerivedPaths(), ...CLOUD_SDK_DERIVED_PATHS, ...RECONCILE_DERIVED_PATHS].sort();
+test('phase path sets partition the contract exactly under the live publication declarations', () => {
+  const phases = activeDerivedPaths();
   assert.deepEqual(phases, [...contract.candidateDerivedPaths].sort());
   assert.equal(new Set(phases).size, phases.length);
 });
 
-test('the committed lane keeps the terraform ja publication gate off', () => {
-  // The 2026-12-22 sync regression landed because PR-11 declared the ja
-  // candidate-derived paths while the gate stayed dormant: generation
-  // produced no ja outputs and validate-reference then required files
-  // nobody generated. Pin the dormant default explicitly.
-  assert.equal(terraformJaPublicationEnabled(), false);
-});
-
-test('the dependency-free lane reader reads exactly the translation.locales block', () => {
-  // The sync rehearsal runs without workspace deps, so the reader must stay
-  // dependency-free and consume only the `translation.locales` block.
-  assert.deepEqual(
-    laneTranslationLocales('translation:\n  primary: zh-CN\n  locales:\n    - zh-CN\n    - ja-JP\n  pipeline: shared-translation\ngate:\n  apply: fail-closed\n'),
-    ['zh-CN', 'ja-JP'],
-  );
-  assert.deepEqual(laneTranslationLocales('translation:\n  locales: [zh-CN, ja-JP]\n'), ['zh-CN', 'ja-JP']);
-  assert.deepEqual(laneTranslationLocales('source:\n  adapter: x\ntranslation:\n  primary: zh-CN\n  locales:\n    - zh-CN\n'), ['zh-CN']);
-  assert.deepEqual(laneTranslationLocales('translation:\n  primary: zh-CN\n'), null);
-  assert.deepEqual(laneTranslationLocales(''), null);
-  assert.deepEqual(laneTranslationLocales(undefined), null);
-  // A top-level key after the block ends the scan; later `locales:`-shaped
-  // lines outside the translation block never leak in.
-  assert.deepEqual(
-    laneTranslationLocales('translation:\n  primary: zh-CN\ncuration:\n  english:\n    locales:\n      - ja-JP\n'),
-    null,
-  );
-});
-
-test('a dormant terraform ja gate rejects ja candidate-derived declarations', () => {
-  // Regression for the sync failure: the contract must not demand ja paths
-  // the dormant generator never produces, at any layer.
-  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_DERIVED_PATHS].sort()};
-  assert.throws(() => assertPhasesMatchContract(jaContract, {terraformJa: false}), /terraform ja gate: off/);
+test('a declared terraform ja path while publication_locales lacks ja fails naming lane and locale', () => {
+  // Regression for the 2026-12-22 sync failure: the contract must not demand
+  // ja paths the dormant generator never produces, at any layer.
+  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_PATHS].sort()};
+  assert.throws(() => assertPhasesMatchContract(jaContract), /terraform.*ja-JP/);
   const {root, dev, tooling} = fixture();
   const runner = fakeRunner(root);
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: jaContract, environment: ENVIRONMENT, run: runner.run, terraformJa: false}),
-    /terraform ja gate: off/,
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: jaContract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
+    /terraform.*ja-JP/,
   );
   assert.deepEqual(runner.calls, []);
 });
 
-test('an enabled terraform ja gate requires the ja candidate-derived declarations', () => {
-  // Flipping the lane without the module/contract lockstep update fails on
-  // the coverage guard first.
-  assert.throws(() => assertPhasesMatchContract(contract, {terraformJa: true}), /phases do not cover the supported candidate-derived paths.*gate: on/);
-  assert.throws(
-    () => assertPhasesMatchContract({...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_DERIVED_PATHS].sort()}, {terraformJa: true}),
-    /phases do not cover the supported candidate-derived paths.*gate: on/,
-  );
-  // After the flip completes (the post-flip supported universe re-includes
-  // the ja paths), a contract missing the ja declarations still fails the
-  // equality branch, and the complete flip passes.
-  const flippedSupported = [...SUPPORTED_CANDIDATE_DERIVED_PATHS, ...TERRAFORM_JA_DERIVED_PATHS];
-  assert.throws(() => assertPhasesMatchContract(contract, {terraformJa: true, supported: flippedSupported}), /terraform ja gate: on/);
-  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_DERIVED_PATHS].sort()};
-  assert.doesNotThrow(() => assertPhasesMatchContract(jaContract, {terraformJa: true, supported: flippedSupported}));
+test('activating terraform ja in publication_locales without contract entries fails the other direction', () => {
+  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  assert.throws(() => assertPhasesMatchContract(contract, {publicationLocales: flipped}), /terraform.*ja-JP/);
+});
+
+test('a completed flip passes: ja declaration, ja contract entries, full universe', () => {
+  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_PATHS].sort()};
+  assert.doesNotThrow(() => assertPhasesMatchContract(jaContract, {publicationLocales: flipped}));
+  assert.deepEqual(activeDerivedPaths({publicationLocales: flipped}), [...jaContract.candidateDerivedPaths].sort());
+  assert.ok(allDerivedPaths().includes(TERRAFORM_JA_PATHS[0]));
+});
+
+test('lockstep drift names the exact half-applied path and never claims an en gate', () => {
+  // Review findings I-1/I-2: the per-group `every` check missed half-applied
+  // groups and asserted a false en gate state on every drift message.
+  const halfApplied = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, TERRAFORM_JA_PATHS[0]].sort()};
+  let message = '';
+  try {
+    assertPhasesMatchContract(halfApplied);
+  } catch (error) {
+    message = error.message;
+  }
+  assert.match(message, /terraform: ja-JP path generated\/ja-JP\/manifests\/terraform-derivation\.json is declared in candidateDerivedPaths but the publication does not activate it/);
+  assert.doesNotMatch(message, /does not activate en/);
+
+  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  let flipMessage = '';
+  try {
+    assertPhasesMatchContract(contract, {publicationLocales: flipped});
+  } catch (error) {
+    flipMessage = error.message;
+  }
+  assert.match(flipMessage, /terraform: ja-JP path generated\/ja-JP\/manifests\/terraform-derivation\.json is active in the publication phases but missing from candidateDerivedPaths/);
+  assert.match(flipMessage, /terraform: ja-JP path i18n\/ja-JP\/docusaurus-plugin-content-docs-reference\/current\/terraform is active in the publication phases but missing from candidateDerivedPaths/);
 });

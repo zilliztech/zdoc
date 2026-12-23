@@ -315,3 +315,17 @@ test('the lane documentation contract test is integrated into package scripts, t
   assert.equal(read(HUMAN_MATRIX).includes(CONTRACT_TEST), true,
     `human matrix must name ${CONTRACT_TEST}`)
 })
+
+test('generated lanes declare translation.publication_locales; shared-docs lanes load unchanged', () => {
+  const configs = loadAllLaneConfigs()
+  const declared = {rest: ['zh-CN', 'ja-JP'], cli: ['zh-CN', 'ja-JP'], terraform: ['zh-CN'], 'cloud-sdk': ['zh-CN']}
+  for (const laneId of GENERATED_REFERENCE_LANE_IDS) {
+    assert.deepEqual(configs[laneId].translation.publication_locales, declared[laneId], laneId)
+  }
+  // The schema conditional must not demand the field from the manual-oriented
+  // shared-docs groups (they ride the whole-manual Translation producer, not
+  // the sync candidate's publication phases).
+  for (const groupId of SHARED_DOCS_MANUAL_GROUP_IDS) {
+    assert.ok(configs[groupId].id, `${groupId}: lane config must still validate`)
+  }
+})

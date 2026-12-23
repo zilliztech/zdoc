@@ -116,24 +116,29 @@ in the Docusaurus i18n tree
 (`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`,
 like REST/CLI) and own `generated/ja-JP/manifests/terraform-derivation.json`;
 the English site publication and the sync candidate generate them only while
-the gate is on (`terraformJaPublicationEnabled` reads the lane config).
+the gate is on — `translation.publication_locales` in this lane's `lane.yaml`
+is the declaration every layer reads (the sync phases derive from it via
+`scripts/docs-workflow/sync-derived-paths.js`; the refresh translation stage
+still keys off `translation.locales`).
 
 Activation is one reviewed change that lands **together**:
 
 1. a complete, reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`
    (produced by a refresh run's translation stage — a real model run needs
    the usual cost authorization),
-2. `translation.locales: [zh-CN, ja-JP]` in `lane.yaml`, and
+2. `translation.locales: [zh-CN, ja-JP]` (translation stage) **and**
+   `translation.publication_locales: [zh-CN, ja-JP]` (sync publication) in
+   `lane.yaml`, and
 3. the two ja entries (`generated/ja-JP/manifests/terraform-derivation.json`,
    `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`)
    restored under `candidateDerivedPaths` in
    `deploy/contracts/master-tooling-sync.json`.
 
-The sync candidate enforces this lockstep mechanically:
-`assertPhasesMatchContract` compares the contract against the lane-gated
-regeneration phases, so flipping the gate without item 3 — or keeping item 3
-while the gate is dormant — fails the sync candidate loudly instead of
-building a tree that misses (or invents) ja outputs.
+`pnpm check:sync-policy` fails the PR when 2 and 3 disagree in either
+direction, and the sync candidate re-checks it at merge time
+(`assertPhasesMatchContract` compares the contract against the
+publication-gated regeneration phases) instead of building a tree that
+misses (or invents) ja outputs.
 
 Enabling ja without the overlay is safe: the refresh `report` lists every
 missing ja key, `stage`/`apply` fail closed, and the generator rejects ja

@@ -240,6 +240,7 @@ jobs:
       - run: pnpm check:lark-config
       - run: pnpm check:reference-presentation
       - run: pnpm check:reconciliation-policy
+      - run: pnpm check:sync-policy
       - run: pnpm test:translation
       - run: pnpm test:replay
 

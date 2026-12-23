@@ -972,7 +972,7 @@
         "pnpm test:workflow-policy",
         "node --test deploy/contracts/fetch-translation-workflow.test.mjs"
       ],
-      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group \u2014 the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch. The reference navigation fixture mirrors every registered reference manual, so a registration or navigation change must re-run it: the rust registration (#1515) left the fixture at seven targets and the suite stayed red outside this selector until 2026-12-05. The workflows groups.test.ts pins the zh publication group list and the Agent-produced rejection set, so a localizedSites flip (Terraform P3) must re-run it: the registry flip resolved zh terraform without touching the pins and the suite stayed red outside the selector until this mapping landed."
+      "reason": "Manual registry changes alter unit order, matrix jobs, artifact names, sidebars, and replay cardinality; the shared-docs upstream prep derives from the same group contract. The pinned content-group list (including the fetch readiness gate's own suite) must enumerate every registered group — the rust wiring (#1515) updated the registry but not the pinned lists, which failed the fetch readiness gate on the first group=rust dispatch. The reference navigation fixture mirrors every registered reference manual, so a registration or navigation change must re-run it: the rust registration (#1515) left the fixture at seven targets and the suite stayed red outside this selector until 2026-12-05. The workflows groups.test.ts pins the zh publication group list and the Agent-produced rejection set, so a localizedSites flip (Terraform P3) must re-run it: the registry flip resolved zh terraform without touching the pins and the suite stayed red outside the selector until this mapping landed."
     },
     {
       "id": "shared-mdx-normalization",
@@ -1226,25 +1226,34 @@
     {
       "id": "master-dev-sync-and-ownership",
       "paths": [
-        "deploy/contracts/master-tooling-sync.json",
-        "deploy/contracts/master-tooling-sync-workflow.test.mjs",
+        ".claude/specs/2026-08-03-master-tooling-dev-sync.md",
+        ".github/workflows/sync-master-tooling-to-dev.yml",
         "deploy/contracts/localization-inputs.inventory.json",
+        "deploy/contracts/master-tooling-sync-workflow.test.mjs",
+        "deploy/contracts/master-tooling-sync.json",
+        "packages/docs-tooling/src/reference/cli/lane.yaml",
+        "packages/docs-tooling/src/reference/cloud-sdk/lane.yaml",
+        "packages/docs-tooling/src/reference/common/upstream/lane.schema.json",
+        "packages/docs-tooling/src/reference/rest/lane.yaml",
+        "packages/docs-tooling/src/reference/terraform/lane.yaml",
         "scripts/docs-workflow/master-tooling-sync*",
         "scripts/docs-workflow/regenerate-sync-candidate*",
         "scripts/docs-workflow/rehearse-sync-candidate*",
-        ".github/workflows/sync-master-tooling-to-dev.yml",
-        ".claude/specs/2026-08-03-master-tooling-dev-sync.md"
+        "scripts/docs-workflow/sync-derived-paths*",
+        "scripts/docs-workflow/sync-policy*"
       ],
       "focusedTests": [
-        "node --test scripts/docs-workflow/master-tooling-sync.test.js scripts/docs-workflow/regenerate-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate-mdx-sweep.test.js deploy/contracts/master-tooling-sync-workflow.test.mjs"
+        "node --test scripts/docs-workflow/master-tooling-sync.test.js scripts/docs-workflow/regenerate-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate.test.js scripts/docs-workflow/rehearse-sync-candidate-mdx-sweep.test.js deploy/contracts/master-tooling-sync-workflow.test.mjs",
+        "node --test scripts/docs-workflow/sync-derived-paths.test.js scripts/docs-workflow/sync-policy.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:all"
       ],
       "gates": [
-        "pnpm test:workflow-policy"
+        "pnpm test:workflow-policy",
+        "pnpm check:sync-policy"
       ],
-      "reason": "Branch ownership and tooling promotion changes can alter which master changes may enter dev, which runtime paths must be preserved, and which REST derivation outputs the sync regenerates on the exact candidate."
+      "reason": "Branch ownership and tooling promotion changes can alter which master changes may enter dev, which runtime paths must be preserved, and which locale derivation outputs the sync regenerates on the exact candidate; lane.yaml publication_locales declarations, the lane schema, the derived-path groups and the sync contract are one lockstep surface enforced by check:sync-policy."
     },
     {
       "id": "evidence-fetch-publication",
@@ -1272,7 +1281,7 @@
         "pnpm build:en",
         "pnpm build:zh-CN"
       ],
-      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides and Chinese on-premise \u2014 every English SDK Reference, including python since 2026-12-20, left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
+      "reason": "Fetch-group evidence (Lark-fetched English and Chinese Guides and Chinese on-premise — every English SDK Reference, including python since 2026-12-20, left the Lark family for shared-docs and cli moved to spec-derived) is validated through per-site revision inventories and the Chinese Guides source publication manifest; the path set is the master-side subset of the evidenceGroups authority (dev-only generated cpp/on-premise files do not exist on master)."
     },
     {
       "id": "evidence-rest-derivation",
