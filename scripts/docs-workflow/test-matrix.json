@@ -715,7 +715,8 @@
         ".github/workflows/recover-translation.yml"
       ],
       "focusedTests": [
-        "node --test scripts/docs-workflow/translation-recovery-planner.test.js scripts/docs-workflow/translation-recovery-workflow.test.js scripts/docs-workflow/translation-handoff.test.js scripts/docs-workflow/translation-artifact-pairs.test.js scripts/docs-workflow/translation-batch-set.test.js scripts/docs-workflow/recover-translation-batches.test.js"
+        "node --test scripts/docs-workflow/translation-recovery-planner.test.js scripts/docs-workflow/translation-recovery-workflow.test.js scripts/docs-workflow/translation-handoff.test.js scripts/docs-workflow/translation-artifact-pairs.test.js scripts/docs-workflow/translation-batch-set.test.js scripts/docs-workflow/recover-translation-batches.test.js",
+        "node --test scripts/docs-workflow/translation-handoff-revalidate.test.js"
       ],
       "harnesses": [
         "pnpm test:replay:recovery"
@@ -725,7 +726,7 @@
         "pnpm test:replay:contract",
         "pnpm test:workflow-policy"
       ],
-      "reason": "Recovery changes must preserve retained identity, skip evidence, paid-work boundaries, and the schema-v3 handoff. The replay contract gate also pins the guard that keeps the translation mutable roots disjoint from the replay real-asset inputs (translation-batch-set.js), so moving a real-asset input into this lane's write surface selects the guard in the same change."
+      "reason": "Recovery changes must preserve retained identity, skip evidence, paid-work boundaries, and the schema-v3 handoff. The replay contract gate also pins the guard that keeps the translation mutable roots disjoint from the replay real-asset inputs (translation-batch-set.js), so moving a real-asset input into this lane's write surface selects the guard in the same change. The handoff revalidate classifier (target-movement rebaseline/fail) is pinned here."
     },
     {
       "id": "progress-cards-and-aggregation",
