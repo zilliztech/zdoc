@@ -4,7 +4,7 @@
   "group": "python",
   "mode": "cloud-pages",
   "staged": true,
-  "pr_head": "34f171baac54e6662afed7cddb8c27211685a9f5",
+  "pr_head": "38f5b134a83c1d18253080093751c3b362795558",
   "base_pin": "20c8b2277ed9145610a2c6c91afeb866b9863cd7",
   "head_pin": "d2f623701527bd4ff1715f2b358a2bfcdbd4ff0d",
   "proposals_sha256": "d236c5c8a33dd98efba5369b46bf4c920edf4fb8b5635bed1a4cf810d48a6ce5",
@@ -20,7 +20,6 @@
       "content_sha256": "8a676fda0bae31092b183c0e0591b1c4398bfb40508c52bc811ba567d3e5c53f",
       "matched_by": "semantic:session @ pymilvus/milvus_client/milvus_client.py:128",
       "summary": "Complete Client-session.md draft derived from the client-session source change.",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "MilvusClient/Client/session.md",
@@ -47,7 +46,6 @@
       "content_sha256": "e63f792168dc165ef6420ceb043227f25447ac38c6c72a5c39549c3d224d29db",
       "matched_by": "semantic:volume @ pymilvus/bulk_writer/bulk_import.py:155",
       "summary": "Complete VolumeFileManager-upload_file_to_volume.md draft derived from the volume-file-upload source change.",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Volume/VolumeFileManager/upload_file_to_volume.md",
@@ -74,7 +72,6 @@
       "content_sha256": "cc3c2b69bbd10ea3829e2e8f9f63de03c434256163eefc9527b58899f4faef56",
       "matched_by": "semantic:volume @ pymilvus/bulk_writer/bulk_import.py:155",
       "summary": "Complete VolumeManager-create_volume.md draft derived from the volume-create source change.",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Volume/VolumeManager/create_volume.md",
@@ -101,7 +98,6 @@
       "content_sha256": "0ba6f572eafeda49f701f5fae893c09b36b8b61293995a2a476632af5f88a8b6",
       "matched_by": "semantic:volume @ pymilvus/bulk_writer/bulk_import.py:155",
       "summary": "Complete VolumeManager-delete_volume.md draft derived from the volume-delete source change.",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Volume/VolumeManager/delete_volume.md",
@@ -128,7 +124,6 @@
       "content_sha256": "f86484364bcc25315b20e55248a2f6966a7843e86dde0120897b1345ac0cbb2f",
       "matched_by": "semantic:volume @ pymilvus/bulk_writer/bulk_import.py:155",
       "summary": "Complete VolumeManager-describe_volume.md draft derived from the volume-describe source change.",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Volume/VolumeManager/describe_volume.md",
@@ -155,7 +150,6 @@
       "content_sha256": "f5df4cdb496ad6862f0078089b075eec75ab7524a9b8b3cc871c6c5adcbdc766",
       "matched_by": "semantic:volume @ pymilvus/bulk_writer/bulk_import.py:155",
       "summary": "Complete VolumeManager-list_volumes.md draft derived from the volume-list source change.",
-      "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
         "page": "Volume/VolumeManager/list_volumes.md",
