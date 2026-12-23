@@ -72,7 +72,7 @@ import Grid from '@site/src/components/Grid';
 
         コレクションレベルのメトリクスには、Console UI、Prometheus エンドポイント、または RESTful API からアクセスできます。詳細については、[Metrics Reference](/docs/metrics-alerts-reference) および [Integrate with Prometheus](/docs/prometheus-monitoring) を参照してください。
 
-        ## Access Logs | PUBLIC
+        ## アクセスログ
 
         Zilliz Cloud は、クラスター上のクエリレベルのアクティビティ（Search、Hybrid Search、Query）を記録する Access Logs をサポートするようになりました。これは、パフォーマンス分析とビジネスインサイトを目的としています。主な機能は次のとおりです。
 

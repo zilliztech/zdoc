@@ -144,13 +144,7 @@ Zilliz Cloud は、コレクション、データベース、クラスターレ�
 | ListPrivilegeGroups | ✔️ | ✔️ | ✔️ |
 | OperatePrivilegeGroup | ❌ | ❌ | ❌ |
 
-## カスタム権限グループ | PRIVATE\{#custom-privilege-groups}
-
-<Admonition type="info" icon="📘" title="Notes">
-
-これは **Private Preview** の機能です。この機能をリクエストするには、[サポートチケットを作成](http://support.zilliz.com)して、有効化を依頼してください。
-
-</Admonition>
+## カスタム権限グループ\{#custom-privilege-groups}
 
 権限グループを作成した後、その権限グループに権限を追加できます。
 

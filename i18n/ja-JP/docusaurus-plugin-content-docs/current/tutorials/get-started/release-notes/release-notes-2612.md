@@ -87,7 +87,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Dedicated クラスターの作成時に Milvus バージョンを選択する
 
-        Dedicated クラスターを作成するときは、Milvus 2.6（GA）または、利用可能な場合は Milvus 3.0（Public Preview）を選択します。デフォルトでは GA バージョンが選択されます。
+        Dedicated クラスターを作成する際に、Milvus 2.6、または利用可能な場合は Milvus 3.0 を選択します。デフォルトのバージョンは自動的に選択されます。
 
         - **コンソール。** クラスター作成ページの **Milvus Version** フィールドでバージョンを選択します。
 
@@ -121,7 +121,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[Lake-Search クラスターの監視](/docs/monitor-lake-search-clusters) および「Lake-Search の使用量を理解する」を参照してください。
 
-        ## StructArray サブフィールドのネストされた配列とスキーマ変更（Public Preview）
+        ## StructArray サブフィールドのネスト配列とスキーマ変更\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
 
         Milvus v3.0.x と互換性のある Dedicated クラスターでは、次の StructArray スキーマ変更を使用できます。
 
@@ -131,9 +131,9 @@ import Grid from '@site/src/components/Grid';
 
         - **既存のコレクションに対するサブフィールドの変更。** 既存の StructArray に null 許容サブフィールドを追加するか、不要になったサブフィールドを削除します。
 
-        プレビューに参加するには、Milvus 3.0 を実行する Dedicated クラスターを作成するか、対象となる Dedicated クラスターを Milvus 3.0 にアップグレードします。詳細については、[StructArray フィールドの作成](/docs/create-struct-array) と [StructArray の制限](/docs/struct-array-limits) を参照してください。
+        Milvus 3.0 を実行する Dedicated クラスターを作成するか、対象となる Dedicated クラスターを Milvus 3.0 にアップグレードします。詳細については、[StructArray フィールドを作成する](/docs/create-struct-array) と [StructArray の制限](/docs/struct-array-limits) を参照してください。
 
-        ## Dedicated コレクションを外部コレクションのソースとして使用する（Public Preview）
+        ## Dedicated コレクションを外部コレクションのソースとして使用する\{#use-a-dedicated-collection-as-an-external-collection-source-public-preview}
 
         Lake-Search では、オブジェクトストレージへエクスポートすることなく、Dedicated クラスター内の通常のコレクションをクエリできます。ターゲットの Lake-Search データベースとソースクラスターは、同じプロジェクトおよびリージョンにある必要があります。この機能は、サポート対象の AWS リージョンにおける Enterprise SaaS で利用できます。
 
@@ -169,11 +169,11 @@ import Grid from '@site/src/components/Grid';
 
         - **Google Cloud および Microsoft Azure での Lake-Search のメータリング。** Lake-Search は、サポート対象の Google Cloud および Microsoft Azure リージョンで、ストレージとストレージリクエストを従量計測するようになりました。詳細については、[Lake-Search のコスト](/docs/lake-search-cost) を参照してください。
 
-        - **コレクションスナップショットをスケジュールする（On Request）。** 機能を有効にすると、Zilliz Cloud コンソールを使用して、対象となる Dedicated クラスター上の個々のコレクションのポイントインタイムスナップショットを自動的に作成できます。コレクションの **Snapshots** タブで、スケジュールとタイムゾーンを設定します。スナップショットはデフォルトで 7 日間保持され、保持期間は最大 30 日まで設定できます。アクセスを申請するには、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us) にお問い合わせください。詳細については、[スナップショットの管理（コンソール）](/docs/manage-snapshots-console) を参照してください。
+        - **コレクションスナップショットをスケジュールする。** Zilliz Cloud コンソールを使用して、対象となる Dedicated クラスター上の個々のコレクションの特定時点のスナップショットを自動的に作成します。コレクションの **Snapshots** タブで、スケジュールとタイムゾーンを設定します。スナップショットはデフォルトで 7 日間保持され、保持期間は最大 30 日まで設定できます。詳細については、[スナップショットの管理（コンソール）](/docs/manage-snapshots-console) を参照してください。
 
         - **ベクトルの可用性でフィルタリングする。** サポート対象の Milvus 3.0.x クラスターでは、通常のベクトルフィールドに対するクエリおよび検索のフィルターで `IS NULL` と `IS NOT NULL` を使用します。たとえば、`embedding IS NULL` でクエリを実行すると、埋め込みがまだ必要なエンティティを見つけることができます。詳細については、[基本演算子](/docs/basic-filtering-operators) を参照してください。
 
-        - **Function Chain を使用したマルチステージ再ランキング（Public Preview）。** Dedicated クラスター向けの Milvus 3.0 Public Preview では、Python SDK を使用して、ベクトル類似度を人気度や鮮度などのシグナルと 1つの検索リクエストで組み合わせ、その後、結果を並べ替えて件数を制限できます。詳細については、[マルチステージ再ランキング](/docs/multi-stage-reranking) を参照してください。
+        - **Function Chain によるマルチステージ再ランキング。** Milvus v3.0.x 以降の Dedicated クラスターでは、Python SDK を使用して、ベクトル類似度と人気度や鮮度などのシグナルを 1 回の検索リクエストで組み合わせ、結果を並べ替えて件数を制限できます。詳細については、[マルチステージ再ランキング](/docs/multi-stage-reranking) を参照してください。
 
     </div>
 

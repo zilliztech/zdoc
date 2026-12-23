@@ -33,7 +33,7 @@ import Supademo from '@site/src/components/Supademo';
 
 <Admonition type="info" title="Notes">
 
-ゼロダウンタイム移行は **Private Preview** で提供されています。アクセスをリクエストするには、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us/requests/new) にお問い合わせください。ソースクラスターとターゲットクラスターのサポート対象 Milvus バージョンは **≥ 2.6.21 または ≥ 3.0.0** です。ターゲットクラスターのバージョンは、ソースクラスターのバージョンより低くすることはできません。
+ゼロダウンタイム移行は、リクエストに応じて利用できます。アクセスをリクエストするには、[Zilliz Cloud サポート](https://support.zilliz.com/hc/en-us/requests/new) にお問い合わせください。ソースクラスターとターゲットクラスターのサポート対象 Milvus バージョン要件は **≥ 2.6.21 または ≥ 3.0.0** です。ターゲットクラスターのバージョンは、ソースクラスターのバージョン以上である必要があります。
 
 </Admonition>
 
@@ -107,7 +107,7 @@ import Supademo from '@site/src/components/Supademo';
 
 1. ターゲットプロジェクトで、左側のナビゲーションにある **Migrations** を選択します。**Zilliz to Zilliz Migration** の下で、**Zero Downtime** をクリックします。
 
-1. **Select Source Location** をクリックし、ソースの **Organization**、**Project**、**Cluster**、**データベース** を選択します。ソースとターゲットは同じ組織に属している必要があります。
+1. **Select Source Location** をクリックし、ソースの **Organization**、**Project**、**Cluster**、および **データベース** を選択します。ソースとターゲットは同じ組織に属している必要があります。
 
 1. 移行するコレクションを選択します。**All コレクション** を選択したままにすると、選択したデータベース内のすべてのコレクションが移行されます。個々のコレクションを選択することもできます。
 
@@ -151,7 +151,7 @@ import Supademo from '@site/src/components/Supademo';
 
     - ソースクラスターへのサービスとすべての書き込みを停止します。データ同期を停止してアプリケーションをターゲットクラスターに切り替える間は、書き込みを停止したままにしてください。
 
-    - **Lag Behind Source** が **10 秒未満**で、ソースへの書き込みが停止している場合は、**I confirm that I have stopped writes to the source cluster** を選択し、**Stop Data Sync** をクリックします。これが通常のカットオーバー手順です。完了すると、移行ジョブに **Success** と表示されます。
+    - **Lag Behind Source** が **10 秒未満** で、ソースへの書き込みが停止している場合は、**I confirm that I have stopped writes to the source cluster** を選択し、**Stop Data Sync** をクリックします。これが通常のカットオーバー手順です。完了すると、移行ジョブには **Success** と表示されます。
 
     <Admonition type="info" title="Notes">
 
@@ -169,7 +169,7 @@ import Supademo from '@site/src/components/Supademo';
 
 1. 以下で説明するように、検索またはクエリ操作の前に、移行したコレクションを手動でロードします。アプリケーションコードのエンドポイントと認証情報を更新してターゲットクラスターに接続し、アプリケーションがデータを読み書きできることを確認します。
 
-クラスターへの接続方法については、Connect to Cluster を参照してください。
+クラスターへの接続手順については、クラスターへの接続を参照してください。
 
 <Admonition type="info" title="Notes">
 

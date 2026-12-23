@@ -97,12 +97,6 @@ Zilliz Cloud でコストを分析するには、2 つの方法があります�
 
 ### RESTful API 経由\{#via-restful-api}
 
-<Admonition type="info" title="Notes">
-
-Query Daily Usage RESTful API は現在パブリックプレビューです。この API を使用するには、[お問い合わせ](http://support.zilliz.com)ください。
-
-</Admonition>
-
 また、[Query Daily Usage](/reference/restful/query-daily-usage-v2) API を使用して、組織の日々の使用量をクエリすることもできます。この RESTful API から取得する使用状況の詳細は、小数点以下 8 桁まで正確です。日次コストがどのように累積され、小数点以下 2 桁に丸められるかを理解する必要がある場合は、RESTful API の使用をお勧めします。日次使用量を合計すると、小数点以下 8 桁まで正確な使用量の合計が得られます。次に、この使用量の合計を小数点以下 2 桁に丸めます（例：&#36;60.56724390 は &#36;60.57 に丸められます）。最終的な使用量の合計は、請求書に表示される金額と一致する必要があります。
 
 次の例では、組織の日々の使用量をクエリする方法を示します。

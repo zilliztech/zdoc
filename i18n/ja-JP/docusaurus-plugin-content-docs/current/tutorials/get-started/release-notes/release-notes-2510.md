@@ -30,9 +30,9 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v2.6.x パブリックプレビュー
+        ## Milvus v2.6.x\{#milvus-v26x-public-preview}
 
-        今回のリリースにより、**Milvus v2.6.x クラスター** が Zilliz Cloud で **パブリックプレビュー** として利用可能になりました。安定性、効率性、柔軟性を向上させる複数の機能強化と最適化を備えています。
+        このリリースにより、**Milvus v2.6.x クラスター** が Zilliz Cloud で利用できるようになりました。このリリースには、安定性、効率性、柔軟性を向上させる複数の機能強化と最適化が含まれています。
 
         - **ダウンタイムなしのフィールド追加** — スキーマの回避策を使用せずに、新しいフィールドを稼働中のコレクションに追加できます。詳細については、[既存のコレクションへのフィールドの追加](./add-fields-to-an-existing-collection) を参照してください。
 
@@ -44,11 +44,11 @@ import Grid from '@site/src/components/Grid';
 
         - **INT8 ベクトルサポート** — 軽量なディープラーニング推論向けに、量子化されたベクトルを保存できます。詳細については、[Dense ベクトル](./use-dense-vector) を参照してください。
 
-        - **MINHASH_LSH インデックス** — MinHash と Locality-Sensitive Hashing を活用して、大規模な重複排除と類似性チェックを効率的に実行できます。この機能は **プライベートプレビュー** で利用できます。ご関心がある場合は、[お問い合わせ](https://support.zilliz.com/hc/en-us) ください。詳細については、[MINHASH_LSH](./minhash-lsh) を参照してください。
+        - **MINHASH_LSH インデックス** — MinHash と局所性鋭敏型ハッシュを使用して、効率的な大規模重複排除と類似性チェックを実行できます。詳細については、[MINHASH_LSH](./minhash-lsh) を参照してください。
 
         - **部分的な upsert** — レコード全体を書き換えることなく、特定のフィールドを更新できます。詳細については、[エンティティの Upsert](./upsert-entities#upsert-in-merge-mode) を参照してください。
 
-        **パブリックプレビュー** を有効にするには、Zilliz Cloud コンソールの **クラスター Overview** ページで **Try Preview Features** を選択して、クラスターを Milvus v2.6.x にアップグレードします。アップグレード後も、Milvus v2.5.x の機能は引き続き利用できます。
+        Zilliz Cloud コンソールの **クラスター Overview** ページで **Try Preview Features** を選択すると、クラスターを Milvus v2.6.x にアップグレードできます。アップグレード後も、Milvus v2.5.x の機能は引き続き利用できます。
 
         ## Tiered Storage のアップグレード
 

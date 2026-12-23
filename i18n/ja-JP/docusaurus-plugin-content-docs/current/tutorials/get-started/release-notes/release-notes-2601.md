@@ -78,7 +78,7 @@ import Grid from '@site/src/components/Grid';
 
         ## 関数とモデル推論
 
-        Model-Based Embedding and Reranking Functions のパブリックプレビューと、Zilliz Cloud 上の Zilliz Hosted Models のプライベートプレビューを発表できることをうれしく思います。このアップデートにより、ユーザーは生のテキストを Zilliz Cloud に直接挿入でき、システムが埋め込みとリランキングを自動的に処理して最も関連性の高い検索結果を保証するため、AI 開発プロセスが効率化されます。
+        Zilliz Cloud は、Model-Based Embedding and Reranking Functions と Zilliz Hosted Models をサポートするようになりました。このアップデートにより、ユーザーは生のテキストを Zilliz Cloud に直接挿入でき、システムが埋め込みとリランキングを自動的に処理して最も関連性の高い検索結果を確保するため、AI 開発プロセスが効率化されます。
 
         OpenAI、Cohere、VoyageAI などの一流のサードパーティプロバイダーのモデルを選択することも、モデルを Zilliz Cloud 上で直接ホストすることもできます。
 
@@ -86,7 +86,7 @@ import Grid from '@site/src/components/Grid';
 
         - **Model-Based Reranking**: ニーズに最適なリランキングモデルを選択し、特定のユースケースで最も関連性の高い検索結果が優先されるようにします。詳細は、[Cohere rerankers](./cohere-model-ranker) およびその関連ページを参照してください。
 
-        - **Zilliz Hosted Models（Private Preview）**: 完全にマネージドされたモデルインスタンスを Zilliz インフラストラクチャ上に直接デプロイし、データ転送料金なしで安定した高性能な推論を実現します。モデルが Zilliz Cloud 環境で実行されるため、データはプライベートネットワーク内に留まり、プライバシーの強化と超低レイテンシーを実現します。
+        - **Zilliz Hosted Models**: 完全マネージドのモデルインスタンスを Zilliz のインフラストラクチャ上に直接デプロイし、データ転送料金なしで安定した高性能な推論を確保します。モデルが Zilliz Cloud 環境内で実行されるため、データはプライベートネットワーク内に保持され、プライバシーの強化と超低レイテンシーが実現します。
 
         さらに、サードパーティモデルとの統合を簡素化するため、**Third-Party Model Provider Integration** を導入しました。この機能では、Zilliz Cloud 内で AI モデルの認証情報を管理し、アプリケーションコードを変更することなくいつでも API キーをローテーションできるため、柔軟で安全な統合を実現します。詳細は、[Integrate with Model Providers](/docs/integrate-with-model-providers) を参照してください。
 

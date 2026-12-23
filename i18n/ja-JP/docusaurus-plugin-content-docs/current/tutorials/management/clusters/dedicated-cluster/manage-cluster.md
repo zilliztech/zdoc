@@ -198,9 +198,9 @@ curl --request POST \
 
 再開操作が成功すると、ジョブレコードが生成されます。進捗は [ジョブ](/docs/job-center) ページで確認できます。
 
-## プレビュー機能を使用するためにクラスターをアップグレードする\{#upgrade-cluster-for-preview-features}
+## クラスターを互換性のある Milvus バージョンにアップグレード\{#upgrade-cluster-for-preview-features}
 
-既存の Dedicated クラスターまたはグローバルクラスターの互換性のある Milvus バージョンをアップグレードするには、以下のデモに従ってください。現在、コンソールではこの操作は **Try Preview Features** と表示されています。
+既存の Dedicated クラスターまたはグローバルクラスターを、最新の Milvus バージョンを搭載したクラスターにアップグレードするには、以下のデモに従ってください。現在、コンソールではこの操作に **Try Preview Features** というラベルが付けられています。
 
 新しい Dedicated クラスターを作成する場合、対象となるクラスターでは Milvus 3.0 がデフォルトで選択されるため、後からアップグレードする必要はありません。詳細については、[クラスターの作成](/docs/create-cluster) を参照してください。
 

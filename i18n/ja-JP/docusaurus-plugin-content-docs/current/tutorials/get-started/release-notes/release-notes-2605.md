@@ -57,7 +57,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Lake-Search パブリックプレビュー
+        ## Lake-Search\{#public-preview}
 
         このメジャーリリースで、Zilliz Cloud はベクトルデータベース製品から Lake-Search プラットフォームへ進化します。
 
@@ -97,9 +97,9 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search は、Zilliz Cloud コンソール、REST API、PyMilvus、Zilliz CLI からアクセスできます。コンピュート、ストレージ、ストレージリクエストにわたる使用量ベースの課金を導入しており、Query CU、Indexing CU、Project データベース Storage、Storage Requests が含まれます。
 
-        ## Milvus 3.0 パブリックプレビュー
+        ## Milvus 3.0\{#milvus-30-public-preview}
 
-        Lake-Search のリリースに合わせて、Zilliz は Milvus 3.0 のパブリックプレビューもリリースします。このバージョンでは、Milvus はオープンデータ形式と、既存のデータレイクおよび大規模データ処理エンジンとのより広範な統合を通じて、ベクトルデータベース機能を AI データインフラストラクチャスタックへと拡張します。
+        Lake-Search のリリースと同時に、Zilliz は Milvus 3.0 もリリースします。このバージョンでは、Milvus はオープンなデータ形式と、既存のデータレイクおよび大規模データ処理エンジンとのより広範な統合を通じて、ベクトルデータベース機能を AI データインフラストラクチャスタックへ拡張します。
 
         <Admonition type="info" title="Notes">
 
@@ -113,9 +113,7 @@ import Grid from '@site/src/components/Grid';
 
             詳細については、[External コレクションの作成](./create-external-collection) を参照してください。
 
-        - **External Backfill** *(プライベートプレビュー)*  — 稼働中のコレクションでダウンタイムなしに埋め込みモデルをアップグレードします。`AddCollectionField` を介して新しいベクトルフィールドを追加し、Snapshot で一貫した開始点を固定し、埋め込みジョブをオフラインで実行して、通常の取り込みパスを通じて値を書き戻します。新しい列にインデックスが作成されると、アプリケーションは切り替わります。
-
-            *External Backfill のプライベートプレビューに参加するには、[お問い合わせ](https://zilliz.com/contact-sales) ください。*
+        - **External Backfill** — 稼働中のコレクションで、ダウンタイムなしに埋め込みモデルをアップグレードします。`AddCollectionField` を使用して新しいベクトルフィールドを追加し、Snapshot で一貫した開始点を固定して、埋め込みジョブをオフラインで実行し、通常の取り込み経路で値を書き戻します。新しい列のインデックスが作成されると、アプリケーションが切り替わります。
 
         **スキーマとデータモデリング**
 
@@ -151,13 +149,11 @@ import Grid from '@site/src/components/Grid';
 
         **テキストと Spark を活用したデータ処理**
 
-        - **Custom dictionaries and tokenizers** *(プライベートプレビュー)* — カスタムトークナイザー辞書、同義語リスト、ストップワードリスト、decompounder ルールを FileResource メカニズムを介して登録します。BM25、アナライザー、Text Match に適用され、アプリケーションコードに分散させるのではなく、一元管理されたバージョンとして扱われます。
+        - **Custom dictionaries and tokenizers** — FileResource メカニズムを使用して、カスタムのトークナイザー辞書、同義語リスト、ストップワードリスト、および decompounder ルールを登録します。BM25、アナライザー、Text Match に反映され、アプリケーションコードに分散させるのではなく中央でバージョン管理されます。
 
-        - **Spark Semantic Dedup** *(プライベートプレビュー)* — 大規模な Spark データ処理向けのセマンティック重複排除をサポートします。
+        - **Spark Semantic Dedup** — 大規模な Spark データ処理向けのセマンティック重複排除をサポートします。
 
-        - **Spark Abnormal Detection** *(プライベートプレビュー)* — Spark ベースのデータ処理中に異常なレコードやパターンを検出します。
-
-            *上記のいずれかの機能のプライベートプレビューに参加するには、[お問い合わせ](https://zilliz.com/contact-sales) ください。*
+        - **Spark Abnormal Detection** — Spark ベースのデータ処理中に、異常なレコードやパターンを検出します。
 
         ## 外部ボリューム
 

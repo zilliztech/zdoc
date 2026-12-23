@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "今回のアップデートでは、Zilliz Cloud は Milvus の新しい RESTful API v2 をサポートするようになり、一貫したインターフェースと拡張された機能を提供します。新しいドキュメントチャットボットにより、ユーザーサポートが強化されます。Job Center では、バックアップ、リストア、移行、インポート、コレクションのクローンなどのタスクを管理および追跡するための直感的なインターフェースが導入されます。プライベートプレビューで利用可能な Dedicated クラスター向けのオートスケーリングは、Compute Unit（CU）Capacity Threshold をトリガーとして、需要に応じて容量を動的に調整します。その他の機能強化には、より多くのクラスター監視メトリクス、刷新されたクラスター管理インターフェース、改善されたユーザーメールテンプレートが含まれます。 | Cloud"
+description: "今回のアップデートでは、Zilliz Cloud が Milvus の新しい RESTful API v2 をサポートするようになり、一貫したインターフェースと拡張された機能を提供します。新しいドキュメントチャットボットにより、ユーザーサポートが強化されます。**Job Center** は、バックアップ、リストア、移行、インポート、コレクションのクローンなどのタスクを管理および追跡するための直感的なインターフェースを導入します。**Auto-scaling** は、需要に基づいて Dedicated クラスターの容量を動的に調整し、CU（Compute Unit）Capacity Threshold によってトリガーされます。その他の機能強化には、クラスター監視メトリクスの追加、クラスター管理インターフェースの刷新、ユーザーメールテンプレートの改善が含まれます。 | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-release-notes-291
@@ -18,7 +18,7 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 # リリースノート（2024年7月23日）
 
-今回のアップデートでは、Zilliz Cloud は Milvus の新しい RESTful API v2 をサポートするようになり、一貫したインターフェースと拡張された機能を提供します。新しいドキュメントチャットボットにより、ユーザーサポートが強化されます。**Job Center** では、バックアップ、リストア、移行、インポート、コレクションのクローンなどのタスクを管理および追跡するための直感的なインターフェースが導入されます。プライベートプレビューで利用可能な Dedicated クラスター向けの **オートスケーリング** は、Compute Unit（CU）Capacity Threshold をトリガーとして、需要に応じて容量を動的に調整します。その他の機能強化には、より多くのクラスター監視メトリクス、刷新されたクラスター管理インターフェース、改善されたユーザーメールテンプレートが含まれます。
+今回のアップデートでは、Zilliz Cloud が Milvus の新しい RESTful API v2 をサポートするようになり、一貫したインターフェースと拡張された機能を提供します。新しいドキュメントチャットボットにより、ユーザーサポートが強化されます。**Job Center** は、バックアップ、リストア、移行、インポート、コレクションのクローンなどのタスクを管理および追跡するための直感的なインターフェースを導入します。**Auto-scaling** は、需要に基づいて Dedicated クラスターの容量を動的に調整し、CU（Compute Unit）Capacity Threshold によってトリガーされます。その他の機能強化には、クラスター監視メトリクスの追加、クラスター管理インターフェースの刷新、ユーザーメールテンプレートの改善が含まれます。
 
 ## Milvus 互換性\{#milvus-compatibility}
 
@@ -50,11 +50,11 @@ Zilliz Cloud では、1 つのプロジェクト内で過去のデータタス�
 
 詳細については、[プロジェクトジョブの管理](/docs/job-center) を参照してください。
 
-### Dedicated クラスター向けオートスケーリング [プライベートプレビュー]\{#auto-scaling-for-dedicated-clusters-private-preview}
+### Dedicated クラスターのオートスケーリング\{#auto-scaling-for-dedicated-clusters}
 
 Zilliz Cloud は、需要に基づいてクラスターの容量を動的に調整する機能であるオートスケーリングを導入しました。オートスケーリングは主に CU（Compute Unit）Capacity Threshold によってトリガーされます。Zilliz Cloud はクラスターの CU 容量を毎分監視し、2 分連続で 70%（デフォルトのしきい値）を超えると、システムが自動的にスケーリングプロセスを開始します。自動スケーリングの最大 CU サイズを設定できますが、現時点では下方向へのオートスケーリングはサポートされていません。
 
-オートスケーリングは現在プライベートプレビューであり、Dedicated（Enterprise）クラスターでのみ利用できます。この機能を有効にするには、[お問い合わせください](https://zilliz.com/contact-sales?_gl=1*y9u24o*_ga*NDAwNDA1MDY5LjE3MDkxNTcwNzU.*_ga_KKMVYG8YF2*MTcyMTcwNjA5MC4xMjQuMS4xNzIxNzA5OTk3LjAuMC4w*_ga_HT329313WV*MTcyMTcwNjA5MC4zNS4xLjE3MjE3MDk5OTcuMC4wLjA.*_ga_Q1F8R2NWDP*MTcyMTcwNjA5MC4zMy4xLjE3MjE3MDk5OTcuMC4wLjA.*_gcl_au*ODIwMjEwMjY0LjE3MTcwNjEwOTc.)。使用方法については、[オートスケーリング](/docs/manage-cluster) を参照してください。
+オートスケーリングは Dedicated (Enterprise) クラスターでのみ利用できます。使用方法については、[オートスケーリング](/docs/manage-cluster) を参照してください。
 
 ### パイプライン\{#pipelines}
 
