@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "zero-downtime-migration",
-  "master_sha": "34f171baac54e6662afed7cddb8c27211685a9f5",
-  "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+  "master_sha": "557e964e6242650f7d784df8b7582df0d3ff745f",
+  "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
   "channel": null,
-  "source_sha256": "00ae73a428dbb2c413873c29344681e018cd08cef84c13358f831a85fbe5c577",
-  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
+  "source_sha256": "b2b7e17ef377df87f122bdb7d6a0e1a7879619c19229771b08dd32f18ab50c6c",
+  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/migrations/migrate-between-clusters/zero-downtime-migration.md",
-      "sha256": "f403b476d19dce9afa5eb13e61b2814276ce6b73f73782399898e6a5c6b8f605",
+      "sha256": "05713d7e4094303a74bdf74b3fd8e3b12766bbafd90c6c40aeb5bce2148dfa6e",
       "channels": {
-        "current_sha256": "c965954a88c0084abb317f3311a0625ea88aa376d008dbbd023f41349cc36cbc",
-        "next_sha256": "c965954a88c0084abb317f3311a0625ea88aa376d008dbbd023f41349cc36cbc"
+        "current_sha256": "0a653bf4384213fe9f2f017c5fb5be639eeac310137c56b037eaf1b0af811a99",
+        "next_sha256": "0a653bf4384213fe9f2f017c5fb5be639eeac310137c56b037eaf1b0af811a99"
       }
     }
   ],

@@ -198,9 +198,9 @@ For details, refer to [Resume Cluster](/reference/restful/resume-cluster-v2).
 
 Once the resume operation is successful, a job record will be generated. You can check the progress on the [Jobs](/docs/job-center) page.
 
-## Upgrade cluster for preview features\{#upgrade-cluster-for-preview-features}
+## Upgrade cluster compatible Milvus version\{#upgrade-cluster-for-preview-features}
 
-To upgrade the compatible Milvus version of an existing Dedicated or Global Cluster, follow the demo below. The console currently labels this action **Try Preview Features**.
+To upgrade an existing Dedicated or Global Cluster to clusters with the latest Milvus version, follow the demo below. The console currently labels this action **Try Preview Features**.
 
 If you are creating a new Dedicated cluster, Milvus 3.0 is selected by default for eligible clusters, so you do not need to upgrade afterward. For details, see [Create Cluster](/docs/create-cluster).
 

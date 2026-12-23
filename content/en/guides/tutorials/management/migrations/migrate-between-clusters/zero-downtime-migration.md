@@ -33,7 +33,7 @@ Zero Downtime Migration keeps the source cluster available while copying existin
 
 <Admonition type="info" title="Notes">
 
-Zero Downtime Migration is available in **Private Preview**. Contact [Zilliz Cloud support](https://support.zilliz.com/hc/en-us/requests/new) to request access. The supported Milvus version requirement for the source and target clusters is **≥ 2.6.21 or ≥ 3.0.0**. The target cluster version must not be lower than the source cluster version.
+Zero Downtime Migration is available on request. Contact [Zilliz Cloud support](https://support.zilliz.com/hc/en-us/requests/new) to request access. The supported Milvus version requirement for the source and target clusters is **≥ 2.6.21 or ≥ 3.0.0**. The target cluster version must not be lower than the source cluster version.
 
 </Admonition>
 

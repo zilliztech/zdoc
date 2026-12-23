@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "Zilliz Cloud now supports Milvus 2.5 in Public Preview, introducing full-text search to complement its semantic search. Using the BM25 metric and sparse vectors for efficient storage and retrieval, this feature allows users to query text directly without conversion. The update also enhances BYOC deployments with Private Link for improved security, easier compliance, and simplified network configuration. Additionally, auto-deployment via AWS CloudFormation is now supported, and the handling of large-scale small-file imports is optimized for faster data ingestion. | Cloud"
+description: "Zilliz Cloud now supports Milvus 2.5, introducing full-text search to complement its semantic search. Using the BM25 metric and sparse vectors for efficient storage and retrieval, this feature allows users to query text directly without conversion. The update also enhances BYOC deployments with Private Link for improved security, easier compliance, and simplified network configuration. Additionally, auto-deployment via AWS CloudFormation is now supported, and the handling of large-scale small-file imports is optimized for faster data ingestion. | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-release-notes-2130
@@ -18,19 +18,19 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 # Release Notes (Jan 27, 2025)
 
-Zilliz Cloud now supports Milvus 2.5 in **Public Preview**, introducing full-text search to complement its semantic search. Using the BM25 metric and sparse vectors for efficient storage and retrieval, this feature allows users to query text directly without conversion. The update also enhances BYOC deployments with Private Link for improved security, easier compliance, and simplified network configuration. Additionally, auto-deployment via AWS CloudFormation is now supported, and the handling of large-scale small-file imports is optimized for faster data ingestion.
+Zilliz Cloud now supports Milvus 2.5, introducing full-text search to complement its semantic search. Using the BM25 metric and sparse vectors for efficient storage and retrieval, this feature allows users to query text directly without conversion. The update also enhances BYOC deployments with Private Link for improved security, easier compliance, and simplified network configuration. Additionally, auto-deployment via AWS CloudFormation is now supported, and the handling of large-scale small-file imports is optimized for faster data ingestion.
 
 ## Milvus Compatibility\{#milvus-compatibility}
 
 This release is compatible with **Milvus v2.4.x**.
 
-If you prefer to upgrade your clusters to **Public Preview**, **Milvus 2.5.x** features are available after the upgrade. You can click **Try Preview Features** on the **Cluster Details** page on the Zilliz Cloud console to learn more about the features in **Public Preview**.
+If you prefer to upgrade your clusters, **Milvus 2.5.x** features are available after the upgrade. You can click **Try Preview Features** on the **Cluster Details** page on the Zilliz Cloud console to learn more about the available features.
 
 ![KkqKbUfwwomTRBxKSwTcVjv0nLf](https://zdoc-images.s3.us-west-2.amazonaws.com/kkqkbufwwomtrbxkswtcvjv0nlf.png "KkqKbUfwwomTRBxKSwTcVjv0nLf")
 
-## Zilliz Cloud Now Supports Milvus 2.5 in Public Preview, Introducing Full-Text Search\{#zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search}
+## Zilliz Cloud Now Supports Milvus 2.5, Introducing Full-Text Search\{#zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search}
 
-Zilliz Cloud is now compatible with Milvus 2.5, available as a **Public Preview**. This update introduces a major new feature: **full-text search**, also known as lexical or keyword search. If you're new to search, full-text search allows you to find documents by looking for specific words or phrases within them—similar to how you search on Google. This complements our existing **semantic search** capabilities, which focus on understanding meaning rather than just matching exact words.
+Zilliz Cloud is now compatible with Milvus 2.5. This update introduces a major new feature: **full-text search**, also known as lexical or keyword search. If you're new to search, full-text search allows you to find documents by looking for specific words or phrases within them—similar to how you search on Google. This complements our existing **semantic search** capabilities, which focus on understanding meaning rather than just matching exact words.
 
 Our implementation uses the **industry-standard BM25** metric for document similarity and is based on **sparse vectors**, enabling efficient storage and retrieval. In simple terms, sparse vectors represent text in a way where most values are zero—imagine a massive spreadsheet where only a few cells contain numbers, while the rest are empty. This efficiency aligns with Milvus’s core philosophy, where vectors serve as the foundation of search.
 

@@ -2657,7 +2657,7 @@ This parameter ranges from `1` to `10` and defaults to `1`. Increasing the value
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> The `level`  parameter is still in **Public Preview**. If you cannot set it to a value greater than `5`, your cluster may not fully support this feature. As a workaround, you can set it to a value within the range from `1` to `5` instead, or contact [Zilliz Cloud support](https://zilliz.com/contact-sales).
+> If you cannot set the `level` parameter to a value greater than `5`, your cluster may not fully support this feature. As a workaround, you can set it to a value within the range from `1` to `5` instead, or contact [Zilliz Cloud support](https://zilliz.com/contact-sales).
 
 </Admonition>
 
@@ -2913,7 +2913,7 @@ You can set `enable_recall_calculation` to `true`when you tweek the `level` para
 
 <Admonition type="info" icon="📘" title="Notes">
 
-> The `enable_recall_calculation`  parameter is still in **Public Preview**, and you might not be able to use it due to compatibility issues. For any assistance, please contact us at [Zilliz Cloud support](https://zilliz.com/contact-sales).
+> You might not be able to use the `enable_recall_calculation` parameter due to compatibility issues. For any assistance, please contact us at [Zilliz Cloud support](https://zilliz.com/contact-sales).
 
 </Admonition>
 

@@ -144,13 +144,7 @@ The table below lists the specific privileges included in the three built-in pri
 | ListPrivilegeGroups | ✔️ | ✔️ | ✔️ |
 | OperatePrivilegeGroup | ❌ | ❌ | ❌ |
 
-## Custom privilege groups | PRIVATE\{#custom-privilege-groups}
-
-<Admonition type="info" icon="📘" title="Notes">
-
-This is a feature in **Private Preview**. To request this feature, [create a support ticket](http://support.zilliz.com) so we can enable it for you.
-
-</Admonition>
+## Custom privilege groups\{#custom-privilege-groups}
 
 You can create a privilege group and then add privileges to the privilege group.
 

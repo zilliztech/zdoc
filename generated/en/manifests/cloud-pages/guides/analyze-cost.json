@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "analyze-cost",
-  "master_sha": "34f171baac54e6662afed7cddb8c27211685a9f5",
-  "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+  "master_sha": "557e964e6242650f7d784df8b7582df0d3ff745f",
+  "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
   "channel": null,
-  "source_sha256": "f605ce7e0574281930e1d4e3d6f2877bd71c0fa0c18a5100c84bc6a1da8af9db",
-  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
+  "source_sha256": "9f372b1bf13d47629f1bad5b104a10f2d581e1d1b8b14ba00ec0b10d88a9d07b",
+  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "afb1fb30f8b1d2b9a785fa1371c3329193ab337fcc72959cc8a7d0f8cb093baf",
+      "sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1",
       "channels": {
-        "current_sha256": "5ed46c9d741dcda72b8c494fc6e8dc4cf334d78ccadf0d832dab2b037b994c6e",
-        "next_sha256": "5ed46c9d741dcda72b8c494fc6e8dc4cf334d78ccadf0d832dab2b037b994c6e"
+        "current_sha256": "4b475c8ca03deb433f3cc9f094ea0b3f77fb6ebaeacd50ba8f6473bfa63720d8",
+        "next_sha256": "4b475c8ca03deb433f3cc9f094ea0b3f77fb6ebaeacd50ba8f6473bfa63720d8"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "82b932777780f747ba173b0ac19bb00a30f343a11a2f79c0c94953824332fbe3",
+      "sha256": "3ee0c3af58c51ed2ba2c063bcbacd8b1a6181990d4c3255b84ab5e61c94da64c",
       "channels": {
-        "current_sha256": "798c03d83b06127564740cbb4da3ae6069d17c7f0c3f372da6859b14977603f8",
-        "next_sha256": "798c03d83b06127564740cbb4da3ae6069d17c7f0c3f372da6859b14977603f8"
+        "current_sha256": "e42c983a0d6fb87e1dfeb8fcb5523cbddf3d89fff20d18b84897df5a528d227f",
+        "next_sha256": "e42c983a0d6fb87e1dfeb8fcb5523cbddf3d89fff20d18b84897df5a528d227f"
       }
     }
   ],

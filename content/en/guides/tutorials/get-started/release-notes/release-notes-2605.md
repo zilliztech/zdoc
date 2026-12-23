@@ -57,7 +57,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Lake-Search Public Preview
+        ## Lake-Search\{#public-preview}
 
         In this major release, Zilliz Cloud evolves from a vector database product into a Lake-Search platform.
 
@@ -97,9 +97,9 @@ import Grid from '@site/src/components/Grid';
 
         Lake-Search is accessible through the Zilliz Cloud console, REST API, PyMilvus, and Zilliz CLI. It introduces usage-based billing across compute, storage, and storage requests — including Query CU, Indexing CU, Project Database Storage, and Storage Requests.
 
-        ## Milvus 3.0 Public Preview
+        ## Milvus 3.0\{#milvus-30-public-preview}
 
-        Alongside the launch of Lake-Search, Zilliz is also releasing the public preview of Milvus 3.0. In this version, Milvus extends its vector database capabilities into the AI data infrastructure stack through open data formats and broader integration with existing data lakes and large-scale data processing engines.
+        Alongside the launch of Lake-Search, Zilliz is also releasing Milvus 3.0. In this version, Milvus extends its vector database capabilities into the AI data infrastructure stack through open data formats and broader integration with existing data lakes and large-scale data processing engines.
 
         <Admonition type="info" title="Notes">
 
@@ -113,9 +113,7 @@ import Grid from '@site/src/components/Grid';
 
             For details, refer to [Create an External Collection](./create-external-collection).
 
-        - **External Backfill** *(Private Preview)*  — Upgrade an embedding model on a live collection without downtime. Add a new vector field via `AddCollectionField`, freeze a consistent starting point with Snapshot, run the embedding job offline, and write values back through normal ingestion paths. The application switches over once the new column is indexed.
-
-            *To join the Private Preview for External Backfill, [contact us](https://zilliz.com/contact-sales).*
+        - **External Backfill** — Upgrade an embedding model on a live collection without downtime. Add a new vector field via `AddCollectionField`, freeze a consistent starting point with Snapshot, run the embedding job offline, and write values back through normal ingestion paths. The application switches over once the new column is indexed.
 
         **Schema and data modeling**
 
@@ -151,13 +149,11 @@ import Grid from '@site/src/components/Grid';
 
         **Text and Spark-powered data processing**
 
-        - **Custom dictionaries and tokenizers** *(Private Preview)* — Register custom tokenizer dictionaries, synonym lists, stop-word lists, and decompounder rules via a FileResource mechanism. Takes effect on BM25, the analyzer, and Text Match — centrally versioned instead of scattered across application code.
+        - **Custom dictionaries and tokenizers** — Register custom tokenizer dictionaries, synonym lists, stop-word lists, and decompounder rules via a FileResource mechanism. Takes effect on BM25, the analyzer, and Text Match — centrally versioned instead of scattered across application code.
 
-        - **Spark Semantic Dedup** *(Private Preview)* — Support semantic deduplication for large-scale Spark data processing.
+        - **Spark Semantic Dedup** — Support semantic deduplication for large-scale Spark data processing.
 
-        - **Spark Abnormal Detection** *(Private Preview)* — Detect abnormal records or patterns during Spark-based data processing.
-
-            *To join the Private Preview for any of the above features, [contact us](https://zilliz.com/contact-sales).*
+        - **Spark Abnormal Detection** — Detect abnormal records or patterns during Spark-based data processing.
 
         ## External Volumes
 

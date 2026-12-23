@@ -4015,7 +4015,8 @@
         "BYOC - Enhanced Security and Simplified Deployment": "byoc-enhanced-security-and-simplified-deployment",
         "byoc-enhanced-security-and-simplified-deployment": "byoc-enhanced-security-and-simplified-deployment",
         "Enhancements": "enhancements",
-        "enhancements": "enhancements"
+        "enhancements": "enhancements",
+        "Zilliz Cloud Now Supports Milvus 2.5, Introducing Full-Text Search": "zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search"
       },
       "last_seen_record_id": "toc93b9cb16b93c192e4321c53d",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2130.json",
@@ -4141,7 +4142,9 @@
         "BYOC Project Instance Quota Settings Now Available": "byoc-project-instance-quota-settings-now-available",
         "byoc-project-instance-quota-settings-now-available": "byoc-project-instance-quota-settings-now-available",
         "Other Enhancements": "other-enhancements",
-        "other-enhancements": "other-enhancements"
+        "other-enhancements": "other-enhancements",
+        "Schema Evolution via Merge Data API": "schema-evolution-via-merge-data-api",
+        "Introducing Stage: The Data Layer of Zilliz Cloud": "introducing-stage-the-data-layer-of-zilliz-cloud"
       },
       "last_seen_record_id": "toc0201d1ce0ddaa46438c1ad70",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2180.json",
@@ -4357,7 +4360,8 @@
         "Deprecation notice": "deprecation-notice",
         "deprecation-notice": "deprecation-notice",
         "Support Azure North Europe (Ireland)": "support-azure-north-europe-ireland",
-        "support-azure-north-europe-ireland": "support-azure-north-europe-ireland"
+        "support-azure-north-europe-ireland": "support-azure-north-europe-ireland",
+        "Milvus v2.6.x": "milvus-v26x-public-preview"
       },
       "last_seen_record_id": "toc7ce4af7930d576b724d93171",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2510.json",
@@ -4543,7 +4547,8 @@
         "Zilliz Cloud BYOC supports Tiered-Storage Cluster": "zilliz-cloud-byoc-supports-tiered-storage-cluster",
         "zilliz-cloud-byoc-supports-tiered-storage-cluster": "zilliz-cloud-byoc-supports-tiered-storage-cluster",
         "Enhancements": "enhancements",
-        "enhancements": "enhancements"
+        "enhancements": "enhancements",
+        "Access Logs": "access-logs"
       },
       "last_seen_record_id": "tocf9d3cd82eca95a3310a73611",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2604.json",
@@ -4575,7 +4580,10 @@
         "Large TopK": "large-topk",
         "large-topk": "large-topk",
         "Enhancements": "enhancements",
-        "enhancements": "enhancements"
+        "enhancements": "enhancements",
+        "Lake-Search": "public-preview",
+        "public-preview": "public-preview",
+        "Milvus 3.0": "milvus-30-public-preview"
       },
       "last_seen_record_id": "tocb00ede2e19b686f506e82dab",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2605.json",
@@ -4763,7 +4771,9 @@
         "Milvus 3.0 is generally available for Dedicated clusters": "milvus-30-is-generally-available-for-dedicated-clusters",
         "milvus-30-is-generally-available-for-dedicated-clusters": "milvus-30-is-generally-available-for-dedicated-clusters",
         "Milvus 3.0 backups include built index files": "milvus-30-backups-include-built-index-files",
-        "milvus-30-backups-include-built-index-files": "milvus-30-backups-include-built-index-files"
+        "milvus-30-backups-include-built-index-files": "milvus-30-backups-include-built-index-files",
+        "Nested arrays and schema changes for StructArray subfields": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+        "Use a Dedicated collection as an External Collection source": "use-a-dedicated-collection-as-an-external-collection-source-public-preview"
       },
       "last_seen_record_id": "toc2c424409cf8a398f97af1b33",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
@@ -4899,7 +4909,9 @@
         "Pipelines": "pipelines",
         "pipelines": "pipelines",
         "Enhancements": "enhancements",
-        "enhancements": "enhancements"
+        "enhancements": "enhancements",
+        "Auto-scaling for Dedicated Clusters": "auto-scaling-for-dedicated-clusters",
+        "auto-scaling-for-dedicated-clusters": "auto-scaling-for-dedicated-clusters"
       },
       "last_seen_record_id": "toc51bd79eef8a85fe03454cb4b",
       "record": "generated/en/manifests/cloud-pages/guides/release-notes-291.json",
@@ -6591,7 +6603,8 @@
         "Convert to a global cluster": "convert-to-a-global-cluster",
         "convert-to-a-global-cluster": "convert-to-a-global-cluster",
         "Drop": "drop",
-        "drop": "drop"
+        "drop": "drop",
+        "Upgrade cluster compatible Milvus version": "upgrade-cluster-for-preview-features"
       },
       "last_seen_record_id": "toc398727ec77564e8948ec3102",
       "record": "generated/en/manifests/cloud-pages/guides/manage-cluster.json",

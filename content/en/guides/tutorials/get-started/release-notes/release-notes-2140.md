@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: false
 notebook: FALSE
-description: "This release introduces two new features in PRIVATE PREVIEW a new BYOC deployment option called BYOC-I and a data plane audit logging feature. The former is designed to ensure complete data sovereignty without any cross-account IAM authorization, while the latter aims to enhance data security by providing detailed logs of actions performed on the data plane. In addition to launching these features, Zilliz Cloud has also revised its credit strategies. | Cloud"
+description: "This release introduces two new features: a new BYOC deployment option called BYOC-I and a data plane audit logging feature. The former is designed to ensure complete data sovereignty without any cross-account IAM authorization, while the latter aims to enhance data security by providing detailed logs of actions performed on the data plane. In addition to launching these features, Zilliz Cloud has also revised its credit strategies. | Cloud"
 type: origin
 displayed_sidebar: releasesSidebar
 token: cloud-release-notes-2140
@@ -18,13 +18,13 @@ custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guid
 
 # Release Notes (March 27, 2025)
 
-This release introduces two new features in **PRIVATE PREVIEW**: a new BYOC deployment option called BYOC-I and a data plane audit logging feature. The former is designed to ensure complete data sovereignty without any cross-account IAM authorization, while the latter aims to enhance data security by providing detailed logs of actions performed on the data plane. In addition to launching these features, Zilliz Cloud has also revised its credit strategies.
+This release introduces two new features: a new BYOC deployment option called BYOC-I and a data plane audit logging feature. The former is designed to ensure complete data sovereignty without any cross-account IAM authorization, while the latter aims to enhance data security by providing detailed logs of actions performed on the data plane. In addition to launching these features, Zilliz Cloud has also revised its credit strategies.
 
 ## Milvus Compatibility\{#milvus-compatibility}
 
 This release is compatible with **Milvus v2.4.x**.
 
-If you prefer to upgrade your clusters to **Public Preview**, **Milvus 2.5.x** features are available after the upgrade. You can click **Try Preview Features** on the **Cluster Details** page on the Zilliz Cloud console to learn more about the features in **Public Preview**.
+If you prefer to upgrade your clusters, **Milvus 2.5.x** features are available after the upgrade. You can click **Try Preview Features** on the **Cluster Details** page on the Zilliz Cloud console to learn more about the available features.
 
 ![Koy0bfMhuoaJ2ZxtVJfcUSl9n6d](https://zdoc-images.s3.us-west-2.amazonaws.com/koy0bfmhuoaj2zxtvjfcusl9n6d.png "Koy0bfMhuoaJ2ZxtVJfcUSl9n6d")
 
@@ -48,7 +48,7 @@ Audit logging enables administrators to monitor and track user-driven operations
 
 Once you enable this feature, Zilliz Cloud will stream the audit logs to your designated object storage bucket. You can then use third-party data warehouse services like Snowflake for audit analysis, enhancing regulatory compliance, data security, and operational monitoring in your cluster.
 
-This feature is now in **PRIVATE PREVIEW**. [Contact us](https://support.zilliz.com/hc/en-us) to learn about pricing or request this feature if you are interested.
+[Contact us](https://support.zilliz.com/hc/en-us) to learn about pricing or request this feature if you are interested.
 
 For details about the procedure to enable audit logging in your clusters, refer to [Audit Logging](/docs/audit-logs). To gain deeper insights into the collected audit logs using third-party data warehouse services like Snowflake, refer to [Automating Snowpipe for Amazon S3](https://docs.snowflake.com/en/user-guide/data-load-snowpipe-auto-s3).
 

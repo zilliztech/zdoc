@@ -238,7 +238,6 @@ Your job is to recommend and validate the correct Zilliz Cloud On-demand search 
 
 ## Important Zilliz Cloud facts to apply
 
-- On-demand search is in Public Preview.
 - On-demand clusters are available only to Enterprise projects.
 - On-demand clusters are currently available in select regions. Check [Cloud Providers & Regions](https://docs.zilliz.com/docs/cloud-providers-and-regions) for the latest availability.
 - On-demand databases are project-level resources shared by all On-demand clusters in the project.

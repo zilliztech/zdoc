@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "faq-backup-and-restore",
-  "master_sha": "34f171baac54e6662afed7cddb8c27211685a9f5",
-  "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+  "master_sha": "557e964e6242650f7d784df8b7582df0d3ff745f",
+  "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
   "channel": null,
-  "source_sha256": "b53da538b598a27d28a5ff8bb388e2a6d2dcd471f194852b1c2dbee0c6657ba3",
-  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
+  "source_sha256": "f7150a806b5c862092532360bafa3dcd57156d159961755bc5edfd109ca31a99",
+  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "fd3bac700bacc32cd1a75f272fc2cded59bbecf736db557c5c6a23572da86a26",
+      "sha256": "36b8e6a568a1d8d6f46b28c25224f13252c845f7752407f66075d84b972d1632",
       "channels": {
-        "current_sha256": "5c274224752c04a25e57197e42d6d8dc1b8330d11c96dc12136c62a0c28da561",
-        "next_sha256": "5c274224752c04a25e57197e42d6d8dc1b8330d11c96dc12136c62a0c28da561"
+        "current_sha256": "141670cae6a497a4fa1126e335401347a2a93d2bbe30a3be398b404d81d03e57",
+        "next_sha256": "141670cae6a497a4fa1126e335401347a2a93d2bbe30a3be398b404d81d03e57"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/get-started/faqs/faq-backup-and-restore.md",
-      "sha256": "9b86b4e25b1d060d47fe4ea06fb3c2b0c748522d8659ec268b5de41731cae736",
+      "sha256": "c3c4dd681518e1b83e73f5af584470857fe7818b1000d860612609eccd98468b",
       "channels": {
-        "current_sha256": "2159aa979b45caa7b5692f90f6f066acc8c46fa5bed379dd18705260cdd74f52",
-        "next_sha256": "2159aa979b45caa7b5692f90f6f066acc8c46fa5bed379dd18705260cdd74f52"
+        "current_sha256": "3c6531908e0b411d4713e46cfe2f75f30e747b49841e6d890cae4b12b5720ccd",
+        "next_sha256": "3c6531908e0b411d4713e46cfe2f75f30e747b49841e6d890cae4b12b5720ccd"
       }
     }
   ]

@@ -33,6 +33,6 @@ Yes. Creating backups is available to **Dedicated** clusters in a **Standard** p
 
 ### Can I choose the Milvus version when restoring a cluster backup?\{#can-i-choose-the-milvus-version-when-restoring-a-cluster-backup}
 
-- Available options depend on the backup, the source cluster’s region, and backup and feature compatibility. Options may include a stable (GA) version, a public preview version, or the original version recorded in the backup.
+- Available options depend on the backup, the source cluster’s region, and backup and feature compatibility. Options may include clusters with the latest Milvus version, or the original version recorded in the backup.
 
 - The original version is available only if the backup is within the supported restore window and meets compatibility requirements.

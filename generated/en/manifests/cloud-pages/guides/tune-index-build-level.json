@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "tune-index-build-level",
-  "master_sha": "34f171baac54e6662afed7cddb8c27211685a9f5",
-  "dev_commit": "e884439f99bb1fe5a89c2f7388c2110e57e67e25",
+  "master_sha": "557e964e6242650f7d784df8b7582df0d3ff745f",
+  "dev_commit": "38dd80388903d2d4da162072468c1ba2a7639fdd",
   "channel": null,
-  "source_sha256": "e47008620472518214d5b8869ca104ee1e938a5088b9b24da47d714cf92747b3",
-  "shared_config_sha256": "dd51208008407ca0a995d7a13463759d58a470cd695c276ec9b2f6581bac79cd",
+  "source_sha256": "2384cdb7696b68eab66e13e535cfc32f6a98e6552d74a0b10b05221b1897a02e",
+  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "0e8d011d012fb3c2f9841690021f730894ccbe7c098dc83d9a1aff71a78957fc",
+      "sha256": "3bffd4d424ce22e9728843c784346a60e412396b5f66c16450a3037e4e0d801e",
       "channels": {
-        "current_sha256": "a45e7656658468a4c37630e6a706df1a990e01264771706b4c4231167740fc38",
-        "next_sha256": "a45e7656658468a4c37630e6a706df1a990e01264771706b4c4231167740fc38"
+        "current_sha256": "85f02a67ea22f5bdc91a8e19be650c7faa06cd6774e6ce2f4fec9f1665313771",
+        "next_sha256": "85f02a67ea22f5bdc91a8e19be650c7faa06cd6774e6ce2f4fec9f1665313771"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "eba14bb3afd765364c9536d2996da6f992a0eec747e5a24fa41cae6417d9fdcc",
+      "sha256": "d1da3a92358ec654305682c6603daac11f9cdb795c03ff78a5e6c50ff48b5daa",
       "channels": {
-        "current_sha256": "1d81dba3961ddfc34db3263866361ac8f74adee81208ea40b5fa0c51d502182c",
-        "next_sha256": "1d81dba3961ddfc34db3263866361ac8f74adee81208ea40b5fa0c51d502182c"
+        "current_sha256": "13aeeac247870bfccf5a9d9535cce2ce08c7f91bb324baa125979c6230f4acb5",
+        "next_sha256": "13aeeac247870bfccf5a9d9535cce2ce08c7f91bb324baa125979c6230f4acb5"
       }
     }
   ],

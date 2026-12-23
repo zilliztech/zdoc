@@ -38,7 +38,7 @@ The **availability phase** of a feature indicates its maturity, stability, and r
 
     - **Definition:** Features in public preview are close to production-ready and unlikely to change significantly before reaching General Availability (GA).
 
-    - **Access**: Generally enabled by default after upgrading your cluster Milvus version. Some features may be inaccessible if your cluster is running an older version of Milvus. In such cases, [contact support](http://support.zilliz.com) to upgrade your cluster.
+    - **Access**: Generally enabled by default on clusters with the latest Milvus version. Some features may be inaccessible if your cluster is running an older version. In such cases, upgrade to clusters with Milvus v3.0.x and above, or [contact support](http://support.zilliz.com).
 
     - **Usage:** Not recommended for production use.
 
@@ -81,6 +81,10 @@ The availability phase of each feature is indicated in the Zilliz Cloud document
 Contact [Zilliz Support](http://support.zilliz.com) to request access to these features.
 
 </Admonition>
+
+### Public preview\{#public-preview}
+
+- [Access logs](./access-log-overview)
 
 ### Deprecation notice\{#deprecation-notice}
 
