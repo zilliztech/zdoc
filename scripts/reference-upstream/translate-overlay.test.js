@@ -1,0 +1,207 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+
+const {main, parseOverlayArgs, runOverlayTranslation} = require('./translate-overlay')
+
+function tempDir() {
+    return fs.mkdtempSync(path.join(os.tmpdir(), 'translate-overlay-test-'))
+}
+
+function throwingClient(label) {
+    return () => {
+        throw new Error(label || 'the client must never be constructed by the runner itself')
+    }
+}
+
+test('rejects a non-cloud-only lane before any adapter lookup or client construction', async () => {
+    const outDir = tempDir()
+    await assert.rejects(
+        runOverlayTranslation({
+            lane: 'guides',
+            locale: 'ja-JP',
+            mode: 'report',
+            outDir,
+            createClient: throwingClient(),
+        }),
+        error => error.code === 'TRANSLATION_STAGE_LANE_UNSUPPORTED',
+    )
+})
+
+test('rejects a locale outside the shared stage supported locales', async () => {
+    const outDir = tempDir()
+    await assert.rejects(
+        runOverlayTranslation({
+            lane: 'terraform',
+            locale: 'fr-FR',
+            mode: 'report',
+            outDir,
+            createClient: throwingClient(),
+        }),
+        error => error.code === 'OVERLAY_LOCALE_UNSUPPORTED',
+    )
+})
+
+test('rejects modes the standalone runner does not expose', async () => {
+    const outDir = tempDir()
+    for (const mode of ['publish', 'stage', 'off']) {
+        await assert.rejects(
+            runOverlayTranslation({
+                lane: 'terraform',
+                locale: 'ja-JP',
+                mode,
+                outDir,
+                createClient: throwingClient(),
+            }),
+            error => error.code === 'OVERLAY_MODE_UNSUPPORTED',
+        )
+    }
+})
+
+test('rejects a lane with no registered adapter', async () => {
+    const outDir = tempDir()
+    await assert.rejects(
+        runOverlayTranslation({
+            lane: 'cloud-sdk',
+            locale: 'ja-JP',
+            mode: 'report',
+            outDir,
+            createClient: throwingClient(),
+        }),
+        error => error.code === 'OVERLAY_ADAPTER_UNREGISTERED',
+    )
+})
+
+test('passes the budget/item caps and client wiring through to the adapter verbatim', async () => {
+    const outDir = tempDir()
+    const calls = []
+    const stub = {
+        async runLaneOverlay({locale, mode, metaRoot, translation}) {
+            calls.push({locale, mode, metaRoot, translation})
+            return {lane: 'terraform', locale, mode, status: 'complete', pendingCount: 0, pending: [], writtenPaths: ['p']}
+        },
+    }
+    const result = await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'apply',
+        budgetUsd: 3,
+        maxItems: 120,
+        metaRoot: '/fixture-meta',
+        outDir,
+        env: {AGENTIC_PROVIDER_API_KEY: 'test-key'},
+        createClient: throwingClient('the core must not build a client itself'),
+        adapters: {terraform: stub},
+    })
+    assert.equal(result.status, 'complete')
+    assert.equal(result.report.status, 'complete')
+    assert.deepEqual(result.report.writtenPaths, ['p'])
+    assert.equal(calls.length, 1)
+    assert.equal(calls[0].locale, 'ja-JP')
+    assert.equal(calls[0].mode, 'apply')
+    assert.equal(calls[0].metaRoot, '/fixture-meta')
+    assert.equal(calls[0].translation.totalBudgetUsd, 3)
+    assert.equal(calls[0].translation.limits.maxItems, 120)
+    assert.deepEqual(calls[0].translation.env, {AGENTIC_PROVIDER_API_KEY: 'test-key'})
+    assert.equal(typeof calls[0].translation.createClient, 'function')
+})
+
+test('applies the conservative default budget and item caps', async () => {
+    const outDir = tempDir()
+    const calls = []
+    const stub = {
+        async runLaneOverlay({translation}) {
+            calls.push({translation})
+            return {lane: 'terraform', locale: 'ja-JP', mode: 'report', status: 'reported', pendingCount: 0, pending: [], writtenPaths: []}
+        },
+    }
+    await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'report',
+        outDir,
+        createClient: throwingClient(),
+        adapters: {terraform: stub},
+    })
+    assert.equal(calls[0].translation.totalBudgetUsd, 5)
+    assert.equal(calls[0].translation.limits.maxItems, 600)
+})
+
+test('always retains json and markdown evidence, including for an incomplete run', async () => {
+    const outDir = tempDir()
+    const stub = {
+        async runLaneOverlay({locale, mode}) {
+            return {lane: 'terraform', locale, mode, status: 'incomplete', pendingCount: 7, pending: ['k1', 'k2'], writtenPaths: []}
+        },
+    }
+    const result = await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'apply',
+        outDir,
+        createClient: throwingClient(),
+        adapters: {terraform: stub},
+    })
+    assert.equal(result.status, 'incomplete')
+    assert.equal(result.pendingCount, 7)
+    const json = JSON.parse(fs.readFileSync(path.join(outDir, 'run-report.json'), 'utf8'))
+    assert.equal(json.schemaVersion, '1.0')
+    assert.equal(json.lane, 'terraform')
+    assert.equal(json.locale, 'ja-JP')
+    assert.equal(json.mode, 'apply')
+    assert.equal(json.status, 'incomplete')
+    assert.equal(json.pendingCount, 7)
+    assert.equal(json.budgetUsd, 5)
+    assert.equal(json.maxItems, 600)
+    assert.deepEqual(json.writtenPaths, [])
+    assert.ok(json.generatedAt)
+    const markdown = fs.readFileSync(path.join(outDir, 'run-report.md'), 'utf8')
+    assert.match(markdown, /incomplete/)
+    assert.match(markdown, /pending: 7/)
+    assert.match(markdown, /k1/)
+})
+
+test('parseOverlayArgs applies the documented defaults', () => {
+    const args = parseOverlayArgs(['--lane', 'terraform', '--locale', 'ja-JP', '--out-dir', 'tmp/report'])
+    assert.deepEqual(args, {
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'report',
+        budgetUsd: 5,
+        maxItems: 600,
+        metaRoot: null,
+        outDir: 'tmp/report',
+        help: false,
+    })
+})
+
+test('parseOverlayArgs rejects non-positive budgets and non-integer item caps', () => {
+    for (const invalid of ['0', '-1', '1.5', 'abc', '']) {
+        assert.throws(
+            () => parseOverlayArgs(['--lane', 'terraform', '--locale', 'ja-JP', '--out-dir', 'x', '--budget-usd', invalid]),
+            error => error.code === 'OVERLAY_ARGS_INVALID',
+        )
+        assert.throws(
+            () => parseOverlayArgs(['--lane', 'terraform', '--locale', 'ja-JP', '--out-dir', 'x', '--max-items', invalid]),
+            error => error.code === 'OVERLAY_ARGS_INVALID',
+        )
+    }
+})
+
+test('main exits 0 for a reported run, 1 for incomplete and 2 for usage errors', async () => {
+    const outDir = tempDir()
+    const stub = {
+        async runLaneOverlay({mode}) {
+            return {lane: 'terraform', locale: 'ja-JP', mode, status: mode === 'apply' ? 'incomplete' : 'reported', pendingCount: mode === 'apply' ? 4 : 9, pending: ['a'], writtenPaths: []}
+        },
+    }
+    const deps = {adapters: {terraform: stub}, env: {}, createClient: throwingClient()}
+    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report', '--out-dir', outDir], deps), 0)
+    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], deps), 1)
+    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report'], deps), 2)
+    assert.equal(await main(['--help'], deps), 0)
+})
