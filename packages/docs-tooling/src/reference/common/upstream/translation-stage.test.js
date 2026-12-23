@@ -53,6 +53,25 @@ const SOURCE = [
   {key: 'summary:/b', text: 'Beta page summary.'},
 ]
 
+test('URL tokens terminate at full-width sentence punctuation so CJK translations keep their links', () => {
+  const source = 'Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions; RSA and Managed HSM are not supported.'
+  // The natural Japanese rendering attaches 。 directly to the URL with no
+  // intervening space; the URL token must end there, not swallow the rest of
+  // the sentence.
+  const translation = 'バージョン指定なしの既存 Azure AES Key Vault キー URL。たとえば https://customer-kms.vault.azure.net/keys/cmek-key。encrypt、decrypt、get の権限が必要です。RSA および Managed HSM はサポートされていません。'
+  assert.deepEqual(validateTranslationDefault({sourceText: source, translation}), {ok: true})
+  // ASCII URLs followed by a period and prose keep their behavior.
+  assert.deepEqual(
+    validateTranslationDefault({sourceText: 'see https://example.com/docs. Then go', translation: '参考 https://example.com/docs。その後進む'}),
+    {ok: true},
+  )
+  // A genuinely altered URL is still rejected.
+  assert.deepEqual(
+    validateTranslationDefault({sourceText: 'see https://example.com/docs. Then go', translation: '参考 https://example.com/other。その後進む'}),
+    {ok: false, reason: 'reference-token-mismatch'},
+  )
+})
+
 test('shared translation stage is explicitly scoped to the four cloud-only lanes', () => {
   for (const lane of ['rest', 'cli', 'terraform', 'cloud-sdk']) {
     assert.equal(assertCloudOnlyLane(lane), lane)
