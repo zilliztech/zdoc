@@ -40,16 +40,16 @@ list_volumes(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the volume listing.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of volumes to include per page of results.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to fetch, starting at 1.
 - **type** (*str | None*) -
 
-    Volume category: `MANAGED` or `EXTERNAL`.
+    Restricts the listing to a volume category, either `MANAGED` or `EXTERNAL`.
 
 **TRANSPORT PARAMETERS:**
 

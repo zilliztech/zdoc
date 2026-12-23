@@ -318,6 +318,30 @@ test('validator rejects invented facts, unknown identifiers/params, bad MDX, pla
   reject(summary, 'Region notebook control-plane client.', /same-as-seed/, 'unchanged seed')
   reject(docstring, "Keep the source Notebook's folder when no destination is supplied.", /code-span-dropped: folder_id/, 'dropped code span')
   reject(summary, 'Manages <Tabs> notebooks in the region control plane.', /mdx:.*raw JSX/, 'raw JSX')
+  reject(summary, 'Manages <Tabs> notebooks in the region control plane.', /mdx:.*raw JSX/, 'raw JSX')
+
+  // Doc-internal reference links: destinations are navigation, not factual
+  // claims — they are exempt from the endpoint scan, must stay under the
+  // docs roots, and their link text still needs grounding (2026-12-23).
+  const linkedCandidate = {
+    kind: 'summary',
+    facts: {summary: 'Request temporary upload credentials via POST /v2/volumes/apply.'},
+    seedText: 'Request temporary upload credentials via POST /v2/volumes/apply.',
+  }
+  assert.equal(validateEnglishPolishText({
+    text: 'Obtains upload credentials through [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2).',
+    candidate: linkedCandidate,
+  }).ok, true, 'grounded link text with a /reference destination is accepted')
+  assert.equal(validateEnglishPolishText({
+    text: 'See [the REST reference](/docs/reference/restful/apply-for-volume-upload-credentials-v2) for details.',
+    candidate: linkedCandidate,
+  }).ok, true, 'a /docs destination is accepted without grounding')
+  reject(linkedCandidate, 'See [the API docs](/invented/restful/x).', /invalid-link: \/invented/, 'relative links outside the docs roots are rejected')
+  reject(linkedCandidate, 'See [the API docs](https://example.com/v2/volumes/apply).', /unknown-url: https:\/\/example\.com/, 'ungrounded external URLs are still rejected')
+  assert.equal(validateEnglishPolishText({
+    text: 'See [POST /v2/invented/path](/reference/restful/apply-for-volume-upload-credentials-v2).',
+    candidate: linkedCandidate,
+  }).ok, false, 'ungrounded link TEXT is still drift even when the destination is allowed')
   reject(summary, '# Manage notebooks in the region control plane.', /markdown-heading/, 'markdown heading')
 
   const validDecision = validDecisionFor(summary, 'Manages notebook resources in the region control plane.')

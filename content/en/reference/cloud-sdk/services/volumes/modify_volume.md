@@ -42,15 +42,15 @@ modify_volume(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume being modified.
 - **description** (*str*) -
 
     **[REQUIRED]**
 
-    Optional description of the resource.
+    Description text assigned to the volume.
 - **org_id** (*str | None*) -
 
-    Organization ID.
+    Organization identifier associated with the update.
 
 **TRANSPORT PARAMETERS:**
 

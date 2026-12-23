@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Upload a local file or directory into a managed volume with multipart and retry support. | Cloud"
+description: "Uploads a local file or directory into a managed volume, with multipart transfer and retry support. | Cloud"
 sidebar_position: 494
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # upload()
 
-Upload a local file or directory into a managed volume with multipart and retry support.
+Uploads a local file or directory into a managed volume, with multipart transfer and retry support.
 
 Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:
 uploading a single file to a non-empty target without a trailing ``/`` (for example
@@ -52,42 +52,42 @@ upload(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the target volume that receives the uploaded content.
 - **source** (*str | os.PathLike[str]*) -
 
     **[REQUIRED]**
 
-    Local file or directory to upload.
+    Path to the local file or directory to upload.
 - **remote_path** (*str*) -
 
-    Remote volume path.
+    Path within the target volume where the local file or directory is uploaded.
 - **exact_path** (*bool | None*) -
 
-    Force exact object-key (`True`) or directory-prefix (`False`) upload semantics.
+    When set, selects exact object-key semantics (`True`) or directory-prefix semantics (`False`) for the upload.
 - **concurrency** (*int*) -
 
-    Maximum number of concurrent upload parts.
+    Maximum number of upload parts processed concurrently.
 - **part_size** (*int*) -
 
-    Multipart upload part size in bytes (0 uses the default).
+    Size in bytes for each multipart upload part; a value of 0 selects the default.
 - **policy** (*str*) -
 
-    Upload conflict policy (for example, `skip-if-same-size` or `overwrite`).
+    Conflict-handling policy for uploads, such as `skip-if-same-size` or `overwrite`.
 - **max_retries** (*int*) -
 
-    Maximum number of retries.
+    Caps how many times an upload operation is retried.
 - **retry_interval** (*float*) -
 
-    Delay in seconds between upload retries.
+    Delay, in seconds, before each retry of a failed upload attempt.
 - **on_bytes** (*Callable[[int], None] | None*) -
 
-    Optional progress callback invoked with the number of bytes uploaded.
+    Optional callback invoked with the uploaded byte count to report progress.
 - **options** (*UploadOptions | None*) -
 
-    Upload options bundle (`UploadOptions`); overrides the individual upload tuning parameters when provided.
+    Optional `UploadOptions` bundle; when supplied, it takes precedence over the individual upload tuning parameters.
 - **storage_endpoint_override** (*str | None*) -
 
-    Optional storage endpoint override.
+    Optional storage endpoint that overrides the default endpoint for this upload.
 
 **TRANSPORT PARAMETERS:**
 

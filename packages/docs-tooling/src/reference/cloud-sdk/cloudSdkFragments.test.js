@@ -221,15 +221,22 @@ function reviewedParam(param, text = 'Curated parameter description.') {
   return {text, sourceHash: sha256Text(param.description ?? ''), provenance: 'reviewed'}
 }
 
-test('absent en.json keeps fragments-only resolver fallback', () => {
+test('en.json overlay drives English prose; a copy without it keeps the fragments-only resolver fallback', () => {
   const {pages} = loadPages(META_DIR)
   const landing = pages.find(page => page.kind === 'landing')
   const method = pages.find(page => page.kind === 'method' && page.docstring)
   const param = method.params.find(candidate => !candidate.plumbing && candidate.description)
-  assert.equal(fs.existsSync(englishOverlayPath(META_DIR)), false)
+  // The first reviewed English curation landed meta/i18n/en.json on master;
+  // absence semantics stay observable on a copy with the overlay removed.
+  const absentCopy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-fragments-no-en-')), 'meta')
+  fs.cpSync(META_DIR, absentCopy, {recursive: true})
+  fs.rmSync(path.join(absentCopy, 'i18n', 'en.json'), {force: true})
+  assert.equal(fs.existsSync(path.join(absentCopy, 'i18n', 'en.json')), false)
   assert.equal(ENGLISH_OVERLAY_FILE, 'i18n/en.json')
-  assert.equal(loadEnglishOverlay(META_DIR), null)
-  assert.deepEqual(resolvePageProse(landing, 'en'), {
+  assert.equal(loadEnglishOverlay(absentCopy), null)
+  assert.equal(fs.existsSync(englishOverlayPath(META_DIR)), true)
+  assert.ok(loadEnglishOverlay(META_DIR), 'the committed meta carries the reviewed overlay')
+  assert.deepEqual(resolvePageProse(landing, 'en', {englishOverlay: null}), {
     summary: landing.summary,
     docstring: null,
     paramDescriptions: {},

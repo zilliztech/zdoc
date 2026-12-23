@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Request a presigned read URL string for an object in a volume. | Cloud"
+description: "Produce a presigned read URL string for an object stored in a volume. | Cloud"
 sidebar_position: 484
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_read_url()
 
-Request a presigned read URL string for an object in a volume.
+Produce a presigned read URL string for an object stored in a volume.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,13 +39,13 @@ get_read_url(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the target volume.
 - **relative_path** (*str | None*) -
 
-    Object path relative to the volume root.
+    Path of the object, relative to the volume root.
 - **expire_seconds** (*int | None*) -
 
-    Presigned URL lifetime in seconds (1 to 43200).
+    Lifetime, in seconds, of the presigned read URL; valid values range from 1 to 43200.
 
 **TRANSPORT PARAMETERS:**
 

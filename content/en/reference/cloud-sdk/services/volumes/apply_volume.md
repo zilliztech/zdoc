@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Apply for Volume Upload Credentials (POST /v2/volumes/apply). | Cloud"
+description: "Submit a [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) request to obtain volume upload credentials. | Cloud"
 sidebar_position: 476
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # apply_volume()
 
-Apply for Volume Upload Credentials (POST /v2/volumes/apply).
+Submit a [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) request to obtain volume upload credentials.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,19 +42,19 @@ apply_volume(
 
 - **volume_name** (*str | None*) -
 
-    Name of the volume.
+    Name that identifies the volume.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier for the cloud region, such as `aws-us-west-2`.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Cluster identifier included in the request.
 - **path** (*str | None*) -
 
-    Path inside the volume.
+    Path to a location within the volume.
 
 **TRANSPORT PARAMETERS:**
 

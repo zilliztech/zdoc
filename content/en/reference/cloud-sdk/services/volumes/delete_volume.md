@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Volume (DELETE /v2/volumes/\\{VOLUME_NAME\\}). | Cloud"
+description: "Delete the specified volume with `DELETE /v2/volumes/{VOLUME_NAME}`. | Cloud"
 sidebar_position: 480
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_volume()
 
-Delete Volume (DELETE /v2/volumes/\{VOLUME_NAME\}).
+Delete the specified volume with `DELETE /v2/volumes/{VOLUME_NAME}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ delete_volume(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume to delete.
 
 **TRANSPORT PARAMETERS:**
 

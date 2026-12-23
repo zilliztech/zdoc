@@ -41,13 +41,13 @@ list_volume_files(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume whose files are listed.
 - **prefix** (*str | None*) -
 
-    Relative file path or directory prefix.
+    Relative path to a file or directory prefix within the volume.
 - **continuation_token** (*str | None*) -
 
-    Continuation token returned by a previous truncated response.
+    Continuation token from a previous response that was truncated.
 
 **TRANSPORT PARAMETERS:**
 

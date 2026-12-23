@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download a single volume file or recursive directory prefix to local disk. | Cloud"
+description: "Download a single file or a directory prefix recursively from a volume to local disk. | Cloud"
 sidebar_position: 483
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download()
 
-Download a single volume file or recursive directory prefix to local disk.
+Download a single file or a directory prefix recursively from a volume to local disk.
 
 Accepts either ``download(volume_name, remote_path, dest)`` or
 ``download("volume://<volume_name>/<path>", dest)``.
@@ -43,27 +43,27 @@ download(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume to download from.
 - **remote_path** (*str | os.PathLike[str]*) -
 
     **[REQUIRED]**
 
-    Remote volume path.
+    Remote path within the volume to retrieve.
 - **dest** (*str | os.PathLike[str] | None*) -
 
-    Local destination path.
+    Local path where the downloaded content is placed.
 - **recursive** (*bool*) -
 
-    Recurse into subdirectories.
+    Whether to include subdirectories in the download.
 - **overwrite** (*bool*) -
 
-    Overwrite existing local files when downloading.
+    Whether existing local files are replaced during the download.
 - **chunk_size** (*int*) -
 
-    Download chunk size in bytes.
+    Size in bytes of each chunk used for the download.
 - **expire_seconds** (*int | None*) -
 
-    Presigned URL lifetime in seconds (1 to 43200).
+    Lifetime, in seconds, of the presigned URL; valid values range from 1 to 43200.
 
 **TRANSPORT PARAMETERS:**
 

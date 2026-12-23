@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Volume (POST /v2/volumes/create). | Cloud"
+description: "Create a volume by calling [`POST /v2/volumes/create`](/reference/restful/create-volume-v2). | Cloud"
 sidebar_position: 478
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_volume()
 
-Create Volume (POST /v2/volumes/create).
+Create a volume by calling [`POST /v2/volumes/create`](/reference/restful/create-volume-v2).
 
 ## Request syntax\{#request-syntax}
 
@@ -46,29 +46,29 @@ create_volume(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which the volume is created.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region where the volume is created, such as `aws-us-west-2`.
 - **volume_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name to assign to the volume.
 - **type** (*str | None*) -
 
-    Volume category: `MANAGED` or `EXTERNAL`.
+    Optional volume category, either `MANAGED` or `EXTERNAL`.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional descriptive text for the resource.
 - **storage_integration_id** (*str | None*) -
 
-    Identifier of the storage integration.
+    Optional identifier of the storage integration associated with the volume.
 - **path** (*str | None*) -
 
-    Path inside the volume.
+    Optional path within the volume.
 
 **TRANSPORT PARAMETERS:**
 

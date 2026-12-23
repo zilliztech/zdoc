@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List one page of files and directories in a volume (accepts explicit args or ``volume://`` URI). | Cloud"
+description: "List a single page of files and directories in a volume, accepting explicit arguments or a `volume://` URI. | Cloud"
 sidebar_position: 487
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_files()
 
-List one page of files and directories in a volume (accepts explicit args or ``volume://`` URI).
+List a single page of files and directories in a volume, accepting explicit arguments or a `volume://` URI.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,13 +39,13 @@ list_files(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume to list files from.
 - **prefix** (*str | None*) -
 
-    Relative file path or directory prefix.
+    File path or directory prefix, relative to the volume.
 - **continuation_token** (*str | None*) -
 
-    Continuation token returned by a previous truncated response.
+    Continuation token obtained from an earlier truncated response.
 
 **TRANSPORT PARAMETERS:**
 

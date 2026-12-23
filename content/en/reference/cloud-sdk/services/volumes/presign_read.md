@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Request a presigned read URL for a Volume file or ``volume://`` URI and return a PresignedReadObject. | Cloud"
+description: "Generate a presigned read URL for a Volume file or a `volume://` URI, returning a PresignedReadObject. | Cloud"
 sidebar_position: 491
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # presign_read()
 
-Request a presigned read URL for a Volume file or ``volume://`` URI and return a PresignedReadObject.
+Generate a presigned read URL for a Volume file or a `volume://` URI, returning a PresignedReadObject.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,13 +39,13 @@ presign_read(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    Name of the volume that contains the object to presign for reading.
 - **relative_path** (*str | None*) -
 
-    Object path relative to the volume root.
+    Path to the object inside the volume, relative to the volume root.
 - **expire_seconds** (*int | None*) -
 
-    Presigned URL lifetime in seconds (1 to 43200).
+    Lifetime of the presigned URL in seconds, ranging from 1 to 43200.
 
 **TRANSPORT PARAMETERS:**
 
