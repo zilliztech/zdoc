@@ -302,7 +302,7 @@ def recent_publishers(get):
             if run["workflow_id"] == SYNC:
                 if run["event"] != "workflow_dispatch":
                     yield run
-            elif more and instant(run["updated_at"]) <= ceiling:
+            elif more and instant(run["updated_at"]) < ceiling:
                 pending.append(run)
             else:
                 yield run

@@ -123,7 +123,7 @@ async function* recentPublishers(get) {
     for (const run of rows) {
       if (run.workflow_id === syncId) {
         if (run.event !== 'workflow_dispatch' || run.path !== syncPath) yield run
-      } else if (Date.parse(run.updated_at) <= ceiling) pending.push(run)
+      } else if (Date.parse(run.updated_at) < ceiling) pending.push(run)
       else yield run
     }
     if (!more) return

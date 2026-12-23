@@ -54,6 +54,10 @@ test('preview looks past a full page of no-write syncs before selecting an older
   }
   const selected = id => ({status: 'check', runId: id, head: run.head_sha})
   assert.deepEqual(await lookup(480, 21), {result: selected(480), pages: [1, 2]})
+  for (const count of [20, 21]) {
+    const tied = {...run, updated_at: history[19].updated_at}
+    assert.deepEqual(await lookup(481, count, undefined, tied), {result: selected(run.id), pages: [1]})
+  }
   assert.deepEqual(await lookup(500, 21), {result: selected(500), pages: [1]})
   assert.deepEqual(await lookup(0, 21), {result: selected(101), pages: [1, 2]})
   assert.deepEqual(await lookup(480, 21, undefined, {...run, updated_at: '2026-12-18T00:00:00Z'}),

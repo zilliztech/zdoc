@@ -311,6 +311,12 @@ class PublicationTest(unittest.TestCase):
                 return mutate(data) if page == 2 else data
             return p.select_fetch(get)["id"]
 
+        fetch.run["updated_at"] = fetch.recent[1][19]["updated_at"]
+        fetch.jobs[481][0]["steps"][-1]["conclusion"] = "success"
+        for count in (20, 21):
+            self.assertEqual(lookup(count), UID)
+        fetch.run["updated_at"] = NOW.isoformat()
+        fetch.jobs[481][0]["steps"][-1]["conclusion"] = "skipped"
         fetch.jobs[480][0]["steps"][-1]["conclusion"] = "success"
         self.assertEqual(lookup(21), 480)
         for change in (lambda d: dict(d, total_count=22), lambda d: dict(d, workflow_runs=[]),
