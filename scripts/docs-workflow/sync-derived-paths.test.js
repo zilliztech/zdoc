@@ -13,17 +13,13 @@ const {
   allDerivedPaths,
   lanePublicationLocales,
   parsePublicationLocales,
+  resolvePublicationLocales,
 } = require('./sync-derived-paths');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 const contract = loadContract({cwd: repositoryRoot});
 
-const COMMITTED_DECLARATIONS = Object.freeze({
-  rest: ['zh-CN', 'ja-JP'],
-  cli: ['zh-CN', 'ja-JP'],
-  terraform: ['zh-CN'],
-  'cloud-sdk': ['zh-CN'],
-});
+const COMMITTED_DECLARATIONS = resolvePublicationLocales({cwd: repositoryRoot});
 
 test('active paths with the committed declarations equal the contract exactly', () => {
   const active = activeDerivedPaths({publicationLocales: COMMITTED_DECLARATIONS});
@@ -35,17 +31,14 @@ test('every declared path is derived and every active path is declared', () => {
   for (const declared of contract.candidateDerivedPaths) assert.ok(active.has(declared), declared);
 });
 
-test('the full universe exceeds the dormant contract by exactly the two terraform ja paths', () => {
-  const delta = allDerivedPaths().filter(p => !contract.candidateDerivedPaths.includes(p)).sort();
-  assert.deepEqual(delta, [
-    'generated/ja-JP/manifests/terraform-derivation.json',
-    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
-  ]);
+test('all supported paths are declared after Terraform Japanese activation', () => {
+  assert.deepEqual(COMMITTED_DECLARATIONS.terraform, ['zh-CN', 'ja-JP']);
+  assert.deepEqual(allDerivedPaths(), [...contract.candidateDerivedPaths].sort());
 });
 
 test('activating terraform ja pulls exactly its two paths into the active set', () => {
-  const dormant = activeDerivedPaths({publicationLocales: COMMITTED_DECLARATIONS});
-  const active = activeDerivedPaths({publicationLocales: {...COMMITTED_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']}});
+  const dormant = activeDerivedPaths({publicationLocales: {...COMMITTED_DECLARATIONS, terraform: ['zh-CN']}});
+  const active = activeDerivedPaths({publicationLocales: COMMITTED_DECLARATIONS});
   const gained = active.filter(p => !dormant.includes(p)).sort();
   assert.deepEqual(gained, [
     'generated/ja-JP/manifests/terraform-derivation.json',
