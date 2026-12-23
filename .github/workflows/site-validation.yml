@@ -338,6 +338,7 @@ jobs:
         with:
           ref: ${{ needs.classify.outputs.source_sha }}
           fetch-depth: 0
+          filter: blob:none
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
@@ -346,6 +347,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs-tooling validate-reference --site en
       - run: pnpm build:en
+        # Docusaurus reads git log --name-status for dates and authors. Rename
+        # similarity would fetch historical blobs in this partial clone.
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: diff.renames
+          GIT_CONFIG_VALUE_0: 'false'
       - name: Require Japanese home output
         run: test -s build/en/ja-JP/docs/home.html
 
@@ -362,6 +369,7 @@ jobs:
         with:
           ref: ${{ needs.classify.outputs.source_sha }}
           fetch-depth: 0
+          filter: blob:none
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
@@ -370,6 +378,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs-tooling validate-reference --site zh-CN
       - run: pnpm build:zh-CN
+        # Keep the same path-only history scan as the English build.
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: diff.renames
+          GIT_CONFIG_VALUE_0: 'false'
       - name: Verify Chinese Tools release reachability
         run: >-
           node --input-type=module -e "
