@@ -42,7 +42,10 @@ test('content dir mapping covers the reference groups with the node special case
 });
 
 test('unit target roots follow the publication layout', () => {
-  assert.deepEqual(unitTargetRoots({target: 'ja-JP', group: 'guides'}), ['i18n/ja-JP/docusaurus-plugin-content-docs/current']);
+  assert.deepEqual(unitTargetRoots({target: 'ja-JP', group: 'guides'}), [
+    'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials',
+  ]);
   assert.deepEqual(unitTargetRoots({target: 'zh-CN-reference', group: 'java'}), ['content/zh-CN/reference/api/java']);
   assert.deepEqual(unitTargetRoots({target: 'ja-JP', group: 'java'}), ['i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java']);
 });
@@ -119,5 +122,68 @@ test('CLI classifies a real git repository movement', () => {
   assert.equal(verdict.action, 'rebaseline');
   assert.equal(verdict.rebasedHandoff.targetBaselineSha, head);
   for (const unit of verdict.rebasedHandoff.units) assert.equal(unit.targetBaselineSha, head);
+  fs.rmSync(fixture, {recursive: true, force: true});
+});
+
+test('guides ja target subtrees include the BYOC publication tree (review I-1)', () => {
+  const roots = unitTargetRoots({target: 'ja-JP', group: 'guides'});
+  assert.deepEqual(roots, [
+    'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials',
+  ]);
+  const result = classifyMovement({
+    handoff: handoff(),
+    changedPaths: ['i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/architecture/x.md'],
+  });
+  assert.equal(result.rebaseline, false);
+  assert.deepEqual(result.drifted[0].units, ['ja-JP/guides']);
+});
+
+test('reference-landings units own their exact landing pages (review I-2)', () => {
+  const workflowUnits = {referenceLandingsZhCn: () => ['content/zh-CN/guides/tutorials/home.md', 'content/zh-CN/reference/api/java/java/java.md']};
+  const landingsHandoff = handoff({units: [{target: 'zh-CN-reference', group: 'reference-landings', sourceGroup: 'reference-landings', targetBaselineSha: OLD}]});
+  const result = classifyMovement({
+    handoff: landingsHandoff,
+    changedPaths: ['content/zh-CN/reference/api/java/java/java.md'],
+    workflowUnits,
+  });
+  assert.equal(result.rebaseline, false);
+  assert.deepEqual(result.drifted[0].units, ['zh-CN-reference/reference-landings']);
+  const irrelevant = classifyMovement({
+    handoff: landingsHandoff,
+    changedPaths: ['content/zh-CN/reference/api/java/v2/v2-Client/v2-Client-ConnectConfig.md'],
+    workflowUnits,
+  });
+  assert.equal(irrelevant.rebaseline, true, 'a non-landing zh change must not fail the landings unit');
+});
+
+test('sibling prefixes and exact roots are classified precisely (review M-5)', () => {
+  const roots = unitTargetRoots({target: 'ja-JP', group: 'java'});
+  assert.ok(roots[0].startsWith('i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/java'));
+  const result = classifyMovement({
+    handoff: handoff(),
+    changedPaths: ['i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/javascript/x.md'],
+  });
+  assert.equal(result.rebaseline, true, 'javascript must not collide with java');
+  const exact = classifyMovement({handoff: handoff(), changedPaths: unitTargetRoots({target: 'ja-JP', group: 'guides'})});
+  assert.equal(exact.rebaseline, false, 'exact-root changes are drift');
+});
+
+test('changedPathsBetween reads non-ASCII paths through -z with core.quotepath off (review M-1)', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-nonascii-'));
+  const run = (...args) => execFileSync('git', args, {cwd: fixture, encoding: 'utf8'}).trim();
+  run('init', '-b', 'master');
+  run('config', 'user.name', 'Test');
+  run('config', 'user.email', 'test@example.com');
+  fs.mkdirSync(path.join(fixture, 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials'), {recursive: true});
+  fs.writeFileSync(path.join(fixture, 'seed.txt'), 'seed\n');
+  run('add', '-A');
+  run('commit', '-m', 'seed');
+  fs.writeFileSync(path.join(fixture, 'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/チュートリアル.md'), 'ja\n');
+  run('add', '-A');
+  run('commit', '-m', 'ja page');
+  const head = run('rev-parse', 'HEAD');
+  const paths = require('./translation-handoff-revalidate').changedPathsBetween({repository: fixture, expectedSha: `${head}^`, currentSha: head});
+  assert.deepEqual(paths, ['i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/チュートリアル.md']);
   fs.rmSync(fixture, {recursive: true, force: true});
 });

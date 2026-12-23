@@ -16,7 +16,14 @@
 // Dependency-free: runs in workflow jobs with or without workspace deps.
 
 const fs = require('node:fs');
+const path = require('node:path');
 const {spawnSync} = require('node:child_process');
+
+// The registry-derived landing/reference surfaces (workflowUnits.ts) are read
+// through the repo's own TypeScript loader: this script runs in the prepare
+// job where workspace dependencies exist. Tests inject the unit lists to stay
+// dependency-free.
+const {loadTypeScript} = require(path.join(__dirname, '..', 'lib', 'load-typescript'));
 
 const COMMIT_SHA = /^[a-f0-9]{40}$/u;
 
@@ -38,13 +45,38 @@ function contentDir(group) {
 
 /** The target subtree roots a unit writes. English source is NOT here: the
  * translation reads English from the source commits fetched by SHA. */
-function unitTargetRoots(unit) {
+function unitTargetRoots(unit, {workflowUnits} = {}) {
+  // ja reference-landings own the whole ja reference tree plus the guides home
+  // page — the same surface RECONCILIATION_TARGET_MAPPINGS declares for the
+  // ja-JP/reference-landings reconcile unit.
+  if (unit.target === 'ja-JP' && unit.group === 'reference-landings') {
+    return [
+      'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/home.md',
+      'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current',
+    ];
+  }
   const dir = contentDir(unit.group);
   if (unit.target === 'ja-JP') {
-    if (unit.group === 'guides') return ['i18n/ja-JP/docusaurus-plugin-content-docs/current'];
+    if (unit.group === 'guides') {
+      // Mirror the ja publication mappings (workflowUnits
+      // RECONCILIATION_TARGET_MAPPINGS): guides writes the tutorials tree of
+      // BOTH the main and the BYOC docusaurus trees.
+      return [
+        'i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials',
+        'i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials',
+      ];
+    }
     return [`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/${dir}`];
   }
+  if (unit.group === 'reference-landings') {
+    const units = workflowUnits ?? loadWorkflowUnits();
+    return [...units.referenceLandingsZhCn()];
+  }
   return [`content/zh-CN/reference/api/${dir}`];
+}
+
+function loadWorkflowUnits() {
+  return loadTypeScript('../../packages/docs-tooling/src/manuals/derive/workflowUnits.ts');
 }
 
 function unitKey(unit) {
@@ -56,14 +88,14 @@ function isUnder(relativePath, root) {
 }
 
 /** Split changed paths into rebaseline-safe movement and per-unit drift. */
-function classifyMovement({handoff, changedPaths}) {
+function classifyMovement({handoff, changedPaths, workflowUnits} = {}) {
   if (!Array.isArray(changedPaths)) throw new Error('changedPaths must be an array of repository-relative paths');
   const drifted = [];
   const driftedUnits = new Map();
   for (const relative of changedPaths) {
     if (typeof relative !== 'string' || relative.length === 0) throw new Error('changedPaths must contain non-empty repository-relative paths');
     const units = handoff.units
-      .filter(unit => unitTargetRoots(unit).some(root => isUnder(relative, root)))
+      .filter(unit => unitTargetRoots(unit, {workflowUnits}).some(root => isUnder(relative, root)))
       .map(unitKey);
     if (units.length > 0) {
       drifted.push({path: relative, units});
@@ -91,15 +123,17 @@ function rebaselineHandoff(handoff, newSha) {
 
 /** Changed paths between the dispatched baseline and the moved head. */
 function changedPathsBetween({repository, expectedSha, currentSha}) {
-  const result = spawnSync('git', ['-C', repository, 'diff', '--name-only', `${expectedSha}..${currentSha}`], {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
+  // -z + core.quotepath=off keep non-ASCII publication paths (ja tutorial
+  // slugs) classifiable instead of octal-quoted.
+  const result = spawnSync('git', ['-C', repository, '-c', 'core.quotepath=off', 'diff', '--name-only', '-z', `${expectedSha}..${currentSha}`], {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`git diff ${expectedSha}..${currentSha} failed: ${result.stderr.trim()}`);
-  return result.stdout.split('\n').filter(Boolean);
+  return result.stdout.split('\0').filter(Boolean);
 }
 
-function evaluate({handoff, expectedSha, currentSha, repository = process.cwd(), changedPaths} = {}) {
+function evaluate({handoff, expectedSha, currentSha, repository = process.cwd(), changedPaths, workflowUnits} = {}) {
   const paths = changedPaths ?? changedPathsBetween({repository, expectedSha, currentSha});
-  const verdict = classifyMovement({handoff, changedPaths: paths});
+  const verdict = classifyMovement({handoff, changedPaths: paths, workflowUnits});
   if (verdict.rebaseline) {
     return {action: 'rebaseline', rebasedHandoff: rebaselineHandoff(handoff, currentSha), drift: verdict.drifted};
   }
