@@ -3,6 +3,7 @@ sections:
   - { group: Get Started, file: get-started.yaml }
   - { group: Development, file: development.yaml }
   - { group: Management, file: management.yaml }
+  - { group: Data Curation, file: data-curation.yaml, targets: [saas] }
   - { group: Client Libraries, file: client-libraries.yaml }
   - { group: Tools, file: tools.yaml }
   - { group: AI Models, file: ai-models.yaml, targets: [saas] }

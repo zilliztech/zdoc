@@ -1,11 +1,9 @@
 pages:
   - register-with-zilliz-cloud
-  - { page: what-is-zilliz-studio, targets: [saas], channel: next }
   - group: Quickstarts
     pages:
       - cli-and-agent-integration-guide
       - quick-start
-      - { page: quick-start-to-zilliz-studio, label: Explore Zilliz Studio, targets: [saas], channel: next }
       - quick-start-to-lake-search
       - quick-start-to-external-data-lake-search
   - { page: select-zilliz-cloud-service-plans, label: Plan Comparison }
