@@ -16,7 +16,7 @@ transforms:
       block: privilege-group-builtin
     content:
       file: cloud-builtin.md
-  # Cloud marks custom privilege groups as PRIVATE preview with support-ticket note.
+  # Cloud publishes the custom privilege group heading without a leftover availability suffix.
   - operation: replace
     target:
       block: privilege-group-procedures-heading

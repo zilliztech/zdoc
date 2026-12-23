@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "02d1eeb3cf3838ea400ba40ee98aaf28c7cb1e85",
+  "sourceCommit": "8a1f74cd0c65a7bf7261257fe31d44b7933cf39f",
   "records": [
     {
       "manual": "cli",
@@ -9115,7 +9115,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/cluster-operations-v2/list-cluster-version-options-v2.mdx",
-      "sourceHash": "fca000870b56ce7c353f15a807c44b5597263f75dc1ca787807ad80fed4fbf6f"
+      "sourceHash": "0b7e902a0328dbce65c91d5829e10a7097984d78976775084b9f8749fce1d854"
     },
     {
       "manual": "rest",
@@ -10160,7 +10160,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/hybrid-search-v2.mdx",
-      "sourceHash": "40ca2072c70bd4fb1cff8155ff893cd2a1885b3471494763f455f997e05847e9"
+      "sourceHash": "16ae8eaa324bc677e3d9cf32f1e4acda7d536e033a7725653fa548f6e87c1918"
     },
     {
       "manual": "rest",
@@ -10170,12 +10170,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/query-v2.mdx",
-      "sourceHash": "590fd8923670e379adaf311a6a1749d2005f2a966d1d39ebb193fc4e64ad2d0c"
+      "sourceHash": "051792427db6e429c8a6086433d3d5caded41ab5a7e000266917291bb99b30ff"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/search-v2.mdx",
-      "sourceHash": "dded5ff7ec359bf714cf01dee5298db2650d0dc26dbf9064f19a65624dc3f084"
+      "sourceHash": "852b4ada57bb17a39ecf416b61a00335e7da0f6c9166bffc013296caf75eb001"
     },
     {
       "manual": "rest",

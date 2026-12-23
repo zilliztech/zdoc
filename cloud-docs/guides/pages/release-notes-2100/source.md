@@ -1,11 +1,11 @@
 ---
 title: "Release Notes (Sept 4, 2024)"
-description: "This release brings several key updates to Zilliz Cloud, starting with the GA of Zilliz Cloud Serverless, which offers automatic scaling and enables up to 50x cost savings. Milvus 2.4 features are now GA, introducing capabilities such as sparse vectors, multi-vector hybrid search, and inverted index with fuzzy matching. This release also includes multi-replica functionality in public preview, allowing users to improve query throughput and availability by distributing workloads across replicas in multiple Availability Zones (AZs). Additionally, Zilliz Cloud’s new Migration Service supports migration from open-source Milvus, pgvector, Elasticsearch, and enables intra-organization and cross-organization data migrations within Zilliz Cloud. The expanded RESTful APIs for backup, restore, migration, and job management empower users to build automated operational workflows. Further enhancements include support for Project Read-only roles and the ability to rename clusters and snapshots."
+description: "This release brings several key updates to Zilliz Cloud, starting with the GA of Zilliz Cloud Serverless, which offers automatic scaling and enables up to 50x cost savings. Milvus 2.4 features are now GA, introducing capabilities such as sparse vectors, multi-vector hybrid search, and inverted index with fuzzy matching. This release also includes multi-replica functionality, allowing users to improve query throughput and availability by distributing workloads across replicas in multiple Availability Zones (AZs). Additionally, Zilliz Cloud’s new Migration Service supports migration from open-source Milvus, pgvector, Elasticsearch, and enables intra-organization and cross-organization data migrations within Zilliz Cloud. The expanded RESTful APIs for backup, restore, migration, and job management empower users to build automated operational workflows. Further enhancements include support for Project Read-only roles and the ability to rename clusters and snapshots."
 ---
 
 # Release Notes (Sept 4, 2024)
 
-This release brings several key updates to Zilliz Cloud, starting with the **GA of Zilliz Cloud Serverless**, which offers automatic scaling and enables up to 50x cost savings. **Milvus 2.4 features** are now GA, introducing capabilities such as sparse vectors, multi-vector hybrid search, and inverted index with fuzzy matching. This release also includes **multi-replica functionality** in public preview, allowing users to improve query throughput and availability by distributing workloads across replicas in multiple Availability Zones (AZs). Additionally, Zilliz Cloud’s new **Migration Service** supports migration from open-source Milvus, pgvector, Elasticsearch, and enables intra-organization and cross-organization data migrations within Zilliz Cloud. The expanded **RESTful APIs** for backup, restore, migration, and job management empower users to build automated operational workflows. Further enhancements include support for Project Read-only roles and the ability to rename clusters and snapshots.
+This release brings several key updates to Zilliz Cloud, starting with the **GA of Zilliz Cloud Serverless**, which offers automatic scaling and enables up to 50x cost savings. **Milvus 2.4 features** are now GA, introducing capabilities such as sparse vectors, multi-vector hybrid search, and inverted index with fuzzy matching. This release also includes **multi-replica functionality**, allowing users to improve query throughput and availability by distributing workloads across replicas in multiple Availability Zones (AZs). Additionally, Zilliz Cloud’s new **Migration Service** supports migration from open-source Milvus, pgvector, Elasticsearch, and enables intra-organization and cross-organization data migrations within Zilliz Cloud. The expanded **RESTful APIs** for backup, restore, migration, and job management empower users to build automated operational workflows. Further enhancements include support for Project Read-only roles and the ability to rename clusters and snapshots.
 
 ### Milvus Compatibility
 
@@ -21,7 +21,7 @@ Unlike dedicated clusters, the serverless service ensures you only pay for what 
 
 ### Milvus 2.4.x New Features GA on Zilliz Cloud
 
-Milvus 2.4 offers many highly practical capabilities for RAG and multimodal data search. If you want to try these new features, you can update your cluster to Public Preview. Since Milvus 2.4 has not reached a stable version, be cautious when you adopt Milvus 2.4 features in your production environment.
+Milvus 2.4 offers many highly practical capabilities for RAG and multimodal data search. If you want to try these new features, you can update your cluster. Since Milvus 2.4 has not reached a stable version, be cautious when you adopt Milvus 2.4 features in your production environment.
 
 #### Sparse Vector
 
@@ -73,7 +73,7 @@ Multi-replica is now available in Zilliz Cloud, enabling cluster-level replicati
 
 - **Enhanced Availability**: Multi-replica strengthens availability by distributing replicas across multiple Availability Zones (AZs). This setup ensures continuous access to data, even in the event of an AZ outage, offering greater reliability for mission-critical applications.
 
-Currently, the multi-replica feature is in public preview and is available on the Enterprise Plan. To find more, read [Plan Cluster Scaling](/docs/plan-cluster-scaling).
+The multi-replica feature is available on the Enterprise Plan. To find more, read [Plan Cluster Scaling](/docs/plan-cluster-scaling).
 
 ### Migration Service
 

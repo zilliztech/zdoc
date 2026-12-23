@@ -71,7 +71,7 @@ description: "(placeholder)"
 
         ## Choose the Milvus version when creating a Dedicated cluster
 
-        Choose Milvus 2.6 (GA) or, where available, Milvus 3.0 (Public Preview) when you create a Dedicated cluster. The GA version is selected by default.
+        Choose Milvus 2.6 or, where available, Milvus 3.0 when you create a Dedicated cluster. The default version is selected automatically.
 
         - **Console.** Select a version in the **Milvus Version** field on the cluster creation page.
 
@@ -105,7 +105,7 @@ description: "(placeholder)"
 
         For details, refer to [Monitor Lake-Search Clusters](/docs/monitor-lake-search-clusters) and Understand Lake-Search Usage.
 
-        ## Nested arrays and schema changes for StructArray subfields (Public Preview)
+        ## Nested arrays and schema changes for StructArray subfields\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
 
         Use the following StructArray Schema changes on Dedicated clusters compatible with Milvus v3.0.x.
 
@@ -115,9 +115,9 @@ description: "(placeholder)"
 
         - **Subfield changes on existing collections.** Add a nullable subfield to an existing StructArray or drop a subfield you no longer use.
 
-        To join the preview, create a Dedicated cluster running Milvus 3.0 or upgrade an eligible Dedicated cluster to Milvus 3.0. For details, refer to [Create a StructArray Field](/docs/create-struct-array) and [StructArray Limits](/docs/struct-array-limits).
+        Create a Dedicated cluster running Milvus 3.0 or upgrade an eligible Dedicated cluster to Milvus 3.0. For details, refer to [Create a StructArray Field](/docs/create-struct-array) and [StructArray Limits](/docs/struct-array-limits).
 
-        ## Use a Dedicated collection as an External Collection source (Public Preview)
+        ## Use a Dedicated collection as an External Collection source\{#use-a-dedicated-collection-as-an-external-collection-source-public-preview}
 
         Lake-Search can query a regular collection in a Dedicated cluster without an export to object storage. The target Lake-Search database and the source cluster must be in the same project and region. This capability is available on Enterprise SaaS in supported AWS regions.
 
@@ -153,11 +153,11 @@ description: "(placeholder)"
 
         - **Lake-Search metering on Google Cloud and Microsoft Azure.** Lake-Search now meters storage and storage requests in supported Google Cloud and Microsoft Azure regions. For details, refer to [Lake-Search Cost](/docs/lake-search-cost).
 
-        - **Schedule collection snapshots (On Request).** Once the feature is enabled, use the Zilliz Cloud console to automatically create point-in-time snapshots of individual collections on eligible Dedicated clusters. In the collection's **Snapshots** tab, set a schedule and time zone. Snapshots are kept for 7 days by default, with retention configurable up to 30 days. To request access, [contact Zilliz Cloud Support](https://support.zilliz.com/hc/en-us). For details, refer to [Manage Snapshots (Console)](/docs/manage-snapshots-console).
+        - **Schedule collection snapshots.** Use the Zilliz Cloud console to automatically create point-in-time snapshots of individual collections on eligible Dedicated clusters. In the collection's **Snapshots** tab, set a schedule and time zone. Snapshots are kept for 7 days by default, with retention configurable up to 30 days. For details, refer to [Manage Snapshots (Console)](/docs/manage-snapshots-console).
 
         - **Filter by vector availability.** On supported Milvus 3.0.x clusters, use `IS NULL` and `IS NOT NULL` in query and search filters on ordinary vector fields. For example, query with `embedding IS NULL` to find entities that still need embeddings. For details, refer to [Basic Operators](/docs/basic-filtering-operators).
 
-        - **Multi-stage reranking with Function Chain (Public Preview).** In the Milvus 3.0 Public Preview for Dedicated clusters, you can use the Python SDK to combine vector similarity with signals such as popularity and freshness in a single search request, then sort and limit the results. For details, refer to [Multi-Stage Reranking](/docs/multi-stage-reranking).
+        - **Multi-stage reranking with Function Chain.** On Dedicated clusters with Milvus v3.0.x and above, you can use the Python SDK to combine vector similarity with signals such as popularity and freshness in a single search request, then sort and limit the results. For details, refer to [Multi-Stage Reranking](/docs/multi-stage-reranking).
 
     </div>
 

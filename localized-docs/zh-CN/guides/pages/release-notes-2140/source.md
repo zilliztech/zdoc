@@ -1,17 +1,17 @@
 ---
 title: "版本说明书（2025/03/27）"
-description: "本次发布在 PRIVATE PREVIEW 中引入了数据平面审计日志功能。旨在通过提供在数据平面上执行的操作的详细日志来增强数据安全性。除了该功能外，Zilliz Cloud还修订了其优惠券策略。"
+description: "本次发布引入了数据平面审计日志功能。旨在通过提供在数据平面上执行的操作的详细日志来增强数据安全性。除了该功能外，Zilliz Cloud还修订了其优惠券策略。"
 ---
 
 # 版本说明书（2025/03/27）
 
-本次发布在 **PRIVATE PREVIEW** 中引入了数据平面审计日志功能。旨在通过提供在数据平面上执行的操作的详细日志来增强数据安全性。除了该功能外，Zilliz Cloud还修订了其优惠券策略。
+本次发布引入了数据平面审计日志功能。旨在通过提供在数据平面上执行的操作的详细日志来增强数据安全性。除了该功能外，Zilliz Cloud还修订了其优惠券策略。
 
 ## Milvus 兼容性\{#milvus-compatibility}
 
 本次发布后创建的所有集群均兼容 **Milvus v2.4.x**。
 
-如果您希望体验 **Milvus v2.5.x** 的各项新功能，可以考虑在集群详情页面单击**试用公测版新功能**将您的集群升级到**公测版**。
+如果您希望体验 **Milvus v2.5.x** 的各项新功能，可以考虑在集群详情页面单击**试用公测版新功能**升级集群。
 
 ![CQ2Bb4smUoGEehxHoqZcsdVUnHe](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/cq2bb4smuogeehxhoqzcsdvunhe.png "CQ2Bb4smUoGEehxHoqZcsdVUnHe")
 
@@ -21,7 +21,7 @@ description: "本次发布在 PRIVATE PREVIEW 中引入了数据平面审计日�
 
 当在 Zilliz Cloud 集群中启用该功能后，Zilliz Cloud 会以流式数据的方式向用户指定的对象存储桶中存入审计日志。您可以使用第三方数据仓库服务对该对象存储桶中的日志进行审计分析，支撑对集群中数据操作的监控以便更好地进行安全审计和合规审查。
 
-该功能现已作为**内测版**功能上线，如果您对该功能感兴趣，想要进一步了解服务价格或试用该功能，欢迎[联系我们](https://support.zilliz.com/hc/en-us)。关于如何在您的集群中开启该功能，可以参考[审计日志](./audit-logs)。
+如果您对该功能感兴趣，想要进一步了解服务价格或试用该功能，欢迎[联系我们](https://support.zilliz.com/hc/en-us)。关于如何在您的集群中开启该功能，可以参考[审计日志](./audit-logs)。
 
 该功能现已支持记录超过 70 种操作和事件，涉及 Collection、Database、Entities（搜索、混合搜索、插入、更新、删除）、索引、Partition 和 别名等多种资源对象。Zilliz Cloud 还会在未来的版本中增加对更多的操作和事件的支持。关于当前已支持的操作和事件，可以参考[审计日志参考](./audit-logs-ref)。
 

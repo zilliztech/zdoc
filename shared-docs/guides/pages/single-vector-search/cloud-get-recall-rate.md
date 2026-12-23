@@ -4,7 +4,7 @@ You can set `enable_recall_calculation` to `true`when you tweek the `level` para
 
 <div class="alert note">
 
-> The `enable_recall_calculation`  parameter is still in **Public Preview**, and you might not be able to use it due to compatibility issues. For any assistance, please contact us at [{{var.product_name}} support](https://zilliz.com/contact-sales).
+> You might not be able to use the `enable_recall_calculation` parameter due to compatibility issues. For any assistance, please contact us at [{{var.product_name}} support](https://zilliz.com/contact-sales).
 
 </div>
 
