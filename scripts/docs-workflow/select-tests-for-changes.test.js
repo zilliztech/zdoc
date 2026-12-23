@@ -266,8 +266,15 @@ test('selector maps localized zh-CN Guides onboarding inputs before the first pa
 
 test('localized publish rules select both Fetch handoff and Git TOC replay when changed alone', () => {
   const root = 'packages/docs-tooling/src/localized-docs'
-  for (const file of ['core/config.ts', 'core/publish.ts', 'core/legacy-publish.ts', 'adapters/handoff/fetch-build.ts']) {
-    const selected = selectTests([`${root}/${file}`])
+  for (const file of [
+    `${root}/core/config.ts`,
+    `${root}/core/publish.ts`,
+    `${root}/core/legacy-publish.ts`,
+    `${root}/adapters/handoff/fetch-build.ts`,
+    `${root}/adapters/handoff/routing.ts`,
+    'packages/docs-tooling/src/toc/adapters/git-blobs.ts',
+  ]) {
+    const selected = selectTests([file])
     for (const command of [
       'pnpm test:replay:localized-pages',
       'pnpm test:replay:fetch',
