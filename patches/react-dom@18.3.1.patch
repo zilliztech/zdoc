@@ -1,0 +1,14 @@
+diff --git a/cjs/react-dom-server.node.development.js b/cjs/react-dom-server.node.development.js
+index de58cde782d8aa60f61062613cb9210c56137d3b..8671f5e542213990892e5f92404473deef3068e7 100644
+--- a/cjs/react-dom-server.node.development.js
++++ b/cjs/react-dom-server.node.development.js
+@@ -129 +129 @@
+-    writeToDestination(destination, currentView);
++    writeToDestination(destination, currentView.subarray(0, writtenBytes));
+diff --git a/cjs/react-dom-server.node.production.min.js b/cjs/react-dom-server.node.production.min.js
+index 9cc6d69a5038580440f939beaf159d09bf6c98e7..412a837868dc3425362fe5ad4ceabeddc048f452 100644
+--- a/cjs/react-dom-server.node.production.min.js
++++ b/cjs/react-dom-server.node.production.min.js
+@@ -11 +11 @@
+-function r(a,b){if("string"===typeof b){if(0!==b.length)if(2048<3*b.length)0<l&&(t(a,k.subarray(0,l)),k=new Uint8Array(2048),l=0),t(a,u.encode(b));else{var c=k;0<l&&(c=k.subarray(l));c=u.encodeInto(b,c);var d=c.read;l+=c.written;d<b.length&&(t(a,k),k=new Uint8Array(2048),l=u.encodeInto(b.slice(d),k).written);2048===l&&(t(a,k),k=new Uint8Array(2048),l=0)}}else 0!==b.byteLength&&(2048<b.byteLength?(0<l&&(t(a,k.subarray(0,l)),k=new Uint8Array(2048),l=0),t(a,b)):(c=k.length-l,c<b.byteLength&&(0===c?t(a,
++function r(a,b){if("string"===typeof b){if(0!==b.length)if(2048<3*b.length)0<l&&(t(a,k.subarray(0,l)),k=new Uint8Array(2048),l=0),t(a,u.encode(b));else{var c=k;0<l&&(c=k.subarray(l));c=u.encodeInto(b,c);var d=c.read;l+=c.written;d<b.length&&(t(a,k.subarray(0,l)),k=new Uint8Array(2048),l=u.encodeInto(b.slice(d),k).written);2048===l&&(t(a,k),k=new Uint8Array(2048),l=0)}}else 0!==b.byteLength&&(2048<b.byteLength?(0<l&&(t(a,k.subarray(0,l)),k=new Uint8Array(2048),l=0),t(a,b)):(c=k.length-l,c<b.byteLength&&(0===c?t(a,
