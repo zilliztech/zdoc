@@ -4504,6 +4504,36 @@ test('Guides guides_toc_source policy enforces feishu default, symmetric gating,
   const cases = [
     [
       'fetch-docs.yml',
+      objectMutation(w => { w.jobs.produce_guides_sources.secrets.APP_SECRET = '${{ secrets.APP_SECRET }}' }),
+      'isolate Guides source credentials',
+    ],
+    [
+      'fetch-docs.yml',
+      objectMutation(w => { w.jobs.produce_zh_guides_sources.secrets = 'inherit' }),
+      'isolate Guides source credentials',
+    ],
+    [
+      'fetch-docs.yml',
+      objectMutation(w => { w.jobs.produce_zh_guides_sources.secrets.OSS_ACCESS_KEY_SECRET = '${{ secrets.APP_SECRET }}' }),
+      'isolate Guides source credentials',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      objectMutation(w => { w.on.workflow_call.secrets.SPACE_ID.required = true }),
+      'Guides source credential preflight',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      objectMutation(w => { w.jobs.fetch.steps[0].if = 'false' }),
+      'Guides source credential preflight',
+    ],
+    [
+      '_fetch-guides-sources.yml',
+      objectMutation(w => { w.jobs.fetch.steps.find(s => s.id === 'media_prefetch').env.APP_ID = '${{ secrets.APP_ID }}' }),
+      'Git TOC steps must not expose',
+    ],
+    [
+      'fetch-docs.yml',
       objectMutation(w => { w.on.workflow_dispatch.inputs.guides_toc_source.default = 'feishu' }),
       'guides_toc_source dispatch input must default to default',
     ],

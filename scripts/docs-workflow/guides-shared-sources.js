@@ -9,6 +9,7 @@
 // that pin is unenforceable on any machine holding a repo-root .env
 // unless the read happens before the side effect.
 const imageBaseUrlFromEnv = process.env.IMAGE_BED_URL
+const guidesTocSource = process.env.GUIDES_TOC_SOURCE
 
 const fs = require('node:fs')
 const path = require('node:path')
@@ -362,6 +363,7 @@ async function generateSharedSources(options, dependencies = {}) {
   const currentSources = readCurrentSources(sourceDir, candidate)
   const oldReads = new Map()
   const fetchOld = token => {
+    if (options.guidesTocSource === 'git') throw new Error('Git TOC cannot fetch historical Feishu headings')
     if (!oldReads.has(token)) oldReads.set(token, Promise.resolve().then(() => dependencies.fetchOld(token)))
     return oldReads.get(token)
   }
@@ -603,15 +605,22 @@ async function main(argv, dependencies = {}) {
     if ('errors' in source) return
     process.stdout.write(source.config.track); return
   }
-  const Scraper = require('../../packages/docs-tooling/src/lark/larkDocScraper')
-  const scraper = new Scraper(options['root-token'], 'headings:*', 'wiki', options['source-dir'])
+  let scraper
+  const fetchOld = token => {
+    if (!scraper) {
+      const Scraper = require('../../packages/docs-tooling/src/lark/larkDocScraper')
+      scraper = new Scraper(options['root-token'], 'headings:*', 'wiki', options['source-dir'])
+    }
+    const old = preparation.previous_snapshot?.records?.find(record => record.doc_token === token)
+    return fetch.fetchActivationHeadings(scraper, token, old?.doc_link)
+  }
   const candidate = JSON.parse(fs.readFileSync(options.snapshot, 'utf8'))
   const plan = options.plan ? JSON.parse(fs.readFileSync(options.plan, 'utf8')) : null
   const upstreamStatus = options['upstream-status'] && fs.existsSync(options['upstream-status']) ? JSON.parse(fs.readFileSync(options['upstream-status'], 'utf8')) : null
-  const bundle = await generateSharedSources({preparation, upstreamStatus, repositoryRoot: options.workspace, baselineRoot: options.baseline,
+  const bundle = await generateSharedSources({preparation, upstreamStatus, guidesTocSource, repositoryRoot: options.workspace, baselineRoot: options.baseline,
     repo: options.repo, sourceDir: options['source-dir'], candidate, plan, rootToken: options['root-token'],
     out: options.out, scratch: options.scratch, runId: options['run-id'], imageTimeout: Number(options['image-timeout'] || 120), imageBaseUrl: imageBaseUrlFromEnv, group: options.group ?? 'guides'},
-  {fetchOld: token => fetch.fetchActivationHeadings(scraper, token, preparation.previous_snapshot?.records?.find(record => record.doc_token === token)?.doc_link), ...dependencies})
+  {fetchOld, ...dependencies})
   if (bundle) {
     fs.writeFileSync(options.snapshot, JSON.stringify(candidate, null, 2) + '\n')
     if (options.plan) fs.writeFileSync(options.plan, JSON.stringify(plan, null, 2) + '\n')

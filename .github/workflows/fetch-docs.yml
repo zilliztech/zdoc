@@ -327,11 +327,11 @@ jobs:
       guides_toc_source: ${{ needs.prepare.outputs.guides_toc_source }}
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
     secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_SECRET: ${{ secrets.APP_SECRET }}
-      SPACE_ID: ${{ secrets.SPACE_ID }}
-      FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
-      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+      APP_ID: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.APP_ID || '' }}
+      APP_SECRET: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.APP_SECRET || '' }}
+      SPACE_ID: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.SPACE_ID || '' }}
+      FIGMA_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.FIGMA_API_KEY || '' }}
+      MODEL_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.MODEL_API_KEY || '' }}
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
@@ -394,11 +394,11 @@ jobs:
       guides_toc_source: ${{ needs.prepare.outputs.guides_toc_source }}
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
     secrets:
-      APP_ID: ${{ secrets.APP_ID }}
-      APP_SECRET: ${{ secrets.APP_SECRET }}
-      SPACE_ID: ${{ secrets.SPACE_ID }}
-      FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
-      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+      APP_ID: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.APP_ID || '' }}
+      APP_SECRET: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.APP_SECRET || '' }}
+      SPACE_ID: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.SPACE_ID || '' }}
+      FIGMA_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.FIGMA_API_KEY || '' }}
+      MODEL_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.MODEL_API_KEY || '' }}
       OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
       OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
 

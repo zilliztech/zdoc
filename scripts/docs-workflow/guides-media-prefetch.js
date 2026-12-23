@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 'use strict'
 
+// Capture the workflow input before loading legacy modules that read .env.
+const gitToc = process.env.GUIDES_TOC_SOURCE === 'git'
 const fs = require('node:fs')
 const path = require('node:path')
 const slugify = require('slugify')
@@ -326,6 +328,7 @@ async function prefetchGuidesMedia({
   sourceDir,
   output,
   downloader,
+  gitOnly = false,
   trimBoard: trim = trimBoard,
   concurrency = 4,
   sourceFiles = allSourceFiles(sourceDir),
@@ -340,9 +343,12 @@ async function prefetchGuidesMedia({
   if (typeof upload !== 'boolean') throw new Error('Media prefetch upload must be a boolean')
   const references = collectMediaReferences(sourceDir, sourceFiles)
   const canonicalReferences = collectMediaReferences(sourceDir, canonicalSourceFiles)
+  if (gitOnly && (references.length || canonicalReferences.length)) {
+    throw new Error('Git TOC cannot use Feishu or Figma media in virtual sources')
+  }
   const canonicalById = new Map(canonicalReferences.map(reference => [reference.id, reference]))
   const selectedIds = new Set(references.map(reference => reference.id))
-  const reconstructed = new Map(bootstrapMediaEntries({ sourceDir, docsDirs: bootstrapDocsDirs }).map(entry => [entry.id, entry]))
+  const reconstructed = new Map(gitOnly ? [] : bootstrapMediaEntries({ sourceDir, docsDirs: bootstrapDocsDirs }).map(entry => [entry.id, entry]))
   const previousEntries = readMediaManifest(previousManifestPath)
   const previous = new Map(previousEntries.map(entry => [entry.id, entry]))
   const finalEntries = new Map()
@@ -460,7 +466,6 @@ function resolvePrefetchScopes({ sourceDir, snapshotPath, planPath = null, docTo
 
 async function main() {
   const args = parseArgs(process.argv.slice(2))
-  const Downloader = require('../../packages/docs-tooling/src/lark/larkImageDownloader')
   const concurrency = Number(args.get('--concurrency') || 4)
   const sourceDir = path.resolve(args.get('--source-dir'))
   const planPath = args.has('--plan') ? path.resolve(args.get('--plan')) : null
@@ -475,17 +480,22 @@ async function main() {
   })
   const bootstrapDocsDirs = (args.get('--bootstrap-docs') || '').split(',').map(value => value.trim()).filter(Boolean).map(value => path.resolve(value))
   const uploadMode = args.get('--upload-mode') || 'write'
-  const downloader = new Downloader({}, path.dirname(path.resolve(args.get('--output'))), {
-    maxConcurrent: concurrency,
-    minTime: Number(process.env.GUIDES_MEDIA_PREFETCH_MIN_TIME_MS || 250),
-    figmaMaxConcurrent: Number(process.env.GUIDES_FIGMA_MAX_CONCURRENT || 1),
-    figmaMinTime: Number(process.env.GUIDES_FIGMA_MIN_TIME_MS || 1000),
-  })
+  let downloader
+  if (!gitToc) {
+    const Downloader = require('../../packages/docs-tooling/src/lark/larkImageDownloader')
+    downloader = new Downloader({}, path.dirname(path.resolve(args.get('--output'))), {
+      maxConcurrent: concurrency,
+      minTime: Number(process.env.GUIDES_MEDIA_PREFETCH_MIN_TIME_MS || 250),
+      figmaMaxConcurrent: Number(process.env.GUIDES_FIGMA_MAX_CONCURRENT || 1),
+      figmaMinTime: Number(process.env.GUIDES_FIGMA_MIN_TIME_MS || 1000),
+    })
+  }
   try {
     const result = await prefetchGuidesMedia({
       sourceDir,
       output: path.resolve(args.get('--output')),
       downloader,
+      gitOnly: gitToc,
       concurrency,
       sourceFiles,
       requiredSourceFiles,
@@ -502,7 +512,7 @@ async function main() {
     })
     console.log(`[guides-media-prefetch] canonical=${result.metrics.canonicalReferencesRequired} selected=${result.metrics.selectedReferences} manifest_reuse=${result.metrics.validatedManifestReuse} docs_reconstruction=${result.metrics.committedDocsReconstruction} network_resolved=${result.metrics.resolvedByNetwork} stale_dropped=${result.metrics.staleEntriesDropped} final=${result.metrics.finalManifestEntries} upload_mode=${uploadMode}`)
   } finally {
-    downloader.destroy()
+    downloader?.destroy()
   }
 }
 

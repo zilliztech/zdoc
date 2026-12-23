@@ -22,11 +22,11 @@ on:
       cache_save_required: { value: '${{ jobs.fetch.outputs.cache_save_required }}' }
       assembly_decision_sha256: { value: '${{ jobs.fetch.outputs.assembly_decision_sha256 }}' }
     secrets:
-      APP_ID: { required: true }
-      APP_SECRET: { required: true }
-      SPACE_ID: { required: true }
-      FIGMA_API_KEY: { required: true }
-      MODEL_API_KEY: { required: true }
+      APP_ID: { required: false }
+      APP_SECRET: { required: false }
+      SPACE_ID: { required: false }
+      FIGMA_API_KEY: { required: false }
+      MODEL_API_KEY: { required: false }
       AWS_ACCESS_KEY_ID: { required: false }
       AWS_SECRET_ACCESS_KEY: { required: false }
       OSS_ACCESS_KEY_ID: { required: false }
@@ -56,6 +56,29 @@ jobs:
       cache_save_required: ${{ steps.source_cache_result.outputs.cache_save_required }}
       assembly_decision_sha256: ${{ steps.assembly_decision.outputs.assembly_decision_sha256 }}
     steps:
+      - id: source_credentials
+        name: Verify Guides source access before checkout
+        env:
+          HAS_APP_ID: ${{ secrets.APP_ID != '' }}
+          HAS_APP_SECRET: ${{ secrets.APP_SECRET != '' }}
+          HAS_SPACE_ID: ${{ secrets.SPACE_ID != '' }}
+          HAS_FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY != '' }}
+          HAS_MODEL_API_KEY: ${{ secrets.MODEL_API_KEY != '' }}
+        run: |
+          case "$GUIDES_TOC_SOURCE" in
+            git)
+              if [[ "$HAS_APP_ID" != false || "$HAS_APP_SECRET" != false || "$HAS_SPACE_ID" != false ||
+                    "$HAS_FIGMA_API_KEY" != false || "$HAS_MODEL_API_KEY" != false ]]; then
+                echo 'Git TOC must not receive Feishu source credentials.' >&2
+                exit 2
+              fi ;;
+            feishu)
+              if [[ "$HAS_APP_ID" != true || "$HAS_APP_SECRET" != true || "$HAS_SPACE_ID" != true ]]; then
+                echo 'Feishu TOC requires APP_ID, APP_SECRET and SPACE_ID.' >&2
+                exit 2
+              fi ;;
+            *) echo 'Invalid Guides TOC source.' >&2; exit 2 ;;
+          esac
       - uses: actions/checkout@v5
         with: { ref: '${{ inputs.master_sha }}', fetch-depth: 0 }
       - uses: pnpm/action-setup@v5
@@ -337,10 +360,10 @@ jobs:
             --scratch "$RUNNER_TEMP/guides-shared-images" --run-id "${{ github.run_id }}" \
             --image-timeout "${{ inputs.shared_image_timeout }}"
         env:
-          APP_ID: ${{ secrets.APP_ID }}
-          APP_SECRET: ${{ secrets.APP_SECRET }}
-          FEISHU_HOST: ${{ vars.FEISHU_HOST }}
-          SPACE_ID: ${{ secrets.SPACE_ID }}
+          APP_ID: ${{ inputs.guides_toc_source == 'feishu' && secrets.APP_ID || '' }}
+          APP_SECRET: ${{ inputs.guides_toc_source == 'feishu' && secrets.APP_SECRET || '' }}
+          FEISHU_HOST: ${{ inputs.guides_toc_source == 'feishu' && vars.FEISHU_HOST || '' }}
+          SPACE_ID: ${{ inputs.guides_toc_source == 'feishu' && secrets.SPACE_ID || '' }}
           IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
       - name: Generate selected cloud Guides sources
         if: ${{ inputs.site == 'en' }}
@@ -421,10 +444,10 @@ jobs:
           node scripts/docs-workflow/guides-media-prefetch.js "${args[@]}"
           printf 'mode=%s\ncache_state=%s\n' "$mode" "$cache_state" >> "$GITHUB_OUTPUT"
         env:
-          APP_ID: ${{ secrets.APP_ID }}
-          APP_SECRET: ${{ secrets.APP_SECRET }}
-          FEISHU_HOST: ${{ vars.FEISHU_HOST }}
-          FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
+          APP_ID: ${{ inputs.guides_toc_source == 'feishu' && secrets.APP_ID || '' }}
+          APP_SECRET: ${{ inputs.guides_toc_source == 'feishu' && secrets.APP_SECRET || '' }}
+          FEISHU_HOST: ${{ inputs.guides_toc_source == 'feishu' && vars.FEISHU_HOST || '' }}
+          FIGMA_API_KEY: ${{ inputs.guides_toc_source == 'feishu' && secrets.FIGMA_API_KEY || '' }}
           AWS_BUCKET: ${{ inputs.site == 'en' && vars.AWS_BUCKET || '' }}
           AWS_REGION: ${{ inputs.site == 'en' && vars.AWS_REGION || '' }}
           AWS_ACCESS_KEY_ID: ${{ inputs.site == 'en' && secrets.AWS_ACCESS_KEY_ID || '' }}
