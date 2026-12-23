@@ -423,6 +423,8 @@ async function initializeLocalizedScraper(scraper, options = {}) {
       }
     }
     const localizedInputsByPageUrl = new Map()
+    const readPage = routingAdapter.createPinnedLocalizedPageReader(repositoryRoot, masterCommit,
+      [...context.routesByPageUrl.values()].filter(route => route?.kind === 'localized-page').map(route => route.page))
     for (const [pageUrl, route] of context.routesByPageUrl.entries()) {
       if (route?.kind !== 'localized-page') continue
       const rawRecord = rawRecordsByPageUrl.get(pageUrl) || {}
@@ -431,7 +433,7 @@ async function initializeLocalizedScraper(scraper, options = {}) {
       const navigation = extractNavigationFromRecord(rawRecord, pageUrl, { canonicalOnly: true })
       const navigationDigest = fetchBuildAdapter.computeLocalizedNavigationDigest({ pageUrl, channel, navigation })
       try {
-        const pinnedDigests = routingAdapter.computePinnedLocalizedInputDigests(repositoryRoot, masterCommit, route.page)
+        const { pinnedDigests, pinnedPageConfig } = readPage(route.page)
         const cacheIdentity = routingAdapter.computeLocalizedCacheIdentity({
           page: route.page,
           pageUrl,
@@ -441,7 +443,6 @@ async function initializeLocalizedScraper(scraper, options = {}) {
           imageBaseUrl,
           promoteExpectedEnNextSha: null,
         })
-        const pinnedPageConfig = fetchBuildAdapter.readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, route.page)
         const publish = pinnedPageConfig && fetchBuildAdapter.resolveLocalizedFetchTargets({
           repositoryRoot, masterCommit, page: route.page, pageUrl,
         }, pinnedPageConfig).publish
