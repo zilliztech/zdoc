@@ -11,6 +11,12 @@ module.exports = [
     "items": [
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Client/Client-allocTimestamp",
+        "label": "allocTimestamp()",
+        "key": "doc:api/nodejs/nodejs/Client/client-alloctimestamp"
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Client/Client-checkCompatibility",
         "label": "checkCompatibility()",
         "key": "doc:api/nodejs/nodejs/Client/client-checkcompatibility"
@@ -23,9 +29,21 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Client/Client-deleteClientCommand",
+        "label": "deleteClientCommand()",
+        "key": "doc:api/nodejs/nodejs/Client/client-deleteclientcommand"
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Client/Client-closeConnection",
         "label": "closeConnection()",
         "key": "doc:api/nodejs/nodejs/Client/client-closeconnection"
+      },
+      {
+        "type": "doc",
+        "id": "api/nodejs/nodejs/Client/Client-getClientTelemetry",
+        "label": "getClientTelemetry()",
+        "key": "doc:api/nodejs/nodejs/Client/client-getclienttelemetry"
       },
       {
         "type": "doc",
@@ -35,9 +53,21 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Client/Client-getComponentStates",
+        "label": "getComponentStates()",
+        "key": "doc:api/nodejs/nodejs/Client/client-getcomponentstates"
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Client/Client-MilvusClient",
         "label": "MilvusClient",
         "key": "doc:api/nodejs/nodejs/Client/client-milvusclient"
+      },
+      {
+        "type": "doc",
+        "id": "api/nodejs/nodejs/Client/Client-pushClientCommand",
+        "label": "pushClientCommand()",
+        "key": "doc:api/nodejs/nodejs/Client/client-pushclientcommand"
       },
       {
         "type": "doc",
@@ -87,6 +117,12 @@ module.exports = [
         "id": "api/nodejs/nodejs/Collections/Collections-alterAlias",
         "label": "alterAlias()",
         "key": "doc:api/nodejs/nodejs/Collections/collections-alteralias"
+      },
+      {
+        "type": "doc",
+        "id": "api/nodejs/nodejs/Collections/Collections-computePhraseMatchSlop",
+        "label": "computePhraseMatchSlop()",
+        "key": "doc:api/nodejs/nodejs/Collections/collections-computephrasematchslop"
       },
       {
         "type": "doc",
@@ -633,15 +669,33 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Snapshot/Snapshot-exportSnapshot",
+        "label": "exportSnapshot()",
+        "key": "doc:api/nodejs/nodejs/Snapshot/snapshot-exportsnapshot"
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Snapshot/Snapshot-describeSnapshot",
         "label": "describeSnapshot()",
         "key": "doc:api/nodejs/nodejs/Snapshot/snapshot-describesnapshot"
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Snapshot/Snapshot-getExportSnapshotState",
+        "label": "getExportSnapshotState()",
+        "key": "doc:api/nodejs/nodejs/Snapshot/snapshot-getexportsnapshotstate"
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Snapshot/Snapshot-dropSnapshot",
         "label": "dropSnapshot()",
         "key": "doc:api/nodejs/nodejs/Snapshot/snapshot-dropsnapshot"
+      },
+      {
+        "type": "doc",
+        "id": "api/nodejs/nodejs/Snapshot/Snapshot-restoreExternalSnapshot",
+        "label": "restoreExternalSnapshot()",
+        "key": "doc:api/nodejs/nodejs/Snapshot/snapshot-restoreexternalsnapshot"
       },
       {
         "type": "doc",
