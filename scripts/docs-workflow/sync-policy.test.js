@@ -7,6 +7,7 @@ const path = require('node:path');
 const test = require('node:test');
 
 const {evaluateSyncPolicy} = require('./sync-policy');
+const {LANE_PUBLICATION_PATH_GROUPS, resolvePublicationLocales} = require('./sync-derived-paths');
 
 const repositoryRoot = path.resolve(__dirname, '../..');
 
@@ -22,7 +23,10 @@ test('a contract declaring a dormant lane locale reports declared-not-generated'
     {kind: 'declared-not-generated', lane: 'terraform', locale: 'ja-JP', path: 'generated/ja-JP/manifests/terraform-derivation.json'},
     {kind: 'declared-not-generated', lane: 'terraform', locale: 'ja-JP', path: 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform'},
   ];
-  const result = evaluateSyncPolicy({cwd: repositoryRoot, contractCandidatePathsOverride: [...liveContractPaths(), ...drift.map(d => d.path)]});
+  const result = evaluateSyncPolicy({
+    cwd: repositoryRoot,
+    publicationLocalesOverride: {...resolvePublicationLocales({cwd: repositoryRoot}), terraform: ['zh-CN']},
+  });
   assert.equal(result.ok, false);
   assert.deepEqual(result.drift, drift);
 });
@@ -35,7 +39,7 @@ function liveContractPaths() {
 test('an activated lane locale without contract entries reports generated-not-declared', () => {
   const result = evaluateSyncPolicy({
     cwd: repositoryRoot,
-    publicationLocalesOverride: {rest: ['zh-CN', 'ja-JP'], cli: ['zh-CN', 'ja-JP'], terraform: ['zh-CN', 'ja-JP'], 'cloud-sdk': ['zh-CN']},
+    contractCandidatePathsOverride: liveContractPaths().filter(p => !LANE_PUBLICATION_PATH_GROUPS.terraform['ja-JP'].includes(p)),
   });
   assert.equal(result.ok, false);
   assert.deepEqual(result.drift, [
@@ -58,7 +62,7 @@ test('the CLI exits nonzero with directional drift lines on a broken fixture', (
   fs.mkdirSync(contractDir, {recursive: true});
   const live = fs.readFileSync(path.join(repositoryRoot, 'deploy', 'contracts', 'master-tooling-sync.json'), 'utf8');
   const broken = JSON.parse(live);
-  broken.candidateDerivedPaths.push('generated/ja-JP/manifests/terraform-derivation.json');
+  broken.candidateDerivedPaths = broken.candidateDerivedPaths.filter(p => p !== 'generated/ja-JP/manifests/terraform-derivation.json');
   fs.writeFileSync(path.join(contractDir, 'master-tooling-sync.json'), JSON.stringify(broken, null, 2));
   // lane.yaml files for the declaration side live under packages/...; the CLI
   // resolves them from the fixture cwd, so copy the real ones over.
@@ -70,7 +74,7 @@ test('the CLI exits nonzero with directional drift lines on a broken fixture', (
   const {spawnSync} = require('node:child_process');
   const run = spawnSync(process.execPath, [path.join(__dirname, 'sync-policy.js'), '--check', '--cwd', fixture], {encoding: 'utf8'});
   assert.equal(run.status, 1);
-  assert.match(run.stdout, /declared-not-generated.*terraform-derivation\.json/);
+  assert.match(run.stdout, /generated-not-declared.*terraform-derivation\.json/);
   assert.match(run.stdout, /terraform/);
   fs.rmSync(fixture, {recursive: true, force: true});
 });
