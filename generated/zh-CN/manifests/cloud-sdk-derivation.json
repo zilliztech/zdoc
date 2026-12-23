@@ -499,8 +499,8 @@
     "services/volumes/read_bytes.json": "4601e551fece121c9a450c087069730ddd4ff9cd5a3e5a59b006d92440a9687d",
     "services/volumes/upload.json": "8b4b3d2f7e164c2f7ddf6d60c347d3fae27962d751aac9efa79322e5228d4146"
   },
-  "generatedAt": "2026-12-23T09:07:35.934Z",
+  "generatedAt": "2026-12-23T09:48:48.011Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "9dfc1ae60e35c70306b0301a6a70a1785c985df6"
+  "toolingSha": "ecf231c89532910cc9b82dffd36ca0eb9574b5c5"
 }
