@@ -609,6 +609,73 @@ test('[WP4b-2] Bootstrap validates both sites at the exact dev candidate, dry-ru
   assert.equal(preparations, 2)
 })
 
+test('[WP4b] English metadata edits validate the exact English candidate without rebuilding inherited Chinese paths', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const options = productionOptions(fx)
+  const initial = await publishPureGitGuides({ ...options, expectedDevSha: syncFixtureMaster(fx) })
+  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
+  assert.equal(initial.plan.zh.affected, true)
+  git(fx.devRoot, 'pull', '--ff-only', 'replay', 'dev')
+  const cloud = 'cloud-docs/guides/pages/cloud-guide/page.yaml'
+  const shared = 'shared-docs/guides/pages/shared-intro/page.yaml'
+  const read = file => fs.readFileSync(path.join(fx.masterRoot, file), 'utf8')
+  const masterSha = commitMasterChange(fx, {
+    [cloud]: read(cloud) + 'metadata:\n  beta: PUBLIC\n',
+    [shared]: read(shared) + 'metadata:\n  description: "Updated EN 介绍"\n',
+    'README.md': 'Independent tooling changes can accumulate since the last publish.\n',
+  }, 'update English metadata')
+  const expectedDevSha = syncFixtureMaster(fx)
+  const events = []
+  const dry = await publishPureGitGuides({
+    ...options, masterSha, expectedDevSha, dryRun: true, onTiming: e => events.push(e),
+  })
+  assert.equal(dry.status, 'dry_run', JSON.stringify(dry.failure))
+  assert.equal(dry.diffBaseSource, 'publish_state')
+  assert.equal(dry.plan.en.affected, true)
+  assert.equal(dry.plan.zh.affected, false)
+  assert.deepEqual(dry.plan.zh.reasons, [])
+  assert.equal(events.some(e => e.stage.includes('zh-CN')), false)
+  assert.equal(fs.readFileSync(path.join(fx.root, 'validated-en'), 'utf8').trim(), dry.resultSha)
+  assert.equal(fs.readFileSync(path.join(fx.root, 'validated-zh-CN'), 'utf8').trim(), initial.resultSha)
+  assert.equal(git(fx.masterRoot, 'diff', '--name-only', expectedDevSha, dry.resultSha, '--',
+    'content/zh-CN', 'generated/zh-CN'), '')
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), expectedDevSha)
+})
+
+test('[WP4b] Incomplete or ambiguous English path evidence always requires Chinese validation', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const options = productionOptions(fx)
+  const initial = await publishPureGitGuides({ ...options, expectedDevSha: syncFixtureMaster(fx) })
+  assert.equal(initial.status, 'published', JSON.stringify(initial.failure))
+  git(fx.devRoot, 'pull', '--ff-only', 'replay', 'dev')
+  const page = 'cloud-docs/guides/pages/cloud-guide/page.yaml'
+  const other = 'shared-docs/guides/pages/shared-intro/page.yaml'
+  const added = 'cloud-docs/guides/pages/added/page.yaml'
+  const zh = 'localized-docs/zh-CN/guides/pages/quick-start/source.md'
+  const read = file => fs.readFileSync(path.join(fx.masterRoot, file), 'utf8')
+  const original = { [page]: read(page), [other]: read(other), [zh]: read(zh), [added]: null }
+  const metadata = original[page] + 'metadata:\n  beta: PUBLIC\n'
+  for (const [reason, edits] of [
+    ['new page', { [added]: original[page] }],
+    ['deleted page', { [other]: null }],
+    ['malformed page', { [page]: 'publish: [invalid\n' }],
+    ['duplicate manual', { [page]: original[page] + '  - {manual: guides, path: tutorials/duplicate}\n' }],
+    ['invalid metadata', { [page]: original[page] + 'metadata: {unsupported: 1}\n' }],
+    ['one moved path', { [other]: original[other].replace('get-started', 'moved') }],
+    ['BYOC path change', { [page]: original[page].replace(/guides-byoc\n    path: tutorials/u, 'guides-byoc\n    path: moved') }],
+    ['Chinese edit', { [zh]: original[zh] + '\n中文内容。\n' }],
+  ]) {
+    const masterSha = commitMasterChange(fx, { ...original, [page]: metadata, ...edits }, reason)
+    const expectedDevSha = syncFixtureMaster(fx)
+    const dry = await publishPureGitGuides({
+      ...options, masterSha, expectedDevSha, dryRun: true, siteValidationCommands: { en: ['true'] },
+    })
+    assert.equal(dry.plan.zh.affected, true, reason)
+    assert.match(dry.failure.message, /Missing production site validation commands for zh-CN/, reason)
+    assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), expectedDevSha)
+  }
+})
+
 test('[WP4b-3] Shared images are authenticated offline for dry-run, and missing upload credentials block publication', { timeout }, async t => {
   const fx = createIsolatedPureGitFixture(t, { sharedImage: true })
   const baseline = syncFixtureMaster(fx)
