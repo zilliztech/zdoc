@@ -18,7 +18,8 @@ import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { resolvePinnedGuidesPathsFromTree } from '../../../shared-docs/adapters/guides-config.ts'
-import { validatePageId } from '../../core/config.ts'
+import { decodeGitBlobs } from '../../../toc/adapters/git-blobs.ts'
+import { parseLocalizedPageConfig, validatePageId } from '../../core/config.ts'
 import {
   localizedActiveStatePath,
   localizedReceiptPath,
@@ -40,7 +41,7 @@ import {
   COMMIT_SHA_RE,
   safeHandoffPath,
 } from '../../core/handoff/source-state.ts'
-import type { PageId } from '../../core/types.ts'
+import type { PageConfig, PageId } from '../../core/types.ts'
 
 export const LOCALIZED_GUIDES_ROOT = 'localized-docs/zh-CN/guides'
 export const LOCALIZED_GUIDES_MANIFEST_DIR = 'generated/zh-CN/manifests/localized-pages/guides'
@@ -198,10 +199,11 @@ interface GitTreeEntry {
   path: string
 }
 
-function listGitTree(repositoryRoot: string, commit: string, treePath: string, recursive = false): GitTreeEntry[] {
+function listGitTree(repositoryRoot: string, commit: string, treePath: string, recursive: boolean | 'with-trees' = false): GitTreeEntry[] {
   assertPinnedCommitSha(commit)
   const resolvedRoot = resolve(repositoryRoot)
-  const args = ['-C', resolvedRoot, 'ls-tree', ...(recursive ? ['-r'] : []), '-z', commit, '--', treePath]
+  const flags = recursive === 'with-trees' ? ['-r', '-t'] : recursive ? ['-r'] : []
+  const args = ['-C', resolvedRoot, 'ls-tree', ...flags, '-z', commit, '--', treePath]
   // ls-tree succeeds with no rows for an absent path. A read failure is not absence.
   const raw = execFileSync('git', args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024 })
   const entries: GitTreeEntry[] = []
@@ -284,7 +286,7 @@ export function pinnedLocalizedPages(
   if (!links) {
     return listPinnedLocalizedPages(repositoryRoot, masterCommit)
   }
-  const available = new Set<string>()
+  const requested = new Set<string>()
   for (const link of links) {
     if (typeof link !== 'string') continue
     const match = LOCALIZED_ZH_GUIDES_LINK_RE.exec(link)
@@ -292,13 +294,10 @@ export function pinnedLocalizedPages(
     const page = match[1]
     const idCheck = validatePageId(page)
     if ('errors' in idCheck) continue
-    const pageTreePath = `${LOCALIZED_GUIDES_ROOT}/pages/${page}`
-    const entries = listGitTree(repositoryRoot, masterCommit, pageTreePath, false)
-    if (entries.some(entry => entry.path === pageTreePath && entry.type === 'tree' && entry.mode === '040000')) {
-      available.add(page)
-    }
+    requested.add(page)
   }
-  return [...available].sort((a, b) => a.localeCompare(b, 'en'))
+  if (!requested.size) return []
+  return listPinnedLocalizedPages(repositoryRoot, masterCommit).filter(page => requested.has(page))
 }
 
 export function resolvePinnedLocalizedSharedConfigPaths(
@@ -331,14 +330,11 @@ export function computePinnedLocalizedInputDigests(
     throw Object.assign(new Error(idCheck.errors[0].message), { code: 'OWNERSHIP_CONFIG_MISSING' })
   }
 
-  const sharedConfig = resolvePinnedLocalizedSharedConfigPaths(repositoryRoot, masterCommit)
+  const fileMap = sharedInputDigests(repositoryRoot, masterCommit)
   const requiredPaths = [
-    sharedConfig.variablesPath,
     `${LOCALIZED_GUIDES_ROOT}/pages/${page}/page.yaml`,
     `${LOCALIZED_GUIDES_ROOT}/pages/${page}/source.md`,
   ]
-
-  const fileMap = new Map<string, string>()
 
   for (const relPath of requiredPaths) {
     const bytes = readPinnedGitBlob(repositoryRoot, masterCommit, relPath)
@@ -346,11 +342,16 @@ export function computePinnedLocalizedInputDigests(
   }
 
   const baselineRelPath = `${LOCALIZED_GUIDES_ROOT}/pages/${page}/.baseline.json`
-  const baselineEntries = listGitTree(repositoryRoot, masterCommit, baselineRelPath, false)
-  if (baselineEntries.some(entry => entry.path === baselineRelPath)) {
-    const bytes = readPinnedGitBlob(repositoryRoot, masterCommit, baselineRelPath)
-    fileMap.set(baselineRelPath, sha256Bytes(bytes))
-  }
+  const baseline = readOptionalPinnedGitBlob(repositoryRoot, masterCommit, baselineRelPath)
+  if (baseline) fileMap.set(baselineRelPath, sha256Bytes(baseline))
+  return inputDigests(masterCommit, page, fileMap)
+}
+
+function sharedInputDigests(repositoryRoot: string, masterCommit: string): Map<string, string> {
+  const sharedConfig = resolvePinnedLocalizedSharedConfigPaths(repositoryRoot, masterCommit)
+  const fileMap = new Map<string, string>()
+  const variables = readPinnedGitBlob(repositoryRoot, masterCommit, sharedConfig.variablesPath)
+  fileMap.set(sharedConfig.variablesPath, sha256Bytes(variables))
 
   const fragmentsPrefix = sharedConfig.fragmentsPrefix.replace(/\/$/, '')
   const fragmentEntries = listGitTree(repositoryRoot, masterCommit, fragmentsPrefix, true)
@@ -371,7 +372,10 @@ export function computePinnedLocalizedInputDigests(
     })
     fileMap.set(entry.path, sha256Bytes(bytes))
   }
+  return fileMap
+}
 
+function inputDigests(masterCommit: string, page: PageId, fileMap: Map<string, string>): PinnedLocalizedInputDigests {
   const sourceFiles: LocalizedReceiptSourceFile[] = [...fileMap.entries()]
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([filePath, sha256]) => ({ path: filePath, sha256 }))
@@ -388,6 +392,86 @@ export function computePinnedLocalizedInputDigests(
     page,
     source_files: sourceFiles,
     content_sha256: contentSha256,
+  }
+}
+
+function parsePinnedPageConfig(page: PageId, yaml: string): PageConfig | null {
+  try {
+    const file = `${LOCALIZED_GUIDES_ROOT}/pages/${page}/page.yaml`
+    const parsed = parseLocalizedPageConfig(page, yaml, { file, page })
+    return 'config' in parsed ? parsed.config : null
+  } catch {
+    return null
+  }
+}
+
+export function readPinnedLocalizedPageConfig(
+  repositoryRoot: string,
+  masterCommit: string,
+  page: PageId,
+): PageConfig | null {
+  assertPinnedCommitSha(masterCommit)
+  if ('errors' in validatePageId(page)) return null
+  try {
+    const file = `${LOCALIZED_GUIDES_ROOT}/pages/${page}/page.yaml`
+    return parsePinnedPageConfig(page, readPinnedGitBlob(repositoryRoot, masterCommit, file).toString('utf8'))
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Scope digests and YAML text to one pinned routing or generation pass.
+ * Fall back to individual reads for oversized batches and per-page diagnostics.
+ */
+export function createPinnedLocalizedPageReader(repositoryRoot: string, masterCommit: string, pages: readonly PageId[]) {
+  const readOne = (page: PageId) => ({
+    pinnedDigests: computePinnedLocalizedInputDigests(repositoryRoot, masterCommit, page),
+    pinnedPageConfig: readPinnedLocalizedPageConfig(repositoryRoot, masterCommit, page),
+  })
+  if (pages.length < 2) return readOne
+  try {
+    const shared = sharedInputDigests(repositoryRoot, masterCommit)
+    const prefix = `${LOCALIZED_GUIDES_ROOT}/pages/`
+    const wanted = new Set<string>()
+    for (const page of pages) {
+      if ('errors' in validatePageId(page)) continue
+      for (const name of ['page.yaml', 'source.md', '.baseline.json']) wanted.add(`${prefix}${page}/${name}`)
+    }
+    // Include trees: an optional baseline that is a directory is not absent.
+    const objects = listGitTree(repositoryRoot, masterCommit, prefix, 'with-trees')
+      .filter(entry => wanted.has(entry.path))
+    if (!objects.length || objects.some(entry => entry.type !== 'blob' ||
+        !['100644', '100755'].includes(entry.mode) || !/^[a-f0-9]{40}$/.test(entry.oid))) return readOne
+    const batch = execFileSync('git', ['-C', resolve(repositoryRoot), 'cat-file', '--batch'], {
+      input: objects.map(entry => entry.oid + '\n').join(''),
+      maxBuffer: 32 * 1024 * 1024,
+    })
+    const hashes = new Map<string, string>()
+    const configs = new Map<string, string>()
+    for (const { path, bytes } of decodeGitBlobs(batch, objects)) {
+      hashes.set(path, sha256Bytes(bytes))
+      if (path.endsWith('/page.yaml')) configs.set(path, bytes.toString('utf8'))
+    }
+    if (hashes.size !== objects.length) return readOne
+    return (page: PageId) => {
+      const dir = `${prefix}${page}/`
+      const yaml = configs.get(dir + 'page.yaml')
+      if (yaml === undefined) return readOne(page)
+      const files = new Map(shared)
+      for (const name of ['page.yaml', 'source.md', '.baseline.json']) {
+        const digest = hashes.get(dir + name)
+        if (digest) files.set(dir + name, digest)
+        else if (name !== '.baseline.json') return readOne(page)
+      }
+      return {
+        pinnedDigests: inputDigests(masterCommit, page, files),
+        pinnedPageConfig: parsePinnedPageConfig(page, yaml),
+      }
+    }
+  } catch {
+    // Missing blobs and oversized batches must preserve per-page fallback.
+    return readOne
   }
 }
 

@@ -323,7 +323,12 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    history stops the run. Never edit the watermark manually.
 4. Inspect the summary for the exact master, dev baseline, route and result. Each
    affected site must pass candidate inventory, sidebar and site checks. English
-   includes the Japanese build and the real snapshot replay canary. English and
+   includes the Japanese build and the real snapshot replay canary. An English
+   `page.yaml` edit can move a Chinese page with a different ID. When this is
+   the only possible Chinese impact, the publisher compares the last published
+   master and the selected master. It skips Chinese work only if all changed
+   page configurations are valid, retain their publish targets and differ at
+   most in metadata. Missing evidence keeps Chinese validation enabled. English and
    Chinese publication commits share a single forward push. Successful writes
    retain `publication.json` inside `guides-git-publication-<run_id>-<run_attempt>`.
    Match the workflow, run, artifact digest and dev ancestry. Require a non-null
