@@ -6790,6 +6790,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-MilvusClient.md",
       "translatedAt": "2026-12-15T05:47:29.935Z"
     },
+    "content/en/reference/api/nodejs/nodejs/Client/Client-allocTimestamp.md": {
+      "sourceHash": "23f728e1f10dea2010367134036650a8ff3cf71db0dfffc447d4fdb295ee5254",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-allocTimestamp.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
+    },
     "content/en/reference/api/nodejs/nodejs/Client/Client-checkCompatibility.md": {
       "sourceHash": "89304b3cbc81d6c617f7aea3d001eb4be1940f1c51dbcefa9993ff588e7fe14f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-checkCompatibility.md",
@@ -6815,6 +6820,21 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-connect.md",
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
+    "content/en/reference/api/nodejs/nodejs/Client/Client-deleteClientCommand.md": {
+      "sourceHash": "cf20c7a17a027e749ea225325e3cfc062c66940c2fe92c021fd489cbb30aa8fd",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-deleteClientCommand.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Client/Client-getClientTelemetry.md": {
+      "sourceHash": "95f0b848f9d14dfaf10be06514ff861f0ee75f00767c1863c1356551b039770e",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-getClientTelemetry.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Client/Client-getComponentStates.md": {
+      "sourceHash": "502fc25f0a1b5ffd37b79f216439b6e090885fe072e7c603682d687423b4769a",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-getComponentStates.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
+    },
     "content/en/reference/api/nodejs/nodejs/Client/Client-getTelemetry.md": {
       "sourceHash": "36d89c3661b3da132ffcd2e21849154c1a2eb1b7b97a9e1edcfb76636cbd6cf7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-getTelemetry.md",
@@ -6824,6 +6844,11 @@
       "sourceHash": "db038018c64c3f2c2bb3bbea23093f2e1557b20cbe3608716295fa9aab1a8d4e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-getVersion.md",
       "translatedAt": "2026-12-07T09:43:47.114Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Client/Client-pushClientCommand.md": {
+      "sourceHash": "89a56ec6427560c37c62b7538c2c9ac9622fe5e57ead9936fa4d7021e65af5e6",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-pushClientCommand.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
     },
     "content/en/reference/api/nodejs/nodejs/Client/Client-reconnectToPrimary.md": {
       "sourceHash": "1f8438d9d90b7145ffb1e6fecf48de9ca2c7dd13c0dbb3d1671e5c21e952eaf2",
@@ -6919,6 +6944,11 @@
       "sourceHash": "9f6e9c244fcc71ebdef0327ace8461956969f811c8bf7c83ed6d9d658e6833ff",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-batchDescribeCollections.md",
       "translatedAt": "2026-12-07T09:43:47.114Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Collections/Collections-computePhraseMatchSlop.md": {
+      "sourceHash": "48db18ad88699908d5db3c4bae516c7711f73052afe8fea0dd2c1c92feecd97d",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-computePhraseMatchSlop.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-createAlias.md": {
       "sourceHash": "59c5ee74d97817dfb820642199db26ce63affe9f46a0547574e92dbf83bfbf3a",
@@ -7390,6 +7420,16 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-dropSnapshot.md",
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
+    "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-exportSnapshot.md": {
+      "sourceHash": "decb7a0c3b3ad9894348a92f22a7308d2aa0548c3c018823b170f288ca00ff63",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-exportSnapshot.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-getExportSnapshotState.md": {
+      "sourceHash": "72654d728cc988ffa93b37a53be70d4e31b27f55ec5c1f3a5d6bf6ad0ef72fcb",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-getExportSnapshotState.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
+    },
     "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-getRestoreSnapshotState.md": {
       "sourceHash": "7a9c1f54411c12a6fd885c6cea1f4aa1e038173bb3d8268fde8548a2480f374c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-getRestoreSnapshotState.md",
@@ -7409,6 +7449,11 @@
       "sourceHash": "2f9e3378d61aec30806dc5d3d4edf3c8688fd5ffb6da13cb2475080fb2d576ac",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-pinSnapshotData.md",
       "translatedAt": "2026-12-07T09:43:47.114Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-restoreExternalSnapshot.md": {
+      "sourceHash": "ceb9dac26a0541393fb5b9ada95f4296ee5c67af8bff96e9df828c868c2cc1a5",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Snapshot/Snapshot-restoreExternalSnapshot.md",
+      "translatedAt": "2026-12-23T10:51:50.922Z"
     },
     "content/en/reference/api/nodejs/nodejs/Snapshot/Snapshot-restoreSnapshot.md": {
       "sourceHash": "4b95352dfe286a99e0aab175557bee3477f7a1eee2246a66ff6cba571dd66c50",
