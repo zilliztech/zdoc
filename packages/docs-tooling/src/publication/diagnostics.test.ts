@@ -99,17 +99,28 @@ describe('cloud-sdk derivation manifest targets', () => {
 });
 
 describe('terraform derivation manifest targets (PR-11 ja gate)', () => {
-  it('derives the en manifest from the terraform publication and nothing else by default', () => {
+  it('derives only the en manifest when Japanese is explicitly disabled', () => {
     const {publication} = resolveManualPublication('terraform', 'en');
-    const en = terraformDerivationManifestTargets('en', publication);
+    const disabled = {terraformJaEnabled: false};
+    const en = terraformDerivationManifestTargets('en', publication, disabled);
     expect(en).toHaveLength(1);
     expect(en[0]).toEqual({locale: 'en', manifestPath: 'generated/en/manifests/terraform-derivation.json'});
-    expect(publicationOwnedTargets('en', publication).filter(target => target.includes('terraform-derivation')))
+    expect(publicationOwnedTargets('en', publication, disabled).filter(target => target.includes('terraform-derivation')))
       .toEqual(['generated/en/manifests/terraform-derivation.json']);
     expect(terraformDerivationManifestTargets('en', {sidebarPath: 'generated/en/sidebars/python.sidebar.js'} as never)).toEqual([]);
-    // The committed zh-CN-only lane default also keeps the ja gate off.
-    expect(terraformJaPublicationEnabled()).toBe(false);
-    expect(localizedRestTargets('en', publication)).toEqual([]);
+    expect(localizedRestTargets('en', publication, disabled)).toEqual([]);
+  });
+
+  it('publishes the Japanese manifest and reference directory with the committed Terraform lane', () => {
+    const {publication} = resolveManualPublication('terraform', 'en');
+    expect(terraformJaPublicationEnabled()).toBe(true);
+    expect(terraformDerivationManifestTargets('en', publication)).toEqual([
+      {locale: 'en', manifestPath: 'generated/en/manifests/terraform-derivation.json'},
+      {locale: 'ja-JP', manifestPath: 'generated/ja-JP/manifests/terraform-derivation.json'},
+    ]);
+    expect(localizedRestTargets('en', publication)).toEqual([
+      {lang: 'ja-JP', outputDir: 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform'},
+    ]);
   });
 
   it('adds the ja-JP manifest and i18n output only while the lane config enables ja (PR-11)', () => {

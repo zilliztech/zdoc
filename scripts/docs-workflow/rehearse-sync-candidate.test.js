@@ -13,7 +13,7 @@ const {parseArgs, rehearseSyncCandidate} = require('./rehearse-sync-candidate');
 const LIVE_DECLARATIONS = Object.freeze({
   rest: ['zh-CN', 'ja-JP'],
   cli: ['zh-CN', 'ja-JP'],
-  terraform: ['zh-CN'],
+  terraform: ['zh-CN', 'ja-JP'],
   'cloud-sdk': ['zh-CN'],
 });
 const repositoryRoot = path.resolve(__dirname, '../..');
