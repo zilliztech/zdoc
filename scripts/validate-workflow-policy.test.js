@@ -824,21 +824,23 @@ test('workflow policy rejects skipped, partial or non-blocking Guides checks on 
   t.after(() => fs.rmSync(directory, {recursive: true, force: true}))
   fs.cpSync(path.join(process.cwd(), '.github/workflows'), directory, {recursive: true})
   const file = path.join(directory, 'site-validation.yml')
-  const source = yaml.load(fs.readFileSync(file, 'utf8'))
-  const steps = source.jobs.tooling_checks.steps
-  const index = steps.findIndex(step => step.run?.includes('master-tooling-sync-guides.test.js'))
-  assert.notEqual(index, -1)
-  const check = steps[index]
-  for (const change of [
-    {if: "github.event_name == 'push'"},
-    {'continue-on-error': true},
-    {run: check.run.split(' scripts/docs-workflow/fetch-guides-publish-mode.test.js')[0]},
+  const text = fs.readFileSync(file, 'utf8')
+  for (const [scope, change] of [
+    ['job', {if: "github.event_name == 'push'"}],
+    ['job', {'continue-on-error': true}],
+    ['step', {if: "github.event_name == 'push'"}],
+    ['step', {'continue-on-error': true}],
+    ['step', {run: 'node --test scripts/docs-workflow/master-tooling-sync-guides.test.js'}],
   ]) {
-    steps[index] = {...check, ...change}
+    const source = yaml.load(text)
+    const job = source.jobs.tooling_checks
+    const check = job.steps.find(step => step.run?.includes('master-tooling-sync-guides.test.js'))
+    assert.ok(check)
+    Object.assign(scope === 'job' ? job : check, change)
     fs.writeFileSync(file, yaml.dump(source))
     assert.ok(validateWorkflowPolicies(directory).includes(
       'site-validation.yml: tooling_checks must enforce the Guides sync and Fetch tests on pull requests',
-    ), JSON.stringify(change))
+    ), JSON.stringify({scope, change}))
   }
 })
 
