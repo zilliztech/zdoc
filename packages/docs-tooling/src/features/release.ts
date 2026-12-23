@@ -4,6 +4,7 @@ import * as z from 'zod'
 import type { JenkinsPreviewEnvironment } from '../shared-docs/adapters/jenkins-promotion-evidence.ts'
 import { resetGitEnvironment } from '../shared-docs/adapters/updates/git.ts'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
+import { auditRelease } from './adapters/audit.ts'
 import { pinned } from './adapters/pilot.ts'
 import { compareRelease, planRelease } from './adapters/release.ts'
 import { reviewRelease } from './adapters/review.ts'
@@ -17,6 +18,7 @@ const feature = z.string().regex(FEATURE_ID)
 const stage = z.enum(['next', 'current'])
 const plan = z.strictObject({ base: sha, feature, to: stage, patch: z.literal(true).optional() })
 const compare = z.strictObject({ base: sha, head: sha })
+const audit = compare.extend({ 'inventory-only': z.literal(true).optional() })
 const review = z.strictObject({ pr: number })
 const event = z.strictObject({ run: number, feature, stage, claims: z.string().min(1) })
 const uat = z.strictObject({
@@ -38,7 +40,9 @@ function readInput(path: string) {
 function options(args: string[]) {
   const names = ['base', 'head', 'feature', 'to', 'pr', 'run', 'stage', 'claims', 'views', 'jenkins-build', 'uat-build']
   const flags = Object.fromEntries(names.map(name => [name, { type: 'string' as const }]))
-  const { values, tokens } = parseArgs({ args, options: { ...flags, patch: { type: 'boolean' } }, tokens: true })
+  const { values, tokens } = parseArgs({ args, options: {
+    ...flags, patch: { type: 'boolean' }, 'inventory-only': { type: 'boolean' },
+  }, tokens: true })
   const provided = tokens.filter(token => token.kind === 'option')
   if (new Set(provided.map(token => token.name)).size !== provided.length) throw new Error('Duplicate feature-release option')
   return values
@@ -50,6 +54,11 @@ export async function runFeatureRelease(root: string, argv: string[], jenkins: J
   const flags = options(args)
   const emit = (data: unknown) => process.stdout.write(JSON.stringify(data, null, 2) + '\n')
   try {
+    if (action === 'audit') {
+      const options = audit.parse(flags)
+      emit(auditRelease(root, options.base, options.head, options['inventory-only']))
+      return 0
+    }
     if (action === 'plan') {
       const { base, feature, to, patch } = plan.parse(flags)
       const change = planRelease(root, base, feature, to)
@@ -86,7 +95,7 @@ export async function runFeatureRelease(root: string, argv: string[], jenkins: J
       emit(result)
       return result.decision === 'hold' ? 2 : 0
     }
-    throw new Error('Expected feature-release plan, compare, review, event or uat')
+    throw new Error('Expected feature-release plan, compare, audit, review, event or uat')
   } catch (error) {
     if (error instanceof z.ZodError) {
       throw new Error('Invalid feature-release arguments or evidence at ' +
