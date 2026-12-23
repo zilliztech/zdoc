@@ -89,6 +89,12 @@ it('keeps a current edit visible when its section is renamed and another page ke
   expect(compareReplacements(original, [...copy, ...unrelated])).toEqual([])
   const moved = read('## Renamed\n\n' + block('old', 'Pending'))
   expect(compareReplacements(original, [...moved, ...copy])).toEqual([])
+  const local = read('## Local copy\n\n' + block('old', 'Pending'))
+  for (const rows of [[...local, ...copy, ...edited], [...edited, ...copy, ...local], [...local, ...edited]]) {
+    expect(compareReplacements(original, rows)).toEqual([
+      expect.objectContaining({ file, anchor: 'renamed', reason: 'ambiguous', check: ['alpha'] }),
+    ])
+  }
 })
 
 it('keeps competing current and pending text visible across sections and pages', () => {

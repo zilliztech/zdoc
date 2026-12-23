@@ -126,26 +126,26 @@ export function compareReplacements(before: Replacement[], after: Replacement[])
   for (const id of new Set(after.map(row => row.feature))) {
     const old = before.filter(row => row.feature === id)
     const next = after.filter(row => row.feature === id)
-    const moved: { original: Replacement, crossPage: boolean }[] = []
-    const erase = (matches: (a: Replacement, b: Replacement) => boolean) => {
+    const moved: Replacement[] = []
+    const matchUnchangedBlocks = (matches: (a: Replacement, b: Replacement) => boolean) => {
       for (const original of [...old]) {
         const i = next.findIndex(value => sameBody(original, value) && matches(original, value))
         if (i < 0) continue
         old.splice(old.indexOf(original), 1)
         const [copy] = next.splice(i, 1)
-        if (!sameSection(original, copy)) moved.push({ original, crossPage: original.file !== copy.file })
+        if (!sameSection(original, copy)) moved.push(original)
       }
     }
-    erase(sameSection)
-    erase((a, b) => a.file === b.file)
-    erase(() => true)
+    matchUnchangedBlocks(sameSection)
+    matchUnchangedBlocks((a, b) => a.file === b.file)
+    matchUnchangedBlocks(() => true)
     for (const candidate of next) {
       if (!pending(candidate).length) continue
-      // A copy on another page can hide a correction even if the original
+      // A moved copy can hide a correction even if the original
       // heading changed. Require retained pending text for a renamed section.
-      const competingCopy = moved.some(({ original, crossPage }) =>
+      const competingCopy = moved.some(original =>
         !sameBody(original, candidate) && (sameSection(original, candidate) ||
-          (crossPage && original.file === candidate.file && comparePair(original, candidate))))
+          (original.file === candidate.file && comparePair(original, candidate))))
       const options = bestMatches(candidate, old)
       if (competingCopy || options.length > 1) {
         result.push(warning(candidate, 'ambiguous'))

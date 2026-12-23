@@ -44,18 +44,30 @@ async function visit(browser, base, { page: slug, manual, view, marker }) {
   const url = origin(base) + (manual === 'guides' ? '/docs/' : '/docs/byoc/') + slug
   const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false })
   try {
-    await context.routeWebSocket('**/*', socket => socket.close())
+    // Route callbacks run outside the caller's error boundary. Never let
+    // Playwright log a rejected handler with its raw request details.
+    let failed = false
+    await context.routeWebSocket('**/*', async socket => {
+      try { await socket.close() } catch { failed = true }
+    })
     await context.route('**/*', async route => {
-      const request = route.request()
-      if (request.method() !== 'GET' || new URL(request.url()).origin !== base ||
-          (request.isNavigationRequest() && request.url() !== url)) return route.abort()
-      // Inspect redirects before the browser follows a response to another host.
-      const response = await route.fetch({ maxRedirects: 0, timeout: 15000 })
-      if (response.status() >= 300 && response.status() < 400) return route.abort()
-      await route.fulfill({ response })
+      try {
+        const request = route.request()
+        if (request.method() !== 'GET' || new URL(request.url()).origin !== base ||
+            (request.isNavigationRequest() && request.url() !== url)) {
+          await route.abort()
+          return
+        }
+        // Inspect redirects before the browser follows a response to another host.
+        const response = await route.fetch({ maxRedirects: 0, timeout: 15000 })
+        if (response.status() >= 300 && response.status() < 400) await route.abort()
+        else await route.fulfill({ response })
+      } catch {
+        failed = true
+        try { await route.abort() } catch { /* The route may already be closed. */ }
+      }
     })
     const page = await context.newPage()
-    let failed = false
     page.on('pageerror', () => { failed = true })
     page.setDefaultTimeout(20000)
     const response = await page.goto(url, { waitUntil: 'load' })

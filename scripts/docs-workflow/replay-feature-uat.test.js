@@ -227,7 +227,7 @@ test('rendered checks reject a redirect, wrong site, manual, channel, missing bo
   async function sample({ address = url, lang = 'en', status = 200, title = 'Page | Cloud | Site',
     view = 'current', expectedView = 'current', classes = 'plugin-id-default docs-doc-id-folder/limits',
     canonical = 'https://docs.zilliz.com/docs/limits',
-    document = served, bodyCount = 1,
+    document = served, bodyCount = 1, networkFault,
     text = 'New  \n content. New content.', error = false } = {}) {
     let closed = false
     const page = {
@@ -253,12 +253,32 @@ test('rendered checks reject a redirect, wrong site, manual, channel, missing bo
         }
       },
     }
-    const context = { routeWebSocket() {}, route() {}, newPage: async () => page, close: () => { closed = true } }
+    const rejectPrivate = async () => { throw new Error('private-url-and-headers') }
+    const context = {
+      async routeWebSocket(pattern, handle) {
+        if (networkFault === 'socket') await handle({ close: rejectPrivate })
+      },
+      async route(pattern, handle) {
+        if (!networkFault || networkFault === 'socket') return
+        const fetch = async () => ({ status: () => 200 })
+        await handle({
+          request: () => ({ method: () => networkFault === 'abort' ? 'POST' : 'GET',
+            url: () => url, isNavigationRequest: () => true }),
+          fetch: networkFault === 'fetch' ? rejectPrivate : fetch,
+          fulfill: networkFault === 'fulfill' ? rejectPrivate : async () => {},
+          abort: rejectPrivate,
+        })
+      },
+      newPage: async () => page, close: () => { closed = true },
+    }
     try {
       return await visit({ newContext: async () => context }, 'https://uat.example', { ...row, view: expectedView })
     } finally {
       assert.ok(closed)
     }
+  }
+  for (const networkFault of ['fetch', 'fulfill', 'abort', 'socket']) {
+    await assert.rejects(sample({ networkFault }), { message: 'Unexpected rendered article' })
   }
   assert.equal(await sample(), 2)
   assert.equal(await sample({ view: 'next', expectedView: 'next' }), 2)
