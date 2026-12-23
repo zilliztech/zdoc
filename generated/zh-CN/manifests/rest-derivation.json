@@ -43,8 +43,8 @@
     "41-customer-managed-encryption-keys-v2.json": "3692776839cad1e94df828ba2cd92497dc73a279ed0f4acf2265ee50595b095a",
     "42-studio-access.json": "948706cb50fea36e349eb3429901eaf71fd59b370c6ff03d40b9c9154229ea3d"
   },
-  "generatedAt": "2026-12-23T11:12:36.355Z",
+  "generatedAt": "2026-12-23T13:14:25.905Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "49ea9739a7b5d79bae3f1471d3ba6e274fbe2b4e"
+  "toolingSha": "408cc9a53f8fc3d733e6f2f7f7ddaf3809ac0f39"
 }

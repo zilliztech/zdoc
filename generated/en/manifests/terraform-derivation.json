@@ -77,7 +77,7 @@
     "examples/resources/zillizcloud_user.tf": "d8db7b68a5650cbf8fe9d45e64be18cc68ee6f7f28f77cccfdb0b3ec6c4544b0",
     "examples/resources/zillizcloud_user_role.tf": "1c74ce0c2d99137b6740b776c00d15f03e0fb7caa03434c5dffc066781f4900c",
     "examples/resources/zillizcloud_volume.tf": "a7d7e13d386f7e7bf5c5c6267ce37f533c2bd2a31d3f303cb13d04352d251c15",
-    "i18n/ja-JP.json": "07203e1069305c39b5639fbb6678d3ef4ce86bdbef2abc044e5ce77df021feb9",
+    "i18n/ja-JP.json": "ef7a3737bbc2efce027b303b19368234c8d9b8a3986b587695cfeda4a581f7da",
     "i18n/zh-CN.json": "9fce7ca0e1dd51b678938228e3c9f991237e59ebce8602fd0f0f62725153dca5",
     "provider.json": "e2085dcc04b1c2c1a18e9b654afc0ad57f1147ec5d64bca7fd415ed19f167f5c",
     "resources/zillizcloud_alias.json": "7fb1749a3231a869bf9a3bbadb8bcecabc9d4528411bfd0efcb8ff68b111937a",
@@ -106,8 +106,8 @@
     "resources/zillizcloud_user_role.json": "1cdd8a94e12bf3d1712d9876ebfbcab664451941cf00d27178d0260f0235a387",
     "resources/zillizcloud_volume.json": "c11a05f621ef4b079da8fb547f1f8d373608f833279dba394be098f733fc6145"
   },
-  "generatedAt": "2026-12-23T11:12:57.731Z",
+  "generatedAt": "2026-12-23T13:14:45.883Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "49ea9739a7b5d79bae3f1471d3ba6e274fbe2b4e"
+  "toolingSha": "408cc9a53f8fc3d733e6f2f7f7ddaf3809ac0f39"
 }
