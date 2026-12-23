@@ -1843,6 +1843,8 @@
       "id": "dependency-manifests",
       "paths": [
         "pnpm-lock.yaml",
+        "patches/react-dom@18.3.1.patch",
+        "scripts/build/ssg-utf8.test.mjs",
         "apps/docs/package.json",
         "apps/docs/plugins/package.json",
         "packages/chat-ui/package.json",
@@ -1852,6 +1854,7 @@
         "packages/site-config/package.json"
       ],
       "focusedTests": [
+        "node --test scripts/build/ssg-utf8.test.mjs",
         "pnpm test:replay:contract",
         "pnpm vitest run packages/docs-tooling/src/runtime-contract.test.ts"
       ],
