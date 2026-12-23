@@ -25,11 +25,9 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # session()
 
-この操作は、特定のオンデマンドクラスターに紐付けられた軽量な DQL セッションを作成します。セッションを通じて実行されるすべての操作には、ターゲットの `cluster_id` が自動的に含まれ、マルチクラスターデプロイメントでリクエストが正しいクラスターにルーティングされます。
+この Zilliz Cloud の操作は、特定のオンデマンドクラスターに紐付けられた軽量な DQL セッションを作成します。セッションを通じて実行されるすべての操作には、ターゲットの `cluster_id` が自動的に含まれ、リクエストがマルチクラスターデプロイメントの正しいクラスターにルーティングされることが保証されます。
 
 ## リクエスト構文\{#request-syntax}
 
@@ -89,8 +87,6 @@ entities = session.get(
 )
 ```
 
-<Admonition type="info" title="Notes">
+**注意**
 
-このメソッドは、オンデマンドコンピュートにのみ適用されます。プロジェクトエンドポイント（例：`https://{project-id}.{region}.api.zillizcloud.com`）を使用して `MilvusClient` を作成し、ターゲットのオンデマンドクラスター ID を `session()` に渡します。
-
-</Admonition>
+このメソッドは Zilliz Cloud でのみ利用可能で、オンデマンドコンピュートにのみ適用されます。プロジェクトエンドポイント（例：`https://{project-id}.{region}.api.zillizcloud.com`）を使用して `MilvusClient` を作成し、ターゲットのオンデマンドクラスター ID を `session()` に渡します。

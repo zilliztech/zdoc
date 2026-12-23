@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # describe_volume()
 
-この操作は、特定のボリュームに関する詳細情報を返します。
+この操作は、特定のボリュームに関する詳細情報を返します。この操作は Zilliz Cloud でのみ利用できます。
 
 ## リクエスト構文\{#request-syntax}
 

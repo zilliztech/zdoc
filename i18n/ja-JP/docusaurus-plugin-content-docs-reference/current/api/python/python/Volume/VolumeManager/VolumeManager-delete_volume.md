@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # delete_volume()
 
-この操作は、ボリュームを削除します。
+この操作は、ボリュームを削除します。この操作は Zilliz Cloud でのみ利用できます。
 
 ## リクエスト構文\{#request-syntax}
 
@@ -71,4 +71,3 @@ print(f"\nVolume my_volume deleted")
 
 # Volume my_volume deleted
 ```
-

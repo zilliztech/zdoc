@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # create_volume()
 
-この操作では、指定したプロジェクトとリージョンにボリュームを作成します。
+この操作では、指定したプロジェクトとリージョンにボリュームを作成します。この操作は、Zilliz Cloud でのみ利用できます。
 
 ## リクエスト構文\{#request-syntax}
 

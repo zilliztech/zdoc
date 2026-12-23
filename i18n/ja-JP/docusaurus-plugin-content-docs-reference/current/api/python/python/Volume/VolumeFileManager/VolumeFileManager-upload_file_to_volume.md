@@ -25,17 +25,13 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # upload_file_to_volume()
 
 この操作は、指定されたソースパスにあるローカルファイルを、指定されたマネージドボリューム内のターゲットファイルパスにアップロードします。
 
-<Admonition type="info" title="Notes">
-
-これはマネージドボリュームにのみ適用されます。外部ボリュームは読み取り専用です。
-
-</Admonition>
+> **注意**
+>
+> この操作は Zilliz Cloud でのみ利用でき、マネージドボリュームにのみ適用されます。外部ボリュームは読み取り専用です。
 
 ## リクエスト構文\{#request-syntax}
 

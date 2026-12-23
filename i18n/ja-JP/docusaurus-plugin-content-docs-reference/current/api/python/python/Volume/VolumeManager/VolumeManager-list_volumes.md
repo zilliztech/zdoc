@@ -29,6 +29,8 @@ displayed_sidebar: pythonSidebar
 
 この操作では、プロジェクト内のボリュームをページネーション付きで一覧表示します。
 
+この操作は Zilliz Cloud でのみ使用できます。
+
 ## リクエスト構文\{#request-syntax}
 
 ```python
