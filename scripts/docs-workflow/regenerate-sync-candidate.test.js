@@ -24,9 +24,13 @@ const contract = loadContract({cwd: repositoryRoot});
 const LIVE_DECLARATIONS = Object.freeze({
   rest: ['zh-CN', 'ja-JP'],
   cli: ['zh-CN', 'ja-JP'],
-  terraform: ['zh-CN'],
+  terraform: ['zh-CN', 'ja-JP'],
   'cloud-sdk': ['zh-CN'],
 });
+// The pre-flip terraform declaration (zh-CN only): used by the drift-message
+// and regression tests that model a lane whose publication has not activated
+// its declared ja paths.
+const TERRAFORM_PRE_FLIP_DECLARATIONS = Object.freeze({...LIVE_DECLARATIONS, terraform: ['zh-CN']});
 const TERRAFORM_JA_PATHS = Object.freeze([...LANE_PUBLICATION_PATH_GROUPS.terraform['ja-JP']]);
 
 
@@ -34,6 +38,7 @@ const EN_PAGE = 'content/en/reference/api/restful/restful/v2/control-plane/proje
 const EN_NEW_PAGE = 'content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/describe-project-v2.mdx';
 const ZH_PAGE = 'content/zh-CN/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx';
 const JA_PAGE = 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx';
+const JA_TERRAFORM_PAGE = 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform/resources/zillizcloud_cluster.md';
 const PRESERVED_PAGE = 'content/en/reference/api/restful/restful/restful.md';
 const FRAGMENT = 'packages/docs-tooling/src/reference/rest/meta/openapi/21-project-operations-v2.json';
 const INVENTORY = 'deploy/contracts/localization-inputs.inventory.json';
@@ -123,9 +128,13 @@ function fakeRunner(root, {pagesChange = true, inventoryChanges = true, extraWri
         write(root, 'generated/ja-JP/manifests/cli-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
       }
       if (isStage(step, 'en', 'publish', 'terraform')) {
-        if (pagesChange) write(root, 'content/en/reference/terraform/resources/zillizcloud_cluster.md', 'terraform page\n');
+        if (pagesChange) {
+          write(root, 'content/en/reference/terraform/resources/zillizcloud_cluster.md', 'terraform page\n');
+          write(root, JA_TERRAFORM_PAGE, 'terraform ja page\n');
+        }
         write(root, 'generated/en/manifests/terraform-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
         write(root, 'generated/en/sidebars/terraform.sidebar.js', 'module.exports = [];\n');
+        write(root, 'generated/ja-JP/manifests/terraform-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
       }
       if (isStage(step, 'zh-CN', 'publish', 'terraform')) {
         if (pagesChange) write(root, 'content/zh-CN/reference/terraform/resources/zillizcloud_cluster.md', 'terraform zh page\n');
@@ -220,7 +229,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
     [INVENTORY, EN_REFERENCE_MANIFEST, ZH_REFERENCE_MANIFEST].sort(),
   );
   const restDiff = git(root, 'diff', '--name-only', `${dev}..${result.restCandidateSha}`).split('\n').sort();
-  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js', 'content/en/reference/terraform/resources/zillizcloud_cluster.md', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'content/zh-CN/reference/terraform/resources/zillizcloud_cluster.md', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'content/en/reference/cloud-sdk/index.md', 'content/zh-CN/reference/cloud-sdk/index.md', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
+  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js', 'content/en/reference/terraform/resources/zillizcloud_cluster.md', JA_TERRAFORM_PAGE, 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/terraform-derivation.json', 'content/zh-CN/reference/terraform/resources/zillizcloud_cluster.md', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'content/en/reference/cloud-sdk/index.md', 'content/zh-CN/reference/cloud-sdk/index.md', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
   assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
   assert.equal(fs.readFileSync(path.join(root, PRESERVED_PAGE), 'utf8'), 'preserved landing\n');
 
@@ -241,7 +250,7 @@ test('skips reference reconciliation and the child commit when only derivation m
   assert.deepEqual(result.reconcileChanges, []);
   assert.equal(result.candidateSha, result.restCandidateSha);
   assert.deepEqual(git(root, 'rev-list', '--parents', '-n', '1', result.candidateSha).split(' ').slice(1).sort(), [dev, tooling].sort());
-  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
+  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/terraform-derivation.json', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
   verifySyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, candidateSha: result.candidateSha, contract});
 });
 
@@ -300,48 +309,57 @@ test('phase path sets partition the contract exactly under the live publication 
 
 test('a declared terraform ja path while publication_locales lacks ja fails naming lane and locale', () => {
   // Regression for the 2026-12-22 sync failure: the contract must not demand
-  // ja paths the dormant generator never produces, at any layer.
-  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_PATHS].sort()};
-  assert.throws(() => assertPhasesMatchContract(jaContract), /terraform.*ja-JP/);
+  // ja paths the dormant generator never produces, at any layer. Modeled with
+  // the live (post-flip) contract and an explicit pre-flip declaration for
+  // terraform.
+  assert.throws(
+    () => assertPhasesMatchContract(contract, {publicationLocales: TERRAFORM_PRE_FLIP_DECLARATIONS}),
+    /terraform.*ja-JP/,
+  );
   const {root, dev, tooling} = fixture();
   const runner = fakeRunner(root);
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: jaContract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: TERRAFORM_PRE_FLIP_DECLARATIONS}),
     /terraform.*ja-JP/,
   );
   assert.deepEqual(runner.calls, []);
 });
 
 test('activating terraform ja in publication_locales without contract entries fails the other direction', () => {
-  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
-  assert.throws(() => assertPhasesMatchContract(contract, {publicationLocales: flipped}), /terraform.*ja-JP/);
+  const stripped = {...contract, candidateDerivedPaths: contract.candidateDerivedPaths.filter(path => !TERRAFORM_JA_PATHS.includes(path))};
+  const flipped = {...LIVE_DECLARATIONS};
+  assert.throws(() => assertPhasesMatchContract(stripped, {publicationLocales: flipped}), /terraform.*ja-JP/);
 });
 
 test('a completed flip passes: ja declaration, ja contract entries, full universe', () => {
-  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
-  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_PATHS].sort()};
-  assert.doesNotThrow(() => assertPhasesMatchContract(jaContract, {publicationLocales: flipped}));
-  assert.deepEqual(activeDerivedPaths({publicationLocales: flipped}), [...jaContract.candidateDerivedPaths].sort());
+  // The ja activation flip (#2670) landed: the live declarations and the live
+  // contract agree on the terraform ja paths.
+  assert.doesNotThrow(() => assertPhasesMatchContract(contract, {publicationLocales: LIVE_DECLARATIONS}));
+  assert.deepEqual(activeDerivedPaths({publicationLocales: LIVE_DECLARATIONS}), [...contract.candidateDerivedPaths].sort());
   assert.ok(allDerivedPaths().includes(TERRAFORM_JA_PATHS[0]));
 });
 
 test('lockstep drift names the exact half-applied path and never claims an en gate', () => {
   // Review findings I-1/I-2: the per-group `every` check missed half-applied
-  // groups and asserted a false en gate state on every drift message.
-  const halfApplied = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, TERRAFORM_JA_PATHS[0]].sort()};
+  // groups and asserted a false en gate state on every drift message. Modeled
+  // with the live contract against the pre-flip terraform declaration, where
+  // both ja paths are declared but the publication does not activate them.
   let message = '';
   try {
-    assertPhasesMatchContract(halfApplied);
+    assertPhasesMatchContract(contract, {publicationLocales: TERRAFORM_PRE_FLIP_DECLARATIONS});
   } catch (error) {
     message = error.message;
   }
   assert.match(message, /terraform: ja-JP path generated\/ja-JP\/manifests\/terraform-derivation\.json is declared in candidateDerivedPaths but the publication does not activate it/);
+  assert.match(message, /terraform: ja-JP path i18n\/ja-JP\/docusaurus-plugin-content-docs-reference\/current\/terraform is declared in candidateDerivedPaths but the publication does not activate it/);
   assert.doesNotMatch(message, /does not activate en/);
 
-  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  // The reverse drift: the publication activates the ja paths while a
+  // contract copy predating the flip does not declare them yet.
+  const stripped = {...contract, candidateDerivedPaths: contract.candidateDerivedPaths.filter(path => !TERRAFORM_JA_PATHS.includes(path))};
   let flipMessage = '';
   try {
-    assertPhasesMatchContract(contract, {publicationLocales: flipped});
+    assertPhasesMatchContract(stripped, {publicationLocales: LIVE_DECLARATIONS});
   } catch (error) {
     flipMessage = error.message;
   }

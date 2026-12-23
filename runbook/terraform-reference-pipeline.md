@@ -133,7 +133,16 @@ Activation is one reviewed change that lands **together**:
 3. the two ja entries (`generated/ja-JP/manifests/terraform-derivation.json`,
    `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`)
    restored under `candidateDerivedPaths` in
-   `deploy/contracts/master-tooling-sync.json`.
+   `deploy/contracts/master-tooling-sync.json`, together with the three gate
+   surfaces that pin the same universe — the workflow-contract expected list
+   (`deploy/contracts/master-tooling-sync-workflow.test.mjs`), the fetch-group
+   ownership pin (`packages/docs-tooling/src/workflows/groups.test.ts`, the
+   en terraform group gains the ja manifest through
+   `terraformJaPublicationEnabled`), and the candidate-regeneration fixtures
+   (`scripts/docs-workflow/regenerate-sync-candidate.test.js`,
+   `LIVE_DECLARATIONS` + phase lists). `pnpm check:sync-policy` alone cannot
+   see these; the sync candidate's focused validation re-runs them and fails
+   closed before dev is touched.
 
 `pnpm check:sync-policy` fails the PR when 2 and 3 disagree in either
 direction, and the sync candidate re-checks it at merge time
