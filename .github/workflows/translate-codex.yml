@@ -184,7 +184,7 @@ jobs:
           throw new Error(`Target branch moved after handoff: expected ${process.env.EXPECTED_TARGET_SHA}, got ${process.env.TARGET_BRANCH_SHA} — the movement touches this handoff's target content; the next dispatch cycle will re-plan`)
           }
           fs.writeFileSync(process.env.HANDOFF_PATH, `${JSON.stringify(verdict.rebasedHandoff)}\n`)
-          console.error(`REBASELINED target baseline -> ${verdict.rebasedHandoff.targetBaselineSha} (the movement did not touch any unit target subtree)`)
+          console.error(`REBASELINED target baseline ${verdict.rebasedHandoff.targetBaselineSha === process.env.EXPECTED_TARGET_SHA ? '' : process.env.EXPECTED_TARGET_SHA + ' '}-> ${verdict.rebasedHandoff.targetBaselineSha} (the movement did not touch any unit target subtree)`)
           NODE
             HANDOFF_JSON=$(cat "$HANDOFF_PATH")
             export HANDOFF_JSON
