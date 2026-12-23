@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-ai-prompts",
-  "master_sha": "82643305c4bca674fd572f5abbecbe57cdc67538",
-  "dev_commit": "0a5bd40eedb6a7208f66dabe969ab8d46531d422",
+  "master_sha": "a53d4198172ef31e12f653f641cab79070a4e043",
+  "dev_commit": "297f083487f0e699c3f72002c548adbd261a787d",
   "channel": null,
   "source_sha256": "b5b3b3f6b2d97b7a6b6e6ec09b98fbe88140ca294b56be00e654b0a9980cb898",
   "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
