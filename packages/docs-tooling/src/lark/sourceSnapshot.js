@@ -76,6 +76,7 @@ function validateCandidateSnapshot(candidate, expected = {}) {
         : require('./sharedGroups').sharedGroupConfig(candidate.manual).group === candidate.manual && candidate.schema_version === 2
       if (!sharedCapable) throw new Error(`Shared records require a shared-docs snapshot for ${candidate.manual} (Guides schema 3, others schema 2)`)
       validateSharedSnapshotRecord(record)
+      if (record.shared_page.group !== candidate.manual) throw new Error('Shared snapshot group does not match manual')
     }
     if (record.source_kind === 'localized-page') {
       if (candidate.manual !== 'guides' || candidate.schema_version !== 3) {

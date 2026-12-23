@@ -96,23 +96,49 @@ test('scraper retains the invalid route instead of a cached title-matched Feishu
   assert.equal(source.blocks, undefined)
   assert.equal(source.source_kind, undefined)
 })
-test('shared snapshot variant is explicit, tokenless and strictly validated', t => {
+function guidesSnapshot(t) {
   const records = [row()]
-  const snapshot = createSourceSnapshot({manualName: 'guides', docSourceDir: temporary(t), records,
+  return createSourceSnapshot({manualName: 'guides', docSourceDir: temporary(t), records,
     buildEnv: 'uat', baseAppToken: 'base', routingContext: context(records)})
+}
+function pythonRecord(record) {
+  return {...record, record_id: 'rec-python', doc_link: link.replace('/guides/', '/python/'),
+    shared_page: {...record.shared_page, group: 'python', record: 'generated/en/manifests/shared-pages/python/example.json'}}
+}
+function schema2Snapshot({build_env, source_dir, base_app_token, generated_at}, manual, records) {
+  return {schema_version: 2, manual, build_env, source_dir, base_app_token, generated_at, records}
+}
+test('shared snapshot variant is explicit, tokenless and strictly validated', t => {
+  const snapshot = guidesSnapshot(t)
   assert.equal(snapshot.records[0].source_kind, 'shared-page')
   assert.equal(snapshot.records[0].doc_token, null)
   assert.equal(snapshot.records[0].node_metadata, null)
   assert.equal(snapshot.records[0].source_file, null)
   assert.deepEqual(snapshot.records[0].outgoing_tokens, [])
   assert.doesNotThrow(() => validateCandidateSnapshot(snapshot))
-  assert.throws(() => validateCandidateSnapshot({...snapshot, manual: 'python', schema_version: 2}), /Unsupported shared-docs group: python/)
+  assert.throws(() => validateCandidateSnapshot(schema2Snapshot(snapshot, 'rest', snapshot.records)), /Unsupported shared-docs group: rest/)
   assert.throws(() => validateCandidateSnapshot({...snapshot, manual: 'node', schema_version: 3}), /node.*schema 2|schema version must be 2/i)
   for (const patch of [{doc_token: 'fake'}, {source_hash: digest}, {shared_page: {...snapshot.records[0].shared_page, inputs_sha256: 'bad'}},
     {shared_page: {...snapshot.records[0].shared_page, record: '../receipt.json'}}, {outgoing_tokens: ['fake']}, {source_kind: 'unknown'}]) {
     assert.throws(() => validateCandidateSnapshot({...snapshot, records: [{...snapshot.records[0], ...patch}]}))
   }
 })
+test('a schema 2 snapshot accepts a matching Python shared record', t => {
+  const snapshot = guidesSnapshot(t)
+  assert.doesNotThrow(() => validateCandidateSnapshot(schema2Snapshot(snapshot, 'python', [pythonRecord(snapshot.records[0])])))
+})
+for (const [manual, group, mixed] of [
+  ['python', 'guides', false], ['node', 'python', false], ['guides', 'python', false], ['guides', 'python', true],
+]) {
+  test(`${manual} rejects a ${group} record${mixed ? ' after a matching record' : ''}`, t => {
+    const snapshot = guidesSnapshot(t)
+    const [guides] = snapshot.records
+    const foreign = group === 'guides' ? guides : pythonRecord(guides)
+    const records = mixed ? [guides, foreign] : [foreign]
+    const candidate = manual === 'guides' ? {...snapshot, records} : schema2Snapshot(snapshot, manual, records)
+    assert.throws(() => validateCandidateSnapshot(candidate), /Shared snapshot group does not match manual/)
+  })
+}
 for (const graph of ['current', 'baseline']) {
   test(`requested closure refuses a cross-table shared alias from ${graph} links before returning fetch tokens`, t => {
     const {canonicalTokenSet} = require('./incrementalFetchPlanner')
