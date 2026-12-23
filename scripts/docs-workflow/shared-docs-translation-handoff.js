@@ -226,7 +226,7 @@ function runSharedDocsTranslationHandoff({
     env = process.env,
     runner = null,
     cwd = process.cwd(),
-    fetchTimeoutSeconds = 3600,
+    fetchTimeoutSeconds = 10800,
     pollIntervalSeconds = 60,
     resolveTimeoutSeconds = 300,
     sleep = null,
@@ -349,7 +349,7 @@ async function main() {
             repository,
             budget: readFlag('budget') ?? '300',
             guidesMaxFiles: readFlag('guides-max-files') ?? '150',
-            fetchTimeoutSeconds: Number(readFlag('fetch-timeout-seconds') ?? '3600'),
+            fetchTimeoutSeconds: Number(readFlag('fetch-timeout-seconds') ?? '10800'),
             pollIntervalSeconds: Number(readFlag('poll-interval-seconds') ?? '60'),
             resolveTimeoutSeconds: Number(readFlag('resolve-timeout-seconds') ?? '300'),
         })

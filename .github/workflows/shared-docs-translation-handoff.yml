@@ -49,7 +49,11 @@ env:
 jobs:
   handoff:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # The dispatched Fetch queues behind the master-to-dev sync on
+    # docs-production-dev (content syncs: 20-45 minutes) and a Guides Fetch
+    # can run up to ~2.5 hours; the watch below needs the full window plus
+    # headroom for checkout and the two bounded run resolutions.
+    timeout-minutes: 210
     permissions:
       contents: read
       actions: write
@@ -94,7 +98,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           AFFECTED_GROUPS: ${{ steps.groups.outputs.groups }}
-          FETCH_TIMEOUT_SECONDS: '3600'
+          FETCH_TIMEOUT_SECONDS: '10800'
           POLL_INTERVAL_SECONDS: '60'
         run: |
           set -euo pipefail

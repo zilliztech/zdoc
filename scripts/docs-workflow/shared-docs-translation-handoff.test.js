@@ -284,6 +284,18 @@ test('without an injected sleep the watch loop uses a real blocking sleep', () =
     assert.ok(viewCalls >= 2, 'the watch loop polled again')
 })
 
+test('the handoff watch window spans a Fetch queued behind the master-to-dev sync', () => {
+    // Observed production totals: a content master push holds
+    // docs-production-dev in the master-to-dev sync for 20-45 minutes and a
+    // Guides Fetch can run 28 minutes up to ~2.5 hours. The watch must cover
+    // queue wait plus run time (3h) with job headroom for checkout and the
+    // two bounded run resolutions (<=300s each).
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW_PATH, 'utf8'))
+    assert.equal(workflow.jobs.handoff['timeout-minutes'], 210)
+    const handoffStep = workflow.jobs.handoff.steps.find(step => step.id === 'handoff')
+    assert.equal(handoffStep.env.FETCH_TIMEOUT_SECONDS, '10800')
+})
+
 test('the handoff workflow stays single-flight, least-privilege, and never arms paid runs', () => {
     const workflow = yaml.load(fs.readFileSync(WORKFLOW_PATH, 'utf8'))
     assert.deepEqual(workflow.concurrency, {group: 'shared-docs-translation-handoff', 'cancel-in-progress': false})
