@@ -92,6 +92,10 @@ test('curated English overlay is a derivation input when present and drift fails
   const meta = path.join(root, 'meta-copy')
   try {
     fs.cpSync(META_DIR, meta, {recursive: true})
+    // The committed meta tree now carries the reviewed en.json (first English
+    // curation landing); this absence precondition is rebuilt on the copy so
+    // the "hashed when present" behavior stays observable.
+    fs.rmSync(path.join(meta, 'i18n', 'en.json'), {force: true})
     assert.equal(Object.hasOwn(fragmentHashes(meta), 'i18n/en.json'), false)
     const overlayPath = path.join(meta, 'i18n', 'en.json')
     const overlay = JSON.stringify({schemaVersion: '1.0', locale: 'en', summaries: {}, docstrings: {}, paramDescriptions: {}}, null, 2)
