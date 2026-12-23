@@ -131,6 +131,40 @@ test('applies the conservative default budget and item caps', async () => {
     assert.equal(calls[0].translation.limits.maxItems, 600)
 })
 
+test('ships a conservative per-item cost estimate so the budget cap binds without gateway usage metering', async () => {
+    const outDir = tempDir()
+    const calls = []
+    const stub = {
+        async runLaneOverlay({translation}) {
+            calls.push({translation})
+            return {lane: 'terraform', locale: 'ja-JP', mode: 'apply', status: 'complete', pendingCount: 0, pending: [], writtenPaths: ['p']}
+        },
+    }
+    const first = await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'apply',
+        outDir,
+        createClient: throwingClient(),
+        adapters: {terraform: stub},
+    })
+    assert.equal(typeof calls[0].translation.estimateCostUsd, 'function')
+    assert.equal(calls[0].translation.estimateCostUsd({batch: new Array(10)}).toFixed(6), '0.050000')
+    assert.equal(first.report.estimateUsdPerItem.toFixed(6), '0.005000')
+    await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'apply',
+        estimateUsdPerItem: 0.01,
+        outDir,
+        createClient: throwingClient(),
+        adapters: {terraform: stub},
+    })
+    assert.equal(calls[1].translation.estimateCostUsd({batch: new Array(4)}).toFixed(6), '0.040000')
+    const json = JSON.parse(fs.readFileSync(path.join(outDir, 'run-report.json'), 'utf8'))
+    assert.equal(json.estimateUsdPerItem.toFixed(6), '0.010000')
+})
+
 test('always retains json and markdown evidence, including for an incomplete run', async () => {
     const outDir = tempDir()
     const stub = {

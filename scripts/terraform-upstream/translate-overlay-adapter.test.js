@@ -269,11 +269,22 @@ test('the adapter refuses locales outside the terraform translation set', async 
 })
 
 test('the adapter defaults its meta root to the committed terraform meta tree', async () => {
-    const result = await runLaneOverlay({
+    // State-independent default-root pin: the committed zh overlay is complete
+    // (kept permanently true by test:terraform-publication-contract), so a
+    // zh report run resolves the committed tree with zero pending keys; the
+    // ja report run must resolve the same tree regardless of whether the ja
+    // overlay has landed yet.
+    const zh = await runLaneOverlay({
+        locale: 'zh-CN',
+        mode: 'report',
+        translation: translationWiring(null),
+    })
+    assert.equal(zh.status, 'reported')
+    assert.equal(zh.pendingCount, 0)
+    const ja = await runLaneOverlay({
         locale: 'ja-JP',
         mode: 'report',
         translation: translationWiring(null),
     })
-    assert.equal(result.status, 'reported')
-    assert.ok(result.pendingCount > 0, 'the committed terraform tree has no ja overlay yet, so keys are pending')
+    assert.equal(ja.status, 'reported')
 })

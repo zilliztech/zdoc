@@ -161,14 +161,18 @@ release.
   `terraform-translate-overlay.yml` with `mode=report`. The run summary and
   the `terraform-translate-overlay-<run_id>` artifact carry the exact pending
   keys (`run-report.json`/`run-report.md`).
-- **Paid run**: dispatch with `mode=apply` (caps: `budget_usd` default 5,
-  `max_items` default 600; the kill switch
+- **Paid run**: dispatch with `mode=apply` (caps: `max_items` default 600 is
+  the hard item ceiling; `budget_usd` default 5 binds as a conservative
+  per-item planning estimate at 0.005 USD/item — the shared gateway returns
+  no usage metrics, so the cap trips on the estimate, and a smaller explicit
+  cap still bounds spend; the kill switch
   `vars.TERRAFORM_TRANSLATE_OVERLAY_DISABLED=true` disables the workflow). A
   complete run delivers ONLY `meta/i18n/ja-JP.json` +
   `i18n/ja-JP.provenance.json` into a Draft PR (branch
-  `terraform-translate-overlay/<run_id>`); an incomplete run fails closed,
-  writes nothing into the lane tree, and retains its evidence. The workflow
-  never merges; a human merges the Draft PR.
+  `terraform-translate-overlay/<run_id>`); an incomplete run (budget-
+  exhausted, deadline, invalid translation) fails closed, writes nothing into
+  the lane tree, and retains its evidence. The workflow never merges; a human
+  merges the Draft PR.
 - **Activation stays separate**: after the overlay lands, apply the ja-JP
   enablement checklist above as its own reviewed PR (lane.yaml
   `translation.locales` + `translation.publication_locales` + the contract

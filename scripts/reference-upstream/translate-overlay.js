@@ -35,6 +35,13 @@ const {
 const RUNNER_MODES = Object.freeze(['report', 'apply'])
 const DEFAULT_BUDGET_USD = 5
 const DEFAULT_MAX_ITEMS = 600
+// The shared gateway client returns bare content (no usage metrics), so the
+// stage's cost accounting records $0 per call and a `totalBudgetUsd` cap
+// would never bind on its own. The runner therefore ships a conservative
+// per-item planning estimate (rate × batch size) so the budget cap trips on
+// the estimate — sized so the default 5 USD cap covers the full ~600-item
+// ja run with headroom while a smaller explicit cap still binds meaningfully.
+const DEFAULT_ESTIMATE_USD_PER_ITEM = 0.005
 
 // Static adapter registry: lane id -> adapter module path. Adding a lane means
 // an adapter module exporting `runLaneOverlay({locale, mode, metaRoot,
@@ -124,8 +131,9 @@ function renderReportMarkdown(report, pending) {
         `- mode: ${report.mode}`,
         `- status: ${report.status}`,
         `- pending: ${report.pendingCount}`,
-        `- budget_usd cap: ${report.budgetUsd}`,
+        `- budget_usd cap (per-item planning estimate): ${report.budgetUsd}`,
         `- max_items cap: ${report.maxItems}`,
+        `- estimate_usd_per_item: ${report.estimateUsdPerItem}`,
         `- generated_at: ${report.generatedAt}`,
         `- written_paths: ${report.writtenPaths.length > 0 ? report.writtenPaths.join(', ') : '(none)'}`,
     ]
@@ -157,6 +165,7 @@ async function runOverlayTranslation({
     mode = 'report',
     budgetUsd = DEFAULT_BUDGET_USD,
     maxItems = DEFAULT_MAX_ITEMS,
+    estimateUsdPerItem = DEFAULT_ESTIMATE_USD_PER_ITEM,
     metaRoot = null,
     outDir,
     env = process.env,
@@ -175,7 +184,13 @@ async function runOverlayTranslation({
         throw fail('OVERLAY_OUT_DIR_REQUIRED', 'pass an evidence --out-dir')
     }
     const adapter = resolveAdapter(lane, adapters)
-    const translation = {env, createClient, totalBudgetUsd: budgetUsd, limits: {maxItems}}
+    const translation = {
+        env,
+        createClient,
+        totalBudgetUsd: budgetUsd,
+        limits: {maxItems},
+        estimateCostUsd: ({batch}) => (Array.isArray(batch) ? batch.length : 0) * estimateUsdPerItem,
+    }
     const run = await adapter.runLaneOverlay({locale, mode, metaRoot, translation})
     const report = {
         schemaVersion: '1.0',
@@ -186,6 +201,7 @@ async function runOverlayTranslation({
         pendingCount: run.pendingCount,
         budgetUsd,
         maxItems,
+        estimateUsdPerItem,
         generatedAt: now.toISOString(),
         writtenPaths: run.writtenPaths ?? [],
     }
@@ -207,9 +223,11 @@ function usage() {
 
 Modes: report lists the exact pending keys without model calls or repo writes;
 apply runs the paid translation and writes the lane overlay, failing closed
-while any key is pending. Evidence (run-report.json / run-report.md) is always
-written to --out-dir. Exit codes: 0 reported/complete, 1 incomplete, 2 usage or
-guard failure.
+while any key is pending. The budget cap binds on a conservative per-item
+planning estimate (the shared gateway returns no usage metrics; default rate
+$0.005/item — the max-items cap is the hard item ceiling). Evidence
+(run-report.json / run-report.md) is always written to --out-dir. Exit codes:
+0 reported/complete, 1 incomplete, 2 usage or guard failure.
 `
 }
 
@@ -242,6 +260,7 @@ async function main(argv, {adapters = null, env = process.env, createClient = de
 
 module.exports = {
     DEFAULT_BUDGET_USD,
+    DEFAULT_ESTIMATE_USD_PER_ITEM,
     DEFAULT_MAX_ITEMS,
     RUNNER_MODES,
     main,

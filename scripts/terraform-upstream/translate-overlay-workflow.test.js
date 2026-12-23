@@ -21,6 +21,7 @@ test('the overlay workflow is dispatch-only with the report default and the paid
     assert.deepEqual(inputs.mode.options, ['report', 'apply'])
     assert.equal(inputs.budget_usd.type, 'string')
     assert.equal(inputs.budget_usd.default, '5')
+    assert.match(inputs.budget_usd.description, /per-item planning estimate/)
     assert.equal(inputs.max_items.type, 'string')
     assert.equal(inputs.max_items.default, '600')
 })
