@@ -726,7 +726,7 @@
         "pnpm test:replay:contract",
         "pnpm test:workflow-policy"
       ],
-      "reason": "Recovery changes must preserve retained identity, skip evidence, paid-work boundaries, and the schema-v3 handoff. The replay contract gate also pins the guard that keeps the translation mutable roots disjoint from the replay real-asset inputs (translation-batch-set.js), so moving a real-asset input into this lane's write surface selects the guard in the same change. The handoff revalidate classifier (target-movement rebaseline/fail) is pinned here."
+      "reason": "Recovery changes must preserve retained identity, skip evidence, paid-work boundaries, and the schema-v3 handoff. The replay contract gate also pins the guard that keeps the translation mutable roots disjoint from the replay real-asset inputs (translation-batch-set.js), so moving a real-asset input into this lane's write surface selects the guard in the same change. The handoff revalidate classifier (target-movement rebaseline/fail) is pinned here. The rebaseline guard classifies byoc/landings target subtrees (2026-12-23 fresh-review fix)."
     },
     {
       "id": "progress-cards-and-aggregation",
