@@ -819,6 +819,31 @@ test('workflow policy requires the tooling_checks job to run every tooling-consi
   }
 })
 
+test('workflow policy rejects skipped, partial or non-blocking Guides checks on pull requests', t => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'guides-pr-policy-'))
+  t.after(() => fs.rmSync(directory, {recursive: true, force: true}))
+  fs.cpSync(path.join(process.cwd(), '.github/workflows'), directory, {recursive: true})
+  const file = path.join(directory, 'site-validation.yml')
+  const text = fs.readFileSync(file, 'utf8')
+  for (const [scope, change] of [
+    ['job', {if: "github.event_name == 'push'"}],
+    ['job', {'continue-on-error': true}],
+    ['step', {if: "github.event_name == 'push'"}],
+    ['step', {'continue-on-error': true}],
+    ['step', {run: 'node --test scripts/docs-workflow/master-tooling-sync-guides.test.js'}],
+  ]) {
+    const source = yaml.load(text)
+    const job = source.jobs.tooling_checks
+    const check = job.steps.find(step => step.run?.includes('master-tooling-sync-guides.test.js'))
+    assert.ok(check)
+    Object.assign(scope === 'job' ? job : check, change)
+    fs.writeFileSync(file, yaml.dump(source))
+    assert.ok(validateWorkflowPolicies(directory).includes(
+      'site-validation.yml: tooling_checks must enforce the Guides sync and Fetch tests on pull requests',
+    ), JSON.stringify({scope, change}))
+  }
+})
+
 test('workflow policy requires Chinese Reference validation before the build and in focused coverage', () => {
   const sourceDirectory = path.join(process.cwd(), '.github/workflows')
   const validSource = fs.readFileSync(path.join(sourceDirectory, 'site-validation.yml'), 'utf8')

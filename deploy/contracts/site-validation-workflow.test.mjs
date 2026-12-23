@@ -285,6 +285,24 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
   }
 });
 
+test('pull requests run the post-sync Guides checks before merge', async () => {
+  const workflows = path.join(repositoryRoot, '.github/workflows');
+  const site = yaml.load(await readFile(path.join(workflows, 'site-validation.yml'), 'utf8')).jobs;
+  const sync = yaml.load(await readFile(path.join(workflows, 'sync-master-tooling-to-dev.yml'), 'utf8')).jobs.sync;
+  const pin = sync.steps.find(step => step.name === 'Pin post-sync Guides tooling and dev');
+  const command = pin.run.split('\n').map(line => line.trim()).find(line => line.startsWith('node --test '));
+  assert.ok(command?.includes('master-tooling-sync-guides.test.js'));
+  assert.ok(command.includes('fetch-guides-publish-mode.test.js'));
+  const step = site.tooling_checks.steps.find(step => step.run === command);
+  assert.ok(step, 'Run the same Guides tests in PR validation and after the tooling sync');
+  assert.equal(step.if, "github.event_name == 'pull_request'");
+  assert.equal(step['continue-on-error'], undefined);
+  assert.ok(site.site_validation.needs.includes('tooling_checks'));
+  assert.equal(site.site_validation.env.TOOLING_RESULT, '${{ needs.tooling_checks.result }}');
+  assert.ok(site.site_validation.steps.some(step => step.run?.split('\n')
+    .some(line => line.trim() === 'test "$TOOLING_RESULT" = success')));
+});
+
 test('site validation runs isolated named builds and a stable aggregate gate', async () => {
   const workflow = await readFile(path.join(repositoryRoot, '.github/workflows/site-validation.yml'), 'utf8');
   assert.match(workflow, /^  build_en:$/m);
