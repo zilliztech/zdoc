@@ -654,15 +654,21 @@ test('prefetchGuidesMedia blocks uploading a blank Feishu board preview, cancels
     }).jpeg().toBuffer()
     const uploads = []
     const pulledImages = []
+    // Keep the first image in flight until the blank-board diagnostic starts.
+    // Image decoding may otherwise take longer than the entire download queue.
+    let signalProbeStarted
+    const probeStarted = new Promise(resolve => { signalProbeStarted = resolve })
     const downloader = {
       async __downloadBoardPreview() { return blankJpeg },
       async __getBoardNodeCount() {
-        await new Promise(resolve => setTimeout(resolve, 40))
+        signalProbeStarted()
+        // Let the sibling finish and try to claim work before the probe rejects the board.
+        await new Promise(resolve => setImmediate(resolve))
         return 77
       },
       async __downloadImage(token) {
         pulledImages.push(token)
-        await new Promise(resolve => setTimeout(resolve, 15))
+        await probeStarted
         return Buffer.from(token)
       },
       async __uploadToS3(_buffer, key) { uploads.push(key) },
@@ -678,7 +684,7 @@ test('prefetchGuidesMedia blocks uploading a blank Feishu board preview, cancels
       },
     )
     assert.equal(uploads.includes('XIDpwFc1VhUCQFbOtszclkFZn1g.png'), false)
-    assert.ok(pulledImages.length < 6, `expected sibling worker to stop pulling images while probing blank board, pulled ${pulledImages.length}/6`)
+    assert.deepEqual(pulledImages, ['m1'])
     assert.equal(fs.existsSync(output), false)
 
     await assert.rejects(
