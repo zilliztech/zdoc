@@ -1,0 +1,4 @@
+pages:
+  - { page: what-is-zilliz-studio, channel: next }
+  - { page: quick-start-to-zilliz-studio, label: Quickstart, channel: next }
+  - { page: zilliz-studio-key-concepts, channel: next }

@@ -2,6 +2,7 @@ sections:
   - { group: Deployment, file: deployment.yaml, targets: [paas] }
   - { group: Get Started, file: get-started.yaml }
   - { group: Development, file: development.yaml }
+  - { group: Data Processing, file: data-processing.yaml, targets: [saas] }
   - { group: Management, file: management.yaml }
   - { group: Client Libraries, file: client-libraries.yaml }
   - { group: Tools, file: tools.yaml }
