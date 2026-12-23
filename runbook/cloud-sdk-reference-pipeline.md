@@ -398,6 +398,11 @@ fail-closed completeness check. Activation checklist (one reviewed PR):
 2. Flip `translation.overlay.scope` to `full` in the cloud-sdk lane config,
    and add the two ja-JP paths above to `deploy/contracts/master-tooling-sync.json`
    (`devOwnedPaths`/derived sets) in the same change.
+3. Also flip `translation.publication_locales` to `[zh-CN, ja-JP]` and add the
+   cloud-sdk ja group to `scripts/docs-workflow/sync-derived-paths.js` — the
+   sync publication does not regenerate ja outputs until both exist (see
+   README "Locale activation lockstep"; `check:sync-policy` fails the PR when
+   the declaration and the contract disagree).
 3. Verify `pnpm test:cloud-sdk-publication-contract`, `pnpm test:cloud-sdk-upstream`,
    and the en/zh/ja publish-group validations, then let the master→dev sync
    propagate. Until the flip, every build stays byte-identical.

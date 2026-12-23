@@ -104,6 +104,7 @@ function rehearseSyncCandidate({
   environment = process.env,
   run = defaultRun,
   log = () => {},
+  publicationLocales,
 }) {
   requireSha(devSha, 'devSha');
   requireSha(toolingSha, 'toolingSha');
@@ -114,7 +115,7 @@ function rehearseSyncCandidate({
   const composedContract = contract ?? loadContract({cwd});
   run({command: 'pnpm', args: ['install', '--frozen-lockfile']}, {cwd, env: environment});
 
-  const regenerated = regenerateSyncCandidate({cwd, devSha, toolingSha, contract: composedContract, environment, run, log});
+  const regenerated = regenerateSyncCandidate({cwd, devSha, toolingSha, contract: composedContract, environment, run, log, publicationLocales});
   verifySyncCandidate({cwd, devSha, toolingSha, candidateSha: regenerated.candidateSha, contract: composedContract});
   // Compile the regenerated Markdown while the verified candidate is checked
   // out: the sync's site validation would otherwise be the pipeline's first
