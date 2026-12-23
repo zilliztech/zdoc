@@ -107,7 +107,7 @@ function tokenGroups(text) {
     placeholders.push(`placeholder:${match[0]}`)
   }
   remainder = remainder.replace(/\{\{[^{}\n]*\}\}|\$\{[^{}\n]*\}|\{[A-Za-z0-9_.-]+\}|%(?:\d+\$)?[sdif]/gu, ' ')
-  for (const match of remainder.matchAll(/https?:\/\/[^\s)>\]"']+/gu)) {
+  for (const match of remainder.matchAll(/https?:\/\/[^\s)>\]"'，。；：！？、]+/gu)) {
     refs.push(`url:${match[0].replace(/[.,;:!?，。；：！？]+$/u, '')}`)
   }
   return {
