@@ -656,19 +656,19 @@ test('prefetchGuidesMedia blocks uploading a blank Feishu board preview, cancels
     const pulledImages = []
     // Keep the first image in flight until the blank-board diagnostic starts.
     // Image decoding may otherwise take longer than the entire download queue.
-    let startProbe
-    const probing = new Promise(resolve => { startProbe = resolve })
+    let signalProbeStarted
+    const probeStarted = new Promise(resolve => { signalProbeStarted = resolve })
     const downloader = {
       async __downloadBoardPreview() { return blankJpeg },
       async __getBoardNodeCount() {
-        startProbe()
+        signalProbeStarted()
         // Let the sibling finish and try to claim work before the probe rejects the board.
         await new Promise(resolve => setImmediate(resolve))
         return 77
       },
       async __downloadImage(token) {
         pulledImages.push(token)
-        await probing
+        await probeStarted
         return Buffer.from(token)
       },
       async __uploadToS3(_buffer, key) { uploads.push(key) },
