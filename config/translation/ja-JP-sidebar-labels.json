@@ -14,7 +14,7 @@
     "category:tutorials/architecture": "アーキテクチャ",
     "category:tutorials/architecture/best-practices": "ベストプラクティス",
     "category:tutorials/client-libraries": "SDK・API",
-    "category:tutorials/data-curation": "データキュレーション",
+    "category:tutorials/data-processing": "データ処理",
     "category:tutorials/deployment": "デプロイ",
     "category:tutorials/deployment/deploy-byoc-aws": "AWS で BYOC をデプロイ",
     "category:tutorials/deployment/deploy-byoc-gcp": "GCP で BYOC をデプロイ",
