@@ -44,6 +44,10 @@ it('reads both fixed Guides timelines over the stock transport and holds an unsu
   await expect(acquireBatchRunLease(evidence)).rejects.toThrow('BATCH_FETCH_UNAVAILABLE')
   const request = {method: 'GET', path, maximum: 1024, signal: AbortSignal.timeout(1000)} as const
   const transport = createRemoteTransport({repositoryFullName: 'zilliztech/zdoc', token})
+  for (const page of [2, 3, 4, 5]) {
+    const response = await transport({...request, path: syncPath + '&page=' + page})
+    expect(response.status).toBe(200)
+  }
   for (const rejected of [
     {...request, path: path.replace('fetch-docs.yml', 'fetch-guides-requested.yml')},
     {...request, path: path.replace('fetch-docs.yml', '83360731')},
@@ -54,6 +58,11 @@ it('reads both fixed Guides timelines over the stock transport and holds an unsu
     {...request, path: syncPath.replace('branch=master', 'branch=dev')},
     {...request, path: path.replace('?branch=', '?event=schedule&branch=')},
     {...request, path: path + '&page=1'},
+    {...request, path: path + '&page=2'},
+    {...request, path: syncPath + '&page=1'},
+    {...request, path: syncPath + '&page=6'},
+    {...request, path: syncPath + '&page=02'},
+    {...request, path: syncPath + '&page=2&event=push'},
     {...request, path: path.replace('master', '%6daster')},
     {...request, method: 'POST'} as const,
     {...request, body: Buffer.from('unexpected')},
@@ -64,6 +73,7 @@ it('reads both fixed Guides timelines over the stock transport and holds an unsu
     {origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token},
     {origin: 'https://api.github.com', method: 'GET', resource: syncPath, auth: 'Bearer ' + token},
     {origin: 'https://api.github.com', method: 'GET', resource: jobsPath, auth: 'Bearer ' + token},
+    ...[2, 3, 4, 5].map(page => ({origin: 'https://api.github.com', method: 'GET', resource: syncPath + '&page=' + page, auth: 'Bearer ' + token})),
   ])
 })
 
