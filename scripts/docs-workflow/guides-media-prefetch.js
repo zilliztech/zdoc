@@ -2,7 +2,7 @@
 'use strict'
 
 // Capture the workflow input before loading legacy modules that read .env.
-const gitToc = process.env.GUIDES_TOC_SOURCE === 'git'
+const gitTocFromEnv = process.env.GUIDES_TOC_SOURCE === 'git'
 const fs = require('node:fs')
 const path = require('node:path')
 const slugify = require('slugify')
@@ -342,7 +342,9 @@ async function prefetchGuidesMedia({
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 16) throw new Error('Media prefetch concurrency must be between 1 and 16')
   if (typeof upload !== 'boolean') throw new Error('Media prefetch upload must be a boolean')
   const references = collectMediaReferences(sourceDir, sourceFiles)
-  const canonicalReferences = collectMediaReferences(sourceDir, canonicalSourceFiles)
+  // Git records carry source_file: null. Inspect the actual virtual files,
+  // including the root stub and files outside the incremental selection.
+  const canonicalReferences = collectMediaReferences(sourceDir, gitOnly ? allSourceFiles(sourceDir) : canonicalSourceFiles)
   if (gitOnly && (references.length || canonicalReferences.length)) {
     throw new Error('Git TOC cannot use Feishu or Figma media in virtual sources')
   }
@@ -470,6 +472,7 @@ async function main() {
   const sourceDir = path.resolve(args.get('--source-dir'))
   const planPath = args.has('--plan') ? path.resolve(args.get('--plan')) : null
   const snapshotPath = path.resolve(args.get('--snapshot'))
+  const gitToc = gitTocFromEnv || readJson(snapshotPath).control_plane_source === 'git-toc'
   const docTokens = (args.get('--doc-token') || '').split(',').map(value => value.trim()).filter(Boolean)
   const { sourceFiles, requiredSourceFiles, canonicalSourceFiles } = resolvePrefetchScopes({
     sourceDir,

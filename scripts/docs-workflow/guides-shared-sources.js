@@ -361,9 +361,12 @@ async function generateSharedSources(options, dependencies = {}) {
   const context = fetch.restoreRouting(data)
   const effectiveActive = structuredClone(data.active), outcomes = [], referringTables = new Set(), imageNotices = new Map()
   const currentSources = readCurrentSources(sourceDir, candidate)
+  const isGitTocControlPlane = candidate?.control_plane_source === 'git-toc' || options.plan?.control_plane_source === 'git-toc'
   const oldReads = new Map()
   const fetchOld = token => {
-    if (options.guidesTocSource === 'git') throw new Error('Git TOC cannot fetch historical Feishu headings')
+    if (isGitTocControlPlane || options.guidesTocSource === 'git') {
+      throw new Error('Git TOC cannot fetch historical Feishu headings')
+    }
     if (!oldReads.has(token)) oldReads.set(token, Promise.resolve().then(() => dependencies.fetchOld(token)))
     return oldReads.get(token)
   }
@@ -550,7 +553,6 @@ async function generateSharedSources(options, dependencies = {}) {
   context.aliasesByToken = fetch.restoreRouting({...data, active: effectiveActive, effective_routing: true}).aliasesByToken
   const finalNavigation = createGuidesNavigationState(data.records, {routingContext: context})
   candidate.navigation_records = finalNavigation.navigationRecords; candidate.table_digests = finalNavigation.tableDigests
-  const isGitTocControlPlane = candidate?.control_plane_source === 'git-toc' || options.plan?.control_plane_source === 'git-toc'
   if (options.plan && !isGitTocControlPlane) options.plan.affected_tables = [...new Set([...(options.plan.affected_tables || []), ...bundle.referring_tables,
     ...retiredTables, ...selected.map(record => record.base_table_id)])].filter(Boolean).sort()
   const notices = [...imageNotices.values()]

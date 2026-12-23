@@ -491,7 +491,8 @@ test('Git TOC cannot request old Feishu headings on first activation', {timeout:
   await injectLegacySource(options)
   options.candidate.records.push({record_id: 'reader', source_file: 'reader.json', table_id: 'reader-table'})
   let reads = 0
-  const bundle = await generateSharedSources({...options, guidesTocSource: 'git'}, {
+  options.candidate.control_plane_source = 'git-toc'
+  const bundle = await generateSharedSources(options, {
     fetchOld: async () => { reads++; return {blocks: {items: [heading]}} },
   })
   assert.equal(reads, 0)

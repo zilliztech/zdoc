@@ -54,10 +54,14 @@ test('Git TOC media CLI never initializes a downloader and rejects unexpected ex
   const snapshot = path.join(root, 'snapshot.json')
   const output = path.join(root, 'manifest.json')
   const report = path.join(root, 'report.json')
-  fs.writeFileSync(snapshot, JSON.stringify({ records: [{ source_file: 'root.json' }] }))
-  const run = sourceMode => spawnSync(process.execPath, [path.resolve(__dirname, 'guides-media-prefetch.js'),
+  fs.writeFileSync(snapshot, JSON.stringify({ records: [{ source_file: null }] }))
+  const plan = path.join(root, 'plan.json')
+  fs.writeFileSync(plan, JSON.stringify({ mode: 'incremental', expanded_tokens: [] }))
+  const run = (sourceMode, incremental = false) => spawnSync(process.execPath, [path.resolve(__dirname, 'guides-media-prefetch.js'),
     '--source-dir', source, '--output', output, '--report', report, '--snapshot', snapshot,
-    '--mode', 'recovery', '--cache-state', 'missing', '--upload-mode', 'skip',
+    '--upload-mode', 'skip', ...(incremental
+      ? ['--mode', 'incremental', '--cache-state', 'valid', '--plan', plan, '--previous-manifest', output]
+      : ['--mode', 'recovery', '--cache-state', 'missing']),
   ], {
     cwd: root, encoding: 'utf8',
     // Importing the legacy downloader would reject this timeout before any network call.
@@ -70,17 +74,22 @@ test('Git TOC media CLI never initializes a downloader and rejects unexpected ex
   const empty = fs.readFileSync(output, 'utf8')
   assert.deepEqual(JSON.parse(empty).entries, [])
   assert.match(run('feishu').stderr, /GUIDES_MEDIA_FETCH_TIMEOUT_MS/)
+  fs.writeFileSync(snapshot, JSON.stringify({ control_plane_source: 'git-toc', records: [{ source_file: null }] }))
+  const diagnostic = run(undefined, true)
+  assert.equal(diagnostic.status, 0, diagnostic.stderr)
   for (const block of [
     { image: { token: 'must-not-leak' } },
     { board: { token: 'must-not-leak' } },
     { iframe: { component: { iframe_type: 8, url: 'https://www.figma.com/file/fileKey/name?node-id=2-3' } } },
   ]) {
     writeSource(source, 'root.json', [block])
-    const invalid = run('git')
-    assert.notEqual(invalid.status, 0)
-    assert.match(invalid.stderr, /Git TOC.*media/)
-    assert.doesNotMatch(invalid.stderr, /must-not-leak|GUIDES_MEDIA_FETCH_TIMEOUT_MS/)
-    assert.equal(fs.readFileSync(output, 'utf8'), empty)
+    for (const incremental of [true, false]) {
+      const invalid = run('git', incremental)
+      assert.notEqual(invalid.status, 0)
+      assert.match(invalid.stderr, /Git TOC.*media/)
+      assert.doesNotMatch(invalid.stderr, /must-not-leak|GUIDES_MEDIA_FETCH_TIMEOUT_MS/)
+      assert.equal(fs.readFileSync(output, 'utf8'), empty)
+    }
   }
 })
 
