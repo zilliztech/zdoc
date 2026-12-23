@@ -57,9 +57,9 @@ The English Cloud cache and both TOC fingerprints include the declaration catalo
 
 ### Compare a Feature on real Guides inputs
 
-Changes to the six Feature release CLI modules (the release command and its
-GitHub, pilot, plan, review and UAT adapters) still go through tooling sync and
-candidate validation. On their own they do not regenerate Guides. A mixed
+Changes to the Feature release CLI, its hotfix comparison and the GitHub,
+pilot, plan, audit, review and UAT adapters still go through tooling sync
+and candidate validation. On their own they do not regenerate Guides. A mixed
 batch keeps the content's own rebuild scope. New Feature modules default to
 compiler inputs. Changes to declarations still rebuild both sites in production.
 Run `pnpm test:replay:feature-guides` for the fast dependency and report checks.

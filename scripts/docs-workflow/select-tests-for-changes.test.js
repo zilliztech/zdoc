@@ -506,3 +506,21 @@ test('each manual Guides qualification or target Check YAML selects the dedicate
     assert.equal(selected.commands.includes('pnpm test:shared-docs'), true, input)
   }
 })
+
+test('English UAT tools and their release inputs select the claim and observation gates', () => {
+  for (const file of [
+    'scripts/docs-workflow/feature-uat/claim.js',
+    'scripts/docs-workflow/feature-uat/browse.js',
+    'scripts/docs-workflow/feature-uat/inputs.js',
+    'scripts/docs-workflow/feature-uat/observe.js',
+    'scripts/docs-workflow/replay-feature-uat.test.js',
+    'packages/docs-tooling/src/features/release.ts',
+    'packages/docs-tooling/src/features/adapters/uat.ts',
+    'packages/docs-tooling/src/features/adapters/github.ts',
+  ]) {
+    const selected = selectTests([file])
+    assert.ok(selected.commands.includes('pnpm test:replay:feature-uat'), file)
+    assert.ok(selected.commands.includes('pnpm test:replay:feature-guides') ||
+      selected.commands.includes('pnpm test:replay:all'), file)
+  }
+})

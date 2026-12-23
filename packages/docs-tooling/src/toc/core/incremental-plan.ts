@@ -138,6 +138,8 @@ function matchesPathRoot(filePath: string, root: string): boolean {
 // including the catalog reader, remain compiler inputs by default.
 export const FEATURE_RELEASE_TOOL_PATHS: readonly string[] = Object.freeze([
   'packages/docs-tooling/src/features/release.ts',
+  'packages/docs-tooling/src/features/hotfix.ts',
+  'packages/docs-tooling/src/features/adapters/audit.ts',
   'packages/docs-tooling/src/features/adapters/github.ts',
   'packages/docs-tooling/src/features/adapters/pilot.ts',
   'packages/docs-tooling/src/features/adapters/release.ts',

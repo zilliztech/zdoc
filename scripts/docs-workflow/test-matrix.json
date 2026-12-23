@@ -2437,6 +2437,30 @@
       "reason": "Localized zh-CN Guides Fetch routing, pinned-Git assembly, record_id-decoupled active/receipt handoff (with multi-output publish support across content/zh-CN/guides/ and content/zh-CN/byoc/), Promote unwrapping, and isolated local bare-remote replay preserve strict zh-CN Guides/BYOC write-boundary isolation and per-page fallback."
     },
     {
+      "id": "guides-feature-uat",
+      "paths": [
+        "scripts/docs-workflow/feature-uat/**",
+        "scripts/docs-workflow/replay-feature-uat.test.js",
+        "packages/docs-tooling/src/features/adapters/uat.ts",
+        "packages/docs-tooling/src/features/adapters/github.ts",
+        "packages/docs-tooling/src/features/release.ts"
+      ],
+      "focusedTests": [
+        "pnpm test:replay:feature-uat",
+        "pnpm exec vitest run packages/docs-tooling/src/features --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [
+        "pnpm test:replay:feature-guides"
+      ],
+      "gates": [
+        "pnpm test:replay:contract",
+        "pnpm test:workflow-matrix",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "English UAT reservation and browser observations must bind the final site SHA, preserve manual holds and never deploy."
+    },
+    {
       "id": "guides-feature-comparison",
       "paths": [
         "scripts/docs-workflow/replay-feature-guides*",
