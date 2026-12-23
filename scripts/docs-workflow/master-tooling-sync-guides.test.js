@@ -61,6 +61,7 @@ function fixture(t, sources = []) {
 function currentFixture(t, {omitContract = false} = {}) {
   const {git, cwd, env, bare} = fixture(t, [
     workflow, controller, 'scripts/docs-workflow/master-tooling-sync.js',
+    'scripts/docs-workflow/sync-derived-paths.js',
     'scripts/docs-workflow/master-tooling-sync-guides-state.js',
     'packages/docs-tooling/src/lark/sharedImageUploader.js',
     ...(omitContract ? [] : [contract]),
