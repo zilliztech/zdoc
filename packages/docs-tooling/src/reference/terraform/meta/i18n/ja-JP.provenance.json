@@ -2,11 +2,2972 @@
   "schemaVersion": "1.0",
   "locale": "ja-JP",
   "descriptionsKey": "identity",
-  "summaries": {},
+  "summaries": {
+    "/terraform": {
+      "sourceHash": "ef4d2315a56f73fb834d5fa5b6005bf7c783e711b0771a9a5a7e41e64cd118cc",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_alias": {
+      "sourceHash": "d427d36feff1291a5e38cd41ede86994e5a8eca983975069458aab45d36dbb67",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy": {
+      "sourceHash": "636552b83e9c0ca1363136a44074fd414a81af943b154ee57877d9e518d51479",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project": {
+      "sourceHash": "c8d7e7be5c861b3c5135ee565e31a751ed15832a8b16ec7cea4144741d53d817",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent": {
+      "sourceHash": "df4f58fbea821e482c78a81c84879b94db127c94d33559939178b8cac3f2e05a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings": {
+      "sourceHash": "a3b09e7e037eccaa1eaa90461ca3d9b94b8a89e6bcf64ada378876ba303b83ec",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project": {
+      "sourceHash": "199e4343a7825c9643bc5b53d2a19c0c75d3391449a88537a4b40a95ed6411dd",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster": {
+      "sourceHash": "2d894c5631e8d6c04259722a39475c7ee15615ed78832b597a8e65c649eb4776",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_load_balancer_security_groups": {
+      "sourceHash": "4df50918a432bb1c53804e4137cba84a930a63f41eb66dcb7d8b34453ccd8e61",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore": {
+      "sourceHash": "99600e9c9e174bf84c983ff73cd88ab56fdb39e28b68982e3c567d54a2ded3eb",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection": {
+      "sourceHash": "bea983ce3d971698eb81d465b7c138deb16ae49a2b0c5e56caa1c68c5a6f1ac2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key": {
+      "sourceHash": "723d4245385f2ce544d4723bacf7859cb7b7faeebb8f3caf98ca7b3321066fa1",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials": {
+      "sourceHash": "3e347fefe61bf075843e8324737568ec8687f0ab5203e3b07ee03db4cbb48d62",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_database": {
+      "sourceHash": "23a9e9509c61708b6ad3eea5aff1fdfbfe90686f08198665e06fe1fbe9c2a879",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster": {
+      "sourceHash": "e165c2670a16e0decb5a608a65003c5372db94071717046dd078c6e28257ee2e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index": {
+      "sourceHash": "f856e8625c628bb7ae5099596ba89e2e46be09de8ef50bf8e1e5801b1049eb99",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster": {
+      "sourceHash": "5d98c55c5e4c68df08b5c7d7db1b717f1385bd3f392bf01289ea86576462de68",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_partitions": {
+      "sourceHash": "5d68831a27e5437b7e022b6bbfb7bbe3c73702da8ed153d5f47483a31d9835fa",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint": {
+      "sourceHash": "3d6ee7ed4afd4e9ea6293be206d6bc980ba7bbfa68d2c5d8d0eef25d632d413b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint_whitelist": {
+      "sourceHash": "4d46636e14003b0349f9d4b879b5b61d616316c61478e44b2f7d300a61adf37b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_project": {
+      "sourceHash": "3d61d86410bb0503e8de572a5d65b23645cd03105bf27f9b13de58c071708a47",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account": {
+      "sourceHash": "16a13f9f3ad2081c8f084ecf5592ce7c5aa27b1d15397f1ea676f5f41d18c3a7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key": {
+      "sourceHash": "f3b0ac0ca2d27faa3fe9215b77adb8c2e18f0aabb9b2be40fb83933632f4a9f0",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user": {
+      "sourceHash": "e98245b19473763e97d2b0cdbc81782394fe72e9cd4ee9af8a951583664c6c67",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user_role": {
+      "sourceHash": "d77c804e11d936861ada3cdc44adb7192335b9756fef33f3f654a554bb15bef5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume": {
+      "sourceHash": "afde6893b7c3950744abbb82040010ba03173ec3ede41d22498027951879b1ae",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_aliases": {
+      "sourceHash": "83ee9ad1dc795eb4ba0c7f24a673277d36ca5d20a36c1743f633c6d171c200a8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings": {
+      "sourceHash": "a3b09e7e037eccaa1eaa90461ca3d9b94b8a89e6bcf64ada378876ba303b83ec",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service": {
+      "sourceHash": "7f8819f5ef2fbde83f2a921bf4aa7324f2c05e3ad19dd13c24b68b8b2093a700",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cloud_providers": {
+      "sourceHash": "51c2a49426fb9c60e871c9fb8e7098d0725a607048a337c3f59142f05ea04732",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster": {
+      "sourceHash": "dac7e78d02d8ca9e5e713f28c9577f5d03b0909fb1f9c8994285566bd3379543",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions": {
+      "sourceHash": "f6d29ba0e08b5829da3d61dd1804bd67025c873be84c97f20118583b385c7d24",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters": {
+      "sourceHash": "dac7e78d02d8ca9e5e713f28c9577f5d03b0909fb1f9c8994285566bd3379543",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_collections": {
+      "sourceHash": "c5b1e0c3b9337d29babebb0f590f7371b0d00dd4587f18a68ffcfefb77c89b70",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key": {
+      "sourceHash": "815864f37a0ecbc021df9f87b7afcf734bb797aee606723f78caad19c27e6dba",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation": {
+      "sourceHash": "90b842d34fe9c06bfddd1a0ba35a411b5f67fc46786032b4563549833a1b68ab",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys": {
+      "sourceHash": "38ccc119f712666a0386b2e8f0df900e18ff3b01c007dad35352f4a9e2c3cffc",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_databases": {
+      "sourceHash": "f8acecab26f24ee35767a5b3fd3655d3612d547fce1ab0ce90c9237f77c959ca",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_external_id": {
+      "sourceHash": "d475f72c4ee47702c6cff492d39f128677aa426a52e08a1b50753cad82a28ed2",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_gcp_service_account": {
+      "sourceHash": "b994ba5cfad1e272f935aac52be15905273ac8f79cc5e49206f387039f0a78cb",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_indexes": {
+      "sourceHash": "c1389e8e1a96918e9ef9e3d75702b3cede70d8dba32a00eb424a108571fb805c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_partitions": {
+      "sourceHash": "f986d563ee0ad7a0d0f046cceb5f15add35fc015eaca6ee80484a6f66d8bde5f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoint_services": {
+      "sourceHash": "c5fe6c0fcde240c0cd111efd0bbcbdcb375dc5dbc08d8bfae97950153aea8ae1",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoints": {
+      "sourceHash": "c5ea9c8efc9b159f7ee86db327f3fcb4d2aceb8cb8f2e5bb563a5bbb7e6a88f6",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project": {
+      "sourceHash": "49616fcbb10fbd55a11a9e6a43d6b17bda232268bec5c43fbabacee238fe456d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions": {
+      "sourceHash": "4590fa9bfe1e6d3ea8c33f043be8e2abfe4a260ed1c0e2edb1349c436fc6a96e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_roles": {
+      "sourceHash": "0f102e54457a09b16d7ad7ec4b3f28afd5f2ed431a64b12f23a6cf0b9c060dc7",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account": {
+      "sourceHash": "770f6fe9043c863f3fb8de7b3bdcdb8be3bf6b0c5a6f0686e77cf776da16e9a3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key": {
+      "sourceHash": "e55c2784a49fbb764f88af7907bcbee55c6ab89f69302e6c782b91ebb8f357e4",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys": {
+      "sourceHash": "be4003b036cb09e3fb8d30f6c03615d761b5a4ed5c7cc9c216404a6e857395f0",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts": {
+      "sourceHash": "3f588c6406fd058056eccede5e01af2f28c0fd8e49a5ef379ca0612274145666",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_users": {
+      "sourceHash": "87ce8cdf78098608d6501d5fa342ef8008470b7e9fdd59c384c9daa58afac462",
+      "provenance": "translated"
+    }
+  },
   "descriptions": {
+    "/terraform#api_key": {
+      "sourceHash": "0258e7f96190716d12a13c813173c355bfb9e426489220790eeaba65a07be3bc",
+      "provenance": "translated"
+    },
+    "/terraform#burst": {
+      "sourceHash": "8ae78e6824e3c1cd704a252c36dd1a5de8132ca4fa1971ea95c0a1462174fb4b",
+      "provenance": "translated"
+    },
+    "/terraform#host_address": {
+      "sourceHash": "566d9c3ef40eb21f89826f217871e58364ce7a6c86bc734b3991dc4ce9b2d46a",
+      "provenance": "translated"
+    },
+    "/terraform#qps": {
+      "sourceHash": "6baad628d30bb0c12af3eea58c6f53a690f72ff6382496cb3308b28539aa8f05",
+      "provenance": "translated"
+    },
+    "/terraform#region_id": {
+      "sourceHash": "ad0c74a9e2447b6286ad097df667ea805304a1b9016a41cdbf2835c9d713c5cc",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_alias#alias_name": {
+      "sourceHash": "4baf10fe21e012002684f39d8d270a85102e00d63c7c5201893def65009a97a2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_alias#collection_name": {
+      "sourceHash": "c8fd30e2f3055f27c48ebf63478066ad1bf832f2c352bff46996e5f738887e0e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_alias#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_alias#db_name": {
+      "sourceHash": "6dcfdcf1535062daa6b1d90a9cc763fb9140fe9d0b3f905ecc3eca51cca4a5a2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_alias#id": {
+      "sourceHash": "9d8b01190e6863542945968eb98367b7e95b9e5e0f6f1949299c686ceaf0c512",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#cluster_id": {
+      "sourceHash": "edd41a75a8a4d6c746508608e96ed84871fdb59757610c492a09b443fc9060e1",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#cross_region_copies": {
+      "sourceHash": "006211c6672fc34a4d23b152eca3542a11b3bacb486a67485a36c3c54ebe61ef",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#cross_region_copies.region_id": {
+      "sourceHash": "d56e702c0ba68723d71d25bd2c485dd75337c5222a526e8b8e7c14961859fb00",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#cross_region_copies.retention_days": {
+      "sourceHash": "47d321def7df967da4e428126e8a01d696b105e9c7ab58dcdfa06cb0cde1224b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#enabled": {
+      "sourceHash": "d52686187b1e4f5be05d0690164762e7e2d647921000b9c25e38824974ed7f8f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#frequency": {
+      "sourceHash": "804c7b2d9abd0918fa83339dd3657b093d736de0eb4b25852070616200af1029",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#id": {
+      "sourceHash": "462c0ea081cb61b69fa11147473683e11f4f3a26aced33d06b072603bbab82f9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#region_id": {
+      "sourceHash": "63a28ffd8b082a56f3a8dbcedc0aa8be937505f4d63613371b4c88bda0e99f03",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#retention_days": {
+      "sourceHash": "b4b48b14c9eef8a0ed195fa26d12e9b460e737607ff3ebd7810473391e00dcc5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_backup_policy#start_time": {
+      "sourceHash": "358d767cc4f646ad693325b60ccf68d8ad8f8b0e09ff06e1c33d48c583345406",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali": {
+      "sourceHash": "e54511effc01fff5032e37c9abc219936a730836f50e616b7a61349d6ef74b33",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.account_id": {
+      "sourceHash": "a08e0f0c9a5e342dfcf0fe2625f7151916dda5a302ebd510938b1b45e6f9cc36",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.ack_cluster_id": {
+      "sourceHash": "c2f2170bf7cab009aedf78e1954a08089bac3c94ef24160482fe47892e5c711d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.bucket_id": {
+      "sourceHash": "2936990cf68485deda56d50ff31b18a79eac55affae46a8eec6f90728dcc3716",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.endpoint_id": {
+      "sourceHash": "a55402dcde29c3f771ad7f18224d286882d2e787ccb823053c597a67f92abf03",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.maintenance_role_arn": {
+      "sourceHash": "d9ffbf2849d6bf24803a8554a40a3c090e6a7b13a57d671fbc7fd075786690a7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.node_role_arn": {
+      "sourceHash": "e9f615e0057d29d59dc96ba4f41b1c3f83b0360de5864ec1bed0806282c2d96c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.oidc_provider_arn": {
+      "sourceHash": "0f9574eb195a80148cc9413f400151d0191bd141b06bd2b00a22f9adadc2d10b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.region": {
+      "sourceHash": "c697d2981bf416569a16cfbcdec1542b5398f3cc77d2b905819aa99c46ecf6f6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.security_group_ids": {
+      "sourceHash": "9348fe6ca480094a7f5d6689f8a32d1b17f762d01286655a604f9836c5bd6578",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.storage_role_arn": {
+      "sourceHash": "6cd276da423cc65792e830ad0b1b7ca861b3a0f1676ce3a3fc86fa12bfff4d4e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.vpc_id": {
+      "sourceHash": "cb664b5f878a7d38e90ce76dde56fa3f43224f8e2e11d8c5a9a5a79aeaee6ab6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.vswitch_ids": {
+      "sourceHash": "09cde5be9315fc5ad4cfe873b4628aa8e2855456fefcd984d5f3c6f90506b36a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ali.zones": {
+      "sourceHash": "8c279b58e430cfbe2c032ed02222c60e243a210109aca37212503abf05bfb192",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws": {
+      "sourceHash": "42a698fce94aa60c886612cb9b6d6f1702870f1fd1203be0a5d3c903ac625d76",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.cse": {
+      "sourceHash": "42c2c91e5b614ab3dd81c29823fb7b465294ccc6bf696574db7168ef47af1bda",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.cse.aws_cse_role_arn": {
+      "sourceHash": "55998063a1e41367886caa43f758477f4cff7def2a85cc1d2da22212776aa28b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.cse.default_aws_cse_key_arn": {
+      "sourceHash": "9f7d7e947079c3083155b1b7bbb44f72f89c81b1c2568bdd6da87b241c5cbb79",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.cse.external_id": {
+      "sourceHash": "63681593a474eb5c860d26c01a2ffd2f3dd924b753e49c050413ac098562e659",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.network": {
+      "sourceHash": "7b6993489ae8a3f26755fab6a855784a72f06a9fed0dd17a0db68887e4486937",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.network.security_group_ids": {
+      "sourceHash": "1f33f4d68a0ea70bed968264d702316ef1054b2b218426da18c3c437df4d3afb",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.network.subnet_ids": {
+      "sourceHash": "9af4a81573c3fa8b1beb55735697b3759a21eaaafc5ca7ac52e9d4fd531d146e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.network.vpc_endpoint_id": {
+      "sourceHash": "2890e32260c3af9e2dfa863e5ba4d6eb6490b7b6ee95d41c96047ee605c1f91a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.network.vpc_id": {
+      "sourceHash": "dd9d7bb42f372ffd029577e18953bfcd8948ea452ffb5d17b3a0472bbe6f56b8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.region": {
+      "sourceHash": "295e09c8d1998aed6691091e86687dae8f64d731b4b60dbcb38480be775af3d3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.role_arn": {
+      "sourceHash": "2da9c649d9efd28921cf34370f6b2c0e2470180feda37716f08ccd39bd166755",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.role_arn.cross_account": {
+      "sourceHash": "196cfad1b5d1c1154540f2342157ea3616354f0dc8582c4de22f31b6394a713d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.role_arn.eks": {
+      "sourceHash": "98861903d2ad56c841b38223a895a5aa0c2cf8aae3e71c7ffc13dd2a373613c0",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.role_arn.storage": {
+      "sourceHash": "16aeddcbd8967b3882e47f2f03813c2d62a2ab6110a3f5b8d3d5d23184330d3e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.storage": {
+      "sourceHash": "cd631ba719797f3f59bb06945a1c0e997a858d58dc4013a35d276c0ccfdce61c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#aws.storage.bucket_id": {
+      "sourceHash": "982095459700f4510d9314fd7149b7e059ae5de7d1198da2f05f4d80fef4a460",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure": {
+      "sourceHash": "177c76955411b80b0cf242a5cf4a198f1f907cfd4b3ecbb962d89a447e51feb6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse": {
+      "sourceHash": "2ea4b9c783b505366f8a5779be5a4b7c14fa81d0ab788475df89cc6137b4041f",
+      "provenance": "translated"
+    },
     "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.default_key_identifier": {
       "sourceHash": "c65e6761000d7b58e5b34c3d3b08ca056579a2938bf18169aebbb03188d29475",
       "provenance": "reviewed"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.identity": {
+      "sourceHash": "23545ee6bd5376c084524936867fc71e908cac780234f7ff7d7fc43e4d47f1a6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.identity.client_id": {
+      "sourceHash": "0d523c7cfa23745b9753d9d9a36ca3bf87e3b4092b42c81316d189198f99814b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.identity.principal_id": {
+      "sourceHash": "eb187536dc4449a2bd46e2caf1de9a76ecac525528ec37c51d227a24fc7ae78f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.identity.resource_id": {
+      "sourceHash": "120173edca473f65531d83477815bc941e2b6871647b4a47a79a88c6f67452a6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.cse.tenant_id": {
+      "sourceHash": "bb5077975f2e15cfdeab3ee4b2cadd875732c687929fedc9251e0d6eb73854fe",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity": {
+      "sourceHash": "c4951eaec0599e3a46cba37c9dee3ccbc68538380cd39e5e6f876f4edbfe81cf",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.kubelet": {
+      "sourceHash": "fb650559e4ce774a66286d985e743fc6211a03336236307a1b5bde6e45d71fcb",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.kubelet.client_id": {
+      "sourceHash": "8726db013948f0703807f17d23ca6c9903dc27f5d70c5a453604bb465c50864a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.kubelet.principal_id": {
+      "sourceHash": "3617350a03b2c67e40753a5793202d4ebc55f32db6d06659f3e457d358a78e0c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.kubelet.resource_id": {
+      "sourceHash": "db5f2f038452c6d800756e75c9ed0978ad804e8e58aa4a85ee7cdcfac61f5f95",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.maintenance": {
+      "sourceHash": "f4f87d302227dc1202ff7f466368e33636ec2aeb24af854e76c3328ff91507b0",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.maintenance.client_id": {
+      "sourceHash": "8726db013948f0703807f17d23ca6c9903dc27f5d70c5a453604bb465c50864a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.maintenance.principal_id": {
+      "sourceHash": "3617350a03b2c67e40753a5793202d4ebc55f32db6d06659f3e457d358a78e0c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.maintenance.resource_id": {
+      "sourceHash": "db5f2f038452c6d800756e75c9ed0978ad804e8e58aa4a85ee7cdcfac61f5f95",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.storages": {
+      "sourceHash": "2d8dacff868d9644ac07ebd6b2ac14acf04d798c372cd0b4d51465bdaf0d4331",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.storages.client_id": {
+      "sourceHash": "c7769ba6f3cdce099f54c6556ae2fb4aef397e09001c459a0b95b0019ad8708f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.storages.principal_id": {
+      "sourceHash": "73769a7862f350d7b13a71b956d0f60747de136edec3fcfbc4bfc36dcab816da",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.identity.storages.resource_id": {
+      "sourceHash": "f289c9a92632795a02ff53df9d713e56152988c01ad00e2fc263a7edc87ebcbb",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.network": {
+      "sourceHash": "7b6993489ae8a3f26755fab6a855784a72f06a9fed0dd17a0db68887e4486937",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.network.nsg_ids": {
+      "sourceHash": "4ff4b1f9d7ba4abc6c3a93ffceeb655b69fae13e7d1181b1466769cb324f1409",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.network.private_endpoint_id": {
+      "sourceHash": "fa2882489411f7fa05061f709fcf69b41f1060ce3fabc803001a5a3bbd5894c7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.network.subnet_ids": {
+      "sourceHash": "9af4a81573c3fa8b1beb55735697b3759a21eaaafc5ca7ac52e9d4fd531d146e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.network.vnet_id": {
+      "sourceHash": "aa930805345bfc40551286d99ccacd2194e1f3279da3029e04e523d8ac127a02",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.region": {
+      "sourceHash": "608549c37bebfec264d87070771068c30157cbe1e006aa91ac83a4a0531831d0",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.storage": {
+      "sourceHash": "cd631ba719797f3f59bb06945a1c0e997a858d58dc4013a35d276c0ccfdce61c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.storage.container_name": {
+      "sourceHash": "2848c69a9e7a107e636dd3d527a13de9894c898e939e453c11a4f5a37eaa659f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#azure.storage.storage_account_name": {
+      "sourceHash": "c40bf90e7ae64e3fe6a21c6c0d7476d88c2c00a0aee85914c1f3c7d28be2569b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#data_plane_id": {
+      "sourceHash": "be3071c279f7f7d8bd69ed48609518a621841b4c64fa7175cffc49d6f7c1af00",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#ext_config": {
+      "sourceHash": "3fb16dbd6a9b05df16ab752ca0de6c9a12244851f7766cdd72a0f71243bd852c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp": {
+      "sourceHash": "08158d4074baf20f301449411f1c6c7955bbae0c42f500219c4e058479e28a7a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.cse": {
+      "sourceHash": "59148e1cd8dd54968083eaeaee9c170033e41f367baaf55049cbc1735646e6f2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.cse.default_key_name": {
+      "sourceHash": "9c4100d93408dd89feee3e9bd7a5c5a4143d97af6c501bf4f30b00ea74f4a7b9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.cse.service_account_email": {
+      "sourceHash": "20e12b154eaf65211926951a94335c569584aee8bead1580918a75cc35779ad3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.gke": {
+      "sourceHash": "fa9e03adfcfe1cffd16483b3cbe1f9041c9738138d1e621b8ac8b97eb83ec439",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.gke.cluster_name": {
+      "sourceHash": "5f7571d8dbb5cbd6903dbcd1aeb749cf7191354c19409800cbfc9c0bcd8d051c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.gke.zones": {
+      "sourceHash": "6161e9380e0a341ae3158880bdbbc6cb7bed57d14da822ba751fa57b368270d4",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.identity": {
+      "sourceHash": "58f4f8387dd051213f76a4f314f6c8e34fd03e1d53bf92c06bd7f62130ac52f9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.identity.gke_node_sa": {
+      "sourceHash": "4372fa9b2f2e6f129d159eae901a387320ecfaddf75385bb66b856f77978f1ff",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.identity.management_sa": {
+      "sourceHash": "1995b753e3c79ee240de66d382eb2b69411e4031e51b930d0d10aad4a42bc073",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.identity.storage_sa": {
+      "sourceHash": "d89067af94efb6b26ce60709585ad4d0d30aba026bc08a9e8366182fdd90126a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network": {
+      "sourceHash": "ed5ca5b36ac035e25d821e5523e745c040b023bf387887e05af27650c9da4688",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network.lb_subnet_name": {
+      "sourceHash": "a50005f6df2766593c48626a92fff2a22f736912a95cc7e7b95b662d76314800",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network.pod_subnet_name": {
+      "sourceHash": "ee747b7687315f2a881ca1cca06e083634234810e020f8e31d9ddf377de46d37",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network.primary_subnet_name": {
+      "sourceHash": "d4b97e1f062faac2156d3edba37a10feabf7bc5c24fd80b5d6c1450eea315c5e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network.psc_endpoint_ip": {
+      "sourceHash": "51ade876184eaf8108f07e017088768ff989949c22980aa9f743469004a093a6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network.service_subnet_name": {
+      "sourceHash": "019f6efc14935d65f0152b687bea9bcdce893a13d3b53d0e02d541c6b97e042e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.network.vpc_name": {
+      "sourceHash": "b1e9b735fc4703c01dc3206b49f44ba1bb6e811e7c7dec0a3f87e2bfb14c0cc5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.project_id": {
+      "sourceHash": "8f000e11fb8f956b56e683c744a2e95ef3d2569b5eb0e8c1159d41e6093505a6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.region": {
+      "sourceHash": "14611f83737a92b3b8b686069af56791d7c9187f27a8cccade9f9a0e0d37aa4b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.storage": {
+      "sourceHash": "2baab58d721e0fc16cabe2ec6c1d31874ac34a739c8dbd4645105b2848b88c48",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#gcp.storage.bucket_id": {
+      "sourceHash": "9250ead254470404fe6bb0f7d7151c09141f446aad319480d3273835c02272cf",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#id": {
+      "sourceHash": "27668b0cb67242c82e182bfbef4820e0be1bc2ccc2f828e3a560a4351a43f7ef",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#project_id": {
+      "sourceHash": "d2afde38a3582e6894c45d96f6ba728be8c668dc711460f07457457eabccf5ad",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#status": {
+      "sourceHash": "4fe3531135411a15a2ed80e2370d0c9990e6a791a01a8e3d46319dd3e284980b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#timeouts.create": {
+      "sourceHash": "a399734c344fe91a8e4a672a5b24ae4d888c7240299c0d247229c2cc205b0b06",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#timeouts.delete": {
+      "sourceHash": "e5e6c2fd17de814e087ed33719df20bcdc39f273062b72e6eb34245c97c92484",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project#timeouts.update": {
+      "sourceHash": "a399734c344fe91a8e4a672a5b24ae4d888c7240299c0d247229c2cc205b0b06",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent#data_plane_id": {
+      "sourceHash": "be3071c279f7f7d8bd69ed48609518a621841b4c64fa7175cffc49d6f7c1af00",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent#id": {
+      "sourceHash": "c189db2e921f980296475e21a26c4b2b9012904bbda31dfe22cb56c3c702918c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent#project_id": {
+      "sourceHash": "d2afde38a3582e6894c45d96f6ba728be8c668dc711460f07457457eabccf5ad",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent#status": {
+      "sourceHash": "650ba7cb11f49385563d1b32064d658585336c1b1ca401cdbfee16fc878afa9a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent#wait_until_ready": {
+      "sourceHash": "3e9ce1d3efe712f76256980946fde983f96de5491bfd34e3574d21a742ccc979",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_agent#timeouts.create": {
+      "sourceHash": "a399734c344fe91a8e4a672a5b24ae4d888c7240299c0d247229c2cc205b0b06",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#agent_bootstrap_required": {
+      "sourceHash": "f7163431cfdf315c4009806b1590dcb9ca31128c83c8ffba020abf023ea0c8b9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#cloud_provider": {
+      "sourceHash": "a09b04bc255dd2e762af772d77a4e307e03cb004bd4a87ea52131475d00df89d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#data_plane_id": {
+      "sourceHash": "be3071c279f7f7d8bd69ed48609518a621841b4c64fa7175cffc49d6f7c1af00",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#id": {
+      "sourceHash": "c1f601ae60d0cc9c684aaf1cf39ecb142af3ccd89a625d91abfcc41324ababf8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances": {
+      "sourceHash": "82ce705e8983e295aa955e21990c69cb599b9b230931c875ab77ed291cd7ddc6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.arch": {
+      "sourceHash": "5bb495a1c3ffb254e58bcdea6cfeda2824bb5581ebff53c44e551e187a385c15",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.auto_scaling": {
+      "sourceHash": "eb808fd641253f2f0c45ab5e48d9c405fd0a2b84a9b69d6052066e0c7934401e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.core": {
+      "sourceHash": "6d3241829ac543e55b5d08143ea310a8065d954bfffbb33eadde8511cdc56ef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.core.count": {
+      "sourceHash": "25c4b85bcd20b1d7ba73e2e4d0ca83840cdc562fae7a34cceb746b8ae13d013a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.core.vm": {
+      "sourceHash": "2fb24d277c28ab21b84d6c94ad1ec1c56ac12cd31414b828ac569c53f9873c4f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.fundamental": {
+      "sourceHash": "332642549642a832fd87ef4294cd5f4bb8fa8d3bb32b3816f6eb112f1d0bc4d5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.fundamental.max_count": {
+      "sourceHash": "dbeebe5e610d67ac1c9952dee93551139a1ee91137d3b049d5a3ee5c019c14ee",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.fundamental.min_count": {
+      "sourceHash": "754158a7da8c95d6ccd91afb702725e28e2d27d013c6794266a11002f9606d1d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.fundamental.vm": {
+      "sourceHash": "8c621b3f1a84ba22a157e5dffa1caf6e0002cf2ab87fe3589f0dbc9559298785",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.index": {
+      "sourceHash": "2f90c4241e0c10354a2b63032255c9e5b38d8bbf953a9c4d573bdae81e4ae6f3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.index.max_count": {
+      "sourceHash": "b792f456e1c080d4eec39e3dc0499e09686876efd8865c6703580e72aa5c982a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.index.min_count": {
+      "sourceHash": "29d1c3c4f62b1395704205a4d9e20faec7b0a0d8a76b8ff01612b81e0d81a278",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.index.vm": {
+      "sourceHash": "c26bc9571fa696ceda93f68c97131c700413c67fba970b92319a5ea9949ed09e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.search": {
+      "sourceHash": "7cd97713ee79e7fe17241047382e41d219a6d9f677770d56dbdca8091f47e16b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.search.max_count": {
+      "sourceHash": "aa4f9ad2a820b0e6be763fd1ef448eb4add185f5a600a65f42c289716f0ef3fe",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.search.min_count": {
+      "sourceHash": "ee418f5403cd6654eb5e5e4c30d38a32888daaf538a034ed799b9d87109034be",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#instances.search.vm": {
+      "sourceHash": "986e3393c2c26579826443e4c38b05921a27b0e885abc10e2d2efe4e79ae368e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core": {
+      "sourceHash": "2df584b08cb80c468488e03618935f908e48df8abbfd57d541cf650722908a73",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.core.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental": {
+      "sourceHash": "2df584b08cb80c468488e03618935f908e48df8abbfd57d541cf650722908a73",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index": {
+      "sourceHash": "2df584b08cb80c468488e03618935f908e48df8abbfd57d541cf650722908a73",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.index.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search": {
+      "sourceHash": "2df584b08cb80c468488e03618935f908e48df8abbfd57d541cf650722908a73",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#node_quotas.search.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#op_config": {
+      "sourceHash": "df7aeefcde2581217bf773b7edbd1b04015fef170e658743fbcff07179463e72",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#op_config.agent_image_url": {
+      "sourceHash": "a42de3d8609b039115cf78073cfdf93e4f49e4aae53d14d561456a4e3a0cf820",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#op_config.token": {
+      "sourceHash": "133a480abff17912a6c9bcfd3bd35205fc170f5dd9d9d6d2f3d522216f761617",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#op_config.tunnel_client_image_url": {
+      "sourceHash": "d9c15cca75368d9b298da7143eb22b36a9b3b04a4a330b6dd39d76376b422caa",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#private_link_enabled": {
+      "sourceHash": "10454714f869dd7e65685b019426c02d10d2665fa70226819b85cfde98e45fd8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#project_id": {
+      "sourceHash": "d2afde38a3582e6894c45d96f6ba728be8c668dc711460f07457457eabccf5ad",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#project_name": {
+      "sourceHash": "3299c730052800409d5d6d457542c1456ae6f854e7d51e526fdda0ad30d6a9f5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#region": {
+      "sourceHash": "295e09c8d1998aed6691091e86687dae8f64d731b4b60dbcb38480be775af3d3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota": {
+      "sourceHash": "ba20d1c95b5fea25ac704ded77d09d20f5c5da364cf7d07c96d8dbb024785874",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_i_project_settings#tiered_node_quota.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws": {
+      "sourceHash": "42a698fce94aa60c886612cb9b6d6f1702870f1fd1203be0a5d3c903ac625d76",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.network": {
+      "sourceHash": "7b6993489ae8a3f26755fab6a855784a72f06a9fed0dd17a0db68887e4486937",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.network.security_group_ids": {
+      "sourceHash": "1f33f4d68a0ea70bed968264d702316ef1054b2b218426da18c3c437df4d3afb",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.network.subnet_ids": {
+      "sourceHash": "9af4a81573c3fa8b1beb55735697b3759a21eaaafc5ca7ac52e9d4fd531d146e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.network.vpc_endpoint_id": {
+      "sourceHash": "2890e32260c3af9e2dfa863e5ba4d6eb6490b7b6ee95d41c96047ee605c1f91a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.network.vpc_id": {
+      "sourceHash": "dd9d7bb42f372ffd029577e18953bfcd8948ea452ffb5d17b3a0472bbe6f56b8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.region": {
+      "sourceHash": "295e09c8d1998aed6691091e86687dae8f64d731b4b60dbcb38480be775af3d3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.role_arn": {
+      "sourceHash": "2da9c649d9efd28921cf34370f6b2c0e2470180feda37716f08ccd39bd166755",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.role_arn.cross_account": {
+      "sourceHash": "196cfad1b5d1c1154540f2342157ea3616354f0dc8582c4de22f31b6394a713d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.role_arn.eks": {
+      "sourceHash": "98861903d2ad56c841b38223a895a5aa0c2cf8aae3e71c7ffc13dd2a373613c0",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.role_arn.storage": {
+      "sourceHash": "16aeddcbd8967b3882e47f2f03813c2d62a2ab6110a3f5b8d3d5d23184330d3e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.storage": {
+      "sourceHash": "cd631ba719797f3f59bb06945a1c0e997a858d58dc4013a35d276c0ccfdce61c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#aws.storage.bucket_id": {
+      "sourceHash": "982095459700f4510d9314fd7149b7e059ae5de7d1198da2f05f4d80fef4a460",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#data_plane_id": {
+      "sourceHash": "be3071c279f7f7d8bd69ed48609518a621841b4c64fa7175cffc49d6f7c1af00",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#id": {
+      "sourceHash": "27668b0cb67242c82e182bfbef4820e0be1bc2ccc2f828e3a560a4351a43f7ef",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances": {
+      "sourceHash": "82ce705e8983e295aa955e21990c69cb599b9b230931c875ab77ed291cd7ddc6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.arch": {
+      "sourceHash": "5bb495a1c3ffb254e58bcdea6cfeda2824bb5581ebff53c44e551e187a385c15",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.auto_scaling": {
+      "sourceHash": "eb808fd641253f2f0c45ab5e48d9c405fd0a2b84a9b69d6052066e0c7934401e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.core": {
+      "sourceHash": "6d3241829ac543e55b5d08143ea310a8065d954bfffbb33eadde8511cdc56ef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.core.count": {
+      "sourceHash": "25c4b85bcd20b1d7ba73e2e4d0ca83840cdc562fae7a34cceb746b8ae13d013a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.core.vm": {
+      "sourceHash": "2fb24d277c28ab21b84d6c94ad1ec1c56ac12cd31414b828ac569c53f9873c4f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.fundamental": {
+      "sourceHash": "332642549642a832fd87ef4294cd5f4bb8fa8d3bb32b3816f6eb112f1d0bc4d5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.fundamental.max_count": {
+      "sourceHash": "dbeebe5e610d67ac1c9952dee93551139a1ee91137d3b049d5a3ee5c019c14ee",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.fundamental.min_count": {
+      "sourceHash": "754158a7da8c95d6ccd91afb702725e28e2d27d013c6794266a11002f9606d1d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.fundamental.vm": {
+      "sourceHash": "8c621b3f1a84ba22a157e5dffa1caf6e0002cf2ab87fe3589f0dbc9559298785",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.index": {
+      "sourceHash": "2f90c4241e0c10354a2b63032255c9e5b38d8bbf953a9c4d573bdae81e4ae6f3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.index.max_count": {
+      "sourceHash": "b792f456e1c080d4eec39e3dc0499e09686876efd8865c6703580e72aa5c982a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.index.min_count": {
+      "sourceHash": "29d1c3c4f62b1395704205a4d9e20faec7b0a0d8a76b8ff01612b81e0d81a278",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.index.vm": {
+      "sourceHash": "c26bc9571fa696ceda93f68c97131c700413c67fba970b92319a5ea9949ed09e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.search": {
+      "sourceHash": "7cd97713ee79e7fe17241047382e41d219a6d9f677770d56dbdca8091f47e16b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.search.max_count": {
+      "sourceHash": "aa4f9ad2a820b0e6be763fd1ef448eb4add185f5a600a65f42c289716f0ef3fe",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.search.min_count": {
+      "sourceHash": "ee418f5403cd6654eb5e5e4c30d38a32888daaf538a034ed799b9d87109034be",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#instances.search.vm": {
+      "sourceHash": "986e3393c2c26579826443e4c38b05921a27b0e885abc10e2d2efe4e79ae368e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#name": {
+      "sourceHash": "e8ae0048eedc0de410ccf4016d2fbaf4734e2d43575497bdfa926a3128e48655",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#status": {
+      "sourceHash": "4b29c7458c6c8b98885279cd66e848231a6583d3ee71e3d39be9130b7a3ea643",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#timeouts.create": {
+      "sourceHash": "e77051de946919847ca76abea69624512c59294cd6819573079617112a10c900",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#timeouts.delete": {
+      "sourceHash": "e77051de946919847ca76abea69624512c59294cd6819573079617112a10c900",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_byoc_project#timeouts.update": {
+      "sourceHash": "a0404f89bb9c077798bbbe0f5a36c2219506a34055a820e8682333bc878f069a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#aws_cse_key_arn": {
+      "sourceHash": "2dbcfc5a3f908c716f2b2e1382bf8b0c5e612ac5bde31efad7de26691d1dab66",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#bucket_info": {
+      "sourceHash": "9658c614f645f2b05d17c7900c4e67c08d6a4362633dc1569b1377be1fd9e203",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#bucket_info.bucket_name": {
+      "sourceHash": "51916aca3c78e8d6511b8050206e6fb14215aeb7075702cb2211183478289492",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#bucket_info.prefix": {
+      "sourceHash": "5e45c0595f3de2f601abe9fe5dbe7577f5d7373bec3720e5c534f24ea1f0e1e7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cluster_name": {
+      "sourceHash": "9b7a33db24016b3204038a032ee9a98afc8a7427f62ef667979f5570518b83a8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#connect_address": {
+      "sourceHash": "5c95d6e8386b59146c76734bfa49f71eebf8f7e218b42efbeed9cd12b0461ace",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#create_time": {
+      "sourceHash": "310837924abf268e54b5ecbc1c780269615a8d0c5e968c07b7590d76752c1213",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings": {
+      "sourceHash": "e2e06b924273b09722311b77ae6762531220b76624a0499331683e68b27c7f5a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.dynamic_scaling": {
+      "sourceHash": "89d17f34ce1f41619bba4da1bd13eb43c736efd4af5d515ebc53d61ee928bc55",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.dynamic_scaling.max": {
+      "sourceHash": "7f157b20d91a8a76ffbdbbc4d8aebdc903e53636264382ee45700d19d1230202",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.dynamic_scaling.min": {
+      "sourceHash": "9d792b83a940abfa0d68c5be54e6054e814e8ffa0204cf413cd699ec226c365b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.schedule_scaling": {
+      "sourceHash": "d6d8de65ee5c0027c9800aa25c70165229cc8d63861718ba2f8497aa853fe13e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.schedule_scaling.cron": {
+      "sourceHash": "14b950347cc8d216c327a2c6eac5674673b0a316c4342dbba509a10cfb398737",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.schedule_scaling.target": {
+      "sourceHash": "383c0221d91e41dd0c6f13c514c2ba1213a96be7ed5eb81964753c567c615972",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_settings.schedule_scaling.timezone": {
+      "sourceHash": "f6d551cc2ba1ba385d094c2ce03c718e3d5fae10fb6e4b384b55a7ab8b8aad0d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_size": {
+      "sourceHash": "5a30ec00dcac2c8df94a313324108ddd564c74fa27800d4e918816fc8d468f63",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#cu_type": {
+      "sourceHash": "3cc47853b6ed8bd9f0564a0793125a50564750352879e6a54689b82304f274c7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#description": {
+      "sourceHash": "04f3f2a39a8cae05dbe6f4e8697bf7f93fccfbf4fc01b733a979102af0e9462b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#desired_status": {
+      "sourceHash": "a92d6e988ba624df650df3ef39dd4e4d82d779f4377b6443c1c7823a4dacd644",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#id": {
+      "sourceHash": "86ef657c4a559ad2f15beeb6b8c993dc87fcc5da8fb23387f7dff01a931e8a0c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#key_identifier": {
+      "sourceHash": "4df0754b690c7da487bd9b67d2d855858d458d6f13cd6ee7b0bad2f5fa454758",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#labels": {
+      "sourceHash": "2fbef7e0308d8e5305cc2afb5add85c53feeb1a1e9fbc02429bbfd42c28b9d03",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#load_balancer_security_groups": {
+      "sourceHash": "b8477b217426ed353924d631844b02f919451823cbb56da5641ee137d886b5e7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#milvus_version": {
+      "sourceHash": "65767a9fc8c866a6ea73b3ad2e51db73abee89c8151c1910f09cf59490aa00fd",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#password": {
+      "sourceHash": "6fb5ea39f8182c960ea1abb4f60d357635cc9a8c00ef6cc72f9b4ffc57180dbf",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#plan": {
+      "sourceHash": "0c35b646e726f39bcd4a44998b8bb49f72292b3be42df8ab3151dc167e54147f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#private_link_address": {
+      "sourceHash": "a8dec2f2c8cc1744805ee845a04eff7550b663ae19d97f2bdcc8c35dfcb0f1be",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#project_id": {
+      "sourceHash": "025abecaa65a5a898334ff019334731d8ebe23cc9b79cc5a577a76b4f02d9c45",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#prompt": {
+      "sourceHash": "0cec7678d4d39019fb588ba56cb48e4090bdb29a4037e787e7774444178ec617",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#public_address_enabled": {
+      "sourceHash": "34a3ebaaf1ffdbb128876ce0f89bede93b472c53d000d3def088ac64517e3593",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#region_id": {
+      "sourceHash": "aed99da25ecb67f8377ac0caa7d64a03277bb3b162685b4cf664286ccc2efd0f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica": {
+      "sourceHash": "d70453003afb739a5abc5731763b2d91f2d8bcd1bb7c1f9f275c6b8aa570514e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings": {
+      "sourceHash": "aa16eae4a673d0702b78cdcd7cf59783f3b8ba06fb836fdef4d3187a38c70d2a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.dynamic_scaling": {
+      "sourceHash": "cc836e91541a141892ddb3a1064ded1d8f402eeeb0a7903ba78a5798ebe84bc2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.dynamic_scaling.max": {
+      "sourceHash": "a083f4f82b94fbdf11cbd605e8b21d0ae6c68233a3d6b284fbff2e34186a7124",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.dynamic_scaling.min": {
+      "sourceHash": "8efb15fd38000de49436583cdbd56ee303a76dc71a93e80b1daa8869662cca8c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.schedule_scaling": {
+      "sourceHash": "a7ea457204c1ce44d17edecc5bd7ecacbb1cc7454a74c77056473de2f4f27377",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.schedule_scaling.cron": {
+      "sourceHash": "14b950347cc8d216c327a2c6eac5674673b0a316c4342dbba509a10cfb398737",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.schedule_scaling.target": {
+      "sourceHash": "2cdc030392a82154547f283214750e24e505305548798f91bf8f5cfd72a305ba",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#replica_settings.schedule_scaling.timezone": {
+      "sourceHash": "f6d551cc2ba1ba385d094c2ce03c718e3d5fae10fb6e4b384b55a7ab8b8aad0d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#status": {
+      "sourceHash": "4abc8c1cff3321a21aea83c43a8dd892f774afe54a4e3d2d793ac032dff90e80",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#username": {
+      "sourceHash": "d870418aa89664cce97d90c06b6332ad4d8be782d3c3a0b0408af6a9d49b67c2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#version": {
+      "sourceHash": "eff268f6c60c55f4fa3be2f98d4c035d3556326613ef915e695faa9fe121df52",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#version.channel": {
+      "sourceHash": "f38f0eddf4c2fea22427f98c2ab43fb9621efae1bbbcddb30402a8a2e5e6ae98",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#version.milvus_version": {
+      "sourceHash": "ffe8f714b7a7195311bdd05c78a1bcd40a8adf1e6657f7ef7491d355546f93c5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#timeouts.create": {
+      "sourceHash": "08857f9a879366308484b8ba8da226bdbab87ee699d6ad5e8e4af6376475ae12",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster#timeouts.update": {
+      "sourceHash": "a35fbf9043502072180e143d370c5cb19a0dd8db121ade3d668b821324fbc450",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_load_balancer_security_groups#cluster_id": {
+      "sourceHash": "9fc41783d2cce8a3e5ad8f0b6cc03a66ffb5c517c5ce889f1794e2d18243c4d9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_load_balancer_security_groups#id": {
+      "sourceHash": "261e5ff460be83482a4f3be589d7683716b60366ef93de03332e45cc8342663d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_load_balancer_security_groups#security_group_ids": {
+      "sourceHash": "3b4567e0a22956c294455f6e5cbf8e5f9aec887f3f37b0ff6a130d3a19021e72",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#backup_id": {
+      "sourceHash": "7e5577efc39724f89fe4bde8410b6dbc394ce9d9b1d6c86eba82a24dd10afb75",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#cluster_name": {
+      "sourceHash": "b70fac9fe9ac32f37e7b43c26d8560c6ab655461dde4e8be0dc585ab5eada745",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#collection_status": {
+      "sourceHash": "c231f69aa2897e3d7969a2763ccc17055446768d67d6a8bc1cfec12bd17c8a53",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#connect_address": {
+      "sourceHash": "de2de9e56114ed65dedfe51858f5a6415f4a6e9fad0e68d71670b74be7cc7019",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#cu_size": {
+      "sourceHash": "a263d5f52bed0699e29b569221ce89c8495c329ff0bfcefca9e76bb511389d44",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#description": {
+      "sourceHash": "8c2067902979eb8fe6549b8dddb474eff2a289b003c5fd84e91a7987769f51fa",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#id": {
+      "sourceHash": "30d617754813fb455a6f3bda10917d60fc2f825ac5e2145db9d5517fdb8c7d1b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#job_id": {
+      "sourceHash": "f632395912aea40ed41056bf2714091ac40a18bb14b1324e586ee8e754e496e4",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#milvus_version": {
+      "sourceHash": "4437ca2dba2303fb308210f5b3bd047746bbc85f4c7b3e50d44e50847bf3f674",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#password": {
+      "sourceHash": "a6088a391dce73b1d5cc7490bbbf0ed35b285c2ddd4c22866232516935ca384d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#project_id": {
+      "sourceHash": "0e20beec87e55954b054c66f670bd526d3615605339cbf4dab2468cd78571451",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#region_id": {
+      "sourceHash": "34786e5951ba9ce7e81bf2ccff62c49c5c76b5d50f18d871a46f91ead01c9710",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#restore_status": {
+      "sourceHash": "05a519fc59cd5fd7dad1d435cc6da2b69dc45b5e34669a914aa5e4c221a94ac2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#restore_version_policy": {
+      "sourceHash": "8d2aaea45f754c1e25eb4df9bca2e84693cbddbb53f25dc47813ffbb963de908",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#source_cluster_id": {
+      "sourceHash": "5d653d44214438142ce86f71507df00bf708f1c6d3c563e0cc14fa44f801582f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#username": {
+      "sourceHash": "e928cc74fe4ed3d494a7e0784ad6cd180b80b87c5718af3524e57cdeb7ac8e6b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#version": {
+      "sourceHash": "cb03f55b88105e09595e51c8fef55b48c8767fc1f8f15f3dc8d07fa2e72f42d2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#version.channel": {
+      "sourceHash": "f38f0eddf4c2fea22427f98c2ab43fb9621efae1bbbcddb30402a8a2e5e6ae98",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#version.milvus_version": {
+      "sourceHash": "ffe8f714b7a7195311bdd05c78a1bcd40a8adf1e6657f7ef7491d355546f93c5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#timeouts.create": {
+      "sourceHash": "3f172f3d0ab34cd6adcb47e6c996106be3ee499c56b6b5c7b1d9dd169232733d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#timeouts.delete": {
+      "sourceHash": "3b8b91127845cee71e2b410080b3c8c925fb6214f5295b7d23107a2b31889181",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_cluster_restore#timeouts.update": {
+      "sourceHash": "a9cff4dc0e8494579998aec9e6dda5b50e2cb46169e9f9f0d91f3fa718355f51",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#collection_name": {
+      "sourceHash": "f0ad30c47d42089b3c78101c4f8aded29e5f9b9673dc08392be30b66dc6112e6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#db_name": {
+      "sourceHash": "f6b13aa5435fcf44d461cbd19043565419689d9a1717b2bcdd2b9f4493dc00d4",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#id": {
+      "sourceHash": "14f9f5c9f57d2a9b4862aee51ece2f9896f8a5c9eeab01b741b1c33968064d3c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#params": {
+      "sourceHash": "12d0ea55d5b7e124f233285b3d338e3df0f892d979429b6cd80ada9b6637a067",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#params.consistency_level": {
+      "sourceHash": "190066d2a06f9cf31f7fd255e2233abf9b25bae1a5bed0cc4648b9bfca5d0926",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#params.mmap_enabled": {
+      "sourceHash": "af5066d64a3a39bf4b8bafc2d3ca4db1857be806f3c1881d247062c54715d245",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#params.ttl_seconds": {
+      "sourceHash": "d1ab72bab580d59c40846462be24744a88dc295f9ddcbd5145a10523be96b049",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema": {
+      "sourceHash": "e14da33b1180e16007650d4c2b99ba6942fd898e2baa58769d35a547526a842a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.auto_id": {
+      "sourceHash": "f4e64a689ce0d4760c580df8d854e24a4c53df838153780de7aae4850190df23",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.enabled_dynamic_field": {
+      "sourceHash": "9d9b34ad8ed1218d5e02ee9c3f9c9d6c2e91d3cc44d395d8332031ace21a8631",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.fields": {
+      "sourceHash": "3d1691a0437b08c01d3e677c22ac60b9cd8eb2cb03bbc4f81525fb1b1c33ecce",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.fields.data_type": {
+      "sourceHash": "aa0df5979276d95f4c2f7ebf8004d530f521ae8402d8c95f80303563240697f7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.fields.element_data_type": {
+      "sourceHash": "43474ea6bbd66a838eea494368f7b862fc957eff00efe16a7476e9a35fe30838",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.fields.element_type_params": {
+      "sourceHash": "39c78cd1dc2d3baa6f1cc5dc64b18e24a29662db442682ead9b8498a92315bb5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.fields.field_name": {
+      "sourceHash": "1afd9c1622bf8272961bfa6ccc92fbbf5f9b8f50bd29d36cbe4e5951ac976626",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_collection#schema.fields.is_primary": {
+      "sourceHash": "3318764bdca636067cdc9772478ed2703de6bae7851b18a099259935c690f58f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#create_time": {
+      "sourceHash": "96d2841cd2dff2bc15e96a8a58fb89f99c264353d5feb186b3ff03ec777e2cf6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred": {
+      "sourceHash": "0c3a120fb406d8e04cd6d2fc886eba161d54e107e2b838f9f78ab8737a0e1e99",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred.client_id": {
+      "sourceHash": "6f6c639e00614ecf5c09775cd9aa4fd51c260f2b0a3739121a20fd3a0a634150",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred.external_id": {
+      "sourceHash": "cb98de6791affc045fc2463eef941772b8cae94d312175689355fc50a6995067",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred.gcp_project_id": {
+      "sourceHash": "38ae036d6de6fcdd323929251e22844a6f0df85b154a1c6e4d04ad3c653028d3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred.role_arn": {
+      "sourceHash": "53814d6634f04a464f4ec1c0417a11f2f49758dc4b052fda0ceac82b94ba8b07",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred.service_account_email": {
+      "sourceHash": "60580a3ec55177f08bac50f6d26f234cf45cb15a9ff770a2edff8228a7427b15",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#external_cred.tenant_id": {
+      "sourceHash": "1c9cc6439d55fc47e590e31d93bf71f3f5f2386cbf88de8548059bcfd0e2efd8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#id": {
+      "sourceHash": "ee89a9d208c5631f1822aab954c2699cd0099d5cb6e4bd0b40c1cd52e1763d0a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#key_identifier": {
+      "sourceHash": "065dc0d2b9558277af68c6eb1d6da865efdd0ca4d0c0d008ca877a6d04af177e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#message": {
+      "sourceHash": "386f8c31fe66476c0da588bf2d6dcbecc36afeb9692f1f625d5fa2144c4785a7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#project_id": {
+      "sourceHash": "8b33f257d8ebd499e9e8ee725048951440a082b12d593d67eb53c0f623206879",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#region_id": {
+      "sourceHash": "122786a021f4cebc45609f0d5215fdf14ed87819a0d30f84b605bda652ffc69d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#related_clusters": {
+      "sourceHash": "9475e59ac2a1c0207280eaab5cb856d5cfd18b6892baa05efc09a623a0b21e4b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#related_clusters.cluster_id": {
+      "sourceHash": "3099ec65bb702f9cd6a96da0c91840d87c9156930ceb407c332f84d8dc7d9384",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#related_clusters.cluster_name": {
+      "sourceHash": "57cb3640aaad7545057434dec96979014e8ebbd83346b96c2b5df718fe4f3e8f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key#status": {
+      "sourceHash": "453879dce12e087a481c00c65c831124debb06ea8aff68a0b358bdcacf29e5e9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#credential": {
+      "sourceHash": "244dfce32bc3c6f64eb5affddffb9d86a8b62ba04260a6607cd8998793b46cc8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#credential.cluster_issuer_url": {
+      "sourceHash": "07355cc07a39f125fd16518311b867b9bb3865232c68c3a3695a699f545c7e3f",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#credential.namespace": {
+      "sourceHash": "942efd71e6974ba8a9685268051dd8b0dd38ed6f5ea2a7836eb75bde633f6702",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#credential.service_account_name": {
+      "sourceHash": "b3f4efa11f4e86f71ec6e9bfab0dcd3dda79fa4e0511ecc88c47869be9a8aac6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred": {
+      "sourceHash": "0c3a120fb406d8e04cd6d2fc886eba161d54e107e2b838f9f78ab8737a0e1e99",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred.client_id": {
+      "sourceHash": "6f6c639e00614ecf5c09775cd9aa4fd51c260f2b0a3739121a20fd3a0a634150",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred.external_id": {
+      "sourceHash": "cd2b73d48b56da0f3de7fcb54e29e5d28a5453a8bd1be7137b60fb29d2def02e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred.gcp_project_id": {
+      "sourceHash": "38ae036d6de6fcdd323929251e22844a6f0df85b154a1c6e4d04ad3c653028d3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred.role_arn": {
+      "sourceHash": "53814d6634f04a464f4ec1c0417a11f2f49758dc4b052fda0ceac82b94ba8b07",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred.service_account_email": {
+      "sourceHash": "60580a3ec55177f08bac50f6d26f234cf45cb15a9ff770a2edff8228a7427b15",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_cred.tenant_id": {
+      "sourceHash": "1c9cc6439d55fc47e590e31d93bf71f3f5f2386cbf88de8548059bcfd0e2efd8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#external_id": {
+      "sourceHash": "f3cb685a4c22b33475059a580958fa1a398a5baa492763976e013bf3cc72458d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#gcp_project_id": {
+      "sourceHash": "38ae036d6de6fcdd323929251e22844a6f0df85b154a1c6e4d04ad3c653028d3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#google_cloud_service_account": {
+      "sourceHash": "8f852ca0bc636759d57cd089b5ac997c86a6bb2d0906aaff3c2e8a14b7eb8077",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#iam_policy": {
+      "sourceHash": "06b9dd5748f981a4372b62a47de55039643598a74e2a880fcd830c52d7169542",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#id": {
+      "sourceHash": "c5731c32b4c47df9f277886385766857a5f391c42f6f577b61ebcf035604965d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#key_identifier": {
+      "sourceHash": "b6b4d2136553a7e4e429cfc18bc3bdeecffc672b01845176d3852cda45e50d64",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#permission": {
+      "sourceHash": "10e5e871204929a1aa554334ab184c8258c4ef571c2b9a883e7d2ed732fa595d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#project_id": {
+      "sourceHash": "e67fa0026a110998267aa52b952cf88d8480f58c017cd5b0939212e1c061dde2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#recommended_roles": {
+      "sourceHash": "13ac8b84f6220f49a13592d0b1d87947299a932d97cf1f543d401dab75d58030",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#region_id": {
+      "sourceHash": "46109c752923597926651fe9bbf52629ef5f07e5cc7a5b3f620e6f08f1455f96",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#trust_policy": {
+      "sourceHash": "af2eccdc333da112f5cb814a07c3cfc94d9315319a2ff4eaa541083d49f97496",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_customer_managed_encryption_key_authorization_materials#zilliz_account": {
+      "sourceHash": "047bafcfff23ff3d39731c7fc92487cba1fc76ff724102660a922441a8ab04bf",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_database#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_database#db_name": {
+      "sourceHash": "bfcd02fe904e83fb028f7dd7d730a007fae0a9ed85d0e4c28cbdc1e2839ca6f4",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_database#id": {
+      "sourceHash": "9a4c8a32ec0023a6ed89a8c9531cf6f576cd9f5223bf472066a3553b7d7a2d95",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_database#properties": {
+      "sourceHash": "5ab0b7bef6ea1c491151704c379f17d2279f279ec67b69b83e2399ed31cc3427",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cluster": {
+      "sourceHash": "b8e0e2489ccb986adf0aa29b5422edab992514f1c4f97730a0f4edc4806ae791",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cluster.cluster_id": {
+      "sourceHash": "26c0ef5160fb575667b75346acce98384fa6df38139b67c83cb0c8c8fbc150a4",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cluster.cluster_name": {
+      "sourceHash": "cee0d2300f8f085ce20d497275580f944044cd1f3575de0e06510dc550ad695a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cluster.region_id": {
+      "sourceHash": "96277b11033e5fc2dcfd96a4885566425e2c4393bc6cb631a8af59b492e20f73",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cluster.role": {
+      "sourceHash": "899e2a0cd383202aaf8e39413590fa246c8feec225cba49dc5d89f9485eb6887",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cluster.status": {
+      "sourceHash": "51347e382a55315253a951b90757e3f321111ab60751823beb509b3229d3529c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#connect_address": {
+      "sourceHash": "a834ef48e02ecfca987c3555837c2891e7cf2bef7d04bc156f1a628cc2a214b7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#create_job_id": {
+      "sourceHash": "6ac1a5148c0cc63d3d5112e0658bcb76bea0edebf6965b6f42658a53585bbacf",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#create_time": {
+      "sourceHash": "00abcea81133c72f3f42c5824d586875a68a2cc2dfd65df9855b1e7c512b5163",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cu_size": {
+      "sourceHash": "4d63ff0892272e94f10d3a0d9db90c07e1c6a9fa8b7cbe1d6048433a3c023fb7",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#cu_type": {
+      "sourceHash": "20239a6683eb1d2e19a0c804e238699b39ad09732abf120041092850ea770cf3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#global_cluster_name": {
+      "sourceHash": "3427da9b9c684af3ae90409e250164a7fcd9b4ac29938f7ba2216476d1392abd",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#id": {
+      "sourceHash": "2ce45b1536b42d0cdd3a11b295e285b397ddedf369302aef00489aff9133197d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#password": {
+      "sourceHash": "4d2803260068bead1ea4f786485df2ea872b5481a123d2014b1f9dc1fef1ba0e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#project_id": {
+      "sourceHash": "4590fed6bc6e3000ad8950e30a17f466240b3417c6cc9b3e09268c9e03d7027c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#region_ids": {
+      "sourceHash": "3bf79d1a31ea30d81cc6dae778f4427c61d62f529fad60d3f110909d79c63d65",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_global_cluster#username": {
+      "sourceHash": "a0d6f22961ed26bebf1daae2d21733029df2fff14bc0e80a8387b0cd68599609",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#collection_name": {
+      "sourceHash": "b6744ea30c5896f2b2e5264a9e871267a88c1840e6df8e64ab8c35c4d98c28a6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#db_name": {
+      "sourceHash": "f0fc91e9e551994d38ecb7950858b8039d2caa3642f4daed0c48b6ce5787ac56",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#field_name": {
+      "sourceHash": "2b8dc4766b29b69892aa06e74b4ec44fbcd8a5afd0f1a1231de60b774ff5e06b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#id": {
+      "sourceHash": "70608a8a1c170bf9a8a823d069091ee5cb4b62d36fb8e351fd838e57e7b62d05",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#index_name": {
+      "sourceHash": "bedc1c2a30b42944658b1d90791e77d87fbc968ea3576d6031bc63988c08101a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#index_type": {
+      "sourceHash": "046988c0a51eb066b0bd8348a2cdf1b9b60b343b188fda2a89530a026a415a60",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_index#metric_type": {
+      "sourceHash": "90fc5cd8a557784011ea9e4c99db6188e3994785b3918ced01265e303fde5ace",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#auto_suspend": {
+      "sourceHash": "ade9af4cd9ce0e749d93cc8b706a421a3663aab96f5eab4cb6ab723fe71fa9ea",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#cluster_name": {
+      "sourceHash": "70a358ca1a5e510ca0ea9868c8f67af05a218bac755c087eef0ebf9e26010581",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#create_time": {
+      "sourceHash": "e40b516a05cdef9c5610e2ffdf52328665571a05274bd5ed3c3bf5f61b02ca70",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#created_by": {
+      "sourceHash": "05e8f927e5e1330882720443734b8c740aabd51fa79324dc65b0facc46a1be68",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#cu_size": {
+      "sourceHash": "674fd83e2d0f8196c2b45a91e9bc60ec4ed5fb3cbefffd44a0dd5e481f6fc61a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#endpoint": {
+      "sourceHash": "3884706eb638e492b9b615cb7b3448bb85771f9a3d5479299ff7830d26473b63",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#id": {
+      "sourceHash": "3ac22e5379cba61cb2176a03c02c0667d865f35fef9408a71ccc18b1032d4c33",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#max_query_node_cu": {
+      "sourceHash": "90a9f665a2f14f60c561ae788c7afd48d5dd2535d28c5288446222829bf9a7fa",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#max_query_node_replicas": {
+      "sourceHash": "97dc0b600b514c1c7fed7813902acacb62b28ef863b80d8d87fb240501d625af",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#private_link": {
+      "sourceHash": "58ab8c065c6558077d21886324b66470181f203ac96a794aee6f1f28a75fa6e8",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#project_id": {
+      "sourceHash": "ce81e0db4009c76463de6d9bed6d8e8b0d386b8020229df013383787910a4b9a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#prompt": {
+      "sourceHash": "12cb74024518be272c8f5188e9363cb717b795e7a1de0b57413843f75a5a5d8d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#ready_replicas": {
+      "sourceHash": "2949dc3d59cd8d37f00e8ae55f086576ad82e1e4ab12580e745aa65c947a8b09",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#region_id": {
+      "sourceHash": "4e9b87659cdeeb6ae4abce8ca82d62f6f2e47d875b996e3a4fdb94c07aa07d63",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#replicas": {
+      "sourceHash": "8089bd0d19552bda8c0dc7d288233fdf6525c33cab5718b55c63925a86be4459",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#status": {
+      "sourceHash": "b1b868a21e81be7614a32013361f46344566487554c9e3596c4e86b3b0374a4b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#ttl_seconds": {
+      "sourceHash": "840ce0905995460f5056731a24397dafcc9f52c8e6f6dae94fdf09b414644a7a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#timeouts.create": {
+      "sourceHash": "02a01732f2c2247e8a9f22b3953c5dd0926e104f1676894ebb262d848a3a3398",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_on_demand_cluster#timeouts.delete": {
+      "sourceHash": "1a96c5060ea66cd2509d8c43f9c81a5393ce923839b9ace5f553438b996ee808",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_partitions#collection_name": {
+      "sourceHash": "593fb08455302edbbdedf75524f600a84823bde384e67cea4c258d32f396f1b9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_partitions#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_partitions#db_name": {
+      "sourceHash": "71b25a69c2e1bfe89e969a1118a600303dd1da2cc39b1363e2697c614611671b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_partitions#id": {
+      "sourceHash": "f9b45520dd7d9a2a1f5bfa0a1ed651493891e472c06f8f66d65e1bba70201af3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_partitions#partition_name": {
+      "sourceHash": "fe99f0040cd227d73db811378f8cd9a895d571b468546d733ed3c0764c8e1388",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint#endpoint_id": {
+      "sourceHash": "a9f6b441358c85a778343f0d7a7a3c4732da9ee15a7e0d4e549f2b7b67099e0d",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint#gcp_project_id": {
+      "sourceHash": "141cd27280c5ac6a296f406fb31884e5734895d66f20b758c71c4791055f6dec",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint#project_id": {
+      "sourceHash": "6d6c454e1f393a8be7d23a4dc5c564d654d5d88df40456ec8ef7151b6bf29f7c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint#region_id": {
+      "sourceHash": "14a2ef0d5f435404b2ac6d8dc2448a2ffdb088ca72b94507d590ac3ed999b2f3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint_whitelist#outer_user_id": {
+      "sourceHash": "ae2775c1eb497bbaa75d55efb0f6808fa0c71384da08ebc660b3a9bf7d711e20",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint_whitelist#project_id": {
+      "sourceHash": "e3ee2fc20820f4e059872254beb0f1e8cfa04f06d99aac9951795c0bb1acbe36",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_private_endpoint_whitelist#region_id": {
+      "sourceHash": "14a2ef0d5f435404b2ac6d8dc2448a2ffdb088ca72b94507d590ac3ed999b2f3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_project#id": {
+      "sourceHash": "e0df1b0be3bef03e4e7d9a0212fc7d761cd007e4c999a0514a7504ac721daa0b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_project#plan": {
+      "sourceHash": "0761ccd417aac1039121afdc379d54d0dd15c4f804953bb8e7983a6355fa1180",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_project#project_name": {
+      "sourceHash": "f467d3f4ab4e7ac617afa32fddf03951b7cd8c01be865edb6831bee5bed5706c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_project#region_ids": {
+      "sourceHash": "3932b22032141cee5bd835e2414e757ad8986b8c94216a82ab457b34c5ab0b19",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#create_time": {
+      "sourceHash": "5488aff031412532cc51695acbbbd2cac5f9343c6b92a12a402a45f4a393cdba",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#created_by": {
+      "sourceHash": "501a477803e4450b37f9470f9991d34308a9217b1991e91cc9ed47ebfe0a82c5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#creator_name": {
+      "sourceHash": "03afde6cf5482f50e9f48312387b69ee6932715593fcbe3cce79bda070879529",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#description": {
+      "sourceHash": "505fa2712b406e05ce843261b3bee2093196701d303fe172023228030c6efc0e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#id": {
+      "sourceHash": "7c93ecd0db4baa1e73bd42e0368b89c0ff9532dc6638dd64173acce51531f67c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#name": {
+      "sourceHash": "54e5d29fbaec9f0d9963efc33f36a12dd564719bfa8631c2dbd1cf236ef103c9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#org_role_id": {
+      "sourceHash": "f00b63b1d95303c82c25884217b19ce4b31b208a7cb99bd84d4670d0dde4c64c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#project_assignments": {
+      "sourceHash": "1f0004bed594a37e6fb68468e7c46332df083c04ccbe4cf6dc933b636fbbd8a1",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#project_role_ids": {
+      "sourceHash": "0c4bfd0ee1b30d5ffdf044105adb9d4a670debfefc555c3adbf1e7e8743431f1",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#project_scope": {
+      "sourceHash": "f77a2d65629aa106a80b55295c46ae22836d5e5793757f6b8e626b543e96a36e",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#status": {
+      "sourceHash": "28cbec3f738ef7a028b198e9a23312521375e5c704d9c7b363ced4c7fbe8b4fc",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account#sync_pending": {
+      "sourceHash": "4d077cff4f2bf90dd0d67098baca646259a8ed4b7d54ce17e1f97da51ac6196c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#create_time": {
+      "sourceHash": "5488aff031412532cc51695acbbbd2cac5f9343c6b92a12a402a45f4a393cdba",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#created_by": {
+      "sourceHash": "501a477803e4450b37f9470f9991d34308a9217b1991e91cc9ed47ebfe0a82c5",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#creator_name": {
+      "sourceHash": "03afde6cf5482f50e9f48312387b69ee6932715593fcbe3cce79bda070879529",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#description": {
+      "sourceHash": "cf2a772c22ca8cdd5d1690411145a3616c03df98ba1bd24469fa6541d40e9406",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#expire_days": {
+      "sourceHash": "0a337add8d4a0593d9cd98a5ecb43449fd829d2daa27f718fd6c55f851d4d620",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#expire_time": {
+      "sourceHash": "b203ee48b176d68a731d886404b00804a74978b4378f7092581a71803e750756",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#id": {
+      "sourceHash": "db35668bf942671a28d240a0c52a6df4580d65521e25eff7457762108361eaed",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#name": {
+      "sourceHash": "e069085e5f385844f93dfaec54ab9305ee200610a5bc419c084bf07d6e1d4182",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#secret": {
+      "sourceHash": "fc2f80c2af86dbd360a50a3c6d7269725df677424830f8827faaa7021546d0dd",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_service_account_api_key#service_account_id": {
+      "sourceHash": "07ef572f2faa5f27ec2de7536bbc742f326a1ed8c32a640120d1df14838b4ba6",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user#id": {
+      "sourceHash": "f67eabe1ddcbc0a78ee9b017c65622b857f3d96658c364ca91895255b2e7dc08",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user#password": {
+      "sourceHash": "93f0f280ce03ab5a06c4069bd4fc3def5db673aa1b31e30a3e2e3aa9126e3ffd",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user#username": {
+      "sourceHash": "ff597ed6f37fbba2d468c1e1838b4e7b5f0a1b57f07202a87ca3075925b88a6a",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user_role#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user_role#id": {
+      "sourceHash": "1e3e04af7cb077dd59ca4332ce6502ccf8914e7ef707ffcca71012644f0ade07",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user_role#roles": {
+      "sourceHash": "d6971bd70e8b6d016ce32e548654916b8754c92d11c560116828da6af244e79b",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_user_role#username": {
+      "sourceHash": "176533b3be3890839fd653446acbbf84f338854c4bf1a1d16677852504fd07a4",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#create_time": {
+      "sourceHash": "8fc479778587e833360105c6c7f5c5ec7713c02acd372c51ad1490bcb58cd217",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#id": {
+      "sourceHash": "c46d939469eb35371d90c485c17bb72a23477f144ab61a61a66f1f3fc6e5d37c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#path": {
+      "sourceHash": "78297876a1743e6810b3f692b081733342d058d67be924837d88686f8cdc63b2",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#project_id": {
+      "sourceHash": "6d6c454e1f393a8be7d23a4dc5c564d654d5d88df40456ec8ef7151b6bf29f7c",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#region_id": {
+      "sourceHash": "14a2ef0d5f435404b2ac6d8dc2448a2ffdb088ca72b94507d590ac3ed999b2f3",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#status": {
+      "sourceHash": "4eb0fe4c9ff44008528006ac4241f45b46945975a161291ce03aae4d52a6d254",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#storage_integration_id": {
+      "sourceHash": "03d40ef983eb537f2ce76f4940585b5191328b719e19ff6bdb23e5954197df75",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#type": {
+      "sourceHash": "65193780f6716ea929dfbb097599375880bf00973836c2fe23458c207a1dc133",
+      "provenance": "translated"
+    },
+    "/terraform/resources/zillizcloud_volume#volume_name": {
+      "sourceHash": "f0b58ca313058d5cbd8373c7d3078205519b8917e2ed70ae5d588bf07e8870b1",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_aliases#collection_name": {
+      "sourceHash": "c1d385d6c1e2d21549945f251290025bba699618ffe3836e89e37cf0a17e36d7",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_aliases#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_aliases#db_name": {
+      "sourceHash": "e97a0773fb7b656c174155270bd9ded70bc82caa0fc5d65b3ba24871577a5b08",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_aliases#items": {
+      "sourceHash": "66fb90c5fc9ff364a9ca8956b198b4f5a4df19775255fa3a697a4c5621a46972",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_aliases#items.alias_name": {
+      "sourceHash": "b137b45c4772014e3a65c19a4907c51849d2856d13f62a339cb13f2151da573e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#agent_bootstrap_required": {
+      "sourceHash": "f7163431cfdf315c4009806b1590dcb9ca31128c83c8ffba020abf023ea0c8b9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#cloud_provider": {
+      "sourceHash": "a09b04bc255dd2e762af772d77a4e307e03cb004bd4a87ea52131475d00df89d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#data_plane_id": {
+      "sourceHash": "be3071c279f7f7d8bd69ed48609518a621841b4c64fa7175cffc49d6f7c1af00",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#id": {
+      "sourceHash": "c1f601ae60d0cc9c684aaf1cf39ecb142af3ccd89a625d91abfcc41324ababf8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core": {
+      "sourceHash": "399572b3f518fa944f1b3bd12d84b0f1fdfa59a2cdcce39e2a1d69031f57bcde",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.core.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental": {
+      "sourceHash": "399572b3f518fa944f1b3bd12d84b0f1fdfa59a2cdcce39e2a1d69031f57bcde",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.fundamental.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index": {
+      "sourceHash": "399572b3f518fa944f1b3bd12d84b0f1fdfa59a2cdcce39e2a1d69031f57bcde",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.index.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search": {
+      "sourceHash": "399572b3f518fa944f1b3bd12d84b0f1fdfa59a2cdcce39e2a1d69031f57bcde",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#node_quotas.search.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#op_config": {
+      "sourceHash": "df7aeefcde2581217bf773b7edbd1b04015fef170e658743fbcff07179463e72",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#op_config.agent_image_url": {
+      "sourceHash": "a42de3d8609b039115cf78073cfdf93e4f49e4aae53d14d561456a4e3a0cf820",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#op_config.token": {
+      "sourceHash": "133a480abff17912a6c9bcfd3bd35205fc170f5dd9d9d6d2f3d522216f761617",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#op_config.tunnel_client_image_url": {
+      "sourceHash": "d9c15cca75368d9b298da7143eb22b36a9b3b04a4a330b6dd39d76376b422caa",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#private_link_enabled": {
+      "sourceHash": "10454714f869dd7e65685b019426c02d10d2665fa70226819b85cfde98e45fd8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#project_id": {
+      "sourceHash": "d2afde38a3582e6894c45d96f6ba728be8c668dc711460f07457457eabccf5ad",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#project_name": {
+      "sourceHash": "3299c730052800409d5d6d457542c1456ae6f854e7d51e526fdda0ad30d6a9f5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#region": {
+      "sourceHash": "295e09c8d1998aed6691091e86687dae8f64d731b4b60dbcb38480be775af3d3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota": {
+      "sourceHash": "ba20d1c95b5fea25ac704ded77d09d20f5c5da364cf7d07c96d8dbb024785874",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota.capacity_type": {
+      "sourceHash": "b73a78cf5d79db6fd9d319094a33dba39741ef4a72c8fb8f3c14a7fdb05e8b47",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota.desired_size": {
+      "sourceHash": "689fbb2d0037eb91fc90803087af25da7c9401b1fac456ad63017419362c1379",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota.disk_size": {
+      "sourceHash": "14a9578959eb5a38c9166a973cf367b90137a56dca7881f06c5750d5258c8f0f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota.instance_types": {
+      "sourceHash": "e7e48f28274251da057586c3f169e8ac9d783b212f1e4604a3a14d100ed482a5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota.max_size": {
+      "sourceHash": "2c5b3491b33800823f2d71e0f7f10319a01a13362def028f32db2c5824391e39",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_i_project_settings#tiered_node_quota.min_size": {
+      "sourceHash": "c0eb15e401e7036637997562380faf97cfbcdf16ae40c4afda4154dde2afdbb9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service#cloud_id": {
+      "sourceHash": "a9a811a5eb503c841885311b92e888b40a138b05066c61aeef7614e09e5af9c5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service#endpoint_service": {
+      "sourceHash": "42f723fd94cabbf644e751ab719d6c33fabb50b46b9b99b5fe3bf6a13ddb9e95",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_byoc_vpc_endpoint_service#region": {
+      "sourceHash": "ddf54e56a0f9e4d5ad38aad06eab1c6395118ad868497797ceb50f9d292e7a61",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cloud_providers#cloud_providers": {
+      "sourceHash": "f9c1b183fa57b94477b664b3f09c62d61f9db310306346c45d1e5ab96c505b87",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cloud_providers#cloud_providers.cloud_id": {
+      "sourceHash": "637a7140ec745a73db67308d8500e590f2619022e32586dd7ec8d0299b3398a8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cloud_providers#cloud_providers.description": {
+      "sourceHash": "06d39763b7b01b8f6ee9565d4aa69f1677223ed330a9582c25c26f283c9652be",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#cluster_name": {
+      "sourceHash": "3c902bd6d9ef858f59f36d7f49ecbad9359a4c275ed236e52c5943e497cf0570",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#cluster_type": {
+      "sourceHash": "b5ec852e336fbf36d7167dff02f1ae74ce272e2ae8f1d13a103772e2f1d51616",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#connect_address": {
+      "sourceHash": "5c95d6e8386b59146c76734bfa49f71eebf8f7e218b42efbeed9cd12b0461ace",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#create_time": {
+      "sourceHash": "310837924abf268e54b5ecbc1c780269615a8d0c5e968c07b7590d76752c1213",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#cu_size": {
+      "sourceHash": "4cd1ffd3b9be596105947a7d9ff985d1b74a11078773a1c98b32ebecac30cf7d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#description": {
+      "sourceHash": "04f3f2a39a8cae05dbe6f4e8697bf7f93fccfbf4fc01b733a979102af0e9462b",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#id": {
+      "sourceHash": "5bfd131c17dcdff6a60e8b46f55164a24cf2a094165094b4506f90280b789d28",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#milvus_version": {
+      "sourceHash": "65767a9fc8c866a6ea73b3ad2e51db73abee89c8151c1910f09cf59490aa00fd",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#private_link_address": {
+      "sourceHash": "a8dec2f2c8cc1744805ee845a04eff7550b663ae19d97f2bdcc8c35dfcb0f1be",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#public_address_enabled": {
+      "sourceHash": "a44fabf2c0cdada0c18b0e1e7a04053696e9c74f27da205c3db9bff7a40cf3a2",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#region_id": {
+      "sourceHash": "513df5672682661bd71adb7f3fcbacc86cccb822a9061f3b0a0b211c76ae688a",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster#status": {
+      "sourceHash": "d648ebc11f549fdf5c1b132c5dc5bbf433cdc917f6e0f144693bed1883c8b733",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#backup_id": {
+      "sourceHash": "243700518a8b1a1af322821e50b6c4fff824ade75e3e1ddc96282c00b854298f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#region_id": {
+      "sourceHash": "a138bcc94dcd79f93bc970cd1df2513b5506b44522451d2c4ec89b6833fd0410",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#regions": {
+      "sourceHash": "a79c49010a3bf201dd1e159c6d97934cc7294ab3680436cb32e3f450c71e4dc3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#regions.region_id": {
+      "sourceHash": "8cfe7e85f30552188d3788fef957ad65bb19a84df37be3beaae8cea915d33674",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#regions.versions": {
+      "sourceHash": "5b222aec6f8bfe52f00c1c9cb42eb335486adef5f693ccbb04977bd76b77769c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#regions.versions.channel": {
+      "sourceHash": "2e6e35f26d0798e7fdc4af28c7b42d3b47bce459c96cd45c505a9ba2227a7dd8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_cluster_versions#regions.versions.milvus_version": {
+      "sourceHash": "656ca5c9751ec7dfd8842d3d0607e8adc22b786a98cb4b52cdd81bc7e1dc45fb",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters": {
+      "sourceHash": "0f6271c07e024b4fb5ee31d7f3340d6e67abb52c313c9a7a5e139f0c9d810a8b",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.cluster_name": {
+      "sourceHash": "3c902bd6d9ef858f59f36d7f49ecbad9359a4c275ed236e52c5943e497cf0570",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.cluster_type": {
+      "sourceHash": "b5ec852e336fbf36d7167dff02f1ae74ce272e2ae8f1d13a103772e2f1d51616",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.connect_address": {
+      "sourceHash": "3a74568c8ba91b42611b89b110f46f84036cfe3a102a4cfffc9fcf9fa53af50a",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.create_time": {
+      "sourceHash": "310837924abf268e54b5ecbc1c780269615a8d0c5e968c07b7590d76752c1213",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.cu_size": {
+      "sourceHash": "4cd1ffd3b9be596105947a7d9ff985d1b74a11078773a1c98b32ebecac30cf7d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.description": {
+      "sourceHash": "04f3f2a39a8cae05dbe6f4e8697bf7f93fccfbf4fc01b733a979102af0e9462b",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.id": {
+      "sourceHash": "5bfd131c17dcdff6a60e8b46f55164a24cf2a094165094b4506f90280b789d28",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.private_link_address": {
+      "sourceHash": "a8dec2f2c8cc1744805ee845a04eff7550b663ae19d97f2bdcc8c35dfcb0f1be",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.region_id": {
+      "sourceHash": "513df5672682661bd71adb7f3fcbacc86cccb822a9061f3b0a0b211c76ae688a",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#clusters.status": {
+      "sourceHash": "d648ebc11f549fdf5c1b132c5dc5bbf433cdc917f6e0f144693bed1883c8b733",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_clusters#id": {
+      "sourceHash": "547916eb1fb92c6ce101fc1f9c98e867a6ab80eb9c679a7a3aa9b99799044cbf",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_collections#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_collections#db_name": {
+      "sourceHash": "e97a0773fb7b656c174155270bd9ded70bc82caa0fc5d65b3ba24871577a5b08",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_collections#items": {
+      "sourceHash": "b2e4e319293d9ad886aca396df9041e14c28b89a41c10d617d419d7bcb2a8109",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_collections#items.collection_name": {
+      "sourceHash": "922214922b48f09e732a98c94e2f91391f0e4782749b280d909ee4d726492883",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#create_time": {
+      "sourceHash": "96d2841cd2dff2bc15e96a8a58fb89f99c264353d5feb186b3ff03ec777e2cf6",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred": {
+      "sourceHash": "c35e0e252737b59b74cd8d475ff67972c24dacdbb0d8aef82836d1b78b042032",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred.client_id": {
+      "sourceHash": "6f6c639e00614ecf5c09775cd9aa4fd51c260f2b0a3739121a20fd3a0a634150",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred.external_id": {
+      "sourceHash": "f3cb685a4c22b33475059a580958fa1a398a5baa492763976e013bf3cc72458d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred.gcp_project_id": {
+      "sourceHash": "38ae036d6de6fcdd323929251e22844a6f0df85b154a1c6e4d04ad3c653028d3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred.role_arn": {
+      "sourceHash": "53814d6634f04a464f4ec1c0417a11f2f49758dc4b052fda0ceac82b94ba8b07",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred.service_account_email": {
+      "sourceHash": "8f852ca0bc636759d57cd089b5ac997c86a6bb2d0906aaff3c2e8a14b7eb8077",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#external_cred.tenant_id": {
+      "sourceHash": "1c9cc6439d55fc47e590e31d93bf71f3f5f2386cbf88de8548059bcfd0e2efd8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#id": {
+      "sourceHash": "ee89a9d208c5631f1822aab954c2699cd0099d5cb6e4bd0b40c1cd52e1763d0a",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#key_identifier": {
+      "sourceHash": "d5c42787f009b9c9afd8f59025a5c875330157f2d8ee53989dc4dce5e28f6539",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#message": {
+      "sourceHash": "386f8c31fe66476c0da588bf2d6dcbecc36afeb9692f1f625d5fa2144c4785a7",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#project_id": {
+      "sourceHash": "8b33f257d8ebd499e9e8ee725048951440a082b12d593d67eb53c0f623206879",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#region_id": {
+      "sourceHash": "35f469b98a892dab1fc6e6593e3d8a0d4ecc3a8f518efa490821415baf40e600",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#related_clusters": {
+      "sourceHash": "97fe2a6148536a80dfd3f5323d86a6b292e3e89e7284c0ab13ec9edde019dfdb",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#related_clusters.cluster_id": {
+      "sourceHash": "3099ec65bb702f9cd6a96da0c91840d87c9156930ceb407c332f84d8dc7d9384",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#related_clusters.cluster_name": {
+      "sourceHash": "57cb3640aaad7545057434dec96979014e8ebbd83346b96c2b5df718fe4f3e8f",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key#status": {
+      "sourceHash": "4fcbb154e1024e2ee6194811861185517440ad6020d81e6d3e458478a49e53a3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred": {
+      "sourceHash": "c35e0e252737b59b74cd8d475ff67972c24dacdbb0d8aef82836d1b78b042032",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred.client_id": {
+      "sourceHash": "6f6c639e00614ecf5c09775cd9aa4fd51c260f2b0a3739121a20fd3a0a634150",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred.external_id": {
+      "sourceHash": "fe5bb527396c1af33b8828f5b9e3e5ecc626702def53a83f668a29e036acd6d8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred.gcp_project_id": {
+      "sourceHash": "38ae036d6de6fcdd323929251e22844a6f0df85b154a1c6e4d04ad3c653028d3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred.role_arn": {
+      "sourceHash": "53814d6634f04a464f4ec1c0417a11f2f49758dc4b052fda0ceac82b94ba8b07",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred.service_account_email": {
+      "sourceHash": "8f852ca0bc636759d57cd089b5ac997c86a6bb2d0906aaff3c2e8a14b7eb8077",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#external_cred.tenant_id": {
+      "sourceHash": "1c9cc6439d55fc47e590e31d93bf71f3f5f2386cbf88de8548059bcfd0e2efd8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#key_identifier": {
+      "sourceHash": "065dc0d2b9558277af68c6eb1d6da865efdd0ca4d0c0d008ca877a6d04af177e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#message": {
+      "sourceHash": "a9565fa6faedec553fe572b83643949cfa6ad5ee0ff8035b96325f7fa807e838",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#project_id": {
+      "sourceHash": "e67fa0026a110998267aa52b952cf88d8480f58c017cd5b0939212e1c061dde2",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#region_id": {
+      "sourceHash": "46109c752923597926651fe9bbf52629ef5f07e5cc7a5b3f620e6f08f1455f96",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_key_validation#success": {
+      "sourceHash": "737c6e9475f91e2959a044ec67e238201cd03cd0b936c028ad581f51076e4600",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys": {
+      "sourceHash": "459eece3c4fb80e31d41b8f8f12189a1c0f11b0475ea42b652d6d634f342684c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.create_time": {
+      "sourceHash": "96d2841cd2dff2bc15e96a8a58fb89f99c264353d5feb186b3ff03ec777e2cf6",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred": {
+      "sourceHash": "c35e0e252737b59b74cd8d475ff67972c24dacdbb0d8aef82836d1b78b042032",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred.client_id": {
+      "sourceHash": "6f6c639e00614ecf5c09775cd9aa4fd51c260f2b0a3739121a20fd3a0a634150",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred.external_id": {
+      "sourceHash": "f3cb685a4c22b33475059a580958fa1a398a5baa492763976e013bf3cc72458d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred.gcp_project_id": {
+      "sourceHash": "38ae036d6de6fcdd323929251e22844a6f0df85b154a1c6e4d04ad3c653028d3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred.role_arn": {
+      "sourceHash": "53814d6634f04a464f4ec1c0417a11f2f49758dc4b052fda0ceac82b94ba8b07",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred.service_account_email": {
+      "sourceHash": "8f852ca0bc636759d57cd089b5ac997c86a6bb2d0906aaff3c2e8a14b7eb8077",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.external_cred.tenant_id": {
+      "sourceHash": "1c9cc6439d55fc47e590e31d93bf71f3f5f2386cbf88de8548059bcfd0e2efd8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.integration_id": {
+      "sourceHash": "ee89a9d208c5631f1822aab954c2699cd0099d5cb6e4bd0b40c1cd52e1763d0a",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.key_identifier": {
+      "sourceHash": "d5c42787f009b9c9afd8f59025a5c875330157f2d8ee53989dc4dce5e28f6539",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.message": {
+      "sourceHash": "386f8c31fe66476c0da588bf2d6dcbecc36afeb9692f1f625d5fa2144c4785a7",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.region_id": {
+      "sourceHash": "35f469b98a892dab1fc6e6593e3d8a0d4ecc3a8f518efa490821415baf40e600",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#customer_managed_encryption_keys.status": {
+      "sourceHash": "4fcbb154e1024e2ee6194811861185517440ad6020d81e6d3e458478a49e53a3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#project_id": {
+      "sourceHash": "e67fa0026a110998267aa52b952cf88d8480f58c017cd5b0939212e1c061dde2",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#region_id": {
+      "sourceHash": "23cc63f4bf848508ddeb30053278c27d8c4422c2f89baa652aa57f64f437e3b9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_customer_managed_encryption_keys#total": {
+      "sourceHash": "97d287497528a4f6ae1a7afcb72957ef5cc4bb9fbc98bbd1269ad6d77021b6f4",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_databases#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_databases#items": {
+      "sourceHash": "a393614dbbbab8c9a696747b974259e2c36cdac88cf75b752f4291aa68dbe90d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_databases#items.db_name": {
+      "sourceHash": "e97a0773fb7b656c174155270bd9ded70bc82caa0fc5d65b3ba24871577a5b08",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_external_id#external_id": {
+      "sourceHash": "1bac140ad931c0ed898b949dc9b71f77f975f27b1c749d48e39f4165bce35662",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_external_id#id": {
+      "sourceHash": "8b3b24ace8dc5a8fe6ec8a71d00d36bfae2972377a7739abfe4f5e5e5579ac08",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_gcp_service_account#id": {
+      "sourceHash": "e7e0c63b8c395352ba886fd3c899bc0cf85f69f3667d849003f90171ca7ff802",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_gcp_service_account#service_account": {
+      "sourceHash": "84d1448e63c60df291a6c2df29c00ed5e74763b2a7a4244e2021086731ee7857",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_indexes#collection_name": {
+      "sourceHash": "922214922b48f09e732a98c94e2f91391f0e4782749b280d909ee4d726492883",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_indexes#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_indexes#db_name": {
+      "sourceHash": "e97a0773fb7b656c174155270bd9ded70bc82caa0fc5d65b3ba24871577a5b08",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_indexes#items": {
+      "sourceHash": "d064ac654c9a739ea300f65454cec6fc84e3caca867261ac1d2bb3e7a0210d6d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_indexes#items.index_name": {
+      "sourceHash": "e71f62a32a28fe586a258e1204959a133c73ea6d8873c1833004fa828c57a80d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_partitions#collection_name": {
+      "sourceHash": "922214922b48f09e732a98c94e2f91391f0e4782749b280d909ee4d726492883",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_partitions#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_partitions#db_name": {
+      "sourceHash": "e97a0773fb7b656c174155270bd9ded70bc82caa0fc5d65b3ba24871577a5b08",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_partitions#items": {
+      "sourceHash": "0f16952054d874da89cea1b5c2db33d42c0653efd72d1e25a79a47aa91811a39",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_partitions#items.partition_name": {
+      "sourceHash": "c9585d2e6b1ca53934fc6f8635de5810092594045fb55284dc1b53c58a635eb0",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoint_services#current_page": {
+      "sourceHash": "05f9e554a3f0b04b570c0e24377b81b5423fe48bf9fcc4b6d85ac217254932ed",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoint_services#endpoint_services": {
+      "sourceHash": "ee33ea2430ac402dd899922355b7d4b54fdd9d1a5a98c3ae525e73a5ccfd616c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoint_services#page_size": {
+      "sourceHash": "b0a2693ae5e580c9dab4ecd5e20e08857e57993937a5008b63380bd5e9b28159",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoint_services#region_id": {
+      "sourceHash": "14a2ef0d5f435404b2ac6d8dc2448a2ffdb088ca72b94507d590ac3ed999b2f3",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoint_services#total_count": {
+      "sourceHash": "bd49f140a2f348614407fa4729f76a440e8984053639f0a8de3e4549d55fd28d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoints#current_page": {
+      "sourceHash": "05f9e554a3f0b04b570c0e24377b81b5423fe48bf9fcc4b6d85ac217254932ed",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoints#endpoints": {
+      "sourceHash": "4b1d2cddc3e85439377da0223257832d8157ff3573573777108be835184921ab",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoints#page_size": {
+      "sourceHash": "b0a2693ae5e580c9dab4ecd5e20e08857e57993937a5008b63380bd5e9b28159",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoints#project_id": {
+      "sourceHash": "6d6c454e1f393a8be7d23a4dc5c564d654d5d88df40456ec8ef7151b6bf29f7c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_private_endpoints#total_count": {
+      "sourceHash": "b2174db4318cb40352b13da1c2e66e76a30508397e40d02db0f3536160ad9db8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#create_time": {
+      "sourceHash": "0802d60ddda06b6480ed8291c12aad161df68879e94be7ba533620dc4154a1c1",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#created_at": {
+      "sourceHash": "3d44337010bfbdf7eea614f64842ccdf0c2104adfdba8114a192b786bcf6abdc",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#id": {
+      "sourceHash": "fdd22945f9a9be299610dd4ea32832e8d40eb9834dbeb7d5b0ae31cca0fa7db4",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#instance_count": {
+      "sourceHash": "e9f49883ca5410e9f8bfb033140a237e1f6cdcc1d3725878c9171c35502efa7e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#name": {
+      "sourceHash": "875ea40080d7838f3d6d5d8e27bd658a1523eb6594a79774ba44dbfb44cade5c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#org_type": {
+      "sourceHash": "4f9a7f5294a5f561149f5f86c9a2a0aaaef60ea3fe7593243e89204674370aa8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#plan": {
+      "sourceHash": "e36d40f60b439d2a5bc5724c5b964e241fac174b506762f333e028c3308b2451",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#project_name": {
+      "sourceHash": "875ea40080d7838f3d6d5d8e27bd658a1523eb6594a79774ba44dbfb44cade5c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_project#region_ids": {
+      "sourceHash": "9c99baa9ef950f2c3af5e7fa1ff2581f1eaa65a07300ce87bfcadb674d65a8f5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#cloud_id": {
+      "sourceHash": "efce58ffdd83b5aa7aa91e9ccbcd86e5ea2729a9d70a589de172d649656a5497",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#items": {
+      "sourceHash": "e0ba1798124b3f60e2324486e1a52ff4a53818dee010d1daf3ab60075a8834a8",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#items.api_base_url": {
+      "sourceHash": "e8122a4e704c250f78f804da80017efb68f743ca20599e0cb2f2885cde7499dd",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#items.cloud_id": {
+      "sourceHash": "8f8652dec6455983091888445f0b23aff175f9b91ee80e5c4a57f74c48e6f6ff",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#items.domain": {
+      "sourceHash": "46c54383e98a2798dea5eacbe26611edb2fe89fc4d93c9025268815af935aabe",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#items.region_id": {
+      "sourceHash": "f89ab2bca4746f6bae36d536e5d9cdd19f89a2665808177e802aaa5c5f469393",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_regions#items.supported_cluster_types": {
+      "sourceHash": "042db6a07a7c0cffa5af7e474fbbf1ea00b1958df7c152ef40bfe8a04008b128",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_roles#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_roles#items": {
+      "sourceHash": "ae903df422b25f9aebf01394c1bdafb89fbc2d74f528aca79ba8602989e0731d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_roles#items.role_id": {
+      "sourceHash": "d23f2f0cfdde4b9e1c6bfd590c1479b9622f1caf5f75c899d23c87bc40ee115d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#create_time": {
+      "sourceHash": "5488aff031412532cc51695acbbbd2cac5f9343c6b92a12a402a45f4a393cdba",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#created_by": {
+      "sourceHash": "7aebffb7138abd1e33fc2e817de3d1a09cbc13c1670c21b59a6d8549e201d491",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#creator_name": {
+      "sourceHash": "03afde6cf5482f50e9f48312387b69ee6932715593fcbe3cce79bda070879529",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#description": {
+      "sourceHash": "1ba25cb7b1218e7cb226e901654ddc32ff39ea531bfdc2a1f836f7c43a43f69e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#id": {
+      "sourceHash": "7c93ecd0db4baa1e73bd42e0368b89c0ff9532dc6638dd64173acce51531f67c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#name": {
+      "sourceHash": "8ee52b5aa1eb1762a57bc1b43df8b7ab19689ac0644a3bf7532ba59b1abd157b",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#org_role_id": {
+      "sourceHash": "95ac0509c036930f6827a59c87a8bb903337cd63757ca0081fd0d4840cad4c67",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#project_assignments": {
+      "sourceHash": "18f32c20be9d855892b14e5b011d7fddc28ad659c154e8a6cf39ae796aff5104",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#project_role_ids": {
+      "sourceHash": "fbbcb6367781b4dead878fa4190b5a66408e63309fa9828d7381b12b82fee464",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#project_scope": {
+      "sourceHash": "e91c344695bb535e8458f0b5b4d3e5328f1933fb96280284d315b17b88e61756",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account#status": {
+      "sourceHash": "4b3f9cb3c8cdc39efc134956432ce787228af555228e32bbe332835df8cbb852",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#create_time": {
+      "sourceHash": "5488aff031412532cc51695acbbbd2cac5f9343c6b92a12a402a45f4a393cdba",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#created_by": {
+      "sourceHash": "7aebffb7138abd1e33fc2e817de3d1a09cbc13c1670c21b59a6d8549e201d491",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#creator_name": {
+      "sourceHash": "03afde6cf5482f50e9f48312387b69ee6932715593fcbe3cce79bda070879529",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#description": {
+      "sourceHash": "1ba25cb7b1218e7cb226e901654ddc32ff39ea531bfdc2a1f836f7c43a43f69e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#expire_time": {
+      "sourceHash": "24482382276274cfc394bd09d4b3106486d10f066ad6dfa4e0c7404db6f34200",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#id": {
+      "sourceHash": "db35668bf942671a28d240a0c52a6df4580d65521e25eff7457762108361eaed",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#name": {
+      "sourceHash": "071dcc9be9f27f8bcbd8e685bd1996a29c872fede988e4beb2dcc6e6382b9dc2",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_key#service_account_id": {
+      "sourceHash": "d097ef1284c45197d0cb149cd3116577656717ab3a993f905e39c61472f28ea6",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#api_key_id": {
+      "sourceHash": "24d0d2f310f6066a10c569715bd4e48d1dea8a62c1d6c0a9531395baaeda572a",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items": {
+      "sourceHash": "2cb75fe9692e8472ac5a8f30fdd4c51a737c0608f90c1f3f042adc9ca5c1b302",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.create_time": {
+      "sourceHash": "5488aff031412532cc51695acbbbd2cac5f9343c6b92a12a402a45f4a393cdba",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.created_by": {
+      "sourceHash": "7aebffb7138abd1e33fc2e817de3d1a09cbc13c1670c21b59a6d8549e201d491",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.creator_name": {
+      "sourceHash": "03afde6cf5482f50e9f48312387b69ee6932715593fcbe3cce79bda070879529",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.description": {
+      "sourceHash": "1ba25cb7b1218e7cb226e901654ddc32ff39ea531bfdc2a1f836f7c43a43f69e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.expire_time": {
+      "sourceHash": "24482382276274cfc394bd09d4b3106486d10f066ad6dfa4e0c7404db6f34200",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.id": {
+      "sourceHash": "db35668bf942671a28d240a0c52a6df4580d65521e25eff7457762108361eaed",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.name": {
+      "sourceHash": "071dcc9be9f27f8bcbd8e685bd1996a29c872fede988e4beb2dcc6e6382b9dc2",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#items.service_account_id": {
+      "sourceHash": "d097ef1284c45197d0cb149cd3116577656717ab3a993f905e39c61472f28ea6",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#name": {
+      "sourceHash": "76eff2551cab8ba72bdb0624bd7a2ce73f8328f12aa8d55dcc0645fe4d86f597",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#service_account_id": {
+      "sourceHash": "d097ef1284c45197d0cb149cd3116577656717ab3a993f905e39c61472f28ea6",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_account_api_keys#total_count": {
+      "sourceHash": "a080c5d8e7148deaa916b1a5bc5a912481931f9889083cd3a3d94ffeccc18d7d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items": {
+      "sourceHash": "2cb75fe9692e8472ac5a8f30fdd4c51a737c0608f90c1f3f042adc9ca5c1b302",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.create_time": {
+      "sourceHash": "5488aff031412532cc51695acbbbd2cac5f9343c6b92a12a402a45f4a393cdba",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.created_by": {
+      "sourceHash": "7aebffb7138abd1e33fc2e817de3d1a09cbc13c1670c21b59a6d8549e201d491",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.creator_name": {
+      "sourceHash": "03afde6cf5482f50e9f48312387b69ee6932715593fcbe3cce79bda070879529",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.description": {
+      "sourceHash": "1ba25cb7b1218e7cb226e901654ddc32ff39ea531bfdc2a1f836f7c43a43f69e",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.id": {
+      "sourceHash": "7c93ecd0db4baa1e73bd42e0368b89c0ff9532dc6638dd64173acce51531f67c",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.name": {
+      "sourceHash": "8ee52b5aa1eb1762a57bc1b43df8b7ab19689ac0644a3bf7532ba59b1abd157b",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.org_role_id": {
+      "sourceHash": "95ac0509c036930f6827a59c87a8bb903337cd63757ca0081fd0d4840cad4c67",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.project_assignments": {
+      "sourceHash": "18f32c20be9d855892b14e5b011d7fddc28ad659c154e8a6cf39ae796aff5104",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.project_role_ids": {
+      "sourceHash": "fbbcb6367781b4dead878fa4190b5a66408e63309fa9828d7381b12b82fee464",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.project_scope": {
+      "sourceHash": "e91c344695bb535e8458f0b5b4d3e5328f1933fb96280284d315b17b88e61756",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#items.status": {
+      "sourceHash": "4b3f9cb3c8cdc39efc134956432ce787228af555228e32bbe332835df8cbb852",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#name": {
+      "sourceHash": "76eff2551cab8ba72bdb0624bd7a2ce73f8328f12aa8d55dcc0645fe4d86f597",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#project_id": {
+      "sourceHash": "bfd8f22f251ae0e70367680ad5fd0a0514d3a0956f658f4b42b945387b527fb5",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#service_account_id": {
+      "sourceHash": "07aa26584865f3ac426ab10ad926897e7d19e137857877cfd56b5c2f79895bb4",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#status": {
+      "sourceHash": "454ac73c6d7eafe411e48cdbe119aae2b41e80ff6dcd16ac7a625366def08f15",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_service_accounts#total_count": {
+      "sourceHash": "a080c5d8e7148deaa916b1a5bc5a912481931f9889083cd3a3d94ffeccc18d7d",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_users#connect_address": {
+      "sourceHash": "a3c48c5a6199733b6c95dead862a4b4c1d895b1f233400a35a4c0e5bc609aef9",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_users#items": {
+      "sourceHash": "001539bce3d9cdba431c029cac1b93166e69cf0858497e3555e154fbad1f003b",
+      "provenance": "translated"
+    },
+    "/terraform/data-sources/zillizcloud_users#items.user_id": {
+      "sourceHash": "7967e089a7b94464ee1b0c6d4b8271e99bcf36f9e5481e40a5eec5c5a5108d01",
+      "provenance": "translated"
     }
   }
 }
