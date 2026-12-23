@@ -118,6 +118,7 @@ paths=(
   "generated/en/manifests/cloud-sdk-derivation.json"
   "generated/ja-JP/manifests/cli-derivation.json"
   "generated/ja-JP/manifests/rest-derivation.json"
+  "generated/ja-JP/manifests/terraform-derivation.json"
   "generated/zh-CN"
   "packages/docs-tooling/src/lark/meta/snapshots"
   "packages/docs-tooling/src/lark/meta/assembly"

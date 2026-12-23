@@ -41,6 +41,7 @@ const restorePaths = [
   'generated/en/manifests/cloud-sdk-derivation.json',
   'generated/ja-JP/manifests/cli-derivation.json',
   'generated/ja-JP/manifests/rest-derivation.json',
+  'generated/ja-JP/manifests/terraform-derivation.json',
   'generated/zh-CN',
   'packages/docs-tooling/src/lark/meta/snapshots',
   'packages/docs-tooling/src/lark/meta/assembly',
@@ -127,6 +128,28 @@ test('source preserves the fixed restore path list exactly', () => {
   assert.ok(match)
   const actualPaths = [...match[1].matchAll(/^\s*"([^"]+)"\s*$/gm)].map((entry) => entry[1])
   assert.deepEqual(actualPaths, restorePaths)
+})
+
+test('restore inputs cover every path required by Reference validation on a sync candidate', () => {
+  const { candidateDerivedPaths } = require('../deploy/contracts/master-tooling-sync.json')
+  const missing = candidateDerivedPaths.filter(entry =>
+    !restorePaths.some(root => entry === root || entry.startsWith(`${root}/`)),
+  )
+  assert.deepEqual(missing, [])
+})
+
+test('exact restore supplies the missing Japanese Terraform manifest to a tooling checkout', () => {
+  const fixture = createFixture()
+  const manifest = 'generated/ja-JP/manifests/terraform-derivation.json'
+  try {
+    git(fixture.work, 'rm', '--', manifest)
+    const result = run(fixture.work, ['--exact', '--ref', fixture.oldSha])
+    assert.equal(result.status, 0, result.stderr)
+    assert.equal(fs.readFileSync(path.join(fixture.work, manifest), 'utf8'), `old:${manifest}\n`)
+    assert.deepEqual(indexInventory(fixture.work, manifest), treeInventory(fixture.work, fixture.oldSha, manifest))
+  } finally {
+    fs.rmSync(fixture.root, { recursive: true, force: true })
+  }
 })
 
 test('restore list covers every REST derivation manifest consumed by build provenance', () => {
