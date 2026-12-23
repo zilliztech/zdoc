@@ -86,10 +86,12 @@ const LOCALIZED_PUBLISH_FILES = Object.freeze([
   'packages/docs-tooling/src/localized-docs/core/legacy-publish.ts',
   'packages/docs-tooling/src/localized-docs/core/publish.ts',
   'packages/docs-tooling/src/localized-docs/adapters/handoff/fetch-build.ts',
+  'packages/docs-tooling/src/localized-docs/adapters/handoff/routing.ts',
 ])
+const GIT_BLOB_DECODER = 'packages/docs-tooling/src/toc/adapters/git-blobs.ts'
 const GIT_TOC_COMPILER_FILES = Object.freeze([
   'packages/docs-tooling/src/toc/adapters/control-plane-blobs.ts',
-  'packages/docs-tooling/src/toc/adapters/git-blobs.ts',
+  GIT_BLOB_DECODER,
   'packages/docs-tooling/src/toc/adapters/control-plane.ts',
   'packages/docs-tooling/src/toc/adapters/dev-sidebar-reader.ts',
   'packages/docs-tooling/src/toc/adapters/fs-reader.ts',
@@ -442,7 +444,12 @@ function generatorFingerprint({
   const identity = rootIdentity || recordDirectoryIdentity(repositoryRoot, fsImpl)
   verifyDirectoryIdentity(identity, fsImpl)
   const resolvedSite = resolveAssemblySite({ site })
-  const inputs = resolvedSite === 'zh-CN' ? [...FINGERPRINT_FILES, ...LOCALIZED_PUBLISH_FILES] : FINGERPRINT_FILES
+  const inputs = [...FINGERPRINT_FILES]
+  if (resolvedSite === 'zh-CN') {
+    inputs.push(...LOCALIZED_PUBLISH_FILES)
+    // Git TOC includes the decoder in tocFiles. Feishu also batches pinned Chinese inputs.
+    if (source !== 'git') inputs.push(GIT_BLOB_DECODER)
+  }
   const files = [...inputs, ...collectFeaturePaths(identity, fsImpl)].map(relativePath => {
     const fact = readRegularFileFact(repositoryRoot, relativePath, `Generator fingerprint file ${relativePath}`, fsImpl, identity)
     if (!fact.present || !fact.valid) throw new Error(`Generator fingerprint file must be a regular non-symlink file: ${relativePath}`)

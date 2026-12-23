@@ -176,26 +176,7 @@ export function resolveLocalizedGuidesOutputPath(
   return resolveLocalizedOutputPath('guides', pageUrl, extension)
 }
 
-export function readPinnedLocalizedPageConfig(
-  repositoryRoot: string,
-  masterCommit: string,
-  page: PageId,
-): PageConfig | null {
-  assertPinnedCommitSha(masterCommit)
-  const idCheck = validatePageId(page)
-  if ('errors' in idCheck) return null
-  const pageDir = `${LOCALIZED_GUIDES_ROOT}/pages/${page}`
-  try {
-    const pageYamlBytes = readPinnedGitBlob(repositoryRoot, masterCommit, `${pageDir}/page.yaml`)
-    const parsed = parseLocalizedPageConfig(page, pageYamlBytes.toString('utf8'), {
-      file: `${pageDir}/page.yaml`,
-      page,
-    })
-    return 'config' in parsed ? parsed.config : null
-  } catch {
-    return null
-  }
-}
+export { readPinnedLocalizedPageConfig } from './routing.ts'
 
 type FetchTargetInput = Pick<BuildLocalizedFetchPageInput, 'page' | 'pageUrl' | 'repositoryRoot' | 'masterCommit' | 'allowedManuals'>
 

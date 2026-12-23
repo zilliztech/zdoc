@@ -1,15 +1,16 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
 import { sha256Hex } from '../../core/types.ts'
-import { buildLocalizedFetchPage, resolveLocalizedFetchTargets, resolveLocalizedGuidesOutputPath, resolveLocalizedOutputPath } from './fetch-build.ts'
+import { buildLocalizedFetchPage, readPinnedLocalizedPageConfig, resolveLocalizedFetchTargets, resolveLocalizedGuidesOutputPath, resolveLocalizedOutputPath } from './fetch-build.ts'
 import {
   computeLocalizedCacheIdentity,
   computePinnedLocalizedInputDigests,
+  createPinnedLocalizedPageReader,
   createLocalizedFetchRoutingContext,
   listPinnedLocalizedPages,
   pinnedLocalizedPages,
@@ -205,6 +206,77 @@ describe('localized-docs handoff adapters (routing & fetch-build)', () => {
     expect(result.receipt.inputs.dev_commit).toBe(devCommit)
     expect(result.receipt.reference_record_id).toBe('recNEW')
     expect(result.receipt.inputs.source_files.some(file => file.path === 'config/guides/zh-CN/Variables.json')).toBe(true)
+  })
+
+  it('batches exact pinned inputs and stays equivalent to individual reads across commits', () => {
+    const repo = makeTempDir('localized-batch-')
+    initGitRepo(repo)
+    const pages = ['one', 'two', 'three']
+    const root = 'localized-docs/zh-CN/guides/pages'
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', '{}')
+    writeRel(repo, 'config/guides/zh-CN/fragments/nested/tip.md', '提示\n')
+    for (const page of pages) {
+      writeRel(repo, `${root}/${page}/page.yaml`, VALID_PAGE_YAML)
+      writeRel(repo, `${root}/${page}/source.md`, '中文\n正文\n')
+    }
+    writeRel(repo, `${root}/two/.baseline.json`, '{}')
+    writeRel(repo, `${root}/three/page.yaml`, 'invalid: [')
+    const sha = commitAll(repo, 'same source blobs with different page IDs')
+    writeRel(repo, `${root}/one/source.md`, 'changed in another commit')
+    writeRel(repo, `${root}/one/page.yaml`, VALID_PAGE_YAML.replace('delete-entities', 'insert-entities'))
+    const newer = commitAll(repo, 'change one page')
+    writeRel(repo, `${root}/two/.baseline.json`, 'dirty')
+    writeRel(repo, `${root}/two/page.yaml`, 'dirty')
+
+    const trace = join(makeTempDir('localized-git-trace-'), 'commands.log')
+    const links = pages.map(page => `https://github.com/zilliztech/zdoc/tree/master/${root}/${page}`)
+    const individual = (commit: string, page: string) => ({
+      pinnedDigests: computePinnedLocalizedInputDigests(repo, commit, page),
+      pinnedPageConfig: readPinnedLocalizedPageConfig(repo, commit, page),
+    })
+    const expected = pages.map(page => individual(sha, page))
+    expect(expected[0].pinnedPageConfig?.en_source?.shared_page).toBe('delete-entities')
+    expect(expected[2].pinnedPageConfig).toBeNull()
+    vi.stubEnv('GIT_TRACE', trace)
+    try {
+      expect(pinnedLocalizedPages(repo, sha, [...links, links[0]])).toEqual(['one', 'three', 'two'])
+      const read = createPinnedLocalizedPageReader(repo, sha, pages)
+      expect(pages.map(read)).toEqual(expected)
+      expect(readFileSync(trace, 'utf8').match(/git cat-file --batch\b/g)).toHaveLength(1)
+      expect(readFileSync(trace, 'utf8').match(/git cat-file blob\b/g)).toHaveLength(2)
+      expect(readFileSync(trace, 'utf8').match(/git ls-tree\b/g)!.length).toBeLessThan(10)
+      const next = createPinnedLocalizedPageReader(repo, newer, pages)
+      expect(next('one')).toEqual(individual(newer, 'one'))
+      expect(next('one').pinnedDigests.content_sha256).not.toEqual(read('one').pinnedDigests.content_sha256)
+      expect(next('one').pinnedPageConfig?.en_source?.shared_page).toBe('insert-entities')
+      expect(read('one')).toEqual(expected[0])
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it('preserves per-page failures for missing or unsafe pinned files in a mixed batch', () => {
+    const repo = makeTempDir('localized-batch-invalid-')
+    initGitRepo(repo)
+    const pages = ['good', 'missing', 'linked', 'directory']
+    const root = 'localized-docs/zh-CN/guides/pages'
+    writeRel(repo, 'config/guides/zh-CN/Variables.json', '{}')
+    for (const page of pages) {
+      writeRel(repo, `${root}/${page}/page.yaml`, VALID_PAGE_YAML)
+      if (page !== 'missing') writeRel(repo, `${root}/${page}/source.md`, VALID_SOURCE_MD)
+    }
+    symlinkSync('source.md', join(repo, root, 'linked/.baseline.json'))
+    writeRel(repo, `${root}/directory/.baseline.json/file`, 'not a baseline')
+    const sha = commitAll(repo, 'unsafe page inputs')
+    const read = createPinnedLocalizedPageReader(repo, sha, pages)
+    expect(read('good')).toEqual({
+      pinnedDigests: computePinnedLocalizedInputDigests(repo, sha, 'good'),
+      pinnedPageConfig: readPinnedLocalizedPageConfig(repo, sha, 'good'),
+    })
+    for (const page of ['missing', 'linked', 'directory', '../invalid']) {
+      expect(() => read(page)).toThrow()
+      expect(() => computePinnedLocalizedInputDigests(repo, sha, page)).toThrow()
+    }
   })
 
   it('changes cache identity when Git Chinese source changes while Feishu record stays unchanged', () => {
