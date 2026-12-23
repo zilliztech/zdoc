@@ -3641,6 +3641,91 @@ metadata:
   Volume/:
     title: Volume
     sidebar_position: 10
+  Client/allocTimestamp.md:
+    description: "Allocates a Milvus hybrid logical timestamp from the proxy and returns it as a decimal string."
+    keywords:
+      - "allocTimestamp"
+      - "hybrid logical timestamp"
+      - "timestamp"
+      - "MilvusClient"
+      - "node.js SDK"
+    sidebar_position: 1
+  Client/deleteClientCommand.md:
+    description: "Removes a previously queued or persistent telemetry command and returns a ResStatus."
+    keywords:
+      - "deleteClientCommand"
+      - "telemetry command"
+      - "command_id"
+      - "MilvusClient"
+      - "node.js SDK"
+    sidebar_position: 2
+  Client/getClientTelemetry.md:
+    description: "Lists connected clients and optionally their aggregated telemetry metrics."
+    keywords:
+      - "getClientTelemetry"
+      - "client telemetry"
+      - "metrics"
+      - "client_id"
+      - "MilvusClient"
+    sidebar_position: 3
+  Client/getComponentStates.md:
+    description: "Gets the proxy's component state, including its own state and the states of its subcomponents."
+    keywords:
+      - "getComponentStates"
+      - "component state"
+      - "proxy"
+      - "health"
+      - "MilvusClient"
+    sidebar_position: 4
+  Client/pushClientCommand.md:
+    description: "Queues a telemetry command for selected clients or a database, delivered on their next heartbeat."
+    keywords:
+      - "pushClientCommand"
+      - "telemetry command"
+      - "target_client_id"
+      - "target_database"
+      - "MilvusClient"
+    sidebar_position: 5
+  Collections/computePhraseMatchSlop.md:
+    added_since: "v3.0.6"
+    description: "Computes the minimum phrase-match slop for each input text against a query phrase."
+    keywords:
+      - "computePhraseMatchSlop"
+      - "phrase match"
+      - "slop"
+      - "text search"
+      - "analyzer_params"
+    sidebar_position: 1
+  Snapshot/exportSnapshot.md:
+    added_since: "v3.0.6"
+    description: "Exports a snapshot as a self-contained bundle to a target S3 path and returns the export job ID."
+    keywords:
+      - "exportSnapshot"
+      - "snapshot export"
+      - "target_s3_path"
+      - "job_id"
+      - "MilvusClient"
+    sidebar_position: 1
+  Snapshot/getExportSnapshotState.md:
+    added_since: "v3.0.6"
+    description: "Gets the progress and the completed bundle's metadata URI for an export snapshot job."
+    keywords:
+      - "getExportSnapshotState"
+      - "snapshot export"
+      - "job status"
+      - "job_id"
+      - "progress"
+    sidebar_position: 2
+  Snapshot/restoreExternalSnapshot.md:
+    added_since: "v3.0.6"
+    description: "Restores an exported snapshot into a new collection and returns the restore job ID."
+    keywords:
+      - "restoreExternalSnapshot"
+      - "snapshot restore"
+      - "snapshot_metadata_uri"
+      - "target_collection_name"
+      - "MilvusClient"
+    sidebar_position: 3
 exclude:
   - ResourceGroup/
   - About.md
@@ -3651,17 +3736,8 @@ exclude:
   - Management/getPersistentSegmentInfo.md
   - Management/getQuerySegmentInfo.md
   - Management/loadBalance.md
-  - Client/allocTimestamp.md
-  - Client/deleteClientCommand.md
-  - Client/getClientTelemetry.md
-  - Client/getComponentStates.md
-  - Client/pushClientCommand.md
   - Client/registerLink.md
-  - Collections/computePhraseMatchSlop.md
   - Management/batchUpdateManifest.md
-  - Snapshot/exportSnapshot.md
-  - Snapshot/getExportSnapshotState.md
-  - Snapshot/restoreExternalSnapshot.md
 milvus_values:
   endpoint: '''localhost:19530'''
   token: root:Milvus

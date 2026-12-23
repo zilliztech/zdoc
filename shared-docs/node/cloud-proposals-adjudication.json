@@ -1,0 +1,460 @@
+{
+  "schema_version": 2,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "node",
+  "mode": "shared-page",
+  "staged": false,
+  "pr_head": "0d416da70c49bc26d0b7f4a1070fd93248feea0f",
+  "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+  "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+  "proposals_sha256": "532917b22a102b21aa9a95629d0f5fc21ed9ecf8110b5a5fd7dbb571e2b97b83",
+  "decisions": [],
+  "items": [],
+  "advisory": [],
+  "manual_items": [
+    {
+      "id": "manual-adopt-new-page-2f8c7abff93e",
+      "page": "Client/allocTimestamp.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method reference for allocating a hybrid logical timestamp; cloud users need it as a standalone page.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "description": "Allocates a Milvus hybrid logical timestamp from the proxy and returns it as a decimal string.",
+        "keywords": [
+          "allocTimestamp",
+          "hybrid logical timestamp",
+          "timestamp",
+          "MilvusClient",
+          "node.js SDK"
+        ],
+        "sidebar_position": 1
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Client/allocTimestamp.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method reference for allocating a hybrid logical timestamp; cloud users need it as a standalone page."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method reference for allocating a hybrid logical timestamp; cloud users need it as a standalone page.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "fda62195c163637053d7d001b6ec1cc2593fbc5659aee8a19f9ca18e62a22adb"
+    },
+    {
+      "id": "manual-adopt-new-page-340a8517917b",
+      "page": "Client/deleteClientCommand.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method for removing a queued telemetry command, part of the client telemetry command workflow.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "description": "Removes a previously queued or persistent telemetry command and returns a ResStatus.",
+        "keywords": [
+          "deleteClientCommand",
+          "telemetry command",
+          "command_id",
+          "MilvusClient",
+          "node.js SDK"
+        ],
+        "sidebar_position": 2
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Client/deleteClientCommand.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method for removing a queued telemetry command, part of the client telemetry command workflow."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method for removing a queued telemetry command, part of the client telemetry command workflow.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "224be2d3961b8e99a41778d4d57432524b2a1e27d1f4f9acf205800da39741e9"
+    },
+    {
+      "id": "manual-adopt-new-page-7bde3767b0cd",
+      "page": "Client/getClientTelemetry.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method that lists connected clients and their telemetry metrics; useful reference for operators.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "description": "Lists connected clients and optionally their aggregated telemetry metrics.",
+        "keywords": [
+          "getClientTelemetry",
+          "client telemetry",
+          "metrics",
+          "client_id",
+          "MilvusClient"
+        ],
+        "sidebar_position": 3
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Client/getClientTelemetry.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method that lists connected clients and their telemetry metrics; useful reference for operators."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method that lists connected clients and their telemetry metrics; useful reference for operators.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "962eb11c48cf130090d1162898403c23cdb0c976cd6398f3c534a912dae252f5"
+    },
+    {
+      "id": "manual-adopt-new-page-d4e64054c571",
+      "page": "Client/getComponentStates.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method returning proxy component state for health checks.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "description": "Gets the proxy's component state, including its own state and the states of its subcomponents.",
+        "keywords": [
+          "getComponentStates",
+          "component state",
+          "proxy",
+          "health",
+          "MilvusClient"
+        ],
+        "sidebar_position": 4
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Client/getComponentStates.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method returning proxy component state for health checks."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method returning proxy component state for health checks.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "616a4eaba7754c4b394e2f405eae71c9928c6a3515d4e810c4e8614703d8f56f"
+    },
+    {
+      "id": "manual-adopt-new-page-5ecb68fcdd83",
+      "page": "Client/pushClientCommand.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method for queueing telemetry commands to clients; pairs with deleteClientCommand.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "description": "Queues a telemetry command for selected clients or a database, delivered on their next heartbeat.",
+        "keywords": [
+          "pushClientCommand",
+          "telemetry command",
+          "target_client_id",
+          "target_database",
+          "MilvusClient"
+        ],
+        "sidebar_position": 5
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Client/pushClientCommand.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method for queueing telemetry commands to clients; pairs with deleteClientCommand."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method for queueing telemetry commands to clients; pairs with deleteClientCommand.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "ef4098013a8fe053f13cc4ae6e104c5558266bc9a4f07d45d45a9d12a29343fe"
+    },
+    {
+      "id": "manual-adopt-new-page-ba95b92850cd",
+      "page": "Client/registerLink.md",
+      "kind": "adopt_new_page",
+      "summary": "Pending upstream addition Client/registerLink.md is currently excluded from manual.yaml.",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Client/registerLink.md (deferred)"
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "dcccc58ed586f19aa19467ae73cb80426b654fe705eac066153ea0cc733dd644"
+    },
+    {
+      "id": "manual-adopt-new-page-ad30acddeece",
+      "page": "Collections/computePhraseMatchSlop.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method for computing phrase-match slop; standalone reference with parameters and returns.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "added_since": "v3.0.6",
+        "description": "Computes the minimum phrase-match slop for each input text against a query phrase.",
+        "keywords": [
+          "computePhraseMatchSlop",
+          "phrase match",
+          "slop",
+          "text search",
+          "analyzer_params"
+        ],
+        "sidebar_position": 1
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Collections/computePhraseMatchSlop.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method for computing phrase-match slop; standalone reference with parameters and returns."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method for computing phrase-match slop; standalone reference with parameters and returns.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "3c8f62c89ffe2bcdb6e64fb27f8df788a130f12e3cc9558dfaa0fd4c0f2f58df"
+    },
+    {
+      "id": "manual-adopt-new-page-ece7c88be40d",
+      "page": "Management/batchUpdateManifest.md",
+      "kind": "adopt_new_page",
+      "summary": "Pending upstream addition Management/batchUpdateManifest.md is currently excluded from manual.yaml.",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Management/batchUpdateManifest.md (deferred)"
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "a260489a6e3dc36dd4b7f7496147d7de9b9faafb80a624215cbf76a7cbb2c8b9"
+    },
+    {
+      "id": "manual-adopt-new-page-1bbb375be053",
+      "page": "Snapshot/exportSnapshot.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method exporting a snapshot bundle; part of the snapshot workflow users need documented.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "added_since": "v3.0.6",
+        "description": "Exports a snapshot as a self-contained bundle to a target S3 path and returns the export job ID.",
+        "keywords": [
+          "exportSnapshot",
+          "snapshot export",
+          "target_s3_path",
+          "job_id",
+          "MilvusClient"
+        ],
+        "sidebar_position": 1
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Snapshot/exportSnapshot.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method exporting a snapshot bundle; part of the snapshot workflow users need documented."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method exporting a snapshot bundle; part of the snapshot workflow users need documented.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "4d2ed2f000b6e9c0a72d8c260c2a59fe29367c376f8a9cb670e8350501d7fac3"
+    },
+    {
+      "id": "manual-adopt-new-page-2af1ac5d9bb7",
+      "page": "Snapshot/getExportSnapshotState.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method polling export job progress; complements exportSnapshot as a reference page.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "added_since": "v3.0.6",
+        "description": "Gets the progress and the completed bundle's metadata URI for an export snapshot job.",
+        "keywords": [
+          "getExportSnapshotState",
+          "snapshot export",
+          "job status",
+          "job_id",
+          "progress"
+        ],
+        "sidebar_position": 2
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Snapshot/getExportSnapshotState.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method polling export job progress; complements exportSnapshot as a reference page."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method polling export job progress; complements exportSnapshot as a reference page.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "0ab4a91c3bf015f6009afe2100592dc3879971ca01ae6e48470d8ff9ff34ddc5"
+    },
+    {
+      "id": "manual-adopt-new-page-45252b912e67",
+      "page": "Snapshot/restoreExternalSnapshot.md",
+      "kind": "adopt_new_page",
+      "summary": "Public SDK method restoring an exported snapshot into a new collection.",
+      "recommended_action": "accept",
+      "action_options": [
+        "accept",
+        "reject",
+        "defer"
+      ],
+      "metadata_draft": {
+        "added_since": "v3.0.6",
+        "description": "Restores an exported snapshot into a new collection and returns the restore job ID.",
+        "keywords": [
+          "restoreExternalSnapshot",
+          "snapshot restore",
+          "snapshot_metadata_uri",
+          "target_collection_name",
+          "MilvusClient"
+        ],
+        "sidebar_position": 3
+      },
+      "evidence": [
+        {
+          "source": "ledger.json",
+          "ref": "Snapshot/restoreExternalSnapshot.md (deferred)"
+        },
+        {
+          "source": "manual-decide",
+          "ref": "adopt: Public SDK method restoring an exported snapshot into a new collection."
+        },
+        {
+          "source": "upstream",
+          "ref": "6661ee1dc524..7c33681d5214"
+        }
+      ],
+      "reason": "Public SDK method restoring an exported snapshot into a new collection.",
+      "gate": "pending; excluded by manual.yaml; accept applies metadata_draft with a full build proof",
+      "base_pin": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
+      "head_pin": "7c33681d5214495e7cc98bbdf2e6a14f140d3bd4",
+      "manual_sha256": "f989775a206fe563c3290a418d89c63907ea7dea77d5be1f37dc6b3da9391ae2",
+      "input_sha256": "26191ee6c3d1e52414d3337aec349be47130bbda8eb1e86106143d2780856933"
+    }
+  ],
+  "not_proposed": []
+}
