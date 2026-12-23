@@ -29,6 +29,8 @@ displayed_sidebar: pythonSidebar
 
 此操作会分页列出项目下的存储卷。
 
+此操作仅在 Zilliz Cloud 上提供。
+
 ## 请求语法\{#request-syntax}
 
 ```python

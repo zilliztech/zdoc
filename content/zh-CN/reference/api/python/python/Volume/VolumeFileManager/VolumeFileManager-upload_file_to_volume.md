@@ -25,17 +25,13 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # upload_file_to_volume()
 
 此操作会将位于指定源路径的本地文件上传到指定托管存储卷内的目标文件路径。
 
-<Admonition type="info" title="Notes">
-
-此操作仅适用于托管存储卷。外部存储卷为只读。
-
-</Admonition>
+> **注意**
+>
+> 此操作仅在 Zilliz Cloud 上可用，且仅适用于托管存储卷。外部存储卷为只读。
 
 ## 请求语法\{#request-syntax}
 

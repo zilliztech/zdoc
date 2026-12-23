@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # describe_volume()
 
-此操作会返回特定存储卷的详细信息。
+此操作会返回特定存储卷的详细信息。此操作仅在 Zilliz Cloud 上可用。
 
 ## 请求语法\{#request-syntax}
 

@@ -25,11 +25,9 @@ displayed_sidebar: pythonSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # session()
 
-此操作创建一个绑定到特定按需集群的轻量级 DQL 会话。通过该会话执行的所有操作都会自动包含目标 `cluster_id`，确保请求在多集群部署中路由到正确的集群。
+此 Zilliz Cloud 操作会创建一个绑定到特定按需集群的轻量级 DQL 会话。通过该会话执行的所有操作都会自动包含目标 `cluster_id`，从而确保请求在多集群部署中路由到正确的集群。
 
 ## 请求语法\{#request-syntax}
 
@@ -89,8 +87,6 @@ entities = session.get(
 )
 ```
 
-<Admonition type="info" title="Notes">
+**注意**
 
-此方法仅适用于按需计算。请使用项目 Endpoint 创建 `MilvusClient`，例如 `https://{project-id}.{region}.api.zillizcloud.com`，并将目标按需集群 ID 传给 `session()`。
-
-</Admonition>
+此方法仅在 Zilliz Cloud 上可用，且仅适用于按需计算。请使用项目 Endpoint 创建 `MilvusClient`，例如 `https://{project-id}.{region}.api.zillizcloud.com`，并将目标按需集群 ID 传递给 `session()`。

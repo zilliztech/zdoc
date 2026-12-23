@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # delete_volume()
 
-此操作会删除一个卷。
+此操作会删除一个卷。此操作仅在 Zilliz Cloud 上受支持。
 
 ## 请求语法\{#request-syntax}
 
@@ -71,4 +71,3 @@ print(f"\nVolume my_volume deleted")
 
 # Volume my_volume deleted
 ```
-

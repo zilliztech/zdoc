@@ -27,7 +27,7 @@ displayed_sidebar: pythonSidebar
 
 # create_volume()
 
-此操作会在指定的项目和区域中创建存储卷。
+此操作会在指定的项目和区域中创建存储卷。该操作仅在 Zilliz Cloud 中可用。
 
 ## 请求语法\{#request-syntax}
 
