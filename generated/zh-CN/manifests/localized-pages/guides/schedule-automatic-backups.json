@@ -5,8 +5,8 @@
   "page": "schedule-automatic-backups",
   "page_url": "tutorials/management/backup-and-restore/schedule-automatic-backups",
   "inputs": {
-    "master_commit": "82643305c4bca674fd572f5abbecbe57cdc67538",
-    "dev_commit": "0a5bd40eedb6a7208f66dabe969ab8d46531d422",
+    "master_commit": "a53d4198172ef31e12f653f641cab79070a4e043",
+    "dev_commit": "297f083487f0e699c3f72002c548adbd261a787d",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51246316015",
+  "fetch_run_id": "51271136978",
   "reference_record_id": "toc57d1891a2ccd7f99bbc63418"
 }

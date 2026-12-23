@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "82643305c4bca674fd572f5abbecbe57cdc67538",
-  "dev_baseline_sha": "0a5bd40eedb6a7208f66dabe969ab8d46531d422",
+  "last_published_master_sha": "a53d4198172ef31e12f653f641cab79070a4e043",
+  "dev_baseline_sha": "297f083487f0e699c3f72002c548adbd261a787d",
   "route": "mixed",
   "sites": {
     "en": {
@@ -33,5 +33,5 @@
       }
     }
   },
-  "updated_at": "2026-12-23T04:53:57.450Z"
+  "updated_at": "2026-12-23T07:29:24.712Z"
 }
