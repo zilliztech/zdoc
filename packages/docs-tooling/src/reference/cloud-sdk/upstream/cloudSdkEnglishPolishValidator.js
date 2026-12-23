@@ -105,6 +105,21 @@ function extractMarkdownLinks(text) {
   return urls
 }
 
+/** Markdown link destinations with their [start, end) spans in the text, so
+ * grounding scans can skip navigation URLs (a link destination is not a
+ * factual claim about the API). */
+function markdownLinkDestinationSpans(text) {
+  const spans = []
+  for (const match of String(text ?? '').matchAll(/\[[^\]]*\]\(([^)\s]+)\)/gu)) {
+    spans.push({url: match[1], start: match.index + match[0].indexOf('(') + 1, end: match.index + match[0].length - 1});
+  }
+  return spans
+}
+
+function inSpans(index, spans) {
+  return spans.some(span => index >= span.start && index < span.end)
+}
+
 function groundingText(candidate) {
   // Hashes are omitted on purpose: a hex digest contains every digit and many
   // short substrings, which would make invented numbers/identifiers pass.
@@ -215,8 +230,13 @@ function validateEnglishPolishText({text, candidate}) {
     if (span && !trimmed.includes(span)) return {ok: false, reason: `code-span-dropped: ${span}`}
   }
   const proposalLinks = extractMarkdownLinks(trimmed)
+  const destinationSpans = markdownLinkDestinationSpans(trimmed)
   for (const url of proposalLinks) {
     if (!/^(?:https?:\/\/|\/|#)/iu.test(url)) return {ok: false, reason: `invalid-link: ${url}`}
+    // Relative destinations are navigation into this documentation site; only
+    // the reference/docs roots are allowed, and ungrounded http(s) URLs stay
+    // rejected by the unknown-url scan below.
+    if (/^\//iu.test(url) && !/^(?:\/(?:reference|docs)(?:\/|$))/iu.test(url)) return {ok: false, reason: `invalid-link: ${url}`}
     if (/^(?:https?:\/\/)?(?:url|link|\.\.\.)$/iu.test(url)) return {ok: false, reason: `invalid-link: ${url}`}
   }
   for (const url of extractMarkdownLinks(candidate.seedText)) {
@@ -227,6 +247,7 @@ function validateEnglishPolishText({text, candidate}) {
   for (const literal of trimmed.match(/\d+(?:\.\d+)?/gu) ?? []) {
     if (!grounding.includes(literal)) return {ok: false, reason: `invented-number: ${literal}`}
   }
+  const endpointGroundingExempt = index => inSpans(index, destinationSpans)
   for (const token of extractCodeSpans(trimmed)) {
     if (!token) return {ok: false, reason: 'empty-code-span'}
     if (!grounding.includes(token)) return {ok: false, reason: `unknown-identifier: ${token}`}
@@ -241,12 +262,12 @@ function validateEnglishPolishText({text, candidate}) {
     if (!grounding.includes(token)) return {ok: false, reason: `unknown-http-method: ${token}`}
   }
   for (const match of trimmed.matchAll(/\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+\/[A-Za-z0-9_{}/.:-]+/gu)) {
-    if (!grounding.includes(match[0])) return {ok: false, reason: `invented-endpoint: ${match[0]}`}
+    if (!grounding.includes(match[0]) && !endpointGroundingExempt(match.index)) return {ok: false, reason: `invented-endpoint: ${match[0]}`}
   }
   for (const match of trimmed.matchAll(/(?:^|[\s`(])(\/[A-Za-z0-9][A-Za-z0-9_{}/.:-]*)/gu)) {
     const endpoint = match[1]
     if (endpoint.startsWith('//')) continue
-    if (!grounding.includes(endpoint)) return {ok: false, reason: `invented-endpoint: ${endpoint}`}
+    if (!grounding.includes(endpoint) && !endpointGroundingExempt(match.index + 1)) return {ok: false, reason: `invented-endpoint: ${endpoint}`}
   }
   for (const token of trimmed.match(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/gu) ?? []) {
     if (!grounding.includes(token)) return {ok: false, reason: `unknown-enum: ${token}`}
