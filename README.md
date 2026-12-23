@@ -214,6 +214,19 @@ Logical content ownership above is distinct from Git branch ownership. [`deploy/
 - `masterAuthoritativePaths` are exact policy or preserved-content exceptions inside otherwise dev-owned roots. They remain master-owned and are carried into dev by the sync workflow.
 - `candidateDerivedPaths` are regenerated and validated on the exact sync candidate; do not hand-edit them. They are the localization input inventory and the REST reference derivation set (generated REST pages for en/zh-CN/ja-JP, `restful.sidebar.js`, the per-locale `rest-derivation.json` manifests, and the Reference manifest pair). They may sit below dev-owned roots and stay dev-owned for every other gate, so `master` still may not edit them; the preserved REST landing pages inside the REST output directory stay master-authoritative.
 
+#### Locale activation lockstep
+
+Each generated-reference lane declares which localized derivation sets the sync candidate regenerates in its `lane.yaml` under `translation.publication_locales` (`rest`/`cli` are live for zh-CN + ja-JP; `terraform` and `cloud-sdk` are zh-CN-only today). `scripts/docs-workflow/sync-derived-paths.js` derives the regeneration phases and the contract universe from those declarations, and `pnpm check:sync-policy` fails any master PR — and re-verifies at sync time — when the declarations and `deploy/contracts/master-tooling-sync.json` `candidateDerivedPaths` disagree in either direction.
+
+To activate a lane locale (for example the terraform or cloud-sdk ja-JP flip), land **one** reviewed PR with exactly two edits:
+
+1. add the locale to that lane's `translation.publication_locales`, and
+2. add the locale's derived paths under `candidateDerivedPaths` in `deploy/contracts/master-tooling-sync.json`.
+
+`check:sync-policy` green on that PR proves the lockstep; the lane's ja overlay/precondition work is documented in [runbook/terraform-reference-pipeline.md](runbook/terraform-reference-pipeline.md) and [runbook/cloud-sdk-reference-pipeline.md](runbook/cloud-sdk-reference-pipeline.md).
+
+> **Inspecting translation/publication state:** `content`, `generated` and `i18n` trees are dev-owned publication state. A master checkout carries stale dev-owned leftovers, so any page-count or translation-coverage inspection must run against `dev` or a sync candidate — never against `master` (a 2026-12-22 operator survey measured phantom translation gaps this way).
+
 For each PR targeting master, the blocking sync rehearsal pins the current master and dev tips together. It merges the event's exact PR head into that master locally, even on a delayed run. A conflict stops the check before rehearsal. Stacked PRs keep their event merge preview.
 
 The [rehearsal](scripts/docs-workflow/rehearse-sync-candidate.js) composes the preview with pinned dev, regenerates derived groups, verifies the candidate, compiles regenerated Markdown and runs `pnpm test:translation`. On failure, it compares against the same master and dev snapshots in a separate checkout. Inspect both logs if master fails too. No branch is pushed.
