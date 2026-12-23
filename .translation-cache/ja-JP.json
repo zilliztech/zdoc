@@ -2630,6 +2630,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-lake-search.md",
       "translatedAt": "2026-12-16T18:34:21.789Z"
     },
+    "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md": {
+      "sourceHash": "4d3d28df8f0440feb7ead720f75d0b07980fcb3aebeeaa6f5037fc57c4739cf4",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md",
+      "translatedAt": "2026-12-23T16:21:16.498Z"
+    },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start.md": {
       "sourceHash": "29d25805915ffc0456ce76ae378d87553c4488a181ad831830d593e8713cbd34",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start.md",
@@ -2854,6 +2859,16 @@
       "sourceHash": "95124e65fc6c7d8ede5b22702201aed79f569dd98f3cba2b8980685c9a2090e4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/select-zilliz-cloud-service-plans.md",
       "translatedAt": "2026-12-16T18:34:21.789Z"
+    },
+    "content/en/guides/tutorials/get-started/what-is-zilliz-studio.md": {
+      "sourceHash": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/what-is-zilliz-studio.md",
+      "translatedAt": "2026-12-23T16:21:16.498Z"
+    },
+    "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md": {
+      "sourceHash": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/zilliz-studio-key-concepts.md",
+      "translatedAt": "2026-12-23T16:21:16.498Z"
     },
     "content/en/guides/tutorials/home.md": {
       "sourceHash": "07f4aaec526bfd71e60e70f945f014396c491aa00c9a06a973a03058ba1f1744",
