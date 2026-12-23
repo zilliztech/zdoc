@@ -329,8 +329,20 @@ async function runFullPureGitSiteRound({ fx, site, runId, workspaceName }) {
     )
   }
 
-  // Write empty valid media manifest (0 Feishu records -> 0 media refs)
-  writeRel(workspace, mediaManifestRel, `${JSON.stringify({ schemaVersion: 1, entries: [] }, null, 2)}\n`)
+  // Exercise the actual Fetch CLI without source credentials, including cache recovery.
+  const report = 'tmp/git-media-report.json'
+  for (const args of [
+    ['--mode', 'recovery', '--cache-state', 'missing'],
+    ['--mode', 'incremental', '--cache-state', 'valid', '--plan', planRel, '--previous-manifest', mediaManifestRel],
+  ]) {
+    execFileSync(process.execPath, [
+      path.join(__dirname, 'guides-media-prefetch.js'), '--source-dir', sourceDirRel,
+      '--output', mediaManifestRel, '--report', report, '--snapshot', snapshotRel,
+      '--upload-mode', 'skip', ...args,
+    ], { cwd: workspace, env: cleanLarkEnv({ GUIDES_TOC_SOURCE: 'git' }) })
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(workspace, mediaManifestRel))).entries, [])
+    assert.equal(JSON.parse(fs.readFileSync(path.join(workspace, report))).metrics.resolvedByNetwork, 0)
+  }
 
   // 3. Render readiness check (validates assertSourceCompleteness against virtual root stub + handoff bundles)
   const readiness = validateGuidesRenderReadiness({

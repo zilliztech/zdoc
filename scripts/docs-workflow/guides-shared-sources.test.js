@@ -485,6 +485,21 @@ test('generation resolves the record-id ambiguity while the legacy docx source s
   assert.equal(bundle.outcomes[0].status, 'success', JSON.stringify(bundle.outcomes))
 })
 
+test('Git TOC cannot request old Feishu headings on first activation', {timeout: 120000}, async t => {
+  const options = await fixture(t)
+  await write(options.sourceDir, 'reader.json', JSON.stringify(inbound))
+  await injectLegacySource(options)
+  options.candidate.records.push({record_id: 'reader', source_file: 'reader.json', table_id: 'reader-table'})
+  let reads = 0
+  options.candidate.control_plane_source = 'git-toc'
+  const bundle = await generateSharedSources(options, {
+    fetchOld: async () => { reads++; return {blocks: {items: [heading]}} },
+  })
+  assert.equal(reads, 0)
+  assert.equal(bundle.outcomes[0].code, 'ACTIVATE_CHECK_FAILED')
+  assert.notEqual(bundle.outcomes[0].status, 'success')
+})
+
 test('legacy fallback with empty snapshot paths survives source and publication authentication', {timeout: 120000}, async t => {
   const options = await fixture(t)
   await write(options.sourceDir, 'reader.json', JSON.stringify(inbound))
