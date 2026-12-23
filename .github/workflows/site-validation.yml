@@ -350,6 +350,8 @@ jobs:
         # Docusaurus reads git log --name-status for dates and authors. Rename
         # similarity would fetch historical blobs in this partial clone.
         env:
+          # This runner builds English and Japanese once and discards the cache.
+          DOCUSAURUS_NO_PERSISTENT_CACHE: '1'
           GIT_CONFIG_COUNT: '1'
           GIT_CONFIG_KEY_0: diff.renames
           GIT_CONFIG_VALUE_0: 'false'

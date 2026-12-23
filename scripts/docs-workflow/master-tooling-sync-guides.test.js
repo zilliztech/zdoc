@@ -379,6 +379,18 @@ test('exact merge produces the versioned receipt only for a confirmed publicatio
   assert.equal(fs.readFileSync(env.GITHUB_OUTPUT, 'utf8'), 'published=true\n')
 })
 
+test('only the temporary English build opts out of persistent cache writes by default', () => {
+  const key = 'DOCUSAURUS_NO_PERSISTENT_CACHE'
+  const overrides = (site, env) => validation(site, env).filter(command => command.includes(key))
+  for (const env of [{}, {GIT_CONFIG_COUNT: '0'}]) {
+    const commands = overrides('en', env)
+    assert.equal(commands.length, 1)
+    assert.match(commands[0], /DOCUSAURUS_NO_PERSISTENT_CACHE=1 pnpm build:en /)
+    assert.deepEqual(overrides('zh-CN', env), [])
+  }
+  assert.deepEqual(overrides('en', {[key]: ''}), [])
+})
+
 test('Feature replay can request site validation with the ambient environment', () => {
   for (const site of ['en', 'zh-CN']) {
     assert.deepEqual(validation(site), validation(site, process.env))
