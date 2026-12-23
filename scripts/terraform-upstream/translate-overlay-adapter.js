@@ -120,6 +120,31 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
     } catch (error) {
         if (error.code === 'TRANSLATION_INCOMPLETE') {
             const state = collectTerraformTranslationState({pages, translations, provenanceState, changedKeys: [], locale})
+            // The stage's recomputed pending artifact carries plan-era reasons
+            // ('missing'); the runtime's unresolved entries carry the
+            // execution reasons ('omitted-by-model', 'validation-failed' with
+            // the validator detail). Prefer the runtime reason per key so the
+            // run evidence is self-explaining.
+            const unresolvedByKey = new Map((error.stage?.unresolved ?? []).map(entry => [entry.id ?? entry.key, entry]))
+            const pendingEntries = []
+            const seenRows = new Set()
+            for (const entry of error.pending?.pending ?? []) {
+                const descriptor = state.keyMap.get(entry.key)
+                const runtime = unresolvedByKey.get(entry.key)
+                const detail = runtime?.detail ?? entry.detail ?? null
+                const row = {
+                    label: descriptor?.label ?? entry.key,
+                    reason: runtime?.reason ?? entry.reason ?? 'pending',
+                    ...(detail ? {detail} : {}),
+                }
+                // Per-key rows can share a label (label-deduped identity keys
+                // like `description:Resource ID` and `description:Resource ID
+                // [description]`); the evidence dedupes identical rows.
+                const rowKey = `${row.label}\u0000${row.reason}\u0000${row.detail ?? ''}`
+                if (seenRows.has(rowKey)) continue
+                seenRows.add(rowKey)
+                pendingEntries.push(row)
+            }
             return {
                 lane: 'terraform',
                 locale,
@@ -127,6 +152,7 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
                 status: 'incomplete',
                 pendingCount: error.gate?.pendingCount ?? 0,
                 pending: pendingLabelsFromArtifact(state, error.pending),
+                pendingEntries,
                 writtenPaths: [],
             }
         }
