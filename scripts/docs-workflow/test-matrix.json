@@ -1528,6 +1528,23 @@
       "reason": "Global <UI> inline console-label MDX component must render <strong className=\"zd-ui-label\"> across English and Chinese copy, empty/nested children, and SSR while remaining globally registered in MDXComponents."
     },
     {
+      "id": "docs-ui-image-carousel",
+      "paths": [
+        "packages/docs-ui/src/shared/components/ImageCarousel/**",
+        "packages/docs-ui/src/runtime.ts"
+      ],
+      "focusedTests": [
+        "pnpm vitest run packages/docs-ui/src/shared/components/ImageCarousel/index.test.tsx"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Global <ImageCarousel> MDX component must turn each authored Markdown image into one slide labeled by its title or alt text, advance on the progress timer, stop autoplay after manual tab, swipe, or keyboard navigation, hide inactive slides from assistive technology, and render a lone image without controls. Images stay plain Markdown so Image Offload rewrites them. The runtime barrel re-exports shared components, so its changes are typechecked here."
+    },
+    {
       "id": "translation-quality-assets",
       "paths": [
         "scripts/translation/tm-retrieve*",
