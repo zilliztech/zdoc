@@ -52,6 +52,7 @@ function makeSchema() {
         attributes: {
             id: {type: 'string', computed: true, description: 'Resource ID'},
             name: {type: 'string', computed: true, description: 'The name of the cluster.'},
+            kms_key_url: {type: 'string', optional: true, sensitive: true, description: 'Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions.'},
         },
     }
     return {
@@ -112,6 +113,7 @@ async function writeMeta(root, schema) {
             'Resource ID': '资源 ID',
             'The name of the cluster.': '集群名称。',
             'Zilliz Cloud API Key': 'Zilliz Cloud API 密钥',
+            'Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions.': '现有 Azure AES Key Vault 密钥 URL（不带版本）。需要 encrypt、decrypt 和 get 权限。',
         },
     })
     writeJson(path.join(root, 'fragment-inventory.json'), {schemaVersion: '1.0', pageCount: 0, locales: {}, pages: []})
@@ -165,15 +167,16 @@ test('report mode lists pending ja keys with zero model calls and zero repo writ
     assert.equal(result.status, 'reported')
     assert.equal(result.lane, 'terraform')
     assert.equal(result.locale, 'ja-JP')
-    // 3 page summaries + 5 attribute descriptions = 8 pending keys. The
+    // 3 page summaries + 6 attribute descriptions = 9 pending keys. The
     // pending list carries human-readable labels and collapses the two shared
     // "Resource ID"/"The name of the cluster." description labels, so it has
-    // 6 unique entries.
-    assert.equal(result.pendingCount, 8)
+    // 7 unique entries.
+    assert.equal(result.pendingCount, 9)
     assert.deepEqual(result.pending, [
         '/terraform summary',
         '/terraform/data-sources/zillizcloud_cluster summary',
         '/terraform/resources/zillizcloud_cluster summary',
+        'description:Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions.',
         'description:Resource ID',
         'description:The name of the cluster.',
         'description:Zilliz Cloud API Key',
@@ -216,7 +219,7 @@ test('a complete apply writes the ja overlay and provenance with identity keys a
         '/terraform/data-sources/zillizcloud_cluster',
         '/terraform/resources/zillizcloud_cluster',
     ])
-    assert.equal(Object.keys(overlay.descriptions).length, 5)
+    assert.equal(Object.keys(overlay.descriptions).length, 6)
     for (const [key, value] of Object.entries(overlay.descriptions)) {
         assert.ok(key.includes('#'), `description keys must be identity keys, got ${key}`)
         assert.notEqual(value, '')
@@ -224,7 +227,7 @@ test('a complete apply writes the ja overlay and provenance with identity keys a
     const provenance = JSON.parse(fs.readFileSync(path.join(metaRoot, 'i18n', 'ja-JP.provenance.json'), 'utf8'))
     assert.equal(provenance.locale, 'ja-JP')
     assert.equal(provenance.descriptionsKey, 'identity')
-    assert.equal(Object.keys(provenance.descriptions).length, 5)
+    assert.equal(Object.keys(provenance.descriptions).length, 6)
     for (const group of [provenance.summaries, provenance.descriptions]) {
         for (const entry of Object.values(group)) {
             assert.equal(entry.provenance, 'translated')
@@ -250,15 +253,53 @@ test('an incomplete apply writes nothing into the lane meta tree and reports the
         })),
     })
     assert.equal(result.status, 'incomplete')
-    assert.equal(result.pendingCount, 6)
+    assert.equal(result.pendingCount, 7)
     assert.deepEqual(result.pending, [
         '/terraform/data-sources/zillizcloud_cluster summary',
+        'description:Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions.',
         'description:Resource ID',
         'description:The name of the cluster.',
         'description:Zilliz Cloud API Key',
     ])
+    // Each pending key carries its stage reason so the run evidence is
+    // self-explaining (execution reasons from the runtime's unresolved
+    // entries, deduplicated per label+reason row in artifact order).
+    assert.deepEqual(
+        result.pendingEntries.map(entry => `${entry.label} — ${entry.reason}`),
+        [
+            '/terraform/data-sources/zillizcloud_cluster summary — omitted-by-model',
+            'description:Zilliz Cloud API Key — omitted-by-model',
+            'description:Resource ID — omitted-by-model',
+            'description:The name of the cluster. — omitted-by-model',
+            'description:Existing Azure AES Key Vault key URL without a version, for example https://customer-kms.vault.azure.net/keys/cmek-key. Requires encrypt, decrypt and get permissions. — omitted-by-model',
+        ],
+    )
     assert.deepEqual(result.writtenPaths, [])
     assert.deepEqual(fs.readdirSync(path.join(metaRoot, 'i18n')).sort(), before)
+})
+
+test('validation rejections surface their validator reason in the pending evidence', async () => {
+    const metaRoot = tempDir('tf-overlay-')
+    await writeMeta(metaRoot, makeSchema())
+    const result = await runLaneOverlay({
+        locale: 'ja-JP',
+        mode: 'apply',
+        metaRoot,
+        translation: translationWiring(makeClient({
+            // Every item translates, except the URL-bearing description whose
+            // translation drops the URL — the shared validator rejects it
+            // deterministically (reference-token-mismatch) after retries.
+            translations: items => Object.fromEntries(items.map(item => [
+                item.id,
+                /Azure AES Key Vault key URL/.test(item.text) ? '日文:（URL 已丢失）' : `日文:${item.text}`,
+            ])),
+        })),
+    })
+    assert.equal(result.status, 'incomplete')
+    const rejected = result.pendingEntries.find(entry => entry.label.includes('Azure AES Key Vault key URL'))
+    assert.ok(rejected, 'the URL-bearing description must be pending')
+    assert.equal(rejected.reason, 'validation-failed')
+    assert.match(rejected.detail, /reference-token-mismatch/)
 })
 
 test('the adapter refuses locales outside the terraform translation set', async () => {

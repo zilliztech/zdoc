@@ -169,7 +169,15 @@ test('always retains json and markdown evidence, including for an incomplete run
     const outDir = tempDir()
     const stub = {
         async runLaneOverlay({locale, mode}) {
-            return {lane: 'terraform', locale, mode, status: 'incomplete', pendingCount: 7, pending: ['k1', 'k2'], writtenPaths: []}
+            return {
+                lane: 'terraform', locale, mode, status: 'incomplete', pendingCount: 7,
+                pending: ['k1', 'k2'],
+                pendingEntries: [
+                    {label: 'k1', reason: 'validation-failed', detail: 'code-token-mismatch'},
+                    {label: 'k2', reason: 'omitted-by-model'},
+                ],
+                writtenPaths: [],
+            }
         },
     }
     const result = await runOverlayTranslation({
@@ -182,6 +190,10 @@ test('always retains json and markdown evidence, including for an incomplete run
     })
     assert.equal(result.status, 'incomplete')
     assert.equal(result.pendingCount, 7)
+    assert.deepEqual(result.pendingEntries, [
+        {label: 'k1', reason: 'validation-failed', detail: 'code-token-mismatch'},
+        {label: 'k2', reason: 'omitted-by-model'},
+    ])
     const json = JSON.parse(fs.readFileSync(path.join(outDir, 'run-report.json'), 'utf8'))
     assert.equal(json.schemaVersion, '1.0')
     assert.equal(json.lane, 'terraform')
@@ -192,11 +204,16 @@ test('always retains json and markdown evidence, including for an incomplete run
     assert.equal(json.budgetUsd, 5)
     assert.equal(json.maxItems, 600)
     assert.deepEqual(json.writtenPaths, [])
+    assert.deepEqual(json.pendingEntries, [
+        {label: 'k1', reason: 'validation-failed', detail: 'code-token-mismatch'},
+        {label: 'k2', reason: 'omitted-by-model'},
+    ])
     assert.ok(json.generatedAt)
     const markdown = fs.readFileSync(path.join(outDir, 'run-report.md'), 'utf8')
     assert.match(markdown, /incomplete/)
     assert.match(markdown, /pending: 7/)
-    assert.match(markdown, /k1/)
+    assert.match(markdown, /k1 — validation-failed: code-token-mismatch/)
+    assert.match(markdown, /k2 — omitted-by-model/)
 })
 
 test('parseOverlayArgs applies the documented defaults', () => {
