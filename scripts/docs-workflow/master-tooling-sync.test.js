@@ -108,14 +108,10 @@ test('validates the exact candidate-derived ownership contract', () => {
   assert.deepEqual(validated.candidateDerivedPaths, [inventoryPath]);
   assert.deepEqual([...contract.candidateDerivedPaths].sort(), supportedCandidateDerivedPaths());
 
-  // The supported universe still contains the dormant terraform ja paths the
-  // contract omits (#2625): the structural check accepts them, the active
-  // lockstep (assertPhasesMatchContract / check:sync-policy) rejects them.
+  // The supported universe and the contract agree while the terraform ja
+  // publication locales are active; any drift is caught by the lockstep.
   const dormantDelta = [...SUPPORTED_CANDIDATE_DERIVED_PATHS].filter(p => !contract.candidateDerivedPaths.includes(p)).sort();
-  assert.deepEqual(dormantDelta, [
-    'generated/ja-JP/manifests/terraform-derivation.json',
-    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform',
-  ]);
+  assert.deepEqual(dormantDelta, []);
 
   const missing = contractInput();
   delete missing.candidateDerivedPaths;

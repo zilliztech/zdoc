@@ -24,10 +24,15 @@ const contract = loadContract({cwd: repositoryRoot});
 const LIVE_DECLARATIONS = Object.freeze({
   rest: ['zh-CN', 'ja-JP'],
   cli: ['zh-CN', 'ja-JP'],
-  terraform: ['zh-CN'],
+  terraform: ['zh-CN', 'ja-JP'],
   'cloud-sdk': ['zh-CN'],
 });
 const TERRAFORM_JA_PATHS = Object.freeze([...LANE_PUBLICATION_PATH_GROUPS.terraform['ja-JP']]);
+const ZH_ONLY_TERRAFORM_DECLARATIONS = Object.freeze({...LIVE_DECLARATIONS, terraform: ['zh-CN']});
+const ZH_ONLY_TERRAFORM_CONTRACT = Object.freeze({
+  ...contract,
+  candidateDerivedPaths: contract.candidateDerivedPaths.filter(path => !TERRAFORM_JA_PATHS.includes(path)),
+});
 
 
 const EN_PAGE = 'content/en/reference/api/restful/restful/v2/control-plane/project-operations-v2/upgrade-project-v2.mdx';
@@ -301,47 +306,47 @@ test('phase path sets partition the contract exactly under the live publication 
 test('a declared terraform ja path while publication_locales lacks ja fails naming lane and locale', () => {
   // Regression for the 2026-12-22 sync failure: the contract must not demand
   // ja paths the dormant generator never produces, at any layer.
-  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_PATHS].sort()};
-  assert.throws(() => assertPhasesMatchContract(jaContract), /terraform.*ja-JP/);
+  assert.throws(
+    () => assertPhasesMatchContract(contract, {publicationLocales: ZH_ONLY_TERRAFORM_DECLARATIONS}),
+    /terraform.*ja-JP/,
+  );
   const {root, dev, tooling} = fixture();
   const runner = fakeRunner(root);
   assert.throws(
-    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract: jaContract, environment: ENVIRONMENT, run: runner.run, publicationLocales: LIVE_DECLARATIONS}),
+    () => regenerateSyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, contract, environment: ENVIRONMENT, run: runner.run, publicationLocales: ZH_ONLY_TERRAFORM_DECLARATIONS}),
     /terraform.*ja-JP/,
   );
   assert.deepEqual(runner.calls, []);
 });
 
 test('activating terraform ja in publication_locales without contract entries fails the other direction', () => {
-  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
-  assert.throws(() => assertPhasesMatchContract(contract, {publicationLocales: flipped}), /terraform.*ja-JP/);
+  const flipped = {...ZH_ONLY_TERRAFORM_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  assert.throws(() => assertPhasesMatchContract(ZH_ONLY_TERRAFORM_CONTRACT, {publicationLocales: flipped}), /terraform.*ja-JP/);
 });
 
 test('a completed flip passes: ja declaration, ja contract entries, full universe', () => {
-  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
-  const jaContract = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, ...TERRAFORM_JA_PATHS].sort()};
-  assert.doesNotThrow(() => assertPhasesMatchContract(jaContract, {publicationLocales: flipped}));
-  assert.deepEqual(activeDerivedPaths({publicationLocales: flipped}), [...jaContract.candidateDerivedPaths].sort());
+  assert.doesNotThrow(() => assertPhasesMatchContract(contract, {publicationLocales: LIVE_DECLARATIONS}));
+  assert.deepEqual(activeDerivedPaths({publicationLocales: LIVE_DECLARATIONS}), [...contract.candidateDerivedPaths].sort());
   assert.ok(allDerivedPaths().includes(TERRAFORM_JA_PATHS[0]));
 });
 
 test('lockstep drift names the exact half-applied path and never claims an en gate', () => {
   // Review findings I-1/I-2: the per-group `every` check missed half-applied
   // groups and asserted a false en gate state on every drift message.
-  const halfApplied = {...contract, candidateDerivedPaths: [...contract.candidateDerivedPaths, TERRAFORM_JA_PATHS[0]].sort()};
+  const halfApplied = contract;
   let message = '';
   try {
-    assertPhasesMatchContract(halfApplied);
+    assertPhasesMatchContract(halfApplied, {publicationLocales: ZH_ONLY_TERRAFORM_DECLARATIONS});
   } catch (error) {
     message = error.message;
   }
   assert.match(message, /terraform: ja-JP path generated\/ja-JP\/manifests\/terraform-derivation\.json is declared in candidateDerivedPaths but the publication does not activate it/);
   assert.doesNotMatch(message, /does not activate en/);
 
-  const flipped = {...LIVE_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
+  const flipped = {...ZH_ONLY_TERRAFORM_DECLARATIONS, terraform: ['zh-CN', 'ja-JP']};
   let flipMessage = '';
   try {
-    assertPhasesMatchContract(contract, {publicationLocales: flipped});
+    assertPhasesMatchContract(ZH_ONLY_TERRAFORM_CONTRACT, {publicationLocales: flipped});
   } catch (error) {
     flipMessage = error.message;
   }
