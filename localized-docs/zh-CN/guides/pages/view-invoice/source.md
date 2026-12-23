@@ -187,12 +187,6 @@ Zilliz Cloud 按月度出账单，您可以根据账单数据与 Zilliz Cloud �
 
 <TabItem value="bash">
 
-<Admonition type="info" title="说明">
-
-查看发票列表的 RESTful API 目前还处于公测阶段，如需使用请[联系我们](http://support.zilliz.com.cn)。
-
-</Admonition>
-
 以下为示例代码，请将示例中的 `{TOKEN}` 替换为您自己的Zilliz Cloud API 密钥。同时，请确保使用的 API 密钥具备[组织管理员或组织账单管理员的角色](./manage-platform-roles)。
 
 以下 `GET` 请求可用于查看您组织中的所有账单。
@@ -260,12 +254,6 @@ API 返回的结果中，所有金额单位为分。
 </TabItem>
 
 <TabItem value="bash">
-
-<Admonition type="info" title="说明">
-
-查看发票详情的 RESTful API 目前还处于公测阶段，如需使用请[联系我们](http://support.zilliz.com.cn)。
-
-</Admonition>
 
 以下为示例代码，请将示例中的 `{TOKEN}` 替换为您自己的Zilliz Cloud API 密钥。同时，请确保使用的 API 密钥具备[组织管理员或组织账单管理员的角色](./manage-platform-roles)。
 

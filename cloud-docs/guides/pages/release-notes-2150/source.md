@@ -15,7 +15,7 @@ This release is compatible with **Milvus v2.5.x**.
 
 - For those clusters created before this release, you may need to click the yellow-squared button as shown in the following figure to try the functions and features of Milvus v2.5.x.
 
-Currently, all Milvus v2.5.x features are still in **PUBLIC PREVIEW**.
+Milvus v2.5.x features are available after the upgrade.
 
 ![GeJSbANVto14OtxFg6zcPFAYnZz](https://zdoc-images.s3.us-west-2.amazonaws.com/gejsbanvto14otxfg6zcpfaynzz.png "GeJSbANVto14OtxFg6zcPFAYnZz")
 

@@ -2735,7 +2735,7 @@ Zilliz Cloud 提供的 AUTOINDEX 已经极大地降低了执行 ANN Search 的�
 
 <Admonition type="info" title="说明">
 
-查询参数 `Level` 当前仍处于公测阶段。如果您设置了高于 `5` 的值而搜索结果没有变化，您的 Cluster 可能尚未支持该参数。您可以继续按照 `1` - `5` 的范围调节召回效果或联系 [Zilliz Cloud 支持](https://zilliz.com.cn/contact-sales)。
+如果您设置了高于 `5` 的值而搜索结果没有变化，您的 Cluster 可能尚未支持该参数。您可以继续按照 `1` - `5` 的范围调节召回效果或联系 [Zilliz Cloud 支持](https://zilliz.com.cn/contact-sales)。
 
 </Admonition>
 
@@ -3020,7 +3020,7 @@ zilliz vector search \
 
 <Admonition type="info" title="说明">
 
-查询参数 `enable_recall_rate` 当前仍处于公测阶段。您的集群可能尚未支持该参数。如需体验，可以联系 [Zilliz Cloud 支持](https://zilliz.com.cn/contact-sales)。
+您的集群可能尚未支持查询参数 `enable_recall_rate`。如需协助，可以联系 [Zilliz Cloud 支持](https://zilliz.com.cn/contact-sales)。
 
 </Admonition>
 

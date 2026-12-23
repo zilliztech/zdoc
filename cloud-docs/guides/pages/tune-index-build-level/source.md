@@ -9,7 +9,7 @@ Zilliz Cloud introduces a parameter called `build_level`, which allows users to 
 
 <Admonition type="info" title="Notes">
 
-This feature is currently in **PUBLIC REVIEW** and applies to dedicated clusters only if:
+This feature applies to dedicated clusters only if:
 
 - The clusters are **Performance-optimized**, **Capacity-optimized**, and **Tiered-storage** type, and
 

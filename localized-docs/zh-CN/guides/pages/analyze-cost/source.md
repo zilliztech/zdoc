@@ -75,12 +75,6 @@ Zilliz Cloud 提供两种用量分析的方式：
 
 ### 通过 RESTful API\{#via-restful-api}
 
-<Admonition type="info" title="说明">
-
-查询日用量的 RESTful API 目前还处于公测阶段，如需使用请[联系我们](http://support.zilliz.com.cn)。
-
-</Admonition>
-
 您还可以通过[查询日用量](/reference/restful/query-daily-usage-v2)的 API 接口来获取组织的用量信息。通过 API 接口获取的用量信息中，金额精度均为 8 位小数。如需对账，建议您通过 RESTful API 获取精度为 8 位小数的日用量明细。将每日用量的金额加总后，您将获取一个精度为 8 位的用量总金额，对该金额从第 3 位小数进行四舍五入后，您可以获得一个精度为 2 位小数的月用量总金额，该金额与界面上账单详情页展示的总用量金额一致。
 
 以下示例展示了如何使用查询日用量的 API 接口获取组织用量信息。

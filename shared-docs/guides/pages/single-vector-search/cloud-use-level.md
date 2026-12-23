@@ -6,7 +6,7 @@ This parameter ranges from `1` to `10` and defaults to `1`. Increasing the value
 
 <div class="alert note">
 
-> The `level`  parameter is still in **Public Preview**. If you cannot set it to a value greater than `5`, your cluster may not fully support this feature. As a workaround, you can set it to a value within the range from `1` to `5` instead, or contact [{{var.product_name}} support](https://zilliz.com/contact-sales).
+> If you cannot set the `level` parameter to a value greater than `5`, your cluster may not fully support this feature. As a workaround, you can set it to a value within the range from `1` to `5` instead, or contact [{{var.product_name}} support](https://zilliz.com/contact-sales).
 
 </div>
 
