@@ -51,9 +51,12 @@ function syncedBaseline(env, run, git) {
   return current
 }
 
-function validation(site) {
+function validation(site, env = process.env) {
   const dir = 'tmp/guides-validation'
   const log = `${dir}/${site}.log`
+  // Docusaurus reads path history during the build. Rename detection in the
+  // partial clone would download old blobs. Keep any caller Git overrides intact.
+  const buildEnv = env.GIT_CONFIG_COUNT ? '' : 'GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.renames GIT_CONFIG_VALUE_0=false '
   return [
     'pnpm check:localization-input-inventory',
     `node scripts/validate-generated-sidebars.js --site ${site}`,
@@ -61,7 +64,7 @@ function validation(site) {
       'pnpm docs-tooling validate-revision-inventory --site en',
       'node --test scripts/docs-workflow/replay-cloud-pages.test.js',
     ] : []),
-    `mkdir -p ${dir} && pnpm build:${site} 2>&1 | tee ${log}`,
+    `mkdir -p ${dir} && ${buildEnv}pnpm build:${site} 2>&1 | tee ${log}`,
     `pnpm docs-tooling check-broken-links --site ${site} --log ${log} --output ${dir}/${site}.md`,
     `mkdir -p "$RUNNER_TEMP/guides-checks" && cp ${dir}/${site}.json "$RUNNER_TEMP/guides-checks/"`,
   ]
@@ -148,7 +151,7 @@ async function main(env = process.env, root = process.cwd(), deps = {}, argv = [
     enImageBaseUrl, zhImageBaseUrl,
     prepareMilvusRepo: () => prepareMilvusRepo(root, env.RUNNER_TEMP, require('./guides-shared-sources').prepareUpstream),
     onTiming: event => console.info('[guides-timing]', JSON.stringify(event)),
-    siteValidationCommands: {en: validation('en'), 'zh-CN': validation('zh-CN')},
+    siteValidationCommands: {en: validation('en', env), 'zh-CN': validation('zh-CN', env)},
   })
   fs.appendFileSync(env.GITHUB_STEP_SUMMARY, [
     `### Guides (${run.mode}) — ${result.status}`, '',
