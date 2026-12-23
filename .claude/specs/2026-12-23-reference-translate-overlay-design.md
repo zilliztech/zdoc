@@ -119,9 +119,13 @@ fail-closed gates, budget caps and provenance as the in-refresh translation.
   auto-merge, path-scoped delivery guard, kill-switch var honored.
 - CI and PR test runs never produce model calls (tests inject fake clients).
 - Budget/item caps are enforced by the stage's existing accounting
-  (`totalBudgetUsd`, `limits.maxItems`); the workflow inputs are pass-through
-  with conservative defaults sized to complete the ~500-key ja run in one pass
-  (a budget-truncated run fails closed and would be retried, not partially
+  (`totalBudgetUsd`, `limits.maxItems`). The shared gateway client returns no
+  usage metrics in this wiring, so the budget cap binds through a
+  conservative per-item planning estimate (0.005 USD/item, shipped by the
+  runner and recorded in every run report); `max_items` stays the hard item
+  ceiling. The workflow inputs are pass-through with conservative defaults
+  sized to complete the ~500-key ja run in one pass (a budget- or
+  item-truncated run fails closed and would be retried, not partially
   written).
 
 ## Rulings (ledger)
@@ -130,7 +134,10 @@ fail-closed gates, budget caps and provenance as the in-refresh translation.
   dispatch choice, not a vars-gated default.
 - R2: `budget_usd` / `max_items` are workflow inputs with conservative defaults
   (5 USD / 600 items); enforcement lives in the shared stage, the workflow only
-  passes them through.
+  passes them through. Because the shared gateway returns no usage metrics,
+  the budget cap binds via the runner's conservative per-item planning
+  estimate (0.005 USD/item, recorded in the run report); `max_items` is the
+  hard ceiling.
 - R3: Delivery is Draft-PR only and path-scoped to terraform meta `i18n/`;
   merging is human.
 - R4: lane.yaml is untouched in the mechanism PR; the activation flip is a

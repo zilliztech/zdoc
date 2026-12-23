@@ -30,7 +30,7 @@ on:
           - report
           - apply
       budget_usd:
-        description: 'Paid-run budget cap in USD (positive integer; default 5)'
+        description: 'Paid-run spend cap in USD binding on a conservative per-item planning estimate (the shared gateway returns no usage metrics; default 5, rate 0.005 USD/item)'
         required: false
         default: '5'
         type: string
