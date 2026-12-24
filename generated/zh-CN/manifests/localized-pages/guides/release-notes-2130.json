@@ -5,8 +5,8 @@
   "page": "release-notes-2130",
   "page_url": "tutorials/get-started/release-notes/release-notes-2130",
   "inputs": {
-    "master_commit": "6aa804c160098b25cafc0a63b4dd22f8a10c5164",
-    "dev_commit": "5f0ba22edbfbaf578e410979372cd9e9dd8b8c28",
+    "master_commit": "1338d38ce08e0c36cbccbef30142a5d3eb338ccc",
+    "dev_commit": "9860f5de57646e2f92238c8682e8193929c3dcec",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/release-notes-2130/.baseline.json",
-        "sha256": "da925251dabdcd8ddfda9cc69473d6c48b9da53b59ad38ebb1105a230f074d37"
+        "sha256": "ae9e36aebf660e6cf74650e318b23b7b6b2e37a73fa049b514b9c91a80eef726"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/release-notes-2130/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/release-notes-2130/source.md",
-        "sha256": "87e6d7c635f22dbf7f89b4439ad6de119b1891aa328a446eaf15bdc6305b7205"
+        "sha256": "8f35b3610ec03c9b39b0204c2204fc6c93b1fb4aa39d36d67fe9228656e64c34"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,16 +32,16 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2130.md",
-    "sha256": "451b35f44c07e3746b30d1b126481a0df9a3ed4137b3324c4c23efbc2ba7f1a4"
+    "sha256": "37cce21eeeee8c2f1860344d1810ec25baaac704527535bfb91825c2189b79d5"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2130.md",
-      "sha256": "451b35f44c07e3746b30d1b126481a0df9a3ed4137b3324c4c23efbc2ba7f1a4"
+      "sha256": "37cce21eeeee8c2f1860344d1810ec25baaac704527535bfb91825c2189b79d5"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51357402373",
+  "fetch_run_id": "51485753321",
   "reference_record_id": "toc5d464e8ecb8bd596b6cc4597"
 }

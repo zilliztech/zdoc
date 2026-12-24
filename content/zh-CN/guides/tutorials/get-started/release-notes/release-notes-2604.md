@@ -60,7 +60,9 @@ import Grid from '@site/src/components/Grid';
 
         更多详情，请参考 [指标快速参考](./metrics-alerts-reference)及 [Prometheus 监控](./prometheus-monitoring)。
 
-        ## 访问日志 \{#performance-logs-access-logs}
+        <a id="performance-logs-access-logs"></a>
+
+        ## 访问日志\{#access-logs}
 
         Zilliz Cloud 现已支持访问日志（Access log），可捕获集群查询活动（Search、Hybrid Search、Query），专为性能分析和业务洞察设计。主要能力：
 
@@ -80,7 +82,7 @@ import Grid from '@site/src/components/Grid';
 
         ## Cluster Admin 角色\{#cluster-admin-role}
 
-        Zilliz Cloud 提供了全新的 Cluster Admin 角色。您可以将其授予团队内的成员，从而使他们能够以项目管理员的所有权限访问部分或全部集群资源。
+        通过新增的 Cluster Admin 角色，您可以将指定集群的运维权限授予团队成员，无需授予完整的项目管理员权限。
 
         - 集群操作：Cluster Admin 可以操作每日运维任务，包括扩缩容、挂起及恢复、备份和恢复以及数据库用户管理。
 

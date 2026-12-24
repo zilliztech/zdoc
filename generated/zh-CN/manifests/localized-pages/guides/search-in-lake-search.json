@@ -5,8 +5,8 @@
   "page": "search-in-lake-search",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
   "inputs": {
-    "master_commit": "6aa804c160098b25cafc0a63b4dd22f8a10c5164",
-    "dev_commit": "5f0ba22edbfbaf578e410979372cd9e9dd8b8c28",
+    "master_commit": "1338d38ce08e0c36cbccbef30142a5d3eb338ccc",
+    "dev_commit": "9860f5de57646e2f92238c8682e8193929c3dcec",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/search-in-lake-search/.baseline.json",
-        "sha256": "82ed198b68728a479bebd27477700148fffcb07bc5a54c39822787b3f9e636d2"
+        "sha256": "88d55d5fe023aa2c0cc95e874909bd20f0c8e5898cf5d08ff1ff06a81cb8fff9"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/search-in-lake-search/page.yaml",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51357402373",
+  "fetch_run_id": "51485753321",
   "reference_record_id": "toc4acea4726e0fdbc3893d5139"
 }

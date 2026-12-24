@@ -104,13 +104,11 @@ Zilliz Cloud 现在支持通过 Web 控制台直接创建 JSON Path 索引 ，�
 
     <Admonition type="info" title="说明">
 
-    该设置仅对本次发布后创建的集群有效。
+    此设置仅适用于新创建的备份。
 
     </Admonition>
 
-- 在控制台上提供新功能的概览及升级按钮，供您在升级前了解相关功能。
-
-    ![OzGrbc6Gko9NNfxManxcofc8n6g](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/ozgrbc6gko9nnfxmanxcofc8n6g.png "OzGrbc6Gko9NNfxManxcofc8n6g")
+- 使用新功能前，您可以先在控制台查看相关介绍。
 
 - 单个数据导入请求支持上传的文件总大小上限由之前的 100 GB 提升至 1 TB。
 

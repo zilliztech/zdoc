@@ -7,7 +7,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "Zilliz Cloud 引入了一个名为 `buildlevel` 的参数，该参数允许用户为目标 Collection 平衡存储容量和搜索召回率。对于不常使用或需要更多存储空间的 Collection，您可以牺牲 2% 的召回率，以换取 30% 至 40% 的存储容量增加，反之亦然。本指南介绍了可用选项以及如何使用它们为 Collection 构建索引。 | Cloud"
+description: "了解如何在 Zilliz Cloud 中使用 build_level 参数调整向量索引的构建级别，权衡 Collection 的存储容量与搜索召回率。 | Cloud"
 type: origin
 token: zh-tune-index-build-level
 sidebar_position: 2
@@ -23,83 +23,81 @@ import Supademo from '@site/src/components/Supademo';
 
 # 调整索引构建级别
 
-Zilliz Cloud 引入了一个名为 `build_level` 的参数，该参数允许用户为目标 Collection 平衡存储容量和搜索召回率。对于不常使用或需要更多存储空间的 Collection，您可以牺牲 <strong>2%</strong> 的召回率，以换取 <strong>30%</strong> 至 <strong>40%</strong> 的存储容量增加，反之亦然。本指南介绍了可用选项以及如何使用它们为 Collection 构建索引。
+为 Collection 创建向量索引时，您可以通过 `build_level` 参数在存储容量与搜索召回率之间进行权衡。例如，对于访问频率较低的 Collection，您可以略微降低召回率，以存储更多向量。
 
-<Admonition type="info" title="注释">
+<Admonition type="info" title="说明">
 
-此功能仅在满足以下情况下适用于 Dedicated 集群：
+仅当 Dedicated 集群同时满足以下条件时，才能设置 `build_level`：
 
-- 集群类型为 **性能型** 或 **容量型**，并且
+- 集群类型为**性能型**、**容量型**或**分层存储型**。
 
-- 集群与 **Milvus v2.6.x** 兼容。
+- 集群兼容 **Milvus v2.6.x**。
 
-您可以升级集群来测试此功能。如果您遇到任何需要进一步说明的问题，[请联系我们](https://support.zilliz.com.cn/hc/zh-cn/requests/new)。
+您可以升级集群以试用此功能。如有疑问，请[联系我们](https://support.zilliz.com.cn/hc/zh-cn/requests/new)。
 
 </Admonition>
 
 ## 概述\{#overview}
 
-不同类型的 Zilliz Cloud 集群在其宣称的存储容量方面存在显著差异。如果性能型集群中的某个 Collection 使用频率不高或需要额外存储容量，在为 Collection 中浮点向量类型（如 **FLOAT_VECTOR**、**FLOAT16_VECTOR** 或 **BFLOAT16_VECTOR**）的向量字段创建索引时，考虑将 `build_level` 设置为高容量选项。虽然这可能会略微降低召回率，但可以将存储容量提高 <strong>30%</strong> 至 **40%**。
+`build_level` 提供三个选项：
 
-`build_level` 参数有三个选项：**高召回率** (2)、**平衡型** (1)和**高容量** (0)。
+- **平衡型（1）**：默认选项，兼顾搜索精度和存储容量，适用于大多数场景。
 
-- **平衡型** (1)
+- **精度优先（2）**：优先提高召回率，适用于对搜索精度要求较高的 Collection。
 
-    这是默认选项，在大多数场景下平衡搜索精度和存储容量。
+- **容量优先（0）**：优先提高存储容量，适用于需要存储更多向量的 Collection。
 
-- **精度优先** (2)
+例如，若性能型集群中的某个 Collection 不常使用或需要更多存储空间，您可以在为浮点向量字段创建索引时选择**容量优先**。这样可以将存储容量提高 **30% 至 40%**，但召回率会略有下降。
 
-    此选项优先考虑搜索性能和高召回率，适用于需要高精度的集合。
-
-- **容量优先** (0)
-
-    此选项强调存储容量，非常适合需要额外存储空间的收藏。
-
-内部基准测试显示，默认选项可增加所有集群的存储容量，无论其类型如何。对于性能型集群，默认选项甚至可使存储容量提升 **60%**，性能（QPS）提升 **17%**。
+在一项内部基准测试中，与引入 `build_level` 之前相比，采用默认设置的性能型集群在保持召回率的同时，存储容量提高了 **60%**，每秒查询次数（QPS）提高了 **17%**。
 
 ### 性能型集群\{#performance-optimized-clusters}
 
-下表比较了性能型集群在引入 `build_level` 前后的容量、QPS 和召回率。可以看到，默认选项在保持召回率的同时，提高了 QPS 和存储容量。
+下表列出了性能型集群在不同索引构建级别下的测试结果。
 
-| 构建级别选项 | 容量 | QPS | 召回率 |
+| 索引构建级别 | 每 CU 容量（768 维向量） | QPS | 召回率 |
 | --- | --- | --- | --- |
-| 引入 Build Level 之前（基线） | 150万个768维向量 | &#126; 3,000 | 91% - 97% |
-| 容量优先(0) | **210万个768维向量（↑250%）** | &#126; 3,000 | 90% - 95% |
-| **平衡型(1)** | **150万个768维向量（↑ 60%）** | **&#126; 3,500 (↑ 17%)** | 91% - 97% |
-| 精度优先 (2) | 100万个768维向量 | &#126; 2,850 (↓ &#126;5%) | **92% - 98% (↑)** |
+| 容量优先（0） | 500 万 | 约 1,800 | 90%–95% |
+| 平衡型（1） | 200 万 | 约 2,800 | 91%–97% |
+| 精度优先（2） | 150 万 | 约 2,900 | 92%–98% |
 
 ### 容量型集群\{#capacity-optimized-clusters}
 
-下表比较了容量型集群在引入 `build_level` 前后的容量、QPS 和召回率。可以看到，默认选项在保持召回率的同时，提高了 QPS 和存储容量。
+下表列出了容量型集群在不同索引构建级别下的测试结果。
 
-| 构建级别选项 | 容量 | QPS | 召回率 |
+| 索引构建级别 | 每 CU 容量（768 维向量） | QPS | 召回率 |
 | --- | --- | --- | --- |
-| 引入 Build Level 之前（基线） | 500万个768维向量 | &#126; 340 | 93% - 98% |
-| 容量优先(0) | **700万个768维向量（↑ 100%）** | &#126; 300 | 89% - 97% |
-| **平衡型(1)** | **500万个768维向量（↑ 50%）** | **&#126; 350 (↑ 3%)** | 92% - 97% |
-| 精度优先 (2) | 300万个768维向量 | &#126; 345 | **94% - 98% (↑)** |
+| 容量优先（0） | 1,200 万 | 约 200 | 89%–97% |
+| 平衡型（1） | 800 万 | 约 300 | 93%–98% |
+| 精度优先（2） | 500 万 | 约 350 | 94%–98% |
+
+### 分层存储型集群\{#tiered-storage-clusters}
+
+分层存储型集群将大部分数据存放在对象存储（S3）中，内存不再是限制集群容量的主要因素。因此，调整 `build_level` 对集群最大容量的影响很小，主要影响召回率。不同的量化级别也会使 QPS 和查询延迟略有变化。
+
+- **平衡型（1）**：性能与现有基准测试结果一致。
+
+- **精度优先（2）**：相比平衡型，召回率提高约 **3%–4%**，但 QPS 略有下降，查询延迟略有增加。
+
+- **容量优先（0）**：相比平衡型，存储容量不变，召回率下降 **3%–4%**。QPS 略有提高，查询延迟略有降低，因此此选项在分层存储型集群中的收益有限。
 
 ## 约束与限制\{#limits}
 
-在开始操作之前，请了解以下限制条件：
+- 仅在为 **FLOAT_VECTOR**、**FLOAT16_VECTOR** 或 **BFLOAT16_VECTOR** 类型的字段创建索引时，才能设置 `build_level`。
 
-- 在对 Collection 进行索引时，您需要在浮点向量类型的向量字段上设置此参数，可用的向量类型包括**FLOAT_VECTOR**、**FLOAT16_VECTOR** 和 **BFLOAT16_VECTOR**。
+- 索引创建后，无法直接修改 `build_level`。如需更改，请删除原索引，再按所需设置重建索引。
 
-- 一旦设置，此参数将无法修改。不过，如果有必要，您可以删除该索引并使用所需设置创建另一个索引。
-
-- 迁移或备份将移除 `build_level` 设置。迁移或恢复完成后，如果需要，您可以删除该索引并使用所需设置创建另一个集合。
+- 迁移或备份不会保留 `build_level` 设置。迁移或恢复完成后，如需重新设置 `build_level`，请删除原索引，再按所需设置重建索引。
 
 ## 操作步骤\{#procedure}
 
-在大多数情况下，您不需要设置 `build_level`。默认设置可帮助您在搜索性能、精度和存储容量之间取得平衡。
-
-Zilliz Cloud 允许您以编程方式或在Zilliz Cloud控制台中设置 `build_level`。
+大多数场景下，您可以使用默认的平衡型设置。如需调整索引构建级别，您可以通过代码或 Zilliz Cloud 控制台进行设置。
 
 ### 以编程方式设置 build_level\{#set-build_level-programmatically}
 
-要设置 `build_level`，你需要在为浮点类型的向量字段创建索引时进行，例如 **FLOAT_VECTOR**、**FLOAT16_VECTOR** 和 **BFLOAT16_VECTOR**。
+为浮点向量字段[创建索引](./autoindex-explained)时，指定 `build_level` 参数。
 
-以下示例假设您已完成准备工作中的步骤。将 `build_level` 设置为 `1` 表示使用**平衡型**选项。
+以下示例假设您已创建 Collection，并演示如何在创建索引时将 `build_level` 设为 `1`（平衡型）。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -399,16 +397,16 @@ curl --request POST \
 
 ### 在 Zilliz Cloud 控制台设置 build_level\{#set-build_level-one-the-zilliz-cloud-console}
 
-除了以编程方式设置 `build_level` 之外，您还可以在创建 Collection 时在 Zilliz Cloud 控制台中设置它。
+您也可以在 Zilliz Cloud 控制台中创建 Collection 时设置 `build_level`。
 
 <Supademo id="cmfkua8whed1839ozdau9fzqp" title=""  />
 
-1. 点击 **+ Collection** 在目标集群的集合选项卡上。
+1. 在目标集群的 **Collection** 页签中，单击 **+ 创建 Collection**。
 
-1. 在**创建 Collection** 页面上设置模式。
+1. 在**创建 Collection** 页面上配置 Schema。
 
     确保向量字段的数据类型是有效选项之一：**FLOAT_VECTOR**、**FLOAT16_VECTOR** 或 **BFLOAT16_VECTOR**。
 
 1. 在**创建索引**部分，点击**编辑索引**。
 
-1. 在提示的编辑向量索引字段中，您可以设置**度量类型**和**索引构建级别**。
+1. 在弹出的窗口中，为向量字段设置**度量类型**和**索引构建级别**。

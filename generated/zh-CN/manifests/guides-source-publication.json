@@ -1138,7 +1138,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "55c7c447faa1fec8a03d4bb429fcaf22849a8e1d43f895ed13215cf0b3732791",
+      "sha256": "dcd5a46deda41f088950cb2511037d71e5378a1e0dbee6153c5a03da8e2d97db",
       "docToken": "zh-tune-index-build-level",
       "revisionId": null
     },
@@ -2872,7 +2872,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
-      "sha256": "32052482c262d2bf1a5979988b86d1cc26081f94911c76aac2dd25f4a0cab33b",
+      "sha256": "d4720300265ddd26cd3c9545b9a6343e575a7e2aaf5fe74ff08213231ad5a760",
       "docToken": "zh-tune-index-build-level",
       "revisionId": null
     },
@@ -3490,19 +3490,19 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2130.md",
-      "sha256": "451b35f44c07e3746b30d1b126481a0df9a3ed4137b3324c4c23efbc2ba7f1a4",
+      "sha256": "37cce21eeeee8c2f1860344d1810ec25baaac704527535bfb91825c2189b79d5",
       "docToken": "zh-release-notes-2130",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2140.md",
-      "sha256": "6434d024629496fbc630bb0b9cc722bacbf1c571fad13213600cd029c47b125a",
+      "sha256": "463180df04206ef0169f2aa529cd3597264270dfb697f153e05102180e3486ce",
       "docToken": "zh-release-notes-2140",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2150.md",
-      "sha256": "64e47fd0d4e8a3bc4e4f41bf24da61b8c4212ea4746a74359b3098b7f1223fcf",
+      "sha256": "0ca2cc5a955c79e88efb20296dc2a2625b746e393ee6a1709976f38833634c71",
       "docToken": "zh-release-notes-2150",
       "revisionId": null
     },
@@ -3514,7 +3514,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2180.md",
-      "sha256": "a534e381739880ba3e88adf89239b61dd443a7dd32d6d00cf098ee4073ad55b4",
+      "sha256": "b78a4e062acc66cbbc837295d3da7336720762a2c7eaa9e885c441ffdedf33e5",
       "docToken": "zh-release-notes-2180",
       "revisionId": null
     },
@@ -3550,7 +3550,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2510.md",
-      "sha256": "baf65b1e4322e40160664e7c27fb07ba3129fdf01789178b8b7300a29d39ecfe",
+      "sha256": "d87b439de8648d83248b9ebfdf703bdf93890344109b006e4da1fc046742cde8",
       "docToken": "zh-release-notes-2510",
       "revisionId": null
     },
@@ -3586,13 +3586,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2604.md",
-      "sha256": "515df37610f7187ba06cbc5fb0f67796d6da80714de4bed3d27089e0db318976",
+      "sha256": "30682fa43926a9c7ea6f79f77ba45c68a24fc7ed82d6b6d67c9bf2af53dadc5d",
       "docToken": "zh-release-notes-2604",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2605.md",
-      "sha256": "b3719c74736f4254772d03f2f7485c23b35639798ca8782cf2295f2c717de0e8",
+      "sha256": "66ef50706b759c4fdc1d1260d9930c6c44348d783df24c7d0c5b7987250e807c",
       "docToken": "zh-release-notes-2605",
       "revisionId": null
     },
