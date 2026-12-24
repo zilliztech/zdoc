@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Global Spark batch jobs client (`client.spark.jobs`). | Cloud"
+description: "Client for Spark batch jobs, accessed as `client.spark.jobs`. | Cloud"
 sidebar_position: 447
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # jobs
 
-Global Spark batch jobs client (`client.spark.jobs`).
+Client for Spark batch jobs, accessed as `client.spark.jobs`.
+
+Use `client.spark.jobs` to manage global Spark batch jobs.
 
 ## Client\{#client}
 

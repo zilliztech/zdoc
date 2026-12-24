@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Project (POST /v2/projects). | Cloud"
+description: "Create a project with a specified subscription plan by calling `POST /v2/projects`. | Cloud"
 sidebar_position: 136
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_project()
 
-Create Project (POST /v2/projects).
+Create a project with a specified subscription plan by calling `POST /v2/projects`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read aggregated CU usage and top Pipelines for a project and region (GET /v2/observability/usage). | Cloud"
+description: "Retrieve aggregated CU usage and top Pipelines for a project and region via `GET /v2/observability/usage`. | Cloud"
 sidebar_position: 269
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_observability_usage()
 
-Read aggregated CU usage and top Pipelines for a project and region (GET /v2/observability/usage).
+Retrieve aggregated CU usage and top Pipelines for a project and region via `GET /v2/observability/usage`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Replace the explicit allowlist of Secrets bound to a Notebook (PUT /v2/notebooks/\\{notebookId\\}/secrets). | Cloud"
+description: "Replaces the explicit allowlist of Secrets bound to a Notebook by sending `PUT /v2/notebooks/{notebookId}/secrets`. | Cloud"
 sidebar_position: 253
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # replace_notebook_secret_bindings()
 
-Replace the explicit allowlist of Secrets bound to a Notebook (PUT /v2/notebooks/\{notebookId\}/secrets).
+Replaces the explicit allowlist of Secrets bound to a Notebook by sending `PUT /v2/notebooks/{notebookId}/secrets`.
 
 ## Request syntax\{#request-syntax}
 

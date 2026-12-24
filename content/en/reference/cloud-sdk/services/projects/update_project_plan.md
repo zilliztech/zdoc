@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Upgrade Project (PATCH /v2/projects/\\{projectId\\}/plan). | Cloud"
+description: "Updates the subscription plan for a Zilliz Cloud project by sending `PATCH /v2/projects/{projectId}/plan`. | Cloud"
 sidebar_position: 142
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_project_plan()
 
-Upgrade Project (PATCH /v2/projects/\{projectId\}/plan).
+Updates the subscription plan for a Zilliz Cloud project by sending `PATCH /v2/projects/{projectId}/plan`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Remove Project Region (DELETE /v2/projects/\\{projectId\\}/regions/\\{regionId\\}). | Cloud"
+description: "Deletes the specified region from a Zilliz Cloud project by sending `DELETE /v2/projects/{projectId}/regions/{regionId}`. | Cloud"
 sidebar_position: 141
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_project_region()
 
-Remove Project Region (DELETE /v2/projects/\{projectId\}/regions/\{regionId\}).
+Deletes the specified region from a Zilliz Cloud project by sending `DELETE /v2/projects/{projectId}/regions/{regionId}`.
 
 ## Request syntax\{#request-syntax}
 

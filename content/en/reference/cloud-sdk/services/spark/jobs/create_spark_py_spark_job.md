@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create PySpark Job (POST /v2/projects/\\{projectId\\}/jobs/pyspark). | Cloud"
+description: "Create a PySpark job with `POST /v2/projects/{projectId}/jobs/pyspark`. | Cloud"
 sidebar_position: 457
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_py_spark_job()
 
-Create PySpark Job (POST /v2/projects/\{projectId\}/jobs/pyspark).
+Create a PySpark job with `POST /v2/projects/{projectId}/jobs/pyspark`.
 
 ## Request syntax\{#request-syntax}
 
@@ -51,40 +51,40 @@ create_spark_py_spark_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for which the PySpark job is created.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Idempotency key associated with the request.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description text for the resource.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region to use, for example `aws-us-west-2`.
 - **input** (*Mapping[str, Any] | None*) -
 
-    Input data resource reference for the job.
+    Mapping that references the input data resource for the job.
 - **output** (*Mapping[str, Any] | None*) -
 
-    Output data resource reference for the job.
+    Mapping that references the output data resource for the job.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Resource size to allocate for the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Timeout for the job, expressed in seconds.
 - **artifact** (*Mapping[str, Any] | None*) -
 
-    Spark job artifact: a `volume://` URI or mapping with the artifact location.
+    Spark job artifact specified as either a `volume://` URI or a mapping that provides the artifact location.
 - **arguments** (*list[str] | None*) -
 
-    Command-line arguments passed to the job or script.
+    Command-line arguments supplied to the job or script.
 - **job_parameters** (*Mapping[str, Any] | None*) -
 
-    Template parameters for placeholder substitution in job arguments.
+    A mapping of template names to the values substituted into the PySpark job arguments.
 - **spark_conf** (*Mapping[str, Any] | None*) -
 
-    Allowed Spark configuration overrides.
+    Mapping of allowed Spark configuration overrides.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark backfill job. | Cloud"
+description: "Launch a managed Spark backfill job. | Cloud"
 sidebar_position: 466
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_backfill()
 
-Submit a managed Spark backfill job.
+Launch a managed Spark backfill job.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,10 +32,10 @@ submit_backfill(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The identifier of the Zilliz Cloud project.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

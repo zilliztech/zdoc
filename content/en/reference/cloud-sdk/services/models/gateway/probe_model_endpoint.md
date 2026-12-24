@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Probe connectivity and capability for an upstream model credential or endpoint (POST /v2/models/probe). | Cloud"
+description: "Check connectivity and capabilities for a model credential or endpoint by sending `POST /v2/models/probe`. | Cloud"
 sidebar_position: 414
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # probe_model_endpoint()
 
-Probe connectivity and capability for an upstream model credential or endpoint (POST /v2/models/probe).
+Check connectivity and capabilities for a model credential or endpoint by sending `POST /v2/models/probe`.
 
 ## Request syntax\{#request-syntax}
 

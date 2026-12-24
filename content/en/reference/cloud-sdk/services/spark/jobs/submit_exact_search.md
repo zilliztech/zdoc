@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark brute-force exact-search job. | Cloud"
+description: "Submit a managed Spark job for brute-force exact search. | Cloud"
 sidebar_position: 470
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_exact_search()
 
-Submit a managed Spark brute-force exact-search job.
+Submit a managed Spark job for brute-force exact search.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ submit_exact_search(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to target.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, for example `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

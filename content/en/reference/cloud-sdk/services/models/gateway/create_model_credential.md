@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a project-scoped model credential in a region (POST /v2/models/credentials). | Cloud"
+description: "Create a model credential scoped to a project and region using `POST /v2/models/credentials`. | Cloud"
 sidebar_position: 404
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_model_credential()
 
-Create a project-scoped model credential in a region (POST /v2/models/credentials).
+Create a model credential scoped to a project and region using `POST /v2/models/credentials`.
 
 ## Request syntax\{#request-syntax}
 

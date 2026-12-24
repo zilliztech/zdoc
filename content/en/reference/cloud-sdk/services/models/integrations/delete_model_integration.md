@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Model Integration (DELETE /v2/model-integrations/\\{integrationId\\}). | Cloud"
+description: "Remove the specified model integration using `DELETE /v2/model-integrations/{integrationId}`. | Cloud"
 sidebar_position: 421
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_model_integration()
 
-Delete Model Integration (DELETE /v2/model-integrations/\{integrationId\}).
+Remove the specified model integration using `DELETE /v2/model-integrations/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 

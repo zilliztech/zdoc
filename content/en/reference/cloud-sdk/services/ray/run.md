@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head). | Cloud"
+description: "Execute a Python function as a cluster-side Ray driver task, with `num_cpus` defaulting to `0` on the Ray head. | Cloud"
 sidebar_position: 437
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # run()
 
-Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head).
+Execute a Python function as a cluster-side Ray driver task, with `num_cpus` defaulting to `0` on the Ray head.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,13 +35,13 @@ run(
 
     **[REQUIRED]**
 
-    Function to execute as a cluster-side Ray driver task.
+    Python callable to run as a Ray driver task on the cluster.
 - **num_cpus** (*float*) -
 
-    Number of CPUs reserved for the Ray driver task (defaults to 0, the Ray head).
+    CPUs reserved for the Ray driver task; defaults to `0`, the Ray head.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

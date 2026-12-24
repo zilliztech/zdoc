@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Close the local SparkSession and stop the remote companion Spark cluster immediately. | Cloud"
+description: "Immediately stop the remote companion Spark cluster and close the local SparkSession. | Cloud"
 sidebar_position: 446
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # stop()
 
-Close the local SparkSession and stop the remote companion Spark cluster immediately.
+Immediately stop the remote companion Spark cluster and close the local SparkSession.
 
-Idempotent: returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``
-when no active Spark companion cluster is running. Calling ``connect()`` afterwards
-starts a fresh cluster (allowing a new CU size if desired).
+The call is idempotent: if no active Spark companion cluster is running, it returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``. Afterward, calling ``connect()`` starts a fresh cluster, allowing a new CU size to be chosen if desired.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,22 +38,22 @@ stop(
 
 - **interrupt** (*bool*) -
 
-    Interrupt running Spark statements when stopping or closing the session.
+    Whether to interrupt running Spark statements when stopping or closing the session.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Timeout for gRPC calls, expressed in seconds.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Explicit gRPC target endpoint to use for the call.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Whether to use an insecure, plaintext gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Optional additional gRPC channel options, each supplied as a `(name, value)` pair.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used to verify TLS connections.
 
 **TRANSPORT PARAMETERS:**
 

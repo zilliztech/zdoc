@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Model Integration (GET /v2/model-integrations/\\{integrationId\\}). | Cloud"
+description: "Retrieve the model integration record through `GET /v2/model-integrations/{integrationId}`. | Cloud"
 sidebar_position: 423
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get()
 
-Describe Model Integration (GET /v2/model-integrations/\{integrationId\}).
+Retrieve the model integration record through `GET /v2/model-integrations/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 

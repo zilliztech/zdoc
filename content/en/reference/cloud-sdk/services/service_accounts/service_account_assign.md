@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Assign Service Account to Project (POST /v2/serviceAccounts/\\{serviceAccountId\\}/projectAssignments/\\{projectId\\}). | Cloud"
+description: "Assigns a service account to a Zilliz Cloud project by sending `POST /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`. | Cloud"
 sidebar_position: 148
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_assign()
 
-Assign Service Account to Project (POST /v2/serviceAccounts/\{serviceAccountId\}/projectAssignments/\{projectId\}).
+Assigns a service account to a Zilliz Cloud project by sending `POST /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Build a Spark Connect ChannelBuilder wired to CoreClient dynamic credentials. | Cloud"
+description: "Create a Spark Connect ChannelBuilder that uses dynamic credentials from CoreClient. | Cloud"
 sidebar_position: 441
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # channel_builder()
 
-Build a Spark Connect ChannelBuilder wired to CoreClient dynamic credentials.
+Create a Spark Connect ChannelBuilder that uses dynamic credentials from CoreClient.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,25 +37,25 @@ channel_builder(
 
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Explicitly specified gRPC target endpoint for the channel.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Open the gRPC channel in insecure plaintext mode.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Extra gRPC channel options expressed as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used for TLS verification.
 - **user_id** (*str | None*) -
 
-    Organization member user ID.
+    User ID of the organization member.
 - **session_id** (*str | None*) -
 
-    Spark Connect session ID.
+    Identifier for the Spark Connect session.
 - **params** (*Mapping[str, str] | None*) -
 
-    Additional Spark Connect channel parameters.
+    Additional parameters applied to the Spark Connect channel.
 
 **TRANSPORT PARAMETERS:**
 

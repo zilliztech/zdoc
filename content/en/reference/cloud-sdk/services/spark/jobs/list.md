@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Spark batch jobs in a region (`GET /v2/jobs?type=SPARK`). | Cloud"
+description: "Retrieve Spark batch jobs for a region with `GET /v2/jobs?type=SPARK`. | Cloud"
 sidebar_position: 463
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List Spark batch jobs in a region (`GET /v2/jobs?type=SPARK`).
+Retrieve Spark batch jobs for a region with `GET /v2/jobs?type=SPARK`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,22 +42,22 @@ list(
 
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, for example `aws-us-west-2`.
 - **page_token** (*str | None*) -
 
-    Opaque cursor returned by the previous page.
+    Opaque continuation cursor returned by the preceding page.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Controls how many items each page of results contains.
 - **status** (*str | None*) -
 
-    Filter Spark jobs by status.
+    Return only Spark jobs whose status matches this value.
 - **created_after** (*str | None*) -
 
-    Optional ISO 8601 UTC lower bound on job creation time.
+    Optional lower bound on job creation time, expressed in ISO 8601 UTC.
 - **created_before** (*str | None*) -
 
-    Optional ISO 8601 UTC upper bound on job creation time.
+    Optional upper bound on job creation time, expressed in ISO 8601 UTC.
 
 **TRANSPORT PARAMETERS:**
 

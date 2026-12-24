@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe a Spark batch job by ID. | Cloud"
+description: "Retrieve a Spark batch job using its ID. | Cloud"
 sidebar_position: 460
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get()
 
-Describe a Spark batch job by ID.
+Retrieve a Spark batch job using its ID.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,13 +35,13 @@ get(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    ID of the Spark batch job to retrieve.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

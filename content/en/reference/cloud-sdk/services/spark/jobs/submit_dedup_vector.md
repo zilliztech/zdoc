@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark vector deduplication job. | Cloud"
+description: "Submit a managed Spark job for vector deduplication. | Cloud"
 sidebar_position: 469
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_dedup_vector()
 
-Submit a managed Spark vector deduplication job.
+Submit a managed Spark job for vector deduplication.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ submit_dedup_vector(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Spark Job Logs (GET /v2/projects/\\{projectId\\}/jobs/\\{jobId\\}/logs). | Cloud"
+description: "Retrieve logs for a Spark job via `GET /v2/projects/{projectId}/jobs/{jobId}/logs`. | Cloud"
 sidebar_position: 461
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_job_logs()
 
-Get Spark Job Logs (GET /v2/projects/\{projectId\}/jobs/\{jobId\}/logs).
+Retrieve logs for a Spark job via `GET /v2/projects/{projectId}/jobs/{jobId}/logs`.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,24 +44,24 @@ get_spark_job_logs(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for this request.
 - **job_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the Spark job whose logs are requested.
 - **start** (*int | None*) -
 
-    Start timestamp in UTC epoch milliseconds.
+    Starting timestamp for the log request, in UTC epoch milliseconds.
 - **end** (*int | None*) -
 
-    End timestamp in UTC epoch milliseconds.
+    Ending timestamp for the log request, in UTC epoch milliseconds.
 - **keyword** (*str | None*) -
 
-    Optional substring filter applied to log lines.
+    Optional substring filter for matching log lines.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items to include in the result.
 
 **TRANSPORT PARAMETERS:**
 

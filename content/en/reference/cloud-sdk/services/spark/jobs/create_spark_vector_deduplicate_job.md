@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Spark Vector Deduplicate Job (POST /v2/projects/\\{projectId\\}/jobs/dedup/vector). | Cloud"
+description: "Creates a Spark vector deduplication job via a `POST` request to `/v2/projects/{projectId}/jobs/dedup/vector`. | Cloud"
 sidebar_position: 458
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_vector_deduplicate_job()
 
-Create Spark Vector Deduplicate Job (POST /v2/projects/\{projectId\}/jobs/dedup/vector).
+Creates a Spark vector deduplication job via a `POST` request to `/v2/projects/{projectId}/jobs/dedup/vector`.
 
 ## Request syntax\{#request-syntax}
 
@@ -54,49 +54,49 @@ create_spark_vector_deduplicate_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which to create the job.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Key used to make the request idempotent.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description to associate with the resource.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **input** (*Mapping[str, Any] | None*) -
 
-    Input data resource reference for the job.
+    Reference to the job's input data resource.
 - **output** (*Mapping[str, Any] | None*) -
 
-    Output data resource reference for the job.
+    Reference to the job's output data resource.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Resource size allocated to the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Timeout value for the job, in seconds.
 - **primary_key_field** (*str | None*) -
 
-    Primary key field name.
+    Name of the primary key field used by the deduplication job.
 - **vector_field** (*str | None*) -
 
-    Vector field name.
+    Name of the vector field to deduplicate.
 - **keep_by** (*str | None*) -
 
-    Which duplicate record to keep, as `<column>:min` or `<column>:max`.
+    Determines which duplicate record is retained, expressed as `<column>:min` or `<column>:max`.
 - **metric** (*str | None*) -
 
-    Distance metric (`L2` or `COSINE`).
+    The distance metric to apply, specified as `L2` or `COSINE`.
 - **similarity_threshold** (*float | None*) -
 
-    Vector deduplication similarity threshold.
+    Similarity threshold applied during vector deduplication.
 - **output_mode** (*str | None*) -
 
-    Vector deduplication output mode: `map` or `deduped_rows`.
+    Output mode for vector deduplication, either `map` or `deduped_rows`.
 - **target_dedup_rate** (*float | None*) -
 
-    Target vector deduplication rate.
+    Target deduplication rate for the vector deduplication job.
 
 **TRANSPORT PARAMETERS:**
 

@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Operations for model_gateway on the region control plane.
 
+Use `GeneratedModelGatewayClient` to access model gateway operations in the regional control plane.
+
 ## Client\{#client}
 
 ```python

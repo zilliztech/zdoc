@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Grant Role to Member (PUT /v2/members/\\{user_id\\}/roles/\\{roleId\\}). | Cloud"
+description: "Grant a role to an organization member by calling `PUT /v2/members/{user_id}/roles/{roleId}`. | Cloud"
 sidebar_position: 4
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_member_acl_role()
 
-Grant Role to Member (PUT /v2/members/\{user_id\}/roles/\{roleId\}).
+Grant a role to an organization member by calling `PUT /v2/members/{user_id}/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 

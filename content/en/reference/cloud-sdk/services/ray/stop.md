@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Close the local Ray Client session and stop the remote companion Ray cluster immediately. | Cloud"
+description: "Immediately stop the remote companion Ray cluster and close the local Ray Client session. | Cloud"
 sidebar_position: 439
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # stop()
 
-Close the local Ray Client session and stop the remote companion Ray cluster immediately.
+Immediately stop the remote companion Ray cluster and close the local Ray Client session.
 
-Idempotent: returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``
-when no active Ray companion cluster is running. Calling ``connect()`` afterwards
-starts a fresh cluster (allowing a new CU size if desired).
+The operation is idempotent: when no Ray companion cluster is active, it returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``. A later call to ``connect()`` starts a fresh cluster, allowing a different CU size to be selected if desired.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,19 +37,19 @@ stop(
 
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Timeout, in seconds, applied to gRPC calls.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    gRPC target endpoint specified explicitly.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Enables use of an insecure, plaintext gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Extra gRPC channel options, supplied as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates applied during TLS verification.
 
 **TRANSPORT PARAMETERS:**
 

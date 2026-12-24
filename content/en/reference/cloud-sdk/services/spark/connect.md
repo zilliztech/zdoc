@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Prepare the cluster via ComputeProxy/Prepare and return a connected SparkSession. | Cloud"
+description: "Prepare the cluster via ComputeProxy/Prepare and return a SparkSession connected to it. | Cloud"
 sidebar_position: 444
 sidebar_custom_props:
   channel: next
@@ -17,13 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # connect()
 
-Prepare the cluster via ComputeProxy/Prepare and return a connected SparkSession.
+Prepare the cluster via ComputeProxy/Prepare and return a SparkSession connected to it.
 
-To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.
-driver_cu defaults to executor_cu. Omit all three to use the service default.
-Exiting a ``with client.spark.connect() as spark:`` block only closes the local Spark
-session (preserving the warm remote cluster); use ``client.spark.cluster()`` to stop
-the remote companion cluster automatically on exit.
+To run on a fixed cluster size, pass `executor_cu` (1, 2, 4, or 8) together with `executor_count`. When `driver_cu` is omitted, it defaults to `executor_cu`; omitting all three uses the service default. Exiting a ``with client.spark.connect() as spark:`` block closes only the local Spark session and keeps the warm remote cluster running. To stop the remote companion cluster automatically on exit, use ``client.spark.cluster()``.
 
 ## Request syntax\{#request-syntax}
 
@@ -59,67 +55,67 @@ connect(
 
 - **driver_cu** (*int | None*) -
 
-    Driver compute units.
+    Compute units allocated to the Spark driver.
 - **executor_cu** (*int | None*) -
 
-    Executor compute units.
+    Executor compute units (1, 2, 4, or 8) used with `executor_count` to select a fixed cluster size.
 - **executor_count** (*int | None*) -
 
-    Number of Spark executors.
+    Number of Spark executors used when selecting a fixed cluster size.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Time limit, in seconds, for gRPC calls.
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    Cap on retries for transient `UNAVAILABLE` errors while awaiting the cluster.
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    Callback that receives each `PrepareStatus` update, if provided.
 - **collect_row_limit** (*int | None*) -
 
-    Maximum number of rows a Spark DataFrame action may collect.
+    Upper bound on the number of rows a Spark DataFrame action can collect.
 - **enable_row_cap** (*bool*) -
 
-    Enforce the client-side collect row limit.
+    When enabled, enforce the client-side limit on rows collected from a Spark DataFrame.
 - **enable_progress** (*bool*) -
 
-    Show Spark progress output.
+    Controls whether Spark progress output is displayed.
 - **enable_cell_tags** (*bool*) -
 
-    Attach cell-correlation tags to Spark requests.
+    Controls whether cell-correlation tags are attached to Spark requests.
 - **session_tags** (*Sequence[str]*) -
 
-    Additional Spark session tags.
+    Extra tags to attach to the Spark session.
 - **max_retries** (*int | None*) -
 
-    Maximum number of retries.
+    Upper bound on the number of retry attempts.
 - **force_rebuild** (*bool*) -
 
-    Force the compute cluster to rebuild.
+    When true, force a rebuild of the compute cluster.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Explicitly specified gRPC target endpoint.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Whether to use an insecure, plaintext gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Additional gRPC channel options, supplied as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used to verify TLS.
 - **user_id** (*str | None*) -
 
-    Organization member user ID.
+    User ID of the organization member.
 - **session_id** (*str | None*) -
 
-    Spark Connect session ID.
+    Session identifier for the Spark Connect session.
 - **params** (*Mapping[str, str] | None*) -
 
-    Additional Spark Connect channel parameters.
+    Extra parameters applied to the Spark Connect channel.
 - **frame_output** (*Callable[[Any], dict[str, Any]] | None*) -
 
-    Optional callback converting a Spark DataFrame result to a dict.
+    Optional callback that converts a Spark DataFrame result into a dict.
 
 **TRANSPORT PARAMETERS:**
 

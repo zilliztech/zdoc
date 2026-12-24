@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a Spark backfill precheck job. | Cloud"
+description: "Submit a precheck job for a Spark backfill. | Cloud"
 sidebar_position: 467
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_backfill_precheck()
 
-Submit a Spark backfill precheck job.
+Submit a precheck job for a Spark backfill.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,10 +32,10 @@ submit_backfill_precheck(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments forwarded to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

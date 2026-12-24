@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Prepare the Ray cluster via ComputeProxy/Prepare (with 50ms version pre-flight) and connect via ray.init(). | Cloud"
+description: "Prepare the Ray cluster through ComputeProxy/Prepare with a 50ms version pre-flight, then establish the connection via ray.init(). | Cloud"
 sidebar_position: 435
 sidebar_custom_props:
   channel: next
@@ -17,13 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # connect()
 
-Prepare the Ray cluster via ComputeProxy/Prepare (with 50ms version pre-flight) and connect via ray.init().
+Prepare the Ray cluster through ComputeProxy/Prepare with a 50ms version pre-flight, then establish the connection via ray.init().
 
-To select a fixed cluster size, supply worker_cu (1, 2, 4, or 8) and worker_count.
-head_cu defaults to worker_cu. Omit all three to use the service default.
-Exiting a ``with client.ray.connect() as ray_ctx:`` block only disconnects the local Ray
-Client session (preserving the warm remote cluster); use ``client.ray.cluster()`` to
-stop the remote companion cluster automatically on exit.
+To use a fixed cluster size, pass worker_cu (1, 2, 4, or 8) together with worker_count. If head_cu is not specified, it defaults to worker_cu; omit all three arguments to use the service default. Leaving a ``with client.ray.connect() as ray_ctx:`` block disconnects only the local Ray Client session and keeps the remote cluster warm. To stop the remote companion cluster automatically on exit, use ``client.ray.cluster()``.
 
 ## Request syntax\{#request-syntax}
 
@@ -52,46 +48,46 @@ connect(
 
 - **head_cu** (*int | None*) -
 
-    Ray head compute units.
+    Number of compute units for the Ray head.
 - **worker_cu** (*int | None*) -
 
-    Ray worker compute units.
+    Compute units to allocate to Ray workers.
 - **worker_count** (*int | None*) -
 
-    Number of Ray workers.
+    Number of Ray worker nodes in the cluster.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Per-call timeout, in seconds, applied to gRPC requests.
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    Maximum count of transient `UNAVAILABLE` retries while waiting for the cluster.
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    Optional callback that receives a `PrepareStatus` object on every stage update.
 - **reconnect_grace_period** (*int | None*) -
 
-    Ray Client reconnect grace period in seconds.
+    Grace period, in seconds, that the Ray Client allows for reconnecting.
 - **force_rebuild** (*bool*) -
 
-    Force the compute cluster to rebuild.
+    Force a rebuild of the compute cluster.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    gRPC target endpoint to connect to, specified explicitly.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Connect over an insecure, plaintext gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Additional gRPC channel options supplied as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used to verify TLS connections.
 - **_metadata** (*Sequence[tuple[str, str]] | None*) -
 
-    Additional gRPC metadata key/value pairs sent with Ray Client requests.
+    Additional gRPC metadata key/value pairs attached to Ray Client requests.
 - **ray_init_kwargs** -
 
-    Additional keyword arguments passed to `ray.init()`.
+    Extra keyword arguments forwarded to `ray.init()` when establishing the Ray Client session.
 
 **TRANSPORT PARAMETERS:**
 

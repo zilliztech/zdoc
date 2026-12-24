@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Discover callable upstream models using a saved credential or connection target (POST /v2/models/discover). | Cloud"
+description: "Discover callable models using a saved credential or connection target via `POST /v2/models/discover`. | Cloud"
 sidebar_position: 408
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # discover_model_endpoints()
 
-Discover callable upstream models using a saved credential or connection target (POST /v2/models/discover).
+Discover callable models using a saved credential or connection target via `POST /v2/models/discover`.
 
 ## Request syntax\{#request-syntax}
 

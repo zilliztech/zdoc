@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Close the local SparkSession without stopping the remote companion Spark cluster. | Cloud"
+description: "Shut down the local SparkSession while leaving the remote companion Spark cluster running. | Cloud"
 sidebar_position: 442
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # close()
 
-Close the local SparkSession without stopping the remote companion Spark cluster.
+Shut down the local SparkSession while leaving the remote companion Spark cluster running.
 
 ## Request syntax\{#request-syntax}
 
@@ -31,7 +31,7 @@ close(
 
 - **interrupt** (*bool*) -
 
-    Interrupt running Spark statements when stopping or closing the session.
+    Whether to interrupt active Spark statements when stopping or closing the session.
 
 **TRANSPORT PARAMETERS:**
 

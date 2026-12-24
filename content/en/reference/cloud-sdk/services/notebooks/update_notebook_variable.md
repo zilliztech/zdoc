@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update a project-scoped plaintext Variable (PATCH /v2/notebooks/variables/\\{variableId\\}). | Cloud"
+description: "Modify a project-scoped plaintext Variable through `PATCH /v2/notebooks/variables/{variableId}`. | Cloud"
 sidebar_position: 266
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_notebook_variable()
 
-Update a project-scoped plaintext Variable (PATCH /v2/notebooks/variables/\{variableId\}).
+Modify a project-scoped plaintext Variable through `PATCH /v2/notebooks/variables/{variableId}`.
 
 ## Request syntax\{#request-syntax}
 

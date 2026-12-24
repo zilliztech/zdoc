@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update a published Pipeline (PATCH /v2/pipelines/\\{pipelineId\\}). | Cloud"
+description: "Modify a published Pipeline via `PATCH /v2/pipelines/{pipelineId}`. | Cloud"
 sidebar_position: 303
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_pipeline()
 
-Update a published Pipeline (PATCH /v2/pipelines/\{pipelineId\}).
+Modify a published Pipeline via `PATCH /v2/pipelines/{pipelineId}`.
 
 ## Request syntax\{#request-syntax}
 

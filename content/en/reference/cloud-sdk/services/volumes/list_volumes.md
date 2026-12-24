@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Volumes (GET /v2/volumes). | Cloud"
+description: "List volumes, optionally filtered by project or volume type, with page-number pagination (GET /v2/volumes). | Cloud"
 sidebar_position: 489
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_volumes()
 
-List Volumes (GET /v2/volumes).
+List volumes, optionally filtered by project or volume type, with page-number pagination (GET /v2/volumes).
 
 ## Request syntax\{#request-syntax}
 

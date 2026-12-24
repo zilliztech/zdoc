@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Shut down the local Ray Client session without stopping the remote companion Ray cluster. | Cloud"
+description: "Terminate the local Ray Client session while leaving the remote companion Ray cluster running. | Cloud"
 sidebar_position: 433
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # close()
 
-Shut down the local Ray Client session without stopping the remote companion Ray cluster.
+Terminate the local Ray Client session while leaving the remote companion Ray cluster running.
 
 ## Request syntax\{#request-syntax}
 

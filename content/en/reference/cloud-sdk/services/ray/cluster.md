@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Context manager that connects to Ray and calls stop() on exit. | Cloud"
+description: "Context manager that connects to Ray and invokes stop() when the context exits. | Cloud"
 sidebar_position: 434
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # cluster()
 
-Context manager that connects to Ray and calls stop() on exit.
+Context manager that connects to Ray and invokes stop() when the context exits.
 
-Use this when an entire Ray phase should terminate the remote companion cluster
-immediately upon leaving the ``with`` block (stopping billing). For interactive
-exploration that keeps the warm remote cluster alive across cells, use ``connect()``.
+Choose this when a complete Ray phase should terminate the remote companion cluster as soon as the ``with`` block exits, which stops billing. To explore interactively while keeping the remote cluster warm across cells, use ``connect()`` instead.
 
 ## Request syntax\{#request-syntax}
 
@@ -50,46 +48,46 @@ cluster(
 
 - **head_cu** (*int | None*) -
 
-    Ray head compute units.
+    Number of compute units allocated to the Ray head.
 - **worker_cu** (*int | None*) -
 
-    Ray worker compute units.
+    Compute units for a Ray worker.
 - **worker_count** (*int | None*) -
 
-    Number of Ray workers.
+    Number of workers in the Ray cluster.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Timeout, in seconds, applied to gRPC calls.
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster.
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    Optional callback that receives each `PrepareStatus` update.
 - **reconnect_grace_period** (*int | None*) -
 
-    Ray Client reconnect grace period in seconds.
+    Ray Client reconnection grace period, expressed in seconds.
 - **force_rebuild** (*bool*) -
 
-    Force the compute cluster to rebuild.
+    Whether to force a rebuild of the compute cluster.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Endpoint of the gRPC target, provided explicitly.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Whether to use an insecure, plaintext gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Extra gRPC channel options, provided as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used when verifying TLS.
 - **_metadata** (*Sequence[tuple[str, str]] | None*) -
 
-    Additional gRPC metadata key/value pairs sent with Ray Client requests.
+    Extra gRPC metadata key/value pairs included with Ray Client requests.
 - **ray_init_kwargs** -
 
-    Additional keyword arguments passed to `ray.init()`.
+    Extra keyword arguments forwarded to `ray.init()`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read bounded driver/executor logs for a Spark batch job. | Cloud"
+description: "Fetch bounded driver and executor logs for a Spark batch job. | Cloud"
 sidebar_position: 464
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # logs()
 
-Read bounded driver/executor logs for a Spark batch job.
+Fetch bounded driver and executor logs for a Spark batch job.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,13 +35,13 @@ logs(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the Spark batch job whose logs are read.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the operation.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

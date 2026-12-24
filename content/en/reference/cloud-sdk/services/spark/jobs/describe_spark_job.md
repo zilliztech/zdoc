@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Spark Job (GET /v2/projects/\\{projectId\\}/jobs/\\{jobId\\}). | Cloud"
+description: "Retrieve details for a Spark job through `GET /v2/projects/{projectId}/jobs/{jobId}`. | Cloud"
 sidebar_position: 459
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_spark_job()
 
-Describe Spark Job (GET /v2/projects/\{projectId\}/jobs/\{jobId\}).
+Retrieve details for a Spark job through `GET /v2/projects/{projectId}/jobs/{jobId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,12 +40,12 @@ describe_spark_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **job_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    ID of the Spark job to describe.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Group Roles (GET /v2/groups/\\{groupId\\}/roles). | Cloud"
+description: "Retrieve the roles associated with a SCIM group via `GET /v2/groups/{groupId}/roles`. | Cloud"
 sidebar_position: 10
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_acl_group_roles()
 
-List Group Roles (GET /v2/groups/\{groupId\}/roles).
+Retrieve the roles associated with a SCIM group via `GET /v2/groups/{groupId}/roles`.
 
 ## Request syntax\{#request-syntax}
 

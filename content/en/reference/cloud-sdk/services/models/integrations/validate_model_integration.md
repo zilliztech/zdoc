@@ -42,7 +42,7 @@ validate_model_integration(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The ID of the Zilliz Cloud project in which to validate the model integration.
 - **provider** (*str*) -
 
     **[REQUIRED]**

@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Operations on Milvus collection partitions, served under /v2/vectordb/partitions/*.
 
+Use `MilvusPartitionsClient` to manage partitions in a Milvus collection.
+
 ## Client\{#client}
 
 ```python

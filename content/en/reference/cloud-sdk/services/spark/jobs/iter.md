@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all Spark batch jobs across pages. | Cloud"
+description: "Return an iterator that yields every Spark batch job across successive pages. | Cloud"
 sidebar_position: 462
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter()
 
-Iterate all Spark batch jobs across pages.
+Return an iterator that yields every Spark batch job across successive pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,22 +40,22 @@ iter(
 
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **page_token** (*str | None*) -
 
-    Opaque cursor returned by the previous page.
+    Opaque cursor from a previous page that resumes iteration from where that page ended.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of Spark jobs to include per page.
 - **status** (*str | None*) -
 
-    Filter Spark jobs by status.
+    Limit results to Spark jobs matching the given status.
 - **created_after** (*str | None*) -
 
-    Optional ISO 8601 UTC lower bound on job creation time.
+    Optional ISO 8601 UTC timestamp that sets the lower bound for job creation time.
 - **created_before** (*str | None*) -
 
-    Optional ISO 8601 UTC upper bound on job creation time.
+    Optional ISO 8601 UTC timestamp that sets the upper bound for job creation time.
 
 **TRANSPORT PARAMETERS:**
 

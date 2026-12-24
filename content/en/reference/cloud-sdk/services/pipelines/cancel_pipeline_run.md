@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Cancel an active or queued Pipeline run (POST /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/cancel). | Cloud"
+description: "Cancel a Pipeline run that is active or queued by calling `POST /v2/pipelines/{pipelineId}/runs/{runId}/cancel`. | Cloud"
 sidebar_position: 271
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel_pipeline_run()
 
-Cancel an active or queued Pipeline run (POST /v2/pipelines/\{pipelineId\}/runs/\{runId\}/cancel).
+Cancel a Pipeline run that is active or queued by calling `POST /v2/pipelines/{pipelineId}/runs/{runId}/cancel`.
 
 ## Request syntax\{#request-syntax}
 

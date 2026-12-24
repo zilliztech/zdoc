@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a project-scoped OWN_KEY or OWN_MODEL endpoint in a region (POST /v2/models/endpoints). | Cloud"
+description: "Create a model endpoint for a project and region in `OWN_KEY` or `OWN_MODEL` mode using `POST /v2/models/endpoints`. | Cloud"
 sidebar_position: 405
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_model_endpoint()
 
-Create a project-scoped OWN_KEY or OWN_MODEL endpoint in a region (POST /v2/models/endpoints).
+Create a model endpoint for a project and region in `OWN_KEY` or `OWN_MODEL` mode using `POST /v2/models/endpoints`.
 
 ## Request syntax\{#request-syntax}
 

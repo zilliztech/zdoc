@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Service Account Project Roles (PATCH /v2/serviceAccounts/\\{serviceAccountId\\}/projectAssignments/\\{projectId\\}). | Cloud"
+description: "Updates the project role IDs assigned to a service account in a Zilliz Cloud project by sending `PATCH /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`. | Cloud"
 sidebar_position: 162
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_update_project_roles()
 
-Update Service Account Project Roles (PATCH /v2/serviceAccounts/\{serviceAccountId\}/projectAssignments/\{projectId\}).
+Updates the project role IDs assigned to a service account in a Zilliz Cloud project by sending `PATCH /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`.
 
 ## Request syntax\{#request-syntax}
 

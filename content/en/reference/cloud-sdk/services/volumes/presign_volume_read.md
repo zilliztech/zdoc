@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Presign a Volume File for Download (POST /v2/volumes/presignRead). | Cloud"
+description: "Generate a presigned download URL for a file in a volume, optionally setting its expiration (POST /v2/volumes/presignRead). | Cloud"
 sidebar_position: 492
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # presign_volume_read()
 
-Presign a Volume File for Download (POST /v2/volumes/presignRead).
+Generate a presigned download URL for a file in a volume, optionally setting its expiration (POST /v2/volumes/presignRead).
 
 ## Request syntax\{#request-syntax}
 

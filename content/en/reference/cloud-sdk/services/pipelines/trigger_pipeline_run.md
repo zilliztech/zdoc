@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Trigger an on-demand offline run of a Pipeline (POST /v2/pipelines/\\{pipelineId\\}/runs). | Cloud"
+description: "Start an on-demand offline Pipeline run through `POST /v2/pipelines/{pipelineId}/runs`. | Cloud"
 sidebar_position: 302
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # trigger_pipeline_run()
 
-Trigger an on-demand offline run of a Pipeline (POST /v2/pipelines/\{pipelineId\}/runs).
+Start an on-demand offline Pipeline run through `POST /v2/pipelines/{pipelineId}/runs`.
 
 ## Request syntax\{#request-syntax}
 

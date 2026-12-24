@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Model Integration (PUT /v2/model-integrations/\\{integrationId\\}). | Cloud"
+description: "Modify a model integration by calling `PUT /v2/model-integrations/{integrationId}`. | Cloud"
 sidebar_position: 428
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update()
 
-Update Model Integration (PUT /v2/model-integrations/\{integrationId\}).
+Modify a model integration by calling `PUT /v2/model-integrations/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 

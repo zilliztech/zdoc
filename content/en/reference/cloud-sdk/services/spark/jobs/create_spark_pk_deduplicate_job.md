@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Spark PK Deduplicate Job (POST /v2/projects/\\{projectId\\}/jobs/dedup/pk). | Cloud"
+description: "Create a Spark PK deduplication job with a POST request to `/v2/projects/{projectId}/jobs/dedup/pk`. | Cloud"
 sidebar_position: 456
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_pk_deduplicate_job()
 
-Create Spark PK Deduplicate Job (POST /v2/projects/\{projectId\}/jobs/dedup/pk).
+Create a Spark PK deduplication job with a POST request to `/v2/projects/{projectId}/jobs/dedup/pk`.
 
 ## Request syntax\{#request-syntax}
 
@@ -49,34 +49,34 @@ create_spark_pk_deduplicate_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Key used to make the request idempotent.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description associated with the resource.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **input** (*Mapping[str, Any] | None*) -
 
-    Input data resource reference for the job.
+    Reference to the input data resource for the job.
 - **output** (*Mapping[str, Any] | None*) -
 
-    Output data resource reference for the job.
+    Reference to the output data resource for the job.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Size of the resources for the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Timeout applied to the job, in seconds.
 - **primary_key_field** (*str | None*) -
 
-    Primary key field name.
+    Name of the primary key field.
 - **keep_by** (*str | None*) -
 
-    Which duplicate record to keep, as `<column>:min` or `<column>:max`.
+    Specifies which duplicate record to retain, using `<column>:min` or `<column>:max`.
 
 **TRANSPORT PARAMETERS:**
 
