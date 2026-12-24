@@ -158,6 +158,17 @@ test('CLI off makes no calls/writes; proposals/apply stage only an isolated tree
     assert.match(proposals.markdown, /agent_proposed — NOT reviewed/)
     assert.match(proposals.markdown, /Proposed \(proposal channel only/)
 
+    const decisions = path.join(proposalsOut, 'agent-decisions.jsonl')
+    const recorded = fs.readFileSync(decisions, 'utf8')
+    const replay = await runEnglishPolishCli({
+      argv: ['--meta', sourceMeta, '--out', path.join(root, 'replay-out'), '--mode', 'apply',
+        '--paths', 'notebooks#clone', '--agent-decisions', decisions],
+      env: {},
+    })
+    assert.equal(replay.result.report.counts.calls, 0)
+    assert.equal(replay.result.report.counts.applied, proposals.result.report.counts.accepted)
+    assert.equal(fs.readFileSync(decisions, 'utf8'), recorded)
+
     const applyOut = path.join(root, 'apply-out')
     const applyCalls = []
     const apply = await runEnglishPolishCli({
