@@ -526,10 +526,8 @@ allow:
   - "including built index files for a cluster running Milvus 3.0.x"
   - "For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files"
 
-  # Preserve the upstream phrase-match intro engine-version clause that ships
-  # with the lock bump to milvus-docs 2aedb5834 (CD-66): TEXT fields also
-  # support phrase match on 3.0.x; the version names the engine, not the
-  # product. The scan drops any allow occurrence that overlaps excluded
-  # syntax, and link destinations are excluded syntax, so the entry must stop
-  # before the [`TEXT`](./use-text-field) link that follows this fragment.
-  - "In Milvus 3.0.x, "
+  # Preserve the Cloud intro replacement that overlays the upstream
+  # phrase-match enable-intro block (CD-66 lock bump): the version names the
+  # engine, not the product. The phrase contains no links, so no excluded
+  # span overlaps it.
+  - "on clusters compatible with Milvus v3.0.x, with `TEXT` fields."
