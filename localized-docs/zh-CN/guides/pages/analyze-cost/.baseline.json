@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "6300588104e09fdbed45737f24e9ee97681d296ca174b87585db4622e9aed293",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-24T00:11:00.349Z"
+    "source_sha256": "12877e757edcf711bb8adfccc5a6ee190b4d6fe77c555846e0592b35ec2bef03",
+    "reviewed_pr": 2693,
+    "updated_at": "2026-12-24T02:06:53.214Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -35,7 +35,7 @@
     {
       "anchor": "procedures",
       "en_sha256": "5e918d9f26e55aa951f88567ca868aa36c9f067e7793b44f347833b1ca6a0f02",
-      "zh_sha256": "8fe6ca2b1b0ec18e685c324f4aa91c17c83392d41e23e6f717d3a1903bf98597",
+      "zh_sha256": "d0c9ae3f78ce0ec1605858918ba5b0ac3a3e96374d5308dc8922d4b9daed67c6",
       "code_blocks": []
     },
     {
@@ -47,7 +47,7 @@
     {
       "anchor": "via-restful-api",
       "en_sha256": "6366cb89681d2bbc3e880642dc95c230522ca65468f3e505dca74b28b75313d3",
-      "zh_sha256": "8b14112e3b8adbf96ecc99c122582ce90312e3ee8811c805cf08c3d6a5bc77a8",
+      "zh_sha256": "9918d2b974d1b489c7dd6fcd5485859428f5efb7b4871d09cf29213583c1d526",
       "code_blocks": [
         {
           "lang": "bash",
@@ -59,7 +59,7 @@
     {
       "anchor": "faq",
       "en_sha256": "838fdbecf5a83b21b2ef8befaa4b7d657c32836c3d6e2ff5da94b3ed7976fb2f",
-      "zh_sha256": "785326379ec75a28a29fadae7c5e3e1c52200fcf18ab626eac9f12bb96119bf5",
+      "zh_sha256": "336b984fbeaf93402949e152157f829d473652d4706e5a75fbcb4c9caef31374",
       "code_blocks": []
     }
   ]
