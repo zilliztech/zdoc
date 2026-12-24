@@ -306,6 +306,9 @@ test('validator rejects invented facts, unknown identifiers/params, bad MDX, pla
     assert.equal(result.ok, false, label)
     assert.match(result.reason, pattern, label)
   }
+  const quoted = {...docstring, seedText: 'Set `folder_id=""`.'}
+  assert.equal(validateEnglishPolishText({text: 'Use `folder_id=""` to keep the folder.', candidate: quoted}).ok, true)
+  reject(quoted, 'Use `folder_id=""` or `folder_id="invented"`.', /unknown-identifier/, 'extra ungrounded code')
   reject(summary, 'Manages region notebooks with 3 replicas.', /invented-number: 3/, 'invented number')
   reject(summary, 'Manages notebooks through GET requests.', /unknown-http-method: GET/, 'invented HTTP method')
   reject(httpSummary, 'List SCIM groups through GET /v2/invented.', /invented-endpoint: GET \/v2\/invented/, 'invented endpoint on an HTTP method')

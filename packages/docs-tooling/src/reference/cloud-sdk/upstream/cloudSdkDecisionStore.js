@@ -305,7 +305,32 @@ function persistEnglishPolishDecisionResults({
     const committed = committedMeta ? readDecisionStore(committedMeta) : {records: []}
     const base = staged.exists && staged.records.length > 0 ? staged.records : committed.records
     const nextRecords = buildEnglishPolishDecisionRecords({report, candidates, lane, scope, stage, decidedAt})
-    const merged = mergeDecisionStore(base, nextRecords)
+    // A retry is a new proposal for the same candidate revision. Keep the
+    // original input hash and audit trail. Never supersede a successful result.
+    const key = row => JSON.stringify([row.lane, row.scope, row.stage, row.candidateId, row.inputHash])
+    const latest = new Map(base.map(row => [key(row), row]))
+    const attempts = []
+    for (const row of nextRecords) {
+        const prior = latest.get(key(row))
+        if (!prior) {
+            attempts.push(row)
+            continue
+        }
+        if (prior.outcome !== 'deferred' && prior.outcome !== 'rejected') {
+            attempts.push(prior.details?.retryOf ? createDecisionRecord({
+                ...row, id: undefined, proposalId: prior.proposalId,
+                details: {...row.details, retryOf: prior.details.retryOf},
+            }) : row)
+            continue
+        }
+        if (row.outcome === 'deferred' || (row.outcome === prior.outcome && row.reason === prior.reason)) continue
+        const proposalId = row.candidateId + ':retry:' + decisionInputHash(prior.id).slice(0, 16)
+        attempts.push(createDecisionRecord({
+            ...row, id: undefined, proposalId,
+            details: {...row.details, retryOf: prior.id},
+        }))
+    }
+    const merged = mergeDecisionStore(base, attempts)
     const stagedFile = decisionStorePath(stagedMeta)
     const written = writeDecisionStoreFile(stagedFile, merged.records, {sort: false})
     return {

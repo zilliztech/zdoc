@@ -129,6 +129,8 @@ test('a missing hub page fails coverage', () => {
 
 test('a missing method page fails coverage', () => {
   const root = copyMeta(target => {
+    // Isolate skeleton coverage from stale references in the optional English overlay.
+    fs.rmSync(englishOverlayPath(target), {force: true});
     fs.rmSync(path.join(target, 'services/clusters/list_clusters.json'));
   });
   assert.throws(() => verify({metaDir: root}), /CLOUD_SDK_PARITY_COVERAGE: missing method pages for \[clusters#list_clusters\]/);

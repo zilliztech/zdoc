@@ -15,6 +15,7 @@ const {
     decisionStorePath,
     mergeDecisionStore,
     persistCloudSdkDecisionResults,
+    persistEnglishPolishDecisionResults,
     readDecisionStore,
 } = require('./cloudSdkDecisionStore')
 const {
@@ -252,4 +253,25 @@ test('a malformed committed decision store fails closed and is never overwritten
     } finally {
         fs.rmSync(root, {recursive: true, force: true})
     }
+})
+
+test('English retries retain deferred and rejected history, then protect the applied result', t => {
+    const stagedMeta = fs.mkdtempSync(path.join(os.tmpdir(), 'sdk-retry-'))
+    t.after(() => fs.rmSync(stagedMeta, {recursive: true, force: true}))
+    const id = 'summary:/cloud-sdk'
+    const candidate = {id, inputHash: 'a'.repeat(64), kind: 'summary', identity: 'cloud-sdk', slug: '/cloud-sdk'}
+    const persist = results => persistEnglishPolishDecisionResults({
+        stagedMeta, candidates: [candidate], decidedAt: DECIDED_AT, report: {results},
+    })
+    const pending = {pending: [{id, reason: 'pending-over-cap', detail: 'max-batches'}]}
+    const first = persist(pending).records[0]
+    assert.equal(persist(pending).appended, 0)
+    const rejected = persist({rejected: [{id, reason: 'invalid'}]}).records[0]
+    assert.equal(rejected.details.retryOf, first.id)
+    const applied = persist({applied: [{id}]}).records[0]
+    assert.equal(applied.details.retryOf, rejected.id)
+    assert.equal(applied.inputHash, first.inputHash)
+    assert.equal(persist({applied: [{id}]}).appended, 0)
+    assert.throws(() => persist(pending), {code: 'DECISION_STORE_CONFLICT'})
+    assert.deepEqual(readDecisionStore(stagedMeta).records.map(row => row.outcome), ['deferred', 'rejected', 'applied'])
 })

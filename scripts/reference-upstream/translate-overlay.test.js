@@ -260,7 +260,7 @@ test('main exits 0 for a reported run, 1 for incomplete and 2 for usage errors',
             return {...r, writtenPaths: ['i18n/ja-JP.json'], report: {...r.report, writtenPaths: ['i18n/ja-JP.json']}}
         },
     }
-    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], {...deps, adapters: {terraform: incompleteWithPaths}}), 0)
+    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], {...deps, adapters: {terraform: incompleteWithPaths}}), 1)
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], deps), 1)
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report'], deps), 2)
     assert.equal(await main(['--help'], deps), 0)
@@ -333,4 +333,18 @@ test('a missing cache file starts empty and is created by persistence; --cache-f
     assert.ok(fs.existsSync(path.join(defaultFile, 'translation-cache.json')))
     assert.equal(parseOverlayArgs(args).cacheFile, customFile)
     assert.equal(parseOverlayArgs(['--lane', 'terraform', '--locale', 'ja-JP', '--out-dir', outDir]).cacheFile, null)
+})
+
+test('report and apply explain the English gate before client construction', async () => {
+    const {copyMeta} = require('../../packages/docs-tooling/src/reference/cloud-sdk/upstream/fixtures/minimalSdkFixture')
+    const outDir = tempDir()
+    const metaRoot = path.join(outDir, 'meta')
+    copyMeta(metaRoot)
+    for (const mode of ['report', 'apply']) {
+        await runOverlayTranslation({lane: 'cloud-sdk', locale: 'zh-CN', mode, outDir, metaRoot, createClient: throwingClient()})
+        const json = JSON.parse(fs.readFileSync(path.join(outDir, 'run-report.json'), 'utf8'))
+        assert.ok(json.pendingEnglishReview > 0)
+        assert.deepEqual(json.writtenPaths, [])
+        assert.ok(fs.readFileSync(path.join(outDir, 'run-report.md'), 'utf8').includes(`blocked-english-review: ${json.pendingEnglishReview}`))
+    }
 })
