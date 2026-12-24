@@ -525,3 +525,10 @@ allow:
   - "compared with Milvus 2.6.x, even though the backup storage unit price remains unchanged"
   - "including built index files for a cluster running Milvus 3.0.x"
   - "For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files"
+
+  # Preserve the upstream phrase-match intro engine-version clause that ships
+  # with the lock bump to milvus-docs 2aedb5834 (CD-66): TEXT fields also
+  # support phrase match on 3.0.x; the version names the engine, not the
+  # product. Given in the generated link form (relative .md links rewrite to
+  # ./slug in the built page).
+  - "In Milvus 3.0.x, [`TEXT`](./text) fields also support phrase match when Storage V3 is enabled."
