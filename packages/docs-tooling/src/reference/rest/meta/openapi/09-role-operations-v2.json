@@ -2694,13 +2694,13 @@
             "x-added-at": "2.6.x",
             "x-last-modified": "2.6.x",
             "x-deprecated-since": null,
-            "description": "Payload object of the response envelope. It holds the result content of the operation.",
+            "description": "The response payload object. Its contents depend on the operation that returns it.",
             "x-i18n": {
               "zh-CN": {
-                "description": "响应封装中的数据对象，用于承载该操作的结果内容。"
+                "description": "响应负载对象，其内容取决于返回它的操作。"
               },
               "ja-JP": {
-                "description": "レスポンスエンベロープのデータオブジェクトで、操作の結果内容を保持します。"
+                "description": "レスポンスのペイロードオブジェクトです。内容はそれを返す操作によって異なります。"
               }
             }
           }
@@ -2708,13 +2708,13 @@
         "x-added-at": "2.6.x",
         "x-last-modified": "2.6.x",
         "x-deprecated-since": null,
-        "description": "A generic response envelope used by operations that return no substantial payload.",
+        "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
         "x-i18n": {
           "zh-CN": {
-            "description": "通用响应封装，用于不返回实质负载的操作。"
+            "description": "由不携带特定操作结果数据的操作返回的通用响应信封。它仍包含 `data` 对象。"
           },
           "ja-JP": {
-            "description": "実質的なペイロードを返さない操作で使用される汎用的なレスポンスエンベロープです。"
+            "description": "操作固有の結果データを持たない操作が返す汎用レスポンスエンベロープです。`data` オブジェクトを含みます。"
           }
         }
       }
@@ -2737,7 +2737,7 @@
             "description": "认证令牌，应为<include target=\"zilliz\">具备适当权限的 API 密钥或</include>用冒号分隔的用户名和密码，如 `username:password`。如果您使用的是项目端点，则仅具备足够权限的有效 API 密钥适用。"
           },
           "ja-JP": {
-            "description": "認証トークンは、<include target=\"zilliz\">適切な権限を持つ API key または </include>`username:password` のようにコロンで結合した username と password の組み合わせである必要があります。プロジェクトエンドポイントを使用している場合は、十分な権限を持つ有効な API key のみが適用されます。"
+            "description": "認証トークンには、<include target=\"zilliz\">適切な権限を持つ API key または </include>`username:password` のようにコロンで連結した username と password の組み合わせを指定する必要があります。project endpoint を使用している場合は、十分な権限を持つ有効な API key のみが使用できます。"
           }
         },
         "x-added-at": "2.6.x",

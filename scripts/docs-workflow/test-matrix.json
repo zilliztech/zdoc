@@ -317,7 +317,8 @@
         "node packages/docs-tooling/src/reference/rest/refGen.lang-filter.test.js",
         "node --test packages/docs-tooling/src/reference/rest/conformance/fragment-lint.test.mjs",
         "node --test packages/docs-tooling/src/reference/rest/conformance/suites/cases-integrity.test.mjs",
-        "node --test packages/docs-tooling/src/reference/rest/conformance/suites/goldens-integrity.test.mjs"
+        "node --test packages/docs-tooling/src/reference/rest/conformance/suites/goldens-integrity.test.mjs",
+        "node scripts/rest-upstream/smoke-integrated-spec.mjs"
       ],
       "harnesses": [
         "pnpm test:rest-publication-contract"
