@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "quick-start-to-zilliz-studio",
-  "master_sha": "2828fc1c20a040fe8641b54e540acbfd05aa9648",
-  "dev_commit": "57a2ccb59d9e08cad8dbe3df05afb34c25835dde",
+  "master_sha": "ed6cf51b5f592727d2391aa3ab62c87375c93a9e",
+  "dev_commit": "5a785b5fa5504c1aafec4e804284abf94ac5cfc9",
   "channel": "next",
   "source_sha256": "ce1bfc1b06f23d57339b07e5e0f5bc771bcc7ac947b807b2951093566e392650",
   "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
