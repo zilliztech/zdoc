@@ -137,7 +137,9 @@ SYNC_JOB = "Merge exact master tooling into dev through a validated PR"
 RESOLVE_STEP = "Resolve immutable master and dev identities"
 PUBLISH_STEP = "Validate and publish Git Guides"
 RETAIN_STEP = "Retain Git Guides publication evidence"
-WORKFLOWS = {FETCH: "fetch-docs.yml", 355332213: "fetch-guides-requested.yml", SYNC: "sync-master-tooling-to-dev.yml"}
+REQUESTED = 355332213
+REQUESTED_RETIRED_AT = datetime(2026, 12, 19, 11, 10, 40, tzinfo=timezone.utc)
+WORKFLOWS = {FETCH: "fetch-docs.yml", REQUESTED: "fetch-guides-requested.yml", SYNC: "sync-master-tooling-to-dev.yml"}
 
 
 def positive(value):
@@ -356,11 +358,82 @@ def instant(value):
     return result
 
 
+def dispatch_time(value):
+    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z", value, re.ASCII),
+            "FETCH_TIME_INVALID")
+    try:
+        return instant(value)
+    except ValueError as error:
+        raise Hold("FETCH_TIME_INVALID") from error
+
+
+def check_requested_history(get, observed, start, manual_fetches):
+    """Mirror checkRequestedHistory. The retired lane accepted only workflow_dispatch."""
+    ids = set()
+    today = start.astimezone(timezone.utc).date()
+    # Inclusive UTC dates, ending in an open interval for new dispatches.
+    for days in range(70, 0, -7):
+        first = today - timedelta(days=days)
+        last = first + timedelta(days=6) if days > 7 else None
+        dates = f"{first}..{last}" if last else f"%3E%3D{first}"
+        total = None
+        for page in range(1, 11):
+            data = get(f"/actions/runs?event=workflow_dispatch&created={dates}"
+                       f"&per_page=100&page={page}&exclude_pull_requests=true")
+            require(isinstance(data, dict), "FETCH_INVENTORY_INCOMPLETE")
+            count, rows = data.get("total_count"), data.get("workflow_runs")
+            require(type(count) is int and 0 <= count < 1000 and (total is None or total == count)
+                    and type(rows) is list and len(rows) == min(100, count - 100 * (page - 1)),
+                    "FETCH_INVENTORY_INCOMPLETE")
+            total = count
+            for row in rows:
+                require(isinstance(row, dict) and all(positive(row.get(key)) and row[key] <= 2**53 - 1
+                                                     for key in ("id", "workflow_id", "run_attempt"))
+                        and row["id"] not in ids
+                        and isinstance(row.get("repository"), dict) and row["repository"].get("id") == REPO_ID
+                        and row["repository"].get("full_name") == REPO and row.get("event") == "workflow_dispatch"
+                        and isinstance(row.get("path"), str)
+                        and re.fullmatch(r"\.github/workflows/[\w.-]+\.ya?ml", row["path"], re.ASCII),
+                        "FETCH_INVENTORY_AMBIGUOUS")
+                ids.add(row["id"])
+                created, updated = dispatch_time(row.get("created_at")), dispatch_time(row.get("updated_at"))
+                require(created <= updated and first <= created.date() and (not last or created.date() <= last),
+                        "FETCH_TIME_INVALID")
+                if row["id"] == observed["id"]:
+                    require(observed["event"] == "workflow_dispatch" and row.get("status") == "completed"
+                            and row.get("conclusion") == "success"
+                            and all(row.get(key) == observed[key] for key in
+                                    ("workflow_id", "run_attempt", "head_sha", "path", "head_branch")), "FETCH_ATTEMPT_DRIFT")
+                requested = row["workflow_id"] == REQUESTED
+                require(requested == (row["path"] == ".github/workflows/" + WORKFLOWS[REQUESTED]),
+                        "FETCH_INVENTORY_AMBIGUOUS")
+                if requested:
+                    require(row.get("status") == "completed" and updated < start, "FETCH_SUPERSEDED")
+                # Do not reuse a non-Guides decision if a manual Fetch started
+                # or changed between the workflow and repository inventories.
+                fetch = row["workflow_id"] == FETCH
+                require(fetch == (row["path"] == ".github/workflows/" + WORKFLOWS[FETCH]), "FETCH_INVENTORY_AMBIGUOUS")
+                if fetch:
+                    prior = manual_fetches.pop(row["id"], None)
+                    require(prior and all(prior.get(key) == row.get(key) for key in (
+                        "run_attempt", "path", "head_branch", "head_sha", "status", "conclusion", "created_at", "updated_at"))
+                        and (prior.get("actor") or {}).get("id") == (row.get("actor") or {}).get("id"), "FETCH_ATTEMPT_DRIFT")
+            if page * 100 >= count:
+                break
+    require(not manual_fetches and (observed["event"] != "workflow_dispatch" or observed["id"] in ids),
+            "FETCH_INVENTORY_INCOMPLETE")
+
+
 def check_histories(get, run, start, skipped=None):
     pending = dict(skipped or {})
+    manual_fetches = {}
     matched = False
     checked = 0
     for workflow, filename in WORKFLOWS.items():
+        # Keep sealed pre-retirement observations on their original request sequence.
+        if workflow == REQUESTED and start >= REQUESTED_RETIRED_AT:
+            check_requested_history(get, run, start, manual_fetches)
+            continue
         # Fetch reruns count for 70 days. Sync can only publish on attempt 1,
         # so one full workflow lifetime covers it without GitHub's 1000-run cap.
         earliest = (start - timedelta(days=35 if workflow == SYNC else 70)).date().isoformat()
@@ -378,6 +451,8 @@ def check_histories(get, run, start, skipped=None):
                         "FETCH_INVENTORY_AMBIGUOUS")
                 ids.add(row["id"])
                 updated = instant(row["updated_at"])
+                if workflow == FETCH and start >= REQUESTED_RETIRED_AT and row.get("event") == "workflow_dispatch":
+                    manual_fetches[row["id"]] = row
                 if row["id"] == run["id"]:
                     check_run(row, workflow)
                     require(not matched and workflow == run["workflow_id"] and row["run_attempt"] == run["run_attempt"]
