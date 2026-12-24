@@ -4,38 +4,38 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2130",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2130.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2130.json",
-    "file_sha256": "5feff8b85994f41a9dd803a5961f01a82f41a9a0d7f4339f574049255d7dc923",
+    "file_sha256": "46ac1e25bedaca99fcecef06d06b4f79bf2a9451dcc3b40f9afe1e96ab0f9cf3",
     "channels": {
-      "current_sha256": "96f7c3e06884395f831a666d8fed7bb9500593b925baa1c5cdda5e7a4ac6466f",
-      "next_sha256": "96f7c3e06884395f831a666d8fed7bb9500593b925baa1c5cdda5e7a4ac6466f"
+      "current_sha256": "eb7785bb257c770f0af351d2f1a89e29494785fd2169ad2d095937c65e718878",
+      "next_sha256": "eb7785bb257c770f0af351d2f1a89e29494785fd2169ad2d095937c65e718878"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "87e6d7c635f22dbf7f89b4439ad6de119b1891aa328a446eaf15bdc6305b7205",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-16T04:59:57.622Z"
+    "source_sha256": "8f35b3610ec03c9b39b0204c2204fc6c93b1fb4aa39d36d67fe9228656e64c34",
+    "reviewed_pr": 2697,
+    "updated_at": "2026-12-24T01:10:17.145Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "8de02c3f7619132faaadb6273c6ea864a97fb55dc4daa191fb137d1e09cf236b",
-      "zh_sha256": "efa48c0a949c0d2539be7a9b294368d85f6207879a8e63d4fe98702921322867",
+      "en_sha256": "9538ad2ce3dbfb917dbd7ab84429f373bef40f7c9fc7901ac8cfa606edf7eb6b",
+      "zh_sha256": "b20fd10000129916c2da2718562a12d70be69b8c4eff5cd7f5e6b76e1bff0753",
       "code_blocks": []
     },
     {
       "anchor": "milvus-compatibility",
-      "en_sha256": "31c223aa8c163708e57fa2a3bfe5ebf92cbbbfa634cfd5c00f0f71e653e2e930",
-      "zh_sha256": "ef9031333c67d828d677106b951a4284a107f3415d1fd194796ffeffb8475527",
+      "en_sha256": "f7005d4e5ee0535649e0b3b17495b88d9ae4ff91a7a516ccbdda141cfe6dd703",
+      "zh_sha256": "d848aa54ca62b209602bc7fdcc344d1d0992934463661eb63fd402157fe6f857",
       "code_blocks": []
     },
     {
       "anchor": "zilliz-cloud-now-supports-milvus-25-in-public-preview-introducing-full-text-search",
-      "en_sha256": "a15d11582f800751871b07f8c7562d2dbfb456645c4c1e17713fb013a807cbd0",
-      "zh_sha256": "88c6bdf89fa00970dfb6cb7e419d553876fe3be86ed4ed699b124f867f9cb43a",
+      "en_sha256": "3fa7a4c235bd94e2b9a1bff09d268f630969c660eef6ae160a081f75a2bb5c2a",
+      "zh_sha256": "ccc1fe205122076ebcb60bcdfa4c9227e51de9453ec47b002e3a4f93fb480bef",
       "code_blocks": []
     },
     {
