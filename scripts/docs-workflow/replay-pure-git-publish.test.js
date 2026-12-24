@@ -878,6 +878,94 @@ async function cloneConvergedFixture(t) {
   }
 }
 
+test('A filtered checkout authenticates the previous snapshot before reusing shared pages for a Cloud edit', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  syncFixtureMaster(fx)
+  await bootstrapBaseline(fx)
+  const page = 'cloud-docs/guides/pages/cloud-guide/source.md'
+  const masterSha = commitMasterChange(fx, {
+    [page]: fs.readFileSync(path.join(fx.masterRoot, page), 'utf8') + '\nAn isolated Cloud edit.\n',
+  }, 'docs: change the Cloud page')
+  const expectedDevSha = syncFixtureMaster(fx)
+  const manifest = 'generated/en/manifests/shared-pages/guides/_publication.json'
+  const snapshot = 'packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json'
+  const authority = JSON.parse(git(fx.devRoot, 'show', 'HEAD:' + manifest))
+  assert.ok(authority.baseline_snapshot)
+  const previous = git(fx.devRoot, 'rev-parse', `${authority.dev_commit}:${snapshot}`)
+  assert.notEqual(previous, git(fx.devRoot, 'rev-parse', 'HEAD:' + snapshot))
+
+  // A file:// remote exercises Git's promisor protocol without external access.
+  const original = process.env.GIT_NO_LAZY_FETCH
+  const protocol = process.env.GIT_ALLOW_PROTOCOL
+  t.after(() => {
+    if (original === undefined) delete process.env.GIT_NO_LAZY_FETCH
+    else process.env.GIT_NO_LAZY_FETCH = original
+    if (protocol === undefined) delete process.env.GIT_ALLOW_PROTOCOL
+    else process.env.GIT_ALLOW_PROTOCOL = protocol
+  })
+  process.env.GIT_ALLOW_PROTOCOL = 'file'
+  delete process.env.GIT_NO_LAZY_FETCH
+  git(fx.remoteGit, 'config', 'uploadpack.allowFilter', 'true')
+  const repo = path.join(fx.root, 'filtered')
+  git(fx.root, 'clone', '--quiet', '--filter=blob:none', '--origin', 'replay', '--branch', 'master',
+    pathToFileURL(fx.remoteGit).href, repo)
+  git(repo, 'switch', '--detach', expectedDevSha)
+  git(repo, 'switch', '--detach', masterSha)
+  const hasPrevious = () => spawnSync('git', ['--no-lazy-fetch', 'cat-file', '-e', previous],
+    { cwd: repo, env: cleanLarkEnv() }).status === 0
+  assert.equal(hasPrevious(), false)
+
+  const options = {
+    ...productionOptions(fx), repositoryRoot: repo, masterSha, expectedDevSha, dryRun: true,
+    dependencies: offlineDeps(),
+  }
+
+  // Fall back to normal verified generation when lazy fetching is prohibited.
+  process.env.GIT_NO_LAZY_FETCH = '1'
+  const restricted = await publishPureGitGuides(options)
+  assert.equal(restricted.status, 'dry_run', JSON.stringify(restricted.failure))
+  assert.equal(restricted.sites.en.sharedSkipped, false)
+  assert.match(restricted.sites.en.sharedSkipReason, /^baseline-evidence-check-failed:/)
+  assert.equal(hasPrevious(), false)
+  delete process.env.GIT_NO_LAZY_FETCH
+
+  const result = await publishPureGitGuides(options)
+  assert.equal(result.status, 'dry_run', JSON.stringify(result.failure))
+  assert.equal(result.sites.en.sharedSkipped, true, result.sites.en.sharedSkipReason)
+  assert.equal(hasPrevious(), true)
+  assert.equal(git(repo, 'diff', '--name-only', restricted.resultSha, result.resultSha, '--', 'content', 'generated/en/sidebars'), '')
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), expectedDevSha)
+
+  // A present object cannot bless a mismatched copy in the retained evidence.
+  writeRel(fx.devRoot, manifest, JSON.stringify({ ...authority, baseline_snapshot: authority.baseline_snapshot + ' ' }))
+  const damaged = commitAll(fx.devRoot, 'fixture: change the embedded snapshot only')
+  git(fx.devRoot, 'push', 'replay', 'dev')
+  const mismatch = await publishPureGitGuides({ ...options, expectedDevSha: damaged })
+  assert.equal(mismatch.status, 'dry_run', JSON.stringify(mismatch.failure))
+  assert.equal(mismatch.sites.en.sharedSkipped, false)
+  assert.match(mismatch.sites.en.sharedSkipReason, /activation baseline snapshot mismatch/)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), damaged)
+
+  // Even a byte-identical snapshot must come from the dev baseline's ancestry.
+  const unrelated = git(fx.devRoot, 'commit-tree', authority.dev_commit + '^{tree}', '-m', 'unrelated history')
+  git(repo, 'fetch', '--quiet', '--no-tags', fx.devRoot, unrelated)
+  assert.equal(git(repo, 'rev-parse', unrelated + ':' + snapshot), previous)
+  writeRel(fx.devRoot, manifest, JSON.stringify({
+    ...authority, dev_commit: unrelated,
+    alias_evidence: { dev_commit: unrelated, snapshots: [], caches: [], gaps: [] },
+  }))
+  // The original publication checks alone accept these bytes and bindings.
+  const { publishedEvidence } = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  publishedEvidence(fx.devRoot, JSON.parse(git(fx.devRoot, 'show', 'HEAD:' + snapshot)))
+  const detached = commitAll(fx.devRoot, 'fixture: reference a disconnected snapshot')
+  git(fx.devRoot, 'push', 'replay', 'dev')
+  const disconnected = await publishPureGitGuides({ ...options, expectedDevSha: detached })
+  assert.equal(disconnected.status, 'dry_run', JSON.stringify(disconnected.failure))
+  assert.equal(disconnected.sites.en.sharedSkipped, false)
+  assert.match(disconnected.sites.en.sharedSkipReason, /^baseline-evidence-check-failed:/)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), detached)
+})
+
 test('[WP4a-1] Single-page EN cloud-docs edit performs incremental compile with zero milvus-docs rebuild, refreshes inventory, and preserves ja-JP checkpoint & sourceChanges', { timeout }, async t => {
   const { fx, devTip: prevDevTip } = await cloneConvergedFixture(t)
 
