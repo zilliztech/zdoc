@@ -11,6 +11,12 @@ description: "K-Means 聚类会将嵌入特征相似的记录归入指定数量�
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="版本要求">
+
+此功能需要兼容 Milvus v3.0.x 或更高版本的集群。
+
+</FeatureNote>
+
 K-Means 聚类会将嵌入特征相似的记录归入指定数量的聚类中。可通过该任务探索向量数据的分布情况，将记录整理为粗略的语义分组，或是为采样、分析及其他下游工作流准备数据集。
 
 该任务会保留所有输入记录，并为每条记录新增一个 `cluster_id` 字段，用于标识每条记录所属的记录簇。

@@ -11,6 +11,12 @@ This feature is only available in all applicable AWS regions. It is not availabl
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="Version requirement">
+
+This feature requires a cluster compatible with Milvus v3.0.x or above.
+
+</FeatureNote>
+
 Anomaly detection identifies records whose vector embeddings differ substantially from the broader data distribution. Use this job to find unusual records that may represent data-quality issues, rare cases, processing errors, or samples that require further review.
 
 ## Overview

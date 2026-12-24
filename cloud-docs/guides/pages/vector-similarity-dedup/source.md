@@ -11,6 +11,12 @@ This feature is only available in all applicable AWS regions. It is not availabl
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="Version requirement">
+
+This feature requires a cluster compatible with Milvus v3.0.x or above.
+
+</FeatureNote>
+
 Vector similarity deduplication identifies records with highly similar embeddings and groups them as semantic duplicates. Use this job to reduce semantic redundancy, such as paraphrased text, slightly modified images, or multiple versions of similar content.
 
 [Primary-key deduplication](./primary-key-dedup) and vector similarity deduplication address different types of duplication. In a data-cleaning workflow, you can first remove records with duplicate primary keys and then run vector similarity deduplication on the remaining data.

@@ -11,6 +11,12 @@ description: "异常点检测能够识别输入的数据记录中与其它记录
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="版本要求">
+
+此功能需要兼容 Milvus v3.0.x 或更高版本的集群。
+
+</FeatureNote>
+
 异常点检测能够识别输入的数据记录中与其它记录迥异的数据。您可以使用该类任务找出数据记录中代表数据质量问题、罕见异常、数据处理错误或者需要进一步采样分析的异常数据。
 
 ## 概述\{#overview}

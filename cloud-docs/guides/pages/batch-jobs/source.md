@@ -11,6 +11,12 @@ This feature is only available in all applicable AWS regions. It is not availabl
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="Version requirement">
+
+This feature requires a cluster compatible with Milvus v3.0.x or above.
+
+</FeatureNote>
+
 Batch jobs let you run distributed, offline processing on large datasets managed in Zilliz Cloud. Use built-in jobs to deduplicate, cluster, or inspect vector data.
 
 Batch jobs are designed for long-running data processing tasks. They are not intended for low-latency online requests or per-record transformations.
@@ -55,6 +61,8 @@ A batch job is a long-running distributed, offline processing job that returns a
 ### Before you start
 
 To submit a batch job, ensure that:
+
+- A cluster compatible with Milvus v3.0.x or above. Batch jobs read source collections through snapshots, and snapshots require Milvus v3.0.x or above.
 
 - You have a valid Zilliz Cloud API key with sufficient permissions.
 

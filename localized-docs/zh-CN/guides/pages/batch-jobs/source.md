@@ -11,6 +11,12 @@ description: "批量任务让你可以以分布式、离线的方式处理托管
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="版本要求">
+
+此功能需要兼容 Milvus v3.0.x 或更高版本的集群。
+
+</FeatureNote>
+
 批量任务让你可以以分布式、离线的方式处理托管在 Zilliz Cloud 上的大规模数据集。具体来说，您可以创建批量任务，完成去重、聚类等任务，或分析您的向量数据。
 
 批量任务是用来处理长时间运行的数据处理任务，不建议在低时延在线请求或秒级变数据换场景使用。
@@ -55,6 +61,8 @@ description: "批量任务让你可以以分布式、离线的方式处理托管
 ### 开始前准备\{#before-you-start}
 
 在创建批量任务前，请确保：
+
+- 集群兼容 Milvus v3.0.x 或更高版本。批量任务通过 Snapshot 读取源 Collection，而 Snapshot 要求集群兼容 Milvus v3.0.x 或更高版本。
 
 - 您有一个拥有相关权限的 Zilliz Cloud API 密钥。
 

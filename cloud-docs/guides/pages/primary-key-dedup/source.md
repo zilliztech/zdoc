@@ -11,6 +11,12 @@ This feature is only available in all applicable AWS regions. It is not availabl
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="Version requirement">
+
+This feature requires a cluster compatible with Milvus v3.0.x or above.
+
+</FeatureNote>
+
 Primary-key deduplication identifies records that share the same primary key and removes redundant copies from a large dataset. Use this job to clean up duplicates introduced by repeated imports, pipeline retries, migrations, or overlapping data sources.
 
 ## Overview

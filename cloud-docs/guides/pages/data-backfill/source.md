@@ -11,6 +11,12 @@ This feature is only available in all applicable AWS regions. It is not availabl
 
 </FeatureNote>
 
+<FeatureNote variant="plan" title="Version requirement">
+
+This feature requires a cluster compatible with Milvus v3.0.x or above.
+
+</FeatureNote>
+
 Data backfill lets you update selected fields of existing entities in a Zilliz Cloud collection using data stored in Parquet files on a Zilliz Cloud volume. The backfill job matches input records to existing entities by primary key and writes the specified field values back to the collection. You can use it to populate newly added fields, fill missing values, or replace existing field values at scale.
 
 For a complete workflow for evolving the schema of a live collection, including switching writes, creating a snapshot, backfilling historical entities, and committing the backfill, see [Schema Evolution](./schema-evolution).
