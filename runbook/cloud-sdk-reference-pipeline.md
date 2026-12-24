@@ -257,6 +257,14 @@ pages. Its default mode is `off` (lane config + repo variable
 `CLOUD_SDK_ENGLISH_POLISH_MODE`); `proposals`/`apply` make model calls only
 when the gateway is configured (the D6 `AGENTIC_PROVIDER_API_KEY`/`DEEPSEEK_API_KEY`
 and `REST_UPSTREAM_AGENT_MODEL`/`REST_UPSTREAM_AGENT_BASE_URL` chain).
+For standalone curation, an explicit item cap also allows up to one batch
+per requested item. The deadline and budget still apply. If a run stops
+early, review and promote accepted proposals, then resume with
+`new-or-changed`. Retries preserve deferred and rejected decisions in the
+audit log. Run the overlay workflow in free report mode and check
+`pendingEnglishReview` in each locale's JSON report before paid apply.
+Any remaining unreviewed English blocks the entire translation stage.
+
 Item caps follow `CLOUD_SDK_ENGLISH_POLISH_MAX_ITEMS` / `max_items` (default
 60; over-cap items are explicit `pending-over-cap` pending entries),
 `CLOUD_SDK_ENGLISH_POLISH_CANDIDATE_SET` / `candidate_set` selects
