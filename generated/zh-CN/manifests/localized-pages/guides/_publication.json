@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "cafff0e074b7110f38b3d4f43e8200b938fa04a3a1ced73fac95ee58fa73762e",
+  "effective_sha256": "13736fa318d24449dcc59f20182a25557ba5136a33872685ba2e587e1f98257e",
   "pages": [
     {
       "page": "access-control-overview",
@@ -687,7 +687,7 @@
       "page": "feature-availability",
       "page_url": "tutorials/get-started/feature-availability",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
-      "output_sha256": "fa1b7fbc451b1ae774c82896b3b98a0d02f56703be7f08787cae25328576e0f7"
+      "output_sha256": "4367cd06dcac6a4c7f935947538f7ce074fdf6035c6486e3c905b903044f50f0"
     },
     {
       "page": "filtered-search",

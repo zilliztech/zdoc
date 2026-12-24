@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-24T09:21:49.781Z",
+  "generated_at": "2026-12-24T09:37:37.759Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -827,7 +827,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "567451d3d40f142cb7a3817da57fca76412447d5adcdd3cd38eb6e46f20d0640",
+        "inputs_sha256": "83c90937f5513b3c8697465a9bed3336bf4ac9e528a9a36fec4c4e424da42ce7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -3509,7 +3509,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "fb213205a9df2f43c87ae2c157de16b96eaae0abb5563934b7dc824b5669c890",
+        "inputs_sha256": "18442ad98aaffb3baee4f2471b685bc21241cd35909fa697d2ea4129447d10ad",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -3779,7 +3779,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "e8cd1d8d1f72fabac1c3fa15d427a92fbd3a26ea3c1d1d3ea4c74a4e88043698",
+        "inputs_sha256": "18584aa46d463f455e94c3a52a6e31b84fab574845beb156fee0b68aeaffc5b1",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {
@@ -11018,7 +11018,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "37126f2696ce25224a280c852c1ca77e6e4cbad2c7d21938f210ee4555589638",
+        "inputs_sha256": "2988dcb27dcad91cbaaa2a33efad91413b00443c3be70b95fdef33a64e96b3e5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -12732,7 +12732,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "1e7ada7dd2c06ace87f00f2caa97512f4903998ee44c269997f08ce03b0c4473",
+        "inputs_sha256": "58c07ec6e802659c8f032ef1e01f2e4939a853d8ba9bb475c1d2424bcb89652d",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -17632,7 +17632,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "1e7ada7dd2c06ace87f00f2caa97512f4903998ee44c269997f08ce03b0c4473",
+        "inputs_sha256": "58c07ec6e802659c8f032ef1e01f2e4939a853d8ba9bb475c1d2424bcb89652d",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -23763,7 +23763,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "fb213205a9df2f43c87ae2c157de16b96eaae0abb5563934b7dc824b5669c890",
+        "inputs_sha256": "18442ad98aaffb3baee4f2471b685bc21241cd35909fa697d2ea4129447d10ad",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -24527,7 +24527,7 @@
         "group": "guides",
         "page": "global-cluster-explained",
         "page_url": "tutorials/management/clusters/global-cluster/global-cluster-explained",
-        "inputs_sha256": "37126f2696ce25224a280c852c1ca77e6e4cbad2c7d21938f210ee4555589638",
+        "inputs_sha256": "2988dcb27dcad91cbaaa2a33efad91413b00443c3be70b95fdef33a64e96b3e5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/global-cluster-explained.json",
         "publish": [
           {
@@ -24845,7 +24845,7 @@
         "group": "guides",
         "page": "create-global-cluster",
         "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
-        "inputs_sha256": "567451d3d40f142cb7a3817da57fca76412447d5adcdd3cd38eb6e46f20d0640",
+        "inputs_sha256": "83c90937f5513b3c8697465a9bed3336bf4ac9e528a9a36fec4c4e424da42ce7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-global-cluster.json",
         "publish": [
           {
@@ -26938,7 +26938,7 @@
         "group": "guides",
         "page": "manage-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
-        "inputs_sha256": "e8cd1d8d1f72fabac1c3fa15d427a92fbd3a26ea3c1d1d3ea4c74a4e88043698",
+        "inputs_sha256": "18584aa46d463f455e94c3a52a6e31b84fab574845beb156fee0b68aeaffc5b1",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-cluster.json",
         "publish": [
           {

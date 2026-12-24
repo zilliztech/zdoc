@@ -5,8 +5,8 @@
   "page": "manage-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/manage-cluster",
   "inputs": {
-    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
-    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
+    "master_commit": "ed7f40b244c266bef47d8542a71908f5f93f273b",
+    "dev_commit": "20ef0194d8983a8b8ea691736594e756c3473e5d",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-cluster/.baseline.json",
-        "sha256": "86d2b187bf38cdda6f224c58299055fa16d3acb503d0aa07c70dfb82efee920c"
+        "sha256": "5f6ea13ea8a60724e13ca7fade66abe108de19c1f84f12f70e2b87b7bfcc23b1"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/manage-cluster/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51541282410",
+  "fetch_run_id": "51553320409",
   "reference_record_id": "toc370fddce49d257bbacd7a6c5"
 }

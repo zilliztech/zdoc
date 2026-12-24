@@ -80,7 +80,7 @@ Zilliz Cloud 文档中，每个功能会以标签形式标注其当前支持阶�
 
 </Admonition>
 
-### 公测版\{#public-preview}
+### 公测\{#public-preview}
 
 - [访问日志](./access-log-overview)
 

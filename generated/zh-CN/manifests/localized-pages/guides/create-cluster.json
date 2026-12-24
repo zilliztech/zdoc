@@ -5,8 +5,8 @@
   "page": "create-cluster",
   "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
   "inputs": {
-    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
-    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
+    "master_commit": "ed7f40b244c266bef47d8542a71908f5f93f273b",
+    "dev_commit": "20ef0194d8983a8b8ea691736594e756c3473e5d",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-cluster/.baseline.json",
-        "sha256": "6377d198c069a6889ffab53e1f2ffbd2bd3fb702125118357fbeeb448cfb688b"
+        "sha256": "8f49dbddad31be2b09aec909fcec58983ded77bc5deae2a659f16ffdae099e85"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-cluster/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51541282410",
+  "fetch_run_id": "51553320409",
   "reference_record_id": "toc31a7d580c631433542891351"
 }

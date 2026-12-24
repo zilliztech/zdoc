@@ -5,8 +5,8 @@
   "page": "create-global-cluster",
   "page_url": "tutorials/management/clusters/global-cluster/create-global-cluster",
   "inputs": {
-    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
-    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
+    "master_commit": "ed7f40b244c266bef47d8542a71908f5f93f273b",
+    "dev_commit": "20ef0194d8983a8b8ea691736594e756c3473e5d",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/.baseline.json",
-        "sha256": "d3c4c89ea9cf5d42370fdc00ffc4b9134450419146378eb4116d956501130b37"
+        "sha256": "b833a68a551ee396c45c7c81dacd34f617c5371587aec1df1370a355053d4859"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/create-global-cluster/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51541282410",
+  "fetch_run_id": "51553320409",
   "reference_record_id": "toc0bc5b5c9978656966dbc24d7"
 }
