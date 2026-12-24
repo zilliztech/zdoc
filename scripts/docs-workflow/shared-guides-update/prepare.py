@@ -263,12 +263,13 @@ REJECTED_FETCH_STEPS = {
 
 
 def check_rejected_manual_fetch(get, run):
-    check_run(run, FETCH)
     reason = "SCHEDULED_FETCH_UNAVAILABLE"
+    require(all(isinstance(run.get(key), dict) and positive(run[key].get("id"))
+                for key in ("actor", "triggering_actor", "head_repository")), reason)
+    check_run(run, FETCH)
     require(run["event"] == "workflow_dispatch" and run["run_attempt"] == 1
             and run["status"] == "completed" and run["conclusion"] == "failure"
-            and positive((run.get("actor") or {}).get("id"))
-            and run["actor"]["id"] == (run.get("triggering_actor") or {}).get("id"), reason)
+            and run["actor"]["id"] == run["triggering_actor"]["id"], reason)
     jobs = attempt_jobs(get, run)
     names = REJECTED_FETCH_SKIPPED | REJECTED_FETCH_STEPS.keys()
     require(len(jobs) == len(names) and {job["name"] for job in jobs} == names, reason)
@@ -456,7 +457,7 @@ def dispatch_time(value):
         raise Hold("FETCH_TIME_INVALID") from error
 
 
-def check_requested_history(get, observed, start, manual_fetches):
+def check_requested_history(get, observed, start, manual_fetches, rejected):
     """Mirror checkRequestedHistory. The retired lane accepted only workflow_dispatch."""
     ids = set()
     today = start.astimezone(timezone.utc).date()
@@ -507,6 +508,10 @@ def check_requested_history(get, observed, start, manual_fetches):
                     require(prior and all(prior.get(key) == row.get(key) for key in (
                         "run_attempt", "path", "head_branch", "head_sha", "status", "conclusion", "created_at", "updated_at"))
                         and (prior.get("actor") or {}).get("id") == (row.get("actor") or {}).get("id"), "FETCH_ATTEMPT_DRIFT")
+                    if row["id"] in rejected:
+                        require(all(isinstance(row.get(key), dict) and positive(row[key].get("id"))
+                                    and row[key]["id"] == prior[key]["id"]
+                                    for key in ("actor", "triggering_actor", "head_repository")), "FETCH_ATTEMPT_DRIFT")
             if page * 100 >= count:
                 break
     require(not manual_fetches and (observed["event"] != "workflow_dispatch" or observed["id"] in ids),
@@ -516,12 +521,13 @@ def check_requested_history(get, observed, start, manual_fetches):
 def check_histories(get, run, start, skipped=None):
     pending = dict(skipped or {})
     manual_fetches = {}
+    rejected = set()
     matched = False
     checked = 0
     for workflow, filename in WORKFLOWS.items():
         # Keep sealed pre-retirement observations on their original request sequence.
         if workflow == REQUESTED and start >= REQUESTED_RETIRED_AT:
-            check_requested_history(get, run, start, manual_fetches)
+            check_requested_history(get, run, start, manual_fetches, rejected)
             continue
         # Fetch reruns count for 70 days. Sync can only publish on attempt 1,
         # so one full workflow lifetime covers it without GitHub's 1000-run cap.
@@ -561,6 +567,7 @@ def check_histories(get, run, start, skipped=None):
                             and row.get("event") == "workflow_dispatch" and row.get("conclusion") == "failure"):
                         # History only. Never select a failed run as publication evidence.
                         check_rejected_manual_fetch(get, row)
+                        rejected.add(row["id"])
                     else:
                         require(publication_job(get, row) is None, "FETCH_SUPERSEDED")
             if len(ids) == count:

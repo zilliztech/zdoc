@@ -206,10 +206,14 @@ class RejectedManualFetchTest(unittest.TestCase):
         with self.assertRaises(p.Hold):
             self.check(selected=dict(Fetch().run, updated_at=self.selected["updated_at"]))
         for change in (dict(event="schedule"), dict(status="queued"), dict(conclusion="cancelled"),
-                       dict(run_attempt=2), dict(head_branch="other"), dict(triggering_actor={"id": 42})):
+                       dict(run_attempt=2), dict(head_branch="other"), dict(triggering_actor={"id": 42}),
+                       dict(triggering_actor={"id": 23.0}), dict(actor=None)):
             with self.subTest(change=change), self.assertRaises(p.Hold):
                 self.check(manual=dict(self.manual, **change))
-        for rows in ([], [dict(self.manual, run_attempt=2)], [dict(self.manual, status="in_progress")]):
+        for rows in ([], [dict(self.manual, run_attempt=2)], [dict(self.manual, status="in_progress")],
+                     [dict(self.manual, triggering_actor={"id": 42})], [dict(self.manual, triggering_actor=None)],
+                     [dict(self.manual, head_repository={"id": 999})], [dict(self.manual, head_repository=None)],
+                     [dict(self.manual, actor={"id": 23.0})]):
             with self.subTest(rows=rows), self.assertRaises(p.Hold):
                 self.check(dispatched=rows)
 
