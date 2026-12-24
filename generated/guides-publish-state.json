@@ -1,17 +1,29 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "1338d38ce08e0c36cbccbef30142a5d3eb338ccc",
-  "dev_baseline_sha": "9860f5de57646e2f92238c8682e8193929c3dcec",
-  "route": "guides-only",
+  "last_published_master_sha": "dc46d16cf9d0ff52a01383a5384aefa8f4601c2d",
+  "dev_baseline_sha": "40aec71a4530bd756f8a1a7341fca26049cba06c",
+  "route": "mixed",
   "sites": {
     "en": {
-      "affected": false,
-      "published": false,
+      "affected": true,
+      "published": true,
       "rebuild_all": false,
       "toc_changed": false,
       "needs_upstream_milvus_repo": false,
       "shared_pages": [],
-      "cloud_pages": []
+      "cloud_pages": [
+        "analyze-cost",
+        "release-notes-2100"
+      ],
+      "toc_tree_sha256": "0720ed8babc1880e666d5d3c5dc935f1b0cb0263de26dd9e94169106c84e1c3a",
+      "shared_skipped": false,
+      "shared_outcomes": {
+        "success": 134
+      },
+      "cloud_outcomes": {
+        "reused": 296,
+        "success": 2
+      }
     },
     "zh-CN": {
       "affected": true,
@@ -19,25 +31,15 @@
       "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "faq-backup-and-restore",
-        "release-notes-2130",
-        "release-notes-2140",
-        "release-notes-2150",
-        "release-notes-2180",
-        "release-notes-2510",
-        "release-notes-2601",
-        "release-notes-2604",
-        "release-notes-2605",
-        "release-notes-291",
-        "search-in-lake-search",
-        "tune-index-build-level"
+        "analyze-cost",
+        "release-notes-2100"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 355,
-        "success": 12
+        "reused": 365,
+        "success": 2
       }
     }
   },
-  "updated_at": "2026-12-24T02:15:49.705Z"
+  "updated_at": "2026-12-24T03:06:29.057Z"
 }

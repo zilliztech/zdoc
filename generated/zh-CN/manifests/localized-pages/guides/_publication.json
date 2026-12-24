@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "999aeb0dd1dcfa743061b7727cc1d3db945dc06e7e6d227b2d29e504eefd55c8",
+  "effective_sha256": "aeefd56abdfabf37b590bb166bc667da6229a1cc99b54f76676b342f1ba597d5",
   "pages": [
     {
       "page": "access-control-overview",
@@ -81,7 +81,7 @@
       "page": "analyze-cost",
       "page_url": "tutorials/management/cost-management/analyze-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
-      "output_sha256": "06fa5d0646a0b4644ab380b2ab3da6d416c8af297b851d737fa0b9510184c374"
+      "output_sha256": "859ec40343371b3f1f7079d9822d79247fa455be790af2f36491c36a48044c32"
     },
     {
       "page": "analyzer-overview",
@@ -1413,7 +1413,7 @@
       "page": "release-notes-2100",
       "page_url": "tutorials/get-started/release-notes/release-notes-2100",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2100.json",
-      "output_sha256": "b90a4d4511f0c1461ce05516c2409af8c3ce53b4248085c38261bc7022623946"
+      "output_sha256": "62cd2a438333b2eadc684b0afe0e2188e419a421d202106766a3c08161f84fa6"
     },
     {
       "page": "release-notes-2110",
