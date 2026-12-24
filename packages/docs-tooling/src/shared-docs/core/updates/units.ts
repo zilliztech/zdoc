@@ -63,6 +63,52 @@ export function selectedAdoptionScope(page: FixedPageInput, impact: PageImpact, 
   return {independent: false, peers}
 }
 
+type ObservedPage = { page: FixedPageInput; impact: PageImpact }
+
+/** A confirmed adoption edge needs a renamed target. Both endpoints must have fully observed,
+ * unchanged anchors, and every local fragment must terminate inside this pair in its own manual. */
+export function provesStableFragmentPair(source: ObservedPage, peer: ObservedPage, members: readonly PageIdentity[]): boolean {
+  if (source.page.pageId === peer.page.pageId) return false
+  for (const {page, impact} of [source, peer]) {
+    if (!selectedAdoptionScope(page, impact, members) || impact.errors.length || impact.rawErrors.length) return false
+    for (const role of [page.current, page.oldNext, page.candidateNext]) {
+      if (!role.source || role.errors.length || role.dependencies.some(d => d.state !== 'resolved') ||
+          role.manuals.some(m => !m.output)) return false
+    }
+    for (const axis of [impact.sourceImpact, impact.promotion]) {
+      if (axis.outputChanged === 'unknown' || axis.anchors.some(a => a.axis !== axis.axis || a.status !== 'confirmed' ||
+          a.kind !== 'unchanged' || !a.before || !a.after || a.before.anchor !== a.after.anchor)) return false
+      for (const manual of page.candidateNext.manuals) {
+        const relations = axis.anchors.filter(a => a.manual === manual.manual && a.path === manual.path)
+        if (relations.length !== manual.headings.length || manual.headings.some(h =>
+          relations.filter(a => a.after?.anchor === h.anchor).length !== 1)) return false
+      }
+    }
+  }
+  if ([peer.impact.sourceImpact, peer.impact.promotion].some(axis => axis.outputChanged || axis.changes.length)) return false
+
+  let linked = false
+  for (const {page} of [source, peer]) for (const manual of page.candidateNext.manuals) {
+    const from = {pageId: page.pageId, manual: manual.manual, path: manual.path}
+    for (const {url} of manual.references) {
+      if (!url.includes('#')) continue
+      const [route, fragment, extra] = url.split('#')
+      if (!fragment || extra !== undefined || /[\s\\%?]/.test(url)) return false
+      if (route.startsWith('https://')) {
+        try { if (!new URL(url).hostname) return false } catch { return false }
+        continue
+      }
+      const target = route === '' ? page : peer.page
+      if (route && (page !== source.page || route !== './' + peer.page.pageId)) return false
+      const destination = target.candidateNext.manuals.find(m => m.manual === manual.manual)
+      if (!destination || !referencesPage(from, {pageId: target.pageId, manual: destination.manual, path: destination.path}, url) ||
+          destination.headings.filter(h => h.anchor === fragment).length !== 1) return false
+      if (route) linked = true
+    }
+  }
+  return linked
+}
+
 /** Only adoption evidence couples pages. Shared preprocessing dependencies are not edges. */
 export function computeUpdateUnits(input: { pages: readonly PageIdentity[]; dependencies?: readonly AdoptionDependency[];
   existingUnits?: readonly (readonly PageIdentity[])[] }): UpdateUnit[] {

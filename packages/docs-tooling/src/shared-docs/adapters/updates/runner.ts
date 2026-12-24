@@ -6,10 +6,10 @@ import { parseSourceConfig } from '../../core/config'
 import { parseLock } from '../../core/lock'
 import { analyzeUpdates, renderImpactMarkdown } from '../../core/updates/impact'
 import { compareUtf8 } from '../../core/updates/canonical'
-import { selectedAdoptionScope } from '../../core/updates/units'
+import { provesStableFragmentPair, selectedAdoptionScope } from '../../core/updates/units'
 import { discoverPage } from '../../core/updates/discovery'
 import { classifyLifecycle, defaultLifecyclePolicy, type LifecycleEvidence, type LifecyclePolicy } from '../../core/updates/lifecycle'
-import type { FixedPageInput, FixedVersions } from '../../core/updates/types'
+import type { FixedPageInput, FixedVersions, PageImpact } from '../../core/updates/types'
 import type { SharedDocsError } from '../../core/types'
 import type { ImageFetcher } from '../images'
 import { detectGuidesControlPlaneSource, GUIDES_TOC_EXPORT_ROOTS, tocBaseAppToken } from '../toc-guides'
@@ -115,8 +115,10 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
     const members = first ? [...configuration.sharedDocs.pages].flatMap(([pageId, item]) => item.config.publish.map(target => ({pageId, ...target}))) : []
     // Until the first page proves isolation, all configured siblings remain possible.
     let scope = first ? {independent: false, peers: new Set<string>(configuredIds.filter(id => id !== first.pageId))} : undefined
+    let pending: { id: string; page: FixedPageInput; impact: PageImpact } | undefined
+    let pairProven = false
     for (const item of order) {
-      if (first && item !== first && scope?.independent) item.selected = false
+      if (first && item !== first && (scope?.independent || pairProven)) item.selected = false
       const page = configuration.sharedDocs.pages.get(item.pageId)
       if (!page) continue
       item.lifecycle = classifyLifecycle(evidence, item.pageId, page.config.publish, dependencies.clock?.now ?? Date.now(), pins.policy)
@@ -159,7 +161,17 @@ export async function reportUpdates(options: UpdateOptions, repositoryRoot: stri
           errors.push({ pageId: item.pageId, message: 'Image acquisition/observation unavailable; see page diagnostics' })
         }
         if (item === first && !pageErrors.size && !oldLoaded.pageErrors.size) {
-          scope = selectedAdoptionScope(collected.pages[0], impact, members) ?? scope
+          const selected = selectedAdoptionScope(collected.pages[0], impact, members)
+          scope = selected ?? scope
+          if (selected?.peers.size === 1 && options.evidenceRun && !options.comparisonMasterSha && inventory.length > 2) {
+            // Observe the possible target next. No sibling is excluded until the pair is proven.
+            const [id] = selected.peers
+            const index = order.findIndex(other => other.pageId === id)
+            if (index > 1) order.splice(1, 0, ...order.splice(index, 1))
+            pending = {id, page: collected.pages[0], impact}
+          }
+        } else if (pending && item.pageId === pending.id) {
+          pairProven = provesStableFragmentPair(pending, {page: collected.pages[0], impact}, members)
         }
       } catch (error) { const message = String(error); item.errors = [message]; errors.push({ pageId: item.pageId, message }) }
     }
