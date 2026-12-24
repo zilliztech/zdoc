@@ -296,6 +296,13 @@ and source job status independently of this check.
   attempt between reads stops qualification. An API error never means
   there were no runs. Earlier sealed replays retain
   their original query sequence.
+- When rechecking a Git publication against both histories, the pilot can
+  rule out a failed manual Fetch on `master` only on its first attempt.
+  The job record must show failure at **Resolve immutable refs and selection**,
+  the expected terminal reporting steps, and all 17 other jobs skipped
+  without running any steps. A retry, an incomplete record, or a change to
+  that job or step layout stops qualification. The failed run cannot supply
+  publication evidence.
 - The final check selects the English publication, then independently checks
   the history and branch tips again. Each pass can make up to 100 reads.
   Both passes share a 64 MiB limit and the original deadline. If either limit
