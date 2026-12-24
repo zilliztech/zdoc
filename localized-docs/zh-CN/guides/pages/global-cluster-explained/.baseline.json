@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "global-cluster-explained",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/global-cluster-explained.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/global-cluster-explained.json",
-    "file_sha256": "8419962079dca663ab47e40e1a9a0828e4100d7e62307c7cde7a97f61e63d9c6",
+    "file_sha256": "18ec9c18acd28ce8c527b29d8fa8cc4c685c05557ceee962f91bb7f1c3d88c65",
     "channels": {
-      "current_sha256": "e6f5ae1603091bb63e6f180f665446590815b3b6c2ea146651f9eab7fd9b762d",
-      "next_sha256": "e6f5ae1603091bb63e6f180f665446590815b3b6c2ea146651f9eab7fd9b762d"
+      "current_sha256": "6f2a7e159eba0af6a65b78026d6fa328ec42ec4281b5b2bd3ed89983c092b4b3",
+      "next_sha256": "6f2a7e159eba0af6a65b78026d6fa328ec42ec4281b5b2bd3ed89983c092b4b3"
     }
   },
   "zh_reviewed": {
     "source_sha256": "a94830d6ecd7d6cb3e0643bc078cbdaca7b197fc1ff00707ed6f886c1bb964d2",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T03:53:00.136Z"
+    "updated_at": "2026-12-24T08:29:39.228Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -52,8 +52,8 @@
     },
     {
       "anchor": "considerations",
-      "en_sha256": "81efba943d0d15ea58a3caa9a7d469556b92dda1d6c61306f96c492a445921bc",
-      "zh_sha256": "a0e34b1ea807b79177aa544939cee45dbaa8df8883999bace4fa50bdcc05c606",
+      "en_sha256": "09c3efa009949065a8f8ca1ac16a4449611fb4a76eb8bceb4be79c55ec909a70",
+      "zh_sha256": "6baaeb9a53a7bc72d1714d7eaecc5b6974a5c145e8b9c652ade89805bfa813e6",
       "code_blocks": []
     }
   ]
