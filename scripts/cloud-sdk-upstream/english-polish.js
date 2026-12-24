@@ -178,7 +178,6 @@ async function runEnglishPolishCli({
     candidateSet: args['candidate-set'] ?? run.settings.candidateSet,
     paths: args.paths ?? run.settings.paths,
     client: run.client,
-    replayContent: run.replayContent,
     replayDecisionsPath: run.replayPath,
     artifactDir: outDir,
     generatedAt,

@@ -78,7 +78,7 @@ function normalizePaths(value) {
     if (typeof entry !== 'string') throw fail('CLOUD_SDK_ENGLISH_POLISH_PATHS_INVALID', 'each path must be a string')
     const token = entry.trim()
     if (!token) continue
-    if (!/^[A-Za-z0-9_./#-]+$/u.test(token) || token.includes('..')) {
+    if (!/^(?:(?:summary|docstring|param):)?[A-Za-z0-9_./#-]+$/u.test(token) || token.includes('..')) {
       throw fail('CLOUD_SDK_ENGLISH_POLISH_PATHS_INVALID', `path filter ${JSON.stringify(token).slice(0, 80)} must be a slug, mount, page identity or candidate id`)
     }
     if (!paths.includes(token)) paths.push(token)
