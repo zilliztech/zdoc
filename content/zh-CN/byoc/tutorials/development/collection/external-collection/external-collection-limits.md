@@ -235,7 +235,7 @@ displayed_sidebar: default
      <td><p><strong>DropIndex</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
-     <td><p>❌</p></td>
+     <td><p>✅</p></td>
    </tr>
    <tr>
      <td><p><strong>DescribeIndex</strong></p></td>

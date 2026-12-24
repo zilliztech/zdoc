@@ -850,7 +850,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "7ff2a7e016645be64c214a4aa43b36aba91f9fae199c43c9f98a1f3de2aa16f7",
+      "sha256": "b123a64674dbc6ca5e349974f5b32a6a86a8737deb2f90d0d4d7dd04609028db",
       "docToken": "zh-external-collection-limits",
       "revisionId": null
     },
@@ -2560,7 +2560,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "e40c147b94c5c047e5af960ab2960a09546f3556ef57410c8386cb4738b3fd49",
+      "sha256": "90ec5ea73140afef8a25c586e68431aad53bff2c216bf7c8e5c990f5c3b8414b",
       "docToken": "zh-external-collection-limits",
       "revisionId": null
     },

@@ -5,8 +5,8 @@
   "page": "external-collection-limits",
   "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
   "inputs": {
-    "master_commit": "6aa804c160098b25cafc0a63b4dd22f8a10c5164",
-    "dev_commit": "5f0ba22edbfbaf578e410979372cd9e9dd8b8c28",
+    "master_commit": "07c391b1a16b19984e1dfd9084d4bb3e5180aaa3",
+    "dev_commit": "88c1e023655f07539cc45bc2337fb79a6ff9131c",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/external-collection-limits/.baseline.json",
-        "sha256": "74e74e5f76ee02be0361ba8eb88d3c28b0a34ab0ce332f3f77a6b95afc079d9e"
+        "sha256": "5c05b29ca75f7e03ac02932678d059d1753239201a734b8b9d20ec54a6f39eae"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/external-collection-limits/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/external-collection-limits/source.md",
-        "sha256": "83788952aec46c955e526a164c395923f0dd162d803737e10fba1ccb87bd52dd"
+        "sha256": "eb1299fc031717d5d0f093a0649f5995f315e14643aab419a0770b61dd3e2a7f"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
-    "sha256": "e40c147b94c5c047e5af960ab2960a09546f3556ef57410c8386cb4738b3fd49"
+    "sha256": "90ec5ea73140afef8a25c586e68431aad53bff2c216bf7c8e5c990f5c3b8414b"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "e40c147b94c5c047e5af960ab2960a09546f3556ef57410c8386cb4738b3fd49"
+      "sha256": "90ec5ea73140afef8a25c586e68431aad53bff2c216bf7c8e5c990f5c3b8414b"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/collection/external-collection/external-collection-limits.md",
-      "sha256": "7ff2a7e016645be64c214a4aa43b36aba91f9fae199c43c9f98a1f3de2aa16f7"
+      "sha256": "b123a64674dbc6ca5e349974f5b32a6a86a8737deb2f90d0d4d7dd04609028db"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51357402373",
+  "fetch_run_id": "51512460993",
   "reference_record_id": "toc2da1792db4a1c5214949787f"
 }

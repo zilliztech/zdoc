@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-24T03:04:00.428Z",
+  "generated_at": "2026-12-24T05:49:25.155Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -3172,7 +3172,7 @@
         "group": "guides",
         "page": "external-collection-limits",
         "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
-        "inputs_sha256": "90c69d926238c7bd4a4a3cbadaacb0bb8f464722dd8553d36fef067a1b665ac8",
+        "inputs_sha256": "bf01378e4fcc0699ccc210bd79e65e1f194c1a0a6b12b12f59b470fe9297445a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/external-collection-limits.json",
         "publish": [
           {
@@ -20164,7 +20164,7 @@
         "group": "guides",
         "page": "external-collection-limits",
         "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
-        "inputs_sha256": "90c69d926238c7bd4a4a3cbadaacb0bb8f464722dd8553d36fef067a1b665ac8",
+        "inputs_sha256": "bf01378e4fcc0699ccc210bd79e65e1f194c1a0a6b12b12f59b470fe9297445a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/external-collection-limits.json",
         "publish": [
           {
