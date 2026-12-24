@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Seal and persist buffered segments for a collection. | Cloud"
+description: "Seal a collection's buffered segments and persist them. | Cloud"
 sidebar_position: 321
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # flush()
 
-Seal and persist buffered segments for a collection.
+Seal a collection's buffered segments and persist them.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ flush(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the target collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the underlying Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

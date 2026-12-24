@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Rename a shared Notebook folder (PATCH /v2/notebooks/folders/\\{folderId\\}). | Cloud"
+description: "Update the name of a shared Notebook folder (PATCH /v2/notebooks/folders/\\{folderId\\}). | Cloud"
 sidebar_position: 252
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rename_notebook_folder()
 
-Rename a shared Notebook folder (PATCH /v2/notebooks/folders/\{folderId\}).
+Update the name of a shared Notebook folder (PATCH /v2/notebooks/folders/\{folderId\}).
 
 ## Request syntax\{#request-syntax}
 

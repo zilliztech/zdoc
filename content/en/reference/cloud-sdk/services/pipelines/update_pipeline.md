@@ -53,46 +53,46 @@ update_pipeline(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    ID of the Pipeline to update.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project ID.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    ID of the cloud region, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    New Pipeline name.
+    Replacement name for the Pipeline.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description of the Pipeline.
 - **notebook_version_id** (*str | None*) -
 
-    Immutable HISTORY Notebook version ID.
+    ID of the immutable HISTORY Notebook version.
 - **run_as_principal_id** (*str | None*) -
 
-    Principal ID that Pipeline runs execute as.
+    Principal ID used as the execution identity for Pipeline runs.
 - **general_spec_id** (*str | None*) -
 
-    General compute spec ID for the Pipeline.
+    Identifier of the general compute spec assigned to the Pipeline.
 - **clear_general_spec** (*bool | None*) -
 
-    Clear the Pipeline's general compute spec when true.
+    When true, removes the general compute spec assigned to the Pipeline.
 - **default_params** (*Mapping[str, Any] | None*) -
 
-    Default runtime parameters for Pipeline runs.
+    Runtime parameters applied by default to Pipeline runs.
 - **max_concurrent_runs** (*int | None*) -
 
-    Maximum number of concurrent Pipeline runs.
+    Upper limit on how many Pipeline runs can run concurrently.
 - **queue_enabled** (*bool | None*) -
 
-    Whether Pipeline runs queue when the concurrency limit is reached.
+    Whether to queue Pipeline runs once the concurrency limit is reached.
 - **max_queue_size** (*int | None*) -
 
-    Maximum number of queued Pipeline runs.
+    Upper limit on how many Pipeline runs can wait in the queue.
 - **run_timeout_minutes** (*int | None*) -
 
-    Execution time limit in minutes for Pipeline runs (1 to 1440).
+    Time limit for a Pipeline run, in minutes (1 to 1440).
 
 **TRANSPORT PARAMETERS:**
 

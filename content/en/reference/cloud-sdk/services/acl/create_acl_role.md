@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create ACL Role (POST /v2/roles). | Cloud"
+description: "Creates an ACL role in a project by sending a POST request to /v2/roles, using the provided role name, policies, and optional description. | Cloud"
 sidebar_position: 6
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_acl_role()
 
-Create ACL Role (POST /v2/roles).
+Creates an ACL role in a project by sending a POST request to /v2/roles, using the provided role name, policies, and optional description.
 
 ## Request syntax\{#request-syntax}
 

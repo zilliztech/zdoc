@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read one Pipeline run with its cell results (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}). | Cloud"
+description: "Retrieve a single Pipeline run and its cell results (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}). | Cloud"
 sidebar_position: 280
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_run()
 
-Read one Pipeline run with its cell results (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}).
+Retrieve a single Pipeline run and its cell results (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -42,18 +42,18 @@ get_pipeline_run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline used for the run request.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run to retrieve.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

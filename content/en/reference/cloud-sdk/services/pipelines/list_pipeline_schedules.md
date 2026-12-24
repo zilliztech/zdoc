@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all Cron schedules of a Pipeline (GET /v2/pipelines/\\{pipelineId\\}/schedules). | Cloud"
+description: "Retrieve every Cron schedule configured for a Pipeline (GET /v2/pipelines/\\{pipelineId\\}/schedules). | Cloud"
 sidebar_position: 292
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_pipeline_schedules()
 
-List all Cron schedules of a Pipeline (GET /v2/pipelines/\{pipelineId\}/schedules).
+Retrieve every Cron schedule configured for a Pipeline (GET /v2/pipelines/\{pipelineId\}/schedules).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ list_pipeline_schedules(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Pipeline identifier whose Cron schedules are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used to scope the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`, that scopes the request.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a Pipeline run and optionally poll until it reaches a terminal state. | Cloud"
+description: "Fetch a Pipeline run and, when requested, poll until it reaches a terminal state. | Cloud"
 sidebar_position: 285
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_run()
 
-Read a Pipeline run and optionally poll until it reaches a terminal state.
+Fetch a Pipeline run and, when requested, poll until it reaches a terminal state.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,24 +43,24 @@ get_run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline associated with the run.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Pipeline run identifier.
 - **wait** (*bool*) -
 
-    Wait for the operation to reach a terminal state.
+    Whether to wait for the operation to reach a terminal state.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-    Per-request HTTP timeout in seconds; `None` uses the client default.
+    Per-request HTTP timeout in seconds; when `None`, the client default is used.
 
 **TRANSPORT PARAMETERS:**
 

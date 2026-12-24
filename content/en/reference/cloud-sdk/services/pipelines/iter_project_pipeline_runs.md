@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_project_pipeline_runs across pages. | Cloud"
+description: "Page through all results from `list_project_pipeline_runs` using an iterator. | Cloud"
 sidebar_position: 290
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_project_pipeline_runs()
 
-Iterate all items from list_project_pipeline_runs across pages.
+Page through all results from `list_project_pipeline_runs` using an iterator.
 
 ## Request syntax\{#request-syntax}
 
@@ -46,40 +46,40 @@ iter_project_pipeline_runs(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier; for example, `aws-us-west-2`.
 - **pipeline_id** (*str | None*) -
 
-    Identifier of the Pipeline.
+    Identifier of the target Pipeline.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **trigger_type** (*str | None*) -
 
-    Filter by Pipeline run trigger type.
+    Restrict results to Pipeline runs with the given trigger type.
 - **states** (*list[str] | None*) -
 
-    Filter Pipeline runs by execution state.
+    Restrict results to Pipeline runs in the specified execution states.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword filter that matches without regard to case.
 - **include_interactive** (*bool | None*) -
 
-    Include interactive Notebook executions alongside Pipeline runs.
+    Whether to include interactive Notebook executions together with Pipeline runs.
 - **execution_mode** (*str | None*) -
 
-    Filter by execution mode: `BATCH` for Pipeline runs or `INTERACTIVE` for Notebook executions.
+    Filter results by execution mode, where `BATCH` selects Pipeline runs and `INTERACTIVE` selects Notebook executions.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor token from the preceding page (`nextAfterId`), which cannot be used together with `page`.
 - **page** (*int | None*) -
 
-    1-based page number (1 to 10000).
+    Page index to fetch, using 1-based numbering within the range 1 to 10000.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

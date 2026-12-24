@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Customer Managed Encryption Key (GET /v2/customerManagedEncryptionKeys/\\{integrationId\\}). | Cloud"
+description: "Retrieves details for a customer-managed encryption key by integration ID via `GET /v2/customerManagedEncryptionKeys/{integrationId}`. | Cloud"
 sidebar_position: 97
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_customer_managed_encryption_key()
 
-Describe Customer Managed Encryption Key (GET /v2/customerManagedEncryptionKeys/\{integrationId\}).
+Retrieves details for a customer-managed encryption key by integration ID via `GET /v2/customerManagedEncryptionKeys/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 

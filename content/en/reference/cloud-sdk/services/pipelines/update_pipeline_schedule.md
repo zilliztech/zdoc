@@ -48,33 +48,33 @@ update_pipeline_schedule(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline whose schedule is being updated.
 - **schedule_id** (*str*) -
 
     **[REQUIRED]**
 
-    Pipeline schedule ID.
+    Identifier of the Pipeline schedule to update.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    New schedule name.
+    Updated name to assign to the schedule.
 - **quartz_cron_expression** (*str | None*) -
 
-    Quartz cron expression for the Pipeline schedule.
+    Quartz cron expression that configures the Pipeline schedule.
 - **timezone_id** (*str | None*) -
 
-    IANA timezone ID for the Pipeline schedule.
+    IANA timezone identifier associated with the Pipeline schedule.
 - **paused** (*bool | None*) -
 
-    Whether the Pipeline schedule is paused.
+    Controls whether the Pipeline schedule is paused.
 - **params** (*Mapping[str, Any] | None*) -
 
-    Runtime parameters passed to the execution (string keys and values).
+    Runtime parameters supplied to the execution, with string keys and values.
 
 **TRANSPORT PARAMETERS:**
 

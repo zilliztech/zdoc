@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Perform approximate nearest neighbor vector search. | Cloud"
+description: "Execute approximate nearest neighbor vector search against a collection. | Cloud"
 sidebar_position: 381
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # search()
 
-Perform approximate nearest neighbor vector search.
+Execute approximate nearest neighbor vector search against a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,33 +41,33 @@ search(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Collection to run the search against.
 - **data** (*Sequence[Any]*) -
 
     **[REQUIRED]**
 
-    Query vector or batch of query vectors.
+    A query vector or a batch of query vectors to search with.
 - **anns_field** (*str | None*) -
 
-    Vector field to search (defaults to the collection's vector field).
+    Name of the vector field to search; if omitted, the collection's vector field is used.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on the number of results returned.
 - **filter** (*str | None*) -
 
-    Scalar boolean filter expression.
+    Boolean scalar expression used to filter the search results.
 - **output_fields** (*Sequence[str] | None*) -
 
-    Fields to include in returned entities.
+    Entity fields to return with each search result.
 - **search_params** (*Mapping[str, Any] | None*) -
 
-    Vector search parameters.
+    Parameters for the vector search operation.
 - **partition_names** (*Sequence[str] | None*) -
 
-    Partition names.
+    Names of the partitions to search within.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

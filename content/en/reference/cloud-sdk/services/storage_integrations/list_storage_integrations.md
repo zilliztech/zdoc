@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Storage Integrations (GET /v2/storageIntegrations). | Cloud"
+description: "Retrieves the project's storage integrations through `GET /v2/storageIntegrations`. | Cloud"
 sidebar_position: 169
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_storage_integrations()
 
-List Storage Integrations (GET /v2/storageIntegrations).
+Retrieves the project's storage integrations through `GET /v2/storageIntegrations`.
 
 ## Request syntax\{#request-syntax}
 

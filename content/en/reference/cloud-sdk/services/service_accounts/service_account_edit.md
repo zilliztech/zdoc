@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Service Account (PATCH /v2/serviceAccounts/\\{serviceAccountId\\}). | Cloud"
+description: "Updates a service account via `PATCH /v2/serviceAccounts/{serviceAccountId}`. | Cloud"
 sidebar_position: 154
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_edit()
 
-Update Service Account (PATCH /v2/serviceAccounts/\{serviceAccountId\}).
+Updates a service account via `PATCH /v2/serviceAccounts/{serviceAccountId}`.
 
 ## Request syntax\{#request-syntax}
 

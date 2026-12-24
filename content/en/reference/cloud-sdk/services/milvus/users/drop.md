@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop a database user. | Cloud"
+description: "Deletes a database user. | Cloud"
 sidebar_position: 370
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop a database user.
+Deletes a database user.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ drop(
 
     **[REQUIRED]**
 
-    Database user name.
+    Name of the database user to drop.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

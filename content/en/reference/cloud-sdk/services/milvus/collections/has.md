@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Check whether a collection exists. | Cloud"
+description: "Determine whether the specified collection exists. | Cloud"
 sidebar_position: 324
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # has()
 
-Check whether a collection exists.
+Determine whether the specified collection exists.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ has(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    The name of the collection whose existence should be checked.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

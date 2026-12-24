@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete ACL Role (DELETE /v2/roles/\\{roleId\\}). | Cloud"
+description: "Deletes the specified ACL role, identified by role_id. | Cloud"
 sidebar_position: 9
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_role()
 
-Delete ACL Role (DELETE /v2/roles/\{roleId\}).
+Deletes the specified ACL role, identified by role_id.
 
 ## Request syntax\{#request-syntax}
 

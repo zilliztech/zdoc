@@ -48,16 +48,16 @@ get_pipeline_schedule_summary(
 
     **[REQUIRED]**
 
-    Pipeline schedule ID.
+    Identifier of the Pipeline schedule whose summary is read.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier supplied with the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

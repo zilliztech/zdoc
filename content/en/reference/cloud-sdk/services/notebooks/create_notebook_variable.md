@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a project-scoped plaintext Variable (POST /v2/notebooks/variables). | Cloud"
+description: "Creates a project-scoped plaintext Variable at `POST /v2/notebooks/variables`. | Cloud"
 sidebar_position: 182
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook_variable()
 
-Create a project-scoped plaintext Variable (POST /v2/notebooks/variables).
+Creates a project-scoped plaintext Variable at `POST /v2/notebooks/variables`.
 
 ## Request syntax\{#request-syntax}
 

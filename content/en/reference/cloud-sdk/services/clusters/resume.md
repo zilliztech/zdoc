@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Resume Cluster (POST /v2/clusters/\\{CLUSTER_ID\\}/resume). | Cloud"
+description: "Resume a cluster by calling `POST /v2/clusters/{CLUSTER_ID}/resume`. | Cloud"
 sidebar_position: 89
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # resume()
 
-Resume Cluster (POST /v2/clusters/\{CLUSTER_ID\}/resume).
+Resume a cluster by calling `POST /v2/clusters/{CLUSTER_ID}/resume`.
 
 ## Request syntax\{#request-syntax}
 

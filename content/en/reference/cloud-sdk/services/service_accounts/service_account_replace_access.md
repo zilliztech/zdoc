@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Replace Service Account Access (PUT /v2/serviceAccounts/\\{serviceAccountId\\}/access). | Cloud"
+description: "Replaces a service account's access settings via `PUT /v2/serviceAccounts/{serviceAccountId}/access`. | Cloud"
 sidebar_position: 160
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_replace_access()
 
-Replace Service Account Access (PUT /v2/serviceAccounts/\{serviceAccountId\}/access).
+Replaces a service account's access settings via `PUT /v2/serviceAccounts/{serviceAccountId}/access`.
 
 ## Request syntax\{#request-syntax}
 

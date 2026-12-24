@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read paginated Spark Jobs, Stages, or Tasks for a Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history). | Cloud"
+description: "Retrieve paginated Spark Jobs, Stages, or Tasks for a Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history). | Cloud"
 sidebar_position: 243
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_spark_application_history()
 
-Read paginated Spark Jobs, Stages, or Tasks for a Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history).
+Retrieve paginated Spark Jobs, Stages, or Tasks for a Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history).
 
 ## Request syntax\{#request-syntax}
 

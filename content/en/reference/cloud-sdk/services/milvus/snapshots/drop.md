@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop a collection snapshot. | Cloud"
+description: "Remove a snapshot from a collection. | Cloud"
 sidebar_position: 361
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop a collection snapshot.
+Remove a snapshot from a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ drop(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection whose snapshot is to be dropped.
 - **snapshot_name** (*str*) -
 
     **[REQUIRED]**
 
-    Snapshot name.
+    Name of the snapshot to drop.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

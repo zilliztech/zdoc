@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Upsert (insert or overwrite) entities in a collection. | Cloud"
+description: "Insert new entities into a collection or overwrite existing ones. | Cloud"
 sidebar_position: 382
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # upsert()
 
-Upsert (insert or overwrite) entities in a collection.
+Insert new entities into a collection or overwrite existing ones.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,16 +34,16 @@ upsert(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Collection to upsert entities into.
 - **data** (*Sequence[Mapping[str, Any]] | Mapping[str, Any] | None*) -
 
-    Entity object or sequence of entity objects to upsert.
+    Entity data to upsert, supplied either as one entity object or as a sequence of entity objects.
 - **partition_name** (*str | None*) -
 
-    Name of the partition.
+    Name of the partition to target.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the underlying Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a Cron schedule of a Pipeline (DELETE /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}). | Cloud"
+description: "Delete a Pipeline's Cron schedule (DELETE /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}). | Cloud"
 sidebar_position: 276
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_pipeline_schedule()
 
-Delete a Cron schedule of a Pipeline (DELETE /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}).
+Delete a Pipeline's Cron schedule (DELETE /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -42,18 +42,18 @@ delete_pipeline_schedule(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline that contains the schedule.
 - **schedule_id** (*str*) -
 
     **[REQUIRED]**
 
-    Pipeline schedule ID.
+    Identifier of the Pipeline schedule to delete.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

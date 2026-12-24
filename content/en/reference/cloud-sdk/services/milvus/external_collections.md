@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus external collection job operations (/v2/vectordb/jobs/external_collection/*). | Cloud"
+description: "Job operations for Milvus external collections under `/v2/vectordb/jobs/external_collection/*`. | Cloud"
 sidebar_position: 334
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # external_collections
 
-Milvus external collection job operations (/v2/vectordb/jobs/external_collection/*).
+Job operations for Milvus external collections under `/v2/vectordb/jobs/external_collection/*`.
 
 ## Client\{#client}
 

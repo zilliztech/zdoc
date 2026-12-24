@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create one or more indexes on a collection. | Cloud"
+description: "Add one or more indexes to a collection. | Cloud"
 sidebar_position: 339
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create one or more indexes on a collection.
+Add one or more indexes to a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ create(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Optional name of the collection.
 - **index_params** (*Sequence[Mapping[str, Any]] | None*) -
 
-    Index definitions for the collection or index creation request.
+    Optional sequence of index definitions, each represented as a mapping.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed on to the Milvus REST call.
 
 **TRANSPORT PARAMETERS:**
 

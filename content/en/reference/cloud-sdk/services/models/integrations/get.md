@@ -37,7 +37,7 @@ get(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    The identifier of the model integration being retrieved.
 
 **TRANSPORT PARAMETERS:**
 

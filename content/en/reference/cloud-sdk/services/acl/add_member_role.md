@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Grant Role to Member (PUT /v2/members/\\{user_id\\}/roles/\\{roleId\\}). | Cloud"
+description: "Grants the specified role to an organization member, using user_id to identify the member and role_id to identify the role. | Cloud"
 sidebar_position: 5
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_member_role()
 
-Grant Role to Member (PUT /v2/members/\{user_id\}/roles/\{roleId\}).
+Grants the specified role to an organization member, using user_id to identify the member and role_id to identify the role.
 
 ## Request syntax\{#request-syntax}
 

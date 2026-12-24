@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List runs of a Pipeline, newest first (GET /v2/pipelines/\\{pipelineId\\}/runs). | Cloud"
+description: "Retrieve runs for a Pipeline, ordered newest first (GET /v2/pipelines/\\{pipelineId\\}/runs). | Cloud"
 sidebar_position: 291
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_pipeline_runs()
 
-List runs of a Pipeline, newest first (GET /v2/pipelines/\{pipelineId\}/runs).
+Retrieve runs for a Pipeline, ordered newest first (GET /v2/pipelines/\{pipelineId\}/runs).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,19 +43,19 @@ list_pipeline_runs(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline whose runs are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used to scope the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`, that scopes the request.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor identifying the previous page (`nextAfterId`); cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of records returned per page.
 
 **TRANSPORT PARAMETERS:**
 

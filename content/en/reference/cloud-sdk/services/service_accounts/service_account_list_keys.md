@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Service Account API Keys (GET /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys). | Cloud"
+description: "Lists the API keys belonging to a service account via `GET /v2/serviceAccounts/{serviceAccountId}/apiKeys`. | Cloud"
 sidebar_position: 159
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_list_keys()
 
-List Service Account API Keys (GET /v2/serviceAccounts/\{serviceAccountId\}/apiKeys).
+Lists the API keys belonging to a service account via `GET /v2/serviceAccounts/{serviceAccountId}/apiKeys`.
 
 ## Request syntax\{#request-syntax}
 

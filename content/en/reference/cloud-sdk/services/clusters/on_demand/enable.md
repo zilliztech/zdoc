@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Enable On-Demand Compute (POST /v2/on-demand-compute/enable). | Cloud"
+description: "Activates on-demand compute for a project and region via `POST /v2/on-demand-compute/enable`. | Cloud"
 sidebar_position: 93
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # enable()
 
-Enable On-Demand Compute (POST /v2/on-demand-compute/enable).
+Activates on-demand compute for a project and region via `POST /v2/on-demand-compute/enable`.
 
 ## Request syntax\{#request-syntax}
 

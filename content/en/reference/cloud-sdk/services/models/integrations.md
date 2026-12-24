@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Global Model Integrations control-plane client for Milvus Collection Functions (`client.models.integrations`). | Cloud"
+description: "Client for the global Model Integrations control plane used with Milvus Collection Functions (`client.models.integrations`). | Cloud"
 sidebar_position: 417
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # integrations
 
-Global Model Integrations control-plane client for Milvus Collection Functions (`client.models.integrations`).
+Client for the global Model Integrations control plane used with Milvus Collection Functions (`client.models.integrations`).
+
+Work with global Model Integrations for Milvus Collection Functions through `client.models.integrations`. This client is backed by the `ModelIntegrationsClient` class in the `zilliz_sdk.data.models` module.
 
 ## Client\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Load one or more partitions into memory. | Cloud"
+description: "Loads one or more specified partitions into memory. | Cloud"
 sidebar_position: 349
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # load()
 
-Load one or more partitions into memory.
+Loads one or more specified partitions into memory.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ load(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Identifies the collection that contains the partitions being loaded.
 - **partition_names** (*Sequence[str]*) -
 
     **[REQUIRED]**
 
-    Partition names.
+    Names of the partitions to load into memory.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

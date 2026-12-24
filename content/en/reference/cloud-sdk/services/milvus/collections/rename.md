@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Rename a collection (optionally moving it into new_db_name). | Cloud"
+description: "Rename a collection, optionally relocating it to the database named by `new_db_name`. | Cloud"
 sidebar_position: 328
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rename()
 
-Rename a collection (optionally moving it into new_db_name).
+Rename a collection, optionally relocating it to the database named by `new_db_name`.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,18 +36,18 @@ rename(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection to rename.
 - **new_collection_name** (*str*) -
 
     **[REQUIRED]**
 
-    New collection name.
+    New name to assign to the collection.
 - **new_db_name** (*str | None*) -
 
-    New database name.
+    Optional name of the database to move the collection into.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed on to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

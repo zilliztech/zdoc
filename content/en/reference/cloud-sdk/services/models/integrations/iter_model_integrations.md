@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_model_integrations across pages. | Cloud"
+description: "Yield every item returned by list_model_integrations, walking through the result pages. | Cloud"
 sidebar_position: 425
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_model_integrations()
 
-Iterate all items from list_model_integrations across pages.
+Yield every item returned by list_model_integrations, walking through the result pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,20 +40,20 @@ iter_model_integrations(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the iteration.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    The 1-based number of the page to fetch.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    The number of items returned in each page of results.
 - **provider** (*str | None*) -
 
-    Model provider identifier.
+    Optional identifier of the model provider, if supplied.
 
 **TRANSPORT PARAMETERS:**
 

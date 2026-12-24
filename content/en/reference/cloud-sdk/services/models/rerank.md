@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Rerank candidate documents via the Unified Model Gateway (`POST /v2/model/rerank`). | Cloud"
+description: "Rerank candidate documents using the Unified Model Gateway (`POST /v2/model/rerank`). | Cloud"
 sidebar_position: 389
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rerank()
 
-Rerank candidate documents via the Unified Model Gateway (`POST /v2/model/rerank`).
+Rerank candidate documents using the Unified Model Gateway (`POST /v2/model/rerank`).
 
 ## Request syntax\{#request-syntax}
 
@@ -40,26 +40,26 @@ rerank(
 
     **[REQUIRED]**
 
-    Query text to score against the documents.
+    Query string against which the candidate documents are scored.
 - **documents** (*Sequence[str | Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Candidate documents to rerank.
+    Candidate documents passed to the rerank model.
 - **model** (*str*) -
 
     **[REQUIRED]**
 
-    Rerank model identifier (for example, `voyage/rerank-2.5`).
+    Model identifier used for reranking, such as `voyage/rerank-2.5`.
 - **top_n** (*int | None*) -
 
-    Number of top rerank results to return.
+    How many of the highest-ranked rerank results to return.
 - **return_documents** (*bool | None*) -
 
-    Whether to return documents with rerank results.
+    Whether the rerank results also include the documents themselves.
 - **headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers for the Model Gateway request.
+    Extra HTTP headers to include in the request to the Model Gateway.
 
 **TRANSPORT PARAMETERS:**
 

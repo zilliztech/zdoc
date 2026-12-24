@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop an access-control role. | Cloud"
+description: "Remove an access-control role. | Cloud"
 sidebar_position: 354
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop an access-control role.
+Remove an access-control role.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ drop(
 
     **[REQUIRED]**
 
-    Name of the role.
+    The name of the role to drop.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

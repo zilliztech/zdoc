@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Customer Managed Encryption Key Configuration (DELETE /v2/customerManagedEncryptionKeys/\\{integrationId\\}). | Cloud"
+description: "Removes the customer-managed encryption key configuration for the given integration via `DELETE /v2/customerManagedEncryptionKeys/{integrationId}`. | Cloud"
 sidebar_position: 96
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_customer_managed_encryption_key()
 
-Delete Customer Managed Encryption Key Configuration (DELETE /v2/customerManagedEncryptionKeys/\{integrationId\}).
+Removes the customer-managed encryption key configuration for the given integration via `DELETE /v2/customerManagedEncryptionKeys/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus collection management operations (/v2/vectordb/collections/*). | Cloud"
+description: "Operations for managing Milvus collections under /v2/vectordb/collections/*. | Cloud"
 sidebar_position: 316
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # collections
 
-Milvus collection management operations (/v2/vectordb/collections/*).
+Operations for managing Milvus collections under /v2/vectordb/collections/*.
+
+Provides operations for managing Milvus collections, exposed under the /v2/vectordb/collections/* path.
+
+The `MilvusCollectionsClient` in `zilliz_sdk.data.milvus_rest` provides access to these operations.
 
 ## Client\{#client}
 

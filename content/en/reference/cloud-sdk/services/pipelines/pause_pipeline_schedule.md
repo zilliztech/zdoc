@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Pause a Cron schedule of a Pipeline (POST /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/pause). | Cloud"
+description: "Pause a Pipeline's Cron schedule (POST /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/pause). | Cloud"
 sidebar_position: 297
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # pause_pipeline_schedule()
 
-Pause a Cron schedule of a Pipeline (POST /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/pause).
+Pause a Pipeline's Cron schedule (POST /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/pause).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,18 +43,18 @@ pause_pipeline_schedule(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    The Pipeline identifier.
 - **schedule_id** (*str*) -
 
     **[REQUIRED]**
 
-    Pipeline schedule ID.
+    Identifier of the Pipeline schedule.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

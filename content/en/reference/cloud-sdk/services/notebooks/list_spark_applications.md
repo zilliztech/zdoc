@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Spark applications visible to the caller in a project and region (GET /v2/spark/applications). | Cloud"
+description: "List Spark applications in a project and region that are visible to the caller (GET /v2/spark/applications). | Cloud"
 sidebar_position: 244
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_spark_applications()
 
-List Spark applications visible to the caller in a project and region (GET /v2/spark/applications).
+List Spark applications in a project and region that are visible to the caller (GET /v2/spark/applications).
 
 ## Request syntax\{#request-syntax}
 

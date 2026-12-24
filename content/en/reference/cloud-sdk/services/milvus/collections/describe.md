@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe a collection schema and metadata. | Cloud"
+description: "Retrieve the schema and metadata of a collection. | Cloud"
 sidebar_position: 319
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe a collection schema and metadata.
+Retrieve the schema and metadata of a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ describe(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection to describe.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

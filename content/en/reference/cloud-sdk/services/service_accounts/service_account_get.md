@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Service Account (GET /v2/serviceAccounts/\\{serviceAccountId\\}). | Cloud"
+description: "Retrieves a service account via `GET /v2/serviceAccounts/{serviceAccountId}`. | Cloud"
 sidebar_position: 156
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_get()
 
-Get Service Account (GET /v2/serviceAccounts/\{serviceAccountId\}).
+Retrieves a service account via `GET /v2/serviceAccounts/{serviceAccountId}`.
 
 ## Request syntax\{#request-syntax}
 

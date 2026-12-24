@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe the status of an external collection refresh job. | Cloud"
+description: "Retrieve the status of a refresh job for an external collection. | Cloud"
 sidebar_position: 335
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe the status of an external collection refresh job.
+Retrieve the status of a refresh job for an external collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ describe(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the refresh job, provided as an integer.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

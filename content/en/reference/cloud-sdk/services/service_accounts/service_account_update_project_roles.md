@@ -42,17 +42,17 @@ service_account_update_project_roles(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account whose project roles are updated.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for which the service account's roles are updated.
 - **project_role_ids** (*list[str]*) -
 
     **[REQUIRED]**
 
-    Project role IDs.
+    Project role IDs for the service account's project assignment.
 
 **TRANSPORT PARAMETERS:**
 

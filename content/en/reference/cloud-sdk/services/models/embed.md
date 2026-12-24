@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generate text embeddings via the Unified Model Gateway (`POST /v2/model/embeddings`). | Cloud"
+description: "Produce text embeddings through the Unified Model Gateway (`POST /v2/model/embeddings`). | Cloud"
 sidebar_position: 386
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # embed()
 
-Generate text embeddings via the Unified Model Gateway (`POST /v2/model/embeddings`).
+Produce text embeddings through the Unified Model Gateway (`POST /v2/model/embeddings`).
 
 ## Request syntax\{#request-syntax}
 
@@ -40,24 +40,24 @@ embed(
 
     **[REQUIRED]**
 
-    Text or list of texts to embed.
+    A single text or a sequence of texts to embed.
 - **model** (*str*) -
 
     **[REQUIRED]**
 
-    Embedding model identifier (for example, `openai/text-embedding-3-small`).
+    Identifier of the embedding model to use, for example `openai/text-embedding-3-small`.
 - **encoding_format** (*str | None*) -
 
-    Embedding encoding format (for example, `float`).
+    Format used to encode the output embeddings, for example `float`.
 - **dimensions** (*int | None*) -
 
-    Output embedding dimensions.
+    Number of dimensions for each embedding in the output.
 - **input_type** (*str | None*) -
 
-    Embedding input type hint (for example, `search_query` or `search_document`).
+    Hint describing the embedding input type, for example `search_query` or `search_document`.
 - **headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers for the Model Gateway request.
+    Extra HTTP headers to include with the Model Gateway request.
 
 **TRANSPORT PARAMETERS:**
 

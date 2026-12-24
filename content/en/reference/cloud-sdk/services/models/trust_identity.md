@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read cross-cloud IAM/OIDC trust identity and outbound NAT EIPs (`GET /v2/models/trust-identity`). | Cloud"
+description: "Retrieve cross-cloud IAM/OIDC trust identity details and outbound NAT EIPs via `GET /v2/models/trust-identity`. | Cloud"
 sidebar_position: 390
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # trust_identity()
 
-Read cross-cloud IAM/OIDC trust identity and outbound NAT EIPs (`GET /v2/models/trust-identity`).
+Retrieve cross-cloud IAM/OIDC trust identity details and outbound NAT EIPs via `GET /v2/models/trust-identity`.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ trust_identity(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

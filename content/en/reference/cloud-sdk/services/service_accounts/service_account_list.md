@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Service Accounts (GET /v2/serviceAccounts). | Cloud"
+description: "Lists service accounts via `GET /v2/serviceAccounts`. | Cloud"
 sidebar_position: 158
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_list()
 
-List Service Accounts (GET /v2/serviceAccounts).
+Lists service accounts via `GET /v2/serviceAccounts`.
 
 ## Request syntax\{#request-syntax}
 

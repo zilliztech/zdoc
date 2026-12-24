@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Pipeline schedules across a project and region, newest first (GET /v2/pipelines/schedules). | Cloud"
+description: "Retrieve Pipeline schedules for a project and region, ordered newest first (GET /v2/pipelines/schedules). | Cloud"
 sidebar_position: 295
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_project_pipeline_schedules()
 
-List Pipeline schedules across a project and region, newest first (GET /v2/pipelines/schedules).
+Retrieve Pipeline schedules for a project and region, ordered newest first (GET /v2/pipelines/schedules).
 
 ## Request syntax\{#request-syntax}
 
@@ -44,28 +44,28 @@ list_project_pipeline_schedules(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **pipeline_id** (*str | None*) -
 
-    Identifier of the Pipeline.
+    The Pipeline's identifier.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    The Notebook's identifier.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Case-insensitive keyword filter used when searching schedules.
 - **status** (*str | None*) -
 
-    Filter schedules by status (`ACTIVE`, `PAUSED`, `FROZEN`, `MISSING`, `UNAVAILABLE`).
+    Restrict results to schedules with one of these statuses: `ACTIVE`, `PAUSED`, `FROZEN`, `MISSING`, or `UNAVAILABLE`.
 - **page** (*int | None*) -
 
-    1-based page number (1 to 10000).
+    Page number to retrieve, using 1-based indexing with valid values from 1 to 10000.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of schedule items returned in the response.
 
 **TRANSPORT PARAMETERS:**
 

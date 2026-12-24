@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List callable models on the project data plane (`GET /v2/model/models`). | Cloud"
+description: "Enumerate callable models on the project data plane using `GET /v2/model/models`. | Cloud"
 sidebar_position: 387
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List callable models on the project data plane (`GET /v2/model/models`).
+Enumerate callable models on the project data plane using `GET /v2/model/models`.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,7 +32,7 @@ list(
 
 - **headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers for the Model Gateway request.
+    Extra HTTP headers supplied with the Model Gateway request.
 
 **TRANSPORT PARAMETERS:**
 

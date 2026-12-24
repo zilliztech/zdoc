@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a project-scoped OWN_KEY or OWN_MODEL endpoint (`POST /v2/models/endpoints`). | Cloud"
+description: "Create a project-scoped model endpoint in `OWN_KEY` or `OWN_MODEL` mode (`POST /v2/models/endpoints`). | Cloud"
 sidebar_position: 398
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a project-scoped OWN_KEY or OWN_MODEL endpoint (`POST /v2/models/endpoints`).
+Create a project-scoped model endpoint in `OWN_KEY` or `OWN_MODEL` mode (`POST /v2/models/endpoints`).
 
 ## Request syntax\{#request-syntax}
 
@@ -46,54 +46,54 @@ create(
 
     **[REQUIRED]**
 
-    Model endpoint name.
+    Name assigned to the model endpoint.
 - **mode** (*str*) -
 
     **[REQUIRED]**
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Mode for the model endpoint, one of `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 - **capability** (*str*) -
 
     **[REQUIRED]**
 
-    Model capability: `EMBEDDING`, `RERANK`, or `LLM`.
+    Capability for the model endpoint: `EMBEDDING`, `RERANK`, or `LLM`.
 - **provider** (*str*) -
 
     **[REQUIRED]**
 
-    Model provider identifier.
+    Identifier of the model provider.
 - **upstream_model** (*str*) -
 
     **[REQUIRED]**
 
-    Upstream model identifier.
+    Identifier of the upstream model.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier of a model credential.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    URL of the upstream provider endpoint.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Region of the provider, such as `us-east-1`.
 - **exposure** (*str | None*) -
 
-    Endpoint exposure mode.
+    Exposure mode for the endpoint.
 - **rpm_limit** (*int | None*) -
 
-    Requests-per-minute limit for the model endpoint.
+    Maximum number of requests per minute for the model endpoint.
 - **tpm_limit** (*int | None*) -
 
-    Tokens-per-minute limit for the model endpoint.
+    Maximum number of tokens per minute for the model endpoint.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client call or operation.
 
 **TRANSPORT PARAMETERS:**
 

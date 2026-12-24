@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Pipeline runs across a project and region, newest first (GET /v2/pipelines/runs). | Cloud"
+description: "Retrieve Pipeline runs in a project and region, newest first (GET /v2/pipelines/runs). | Cloud"
 sidebar_position: 294
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_project_pipeline_runs()
 
-List Pipeline runs across a project and region, newest first (GET /v2/pipelines/runs).
+Retrieve Pipeline runs in a project and region, newest first (GET /v2/pipelines/runs).
 
 ## Request syntax\{#request-syntax}
 
@@ -48,40 +48,40 @@ list_project_pipeline_runs(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional identifier of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Optional identifier of the cloud region (for example, `aws-us-west-2`).
 - **pipeline_id** (*str | None*) -
 
-    Identifier of the Pipeline.
+    Optional identifier of the Pipeline.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    Optional identifier of the Notebook.
 - **trigger_type** (*str | None*) -
 
-    Filter by Pipeline run trigger type.
+    Trigger type used to filter Pipeline runs.
 - **states** (*list[str] | None*) -
 
-    Filter Pipeline runs by execution state.
+    Execution states used to filter the returned Pipeline runs.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Case-insensitive keyword used to filter the results.
 - **include_interactive** (*bool | None*) -
 
-    Include interactive Notebook executions alongside Pipeline runs.
+    Whether to include interactive Notebook executions in addition to Pipeline runs.
 - **execution_mode** (*str | None*) -
 
-    Filter by execution mode: `BATCH` for Pipeline runs or `INTERACTIVE` for Notebook executions.
+    Execution mode filter: `BATCH` selects Pipeline runs, while `INTERACTIVE` selects Notebook executions.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor returned on the previous page (`nextAfterId`); cannot be used together with `page`.
 - **page** (*int | None*) -
 
-    1-based page number (1 to 10000).
+    Page number to fetch, 1-based and limited to the range 1 to 10000.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items to return per page.
 
 **TRANSPORT PARAMETERS:**
 

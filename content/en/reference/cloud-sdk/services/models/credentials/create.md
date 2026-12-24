@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a project-scoped model credential in a region (`POST /v2/models/credentials`). | Cloud"
+description: "Create a model credential scoped to a project and region (`POST /v2/models/credentials`). | Cloud"
 sidebar_position: 393
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a project-scoped model credential in a region (`POST /v2/models/credentials`).
+Create a model credential scoped to a project and region (`POST /v2/models/credentials`).
 
 ## Request syntax\{#request-syntax}
 
@@ -40,32 +40,32 @@ create(
 
     **[REQUIRED]**
 
-    Credential display name.
+    Display name of the credential.
 - **provider** (*str*) -
 
     **[REQUIRED]**
 
-    Model provider identifier.
+    Identifier of the model provider.
 - **auth_type** (*str*) -
 
     **[REQUIRED]**
 
-    Authentication type for the provider credential.
+    Authentication type used for the provider credential.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key for the model provider, used to authenticate the credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the selected model provider.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

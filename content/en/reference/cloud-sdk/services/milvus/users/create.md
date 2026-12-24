@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a new database user. | Cloud"
+description: "Creates a new user in the database. | Cloud"
 sidebar_position: 368
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a new database user.
+Creates a new user in the database.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ create(
 
     **[REQUIRED]**
 
-    Database user name.
+    Name of the database user.
 - **password** (*str*) -
 
     **[REQUIRED]**
 
-    Database user password.
+    Password assigned to the database user.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

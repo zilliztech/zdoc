@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Insert entities into a collection. | Cloud"
+description: "Adds one or more entities to a collection. | Cloud"
 sidebar_position: 379
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # insert()
 
-Insert entities into a collection.
+Adds one or more entities to a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,16 +34,16 @@ insert(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Name of the collection into which entities are inserted.
 - **data** (*Sequence[Mapping[str, Any]] | Mapping[str, Any] | None*) -
 
-    Entity object or sequence of entity objects to insert.
+    A single entity object, or a sequence of entity objects, to insert into the collection.
 - **partition_name** (*str | None*) -
 
-    Name of the partition.
+    Name of the target partition for the insert operation.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the underlying Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

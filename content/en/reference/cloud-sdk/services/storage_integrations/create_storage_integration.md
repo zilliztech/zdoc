@@ -50,7 +50,7 @@ create_storage_integration(
 
     **[REQUIRED]**
 
-    Bucket, container, or storage name.
+    Name of the bucket, container, or storage resource.
 - **project_id** (*str | None*) -
 
     Optional identifier of the Zilliz Cloud project.

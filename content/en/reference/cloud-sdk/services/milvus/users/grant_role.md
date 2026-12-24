@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Grant a role to a database user. | Cloud"
+description: "Grant the specified role to a database user. | Cloud"
 sidebar_position: 371
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # grant_role()
 
-Grant a role to a database user.
+Grant the specified role to a database user.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ grant_role(
 
     **[REQUIRED]**
 
-    Database user name.
+    The name of the database user who receives the role.
 - **role_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the role.
+    The name of the role to grant.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

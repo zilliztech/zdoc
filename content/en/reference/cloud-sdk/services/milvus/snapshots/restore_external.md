@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Start restoring an external snapshot (e.g. written by ray-milvus) into a new target collection. | Cloud"
+description: "Begin restoring an external snapshot, such as one written by ray-milvus, into a new target collection. | Cloud"
 sidebar_position: 366
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_external()
 
-Start restoring an external snapshot (e.g. written by ray-milvus) into a new target collection.
+Begin restoring an external snapshot, such as one written by ray-milvus, into a new target collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,18 +36,18 @@ restore_external(
 
     **[REQUIRED]**
 
-    Target collection name.
+    Name of the new collection that receives the restored external snapshot.
 - **snapshot_metadata_uri** (*str*) -
 
     **[REQUIRED]**
 
-    URI of the external snapshot metadata.
+    URI pointing to the metadata of the external snapshot.
 - **external_spec** (*str | Mapping[str, Any] | None*) -
 
-    External source specification.
+    Optional specification of the external source, provided as a string or a mapping.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

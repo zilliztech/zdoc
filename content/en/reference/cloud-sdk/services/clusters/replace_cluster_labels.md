@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Replace Cluster Labels (PUT /v2/clusters/\\{CLUSTER_ID\\}/labels). | Cloud"
+description: "Replace the labels on a cluster by sending `PUT /v2/clusters/{CLUSTER_ID}/labels`. | Cloud"
 sidebar_position: 88
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # replace_cluster_labels()
 
-Replace Cluster Labels (PUT /v2/clusters/\{CLUSTER_ID\}/labels).
+Replace the labels on a cluster by sending `PUT /v2/clusters/{CLUSTER_ID}/labels`.
 
 ## Request syntax\{#request-syntax}
 

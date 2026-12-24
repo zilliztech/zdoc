@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Data-plane client for on-demand Ray clusters via Compute Gateway. | Cloud"
+description: "Data-plane client for on-demand Ray clusters, connecting via the Compute Gateway. | Cloud"
 sidebar_position: 432
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # ray
 
-Data-plane client for on-demand Ray clusters via Compute Gateway.
+Data-plane client for on-demand Ray clusters, connecting via the Compute Gateway.
 
 ## Client\{#client}
 

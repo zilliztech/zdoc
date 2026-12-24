@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated region control-plane operations for model_gateway. | Cloud"
+description: "Operations for model_gateway on the region control plane. | Cloud"
 sidebar_position: 403
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # gateway
 
-Generated region control-plane operations for model_gateway.
+Operations for model_gateway on the region control plane.
 
 ## Client\{#client}
 

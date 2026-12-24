@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update or rotate a project-scoped model credential (`PATCH /v2/models/credentials/{credentialId}`). | Cloud"
+description: "Modify a project-scoped model credential, including rotating it (`PATCH /v2/models/credentials/{credentialId}`). | Cloud"
 sidebar_position: 396
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update()
 
-Update or rotate a project-scoped model credential (`PATCH /v2/models/credentials/{credentialId}`).
+Modify a project-scoped model credential, including rotating it (`PATCH /v2/models/credentials/{credentialId}`).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,25 +39,25 @@ update(
 
     **[REQUIRED]**
 
-    Model credential ID.
+    Identifier of the model credential to update.
 - **name** (*str | None*) -
 
-    New credential display name.
+    Display name to set for the credential.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key for the model provider, used to authenticate requests.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the model provider.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

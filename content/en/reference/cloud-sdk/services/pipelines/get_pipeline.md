@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read one published Pipeline (GET /v2/pipelines/\\{pipelineId\\}). | Cloud"
+description: "Retrieve a single published Pipeline using GET `/v2/pipelines/{pipelineId}`. | Cloud"
 sidebar_position: 278
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline()
 
-Read one published Pipeline (GET /v2/pipelines/\{pipelineId\}).
+Retrieve a single published Pipeline using GET `/v2/pipelines/{pipelineId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ get_pipeline(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline to retrieve.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

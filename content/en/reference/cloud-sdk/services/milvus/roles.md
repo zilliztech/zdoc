@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus access-control role operations (/v2/vectordb/roles/*, Dedicated only). | Cloud"
+description: "Handles Milvus access-control operations for roles under /v2/vectordb/roles/*, for Dedicated only. | Cloud"
 sidebar_position: 351
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # roles
 
-Milvus access-control role operations (/v2/vectordb/roles/*, Dedicated only).
+Handles Milvus access-control operations for roles under /v2/vectordb/roles/*, for Dedicated only.
+
+This service covers Milvus access-control role operations. Its requests use the `/v2/vectordb/roles/*` path and are supported on Dedicated only.
 
 ## Client\{#client}
 

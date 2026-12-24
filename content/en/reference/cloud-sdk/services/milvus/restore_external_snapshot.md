@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Restore an external snapshot (e.g. from ray-milvus) into a new collection and optionally wait. | Cloud"
+description: "Restore an external snapshot, such as one from ray-milvus, into a new collection, optionally waiting for the operation to reach a terminal state. | Cloud"
 sidebar_position: 308
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_external_snapshot()
 
-Restore an external snapshot (e.g. from ray-milvus) into a new collection and optionally wait.
+Restore an external snapshot, such as one from ray-milvus, into a new collection, optionally waiting for the operation to reach a terminal state.
 
 ## Request syntax\{#request-syntax}
 
@@ -48,39 +48,39 @@ restore_external_snapshot(
 
     **[REQUIRED]**
 
-    Target collection name.
+    Name of the target collection that will receive the restored snapshot.
 - **snapshot_metadata_uri** (*str*) -
 
     **[REQUIRED]**
 
-    URI of the external snapshot metadata.
+    URI pointing to the external snapshot metadata.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    The cluster's identifier.
 - **endpoint** (*str | None*) -
 
-    Milvus endpoint URL.
+    URL of the Milvus endpoint.
 - **db_name** (*str*) -
 
-    Name of the database.
+    Database name.
 - **external_spec** (*str | Mapping[str, Any] | None*) -
 
-    External source specification.
+    Specification of the external source.
 - **wait** (*bool*) -
 
-    Wait for the operation to reach a terminal state.
+    Whether to wait until the restore reaches a terminal state; defaults to true.
 - **token** (*str | None*) -
 
-    Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key.
+    Milvus authentication token or a `user:password` credential; when not provided, the SDK supplies the current API key.
 - **on_demand** (*bool | None*) -
 
-    Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs.
+    Select an On-Demand Kite query cluster as the target; inferred for `in07-` cluster IDs.
 - **allow_custom_endpoint** (*bool*) -
 
-    Allow an explicit endpoint outside the standard Zilliz Cloud domains.
+    Permit an explicit endpoint that lies outside the standard Zilliz Cloud domains.
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-    Per-request HTTP timeout in seconds; `None` uses the client default.
+    HTTP timeout for each request, in seconds; when `None`, the client default applies.
 
 **TRANSPORT PARAMETERS:**
 

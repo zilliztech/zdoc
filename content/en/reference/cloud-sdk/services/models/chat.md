@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a chat completion via the Unified Model Gateway (`POST /v2/model/chat/completions`). | Cloud"
+description: "Send a chat completion request to the Unified Model Gateway (`POST /v2/model/chat/completions`). | Cloud"
 sidebar_position: 384
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # chat()
 
-Create a chat completion via the Unified Model Gateway (`POST /v2/model/chat/completions`).
+Send a chat completion request to the Unified Model Gateway (`POST /v2/model/chat/completions`).
 
 ## Request syntax\{#request-syntax}
 
@@ -40,21 +40,21 @@ chat(
 
     **[REQUIRED]**
 
-    Chat messages in OpenAI chat format.
+    Messages to send, formatted as OpenAI chat messages.
 - **model** (*str*) -
 
     **[REQUIRED]**
 
-    Chat model identifier (for example, `openai/gpt-4o-mini`).
+    Identifier of the chat model to use, such as `openai/gpt-4o-mini`.
 - **temperature** (*float | None*) -
 
-    Sampling temperature for chat completions.
+    Optional sampling temperature for the chat completion.
 - **max_tokens** (*int | None*) -
 
-    Maximum number of chat completion tokens.
+    Maximum number of tokens allowed for the chat completion.
 - **headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers for the Model Gateway request.
+    Additional HTTP headers to include in the Model Gateway request.
 
 **TRANSPORT PARAMETERS:**
 

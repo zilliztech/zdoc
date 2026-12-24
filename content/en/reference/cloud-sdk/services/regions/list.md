@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Cloud Regions (GET /v2/regions). | Cloud"
+description: "Returns cloud regions from GET /v2/regions, with an optional cloud_id parameter. | Cloud"
 sidebar_position: 144
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List Cloud Regions (GET /v2/regions).
+Returns cloud regions from GET /v2/regions, with an optional cloud_id parameter.
 
 ## Request syntax\{#request-syntax}
 

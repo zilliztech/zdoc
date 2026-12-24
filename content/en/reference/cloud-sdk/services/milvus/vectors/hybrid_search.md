@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Perform multi-vector hybrid search with reranking. | Cloud"
+description: "Run a hybrid search across multiple vector fields, then rerank the results. | Cloud"
 sidebar_position: 378
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # hybrid_search()
 
-Perform multi-vector hybrid search with reranking.
+Run a hybrid search across multiple vector fields, then rerank the results.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,25 +37,25 @@ hybrid_search(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Name of the collection on which to run the hybrid search.
 - **search** (*Sequence[Mapping[str, Any]] | None*) -
 
-    Hybrid search requests (one mapping per vector field).
+    A collection of hybrid search requests, with one mapping for each vector field.
 - **rerank** (*Mapping[str, Any] | None*) -
 
-    Hybrid search reranking configuration.
+    Configuration governing how results are reranked in the hybrid search.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of results returned by the hybrid search.
 - **output_fields** (*Sequence[str] | None*) -
 
-    Fields to include in returned entities.
+    Fields included in each entity returned by the search.
 - **partition_names** (*Sequence[str] | None*) -
 
-    Partition names.
+    Names of the partitions to include in the hybrid search.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the underlying Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

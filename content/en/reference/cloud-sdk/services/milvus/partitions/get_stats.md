@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return statistics for a partition. | Cloud"
+description: "Retrieve statistics for a partition. | Cloud"
 sidebar_position: 346
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_stats()
 
-Return statistics for a partition.
+Retrieve statistics for a partition.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ get_stats(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Collection containing the partition whose statistics are requested.
 - **partition_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the partition.
+    Name of the partition whose statistics are returned.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

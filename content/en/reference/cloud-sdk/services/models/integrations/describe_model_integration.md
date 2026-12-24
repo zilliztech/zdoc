@@ -39,7 +39,7 @@ describe_model_integration(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the model integration to describe.
 
 **TRANSPORT PARAMETERS:**
 

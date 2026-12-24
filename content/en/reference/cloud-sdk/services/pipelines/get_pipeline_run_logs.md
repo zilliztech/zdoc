@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read captured output logs for a Pipeline run (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs). | Cloud"
+description: "Fetch the output logs captured during a Pipeline run (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs). | Cloud"
 sidebar_position: 283
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_run_logs()
 
-Read captured output logs for a Pipeline run (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs).
+Fetch the output logs captured during a Pipeline run (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs).
 
 ## Request syntax\{#request-syntax}
 
@@ -44,24 +44,24 @@ get_pipeline_run_logs(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline whose run logs you are reading.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run whose logs are read.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **keyword** (*str | None*) -
 
-    Optional substring filter applied to log lines.
+    Optional substring filter for the log lines returned.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of log items to return.
 
 **TRANSPORT PARAMETERS:**
 

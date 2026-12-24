@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a collection using quick mode (dimension/metric_type) or a full schema body. | Cloud"
+description: "Create a collection either in quick mode with dimension and metric_type, or from a full schema body. | Cloud"
 sidebar_position: 318
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a collection using quick mode (dimension/metric_type) or a full schema body.
+Create a collection either in quick mode with dimension and metric_type, or from a full schema body.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,37 +41,37 @@ create(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Name of the collection to create.
 - **dimension** (*int | None*) -
 
-    Vector dimension.
+    Number of dimensions for the collection's vectors.
 - **metric_type** (*str | None*) -
 
-    Distance metric for the collection (for example, `COSINE`, `L2`, or `IP`).
+    Distance metric used for the collection, for example `COSINE`, `L2`, or `IP`.
 - **id_type** (*str | None*) -
 
-    Primary key type for the collection.
+    Type of the collection's primary key.
 - **auto_id** (*bool | None*) -
 
-    Whether the collection auto-generates primary keys.
+    Controls whether the collection automatically generates primary keys.
 - **primary_field_name** (*str | None*) -
 
-    Primary key field name.
+    Name of the primary key field for the collection.
 - **vector_field_name** (*str | None*) -
 
-    Vector field name.
+    Name of the vector field in the collection.
 - **schema** (*Mapping[str, Any] | None*) -
 
-    Full collection schema for collection creation.
+    Complete schema describing the collection to create.
 - **index_params** (*Sequence[Mapping[str, Any]] | None*) -
 
-    Index definitions for the collection or index creation request.
+    Index definitions for the collection, or for an index creation request.
 - **params** (*Mapping[str, Any] | None*) -
 
-    Additional collection parameters passed to the Milvus create request.
+    Additional parameters for the collection sent in the Milvus create request.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

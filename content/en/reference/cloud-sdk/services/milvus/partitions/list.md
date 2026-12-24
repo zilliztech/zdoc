@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all partition names in a collection. | Cloud"
+description: "Return the names of every partition in a collection. | Cloud"
 sidebar_position: 348
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List all partition names in a collection.
+Return the names of every partition in a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ list(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Collection whose partition names are listed.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

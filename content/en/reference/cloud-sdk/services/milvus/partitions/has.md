@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Check whether a partition exists in a collection. | Cloud"
+description: "Determine whether a specified partition exists in a collection. | Cloud"
 sidebar_position: 347
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # has()
 
-Check whether a partition exists in a collection.
+Determine whether a specified partition exists in a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ has(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Collection to search for the specified partition.
 - **partition_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the partition.
+    Partition to check for existence within the collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

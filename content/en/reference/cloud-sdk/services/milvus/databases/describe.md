@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe database properties and configuration. | Cloud"
+description: "Retrieve the properties and configuration of a database. | Cloud"
 sidebar_position: 331
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe database properties and configuration.
+Retrieve the properties and configuration of a database.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ describe(
 
     **[REQUIRED]**
 
-    Name of the database.
+    Name of the database to describe.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

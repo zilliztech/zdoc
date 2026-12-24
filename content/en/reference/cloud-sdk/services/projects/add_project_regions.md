@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Add Project Region (POST /v2/projects/\\{projectId\\}/regions). | Cloud"
+description: "Adds one or more cloud regions to a project via `POST /v2/projects/{projectId}/regions`. | Cloud"
 sidebar_position: 135
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_project_regions()
 
-Add Project Region (POST /v2/projects/\{projectId\}/regions).
+Adds one or more cloud regions to a project via `POST /v2/projects/{projectId}/regions`.
 
 ## Request syntax\{#request-syntax}
 

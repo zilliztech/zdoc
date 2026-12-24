@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Trigger an on-demand offline run of a Pipeline and optionally wait until completion. | Cloud"
+description: "Start an on-demand offline Pipeline run, optionally waiting for it to complete. | Cloud"
 sidebar_position: 299
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # run()
 
-Trigger an on-demand offline run of a Pipeline and optionally wait until completion.
+Start an on-demand offline Pipeline run, optionally waiting for it to complete.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,28 +45,28 @@ run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    ID of the Pipeline to run.
 - **params** (*Mapping[str, str] | None*) -
 
-    Runtime parameters passed to the execution (string keys and values).
+    Runtime parameters for the execution; both keys and values are strings.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Key that makes this request idempotent.
 - **general_spec_id** (*str | None*) -
 
-    General compute spec ID for the Pipeline.
+    ID of the Pipeline's general compute spec.
 - **wait** (*bool*) -
 
-    Wait for the operation to reach a terminal state.
+    Wait until the operation reaches a terminal state.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-    Per-request HTTP timeout in seconds; `None` uses the client default.
+    HTTP timeout for this request, in seconds; when `None`, the client default applies.
 
 **TRANSPORT PARAMETERS:**
 

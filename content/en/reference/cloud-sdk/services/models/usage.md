@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read aggregated Model Gateway token and request usage (`GET /v2/models/usage`). | Cloud"
+description: "Retrieve aggregated Model Gateway usage for tokens and requests through `GET /v2/models/usage`. | Cloud"
 sidebar_position: 391
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # usage()
 
-Read aggregated Model Gateway token and request usage (`GET /v2/models/usage`).
+Retrieve aggregated Model Gateway usage for tokens and requests through `GET /v2/models/usage`.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,22 +36,22 @@ usage(
 
 - **range** (*str | None*) -
 
-    Relative usage time range (`24h`, `7d`, or `30d`).
+    Relative time window for usage aggregation, given as `24h`, `7d`, or `30d`.
 - **start_time** (*str | None*) -
 
-    Start timestamp in ISO 8601 UTC format.
+    ISO 8601 UTC timestamp marking the start of the time range.
 - **end_time** (*str | None*) -
 
-    End timestamp in ISO 8601 UTC format.
+    Timestamp for the end of the interval in ISO 8601 UTC format.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

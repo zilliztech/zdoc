@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_pipeline_runs across pages. | Cloud"
+description: "Traverse every item from list_pipeline_runs, one page at a time. | Cloud"
 sidebar_position: 288
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_pipeline_runs()
 
-Iterate all items from list_pipeline_runs across pages.
+Traverse every item from list_pipeline_runs, one page at a time.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,19 +41,19 @@ iter_pipeline_runs(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    The Pipeline identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor from the previous page (`nextAfterId`); incompatible with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a model endpoint by ID (`GET /v2/models/endpoints/{endpointId}`). | Cloud"
+description: "Retrieve a specific model endpoint with `GET /v2/models/endpoints/{endpointId}`. | Cloud"
 sidebar_position: 400
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get()
 
-Read a model endpoint by ID (`GET /v2/models/endpoints/{endpointId}`).
+Retrieve a specific model endpoint with `GET /v2/models/endpoints/{endpointId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,16 +36,16 @@ get(
 
     **[REQUIRED]**
 
-    Identifier of the model endpoint.
+    Model endpoint to retrieve, identified by its `endpoint_id`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional Zilliz Cloud project identifier used to scope the model endpoint.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Optional cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

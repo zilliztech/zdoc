@@ -41,13 +41,13 @@ delete_model_endpoint(
 
     **[REQUIRED]**
 
-    Identifier of the model endpoint.
+    Identifier of the model endpoint to delete.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project associated with the model endpoint.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region where the model endpoint is located (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

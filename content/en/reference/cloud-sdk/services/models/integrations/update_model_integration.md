@@ -43,16 +43,16 @@ update_model_integration(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Unique identifier of the model integration to update.
 - **name** (*str | None*) -
 
-    New model integration display name.
+    Display name to assign to the model integration.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the model integration.
 - **config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific credentials and settings.
+    Provider-specific settings and credentials for the integration.
 
 **TRANSPORT PARAMETERS:**
 

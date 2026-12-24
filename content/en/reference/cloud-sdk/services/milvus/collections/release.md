@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Release a loaded collection from query-node memory. | Cloud"
+description: "Remove a loaded collection from query-node memory. | Cloud"
 sidebar_position: 327
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # release()
 
-Release a loaded collection from query-node memory.
+Remove a loaded collection from query-node memory.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ release(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    The name of the collection to release from memory.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

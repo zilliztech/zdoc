@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Discover callable upstream models using a saved credential or connection target (`POST /v2/models/discover`). | Cloud"
+description: "Find callable upstream models from a saved credential or connection target (`POST /v2/models/discover`). | Cloud"
 sidebar_position: 385
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # discover()
 
-Discover callable upstream models using a saved credential or connection target (`POST /v2/models/discover`).
+Find callable upstream models from a saved credential or connection target (`POST /v2/models/discover`).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,37 +43,37 @@ discover(
 
     **[REQUIRED]**
 
-    Model provider identifier.
+    Identifier of the model provider for which callable upstream models are discovered.
 - **mode** (*str | None*) -
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Mode used for the model endpoint: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier of a saved model credential.
 - **auth_type** (*str | None*) -
 
-    Authentication type for the provider credential.
+    Authentication method associated with the provider credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the selected provider.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key used to authenticate with the model provider.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    Endpoint URL belonging to the upstream provider.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Identifier of the provider region, for example `us-east-1`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

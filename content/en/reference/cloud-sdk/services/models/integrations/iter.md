@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all model provider integrations in a project across pages. | Cloud"
+description: "Return an iterator over all model provider integrations in a project, walking the result pages. | Cloud"
 sidebar_position: 424
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter()
 
-Iterate all model provider integrations in a project across pages.
+Return an iterator over all model provider integrations in a project, walking the result pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,16 +34,16 @@ iter(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project whose integrations are iterated.
 - **current_page** (*int*) -
 
-    1-based page number to return.
+    The 1-based page number of results to retrieve.
 - **page_size** (*int*) -
 
-    Number of items to return per page.
+    The number of items included in each page of results.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List aliases in a database (optionally filtered by collection_name). | Cloud"
+description: "Fetch aliases in a database, optionally filtered by collection_name. | Cloud"
 sidebar_position: 315
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List aliases in a database (optionally filtered by collection_name).
+Fetch aliases in a database, optionally filtered by collection_name.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,10 +32,10 @@ list(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Name of the collection used to filter the aliases.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

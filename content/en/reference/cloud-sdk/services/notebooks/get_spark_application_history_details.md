@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read detailed Spark Job, Stage, SQL, DAG, Executor, or Environment records for a Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history/details). | Cloud"
+description: "Retrieve detailed Spark Job, Stage, SQL, DAG, Executor, or Environment records for a Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history/details). | Cloud"
 sidebar_position: 207
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_history_details()
 
-Read detailed Spark Job, Stage, SQL, DAG, Executor, or Environment records for a Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history/details).
+Retrieve detailed Spark Job, Stage, SQL, DAG, Executor, or Environment records for a Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history/details).
 
 ## Request syntax\{#request-syntax}
 

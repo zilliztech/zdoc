@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe an alias target collection. | Cloud"
+description: "Retrieve details about the collection an alias targets. | Cloud"
 sidebar_position: 313
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe an alias target collection.
+Retrieve details about the collection an alias targets.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ describe(
 
     **[REQUIRED]**
 
-    Name of the alias.
+    Name of the alias whose target collection is described.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

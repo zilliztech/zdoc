@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Validate Storage Integration (POST /v2/storageIntegrations/validate). | Cloud"
+description: "Validates a storage integration using `POST /v2/storageIntegrations/validate`. | Cloud"
 sidebar_position: 170
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate_storage_integration()
 
-Validate Storage Integration (POST /v2/storageIntegrations/validate).
+Validates a storage integration using `POST /v2/storageIntegrations/validate`.
 
 ## Request syntax\{#request-syntax}
 

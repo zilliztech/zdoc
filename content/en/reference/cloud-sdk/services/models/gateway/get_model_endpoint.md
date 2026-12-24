@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a model endpoint by ID in a region (GET /v2/models/endpoints/\\{endpointId\\}). | Cloud"
+description: "Retrieve a model endpoint by its ID within a region (GET /v2/models/endpoints/\\{endpointId\\}). | Cloud"
 sidebar_position: 409
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_model_endpoint()
 
-Read a model endpoint by ID in a region (GET /v2/models/endpoints/\{endpointId\}).
+Retrieve a model endpoint by its ID within a region (GET /v2/models/endpoints/\{endpointId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ get_model_endpoint(
 
     **[REQUIRED]**
 
-    Identifier of the model endpoint.
+    Identifier of the model endpoint to retrieve.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

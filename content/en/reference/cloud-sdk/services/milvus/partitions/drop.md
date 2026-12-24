@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop a partition from a collection. | Cloud"
+description: "Remove a partition from a collection. | Cloud"
 sidebar_position: 345
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop a partition from a collection.
+Remove a partition from a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ drop(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection from which the partition is dropped.
 - **partition_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the partition.
+    Name of the partition to drop from the collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

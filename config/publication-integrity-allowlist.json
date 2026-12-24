@@ -6,7 +6,7 @@
       "sourceRepository": "zdoc",
       "rule": "secret.filename",
       "path": "content/en/reference/cloud-sdk/services/models/credentials.md",
-      "expectedSha256": "e60567fc9a251dd487b3d4ff3084b3ab91acba19ddd70080cd61c237126669ef",
+      "expectedSha256": "15199e172b886b991a1d8ec7cffcfaccf78c221799f5d762c75bec92ede8702e",
       "owner": "docs-tooling",
       "reason": "Generated cloud-sdk client hub page documenting the zilliz-sdk `client.models.credentials` accessor (model credential management API reference); the credential-like filename mirrors the SDK mount, not a secret artifact. Re-pin expectedSha256 whenever this generated page's bytes change."
     },

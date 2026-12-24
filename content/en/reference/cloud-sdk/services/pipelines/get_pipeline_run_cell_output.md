@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read the full structured output manifest for a Pipeline run cell (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/cells/\\{cellId\\}/output). | Cloud"
+description: "Fetch the complete structured output manifest for a Pipeline run cell (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/cells/\\{cellId\\}/output). | Cloud"
 sidebar_position: 282
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_run_cell_output()
 
-Read the full structured output manifest for a Pipeline run cell (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/cells/\{cellId\}/output).
+Fetch the complete structured output manifest for a Pipeline run cell (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/cells/\{cellId\}/output).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_pipeline_run_cell_output(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline whose run cell output you are reading.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run containing the Notebook cell.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell whose structured output manifest you are reading.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

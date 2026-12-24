@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Query entities using a boolean scalar filter expression. | Cloud"
+description: "Retrieve entities from a collection by applying a scalar boolean filter expression. | Cloud"
 sidebar_position: 380
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # query()
 
-Query entities using a boolean scalar filter expression.
+Retrieve entities from a collection by applying a scalar boolean filter expression.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,24 +38,24 @@ query(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection targeted by the query.
 - **filter** (*str*) -
 
     **[REQUIRED]**
 
-    Scalar boolean filter expression.
+    Scalar boolean expression used to filter query results.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of entities returned by the query.
 - **output_fields** (*Sequence[str] | None*) -
 
-    Fields to include in returned entities.
+    Fields to include in the entities returned by the query.
 - **partition_names** (*Sequence[str] | None*) -
 
-    Partition names.
+    Names of the partitions to query.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

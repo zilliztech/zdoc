@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a point-in-time snapshot of a collection. | Cloud"
+description: "Create a snapshot that captures a collection at a point in time. | Cloud"
 sidebar_position: 359
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a point-in-time snapshot of a collection.
+Create a snapshot that captures a collection at a point in time.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,21 +37,21 @@ create(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection to snapshot.
 - **snapshot_name** (*str*) -
 
     **[REQUIRED]**
 
-    Snapshot name.
+    Name of the snapshot to create.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the snapshot being created.
 - **compaction_protection_seconds** (*int | None*) -
 
-    Seconds during which compaction is blocked for the snapshot.
+    Number of seconds for which compaction is blocked for the snapshot.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

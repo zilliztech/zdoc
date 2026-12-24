@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all index names for a collection. | Cloud"
+description: "Retrieve the names of all indexes defined on a collection. | Cloud"
 sidebar_position: 342
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List all index names for a collection.
+Retrieve the names of all indexes defined on a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ list(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection whose index names are listed.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

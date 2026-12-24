@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all databases on the target endpoint. | Cloud"
+description: "Return all databases available on the target endpoint. | Cloud"
 sidebar_position: 333
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List all databases on the target endpoint.
+Return all databases available on the target endpoint.
 
 ## Request syntax\{#request-syntax}
 
@@ -31,7 +31,7 @@ list(
 
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

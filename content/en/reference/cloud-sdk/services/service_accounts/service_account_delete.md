@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Service Account (DELETE /v2/serviceAccounts/\\{serviceAccountId\\}). | Cloud"
+description: "Deletes the service account identified by `service_account_id` via `DELETE /v2/serviceAccounts/{serviceAccountId}`. | Cloud"
 sidebar_position: 152
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_delete()
 
-Delete Service Account (DELETE /v2/serviceAccounts/\{serviceAccountId\}).
+Deletes the service account identified by `service_account_id` via `DELETE /v2/serviceAccounts/{serviceAccountId}`.
 
 ## Request syntax\{#request-syntax}
 

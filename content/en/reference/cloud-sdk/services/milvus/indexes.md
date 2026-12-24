@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus index management operations (/v2/vectordb/indexes/*). | Cloud"
+description: "Manage Milvus indexes through the `/v2/vectordb/indexes/*` REST operations. | Cloud"
 sidebar_position: 338
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # indexes
 
-Milvus index management operations (/v2/vectordb/indexes/*).
+Manage Milvus indexes through the `/v2/vectordb/indexes/*` REST operations.
+
+The `MilvusIndexesClient` provides client operations for managing Milvus indexes. Its routes are grouped under `/v2/vectordb/indexes/*`, and the client is defined in the `zilliz_sdk.data.milvus_rest` module.
 
 ## Client\{#client}
 

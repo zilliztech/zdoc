@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List ACL Role Principals (GET /v2/roles/\\{roleId\\}/principals). | Cloud"
+description: "List the principals assigned to an ACL role by calling `GET /v2/roles/{roleId}/principals`. | Cloud"
 sidebar_position: 27
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_acl_role_principals()
 
-List ACL Role Principals (GET /v2/roles/\{roleId\}/principals).
+List the principals assigned to an ACL role by calling `GET /v2/roles/{roleId}/principals`.
 
 ## Request syntax\{#request-syntax}
 

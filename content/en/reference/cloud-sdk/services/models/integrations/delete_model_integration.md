@@ -39,7 +39,7 @@ delete_model_integration(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the model integration to delete.
 
 **TRANSPORT PARAMETERS:**
 

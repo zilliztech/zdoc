@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all access-control roles. | Cloud"
+description: "Retrieve all roles defined for access control. | Cloud"
 sidebar_position: 356
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List all access-control roles.
+Retrieve all roles defined for access control.
 
 ## Request syntax\{#request-syntax}
 
@@ -31,7 +31,7 @@ list(
 
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

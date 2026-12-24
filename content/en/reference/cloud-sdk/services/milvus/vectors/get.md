@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Retrieve entities by primary key ID(s). | Cloud"
+description: "Fetch entities by primary key ID or a sequence of IDs. | Cloud"
 sidebar_position: 377
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get()
 
-Retrieve entities by primary key ID(s).
+Fetch entities by primary key ID or a sequence of IDs.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,21 +37,21 @@ get(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection from which entities are retrieved.
 - **id** (*Sequence[int | str] | int | str*) -
 
     **[REQUIRED]**
 
-    Primary key value or list of primary key values.
+    Primary key value, or sequence of primary key values, used to look up entities.
 - **output_fields** (*Sequence[str] | None*) -
 
-    Fields to include in returned entities.
+    Fields to include in each returned entity.
 - **partition_names** (*Sequence[str] | None*) -
 
-    Partition names.
+    Names of the partitions to restrict the lookup to.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

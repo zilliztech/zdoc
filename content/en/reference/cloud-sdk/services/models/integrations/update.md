@@ -41,16 +41,16 @@ update(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the integration being updated.
 - **name** (*str | None*) -
 
-    Resource name.
+    Name of the resource being updated.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional descriptive text for the resource.
 - **config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific credentials and settings.
+    Credentials and settings specific to the provider.
 
 **TRANSPORT PARAMETERS:**
 

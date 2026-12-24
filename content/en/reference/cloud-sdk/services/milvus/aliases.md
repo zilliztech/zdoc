@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus collection alias operations (/v2/vectordb/aliases/*). | Cloud"
+description: "Collection alias operations for Milvus, covering the /v2/vectordb/aliases/* endpoints. | Cloud"
 sidebar_position: 310
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # aliases
 
-Milvus collection alias operations (/v2/vectordb/aliases/*).
+Collection alias operations for Milvus, covering the /v2/vectordb/aliases/* endpoints.
+
+This service manages collection aliases in Milvus through the `/v2/vectordb/aliases/*` endpoints. It is implemented in the `zilliz_sdk.data.milvus_rest` module.
 
 ## Client\{#client}
 

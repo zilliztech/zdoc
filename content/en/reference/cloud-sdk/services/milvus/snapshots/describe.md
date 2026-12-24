@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe a collection snapshot. | Cloud"
+description: "Retrieve details for a collection snapshot. | Cloud"
 sidebar_position: 360
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe a collection snapshot.
+Retrieve details for a collection snapshot.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ describe(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection associated with the snapshot being described.
 - **snapshot_name** (*str*) -
 
     **[REQUIRED]**
 
-    Snapshot name.
+    Name of the snapshot to describe.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 
