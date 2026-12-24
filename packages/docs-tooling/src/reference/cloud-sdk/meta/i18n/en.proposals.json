@@ -1,0 +1,1879 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "en",
+  "proposals": {
+    "summaries": {
+      "/cloud-sdk/services/acl/add_acl_group_role": {
+        "provenance": "agent_proposed",
+        "sourceHash": "770ad08cb46e1c9ea63e86253dcfcdf460624b4eab02f78bb5ad709eeda25f65",
+        "text": "Grant a role to a SCIM group by calling `PUT /v2/groups/{groupId}/roles/{roleId}`."
+      },
+      "/cloud-sdk/services/acl/add_member_acl_role": {
+        "provenance": "agent_proposed",
+        "sourceHash": "63e5413f73a7aef4ea18af3382a832455a250094a32744152e23500538bd3173",
+        "text": "Grant a role to an organization member by calling `PUT /v2/members/{user_id}/roles/{roleId}`."
+      },
+      "/cloud-sdk/services/acl/delete_acl_role": {
+        "provenance": "agent_proposed",
+        "sourceHash": "982e5caa2a9a30fec413ea44f3f5fe41afc99ea2bc4a092a48bbe22a885d4e14",
+        "text": "Remove an ACL role by calling `DELETE /v2/roles/{roleId}`."
+      },
+      "/cloud-sdk/services/acl/get_acl_group_roles": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6d6d719236f37f60db446310b41068a3c7bda0ce7e5b65bcfb21a652652aafd7",
+        "text": "Retrieve the roles associated with a SCIM group via `GET /v2/groups/{groupId}/roles`."
+      },
+      "/cloud-sdk/services/acl/get_acl_role": {
+        "provenance": "agent_proposed",
+        "sourceHash": "54cc15144646f3e9b6edba0f4f29c6722ef1bec5343130044161f80cffcf0db8",
+        "text": "Fetch the details of an ACL role using `GET /v2/roles/{roleId}`."
+      },
+      "/cloud-sdk/services/models/gateway/create_model_credential": {
+        "provenance": "agent_proposed",
+        "sourceHash": "5e6644c9561df03f76682f1ad52dd8a2171f78e62940b0844caa604eb66d91d3",
+        "text": "Create a model credential scoped to a project and region using `POST /v2/models/credentials`."
+      },
+      "/cloud-sdk/services/models/gateway/create_model_endpoint": {
+        "provenance": "agent_proposed",
+        "sourceHash": "c03b5b267ff9812b8f7ba826c2c1417738c2c1c8efaf7aadc180ac925c350de2",
+        "text": "Create a model endpoint for a project and region in `OWN_KEY` or `OWN_MODEL` mode using `POST /v2/models/endpoints`."
+      },
+      "/cloud-sdk/services/models/gateway/delete_model_endpoint": {
+        "provenance": "agent_proposed",
+        "sourceHash": "307d8fefa2330ba2878a5776662ea7c9f2d7d6778d2413d7385bfb2839e998b8",
+        "text": "Delete a model endpoint scoped to a project and region via `DELETE /v2/models/endpoints/{endpointId}`."
+      },
+      "/cloud-sdk/services/models/gateway/discover_model_endpoints": {
+        "provenance": "agent_proposed",
+        "sourceHash": "672461c8f1782832b4d4586d0456d32bf541c1f4f2a4b473614edc69d32b69a3",
+        "text": "Discover callable models using a saved credential or connection target via `POST /v2/models/discover`."
+      },
+      "/cloud-sdk/services/models/gateway/get_model_usage": {
+        "provenance": "agent_proposed",
+        "sourceHash": "995d2a207aec0eb000f1c1785e3bab0defada5b0d5be0d9accf576db4eaf214a",
+        "text": "Retrieve aggregated model gateway token and request usage for a project and region using `GET /v2/models/usage`."
+      },
+      "/cloud-sdk/services/models/gateway/list_model_endpoints": {
+        "provenance": "agent_proposed",
+        "sourceHash": "0cc3a28788d1302a6c53a986888a6edde2b3dfced496e0fd7b7494d77b7c0813",
+        "text": "Return the active Zilliz Proxy platform models and project model endpoints for a region via `GET /v2/models/endpoints`."
+      },
+      "/cloud-sdk/services/models/gateway/probe_model_endpoint": {
+        "provenance": "agent_proposed",
+        "sourceHash": "d9c2218be6b4d5d19e29394700fa464cc2967a986725a355369df9cd857f192e",
+        "text": "Check connectivity and capabilities for a model credential or endpoint by sending `POST /v2/models/probe`."
+      },
+      "/cloud-sdk/services/models/integrations/delete": {
+        "provenance": "agent_proposed",
+        "sourceHash": "3dad858c3c547a42f27363806db291421bbb09f9354b31bf7fa149913b625271",
+        "text": "Delete a model integration via `DELETE /v2/model-integrations/{integrationId}`."
+      },
+      "/cloud-sdk/services/models/integrations/delete_model_integration": {
+        "provenance": "agent_proposed",
+        "sourceHash": "3dad858c3c547a42f27363806db291421bbb09f9354b31bf7fa149913b625271",
+        "text": "Remove the specified model integration using `DELETE /v2/model-integrations/{integrationId}`."
+      },
+      "/cloud-sdk/services/models/integrations/describe_model_integration": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ea1067ac2b426cf24644050308f3ebdf1e9b47c1ff063ed72ab7bad53bfcf1ca",
+        "text": "Fetch details for a model integration with `GET /v2/model-integrations/{integrationId}`."
+      },
+      "/cloud-sdk/services/models/integrations/get": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ea1067ac2b426cf24644050308f3ebdf1e9b47c1ff063ed72ab7bad53bfcf1ca",
+        "text": "Retrieve the model integration record through `GET /v2/model-integrations/{integrationId}`."
+      },
+      "/cloud-sdk/services/models/integrations/update": {
+        "provenance": "agent_proposed",
+        "sourceHash": "dc8fdbf552703794c76c69ab73eb984c5b3a36272d3f4a6a8635dba1f0c2e71f",
+        "text": "Modify a model integration by calling `PUT /v2/model-integrations/{integrationId}`."
+      },
+      "/cloud-sdk/services/models/integrations/update_model_integration": {
+        "provenance": "agent_proposed",
+        "sourceHash": "dc8fdbf552703794c76c69ab73eb984c5b3a36272d3f4a6a8635dba1f0c2e71f",
+        "text": "Apply updates to a model integration using `PUT /v2/model-integrations/{integrationId}`."
+      },
+      "/cloud-sdk/services/notebooks/replace_notebook_secret_bindings": {
+        "provenance": "agent_proposed",
+        "sourceHash": "b1ba7e71c2a62cf32a2c01529af881d115dbc5fe14e6620e8d5aa198a77f9c00",
+        "text": "Replaces the explicit allowlist of Secrets bound to a Notebook by sending `PUT /v2/notebooks/{notebookId}/secrets`."
+      },
+      "/cloud-sdk/services/notebooks/restore_notebook_version": {
+        "provenance": "agent_proposed",
+        "sourceHash": "8d6f58549fbabc419810fadc1a29ceb14857ab141a000a39173c9fcfde18c348",
+        "text": "Restores a Notebook's CURRENT draft cells and default environment binding from a saved HISTORY version by sending `POST /v2/notebooks/{notebookId}/versions/{versionId}/restore`."
+      },
+      "/cloud-sdk/services/notebooks/save_notebook_version": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6fa07a4c6275dd9f143a9481b5444bf7510c6324043c1069f4613d34d3816005",
+        "text": "Saves the Notebook document as an immutable HISTORY version by sending `POST /v2/notebooks/{notebookId}/versions`."
+      },
+      "/cloud-sdk/services/notebooks/stream_notebook_execution": {
+        "provenance": "agent_proposed",
+        "sourceHash": "064a6082cc42a02fec74600208d97cc4e50d8addf80371a0af41ce706c073f3f",
+        "text": "Open a Server-Sent Events stream that emits live cell output deltas and state transitions for an execution (`GET /v2/notebooks/{notebookId}/executions/{executionId}/stream`)."
+      },
+      "/cloud-sdk/services/notebooks/update_notebook_variable": {
+        "provenance": "agent_proposed",
+        "sourceHash": "a18fed374b5e3497b8e6807f1942f3752da1d029540c296a58eeabe9a78f8a5c",
+        "text": "Modify a project-scoped plaintext Variable through `PATCH /v2/notebooks/variables/{variableId}`."
+      },
+      "/cloud-sdk/services/observability/export_observability_metrics": {
+        "provenance": "agent_proposed",
+        "sourceHash": "30e7a235509b18b121b89c57cfd1929a3c46e85f3d7fce94d2cff9beef1a1e4b",
+        "text": "Collect low-cardinality production compute metrics in OpenMetrics 1.0 format from `GET /v2/observability/metrics/export`."
+      },
+      "/cloud-sdk/services/observability/get_observability_usage": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ad008ab966a40b6d22d23328b1340f4cbc0aed4c1ee3d1697beaf3ce4dc98dff",
+        "text": "Retrieve aggregated CU usage and top Pipelines for a project and region via `GET /v2/observability/usage`."
+      },
+      "/cloud-sdk/services/pipelines/cancel_pipeline_run": {
+        "provenance": "agent_proposed",
+        "sourceHash": "b866691f28d4f31b9261ca1141368d96625fc2f76f8e1baa89141301179f288f",
+        "text": "Cancel a Pipeline run that is active or queued by calling `POST /v2/pipelines/{pipelineId}/runs/{runId}/cancel`."
+      },
+      "/cloud-sdk/services/pipelines/get_pipeline_schedule_summary": {
+        "provenance": "agent_proposed",
+        "sourceHash": "47ade80626794cd9b26aa6219ca573d1ae7e7e179a248b46fa267405830f646b",
+        "text": "Retrieve the health summary, recent runs matrix, staleness, and CU projection for a Pipeline Schedule through `GET /v2/pipelines/{pipelineId}/schedules/{scheduleId}/summary`."
+      },
+      "/cloud-sdk/services/pipelines/trigger_pipeline_run": {
+        "provenance": "agent_proposed",
+        "sourceHash": "314aebad168b8fd45e21df52cc4ceaaf3fb846e643110cf3d9223b7d5c32bd40",
+        "text": "Start an on-demand offline Pipeline run through `POST /v2/pipelines/{pipelineId}/runs`."
+      },
+      "/cloud-sdk/services/pipelines/update_pipeline": {
+        "provenance": "agent_proposed",
+        "sourceHash": "80707a744d61cae4be3fee9e2631bbdf9f73298e5db4aa04189aed98efed0bc9",
+        "text": "Modify a published Pipeline via `PATCH /v2/pipelines/{pipelineId}`."
+      },
+      "/cloud-sdk/services/pipelines/update_pipeline_schedule": {
+        "provenance": "agent_proposed",
+        "sourceHash": "5ee808e61999b906d2117e5e414e44b69a09e26d8449573ef28f1a7c5a72f783",
+        "text": "Modify a Pipeline's Cron schedule through `PATCH /v2/pipelines/{pipelineId}/schedules/{scheduleId}`."
+      },
+      "/cloud-sdk/services/projects/create_project": {
+        "provenance": "agent_proposed",
+        "sourceHash": "dc85f9485ba44ac510b3530c46f10b71eaf1403e163de5e68158bb96ee4b2919",
+        "text": "Create a project with a specified subscription plan by calling `POST /v2/projects`."
+      },
+      "/cloud-sdk/services/projects/delete_project": {
+        "provenance": "agent_proposed",
+        "sourceHash": "afe6e3622327a64a3711cdf147d50fc8477c7d925e90afa8f7e55ec413417023",
+        "text": "Remove a project by calling `DELETE /v2/projects/{projectId}`."
+      },
+      "/cloud-sdk/services/projects/get_project": {
+        "provenance": "agent_proposed",
+        "sourceHash": "03a8e74affafc407c9a254c7ec63ac60e0998ecb716585a6995a9318ac11a57d",
+        "text": "Retrieve a project's details via `GET /v2/projects/{projectId}`."
+      },
+      "/cloud-sdk/services/projects/list_projects": {
+        "provenance": "agent_proposed",
+        "sourceHash": "1bb896e9073874cda3b898d04bad2e67c28391cbd1b636d79be808d00d54db99",
+        "text": "Retrieve projects by calling `GET /v2/projects`."
+      },
+      "/cloud-sdk/services/projects/modify_project": {
+        "provenance": "agent_proposed",
+        "sourceHash": "7f6af2be35cd22d3fb0215261ecf5bcf8c40c3a6e0da3d2ede5720be7d2fcf58",
+        "text": "Apply updates to a project using `PATCH /v2/projects/{projectId}`."
+      },
+      "/cloud-sdk/services/projects/remove_project_region": {
+        "provenance": "agent_proposed",
+        "sourceHash": "47ec12a1df5cfe7e6b6d251e3faa8015ba1750e53273a0cac3e675af197aa492",
+        "text": "Deletes the specified region from a Zilliz Cloud project by sending `DELETE /v2/projects/{projectId}/regions/{regionId}`."
+      },
+      "/cloud-sdk/services/projects/update_project_plan": {
+        "provenance": "agent_proposed",
+        "sourceHash": "a9907323dedcd4afcf4959c848799ec0849da1d51b68d86c9026889c181c1cd4",
+        "text": "Updates the subscription plan for a Zilliz Cloud project by sending `PATCH /v2/projects/{projectId}/plan`."
+      },
+      "/cloud-sdk/services/ray/close": {
+        "provenance": "agent_proposed",
+        "sourceHash": "2f3b5706e77218dd8ecaeaa8ce3baf13d894e964bfffcbf9d6de89e7f7d3d103",
+        "text": "Terminate the local Ray Client session while leaving the remote companion Ray cluster running."
+      },
+      "/cloud-sdk/services/ray/cluster": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6e09fb39fce14c6f487be74b6495e12024b97ad964853202e3764d4070ed3a76",
+        "text": "Context manager that connects to Ray and invokes stop() when the context exits."
+      },
+      "/cloud-sdk/services/ray/connect": {
+        "provenance": "agent_proposed",
+        "sourceHash": "c476e73e5ae1c9a1b614a777421ea03f3effa08e5e427f252121a7d4e2471e4f",
+        "text": "Prepare the Ray cluster through ComputeProxy/Prepare with a 50ms version pre-flight, then establish the connection via ray.init()."
+      },
+      "/cloud-sdk/services/ray/prepare": {
+        "provenance": "agent_proposed",
+        "sourceHash": "fa90fdc08ad22fc63d2686bf043d3a220ea430bbe6d97d6311284e092acc004b",
+        "text": "Invoke ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and poll until READY."
+      },
+      "/cloud-sdk/services/ray/run": {
+        "provenance": "agent_proposed",
+        "sourceHash": "83ec7616c79fc9613cb06eec1a04a78c5ddffd68810e29fc058737588b9943ec",
+        "text": "Execute a Python function as a cluster-side Ray driver task, with `num_cpus` defaulting to `0` on the Ray head."
+      },
+      "/cloud-sdk/services/ray/runtime_info": {
+        "provenance": "agent_proposed",
+        "sourceHash": "b6af727f996265b24b41f1734f66e66e22ebb104b1590e56737c1b7955afa552",
+        "text": "Read the Python and Ray runtime versions of the active Ray cluster in this region (`GET /v2/environments/ray-runtime`)."
+      },
+      "/cloud-sdk/services/ray/stop": {
+        "provenance": "agent_proposed",
+        "sourceHash": "551d15ae23a3b3816e3b01aa2f40b551616a7ce1d48b9a88b69ee9cc9eeabc51",
+        "text": "Immediately stop the remote companion Ray cluster and close the local Ray Client session."
+      },
+      "/cloud-sdk/services/service_accounts/service_account_assign": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6b3b8ea6519cb18e73a0689e810532aa42bb0fbfdb224e08cf9b45bf78f7ebfb",
+        "text": "Assigns a service account to a Zilliz Cloud project by sending `POST /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`."
+      },
+      "/cloud-sdk/services/service_accounts/service_account_create": {
+        "provenance": "agent_proposed",
+        "sourceHash": "22848c3fbb14095adfa44f37151f07eb5efa5450ab403e2033cda74dfb4e70ff",
+        "text": "Creates a service account, optionally with an organization role ID and project assignments, by sending `POST /v2/serviceAccounts`."
+      },
+      "/cloud-sdk/services/service_accounts/service_account_unassign": {
+        "provenance": "agent_proposed",
+        "sourceHash": "0486b42656b0db6c6e649bafefdb11e43f6d015b55a06787a50aa368e35a598b",
+        "text": "Removes a service account from a Zilliz Cloud project by sending `DELETE /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`."
+      },
+      "/cloud-sdk/services/service_accounts/service_account_update_project_roles": {
+        "provenance": "agent_proposed",
+        "sourceHash": "e2b16384626c8fe71bdd9d58cf67f7d9d6fb7f1e65f8932489d3568742bee3d0",
+        "text": "Updates the project role IDs assigned to a service account in a Zilliz Cloud project by sending `PATCH /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`."
+      },
+      "/cloud-sdk/services/spark": {
+        "provenance": "agent_proposed",
+        "sourceHash": "101f912f1f5b18c69559baa0c5d573a11d38662c28f12927243b50677a7fc934",
+        "text": "Client for the Spark data plane that supports on-demand Spark Connect sessions through Compute Gateway."
+      },
+      "/cloud-sdk/services/spark/channel_builder": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6b34c81dc037ae843d03f32c2790a675dacfd48a81810845a37ba6694e064651",
+        "text": "Create a Spark Connect ChannelBuilder that uses dynamic credentials from CoreClient."
+      },
+      "/cloud-sdk/services/spark/close": {
+        "provenance": "agent_proposed",
+        "sourceHash": "bf9cd569ffdb97214f532fb6f28af03bf07c807e5b25095429ae59ed2455b7ee",
+        "text": "Shut down the local SparkSession while leaving the remote companion Spark cluster running."
+      },
+      "/cloud-sdk/services/spark/cluster": {
+        "provenance": "agent_proposed",
+        "sourceHash": "82e2c890a55ee611348d92ed655b3d880b77c9e46b05999f40e487905777352d",
+        "text": "Context manager that provides a connected SparkSession and invokes stop() when leaving the block."
+      },
+      "/cloud-sdk/services/spark/connect": {
+        "provenance": "agent_proposed",
+        "sourceHash": "9821d7f1c35bce7e02ef76730a1a3c353fb437b321bcd9cd4bda449caaee8133",
+        "text": "Prepare the cluster via ComputeProxy/Prepare and return a SparkSession connected to it."
+      },
+      "/cloud-sdk/services/spark/jobs": {
+        "provenance": "agent_proposed",
+        "sourceHash": "46b3197dc453c71754c92c83611bee1ad2b035815cf37f9e4c2e3f0ea6d5bce7",
+        "text": "Client for Spark batch jobs, accessed as `client.spark.jobs`."
+      },
+      "/cloud-sdk/services/spark/jobs/cancel": {
+        "provenance": "agent_proposed",
+        "sourceHash": "9135c98baafff573cbd9c0395d5fcadb3817489b8e02d2e54f4f881294a34450",
+        "text": "Cancel an active Spark batch job using its job ID."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_pk_deduplicate_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "a9e126f3452e115b8370f8cd8c384e29a500e8d9e3692e5547d2f4c493a2e085",
+        "text": "Create a Spark PK deduplication job with a POST request to `/v2/projects/{projectId}/jobs/dedup/pk`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_vector_deduplicate_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "833e3274d6ede89c94ceb0e0481d3e9171090ccfa9c657d731bc4009afe3d674",
+        "text": "Creates a Spark vector deduplication job via a `POST` request to `/v2/projects/{projectId}/jobs/dedup/vector`."
+      },
+      "/cloud-sdk/services/spark/jobs/describe_spark_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "3e540ca7500d58d5dc3924b038826eccb69cc444ef7634f169c28d4cbbd7bad7",
+        "text": "Retrieve details for a Spark job through `GET /v2/projects/{projectId}/jobs/{jobId}`."
+      },
+      "/cloud-sdk/services/spark/jobs/get": {
+        "provenance": "agent_proposed",
+        "sourceHash": "5fe59370df973bbb4509f302beb783d0a01905bdea30b490629f4a34902d470b",
+        "text": "Retrieve a Spark batch job using its ID."
+      },
+      "/cloud-sdk/services/spark/jobs/get_spark_job_logs": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ff6c9a4158c8db337c540952bac3739d9ff791566e1aec784cc5d8b0eefe2577",
+        "text": "Retrieve logs for a Spark job via `GET /v2/projects/{projectId}/jobs/{jobId}/logs`."
+      },
+      "/cloud-sdk/services/spark/jobs/iter": {
+        "provenance": "agent_proposed",
+        "sourceHash": "675eedaf109f11b4371bfad24108991500079a8271ba806605c4f5ee6262ca98",
+        "text": "Return an iterator that yields every Spark batch job across successive pages."
+      },
+      "/cloud-sdk/services/spark/jobs/list": {
+        "provenance": "agent_proposed",
+        "sourceHash": "951bf68802bb3935b82ecd1af55365faec2fae292eb07939583cb4732337aaf2",
+        "text": "Retrieve Spark batch jobs for a region with `GET /v2/jobs?type=SPARK`."
+      },
+      "/cloud-sdk/services/spark/jobs/logs": {
+        "provenance": "agent_proposed",
+        "sourceHash": "b327f7610a5be43a4f2805f91b7507ab785f3c1084d8298ae9ca0f17bfc2bac6",
+        "text": "Fetch bounded driver and executor logs for a Spark batch job."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_anomaly_detection": {
+        "provenance": "agent_proposed",
+        "sourceHash": "2efee871864bef64f14ec3b61f98167d221ac4ad0f157168fe8b24d16a1b41e5",
+        "text": "Launch a managed Spark job for anomaly detection."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_backfill": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6a330d34af8c7164e1240d518ba0b473dac0a7e1fde91e59daf54ba26d9f21ed",
+        "text": "Launch a managed Spark backfill job."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_backfill_precheck": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6e694a929e18312ee6ddb6b38f127f32736d5e18dc9b0e8bf9e1375c45cce0c5",
+        "text": "Submit a precheck job for a Spark backfill."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_dedup_pk": {
+        "provenance": "agent_proposed",
+        "sourceHash": "41e18333ac78018bb585fb93bd14e1947624b645166fdbc6842c9766bb74d0b0",
+        "text": "Submit a managed Spark job that deduplicates by primary key."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_dedup_vector": {
+        "provenance": "agent_proposed",
+        "sourceHash": "7335db2399c3ab5642450cd862ef95a3f4a88ad0006a1a72167acf1fde18eecb",
+        "text": "Submit a managed Spark job for vector deduplication."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_exact_search": {
+        "provenance": "agent_proposed",
+        "sourceHash": "dfba93819f7ceeee9b0adfb64afc43481c864772a7f950e490b4ba60304102c8",
+        "text": "Submit a managed Spark job for brute-force exact search."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_jar": {
+        "provenance": "agent_proposed",
+        "sourceHash": "d497858f56883fb464345f5cff0be9418e6bd623e8e141534f00347e2cb22d2a",
+        "text": "Submit a Spark JAR batch job using either a ``volume://<volume>/<path>.jar`` URI or an artifact mapping."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_kmeans": {
+        "provenance": "agent_proposed",
+        "sourceHash": "64cc4e80a4c55af055593c2a74fd17b2b5e3aa86b8a0ae8dafc70891413d4d19",
+        "text": "Start a managed Spark job that performs K-Means clustering."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_pyspark": {
+        "provenance": "agent_proposed",
+        "sourceHash": "9061fd95d85201c0514fab98717ec4e4120608be2c1131a8aba7d75b8fb63939",
+        "text": "Launch a PySpark batch job defined by a ``volume://<volume>/<path>.py`` URI or an artifact mapping."
+      },
+      "/cloud-sdk/services/spark/prepare": {
+        "provenance": "agent_proposed",
+        "sourceHash": "4626b5a013241da3684df8e880481ce8178b9ad6b640ea5561ff16fe2d8bcd21",
+        "text": "Invoke ComputeProxy/Prepare(ENGINE_SPARK), polling until READY or until the request fails."
+      },
+      "/cloud-sdk/services/spark/stop": {
+        "provenance": "agent_proposed",
+        "sourceHash": "c091ca9795e9147ae81b1d97257a57cbd473545d2ae2a92513de6e10c776febd",
+        "text": "Immediately stop the remote companion Spark cluster and close the local SparkSession."
+      },
+      "/cloud-sdk/services/storage_integrations/create_storage_integration": {
+        "provenance": "agent_proposed",
+        "sourceHash": "bd5d6bd86539305339bdd6afb871281c22febaf189815ff0681af84af1f74f41",
+        "text": "Creates a storage integration for a bucket, container, or storage name by sending `POST /v2/storageIntegrations`."
+      },
+      "/cloud-sdk/services/volumes/list_volume_files": {
+        "provenance": "agent_proposed",
+        "sourceHash": "4adbf3cb5ccae7aba3ee27a42af14e9ebb26ca24efa08b8e933aa0d52c561a35",
+        "text": "List files in a volume, optionally filtered by a path prefix (GET /v2/volumes/{VOLUME_NAME}/files)."
+      },
+      "/cloud-sdk/services/volumes/list_volumes": {
+        "provenance": "agent_proposed",
+        "sourceHash": "d4103a37c9ebd55e47532d20cde5ea0ccb8328dfe58ca148e0dd55af61a3d213",
+        "text": "List volumes, optionally filtered by project or volume type, with page-number pagination (GET /v2/volumes)."
+      },
+      "/cloud-sdk/services/volumes/modify_volume": {
+        "provenance": "agent_proposed",
+        "sourceHash": "a594601010c125cb812dfa8f16cec24e703ad6c023782ead96e513f71ad925fe",
+        "text": "Modify the description of a volume (PATCH /v2/volumes/{VOLUME_NAME})."
+      },
+      "/cloud-sdk/services/volumes/presign_volume_read": {
+        "provenance": "agent_proposed",
+        "sourceHash": "9e59aa51134e49eec6804205dc678fd206d1bea5c10a13185a359a12c15b5789",
+        "text": "Generate a presigned download URL for a file in a volume, optionally setting its expiration (POST /v2/volumes/presignRead)."
+      }
+    },
+    "docstrings": {
+      "ray": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "aba08147c0fa12d1ca470289414f44b99a69091261e22ceef4fbff1ba3669007",
+        "text": "The `RayDataClient` in `zilliz_sdk.data.ray` serves as the data-plane entry point for working with on-demand Ray clusters through the Compute Gateway."
+      },
+      "ray#cluster": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "7b615d4a6442d72d04ef2b92910a1ac068622ed71c6e4a088a0de927bf67ee67",
+        "text": "Choose this when a complete Ray phase should terminate the remote companion cluster as soon as the ``with`` block exits, which stops billing. To explore interactively while keeping the remote cluster warm across cells, use ``connect()`` instead."
+      },
+      "ray#connect": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "08a120448df498bc7f3df690559dbd628ad15017bd76db3c34c05907daf2d82b",
+        "text": "To use a fixed cluster size, pass worker_cu (1, 2, 4, or 8) together with worker_count. If head_cu is not specified, it defaults to worker_cu; omit all three arguments to use the service default. Leaving a ``with client.ray.connect() as ray_ctx:`` block disconnects only the local Ray Client session and keeps the remote cluster warm. To stop the remote companion cluster automatically on exit, use ``client.ray.cluster()``."
+      },
+      "ray#stop": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "40e2aed6aa7dba68d46c3d399d9ec8d9be8af991ac18db287e5dd9cf71a31138",
+        "text": "The operation is idempotent: when no Ray companion cluster is active, it returns ``StopStatus(state=\"STOP_STATE_NOT_FOUND\", stopped=False, ...)``. A later call to ``connect()`` starts a fresh cluster, allowing a different CU size to be selected if desired."
+      },
+      "spark": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "101f912f1f5b18c69559baa0c5d573a11d38662c28f12927243b50677a7fc934",
+        "text": "Defined in `zilliz_sdk.data.spark`, `SparkDataClient` provides data-plane access to Spark Connect sessions created on demand through Compute Gateway."
+      },
+      "spark#cluster": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "861c206d5e3ddd71c692248dbae4d6283ce7c35f4ee1d7facd688cb799388340",
+        "text": "Use this context manager when a complete Spark phase should terminate the remote companion cluster as soon as the ``with`` block exits, stopping billing; for interactive exploration that keeps the warm remote cluster alive across cells, use ``connect()`` instead."
+      },
+      "spark#connect": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "4dea20d166019250a44c735761d43e835a5558cb73d9a5fbebe636bd67b00179",
+        "text": "To run on a fixed cluster size, pass `executor_cu` (1, 2, 4, or 8) together with `executor_count`. When `driver_cu` is omitted, it defaults to `executor_cu`; omitting all three uses the service default. Exiting a ``with client.spark.connect() as spark:`` block closes only the local Spark session and keeps the warm remote cluster running. To stop the remote companion cluster automatically on exit, use ``client.spark.cluster()``."
+      },
+      "spark#stop": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "723acc0491070b9b361b58fa954dbe7c54caa09acf16d35a6fdb3ee054ada671",
+        "text": "The call is idempotent: if no active Spark companion cluster is running, it returns ``StopStatus(state=\"STOP_STATE_NOT_FOUND\", stopped=False, ...)``. Afterward, calling ``connect()`` starts a fresh cluster, allowing a new CU size to be chosen if desired."
+      },
+      "volumes#download": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "b70051a1ec71f301d56feeb64c69c35c769bf75cbf554c87508e7193a53fad90",
+        "text": "Two call forms are supported: ``download(volume_name, remote_path, dest)`` and ``download(\"volume://<volume_name>/<path>\", dest)``."
+      },
+      "volumes#upload": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "de5d34ac6f8887d3687db7053abd892ac1d9a799a2c6fe823f32013b560eca1f",
+        "text": "When ``exact_path`` is omitted, upload behavior follows the trailing-slash conventions of ``zilliz volume cp`` and ``s3 cp``. If a single file is uploaded to a non-empty target that lacks a trailing ``/`` (for example, ``\"volume://vol/dir/file.parquet\"`` or ``remote_path=\"dir/file.parquet\"``), the file is written directly to that exact object key. Conversely, an empty target, a target ending with ``/`` (``\"dir/\"``), or a directory source treats ``remote_path`` as a directory prefix. Set ``exact_path=True`` or ``exact_path=False`` to override the inferred behavior."
+      }
+    },
+    "paramDescriptions": {
+      "milvus.roles#revoke_privilege": {
+        "options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7bf2af8ba316641821e37fcad51adf4c2ffe086a7bb0f8006e4f1ba5f8c28556",
+          "text": "Accepts additional keyword arguments that are forwarded to the Milvus REST operation."
+        }
+      },
+      "models#probe": {
+        "api_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3c23fa6e578cec201913a7970a3e7a709208e537e8bf6623e6ee7e61f6cca774",
+          "text": "The provider API key supplied for authentication."
+        }
+      },
+      "pipelines#get_pipeline_schedule_summary": {
+        "pipeline_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "8c232d30fb810f9fecc5f42c23452c75d959b4a4c0aabac590276f42f851da40",
+          "text": "Pipeline identifier for the Pipeline whose schedule summary is requested."
+        }
+      },
+      "ray#cluster": {
+        "_metadata": {
+          "provenance": "agent_proposed",
+          "sourceHash": "69f20c02a605586d41b075d31a0877e3c39c8b38eb2e9ecd3932cce0d63ae004",
+          "text": "Extra gRPC metadata key/value pairs included with Ray Client requests."
+        },
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Extra gRPC channel options, provided as `(name, value)` pairs."
+        },
+        "force_rebuild": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ee2412126d8d82a65998518492090dbe1d4d282b445bf880f9fc6db91da530d2",
+          "text": "Whether to force a rebuild of the compute cluster."
+        },
+        "head_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "e5ec02fd8b58102783b9d1ac0e01c9e45f0731c684fc1922aeb8c6575b2e271f",
+          "text": "Number of compute units allocated to the Ray head."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to use an insecure, plaintext gRPC channel."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Optional callback that receives each `PrepareStatus` update."
+        },
+        "ray_init_kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "21bd47e585b5dcb44b91a9188c636767a402cb9b20359ef95955e3b8212bf286",
+          "text": "Extra keyword arguments forwarded to `ray.init()`."
+        },
+        "reconnect_grace_period": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7e6dbb47c33b1d3005945f3e114d2e910a8f7ffcd3893dccdb369a83d5ec161c",
+          "text": "Ray Client reconnection grace period, expressed in seconds."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used when verifying TLS."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Endpoint of the gRPC target, provided explicitly."
+        },
+        "worker_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b82424ce158d45087c186c454993dca3d690b53dda9a4ac3e7b1f372347b321",
+          "text": "Number of workers in the Ray cluster."
+        },
+        "worker_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "73cbd98e3ded953300ce08d72e91e8ef37c304a286f2b79220659d6999c6ad72",
+          "text": "Compute units for a Ray worker."
+        }
+      },
+      "ray#connect": {
+        "_metadata": {
+          "provenance": "agent_proposed",
+          "sourceHash": "69f20c02a605586d41b075d31a0877e3c39c8b38eb2e9ecd3932cce0d63ae004",
+          "text": "Additional gRPC metadata key/value pairs attached to Ray Client requests."
+        },
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Additional gRPC channel options supplied as `(name, value)` pairs."
+        },
+        "force_rebuild": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ee2412126d8d82a65998518492090dbe1d4d282b445bf880f9fc6db91da530d2",
+          "text": "Force a rebuild of the compute cluster."
+        },
+        "head_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "e5ec02fd8b58102783b9d1ac0e01c9e45f0731c684fc1922aeb8c6575b2e271f",
+          "text": "Number of compute units for the Ray head."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Connect over an insecure, plaintext gRPC channel."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Maximum count of transient `UNAVAILABLE` retries while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Optional callback that receives a `PrepareStatus` object on every stage update."
+        },
+        "ray_init_kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "21bd47e585b5dcb44b91a9188c636767a402cb9b20359ef95955e3b8212bf286",
+          "text": "Extra keyword arguments forwarded to `ray.init()` when establishing the Ray Client session."
+        },
+        "reconnect_grace_period": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7e6dbb47c33b1d3005945f3e114d2e910a8f7ffcd3893dccdb369a83d5ec161c",
+          "text": "Grace period, in seconds, that the Ray Client allows for reconnecting."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used to verify TLS connections."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Per-call timeout, in seconds, applied to gRPC requests."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "gRPC target endpoint to connect to, specified explicitly."
+        },
+        "worker_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b82424ce158d45087c186c454993dca3d690b53dda9a4ac3e7b1f372347b321",
+          "text": "Number of Ray worker nodes in the cluster."
+        },
+        "worker_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "73cbd98e3ded953300ce08d72e91e8ef37c304a286f2b79220659d6999c6ad72",
+          "text": "Compute units to allocate to Ray workers."
+        }
+      },
+      "ray#prepare": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Extra gRPC channel options, supplied as `(name, value)` pairs."
+        },
+        "client_engine_version": {
+          "provenance": "agent_proposed",
+          "sourceHash": "53bc4ec339d38153412095b5ea09a7722b068dc2e5314a0351de557f87845510",
+          "text": "Engine version of the client, used for compatibility pre-flight checks."
+        },
+        "client_python_version": {
+          "provenance": "agent_proposed",
+          "sourceHash": "06dc7a408664f6a6dc3057d8f2c17d1e919a51d5c14f34de42595f7696d0702b",
+          "text": "Python version of the client, used for compatibility pre-flight checks."
+        },
+        "head_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "e5ec02fd8b58102783b9d1ac0e01c9e45f0731c684fc1922aeb8c6575b2e271f",
+          "text": "Number of compute units for the Ray head."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to use a plaintext, insecure gRPC channel."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Cap on transient `UNAVAILABLE` retries while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Optional callback called with every `PrepareStatus` update."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used to verify TLS."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicitly provided gRPC endpoint to target."
+        },
+        "worker_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b82424ce158d45087c186c454993dca3d690b53dda9a4ac3e7b1f372347b321",
+          "text": "Number of Ray workers requested for the cluster."
+        },
+        "worker_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "73cbd98e3ded953300ce08d72e91e8ef37c304a286f2b79220659d6999c6ad72",
+          "text": "Compute units allocated to Ray workers."
+        }
+      },
+      "ray#run": {
+        "fn": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3753625e9a413100ab9e652ba04ab4d6f111ae8ceb8b9269075adae2a7b0b8bc",
+          "text": "Python callable to run as a Ray driver task on the cluster."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed through to the underlying client or operation."
+        },
+        "num_cpus": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b29285cfbff8ab91e49943f7df4bcdd74f4009f3cc8c7636723ac46d7414692a",
+          "text": "CPUs reserved for the Ray driver task; defaults to `0`, the Ray head."
+        }
+      },
+      "ray#runtime_info": {
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, for example `aws-us-west-2`."
+        }
+      },
+      "ray#stop": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Extra gRPC channel options, supplied as `(name, value)` pairs."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Enables use of an insecure, plaintext gRPC channel."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates applied during TLS verification."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "gRPC target endpoint specified explicitly."
+        }
+      },
+      "spark.jobs#cancel": {
+        "job_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b642fa575ee031cab9661000e7b44a3d049e7349739789e6975457d62e46933",
+          "text": "Identifier of the Spark batch job to cancel."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed through to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project ID."
+        }
+      },
+      "spark.jobs#cancel_spark_job": {
+        "job_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b642fa575ee031cab9661000e7b44a3d049e7349739789e6975457d62e46933",
+          "text": "Job ID to cancel."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The Zilliz Cloud project identifier."
+        }
+      },
+      "spark.jobs#create_exact_search_job": {
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional text describing the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Idempotency key associated with the request."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the job's input data resource."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the job's output data resource."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The Zilliz Cloud project identifier."
+        },
+        "query": {
+          "provenance": "agent_proposed",
+          "sourceHash": "35dc5066ead040bd96035f366e4431a63452c9712a7c24dc8d0bd6a802db98ad",
+          "text": "Volume query dataset and its exact-search parameters."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Resource size configured for the job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Timeout for the job, expressed in seconds."
+        }
+      },
+      "spark.jobs#create_spark_anomaly_detection_job": {
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional text describing the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Key used to make the request idempotent."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the input data resource for the job."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the data resource that stores the job output."
+        },
+        "output_with_features": {
+          "provenance": "agent_proposed",
+          "sourceHash": "da8bbd03a26a2b250cd7eab0ea2605e50e404d98267d60149e7f57a3fbf9c535",
+          "text": "Controls whether feature vectors are included in the job output."
+        },
+        "primary_key_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d8032f1e1dc6bee2d5f5823494eb9a582af4677ce900d0c3de9998e27a441414",
+          "text": "Name of the field used as the primary key."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project in which to create the job."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, for example `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Resource size allocated to the job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Maximum duration of the job, in seconds."
+        },
+        "top_k": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a22cdba7d79fe83c1bc4c1b1fbad50df8c75e599da6f98572aeea379589e4a33",
+          "text": "Number of top-ranked anomalies to return."
+        },
+        "vector_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "479112ec518840340d0a11acf7475ac0986c72d17661e6e59653c99b7e7bc516",
+          "text": "Name of the vector field for the anomaly detection job."
+        }
+      },
+      "spark.jobs#create_spark_backfill_job": {
+        "body": {
+          "provenance": "agent_proposed",
+          "sourceHash": "4bdb42761145bfa44d833ee5cc427e60f1eb399c897424fb5575240352d7f489",
+          "text": "Raw request payload for the Spark backfill job."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Idempotency key supplied with the Spark backfill job creation request."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier used when creating the Spark backfill job."
+        }
+      },
+      "spark.jobs#create_spark_backfill_precheck_job": {
+        "body": {
+          "provenance": "agent_proposed",
+          "sourceHash": "4bdb42761145bfa44d833ee5cc427e60f1eb399c897424fb5575240352d7f489",
+          "text": "Raw request payload for the Spark backfill precheck job."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Idempotency key supplied with the Spark backfill precheck request."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier used when creating the Spark backfill precheck job."
+        }
+      },
+      "spark.jobs#create_spark_jar_job": {
+        "arguments": {
+          "provenance": "agent_proposed",
+          "sourceHash": "8e02e0f9e22bbc036948fd1f13dab3cedf60003338fc90563f083878d832d40e",
+          "text": "Command-line arguments supplied to the job or script."
+        },
+        "artifact": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d4c0cbf125a5a24aab9c51b2b38232a734e6b285dd470ca173968dcbf89bd4cf",
+          "text": "Spark job artifact, provided either as a `volume://` URI or as a mapping that gives the artifact location."
+        },
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional descriptive text for the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Key used to make the request idempotent."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the job's input data resource."
+        },
+        "main_class": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c698251f47d57bbd8b889d83f7f1572902632992b8a8343bb11a045b356adbbc",
+          "text": "Main class specified for the Spark JAR."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the job's output data resource."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier for the Zilliz Cloud project."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, for example `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Resource size assigned to the job."
+        },
+        "spark_conf": {
+          "provenance": "agent_proposed",
+          "sourceHash": "796848b34eb394993d047511e8916811c090206bea728aa0d824023f86277c72",
+          "text": "Spark configuration overrides allowed for the job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Timeout for the job, in seconds."
+        }
+      },
+      "spark.jobs#create_spark_kmeans_job": {
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional description for the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Key that makes the request idempotent."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the input data resource used by the job."
+        },
+        "metric": {
+          "provenance": "agent_proposed",
+          "sourceHash": "f6936c9bc7aee6eda0fc3156897a2262bf09fb0c7b77dd2c665e8656db6979fd",
+          "text": "Distance metric used for the job, either `L2` or `COSINE`."
+        },
+        "num_clusters": {
+          "provenance": "agent_proposed",
+          "sourceHash": "36878ae2a8f0454f3987e727ddb5a92b52a74ebe62d022b06ec7d3ae1dc3f6e9",
+          "text": "Number of clusters for the KMeans job."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the output data resource for the job."
+        },
+        "primary_key_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d8032f1e1dc6bee2d5f5823494eb9a582af4677ce900d0c3de9998e27a441414",
+          "text": "Name of the primary key field."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier for the Zilliz Cloud project."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Resource size setting for the job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Timeout for the job, in seconds."
+        },
+        "vector_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "479112ec518840340d0a11acf7475ac0986c72d17661e6e59653c99b7e7bc516",
+          "text": "Name of the vector field for the job."
+        }
+      },
+      "spark.jobs#create_spark_pk_deduplicate_job": {
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional description associated with the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Key used to make the request idempotent."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the input data resource for the job."
+        },
+        "keep_by": {
+          "provenance": "agent_proposed",
+          "sourceHash": "811aac0b63353b2fc95d4c0b13aad0afb2881027ea5c5abc2fd68d2793cac906",
+          "text": "Specifies which duplicate record to retain, using `<column>:min` or `<column>:max`."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the output data resource for the job."
+        },
+        "primary_key_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d8032f1e1dc6bee2d5f5823494eb9a582af4677ce900d0c3de9998e27a441414",
+          "text": "Name of the primary key field."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier for the Zilliz Cloud project."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, for example `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Size of the resources for the job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Timeout applied to the job, in seconds."
+        }
+      },
+      "spark.jobs#create_spark_py_spark_job": {
+        "arguments": {
+          "provenance": "agent_proposed",
+          "sourceHash": "8e02e0f9e22bbc036948fd1f13dab3cedf60003338fc90563f083878d832d40e",
+          "text": "Command-line arguments supplied to the job or script."
+        },
+        "artifact": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d4c0cbf125a5a24aab9c51b2b38232a734e6b285dd470ca173968dcbf89bd4cf",
+          "text": "Spark job artifact specified as either a `volume://` URI or a mapping that provides the artifact location."
+        },
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional description text for the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Idempotency key associated with the request."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Mapping that references the input data resource for the job."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Mapping that references the output data resource for the job."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project for which the PySpark job is created."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Identifier of the cloud region to use, for example `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Resource size to allocate for the job."
+        },
+        "spark_conf": {
+          "provenance": "agent_proposed",
+          "sourceHash": "796848b34eb394993d047511e8916811c090206bea728aa0d824023f86277c72",
+          "text": "Mapping of allowed Spark configuration overrides."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Timeout for the job, expressed in seconds."
+        }
+      },
+      "spark.jobs#create_spark_vector_deduplicate_job": {
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "An optional description to associate with the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Key used to make the request idempotent."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the job's input data resource."
+        },
+        "keep_by": {
+          "provenance": "agent_proposed",
+          "sourceHash": "811aac0b63353b2fc95d4c0b13aad0afb2881027ea5c5abc2fd68d2793cac906",
+          "text": "Determines which duplicate record is retained, expressed as `<column>:min` or `<column>:max`."
+        },
+        "metric": {
+          "provenance": "agent_proposed",
+          "sourceHash": "f6936c9bc7aee6eda0fc3156897a2262bf09fb0c7b77dd2c665e8656db6979fd",
+          "text": "The distance metric to apply, specified as `L2` or `COSINE`."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the job's output data resource."
+        },
+        "output_mode": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0f41e4a057b42e00bf2464e853fc469463dafac3366c2d6fea6912013dbc353b",
+          "text": "Output mode for vector deduplication, either `map` or `deduped_rows`."
+        },
+        "primary_key_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d8032f1e1dc6bee2d5f5823494eb9a582af4677ce900d0c3de9998e27a441414",
+          "text": "Name of the primary key field used by the deduplication job."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project in which to create the job."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "Resource size allocated to the job."
+        },
+        "similarity_threshold": {
+          "provenance": "agent_proposed",
+          "sourceHash": "77c96355417de067a56d99719a94c2a195b03e8daeb43e5b6c417793fccfa3a9",
+          "text": "Similarity threshold applied during vector deduplication."
+        },
+        "target_dedup_rate": {
+          "provenance": "agent_proposed",
+          "sourceHash": "17a4b932ccb5c7941dcf01a56d49231f0230df1ce18fa69f5286b4d9b763790a",
+          "text": "Target deduplication rate for the vector deduplication job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "Timeout value for the job, in seconds."
+        },
+        "vector_field": {
+          "provenance": "agent_proposed",
+          "sourceHash": "479112ec518840340d0a11acf7475ac0986c72d17661e6e59653c99b7e7bc516",
+          "text": "Name of the vector field to deduplicate."
+        }
+      },
+      "spark.jobs#describe_spark_job": {
+        "job_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b642fa575ee031cab9661000e7b44a3d049e7349739789e6975457d62e46933",
+          "text": "ID of the Spark job to describe."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        }
+      },
+      "spark.jobs#get": {
+        "job_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b642fa575ee031cab9661000e7b44a3d049e7349739789e6975457d62e46933",
+          "text": "ID of the Spark batch job to retrieve."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed through to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        }
+      },
+      "spark.jobs#get_spark_job_logs": {
+        "end": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b0a2597d51c47fcdb7c42700f63d01c0bc669e32c3f6dae41cb677249b7c53d8",
+          "text": "Ending timestamp for the log request, in UTC epoch milliseconds."
+        },
+        "job_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b642fa575ee031cab9661000e7b44a3d049e7349739789e6975457d62e46933",
+          "text": "Identifier of the Spark job whose logs are requested."
+        },
+        "keyword": {
+          "provenance": "agent_proposed",
+          "sourceHash": "accdc25e3e7da63622a6adfa233ab8ccb93c21865aee6611c84557b9bf967d9f",
+          "text": "Optional substring filter for matching log lines."
+        },
+        "limit": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0f23ee86aba95efe754a4454882ee9f4c61f113e3ad79099c4e8abe64fd12058",
+          "text": "Maximum number of items to include in the result."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project for this request."
+        },
+        "start": {
+          "provenance": "agent_proposed",
+          "sourceHash": "262022461fa77369a332dc392aeb416c2b26e29e7c31cdfa797b3b36ae3532da",
+          "text": "Starting timestamp for the log request, in UTC epoch milliseconds."
+        }
+      },
+      "spark.jobs#iter": {
+        "created_after": {
+          "provenance": "agent_proposed",
+          "sourceHash": "72301983e0d39240172804d48ed9f5ea5c05ba1434785b4136fb35daa916a846",
+          "text": "Optional ISO 8601 UTC timestamp that sets the lower bound for job creation time."
+        },
+        "created_before": {
+          "provenance": "agent_proposed",
+          "sourceHash": "59c0112567a15931c096169e7d984ba1c7cdf2c2142e90e25fcef115fe796e1f",
+          "text": "Optional ISO 8601 UTC timestamp that sets the upper bound for job creation time."
+        },
+        "page_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "60df8f9b83462ed657db491f26ae6cc63e88a2bfac7e0ee770f6b5244a013ca2",
+          "text": "Number of Spark jobs to include per page."
+        },
+        "page_token": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b1e304c4fae81900422820cd966452908a67f9a007059415014db5187a085c1e",
+          "text": "Opaque cursor from a previous page that resumes iteration from where that page ended."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, for example `aws-us-west-2`."
+        },
+        "status": {
+          "provenance": "agent_proposed",
+          "sourceHash": "5d909dfe1f4118f0e9a6f7a2eeb95aff05ece8a03a67d83ecaeb3ebc6cbdb0bd",
+          "text": "Limit results to Spark jobs matching the given status."
+        }
+      },
+      "spark.jobs#list": {
+        "created_after": {
+          "provenance": "agent_proposed",
+          "sourceHash": "72301983e0d39240172804d48ed9f5ea5c05ba1434785b4136fb35daa916a846",
+          "text": "Optional lower bound on job creation time, expressed in ISO 8601 UTC."
+        },
+        "created_before": {
+          "provenance": "agent_proposed",
+          "sourceHash": "59c0112567a15931c096169e7d984ba1c7cdf2c2142e90e25fcef115fe796e1f",
+          "text": "Optional upper bound on job creation time, expressed in ISO 8601 UTC."
+        },
+        "page_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "60df8f9b83462ed657db491f26ae6cc63e88a2bfac7e0ee770f6b5244a013ca2",
+          "text": "Controls how many items each page of results contains."
+        },
+        "page_token": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b1e304c4fae81900422820cd966452908a67f9a007059415014db5187a085c1e",
+          "text": "Opaque continuation cursor returned by the preceding page."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Identifier of the cloud region, for example `aws-us-west-2`."
+        },
+        "status": {
+          "provenance": "agent_proposed",
+          "sourceHash": "5d909dfe1f4118f0e9a6f7a2eeb95aff05ece8a03a67d83ecaeb3ebc6cbdb0bd",
+          "text": "Return only Spark jobs whose status matches this value."
+        }
+      },
+      "spark.jobs#logs": {
+        "job_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b642fa575ee031cab9661000e7b44a3d049e7349739789e6975457d62e46933",
+          "text": "Identifier of the Spark batch job whose logs are read."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier that scopes the operation."
+        }
+      },
+      "spark.jobs#submit_anomaly_detection": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier that scopes the operation."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        }
+      },
+      "spark.jobs#submit_backfill": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The identifier of the Zilliz Cloud project."
+        }
+      },
+      "spark.jobs#submit_backfill_precheck": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments forwarded to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The Zilliz Cloud project identifier."
+        }
+      },
+      "spark.jobs#submit_dedup_pk": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments that are forwarded to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier for the Zilliz Cloud project."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "The cloud region identifier (for example, `aws-us-west-2`)."
+        }
+      },
+      "spark.jobs#submit_dedup_vector": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Additional keyword arguments passed through to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        }
+      },
+      "spark.jobs#submit_exact_search": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed through to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project to target."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Identifier of the cloud region, for example `aws-us-west-2`."
+        }
+      },
+      "spark.jobs#submit_jar": {
+        "artifact": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d4c0cbf125a5a24aab9c51b2b38232a734e6b285dd470ca173968dcbf89bd4cf",
+          "text": "Spark job artifact, given as a `volume://` URI or a mapping that specifies the artifact location."
+        },
+        "main_class": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c698251f47d57bbd8b889d83f7f1572902632992b8a8343bb11a045b356adbbc",
+          "text": "Main class within the Spark JAR."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "The cloud region identifier, such as `aws-us-west-2`."
+        }
+      },
+      "spark.jobs#submit_kmeans": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed through to the underlying client or operation."
+        },
+        "metric": {
+          "provenance": "agent_proposed",
+          "sourceHash": "f6936c9bc7aee6eda0fc3156897a2262bf09fb0c7b77dd2c665e8656db6979fd",
+          "text": "Distance metric to use; allowed values are `L2` and `COSINE`."
+        },
+        "num_clusters": {
+          "provenance": "agent_proposed",
+          "sourceHash": "36878ae2a8f0454f3987e727ddb5a92b52a74ebe62d022b06ec7d3ae1dc3f6e9",
+          "text": "Number of clusters to form."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "The cloud region identifier, such as `aws-us-west-2`."
+        }
+      },
+      "spark.jobs#submit_pyspark": {
+        "artifact": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d4c0cbf125a5a24aab9c51b2b38232a734e6b285dd470ca173968dcbf89bd4cf",
+          "text": "Artifact for the Spark job, provided as a `volume://` URI or a mapping that specifies the artifact location."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments that pass through to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        }
+      },
+      "spark#channel_builder": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Extra gRPC channel options expressed as `(name, value)` pairs."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Open the gRPC channel in insecure plaintext mode."
+        },
+        "params": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d0bbd440890fa848fee6ca7cd99333d1d2094e715c0d593b8dcaae4fc903ec4d",
+          "text": "Additional parameters applied to the Spark Connect channel."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used for TLS verification."
+        },
+        "session_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "02d47069e49b84d763e63fe918f8df47645ef879d5cb236e4517d33ebc156da6",
+          "text": "Identifier for the Spark Connect session."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicitly specified gRPC target endpoint for the channel."
+        },
+        "user_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "86cdbd680f2aaa0f50c3d25446fc5072c3dcca4b2ac25f5111d33e647aaeb863",
+          "text": "User ID of the organization member."
+        }
+      },
+      "spark#close": {
+        "interrupt": {
+          "provenance": "agent_proposed",
+          "sourceHash": "915058145f43d825023d7e88d4bcc6888b6b1fa0fe9ee5a698e3140278cf84c7",
+          "text": "Whether to interrupt active Spark statements when stopping or closing the session."
+        }
+      },
+      "spark#cluster": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Additional gRPC channel options provided as `(name, value)` pairs."
+        },
+        "collect_row_limit": {
+          "provenance": "agent_proposed",
+          "sourceHash": "4874c50fd07c51234ec5769f2d890e55a543d99ca179d42f2b587dcf0ce37706",
+          "text": "Caps the number of rows a Spark DataFrame action can collect."
+        },
+        "driver_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "be97c25d9d07e7c63dfad3e24b23fbc7726b4fe9f71e989694fa53a7eb342a8b",
+          "text": "Compute units assigned to the Spark driver."
+        },
+        "enable_cell_tags": {
+          "provenance": "agent_proposed",
+          "sourceHash": "586a442953f844ea63b9e0f8923c41d917db2777eefb6a12fda397debe21874d",
+          "text": "Controls whether Spark requests carry cell-correlation tags."
+        },
+        "enable_progress": {
+          "provenance": "agent_proposed",
+          "sourceHash": "680662e49b35a8c1bc8b42dd44c8d07300af68d5a113ed33ac5d78ade7c52cf7",
+          "text": "Controls whether Spark progress output is displayed."
+        },
+        "enable_row_cap": {
+          "provenance": "agent_proposed",
+          "sourceHash": "8da16989b2c2c8ab938f32608b39a4030f350281e59a628cf7fceb79d0e26ca3",
+          "text": "Whether the client-side cap on collected rows is enforced."
+        },
+        "executor_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a0205572e6fe5676f439c8137d509d87c42aa6ef830d1540dd42957a275cf8d8",
+          "text": "The count of Spark executors used for the cluster."
+        },
+        "executor_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3612b72330f18cafbbf459ecc3bd079aaabd02bae94e4f3b9c5ccc1e837eb181",
+          "text": "The compute units allocated to each Spark executor."
+        },
+        "force_rebuild": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ee2412126d8d82a65998518492090dbe1d4d282b445bf880f9fc6db91da530d2",
+          "text": "Forces the compute cluster to be rebuilt."
+        },
+        "frame_output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "5c372b8a7b4e80014a10e44d5c9dc2532d5329cb30628b58737353c34316d92a",
+          "text": "Optional callable that converts a Spark DataFrame result into a dictionary."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to connect over an insecure, plaintext gRPC channel."
+        },
+        "interrupt": {
+          "provenance": "agent_proposed",
+          "sourceHash": "915058145f43d825023d7e88d4bcc6888b6b1fa0fe9ee5a698e3140278cf84c7",
+          "text": "Whether to interrupt running Spark statements when the session is stopped or closed."
+        },
+        "max_retries": {
+          "provenance": "agent_proposed",
+          "sourceHash": "86153a97b6a7f045f51ba6dec1e18eb8323d3d443f9e023bf5e81f3eec55f523",
+          "text": "Maximum number of retry attempts."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Optional callback that receives each `PrepareStatus` update."
+        },
+        "params": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d0bbd440890fa848fee6ca7cd99333d1d2094e715c0d593b8dcaae4fc903ec4d",
+          "text": "Additional parameters for the Spark Connect channel."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used to verify TLS."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to each gRPC call."
+        },
+        "session_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "02d47069e49b84d763e63fe918f8df47645ef879d5cb236e4517d33ebc156da6",
+          "text": "Identifier of the Spark Connect session to use."
+        },
+        "session_tags": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b0cb7aa0f40626b2255363bff6d3bcd8fe51674d5c471ddb46e57090bca94872",
+          "text": "Extra tags to attach to the Spark session."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicit gRPC target endpoint for the connection."
+        },
+        "user_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "86cdbd680f2aaa0f50c3d25446fc5072c3dcca4b2ac25f5111d33e647aaeb863",
+          "text": "User ID of the organization member."
+        }
+      },
+      "spark#connect": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Additional gRPC channel options, supplied as `(name, value)` pairs."
+        },
+        "collect_row_limit": {
+          "provenance": "agent_proposed",
+          "sourceHash": "4874c50fd07c51234ec5769f2d890e55a543d99ca179d42f2b587dcf0ce37706",
+          "text": "Upper bound on the number of rows a Spark DataFrame action can collect."
+        },
+        "driver_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "be97c25d9d07e7c63dfad3e24b23fbc7726b4fe9f71e989694fa53a7eb342a8b",
+          "text": "Compute units allocated to the Spark driver."
+        },
+        "enable_cell_tags": {
+          "provenance": "agent_proposed",
+          "sourceHash": "586a442953f844ea63b9e0f8923c41d917db2777eefb6a12fda397debe21874d",
+          "text": "Controls whether cell-correlation tags are attached to Spark requests."
+        },
+        "enable_progress": {
+          "provenance": "agent_proposed",
+          "sourceHash": "680662e49b35a8c1bc8b42dd44c8d07300af68d5a113ed33ac5d78ade7c52cf7",
+          "text": "Controls whether Spark progress output is displayed."
+        },
+        "enable_row_cap": {
+          "provenance": "agent_proposed",
+          "sourceHash": "8da16989b2c2c8ab938f32608b39a4030f350281e59a628cf7fceb79d0e26ca3",
+          "text": "When enabled, enforce the client-side limit on rows collected from a Spark DataFrame."
+        },
+        "executor_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a0205572e6fe5676f439c8137d509d87c42aa6ef830d1540dd42957a275cf8d8",
+          "text": "Number of Spark executors used when selecting a fixed cluster size."
+        },
+        "executor_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3612b72330f18cafbbf459ecc3bd079aaabd02bae94e4f3b9c5ccc1e837eb181",
+          "text": "Executor compute units (1, 2, 4, or 8) used with `executor_count` to select a fixed cluster size."
+        },
+        "force_rebuild": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ee2412126d8d82a65998518492090dbe1d4d282b445bf880f9fc6db91da530d2",
+          "text": "When true, force a rebuild of the compute cluster."
+        },
+        "frame_output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "5c372b8a7b4e80014a10e44d5c9dc2532d5329cb30628b58737353c34316d92a",
+          "text": "Optional callback that converts a Spark DataFrame result into a dict."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to use an insecure, plaintext gRPC channel."
+        },
+        "max_retries": {
+          "provenance": "agent_proposed",
+          "sourceHash": "86153a97b6a7f045f51ba6dec1e18eb8323d3d443f9e023bf5e81f3eec55f523",
+          "text": "Upper bound on the number of retry attempts."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Cap on retries for transient `UNAVAILABLE` errors while awaiting the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Callback that receives each `PrepareStatus` update, if provided."
+        },
+        "params": {
+          "provenance": "agent_proposed",
+          "sourceHash": "d0bbd440890fa848fee6ca7cd99333d1d2094e715c0d593b8dcaae4fc903ec4d",
+          "text": "Extra parameters applied to the Spark Connect channel."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used to verify TLS."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Time limit, in seconds, for gRPC calls."
+        },
+        "session_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "02d47069e49b84d763e63fe918f8df47645ef879d5cb236e4517d33ebc156da6",
+          "text": "Session identifier for the Spark Connect session."
+        },
+        "session_tags": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b0cb7aa0f40626b2255363bff6d3bcd8fe51674d5c471ddb46e57090bca94872",
+          "text": "Extra tags to attach to the Spark session."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicitly specified gRPC target endpoint."
+        },
+        "user_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "86cdbd680f2aaa0f50c3d25446fc5072c3dcca4b2ac25f5111d33e647aaeb863",
+          "text": "User ID of the organization member."
+        }
+      },
+      "spark#prepare": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Extra gRPC channel options supplied as `(name, value)` pairs."
+        },
+        "client_engine_version": {
+          "provenance": "agent_proposed",
+          "sourceHash": "53bc4ec339d38153412095b5ea09a7722b068dc2e5314a0351de557f87845510",
+          "text": "Client engine version supplied for compatibility pre-flight checks."
+        },
+        "driver_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "be97c25d9d07e7c63dfad3e24b23fbc7726b4fe9f71e989694fa53a7eb342a8b",
+          "text": "Compute units assigned to the driver."
+        },
+        "executor_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a0205572e6fe5676f439c8137d509d87c42aa6ef830d1540dd42957a275cf8d8",
+          "text": "How many Spark executors to use."
+        },
+        "executor_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3612b72330f18cafbbf459ecc3bd079aaabd02bae94e4f3b9c5ccc1e837eb181",
+          "text": "Compute units allocated to the Spark executor."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Use a plaintext (insecure) gRPC channel when enabled."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Optional callback that receives each `PrepareStatus` update."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used to verify TLS."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicit endpoint target for gRPC connections."
+        }
+      },
+      "spark#stop": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Optional additional gRPC channel options, each supplied as a `(name, value)` pair."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to use an insecure, plaintext gRPC channel."
+        },
+        "interrupt": {
+          "provenance": "agent_proposed",
+          "sourceHash": "915058145f43d825023d7e88d4bcc6888b6b1fa0fe9ee5a698e3140278cf84c7",
+          "text": "Whether to interrupt running Spark statements when stopping or closing the session."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used to verify TLS connections."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout for gRPC calls, expressed in seconds."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicit gRPC target endpoint to use for the call."
+        }
+      }
+    }
+  }
+}
