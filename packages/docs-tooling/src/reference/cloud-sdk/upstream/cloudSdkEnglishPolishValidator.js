@@ -247,6 +247,9 @@ function validateEnglishPolishText({text, candidate}) {
   for (const literal of trimmed.match(/\d+(?:\.\d+)?/gu) ?? []) {
     if (!grounding.includes(literal)) return {ok: false, reason: `invented-number: ${literal}`}
   }
+  // A period after the exact SDK path may be sentence punctuation. Keep
+  // internal dots and check the verb when prose includes one.
+  const http = candidate.facts?.method?.http
   const endpointGroundingExempt = index => inSpans(index, destinationSpans)
   for (const token of extractCodeSpans(trimmed)) {
     if (!token) return {ok: false, reason: 'empty-code-span'}
@@ -264,11 +267,13 @@ function validateEnglishPolishText({text, candidate}) {
     if (!grounding.includes(token)) return {ok: false, reason: `unknown-http-method: ${token}`}
   }
   for (const match of trimmed.matchAll(/\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+\/[A-Za-z0-9_{}/.:-]+/gu)) {
+    if (http?.path && match[0] === `${http.method} ${http.path}.`) continue
     if (!grounding.includes(match[0]) && !endpointGroundingExempt(match.index)) return {ok: false, reason: `invented-endpoint: ${match[0]}`}
   }
   for (const match of trimmed.matchAll(/(?:^|[\s`(])(\/[A-Za-z0-9][A-Za-z0-9_{}/.:-]*)/gu)) {
     const endpoint = match[1]
     if (endpoint.startsWith('//')) continue
+    if (http?.path && endpoint === `${http.path}.`) continue
     if (!grounding.includes(endpoint) && !endpointGroundingExempt(match.index + 1)) return {ok: false, reason: `invented-endpoint: ${endpoint}`}
   }
   for (const token of trimmed.match(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/gu) ?? []) {
@@ -299,6 +304,7 @@ function validateEvidence(evidence, candidate) {
     }
     if (source === 'identity') {
       if (ref !== undefined) {
+        if (ref === 'page.clientClass' && candidate.facts?.page?.clientClass) continue
         const allowed = [candidate.id, candidate.identity, candidate.slug, candidate.mount, candidate.method, candidate.param].filter(Boolean)
         if (!allowed.includes(ref) && !groundingText(candidate).includes(ref)) return `evidence-identity-unknown: ${ref}`
       }

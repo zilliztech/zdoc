@@ -127,6 +127,10 @@ test('candidates cover summaries, hub/method docstrings and visible params; neve
   assert.equal(param.param, 'folder_id')
   assert.equal(param.method, 'clone')
 
+  const targetIds = ['summary:/cloud-sdk/services/notebooks', 'docstring:notebooks#clone', 'param:notebooks#clone.folder_id']
+  const selected = buildEnglishPolishCandidates({metaDir: META_DIR, paths: targetIds.join(',')})
+  assert.deepEqual(selected.candidates.map(item => item.id).sort(), targetIds.sort())
+  assert.throws(() => buildEnglishPolishCandidates({metaDir: META_DIR, paths: ['param:../secret']}), /PATHS_INVALID/)
   const pinned = buildEnglishPolishCandidates({metaDir: META_DIR, paths: ['notebooks#clone']})
   assert.ok(pinned.candidates.length > 0)
   assert.ok(pinned.candidates.every(candidate => candidate.identity === 'notebooks#clone'))
@@ -311,6 +315,15 @@ test('validator rejects invented facts, unknown identifiers/params, bad MDX, pla
   reject(quoted, 'Use `folder_id=""` or `folder_id="invented"`.', /unknown-identifier/, 'extra ungrounded code')
   reject(summary, 'Manages region notebooks with 3 replicas.', /invented-number: 3/, 'invented number')
   reject(summary, 'Manages notebooks through GET requests.', /unknown-http-method: GET/, 'invented HTTP method')
+  const {method, path: endpoint} = httpSummary.facts.method.http
+  for (const prefix of ['', method + ' ']) {
+    assert.equal(validateEnglishPolishText({text: `List groups via ${prefix}${endpoint}.`, candidate: httpSummary}).ok, true)
+    reject(httpSummary, `List groups via ${prefix}${endpoint}.extra.`, /invented-endpoint/, 'invented suffix')
+  }
+  const classRef = {...validDecisionFor(summary, 'Manages notebook resources in the region control plane.'), evidence: [{source: 'identity', ref: 'page.clientClass'}]}
+  assert.equal(validateEnglishPolishDecision(classRef, summary).ok, true)
+  const withoutClass = {...summary, facts: {...summary.facts, page: {...summary.facts.page, clientClass: null}}}
+  assert.match(validateEnglishPolishDecision(classRef, withoutClass).reason, /evidence-identity-unknown/)
   reject(httpSummary, 'List SCIM groups through GET /v2/invented.', /invented-endpoint: GET \/v2\/invented/, 'invented endpoint on an HTTP method')
   reject(param, 'Uses `unknown_param` to select the destination folder.', /unknown-identifier: unknown_param/, 'invented identifier')
   reject(param, 'Uses unknown_param to select the destination folder.', /unknown-identifier: unknown_param/, 'invented snake_case identifier')
