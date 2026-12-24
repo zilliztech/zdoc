@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "7eff8975cfe0066cdcd6acf2e2115c765c73f7ea1a41588450e0b42da58037d4",
+  "effective_sha256": "e74503411c56e14260c1f2ff38b35601bccd233097117e2aeea8e372be4fa762",
   "pages": [
     {
       "page": "access-control-overview",
@@ -255,7 +255,7 @@
       "page": "cluster-privileges",
       "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json",
-      "output_sha256": "51c9e4a83425ce670617291562b325c10d0ebe1f36cecee1be66da5833a9acf1"
+      "output_sha256": "7814199554f44b14d32bc3afcb9154b512526aab274901a40e3c0263e38cac85"
     },
     {
       "page": "cluster-roles",

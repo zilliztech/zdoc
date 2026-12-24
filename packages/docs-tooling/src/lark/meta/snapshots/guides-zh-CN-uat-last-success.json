@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-23T01:57:03.303Z",
+  "generated_at": "2026-12-24T01:57:25.912Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -1340,7 +1340,7 @@
         "group": "guides",
         "page": "cluster-privileges",
         "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
-        "inputs_sha256": "17fc373119e15c202ad4d09c9d24eb9dbccc68094333ccb4208542c483077853",
+        "inputs_sha256": "9ea94d65f5ae8928922299b3c685db788a564e4530c410dea4aa33e55d8f9350",
         "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json"
       }
     },
@@ -24927,7 +24927,7 @@
         "group": "guides",
         "page": "cluster-privileges",
         "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
-        "inputs_sha256": "17fc373119e15c202ad4d09c9d24eb9dbccc68094333ccb4208542c483077853",
+        "inputs_sha256": "9ea94d65f5ae8928922299b3c685db788a564e4530c410dea4aa33e55d8f9350",
         "record": "generated/zh-CN/manifests/localized-pages/guides/cluster-privileges.json"
       }
     },

@@ -1714,7 +1714,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
-      "sha256": "db007538c649a2ec16f0be96f9e23375b65150946880f553fbb9d6fb7dd28c01",
+      "sha256": "c44a2c9dbfdfd4afea8588da388b46c37aadf35e5beb518089e254c2c48dbf4b",
       "docToken": "zh-cluster-privileges",
       "revisionId": null
     },
@@ -3688,7 +3688,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
-      "sha256": "51c9e4a83425ce670617291562b325c10d0ebe1f36cecee1be66da5833a9acf1",
+      "sha256": "7814199554f44b14d32bc3afcb9154b512526aab274901a40e3c0263e38cac85",
       "docToken": "zh-cluster-privileges",
       "revisionId": null
     },
