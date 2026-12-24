@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "6304573cc79419cfa4b8aee6e1fe654a9bfcad7c",
+  "sourceCommit": "7b15d523f6f9961df29562c3ad3d2bc31cf3d1c7",
   "records": [
     {
       "manual": "cli",
@@ -795,7 +795,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/add_acl_group_role.md",
-      "sourceHash": "c33283a1d05dbdfdd4c1baffbf3848145bdb193f58e92b6bffd7608192287b1b"
+      "sourceHash": "40048497ef96cc454ce36f7dedff8bccf29f770547beef1e105cec85a86fb747"
     },
     {
       "manual": "cloud-sdk",
@@ -805,7 +805,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/add_member_acl_role.md",
-      "sourceHash": "19524f6eda38ce9268da589458b79b0464189a1bd65250dde09ba4963b624d25"
+      "sourceHash": "dbdb72c517a471ae68a2321f5b6253fdc9cebcc19bce7084d86b264838c0d19a"
     },
     {
       "manual": "cloud-sdk",
@@ -825,7 +825,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/delete_acl_role.md",
-      "sourceHash": "2e71115ba86f3ac2399b33423ca1be8c1ff4112d12af7397fd345915420b61ce"
+      "sourceHash": "8840370fd0a6088a3d5a044ed048cb20e7afbac466ba43da2b34827d0534f335"
     },
     {
       "manual": "cloud-sdk",
@@ -835,12 +835,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_acl_group_roles.md",
-      "sourceHash": "79bdf60780bb999609667062d048c04541b81609a6e166bf28c623547964b8bd"
+      "sourceHash": "88fd8d23366b1af758f933abd58acdc2295345dd2966d88672fbf77c20b2ed74"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_acl_role.md",
-      "sourceHash": "c92c62dc5fad0b93a8b7734b3fa71b18053d57da49844c7f0db4a89824028b2d"
+      "sourceHash": "8812f88f6487c1f3c15e40006c114007a201e9503f809d5776ed1b07dedc2307"
     },
     {
       "manual": "cloud-sdk",
@@ -1560,7 +1560,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/milvus/external_collections.md",
-      "sourceHash": "d7c6b358d3d46e83d219fd6a5aa2afd311c3a1f2607d14703eb718f35da7855b"
+      "sourceHash": "b5344602eb1082a44b86adbdaded098ad023d87c773c1fac775b94ad71f9d67b"
     },
     {
       "manual": "cloud-sdk",
@@ -1605,7 +1605,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/milvus/partitions.md",
-      "sourceHash": "4483011f65fe971d1dbbad27648b09ac9755391215f1204f1a7ba9e9b8383a39"
+      "sourceHash": "a8683c4097c70e1e59949739221c1345ea0f058807cd6769ee15fcd6b7c63b43"
     },
     {
       "manual": "cloud-sdk",
@@ -1690,7 +1690,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/milvus/roles/revoke_privilege.md",
-      "sourceHash": "257cd873eb5b25d54f54872519f3d8459b7ef6374ec5499ef8d21c5f1595b50f"
+      "sourceHash": "f212dfbe04919c25cd4c58f16b5ad536dc60323e069f79f2b977bf13a8964e80"
     },
     {
       "manual": "cloud-sdk",
@@ -1895,17 +1895,17 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway.md",
-      "sourceHash": "00df24049d794df4ee0ee92e972a86e39da1312fbb73f18e6cee78d533634d83"
+      "sourceHash": "b79802dc87076656dbdec5139c2936a431d10f226ba7c5da4ff4987f6d6a9b17"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/create_model_credential.md",
-      "sourceHash": "5c9c8811912e4f3ddce7cf2970587f5cd44ea5389ae4f5c2e699d6ed4637e0f3"
+      "sourceHash": "f4c80d40f0449498644e90b72bbd921f5dd9968386abe65251f3bba42b62875b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/create_model_endpoint.md",
-      "sourceHash": "359105ecd712c7d895a1722789e67ad236d63cb4c6378fd6e1706d52a2d91ca8"
+      "sourceHash": "ea9864a6d8be89c089a02dbba30382065dd6ca71ae05cd635977ca1a7e319e1f"
     },
     {
       "manual": "cloud-sdk",
@@ -1915,12 +1915,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/delete_model_endpoint.md",
-      "sourceHash": "1f6c5cfb9591ded8351f3ca4100e20e6c5f836b978a0fb9dd149dc9a4275d971"
+      "sourceHash": "b5214954b826b571ff907c70b99083b01eb1a2c1679bab9caa494d82f18c0568"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/discover_model_endpoints.md",
-      "sourceHash": "4f5e2941e909f8430239b93a2aa99f701ecc7624f48c856173113097edcb6e3a"
+      "sourceHash": "4db3f8aa1aa504e7204ef6d3b251441feefe05b2e2cb0cfd38e87b28757fd0f0"
     },
     {
       "manual": "cloud-sdk",
@@ -1935,7 +1935,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/get_model_usage.md",
-      "sourceHash": "ed94ed5ac7c905ba5d5760df86465d681a6c2f32d92eb2f57de685635ed70ffa"
+      "sourceHash": "c46d0d6486e303af7cb74c0fb39275c5a327dd62954e231b530b68972be04750"
     },
     {
       "manual": "cloud-sdk",
@@ -1945,12 +1945,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/list_model_endpoints.md",
-      "sourceHash": "cad300035d28216a7591f5f7d9a7f9fcd671d3b08826a7732add118b66719b3c"
+      "sourceHash": "91dda9bf50e88f62affec7d75ebd70990a1d168c955ef8d3f26842d108ed7c1c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/gateway/probe_model_endpoint.md",
-      "sourceHash": "e5c39ab09db868a5cd48b047c16382cff7a05d04c63be63faf3723a088a29cce"
+      "sourceHash": "56da7603465ccfa5259f5c988f58c7a81f834caf7f2707682b360954bf1b9e19"
     },
     {
       "manual": "cloud-sdk",
@@ -1980,22 +1980,22 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/delete.md",
-      "sourceHash": "23431754273b5a677876dc8b11373789af6feaa273920fa8b66a73036083dbf2"
+      "sourceHash": "bdbba8030a1408362f0c39f7db7018b06625267e6bfc3664b81f142e542b3cb7"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/delete_model_integration.md",
-      "sourceHash": "d0a356211cad507513fcc04878ff235cda1dc2da20be5cf95ea38a2f122fbc72"
+      "sourceHash": "9d746450f4f80bd724886b0dd9ffaef2016261949f16c563edf28244f9d9603e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/describe_model_integration.md",
-      "sourceHash": "b2e22b4d607a41a7bc7096e2173b24e5283f34770242d0f66dd5d151b5a11e9e"
+      "sourceHash": "92baf714b97c1f379d4d5afa15b79054602af7749a194f0c901fc596d5d331fd"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/get.md",
-      "sourceHash": "3c667323684a8d074b5d997be6bfd6b624c1426898e56b4b8e6bee92c4120285"
+      "sourceHash": "0a1f57fe7bd6b948b948229281d8e591a07118f02e0e4e5c53e14a111022a95d"
     },
     {
       "manual": "cloud-sdk",
@@ -2020,12 +2020,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/update.md",
-      "sourceHash": "87a320dbc635584a1b4870d840c6826d1a7a2edc74a53da3f2b800d72f6a897a"
+      "sourceHash": "2e70088e98e8c410e5280f84aa77b9df3770e61aa45df5da75adc85ee7d463b5"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/update_model_integration.md",
-      "sourceHash": "e0092138a2ccb2a33988ec7199c346096de7c3023ac9ff362adf63e4bc38315d"
+      "sourceHash": "a693bbc7dcee55f1440deeeb564f97f0b03a55ff4949b6cc375b0bb08d789103"
     },
     {
       "manual": "cloud-sdk",
@@ -2035,7 +2035,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/integrations/validate_model_integration.md",
-      "sourceHash": "c7a7996a623df656d64336248259808bdf4aa9f23fdd6359d7dad606b34834d0"
+      "sourceHash": "3d38dddf4a6770b00f9168c87e560b2216fba1be06b3b0812d5ccb8481b7dfe1"
     },
     {
       "manual": "cloud-sdk",
@@ -2045,7 +2045,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/models/probe.md",
-      "sourceHash": "3385536cb31b9c2a30c306f329378f4404c1fe977743da62e2e6d71c7942504a"
+      "sourceHash": "e30ee4f24851e5b01f98f50cd114761e6038b2667017a5a55079a6e7f101e8a9"
     },
     {
       "manual": "cloud-sdk",
@@ -2460,12 +2460,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/replace_notebook_secret_bindings.md",
-      "sourceHash": "9daa12060c09c4de201e7f2222d583e66af10bcfd998e1ee2382c71293dc6776"
+      "sourceHash": "f0f862f607e9dfbebd53868714c5a74962f421866d7d6c87d16574cd4fa95d3c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/restore_notebook_version.md",
-      "sourceHash": "92bd096d32a069b9650a08e7803e5bde3d7284207a88b6984db5b4588e564e90"
+      "sourceHash": "bb50cb64b18c39ec19cbfb17c9a43e3fcc509b8719cfe743837d02ca487ad7e8"
     },
     {
       "manual": "cloud-sdk",
@@ -2485,7 +2485,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/save_notebook_version.md",
-      "sourceHash": "cfc29c17aac78b73b7d6692851a238d8684ce64d3c1c1ad1df3581bdd062129a"
+      "sourceHash": "d12f1f78b84a854c707f592fec0f10f4d05efad9af3c0bcf4bbfb95f9c04ce9f"
     },
     {
       "manual": "cloud-sdk",
@@ -2505,7 +2505,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/stream_notebook_execution.md",
-      "sourceHash": "96537a8cebfe94f97629422974a950f7156b10cb1a0f82ce5a00bf4aa23f32f8"
+      "sourceHash": "6d900ca6eecdf46031648af868307d73f0ec90499a08b7d12cf73d740c36c737"
     },
     {
       "manual": "cloud-sdk",
@@ -2525,7 +2525,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/update_notebook_variable.md",
-      "sourceHash": "cf2bc630c31849d5fdcb4d5fca43f18eadadeb1d5201a86ee80256bd639dcbe4"
+      "sourceHash": "f50180071f499afd53cd7c068ec8ffe45e9f86c43c96efaf587ff8c108de96f0"
     },
     {
       "manual": "cloud-sdk",
@@ -2535,12 +2535,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/observability/export_observability_metrics.md",
-      "sourceHash": "83d7d29cf188152815d00c28db4865c27135e6e19188b76082ea3c3f94f8d152"
+      "sourceHash": "8983c25f30de35b60a3513625222b546bd15235d748fb9768eb2bb05d5d73c39"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/observability/get_observability_usage.md",
-      "sourceHash": "b638a2808f801dfe80f8b956ace6d092a5a1c7da5088a6dba3afa84f8415d169"
+      "sourceHash": "0a19e4aa008d959eca6226013d1909df82280ec9d332d27431c6eb0ea5bf2d07"
     },
     {
       "manual": "cloud-sdk",
@@ -2550,7 +2550,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/pipelines/cancel_pipeline_run.md",
-      "sourceHash": "7e62d5fb0fc7246d96666ff73aa4a637b54f8c9ba81697a5876387d8de71998f"
+      "sourceHash": "2ded97b8d1f6d49b62aae848e53da17cdd9a8115c7009a9ad7730259e55c8b87"
     },
     {
       "manual": "cloud-sdk",
@@ -2615,7 +2615,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/pipelines/get_pipeline_schedule_summary.md",
-      "sourceHash": "b206abfc247152223b845163da62f7cf44ad3c8720d7d5343209ab4f8dfa44ee"
+      "sourceHash": "39a58896dc445b0100e95f43f9c410b425e661860535c80d1e47bfb6969c3e08"
     },
     {
       "manual": "cloud-sdk",
@@ -2705,17 +2705,17 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/pipelines/trigger_pipeline_run.md",
-      "sourceHash": "688b0121b179cd09397670975d54f432d7f9c8ffcc2fe6e7510838a97c9a6250"
+      "sourceHash": "42a6c5f84cc43908a6f08c1d204a2e39195719d9c34885d16f30d6fae7b84741"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/pipelines/update_pipeline.md",
-      "sourceHash": "fbd1a5170a8c377561b60d797c9cd22078d46c14ece41e293ccdc9148c67e6be"
+      "sourceHash": "c795303189d775f03bf37e1ab7c824dbbb734f87a96f75bbef9ab595954a9d6e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/pipelines/update_pipeline_schedule.md",
-      "sourceHash": "1878c389ee0a9d2a62fcfdc4ac6cb4f112e97307b2cb544cdb83c60465cbb2a9"
+      "sourceHash": "cedb258ddb6439b66ee70a8742c1611d9f1f81707b1cc89ededd00309e82516f"
     },
     {
       "manual": "cloud-sdk",
@@ -2770,77 +2770,77 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/create_project.md",
-      "sourceHash": "cbc46c1197819db44929204cc1b6249085accd752d3510a43b5137aaf2130fb5"
+      "sourceHash": "3d2092d6720e25e69267877b8613bc71265aaaeaa43edcc8b75fdad7fb9f81b3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/delete_project.md",
-      "sourceHash": "72c009c85acd7c93531ea3eefbb4d1e77850569a1dd1ca527411bf60d21ccdd9"
+      "sourceHash": "bcb4145b74635041fed0c72f65b0695af37de852cb263872a07a5ae4831b75a4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/get_project.md",
-      "sourceHash": "1597bc9a38db54532659c654235476d479f05bb788c483c739ba043c4b2528e0"
+      "sourceHash": "a46c7e77b086b5170a33eec8d25f29d91276e649f51b9bf2a087b83b9d477af4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/list_projects.md",
-      "sourceHash": "7f9db624f2d2e10f79a684b509c83fae91a1437355ab32e2771923098a75c8a9"
+      "sourceHash": "75197f0d210c845675b07b048115876d989f3113f3a595bf09a46f389452c72d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/modify_project.md",
-      "sourceHash": "dac165a469ea705b0e53e4447587f9a40fbb4e7ae5d6b29d600a1c403f620c80"
+      "sourceHash": "2999cba4e44e6514a326aa111dfcd5e3fd6146e99e784b631aad322f0462058f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/remove_project_region.md",
-      "sourceHash": "ba37617b28de0ff513a37101b53eb9a0913ffbf076caa5f6e9cf51a1675ead2b"
+      "sourceHash": "efa2d0771c05db584d33bd01f8d187debc7dd020f2d33af21bc8e7c2dd20075f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/projects/update_project_plan.md",
-      "sourceHash": "0c0310617b552621f70d89f9ce82e8863a874b68fae74139f0b0e0c8504fada6"
+      "sourceHash": "17dc18d98d45552319652d1c58d40aa143dd05820da7e7bbdfaa271d934124e5"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray.md",
-      "sourceHash": "2efa81f542611609764ec9a9db239a59c5b32534a91a996b9c5af5c1c70460ef"
+      "sourceHash": "e3750283fc14b9a59bd6fee06c2d6e7e19ebfaeeb023dbd7455babc832b32819"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/close.md",
-      "sourceHash": "972a89a8498ee4a9b6f9f409d844f69e8e1f4e03be5d0ceea7819198184186d6"
+      "sourceHash": "d21af399aae3b88640c808591b8eac6867de9b8df5a2dfe284401bbab796abd2"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/cluster.md",
-      "sourceHash": "6e89668eae9198f2e35690f535f63c09984bead72b8aa143814c805ebb76d70b"
+      "sourceHash": "9eec8e65551b1fc04f258ec6aee7a25836bc5165c4325f099a30bd44b0497a63"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/connect.md",
-      "sourceHash": "7b9abd129fa339ba37fb3efa558d7fc6c2c41565ba2b1c275749943a1e2ecab4"
+      "sourceHash": "032ad6009e0d0cfe53b7718453c09d3a6be3ca6b6eac7511bd0fcaa7cc33e31c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/prepare.md",
-      "sourceHash": "29f6e142ba981f056b0328b0ccc20862610dc108a75de2ecfe55334363457dd8"
+      "sourceHash": "169f34fb5dccd298cb4a9cf58f2a92cf520c7d54ada1d7420323fae270dd7ed1"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/run.md",
-      "sourceHash": "bcd5b854d6f9fbe805fd2f689454ccba96403c9eec267a37cb408d9cbc919b38"
+      "sourceHash": "04e3e2de9220b96208ce2d0778683ef98cc80bc0330e101d6e276b09ed94e59f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/runtime_info.md",
-      "sourceHash": "95d1d7093343dc1d081c65fc29024cb3650ba227fed60820f54c65a1ef793d5d"
+      "sourceHash": "2e1f99302ddb6794905895a343a4dfaecc3d5c39f237cb7b91f21ad6bce37757"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/stop.md",
-      "sourceHash": "429cff518e7b451b652ca30c734108ea3b762cef9c39d40bbb4f01721e1c5d7a"
+      "sourceHash": "e1a212d9b4270f9d60002b2d8e80a46b1a97a89cc8f27aa45a3d96b57f4bff52"
     },
     {
       "manual": "cloud-sdk",
@@ -2870,12 +2870,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/service_accounts/service_account_assign.md",
-      "sourceHash": "ef211eddebe193110adfcf88eaff3c9fd76ca23bf5f34f68d78719e60240605a"
+      "sourceHash": "1be535b2321608cc289a9749ef46c4851173794ab91a1df36df25a086a7fc23d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/service_accounts/service_account_create.md",
-      "sourceHash": "1a86f9a4b24d2596e6165f2990574dfa56ec0abe1195cc3e67dc593589aead6b"
+      "sourceHash": "65484c155626153291467c0f6cd71085528e64d42c3c24a5d623e980f3b69c18"
     },
     {
       "manual": "cloud-sdk",
@@ -2935,182 +2935,182 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/service_accounts/service_account_unassign.md",
-      "sourceHash": "cfb0d772e2f251a0926093893b9fd02940965edbcf50b5b505f7f383a767966a"
+      "sourceHash": "e7f9c40bbee0e25cf5c3b6b39a114ab118d72f1bb6aaed72379530e7e26f8235"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/service_accounts/service_account_update_project_roles.md",
-      "sourceHash": "cdd723ca5eb1f3eba2ba57f7d625e9df715265b9008092b98d9cb1559afa8f9c"
+      "sourceHash": "4f84c234845931477b416b0967e467ab1b41c28767049bd6bf4be01de23c56ca"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark.md",
-      "sourceHash": "1cd5bbf0a1516c01dc2b625239e3f55d89ebcfbebd8008931061d4e143c89c57"
+      "sourceHash": "0e0452ebe8cac406ffbcf95521125aa4537ea2d450c98a9016f60fcdb7b736d4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/channel_builder.md",
-      "sourceHash": "1a8e4042e8912d3aae429b5c8be9f5f3744c0d7c319f0f9ab53d90b1287d6492"
+      "sourceHash": "bc681e649efb15827a5563ce4d762395e97f32d507e8985bdbf29a941b4506b5"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/close.md",
-      "sourceHash": "f16720a6f8c56e904b442c0a726e2923bf0f5329f3edcef13b9131f3d6d978cf"
+      "sourceHash": "60b95afd104dbde0429fabb7d67c97b9f7b1fb370ad5ef041a5b8e652c3c5b6d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/cluster.md",
-      "sourceHash": "324b3fce5376ff9515831f1bec21d1ea0089587284a0d62df96e4694511df021"
+      "sourceHash": "6f709a117eb69026ada88b068b5b72f3fab0d1035f176f88e4588af775bb24d6"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/connect.md",
-      "sourceHash": "dfeda5a73cffe16d9795af2da372ffc82a52c79a8ddd17dfedf2f275c23e58e1"
+      "sourceHash": "675787451b075bda5fa848db16ac9f75d1b1a8406e42101d8a420fe7c56957b4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs.md",
-      "sourceHash": "ff8d2dc84be062752db4324fa0a8589eab26ad7b98753079b878edc134fe1cd5"
+      "sourceHash": "b2168b4a7d65d3438d267ee1ad810eeef61de28bc1d9645168638699b9d8a236"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/cancel.md",
-      "sourceHash": "ec165a201227241af47119a728b66b6d3cd06d3d22b0e397066d5a2779591e52"
+      "sourceHash": "00ac845d6500908f3bf77521c28d8f4e514ac7cb712cf43474c825e844c09244"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/cancel_spark_job.md",
-      "sourceHash": "40084c8daf26f881e89e0d00d16561b729d6c17318256edc79687cf430d4a8c2"
+      "sourceHash": "c72bcb29b4e344bb471de8df1c95d829ff1f2ab98e164d9e15c85f178b3c8362"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_exact_search_job.md",
-      "sourceHash": "fa4f27fa6b26eb9f07bafebcb5d3497e36a771e98845ad5f0b474743f13f8b05"
+      "sourceHash": "dd6758234c0ddce2265ff4e95e7f3e24e532579e2f9748aea48d794303df98b4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job.md",
-      "sourceHash": "b851051fdcffacead08e3eb37f7b1766cc57bbbebc055529d9e36e9720be771a"
+      "sourceHash": "8f7750814fe4f2dd8654a0b4385a085629abf2e8b4690b522448c4bfe04f5a10"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_backfill_job.md",
-      "sourceHash": "162a7243da2a3a40593419463439af08d74a28a30733ed202e1effd35b280d95"
+      "sourceHash": "9b9798396691ca66a26f4d2951715a6eb1844085abcbfaa4288cf4336df46b79"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_backfill_precheck_job.md",
-      "sourceHash": "2c91361ffeb31ae571974514d2b05d774449d6a54609c2839c16102f193db377"
+      "sourceHash": "11affed7612ef79b3a9418a71680642eda1ed31a764df1a23628fa2ccbf4cdaa"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_jar_job.md",
-      "sourceHash": "9dd7072bca55319427242c69b2b8e1a7a26a436a0ff86738b660deb737339ea1"
+      "sourceHash": "646c20617a93878473d2cb507cf1d4b5523b35ca39de3199ff7e4385cc608a24"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_kmeans_job.md",
-      "sourceHash": "a169d64f059dd27e2763c0b294ad80f07a84f3cdef040b86136a51a29501087b"
+      "sourceHash": "5a4104d1c20ef830f5cb1137e2b3fc3d4e9f9cd401c44fc6f85d7aa14f17c82b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_pk_deduplicate_job.md",
-      "sourceHash": "834565932eca8a2140a43b20b6a81538cb2cb32525dd418fb2bc4e0fc097b005"
+      "sourceHash": "6490cf41e31f8aab23974b4531dcaf95ac882fd52dd10273d4901d1ea5289a3a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_py_spark_job.md",
-      "sourceHash": "ece3718927c1492b22d8755b27d5e2c8d7452f9f85585856d8554c7cbbca48f6"
+      "sourceHash": "b6a03a05d1247bd86a25200bd793cfb9430c50c3db568445bcccd2b7a7bd294c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_spark_vector_deduplicate_job.md",
-      "sourceHash": "4c4c344c3a2910f686274adba20fd3cc3a577d8aa646bee485beddeda0d10bac"
+      "sourceHash": "013df8320fc8c636849fe43a8df3b52376af91e5a195cc13a36203f50985a954"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/describe_spark_job.md",
-      "sourceHash": "a6f1b7a44112d0f314e137526e58db6fe73763d9666aa3f8102af67344057365"
+      "sourceHash": "05d0a81e6b495f995964753c534832379c9729b5fb367130d4df1aca7ace36df"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/get.md",
-      "sourceHash": "08fd4772807d4c04399e7688ac0840842b917bcf1ff7300372abdbc12545b4bd"
+      "sourceHash": "612f75a54aafaf6b07b414ea05a421ae54472f8f2b8f87b5a8a0622aac916c99"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/get_spark_job_logs.md",
-      "sourceHash": "8fe07c01e87d772222da7c189013c7454d2bc33f1763b777166c07e3906733dc"
+      "sourceHash": "b4771be1d5525dcd54e7efb9c60ddc51a5e5916dce2933b98e1b7c0d62c98a3d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/iter.md",
-      "sourceHash": "6e9b9c18f2e147709ce14b2db226b8d8750173839e61cf741a469ae83a8a2505"
+      "sourceHash": "9fbf4f9c4c628d0ab7869ba9d8390b0ca801be1ea6ae2f0a9f420037d1183800"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/list.md",
-      "sourceHash": "1720111b84f9dcc762528431ab727e9917d670350add07588b79ae82c0c1925d"
+      "sourceHash": "21b9c6852023fa757514ac6f7fd26aad0ad80dc77edfebbc3e1af40fc7e76022"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/logs.md",
-      "sourceHash": "c84922929e6487b14fee35879a7400d6f331aa4a1dbdaf5e65970dfddf68245a"
+      "sourceHash": "58fa3bcd8c3ed31a7313565a8348141c1de3b352aed28d3405a90e04682ac7ca"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_anomaly_detection.md",
-      "sourceHash": "505f86d20a5704917b8f40dc437959e345e2b97380c4bbfa125915d2f347eb7e"
+      "sourceHash": "681d465dbc7766d79b249428896fb36c499581f590cf7477c4387b3f92e2d570"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_backfill.md",
-      "sourceHash": "a4a7aa324786b34ff7e0de895ff9188beb8758932ccee33b6f7371aa63202119"
+      "sourceHash": "e65715476c749dd67f76a83c832e6ac8aa573a7ab56985cfd55354e6bc55569c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_backfill_precheck.md",
-      "sourceHash": "7a0881302e3bb5070912cbcce4d57de8b5fec3d77a2e131be86a37ed94dc63e4"
+      "sourceHash": "49982d8e89836bee586bb67f76257f13e7b96c9fd63bf0ce229498a50846718c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_dedup_pk.md",
-      "sourceHash": "8035395039e3cab40b728f400b40e4668607bae91d787bf6df7810a5b9db9e87"
+      "sourceHash": "d3891b4649bfe1efe521e80e754cc96624e3321baad96524e124f7e8d50a8aa2"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_dedup_vector.md",
-      "sourceHash": "700b96631cf64514f7ed46b40e0842c655f783c62f5428d7467c6edf2756e633"
+      "sourceHash": "318b15a6e60181a0aa4e2222b59dfddbeed7b11b394dc29ae1ad8c644b7e388d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_exact_search.md",
-      "sourceHash": "768d6b6469b8518ec0d7cac6ee19167caf3657fa42ca5a40dabf06487d2fbb65"
+      "sourceHash": "342f46fd9eae677c0b17a4aab1b286151c90b3dc28ea37db58cc095f7753109a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_jar.md",
-      "sourceHash": "c96d3593c8710d438e32342f1227695e15d029b39668e532201a6da4fa5d6555"
+      "sourceHash": "0892d77186818f53f2a38f8eab04e280a9e52823b31f224ae26c58ddd1771cd7"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_kmeans.md",
-      "sourceHash": "f813c4e9a56663e59c0aa44e53017d9f945e4cea84e857da8f09c33b8b88199d"
+      "sourceHash": "10699553da7bf999e7ec0f5fcdee392ae5b48c65b69facaa49257fef3cfdc99f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_pyspark.md",
-      "sourceHash": "6fda0f2c8761590722d4109bf7bce1f321fd7eba7998a7f62ab8cb382cb34793"
+      "sourceHash": "3de6826255afcae547018bd30e8cd812533de7acff9139f3321e1df8ffd361d8"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/prepare.md",
-      "sourceHash": "b3b403dc566786d509ef5d7b1cb9c8413ca07283f4ce02a2dad5bfb91d3d1e41"
+      "sourceHash": "0d8ebed0a5baf172791f18195c3c8a8fd9820692f73f6ef6b3aa91d1ecd64e0c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/stop.md",
-      "sourceHash": "74766b7499073681e4a80376bff9eb8281c0336e1d965836da5a00832ffa0be2"
+      "sourceHash": "e44acd4265cabf4996c06fdc7b3760972d234413724ae0d34c2356ed512ee81b"
     },
     {
       "manual": "cloud-sdk",
@@ -3120,7 +3120,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/storage_integrations/create_storage_integration.md",
-      "sourceHash": "d5e8fc1b451e72eeb4f4531ef51a684cf79684376bbdd921cb5abaf1cab3d3b2"
+      "sourceHash": "eff0348e75144c6997e99c0ada2ff0c6a9233b1cdf45c0abd051c0d3ad067b52"
     },
     {
       "manual": "cloud-sdk",
@@ -3200,7 +3200,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/download.md",
-      "sourceHash": "24676e3b123020c189bd9e2a75a3ea206d3a70ad4e593fd9601e207bf7361f01"
+      "sourceHash": "9e1e65f200ca6149d367746bb6dd91624ab22f0c1c6570cfc04c59e04c23634d"
     },
     {
       "manual": "cloud-sdk",
@@ -3225,17 +3225,17 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/list_volume_files.md",
-      "sourceHash": "afb13e4e4d52685ff3e234d6865a51618002cdfd215143fd610564b33793407f"
+      "sourceHash": "cfa2b8b3e3067b37e47a529f3fb33c299cc175970aba2cca6f873c279abdba95"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/list_volumes.md",
-      "sourceHash": "35f9468172fafbc2edfe5db414690670b5472c205d209fdccec0f73b371a9d7f"
+      "sourceHash": "a25b5c87a99c5d260e4ef7f026ad0db69bddf3559cc43e8457fe585b60cd0528"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/modify_volume.md",
-      "sourceHash": "f10d30404a3ed8cfa0137d0c996baf0646bc681df8ea918e159ab9657708cff8"
+      "sourceHash": "038797f00c1352df5aa2ac817196d2b57913da3153f2075fe942a70f0edf9dee"
     },
     {
       "manual": "cloud-sdk",
@@ -3245,7 +3245,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/presign_volume_read.md",
-      "sourceHash": "6ee393ba22ab6e3e0032e133c7287be407ebec7ff0dc5c1b0535af1cce366440"
+      "sourceHash": "0e7e021d36e3011b95f2c350d99a3308208385de445c6c182c3997e03df88de7"
     },
     {
       "manual": "cloud-sdk",
@@ -3255,7 +3255,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/upload.md",
-      "sourceHash": "a10f8fe56f5a0f3a7818cae12b5532e9fbbe4d8a7864d35ee6ba7eb95733a1c6"
+      "sourceHash": "8013b14ffdc3e09e7ef4518ab6ac894437e26f5290834841dffd337ce41aedb2"
     },
     {
       "manual": "cpp",
