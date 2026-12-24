@@ -7,7 +7,7 @@ import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
 import { runDraft } from '../commands/draft.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
 import { FakeDraftLlmProvider, createDraftLlmProvider } from '../adapters/llm.ts'
-import { projectChannelPreview } from '../core/pr-body.ts'
+import { buildPrBodyInputFromDraftResult, projectChannelPreview, renderPrBody } from '../core/pr-body.ts'
 import {
   executeDraftEngine,
   maskProtectedTokensForLlm,
@@ -610,6 +610,165 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
     expect(llmCalls).toBe(0)
     expect(res.candidateSourceMd).toContain('文档工程师在同一段手工重写的内容。')
     expect(res.todos.some(t => t.kind === 'manual-zh-conflict')).toBe(true)
+  })
+
+  it('carries deferred work through an unrelated draft and refuses a direct overwrite in the same section', async () => {
+    const sourceMdText = '# 标题\n\n## 限制\\{#limits}\n\n最大容量为 50 GB。\n\n## 配置\\{#setup}\n\n点击这里。\n'
+    const base = '# Title\n\n## Limits\\{#limits}\n\nMax 80 GB.\n\n## Setup\\{#setup}\n\nClick here.\n'
+    const baseEn = makeEnSnapshot(base, 'delete-entities', '2'.repeat(40))
+    const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
+    baseline.review_state = {
+      last_synced_en: { commit: '1'.repeat(40), sha256: 'a'.repeat(64) },
+      items: [{
+        id: '123456789abc', section: 'limits', verdict: 'partial', reason: '上次容量差异未确认。',
+        observed_en: { commit: baseEn.provenance.devCommit, sha256: baseEn.provenance.fileSha256 },
+        zh_section_sha256: baseline.sections[1].zh_sha256, decision: { action: 'defer', note: '待产品确认。' },
+      }],
+    }
+    const draft = (en: string) => executeDraftEngine({
+      pageId: 'delete-entities', pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+      newEn: makeEnSnapshot(en, 'delete-entities', '3'.repeat(40)), baseEn,
+      llmProvider: new FakeDraftLlmProvider({ responder: () => '选择一个区域。' }),
+      contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+    })
+    const updated = await draft(base.replace('Click here.', 'Select a region.'))
+    expect(updated.status).toBe('drafted')
+    if (updated.status !== 'drafted') return
+    expect(updated.updatedBaseline.review_state).toEqual(baseline.review_state)
+    expect(updated.candidateSourceMd).toContain('最大容量为 50 GB。')
+    expect(updated.candidateSourceMd).toContain('选择一个区域。')
+    const body = renderPrBody(buildPrBodyInputFromDraftResult(updated))
+    expect(body).toContain('上次容量差异未确认。')
+    expect(body).toContain('123456789abc')
+    const overlaps = await draft(base.replace('80 GB', '100 GB'))
+    expect(overlaps).toMatchObject({ status: 'blocked', reason: 'review-pending' })
+    // Local-only headings may have no matching EN anchor in either snapshot.
+    baseline.review_state.items[0].section = 'local-only'
+    const absent = await draft(base.replace('Click here.', 'Select a region.'))
+    expect(absent.status).toBe('drafted')
+    if (absent.status === 'drafted') expect(absent.updatedBaseline.review_state).toEqual(baseline.review_state)
+  })
+
+  it('preserves a confirmed China-specific exception across unrelated and later overlapping English changes', async () => {
+    const sourceMdText = '# 标题\n\n## 限制\\{#limits}\n\n中国站最大容量为 50 GB。\n\n## 配置\\{#setup}\n\n点击这里。\n'
+    const base = '# Title\n\n## Limits\\{#limits}\n\nMax 80 GB.\n\n## Setup\\{#setup}\n\nClick here.\n'
+    const baseEn = makeEnSnapshot(base, 'delete-entities', '2'.repeat(40))
+    const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
+    const version = { commit: baseEn.provenance.devCommit, sha256: baseEn.provenance.fileSha256 }
+    baseline.review_state = {
+      last_synced_en: version,
+      items: [{
+        id: '123456789abc', section: 'limits', verdict: 'localized', reason: '中国站上限不同。',
+        observed_en: version, zh_section_sha256: baseline.sections[1].zh_sha256,
+        decision: { action: 'keep-local', note: '产品团队核实中国站上限为 50 GB。' },
+      }],
+    }
+    const draft = (baseEn: VerifiedEnSnapshot, newEn: VerifiedEnSnapshot, baseline: BaselineJson, sourceMdText: string) =>
+      executeDraftEngine({
+        pageId: 'delete-entities', pageConfig: incrementalConfig,
+        curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+        newEn, baseEn, llmProvider: new FakeDraftLlmProvider({ responder: () => '请选择区域。' }),
+        contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+      })
+    const other = makeEnSnapshot(base.replace('Click here.', 'Choose a region.'), 'delete-entities', '3'.repeat(40))
+    const first = await draft(baseEn, other, baseline, sourceMdText)
+    expect(first.status).toBe('drafted')
+    if (first.status !== 'drafted') return
+    expect(first.updatedBaseline.review_state?.items).toEqual(baseline.review_state.items)
+    expect(first.updatedBaseline.review_state?.last_synced_en?.commit).toBe(other.provenance.devCommit)
+    const changed = makeEnSnapshot(other.rawMdx.replace('80 GB', '100 GB'), 'delete-entities', '4'.repeat(40))
+    const second = await draft(other, changed, first.updatedBaseline, first.candidateSourceMd)
+    expect(second.status).toBe('drafted')
+    if (second.status !== 'drafted') return
+    expect(second.candidateSourceMd).toContain('中国站最大容量为 50 GB。')
+    expect(second.providerUsed.unitCount).toBe(0)
+    expect(second.todos.some(t => t.kind === 'manual-zh-conflict')).toBe(true)
+  })
+
+  it('links a unique older Chinese heading as a lead only, leaving ambiguous matches unlinked', async () => {
+    const baseEn = makeEnSnapshot('# Title\n\n## Custom groups\\{#custom-groups}\n\nPreview.\n')
+    const newEn = makeEnSnapshot(baseEn.rawMdx.replace('Preview.', 'Available.'), 'delete-entities', '2'.repeat(40))
+    for (const ambiguous of [false, true]) {
+      const sourceMdText = '# 标题\n\n## 权限组\\{#custom-group}\n\n旧版。\n' +
+        (ambiguous ? '\n## 权限组预览\\{#custom-groups-private-preview}\n\n旧版。\n' : '')
+      const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
+      const result = await executeDraftEngine({
+        pageId: 'delete-entities', pageConfig: incrementalConfig, newEn, baseEn,
+        curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+        llmProvider: { name: 'offline', draft: async () => { throw new Error('Unexpected write') } },
+        contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+      })
+      expect(result.status).toBe('drafted')
+      if (result.status !== 'drafted') return
+      expect(result.candidateSourceMd).toBe(sourceMdText)
+      const body = renderPrBody(buildPrBodyInputFromDraftResult(result, { repo: 'zilliztech/zdoc', branch: 'translate/zh-guides-delete-entities' }))
+      expect(result.todos.find(t => t.kind === 'heading-rename')?.sectionAnchor).toBe('custom-groups')
+      if (ambiguous) {
+        expect(body).not.toContain('source.md?plain=1#L')
+        expect(body).toContain('找不到对应的中文小节')
+      } else {
+        expect(body).toContain('可能对应')
+        expect(body).toContain('source.md?plain=1#L3)')
+        expect(body).not.toContain('找不到对应的中文小节')
+      }
+    }
+  })
+
+  it('flags a change in button behavior even when the reviewer says aligned, without drafting over human text', async () => {
+    const baseEn = makeEnSnapshot('# Title\n\nClick **Try Preview Features** to upgrade your cluster.\n')
+    const newEn = makeEnSnapshot('# Title\n\nClick **Try Preview Features** to learn more about available features.\n', 'delete-entities', '2'.repeat(40))
+    const original = '# 标题\n\n升级。\n'
+    const sourceMdText = '---\ntitle: "标题"\n---\n\n# 标题\n\n单击**试用公测版新功能**升级集群。\n'
+    const baseline = makeBaseline('delete-entities', baseEn, original)
+    const result = await executeDraftEngine({
+      pageId: 'delete-entities',
+      pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+      newEn, baseEn,
+      llmProvider: {
+        name: 'offline',
+        draft: async () => { throw new Error('Protected prose must not be drafted') },
+        review: async () => ({ reviews: [{ id: '1', verdict: 'aligned', reason: '公测标记已经清理。' }] }),
+      },
+      contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+    })
+    expect(result.status).toBe('drafted')
+    if (result.status !== 'drafted') return
+    expect(result.candidateSourceMd).toBe(sourceMdText)
+    expect(result.providerUsed.unitCount).toBe(0)
+    const body = renderPrBody(buildPrBodyInputFromDraftResult(result, { repo: 'zilliztech/zdoc', branch: 'translate/zh-guides-delete-entities' }))
+    expect(body).toContain('source.md?plain=1#L7)')
+    expect(result.updatedBaseline.en_baseline.file_sha256).toBe(newEn.provenance.fileSha256)
+    expect(result.updatedBaseline.review_state).toMatchObject({
+      last_synced_en: { commit: baseEn.provenance.devCommit, sha256: baseEn.provenance.fileSha256 },
+      items: [{
+        id: expect.stringMatching(/^[a-f0-9]{12}$/), section: '__h1__', verdict: 'partial',
+        observed_en: { commit: newEn.provenance.devCommit, sha256: newEn.provenance.fileSha256 },
+      }],
+    })
+    expect(result.todos[0].review).toMatchObject({
+      verdict: 'partial', reason: expect.stringContaining('升级集群'),
+      suggestion: expect.stringMatching(/试用公测版新功能.*了解/),
+    })
+  })
+
+  it('checks the resulting draft even for a new page and never invents a previous synced English version', async () => {
+    const newEn = makeEnSnapshot('# New page\n\nThe cost goes down.\n')
+    const result = await executeDraftEngine({
+      pageId: 'delete-entities', pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: false, hasBaselineJson: false, lifecycleState: 'pending-initial-translation' },
+      newEn, baseEn: null, contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+      llmProvider: new FakeDraftLlmProvider({ responder: unit =>
+        unit.maskedEnText.startsWith('#') ? '# 新页' : '费用从 4 元降至 1 元，降幅为 50%。' }),
+    })
+    expect(result.status).toBe('drafted')
+    if (result.status !== 'drafted') return
+    expect(result.candidateSourceMd).toContain('降幅为 50%')
+    expect(result.updatedBaseline.review_state).toMatchObject({
+      last_synced_en: null, items: [{ origin: 'rule', check: { rule: 'discount', scope: 'changed' } }],
+    })
+    expect(result.todos.find(t => t.kind === 'content-check')?.review?.suggestion).toContain('75%')
   })
 
   it('fails closed when openai provider env variables are missing', () => {
