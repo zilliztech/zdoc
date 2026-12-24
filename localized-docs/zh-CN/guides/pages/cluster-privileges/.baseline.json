@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "cluster-privileges",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/management/access-control/privilege-reference/cluster-privileges.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/cluster-privileges.json",
-    "file_sha256": "205253095ccc3801a58699a31ad2f73cef66889e6b47ec0e5be71a1e5635f2a7",
+    "file_sha256": "c04d3ce720d481d1d63635ef6f7257f6952107eb44fca52e008747a1f8695a1b",
     "channels": {
-      "current_sha256": "bf5696346b17dd4b4ddc1a698176b54bd355bd712cd2772de8ddd6b04123ae13",
-      "next_sha256": "bf5696346b17dd4b4ddc1a698176b54bd355bd712cd2772de8ddd6b04123ae13"
+      "current_sha256": "a716f936808f51d0dcba8c5309cefee29f863333375fd1d134e5859ccd76a71e",
+      "next_sha256": "a716f936808f51d0dcba8c5309cefee29f863333375fd1d134e5859ccd76a71e"
     }
   },
   "zh_reviewed": {
     "source_sha256": "4d00493cccaf5da516119bae8781246f4b74833deaba2871d00b450f5b9116b8",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:17.743Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,7 +28,7 @@
     },
     {
       "anchor": "privilege-group",
-      "en_sha256": "a67f30f49cc879acd12a31e979ac1213ec404b0753462037e2449ba0bf1afd86",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "5205c7c2a5979cce758abc01d5ea47cd2279622457b44970b47f8b1722eceb72",
       "code_blocks": []
     },
@@ -58,8 +58,8 @@
     },
     {
       "anchor": "custom-privilege-group",
-      "en_sha256": "a7dfc515818412837cb91fa63c90fceafa4e3cf18817454ae820b62ef8492668",
-      "zh_sha256": "d0714d015703e4e29681c60dcfffc2db98ddbc01e337b752d40fc72c6beaba92",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "33a44134e155d35d7c8affc39053b325cc460db85b12a983ac857073a270e413",
       "code_blocks": []
     },
     {
