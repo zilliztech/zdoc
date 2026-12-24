@@ -107,7 +107,7 @@ function dispatchTime(value: unknown) {
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 19) === value.slice(0, 19) ? time : NaN
 }
 
-async function checkRequestedHistory(api: ReadonlyGitHub, observed: Row, started: number) {
+async function checkRequestedHistory(api: ReadonlyGitHub, observed: Row, started: number, manualFetches: Map<number, Row>) {
   // The repository list is capped at 1,000 results per filtered query. Windows
   // are inclusive UTC calendar dates. Leave the latest open for new attempts.
   const ids = new Set<number>()
@@ -138,11 +138,21 @@ async function checkRequestedHistory(api: ReadonlyGitHub, observed: Row, started
         const requested = row.workflow_id === requestedWorkflow
         if (requested !== (row.path === requestedPath)) return false
         if (requested && (row.status !== 'completed' || updated >= started)) return false
+        // Both inventories cover the same 70 days. A new dispatch or retry
+        // cannot inherit the earlier attempt's non-Guides job evidence.
+        const fetch = row.workflow_id === 83360731
+        if (fetch !== (row.path === '.github/workflows/fetch-docs.yml')) return false
+        if (fetch) {
+          const prior = manualFetches.get(row.id)
+          if (!prior || ['run_attempt', 'path', 'head_branch', 'head_sha', 'status', 'conclusion', 'created_at', 'updated_at']
+            .some(key => prior[key] !== row[key]) || prior.actor?.id !== row.actor?.id) return false
+          manualFetches.delete(row.id)
+        }
       }
       if (page * 100 >= count) break
     }
   }
-  return observed.event !== 'workflow_dispatch' || ids.has(observed.id)
+  return manualFetches.size === 0 && (observed.event !== 'workflow_dispatch' || ids.has(observed.id))
 }
 
 // New dispatches and reruns of older runs can supersede an observation. Check
@@ -161,10 +171,11 @@ export async function latestGuidesRun(api: ReadonlyGitHub, observed: Row, starte
   }
   let matched = false
   let nonGuidesChecked = 0
+  const manualFetches = new Map<number, Row>()
   for (const [file, workflow] of [['fetch-docs.yml', 83360731], ['fetch-guides-requested.yml', requestedWorkflow],
     ['sync-master-tooling-to-dev.yml', syncId]] as const) {
     if (workflow === requestedWorkflow && started >= requestedRetiredAt) {
-      if (!await checkRequestedHistory(api, observed, started)) return false
+      if (!await checkRequestedHistory(api, observed, started, manualFetches)) return false
       continue
     }
     const earliest = new Date(started - (workflow === syncId ? 35 : 70) * 24 * 3600_000).toISOString().slice(0, 10)
@@ -179,6 +190,8 @@ export async function latestGuidesRun(api: ReadonlyGitHub, observed: Row, starte
         if (!Number.isSafeInteger(row.id) || row.id < 1 || ids.has(row.id) || row.repository?.id !== 660446555 ||
           row.workflow_id !== workflow || !Number.isFinite(Date.parse(row.updated_at))) return false
         ids.add(row.id)
+        if (workflow === 83360731 && started >= requestedRetiredAt && row.event === 'workflow_dispatch')
+          manualFetches.set(row.id, row)
         if (row.id === observed.id) {
           if (matched || workflow !== observed.workflow_id || row.run_attempt !== observed.run_attempt ||
             row.head_sha !== observed.head_sha || row.status !== 'completed' || row.conclusion !== 'success' ||

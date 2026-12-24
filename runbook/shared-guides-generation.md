@@ -292,7 +292,9 @@ and source job status independently of this check.
   They check seven-day UTC ranges and leave the last range open to catch new
   runs and retries. An incomplete page, a range with 1,000 or more results,
   or a mismatch between the retired workflow ID and path stops qualification.
-  An API error never means there were no runs. Earlier sealed replays retain
+  Manual Fetch runs must agree across both histories. A new or changed
+  attempt between reads stops qualification. An API error never means
+  there were no runs. Earlier sealed replays retain
   their original query sequence.
 - The final check selects the English publication, then independently checks
   the history and branch tips again. Each pass can make up to 100 reads.

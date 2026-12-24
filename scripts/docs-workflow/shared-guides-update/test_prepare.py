@@ -994,12 +994,17 @@ class PreparationTest(unittest.TestCase):
         def listing(rows, total=None):
             return {"workflow_runs": rows, "total_count": len(rows) if total is None else total}
 
-        def check(pages, observed=run):
+        def check(pages, observed=run, earlier=()):
             def get(path):
                 if "fetch-docs.yml/runs?" in path:
-                    return listing([observed])
+                    return listing([observed, *earlier])
                 if "sync-master-tooling-to-dev.yml/runs?" in path:
                     return listing([])
+                if path.startswith("/actions/runs/3/attempts/1/jobs?"):
+                    return {"total_count": 2, "jobs": [
+                        dict(id=30 + i, name=name, run_id=3, run_attempt=1, head_sha=run["head_sha"],
+                             status="completed", conclusion="skipped")
+                        for i, name in enumerate(("produce_guides_sources", "produce_guides"))]}
                 self.assertTrue(path.startswith("/actions/runs?event=workflow_dispatch&"), path)
                 seen.append(path)
                 data = pages.get(path, listing([]))
@@ -1038,6 +1043,19 @@ class PreparationTest(unittest.TestCase):
         for rows in ([], [dict(manual, run_attempt=2)], [dict(manual, head_branch="other")]):
             with self.assertRaises(p.Hold):
                 check({last: listing(rows)}, manual)
+        prior = dict(manual, id=3, updated_at=old["updated_at"])
+        check({last: listing([prior])}, earlier=[prior])
+        non_guides = dict(manual, id=3)
+        check({last: listing([non_guides])}, earlier=[non_guides])
+        with self.assertRaises(p.Hold):
+            check({last: listing([dict(manual, id=4, status="in_progress", conclusion=None)])})
+        with self.assertRaises(p.Hold):
+            check({}, earlier=[prior])
+        for drift in (dict(run_attempt=2), dict(status="queued"), dict(updated_at=manual["updated_at"]),
+                      dict(head_sha="b" * 40), dict(workflow_id=42), dict(path=other["path"]),
+                      dict(id=7), dict(conclusion="failure"), dict(actor={"id": 7})):
+            with self.subTest(drift=drift), self.assertRaises(p.Hold):
+                check({last: listing([dict(prior, **drift)])}, earlier=[prior])
 
     def test_stale_scan_and_truncated_histories(self):
         f = Fetch()

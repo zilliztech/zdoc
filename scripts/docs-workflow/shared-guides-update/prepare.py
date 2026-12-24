@@ -367,7 +367,7 @@ def dispatch_time(value):
         raise Hold("FETCH_TIME_INVALID") from error
 
 
-def check_requested_history(get, observed, start):
+def check_requested_history(get, observed, start, manual_fetches):
     """Mirror checkRequestedHistory. The retired lane accepted only workflow_dispatch."""
     ids = set()
     today = start.astimezone(timezone.utc).date()
@@ -409,19 +409,30 @@ def check_requested_history(get, observed, start):
                         "FETCH_INVENTORY_AMBIGUOUS")
                 if requested:
                     require(row.get("status") == "completed" and updated < start, "FETCH_SUPERSEDED")
+                # Do not reuse a non-Guides decision if a manual Fetch started
+                # or changed between the workflow and repository inventories.
+                fetch = row["workflow_id"] == FETCH
+                require(fetch == (row["path"] == ".github/workflows/" + WORKFLOWS[FETCH]), "FETCH_INVENTORY_AMBIGUOUS")
+                if fetch:
+                    prior = manual_fetches.pop(row["id"], None)
+                    require(prior and all(prior.get(key) == row.get(key) for key in (
+                        "run_attempt", "path", "head_branch", "head_sha", "status", "conclusion", "created_at", "updated_at"))
+                        and (prior.get("actor") or {}).get("id") == (row.get("actor") or {}).get("id"), "FETCH_ATTEMPT_DRIFT")
             if page * 100 >= count:
                 break
-    require(observed["event"] != "workflow_dispatch" or observed["id"] in ids, "FETCH_INVENTORY_INCOMPLETE")
+    require(not manual_fetches and (observed["event"] != "workflow_dispatch" or observed["id"] in ids),
+            "FETCH_INVENTORY_INCOMPLETE")
 
 
 def check_histories(get, run, start, skipped=None):
     pending = dict(skipped or {})
+    manual_fetches = {}
     matched = False
     checked = 0
     for workflow, filename in WORKFLOWS.items():
         # Keep sealed pre-retirement observations on their original request sequence.
         if workflow == REQUESTED and start >= REQUESTED_RETIRED_AT:
-            check_requested_history(get, run, start)
+            check_requested_history(get, run, start, manual_fetches)
             continue
         # Fetch reruns count for 70 days. Sync can only publish on attempt 1,
         # so one full workflow lifetime covers it without GitHub's 1000-run cap.
@@ -440,6 +451,8 @@ def check_histories(get, run, start, skipped=None):
                         "FETCH_INVENTORY_AMBIGUOUS")
                 ids.add(row["id"])
                 updated = instant(row["updated_at"])
+                if workflow == FETCH and start >= REQUESTED_RETIRED_AT and row.get("event") == "workflow_dispatch":
+                    manual_fetches[row["id"]] = row
                 if row["id"] == run["id"]:
                     check_run(row, workflow)
                     require(not matched and workflow == run["workflow_id"] and row["run_attempt"] == run["run_attempt"]

@@ -240,9 +240,12 @@ it('checks every dispatch window for the retired requested Fetch without treatin
     '&per_page=100&page=' + n + '&exclude_pull_requests=true'
   const first = page('2026-10-14..2026-10-20'), last = page('%3E%3D2026-12-16')
   const visits: string[] = []
-  const check = (pages: Record<string, unknown>, observed = run) => latestGuidesRun({zip: async () => new Uint8Array(), async get(path) {
-    if (path.includes('fetch-docs.yml/runs?')) return listing([observed])
+  const check = (pages: Record<string, unknown>, observed = run, earlier: object[] = []) => latestGuidesRun({zip: async () => new Uint8Array(), async get(path) {
+    if (path.includes('fetch-docs.yml/runs?')) return listing([observed, ...earlier])
     if (path.includes('sync-master-tooling-to-dev.yml/runs?')) return listing()
+    if (path.startsWith(root + 'runs/3/attempts/1/jobs?')) return {total_count: 2,
+      jobs: ['produce_guides_sources', 'produce_guides'].map((name, i) => ({id: 30 + i, name, run_id: 3,
+        run_attempt: 1, head_sha: run.head_sha, status: 'completed', conclusion: 'skipped'}))}
     if (!path.startsWith(root + 'runs?event=workflow_dispatch&')) throw Error('retired endpoint')
     visits.push(path)
     if (pages[path] instanceof Error) throw pages[path]
@@ -275,6 +278,17 @@ it('checks every dispatch window for the retired requested Fetch without treatin
   expect(await check({[last]: listing([{...manual, run_attempt: 2}])}, manual)).toBe(false)
   expect(await check({[last]: listing([{...manual, head_branch: 'other'}])}, manual)).toBe(false)
   expect(await check({}, manual)).toBe(false)
+  // A different Fetch can start or retry between the two listings.
+  const prior = {...manual, id: 3, updated_at: old.updated_at}
+  expect(await check({[last]: listing([prior])}, run, [prior])).toBe(true)
+  const nonGuides = {...manual, id: 3}
+  expect(await check({[last]: listing([nonGuides])}, run, [nonGuides])).toBe(true)
+  expect(await check({[last]: listing([{...manual, id: 4, status: 'in_progress', conclusion: null}])})).toBe(false)
+  expect(await check({}, run, [prior])).toBe(false)
+  for (const drift of [{run_attempt: 2}, {status: 'queued'}, {updated_at: manual.updated_at}, {head_sha: 'b'.repeat(40)},
+    {workflow_id: 42}, {path: unrelated.path}, {id: 7}, {conclusion: 'failure'}, {actor: {id: 7}}]) {
+    expect(await check({[last]: listing([{...prior, ...drift}])}, run, [prior])).toBe(false)
+  }
 })
 
 it('checks all three workflow histories and holds on newer activity, other attempts and incomplete pagination', async () => {
