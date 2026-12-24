@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "3a787b6279c618950f85ac1ef08452c69d53641c",
+  "sourceCommit": "86619662f0244be733bf7ecf611d03b3816355bd",
   "records": [
     {
       "manual": "cli",
@@ -785,337 +785,337 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/index.md",
-      "sourceHash": "d64f94c7073022f1b07a3fd8da3db89438ff77d3943efe6427f43e3963c8c75c"
+      "sourceHash": "0ca9e1445e4f0609ea54e022f20e5a0c96020db0b3bb2e868b59e34bdb132bf1"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl.md",
-      "sourceHash": "58d5cd4d9fa9758f2938c9b04a18202c988d145268ac70b5d339288cc37c2f5c"
+      "sourceHash": "c666ed676153918381de191fb0de165809ece9c5abc5b516aa043aa3ed714bdb"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/add_acl_group_role.md",
-      "sourceHash": "47e9a58e60ebfe962518556f223fd0a6871056d3713a24d4359be94bdfb8b31c"
+      "sourceHash": "c33283a1d05dbdfdd4c1baffbf3848145bdb193f58e92b6bffd7608192287b1b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/add_group_role.md",
-      "sourceHash": "6c60cc3e41669708c359d903014c2a44ad8038587d6c4b38ff9254237515c55d"
+      "sourceHash": "71711752e5ac4f0875477de7f31c60f1ddfd367676a926c7d58eecb8c939db0c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/add_member_acl_role.md",
-      "sourceHash": "f7a3eb90860bfd9fafd3d11ee0e71ea4b28c448f00808215325f2e05277af6e8"
+      "sourceHash": "19524f6eda38ce9268da589458b79b0464189a1bd65250dde09ba4963b624d25"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/add_member_role.md",
-      "sourceHash": "ebeec8ddc1a3f04a92492750892c462c362f5826e8e61e0e5fd2127330fbcbc2"
+      "sourceHash": "4b49ce0a5f43e259aa00b0e1cb7dcdb7bed554dba07d99b3ddd2dfe996f95c06"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/create_acl_role.md",
-      "sourceHash": "5ce2b850637e5d0c93af7a9f0d30736e60a2397aaf4c207ea25c1b906e5f943f"
+      "sourceHash": "35ab463f4aa7123c26870c5e70e00bf6e547e80a27468280f04fe3b81b88508d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/create_role.md",
-      "sourceHash": "3c18d234a6c6e8ec01f97affc4cf309389a99aba87526da6277be00dd677010d"
+      "sourceHash": "3e4d7038830eb29effda4526fd377e9f56a8ebc9e9acc328bc09dd93aa59b24c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/delete_acl_role.md",
-      "sourceHash": "7656c0322e2c5937df9ba6474101633b6b67b1168d1c9b6d31e8c7b0daa5fc2f"
+      "sourceHash": "2e71115ba86f3ac2399b33423ca1be8c1ff4112d12af7397fd345915420b61ce"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/delete_role.md",
-      "sourceHash": "5a2ee1e2c9a80cefe31cc9c6e7f16fd808552d7c5ba9ca8f937ea0dfb8e97083"
+      "sourceHash": "6d65830bb31845aab1e67c9339a361f82ec1d977598fe970232dd597ebc2628d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_acl_group_roles.md",
-      "sourceHash": "2790ff774b292f84f79ef0e3ca0948931131005ec3773f845bc92b036ab263b3"
+      "sourceHash": "79bdf60780bb999609667062d048c04541b81609a6e166bf28c623547964b8bd"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_acl_role.md",
-      "sourceHash": "60a5ce0ab695cbb0084e74c55e32b6ac20bc6114e648b3ab25f03451616af4ce"
+      "sourceHash": "c92c62dc5fad0b93a8b7734b3fa71b18053d57da49844c7f0db4a89824028b2d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_group_roles.md",
-      "sourceHash": "625bead82f5394d58e00ae48808418e8f5be1c8b4040726beb8137eddb899d9d"
+      "sourceHash": "a0226d12c13280ee2e2816b46fa70f3130efedd3095c5e1367969fe82c53170b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_member.md",
-      "sourceHash": "31920a8eb066ce55013f752b0b01ab568f303aebe8bd1d3a012fd37f372214fb"
+      "sourceHash": "630a5a0e071aef4d800874ef9c01ee0fcf5b6e6009598763829116c9dca6593e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_member_acl_roles.md",
-      "sourceHash": "3849c3c183994fb65ded93b2e42d4a3070f34a7ce4e1af0deb87b809bc91c39a"
+      "sourceHash": "d5fe98c10f4665a0da1f4f2de67691095e19ce9b918ed115a5582894b2289f68"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_member_roles.md",
-      "sourceHash": "135b746feea6e0fba30292649efedb5c584c80507319ba28abaf17d704d59b61"
+      "sourceHash": "a83351111e017fe8fd15ec1a6b257da20ac9750c1923212ba0bd0905a722cd0e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/get_role.md",
-      "sourceHash": "f278ed31a07ad461933b3159cdf9611034fbe73d62261130f08490f61224a6fe"
+      "sourceHash": "a929ba923c2f27ec00cf81a4d04de9a2cc4228183ea3e48991868d444e701dc0"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_acl_group_members.md",
-      "sourceHash": "3bab8e8108e89734c091fa023368ed4fed70d4ee3b10385a65cf863e9fda6845"
+      "sourceHash": "da296cfbece6ca74d0f56a62f3498c9a9b0d4df1e730c7403bf6d5376e74809e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_acl_groups.md",
-      "sourceHash": "4a0c8fedda4e7040578e998c1cd67089e5e3ade78cf488e2788b09eae740a4b8"
+      "sourceHash": "d88162c5fb07ba3a6d38045a704e592a4e26c750511cc1ef113eb53661a093c3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_acl_role_principals.md",
-      "sourceHash": "45c7c5c4461e1cba35d4c4654c220094ae0b93f2b7ba524ea51e15a6e3dbabe8"
+      "sourceHash": "f8ee0550e728a83c214e61f54c3633a16f1787f842d8dd50a6b3f7e9821a2787"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_acl_roles.md",
-      "sourceHash": "63ceb4ec76bffcdd7ed8fce2e50fe84d43f29da9094731af146e835041cf389c"
+      "sourceHash": "6bb9b2a999406548b454266a1e9da6857a0b654f2feb109aa90eeba6c06317f6"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_group_members.md",
-      "sourceHash": "e371d29b39edef9004d9c9c30e2970e3aaf8cb79a854f38634b63bd524076aeb"
+      "sourceHash": "62a1fb12882bb37b5a7c5e3bf0deaec434d2fd336d4222af799e0ef5a70d07b2"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_groups.md",
-      "sourceHash": "4eb88a27207357bedce2cfb9594a8b069c8a1b7d7f41b0cf8139577a47229b36"
+      "sourceHash": "a98c5e3afd0ab5b04ee5feb1b10aaac7b4aefad6cd4f823639ca14f75ee19c34"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_role_principals.md",
-      "sourceHash": "acf2dff4c81135b0607aafba85b6303fd06f39f161600ad4412811357f9b429e"
+      "sourceHash": "a03fee65000fd3386e73a7bed591a08290a96d63cac920aa93aedcb17041e545"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/iter_roles.md",
-      "sourceHash": "0f329603ea0b86ff562e97450787aeb8d8cffec1bb572b9d261b4acb2e734c70"
+      "sourceHash": "641c892dd963643cc632e8b0f31be920d7f963cd54198210e6754df7a3a515e2"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_acl_group_members.md",
-      "sourceHash": "ca237f7f533c2a595415d7954e3cd8da8c82ef657ffd9ca443c1b47e40ddcd64"
+      "sourceHash": "f76c2bf5368ab7f4f0261948bbb63ea97a9a0138aa0a4aba30da4d7f1d2aaab8"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_acl_groups.md",
-      "sourceHash": "32ca2bf704722d437e968f95f0df18077c1d957cd46a9b4d48db9bf924a6e58f"
+      "sourceHash": "60138fe57e122f38b60f8b8ef32af0aca29c3d3944dbb6fdec2b51c6a4c04ec7"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_acl_role_principals.md",
-      "sourceHash": "f6c602ef96e6ca6068aaa1797d54d9c35093f5c0f3730d2cb9f4add1091a0cfd"
+      "sourceHash": "5571fdde1aea067dd1acbe8c4659c4f49382f093b2d9d7c3046a575c36899138"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_acl_roles.md",
-      "sourceHash": "3353c32830c2421eda8cb92a8655b0b41538d6ebff6ce958016fd0ac69ec9793"
+      "sourceHash": "7015da919370914e7a7a4dbc916ed5ce423ee2cd8ca6e48525365d2c8c7015f9"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_group_members.md",
-      "sourceHash": "ea7606fb5ed5571087c50f684ccaf20751a9c0febb894612df6a786bb2aa3475"
+      "sourceHash": "7eafea26961b1ae03e719ac95c12eb2c095c811f4a505a92bb16e80f89e04c17"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_groups.md",
-      "sourceHash": "4d31dbc4c34f77cf3ec019d87973ddc12475c3f1de814be012d5a18f9ef3478e"
+      "sourceHash": "1c2fe071b8a449ddea09644f4f3d17b887101541d1f9c46e13a4ac5fc353d063"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_role_principals.md",
-      "sourceHash": "6e51fb418afdc834cbd579b84ed6494635bcc6c6f17374286b69fcaec657011d"
+      "sourceHash": "902f3b373d3a6f40f827cbbb2089bda392840a2854b970a49d83226cb080f6e9"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/list_roles.md",
-      "sourceHash": "66ff528c430ca0e8ab1d4587cb710c16ae401a497c5e6e0c23375832cf2e9b0f"
+      "sourceHash": "a04a04d227bef09549ba4067cfeca660d8a6108292f237e33ce39137c595b400"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/remove_acl_group_role.md",
-      "sourceHash": "4b932f2c8a671810fb57d4ee62977b5b1b26c4a9858c887e32115d8c17f13dd9"
+      "sourceHash": "f3d21650ca2d538a2f0e5879560496204e961d0f2983c65ab5f35df84b6d9f1a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/remove_group_role.md",
-      "sourceHash": "8a2d1b5ec6968e7066e1c22e9dd2b42f7834d0afdb85d00a9f5cb090fd4ffe26"
+      "sourceHash": "bb6bf61127ad04fdff8c800c25e9aaf1ccd21531309fa983abc03aa1c822b581"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/remove_member_acl_role.md",
-      "sourceHash": "b93ca0e83cb59ca00576b0131114b09bfb56bb03a68a525591d7377061d001a9"
+      "sourceHash": "2623e11db1f6aa0c1c4f9e7b3a63cec7fefff987f301db7322bbb969daecef56"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/remove_member_role.md",
-      "sourceHash": "6837368d33d7bc0e796bd3374ebcb6b5bbeb93b4c24ad7466d9ff7e84d8458a0"
+      "sourceHash": "3d64e6a5065380a5b54ab70ab4ef022bd91f6252e6027fd929a99a12877e4c11"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/update_acl_role.md",
-      "sourceHash": "b42e44dddf978a76bde439362faa75b11af0b1add1c8c9af778a4764084345b4"
+      "sourceHash": "ff26bcf5bdb09572eee0949d6e194493f036cceefc3e9dd9f52424f6a661531f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/acl/update_role.md",
-      "sourceHash": "4b1f48dbb4e7bdfe3417f6cb583e0db52a41b324c03179be97be8783c8a31d09"
+      "sourceHash": "6d00d8450d61232934933396ce8c36632c630a0a34546a99c8569eb6e73ac96d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts.md",
-      "sourceHash": "d8f750c5de70f66593ecc3db561bafc560550e961789e40791897bbaa5f48440"
+      "sourceHash": "9b79cc554991227e61245b91e4cf3138edede541e2a38b2c326d798bcb7f9a7b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts/create_alert_rule.md",
-      "sourceHash": "31d8a1a8bb4e811df21fc4b64fef9dcdaac2b51ff5ef8ce2f69d59cb48572a9a"
+      "sourceHash": "7035dade620a939e1bd8ffa34d716d726046485c77848b8fc424c45031f589bd"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts/delete_alert_rule.md",
-      "sourceHash": "371a813dcf296cc086ee2418f8ef4c8bf9147172a02e6f45ea6f0f2f227645ac"
+      "sourceHash": "fdc8bf51b9d67813a8c250c1e4bb27151f78e769bcbeb2e7f71a03be5ef7965b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts/export_cluster_metrics.md",
-      "sourceHash": "bd1ad9c9f48075cd8b8a7c8be3354a2d5b3c27f304b8827364ed8f64e7f9764e"
+      "sourceHash": "4084007bedb02e75233310f18e45e237382e8b7aa67b0aacae6f8ccb4cf73ef8"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts/iter_alert_rules.md",
-      "sourceHash": "1d2bd5190326a195b5ea44b97e070dc8e80f348f3b987888de4f38799b5a9153"
+      "sourceHash": "f4b7b473f46a20807af788e21822f410109e1b417e8a01275689d629b0e36a7e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts/list_alert_rules.md",
-      "sourceHash": "3e94c91a635fb2550e44dbe38b3a4d9dc81d5178cb2533f87c4cc225185db4f6"
+      "sourceHash": "de21b3373d04f4a1665563856245097f7ca601ed6cf09639837a2d0b0e7d1529"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/alerts/update_alert_rule.md",
-      "sourceHash": "6d7bc5fd6db45d09219a761aaa8a577ab0e5633c7f075bfe8bc3cda33160be8b"
+      "sourceHash": "2be9ff2975b799f2df997c37697cdcbf34a8c81232fd193cd9fb08cbff226239"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups.md",
-      "sourceHash": "8de689b9e9e785099a5958aaa89303a423a3ff14f180e8c58c42df6fe2ed6a26"
+      "sourceHash": "0b57c6b4d2cb1b7f49cb178cae7196997d2644b41e0fdb48cc5077c4661c4331"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/create_backup.md",
-      "sourceHash": "c49bb9c8307798f1048dc3c6b0e40c29eaa26965ce9dd2600dedc51bbdb57cf4"
+      "sourceHash": "585227eab457e27358456bec43c9414e0a80fa368c36e0b36498262851b7205f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/delete_backup.md",
-      "sourceHash": "11ec79d43b7e8d53ec80edb3134c78c27eb926d9505bcc9758bdcc87f73495df"
+      "sourceHash": "d1e64e07a5cbf36f149286a4ca02a77ac20499600a608ed5d9a5688d66352025"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/describe_backup.md",
-      "sourceHash": "e570622b3507fd058807b991d2fc84a52613010fb53bc827543f24553ec3c971"
+      "sourceHash": "b79a6e61084a054f214367497eda9636f6759fa6cc1586f1e89b27b9de7492f3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/export_backup.md",
-      "sourceHash": "2ac5f066c72fabe414a58e1513ebdfa860f35795381d01a7821318da42a85339"
+      "sourceHash": "e54709c45248634d38924092310c75ee5e52b675f9ffc1810e3e7430924437e3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/get_backup_policy.md",
-      "sourceHash": "139fc1b81fb963ead8f59078c22fac5c51b66a750b7529e7bfc0e8420adbf465"
+      "sourceHash": "5c5ceecc2eb4cddb8180c0466e8260e4043f818e31dcb33b35433264faf2eace"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/iter_backups.md",
-      "sourceHash": "22ddca0ef883ca4bf0cd46d4ae5b6bfe80f8fc7c5b544345f7437a250cdbcd9f"
+      "sourceHash": "9ff9f39bd422a7da3fed4466bce5fafab04766c067474a15279f1067cf39e570"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/list_backups.md",
-      "sourceHash": "38295758f576897a7687403a02f027c7acde9bc9acb61cabceabedc1954b838a"
+      "sourceHash": "f6c5ba539fdf72e27d6595d81e3c5b532487e7c2498de234d5b9590d3ed1ef2b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/restore_cluster_backup.md",
-      "sourceHash": "d73605bf755b9750358cdf7f9a5305d69c2aed65f328cfd45e0c885727e2eb51"
+      "sourceHash": "a5e089f7746e6557479356942223311f0d248708f698a26b972413143498fd83"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/restore_collection_backup.md",
-      "sourceHash": "d1bcfb05041b540f65490066f8af097617d504bd815b09e795b3f94c87cfb3d1"
+      "sourceHash": "fb9705353230771e7c4e43a6de1f9adf7f33e3428f38d9e344614e82506e346f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/backups/set_backup_policy.md",
-      "sourceHash": "05574e4ca5ac99ad797717021cb476b88e862e44e0edb5795e78d82d69061168"
+      "sourceHash": "c2352ea1aafdfe796090587ce4776b19d3240a67add621a390db9182ba3fa23c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing.md",
-      "sourceHash": "d150f9e0cd0b64229ef60e8b04a16d73490e526b19d37e94b61d4516fbcc23b1"
+      "sourceHash": "7a17df57df859ee2a8dfc51146ed5e0badabc05f8f7f30ed366309871a3b20d7"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/invoices.md",
-      "sourceHash": "cb98e218be10922ad58f9cf4e20b6a51f5a015ba7db87a7abf10771a4374576b"
+      "sourceHash": "96e5f80df8dbc4ff6615c961bef9d3612a5e8674db133066ab2b788dd964fb76"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/invoices/download_invoice_pdf.md",
-      "sourceHash": "cd316c5af87ad2d356d2beff44db2aa5d84b8eebe5dca0e6362ce549aab7e287"
+      "sourceHash": "da306d4d54cd5a6bcccca5c6c900d0ffda7c055d8505eede7946d7c71f06ca9b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/invoices/download_invoice_pdf_bytes.md",
-      "sourceHash": "b20bd3cda5da0e2f06236ae7e8807a9cc9d0e7ea6fe4efd247e62374bd3cf641"
+      "sourceHash": "db2e6738c885020333e381755fe35aa8c00e62d1f5bd57789d72204ef2358be3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/invoices/get_invoices.md",
-      "sourceHash": "46c949cca437d54ea073d983e48e26983eddce777e109a7e0cc869907d554f3d"
+      "sourceHash": "17b713bc4d6b7614215f7e4d144671edc2f936416791dedefdb656dede34cfd4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/invoices/iter_invoices.md",
-      "sourceHash": "3c4f777bc50c64b2dda5fb489b4bfc5fb680bb6f964920c6f729598ff4f7ec5c"
+      "sourceHash": "78b09b6bf9f470562086c3d3ae7ea18f337e0729e5238804f01447a026f33dbe"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/invoices/list_invoices.md",
-      "sourceHash": "90fb682127c6963cc93b2982e3ce5631829400e4acc17878bd9f9259a6f50193"
+      "sourceHash": "e1da4a6363e6991cbf72af6489d503993ae9895e19560b012e88fd1c4b7a6ed8"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/usage.md",
-      "sourceHash": "692844b7e12fd77265213865a7bbed94d5f031e6d102e3cca57402ed952f4603"
+      "sourceHash": "7e25963a261df4b68db26532c026dbc8134aff0f1430a0bdecd8c3d22f18a61c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/billing/usage/query_usage.md",
-      "sourceHash": "e5688662c8e133132ee31bbdb45c637655f095ef27ac40b8b812335909e326bf"
+      "sourceHash": "62d79aed70268eaf011125c77dcfe1101568fea5a727888dc8cb413362a6650a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clouds.md",
-      "sourceHash": "b556287c18eb890e0c4458b676c882dd4d09f5b43ba6967e5fb3f6a20ee108a7"
+      "sourceHash": "fa1e1e076cda6cf9ecb6bcbabec38b93871d8b60a85392b439056c2208417a48"
     },
     {
       "manual": "cloud-sdk",
@@ -1125,172 +1125,172 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters.md",
-      "sourceHash": "a2c44765110b21df65aa575582032c673cad03510f743d299eaf767fdee972da"
+      "sourceHash": "c3d90fe90be330a17178e0b2604e7fe3b26a4ffd9c879ce2a6e6a14ceeb8efa4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/create_dedicated.md",
-      "sourceHash": "8b3d3241d47305049f86052d1b83e90d6dcf01f7bd0d4c87bd2d86ff561b9e72"
+      "sourceHash": "5c2b2083d2533a74ce3e5e40a6dea4fb671da1fce852df27c82f6c9713e8866a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/create_free.md",
-      "sourceHash": "58459eae6526d151502814903c1aaa9a46016ae94ea1dd0eea3aba3d0fd9b551"
+      "sourceHash": "8ff0c436e3c4eb54fb032af14d2b7cbb66263a3fe16037c69530c098abb85e7f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/create_query_cluster.md",
-      "sourceHash": "77a4fddef137ad415e3aaca5dc226b6b5d528927ba2b8d84c60f6ac67583688d"
+      "sourceHash": "6938cc734e3f055a6549e64b61923db27d499db5d8a7231e71234fa7b2111df4"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/create_serverless.md",
-      "sourceHash": "4dc43e0bc020783087c665b6e836b5f40279b2c0d5a74602ef744714908d169d"
+      "sourceHash": "341d8f6c8a15088221b4ae6e233a80413f6d5b5d8950a7469c9a556a8900846c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/describe_cluster.md",
-      "sourceHash": "8a269e24dfbdea0f45cec316446fa8f2bc07870c3be52125201935b1e27341c9"
+      "sourceHash": "b70c5947e9fb4375f7c4aa14a190dea6d5e68e7f717140466f62bf54880e4ceb"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/describe_query_cluster.md",
-      "sourceHash": "c53ee206a4be1a8b36bef15ea2b507a773c5587fa6e17b965604e57237541ee8"
+      "sourceHash": "3b6b8e4f2877d34b912d375163120faca23d902bf26740729dcc05a291d57243"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/drop.md",
-      "sourceHash": "c78ae67636662643896dc04f498ce046ce618dc067abd0beb15b08d587288a9d"
+      "sourceHash": "a949a5dab2e1ee2331c864edd22b32c6aa6f9536fe038faf3ca42101cc64bb50"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/drop_query_cluster.md",
-      "sourceHash": "d42eb044b9223d91f6457097dcda46c990a096e0ca51a74c4fdb1012147ae7ad"
+      "sourceHash": "38f6aa2d6d0baea4f60d91c597584fc42b609c35f58751801fa33263271d1d8f"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/get_cluster_labels.md",
-      "sourceHash": "2960fcd4439182db6262c5ef1ea468cc2e8b4be8410cb01d61fb8b8814206023"
+      "sourceHash": "3741d33281c11b5af1bcb3394026cf0a2a24bdb1164d878fda47384a368421f3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/iter_clusters.md",
-      "sourceHash": "f7c140299c2e265b08ed72df0c9cb87bf23bd880e010b24b790216213d9b6851"
+      "sourceHash": "ca49edc2478af8a3cb96feac25f6e24b4d8e5044dbd030f10fa23973e638417c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/list_cluster_version_options.md",
-      "sourceHash": "2a5f4998499769beee6e1d5455d47a63628f453831a569abbc4179a9e330fe24"
+      "sourceHash": "a649780bb33b204ecbc85ec304504d427f6089e0a4d2e9828d80de90677bbcb0"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/list_clusters.md",
-      "sourceHash": "b9cb436a7901ff744eff738967f3a5192fec742748e3d06838f0979fc0ab7784"
+      "sourceHash": "caaa07e7bddded7a6f80b6c1d5be5bd9a5f830bd7db65e627a5cd67ad5818599"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/list_query_clusters.md",
-      "sourceHash": "f508b8e389637c6f9707379c3130a0d4d8fd3a6946961da902fd10400e36348a"
+      "sourceHash": "aa467b774eac9b1371d424c8aca3e654ed6222c92287b79bacaf9393991ed87d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/modify.md",
-      "sourceHash": "fd1bd92857368039a9c0e7bf02cd200e362e1d6ea5b2586d7257ca06e883f86f"
+      "sourceHash": "41481f55237ac9f5e2710f01803f6cc09f9e72bdaecc14f77016490c3e5a8afb"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/modify_cluster_properties.md",
-      "sourceHash": "d610e11f2e239373bf3e3ec479574aeafebca7357eccee83be4695ca506aa870"
+      "sourceHash": "85e718ac1b52ca2609c958b6c82f87fce25714120ee59bd914ba48a2ab92c9fc"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/modify_query_cluster_properties.md",
-      "sourceHash": "8b2df9ea6bcee4984bd3737e6b0724f2a6d943c3719fc9671e45479e3b47c78a"
+      "sourceHash": "46bdc1b6f46569c0caa3dd794cd9e6b4572701907d22f4e1552b162cd31089c3"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/modify_replica.md",
-      "sourceHash": "d142da97eeaeeebe784c1dc6e6cef63499202c07ed69f4fb9d5f856e3e8f098e"
+      "sourceHash": "702e1c3e08b1cf976dfc250e14fb4becc810f98c96e26c3c97d71d95ef73dcb5"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/on_demand.md",
-      "sourceHash": "622a50f8fc0dfc80735065239fc432d3ab8257e7735a1afac014f09a40e1a362"
+      "sourceHash": "7f18da91b23822df15a0d5dfbef0373d6adbbc6595814c95eb120ce6c3a06c21"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/on_demand/describe.md",
-      "sourceHash": "85800a565e50fbba90ef38ae6ed19d565b7ca08e35b3d16a4b108f327081421a"
+      "sourceHash": "7c6ac365763a2a542f1d8e416614d19e1e0301ac11101490f27527a3a46e4536"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/on_demand/enable.md",
-      "sourceHash": "ba4b88ffee720672e27abe7de1664bf32b8117fee85a8f9f9c4ff5c4e8800b4f"
+      "sourceHash": "97dce765c13d502fed9486eac9d0f9e0a31cc36ffe6586a6619a7750a13da0cb"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/patch_properties.md",
-      "sourceHash": "c002aa7aa64cefcd72ea5119672fdd2b7b474c8f86613c17acba7c97d78a4ec0"
+      "sourceHash": "32a198d6fbb9e7c3290412c7a8080910923f4e17d51831b3d6705bc896ccf918"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/patch_query_cluster.md",
-      "sourceHash": "711f192e6d92371c5f98147b2f4c606cf7c4b11ba2a473458104bbc6994ef95b"
+      "sourceHash": "addc288d466bde942efd245d527fa76833b6c025f7fba4d94bca7518026739bc"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/replace_cluster_labels.md",
-      "sourceHash": "0a38d2963df3527ca905dcb8eefd571316e1dddc03fc7ef6096de995beaf13b8"
+      "sourceHash": "cb28a64cf8224346a96f87a4399fc42c471ed8d701a1c45987c222ce7b2b4f7e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/resume.md",
-      "sourceHash": "ba3e601b9fe03e30dea05887fb9f74073a6a4ad2db4b69f0c35805481417cd54"
+      "sourceHash": "41e4b8adcc41a431dc31de14a994c48f07dcd8a79439e21a983c413f0c2dcc39"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/clusters/suspend_cluster.md",
-      "sourceHash": "e7908ff5c651788e49328467e70a45509703aa3af4822d278696b7931a081490"
+      "sourceHash": "e7e1b15d2f957257c0d7f5b66a1699c3e97f3b04966a8421477f0d1f3b3d5560"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations.md",
-      "sourceHash": "e4c29f07c2daa209dc8dcf82d0960846b97ee8bb69ee004d1a9659dcd0f0406b"
+      "sourceHash": "ec27a92c99a236606227d9815c5ecd617b13c94e2e6b2c3258e935be53bba65d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/create_customer_managed_encryption_key.md",
-      "sourceHash": "a74e59bc16ce3bf92a77f71dc36bb128aaecb78219a11769dece9fc0faa8ff7a"
+      "sourceHash": "6f17c53fdb1b2577ed21ee037f82acd746bbaa1e468deb55a96e0bacc3df29a9"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/delete_customer_managed_encryption_key.md",
-      "sourceHash": "bac636c4ae0352f4e311bcdf82469753d241d7408c0aaf3a82b0c57b07a875a2"
+      "sourceHash": "a3d905523649440fc13b07f6e0345e2b3e9378dd8838a30dfa93e118f638b0ba"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/describe_customer_managed_encryption_key.md",
-      "sourceHash": "61107bfc0a6d6fef7daceda53954571a6c55576a94d348d8e991b5c8d02329af"
+      "sourceHash": "0c889526a3466dc3f5a639b429f6b0ee953695ec825b4972fdc214d8218f7d9a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/iter_customer_managed_encryption_keys.md",
-      "sourceHash": "9faf434e991425184d5ce74cba5b983aa664b038356733e14020f277bb3d22e4"
+      "sourceHash": "bfd272ff589e930bdec4cd1893750499d01d92e57cac60d6a8b68f5a4de0debb"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/list_customer_managed_encryption_keys.md",
-      "sourceHash": "9fe10492512e24e05f7bc252e322c4577a0d092c5519177294961d686b1547e2"
+      "sourceHash": "fbd86a86817856680cd1f44cc165eac392e32a1ae9dbedcd53a39eaa13585069"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/prepare_customer_managed_encryption_key_authorization.md",
-      "sourceHash": "5fdf7172f2bd759f26078d1d9ed921f8c19a2dab70f0d7bb47c7617e8cd47c4a"
+      "sourceHash": "13249807d2d2797b19683c586e4cdc3bda8f86d38fb1fcc743f696181267b37d"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/customer_managed_encryption_key_operations/validate_customer_managed_encryption_key.md",
-      "sourceHash": "2941c464fd7d8816dd5a134aee48c516da483e6d1333f0c335841217d870ea19"
+      "sourceHash": "233422a45c31c68483defb1a898ef4d0dc42eec373cd89b81efb623505f0a5c9"
     },
     {
       "manual": "cloud-sdk",
@@ -1310,97 +1310,97 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters.md",
-      "sourceHash": "d04eff939649d6a77c5b5de318493edca73dc74805d8550eb81842f8fac5e46a"
+      "sourceHash": "ace79d7ec0dc60352024d2d3eb7cca110c9440eff5225b530bfa73de576116bd"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/add_secondary_cluster.md",
-      "sourceHash": "b71fecca71929a241e2c49e05f2d022b3e6235c93a6655c90bed845a9e76680e"
+      "sourceHash": "0748d94fab7fa056043e1d0f7d55c8496403815b603715e582f56c33db06eefd"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/convert_global_cluster.md",
-      "sourceHash": "17f7c81247af3318d557699c17a985c3708629a36eaded78f1cc63bd17a1c35a"
+      "sourceHash": "3527548ca4bf59dbe0cafffb2e4d6c9ee36804f7aa7d9684c6eb0e16d886c250"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/create_global_cluster.md",
-      "sourceHash": "1f875671d4839b8b47478ad76caa63e1db708c085c2ac7ec6f7495d1396884fc"
+      "sourceHash": "013d51dcee468ac761d7abac24616f0d52aa3a2d49c836a7a75434013a301e64"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/delete_cluster.md",
-      "sourceHash": "85b18532c7e280034cdb9052c6cca6ab15967ca4d81c7fdd1f394e63f096d770"
+      "sourceHash": "e9f13856a4b5d3becae07d6b727c7e5c4e5f426e2303f3e55386d0cc1d0e3ea6"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/describe_global_cluster.md",
-      "sourceHash": "b765b8f8e8ffb75412ea5cc666319b3423df45f8d7d74683792b393ab155d079"
+      "sourceHash": "d99cdf8b489cfbb2d176cb29db21a818c47e9a7ac7127f99d1cc67a6b5a22858"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/failover_global_cluster.md",
-      "sourceHash": "4f95a3285fceba3d060302beaa51aa80ce6f41dc32a09822113b84aa06f38561"
+      "sourceHash": "d97059396f1e098c003615b8d734ea2b365f1c39aade2e07a3803421927954d5"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/get_replication_lag.md",
-      "sourceHash": "a85f7d4bed74d4df111872727b999a3177586cd051584ad9e76e8116188a5d6e"
+      "sourceHash": "815b9621652e8146ed99bcfcb9c79971147bf60bd60a94e6bc23d12c218aa213"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/iter_global_clusters.md",
-      "sourceHash": "5c4bdaf90b598915655ef20148f9def7b4c41764f533a2891c71f877bf3c6b0c"
+      "sourceHash": "bfb0f53be8583c361f66b4fc029500f8468bd5509cf45e8dfc99c7ce9c8cd051"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/list_available_regions.md",
-      "sourceHash": "251c96bc9cc1963160b296a36b09c46a71b10102949b81c846a7f61671f626a5"
+      "sourceHash": "6d9253c29b7f855cc6cfc3d16a3d00f5ab1c050b1d091a56ebbeec275c6f8d42"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/list_global_clusters.md",
-      "sourceHash": "baf97412ed06a11f7e5d095ebc36d4e926b842c97ea1f1b2b0eb4fe6377fadcc"
+      "sourceHash": "7fe8b839e5960288284a096df616c56272ee5f9879581f272404f775adcc298a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/modify_global_cluster_cu.md",
-      "sourceHash": "2533c26f620990d51b4624b4b4aef2f46e8d6bb8d18a9bdda0ee14cb4bc5fb06"
+      "sourceHash": "172d2a4d30273e04d8c5c0054ba87fb20dc3a71da754fae8187ef70ec611263e"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/remove_global_endpoint.md",
-      "sourceHash": "209d0e981ad6ab06541dbdaae509278d574a1d61f34d540c7b5de8e54c3836c2"
+      "sourceHash": "aa3a8b9633a9a000ccd86b657ba78e186a28d225cb0f72b1502fb7a5154b7e71"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/global_clusters/switchover_global_cluster.md",
-      "sourceHash": "da99a30ab1843d4119fab8653a3ed08d552d0b408eab5d6f216670d24297486c"
+      "sourceHash": "144c4ff2776e8f5317ac4b5bdc1e0766fa8d2dbfa070105eb42ce69ecfb4dce0"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/imports.md",
-      "sourceHash": "7e04bca3124e2f1bb5d96e526d0f16c9b7801a825b8452e5aab9f8e84bf2d124"
+      "sourceHash": "78dc5548255dd5ff1443af5ab02a340ff89ded8b002eb23b9c0e116de670542a"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/imports/create_import_job.md",
-      "sourceHash": "99737326bf1961146be0db9e389fea8e6373c6bdb94a7cc34e07f47ff01f7839"
+      "sourceHash": "8c3a535c3119c0f6cc37a3bc50a203ffe63270261206c9400c4931cfcf6c0976"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/imports/get_import_job_progress.md",
-      "sourceHash": "b630a9c141bb22f2107440148a124e10611e1f654d7619416f6c3f2537c7fabc"
+      "sourceHash": "e792cabb06fa5e159079e0252a4d18d8595531c70a60a9a50542d63fa6d51692"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/imports/iter_imports.md",
-      "sourceHash": "88e9a9219a435efa2d59d143d43280a7ad82da0e28bca5ceb90485d1449bb967"
+      "sourceHash": "fafac0537e8e4f56b6600da1bc62cb157fb4f6c719550f39105042134ebb366b"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/imports/list_imports.md",
-      "sourceHash": "c4d5f332e63b4e34566ddc89accea3734090a77fe4c3c27835fc190cc0319c26"
+      "sourceHash": "3e40229b8a09b7c7775e898729b506bbdffc5869a9372ba8f4571980e5a4ecc9"
     },
     {
       "manual": "cloud-sdk",
@@ -9760,7 +9760,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/cluster-role-operations-v2/grant-privilege-to-role-v2.mdx",
-      "sourceHash": "7e1b7e02f6a97cb758ed16cacd919c595e6572887255cdf978be8cab74c5ebb6"
+      "sourceHash": "304d0ea5cbd5d67a43a69febb29c897a5ad4c94c94c73c8f42c45d4171cf3d1c"
     },
     {
       "manual": "rest",
@@ -9775,7 +9775,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/cluster-role-operations-v2/revoke-privilege-from-role-v2.mdx",
-      "sourceHash": "852c84bda786b4877abde4e6e123a5a57a2f5990b286df9b928d399dab5957b2"
+      "sourceHash": "09435dd9b4c72c5086c430ca2beada24b91a4b5bf063586502f19e4d00049a28"
     },
     {
       "manual": "rest",
@@ -9820,37 +9820,37 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/add-collection-field-v2.mdx",
-      "sourceHash": "411e57fbcd15e0e004e98f578c2e6844f96542a8a45fc4e70d65a267844e58fb"
+      "sourceHash": "3c48f6b3769bc2e28d20dc12c0fd156c17af0963de894afc002e309cefcf8512"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/add-collection-struct-field-v2.mdx",
-      "sourceHash": "821a9c06ed54fee62fc906ae8af84d4e6e6cfce165964ac08fa925226a38e756"
+      "sourceHash": "c26e819f218577092491e0c02e23b370a3b7dbad0410cddf79dcda349510ebad"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/add-function-field-to-collection-v2.mdx",
-      "sourceHash": "19cc65bdb8dad26859728eaa6fabb5a0aa96554cd4c8dbe103ac899bff8b2b31"
+      "sourceHash": "d4d609dce0ed3498be527d0898da999c6308bba1c570273e6a504a312e246ba3"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/add-function-to-collection-v2.mdx",
-      "sourceHash": "68037f2ef1652c57825f9f71b43755e0bd73645e3071abf8adc8c89a66b53577"
+      "sourceHash": "8e0d57cb631ecc609242b6783464117adfd29d9bff8af87bb1f1e7a5f5169685"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/alter-collection-properties-v2.mdx",
-      "sourceHash": "3a447409532cd2b83611c8ef7ad3644c3cd0203b68580fca08a47a886a90d6a5"
+      "sourceHash": "05e72792964b0dde6b8864fdb03e01385ef1c66d1efea04fbb7a752201fd75ba"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/alter-field-properties-v2.mdx",
-      "sourceHash": "eec53f5b1e4228ce8d5b13cf03051fdec3bd7cf5b39617348a1f22476d068783"
+      "sourceHash": "2af5cb2f2bfaf1d7a8b222f5141f4116e13408f9432592439a78722c339517f5"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/alter-function-in-collection-v2.mdx",
-      "sourceHash": "1483efa18ed2fd6e439b4fb32ef56d1663832d68d20b4d6da876d40edec5f1b9"
+      "sourceHash": "ec95bab3fe8abc4756df8bcfb15baa229a3d92c40b98c418e789d2cabefe9f0e"
     },
     {
       "manual": "rest",
@@ -9860,72 +9860,72 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/compact-collection-v2.mdx",
-      "sourceHash": "39033ad803789b7fe27fc1e2732bd04b6881efcce8aa1920125f91a0546c232d"
+      "sourceHash": "9b15f1999329d73f7b7a1e5caf5230beb534c65cb35d01d0c81aaebdce25f0c7"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/create-collection-v2.mdx",
-      "sourceHash": "fdcbaa34f6d2810eaa9f64c9b162e538e39e320350e40b074d85225d8e330f15"
+      "sourceHash": "d68c59a55efe284c02273fed7c7609afba5313b42325b637be61135496a28d3f"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/describe-collection-v2.mdx",
-      "sourceHash": "6ff73e6724fceb6e9c281e5457508fc3d34170202170bc7f4c9199a53082a4ba"
+      "sourceHash": "1883f86f00d6ea5082a065f8a7ffb452f67e8dad5c03bb30dc5e2f02a25fcbba"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/describe-external-collection-refresh-job-v2.mdx",
-      "sourceHash": "112cc6f085f984011253a427052bcd36cfe16af8aee29c84df18ab650b7d5165"
+      "sourceHash": "40af445aa0cd6e54d60cbe55a502a531777ef4f057fb9d0f5cf960b4f77cd36c"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/drop-collection-field-v2.mdx",
-      "sourceHash": "72c75d8d9f8f8c4a88c82616a146ae75189250e4e32044fae12c2d577628bed1"
+      "sourceHash": "4a8e1ee977db038c00a971cc6aa1d7d808dcb2e373fbbcadf8b49beeb8bb0465"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/drop-collection-properties-v2.mdx",
-      "sourceHash": "c27fd8a0cb6a4b1fbdffe41bcd5855fc88233e68a56d4a232b2218a27b9a812b"
+      "sourceHash": "06c06df2caed41ee7bb240cc105608fb1bd64956dad500176148b8373f8cfaa8"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/drop-collection-v2.mdx",
-      "sourceHash": "f17a7d59ea923e41a37c2db2f131d50332dff6bb79da67562990b7c2c1b44898"
+      "sourceHash": "1e3c9fe0421411f0b9bab55dc183118547c62629acee05f7d9a2ad76a4470017"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/drop-function-field-from-collection-v2.mdx",
-      "sourceHash": "b6ea518edd515fdeedbadb79d13747f7fa9ca533e7005d04287860923d352972"
+      "sourceHash": "5f3cc503c2f8061cc9e17de46b12a2e23a148548bbd81a025da26599f5ff25bc"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/drop-function-from-collection-v2.mdx",
-      "sourceHash": "1c97c55e5f8ce23c5e122d196c9fa89c6c24d753b70f31635037f049e9f6131c"
+      "sourceHash": "9129bdd5ebada804ee1c2940396165b9436a9bf2ae969f2e77ef46ad3f7a4607"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/flush-collection-v2.mdx",
-      "sourceHash": "16a669edcaa350ddf5f147529bc55daf8398e389ef9d1579d4d27f642b4e8f45"
+      "sourceHash": "5a9bb133f73c009b42729837e8e2d68b72399e7e8135a9aa5f6d259770c310ee"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/get-collection-load-state-v2.mdx",
-      "sourceHash": "cb416802caeebd4075ed224a89debe486efb0efa1491af42b838574217f5e85f"
+      "sourceHash": "c11b0e997047bc5ef9f99a42902fa689697028071116d604e0006fd3e6df8e26"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/get-collection-stats-v2.mdx",
-      "sourceHash": "e84cf66a4a8493e8dd6ae33b1fab82c432f880d163cde82af704b954eba90d01"
+      "sourceHash": "edc4c7141416c578d20d4f5796a3342fb96b53e6f2c89b04e497e0c35d6adc9f"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/get-compaction-state-v2.mdx",
-      "sourceHash": "72b168f6c93622137ddf0e4d16d1d94c2b7a8438975da3bb7520b6fb25c076f7"
+      "sourceHash": "107f852ce896702d5993908d71ee2c1684f8486a8ba0915555d01530bd8a2ca4"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/has-collection-v2.mdx",
-      "sourceHash": "4a31f754305a04304dde28da9c4ab05bd7b3cdac1f35a247093e0b7a8617f74a"
+      "sourceHash": "dfe5a2cfb368a8080dfde5fd06527107a35608ee57589aba3b4132aa8aa9b749"
     },
     {
       "manual": "rest",
@@ -9935,42 +9935,42 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/list-external-collection-refresh-jobs-v2.mdx",
-      "sourceHash": "e2a5679c5e064e67d847b72d0db939e29aa1b2d99f39a8e60d4c6f5ca4faeb76"
+      "sourceHash": "810ec40b7bc19b1d27757d03020fb834358f6963fa2372da92ad01806e996f2a"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/load-collection-v2.mdx",
-      "sourceHash": "0d76b6f7b7348eb08c3bfc4e83cfc501801c5cc68572c69630bdd1eeff2f32aa"
+      "sourceHash": "35ccbeebbf6cbc455beaa429b055206e7a4df9909757a38a9e68e16f2eb54936"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/refresh-external-collection-v2.mdx",
-      "sourceHash": "0294e4c8be6fffcda736c148424df849ab8d2b7a3d8cd347e3f540e81829164a"
+      "sourceHash": "d95ffec28b137e976d44a16c850cdb8c0a55092bd619bcdf5ba991911b3a56bb"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/refresh-load-v2.mdx",
-      "sourceHash": "96ffbc5f5d073ddb3180d6b9860395d86b751cc12bff06915ca3f42a097cec06"
+      "sourceHash": "78ebea00273180c076379df9cab49a70f68c644ec159dd8497adf2fbe5778979"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/release-collection-v2.mdx",
-      "sourceHash": "b7a29bc4c12218bd8ade3890a88bf31fce8cd8d9b1ac4d3420daf93549452471"
+      "sourceHash": "fdbf85c00f3554aa5f4fc006bd4714c48455629faf5040faf3480900acb287f7"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/rename-collection-v2.mdx",
-      "sourceHash": "cfa256efa088736f28220b41d93ee6676b8a7c8699f1fc4faf152fd036eb1127"
+      "sourceHash": "b00da1673f44ec780228378f100fa41c4b5bb231d556cae1a7e402f96b23fa4a"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/run-analyzer-v2.mdx",
-      "sourceHash": "66c65d4fb8903e35794355d2b8fbd69b83b9115afb232ed33f18a102a682a1f4"
+      "sourceHash": "91f7386913a46cf61536fa9c199c14446f6db730d85434dc38a00c6c7f9f6cc9"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/truncate-collection-v2.mdx",
-      "sourceHash": "d9eff2ecd3c5d694e9e003bf15653492e94974722662b2b45921c6347c5dd1cc"
+      "sourceHash": "100e16f96b1b85ba5eafb45b998a0847105cb9b5bc297cd8ddbec4616c291eb2"
     },
     {
       "manual": "rest",
@@ -9980,17 +9980,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/alter-database-properties-compatibility-alias-v2.mdx",
-      "sourceHash": "05b60c738b2a42b7bb1b291430e366796ccc0aaf904d5b15c816992b432b89b4"
+      "sourceHash": "0c81945c370113efcaed32ad7447e1952958673be01e8cc640ebaf8aa7c98f1f"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/alter-database-properties-v2.mdx",
-      "sourceHash": "a9c118c024307c14ea503ebadf8d64a5d391457d91188ff02d0038d2fce1efc0"
+      "sourceHash": "f837818577ab8701298b5e38139af8c4bf26d368c6a4ab9398c16e755a15d55f"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/create-database-v2.mdx",
-      "sourceHash": "c2c2c2b64bc66e114d45338e334c7ff76c4f324b84efcd90d3f579b033cf4816"
+      "sourceHash": "1cc1f415caf31a3bb0e72fee204ef7db8a29fb99c37d41861f0c0ad913a339b9"
     },
     {
       "manual": "rest",
@@ -10000,27 +10000,27 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/describe-database-v2.mdx",
-      "sourceHash": "4b249e7477281632b3405b0e89045aaddacc8087f3bda0543bc34eef1254d39a"
+      "sourceHash": "bdf39b0549d13ac8a2c66421d8fda355e0027795b46a3da02ae8f9dbdbc8a943"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/drop-database-properties-v2.mdx",
-      "sourceHash": "c7dd12097188f6532a39f7bb766559be6f10ad0d9da4154605aadee724b3544e"
+      "sourceHash": "c506c240eab6a2982243a8e22946a778f2abda32c40fdeca91e243a54e9906c2"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/drop-database-v2.mdx",
-      "sourceHash": "ab7706ee783635f5cd3b04fc9734edfe86a187e5338b198bb6818072dd76c858"
+      "sourceHash": "78e941337fa313b6472c87037b853b09537e6d28db59807188b9f90c674acfd2"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/database-operations-v2/list-databases-v2.mdx",
-      "sourceHash": "15bdf4a5dc3cf9b5bc086b01d6087d71b93b2c48eb0427c64a98bddeb603711b"
+      "sourceHash": "d38de9e2d8407202779ae8fdbec8bb5d0e612ee2cf43fc22031d3fe9e438760d"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/index-operations-v2/alter-index-properties-v2.mdx",
-      "sourceHash": "89b06287bc71f413b7ebb26705284696324adb344dddbdc8e806b2cee66a5026"
+      "sourceHash": "9fec6fcfe53c7e05e69128a75e5cea92b4ba1760314be0a6762c47c6a64d5717"
     },
     {
       "manual": "rest",
@@ -10140,17 +10140,17 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/privilege-group-operations-v2/add-privileges-to-group-v2.mdx",
-      "sourceHash": "ce1679be25d8ce7fb1978e883cc22f1373cbab1c34fc26b4682aff609089f2ba"
+      "sourceHash": "a50894ce97f329e2cbc4ec7241e0decfaa1dbc1c7cb2f5dccb316d1ecd3c87be"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/privilege-group-operations-v2/create-privilege-group-v2.mdx",
-      "sourceHash": "6d1a22cae2cce08bb66145edab3b552370afca61d6ee8ab5703caddffa7a83cc"
+      "sourceHash": "7ba83acef35337188a1bdc3029ec8a310ec503a5dd50168a856caa91f01265aa"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/privilege-group-operations-v2/drop-privilege-group-v2.mdx",
-      "sourceHash": "7295dda52ce7027a802a7d8670b21ab0ad1b4f6fa2ee2b2d611d4fb93956afa1"
+      "sourceHash": "04db8383a4383b507d767450f372711daa3464f394c6721b6572fcac504d0457"
     },
     {
       "manual": "rest",
@@ -10165,7 +10165,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/privilege-group-operations-v2/remove-privileges-from-group-v2.mdx",
-      "sourceHash": "2de7de898229b765aa3b446a4a92ac668f65a823ca1036eec70afb12ffbb5db7"
+      "sourceHash": "56c1b4be1198bc005e0888ceb8b6b4f7bd672d29aee6f52098e7e1c4dbae5cbb"
     },
     {
       "manual": "rest",
@@ -10195,7 +10195,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/vector-operations-v2/delete-v2.mdx",
-      "sourceHash": "5dbae0f99a7f0c8650fec9d6c4d7fae469960b7d3ceac79bdc9bee5c1bf9bdea"
+      "sourceHash": "21cd07205687709c2924a057c7d08360d3a14cb9bb4e662bf15233b675620ad3"
     },
     {
       "manual": "rest",
