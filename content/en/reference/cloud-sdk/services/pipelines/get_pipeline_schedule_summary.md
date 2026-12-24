@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read health summary, recent runs matrix, staleness, and CU projection for a Pipeline Schedule (GET /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/summary). | Cloud"
+description: "Retrieve the health summary, recent runs matrix, staleness, and CU projection for a Pipeline Schedule through `GET /v2/pipelines/{pipelineId}/schedules/{scheduleId}/summary`. | Cloud"
 sidebar_position: 284
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_schedule_summary()
 
-Read health summary, recent runs matrix, staleness, and CU projection for a Pipeline Schedule (GET /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/summary).
+Retrieve the health summary, recent runs matrix, staleness, and CU projection for a Pipeline Schedule through `GET /v2/pipelines/{pipelineId}/schedules/{scheduleId}/summary`.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,7 +43,7 @@ get_pipeline_schedule_summary(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Pipeline identifier for the Pipeline whose schedule summary is requested.
 - **schedule_id** (*str*) -
 
     **[REQUIRED]**

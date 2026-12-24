@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Grant Role to Group (PUT /v2/groups/\\{groupId\\}/roles/\\{roleId\\}). | Cloud"
+description: "Grant a role to a SCIM group by calling `PUT /v2/groups/{groupId}/roles/{roleId}`. | Cloud"
 sidebar_position: 2
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_acl_group_role()
 
-Grant Role to Group (PUT /v2/groups/\{groupId\}/roles/\{roleId\}).
+Grant a role to a SCIM group by calling `PUT /v2/groups/{groupId}/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 

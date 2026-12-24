@@ -49,7 +49,7 @@ revoke_privilege(
     Name of the collection that the revoked privilege applies to.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Accepts additional keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

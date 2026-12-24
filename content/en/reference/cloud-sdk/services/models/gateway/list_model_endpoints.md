@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List active Zilliz Proxy platform models and project model endpoints in a region (GET /v2/models/endpoints). | Cloud"
+description: "Return the active Zilliz Proxy platform models and project model endpoints for a region via `GET /v2/models/endpoints`. | Cloud"
 sidebar_position: 413
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_model_endpoints()
 
-List active Zilliz Proxy platform models and project model endpoints in a region (GET /v2/models/endpoints).
+Return the active Zilliz Proxy platform models and project model endpoints for a region via `GET /v2/models/endpoints`.
 
 ## Request syntax\{#request-syntax}
 

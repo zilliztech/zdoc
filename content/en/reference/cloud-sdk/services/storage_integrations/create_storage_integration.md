@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Storage Integration (POST /v2/storageIntegrations). | Cloud"
+description: "Creates a storage integration for a bucket, container, or storage name by sending `POST /v2/storageIntegrations`. | Cloud"
 sidebar_position: 164
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_storage_integration()
 
-Create Storage Integration (POST /v2/storageIntegrations).
+Creates a storage integration for a bucket, container, or storage name by sending `POST /v2/storageIntegrations`.
 
 ## Request syntax\{#request-syntax}
 

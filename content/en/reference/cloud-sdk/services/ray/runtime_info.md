@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read the active Ray cluster Python and Ray runtime versions in this region (`GET /v2/environments/ray-runtime`). | Cloud"
+description: "Read the Python and Ray runtime versions of the active Ray cluster in this region (`GET /v2/environments/ray-runtime`). | Cloud"
 sidebar_position: 438
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # runtime_info()
 
-Read the active Ray cluster Python and Ray runtime versions in this region (`GET /v2/environments/ray-runtime`).
+Read the Python and Ray runtime versions of the active Ray cluster in this region (`GET /v2/environments/ray-runtime`).
 
 ## Request syntax\{#request-syntax}
 
@@ -36,10 +36,10 @@ runtime_info(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Call ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and poll until READY. | Cloud"
+description: "Invoke ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and poll until READY. | Cloud"
 sidebar_position: 436
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # prepare()
 
-Call ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and poll until READY.
+Invoke ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and poll until READY.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,40 +44,40 @@ prepare(
 
 - **head_cu** (*int | None*) -
 
-    Ray head compute units.
+    Number of compute units for the Ray head.
 - **worker_cu** (*int | None*) -
 
-    Ray worker compute units.
+    Compute units allocated to Ray workers.
 - **worker_count** (*int | None*) -
 
-    Number of Ray workers.
+    Number of Ray workers requested for the cluster.
 - **client_python_version** (*str | None*) -
 
-    Client Python version used for compatibility pre-flight checks.
+    Python version of the client, used for compatibility pre-flight checks.
 - **client_engine_version** (*str | None*) -
 
-    Client engine version used for compatibility pre-flight checks.
+    Engine version of the client, used for compatibility pre-flight checks.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Timeout, in seconds, applied to gRPC calls.
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    Cap on transient `UNAVAILABLE` retries while waiting for the cluster.
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    Optional callback called with every `PrepareStatus` update.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Explicitly provided gRPC endpoint to target.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Whether to use a plaintext, insecure gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Extra gRPC channel options, supplied as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used to verify TLS.
 
 **TRANSPORT PARAMETERS:**
 

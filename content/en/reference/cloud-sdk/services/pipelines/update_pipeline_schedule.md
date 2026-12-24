@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update a Cron schedule of a Pipeline (PATCH /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}). | Cloud"
+description: "Modify a Pipeline's Cron schedule through `PATCH /v2/pipelines/{pipelineId}/schedules/{scheduleId}`. | Cloud"
 sidebar_position: 304
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_pipeline_schedule()
 
-Update a Cron schedule of a Pipeline (PATCH /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}).
+Modify a Pipeline's Cron schedule through `PATCH /v2/pipelines/{pipelineId}/schedules/{scheduleId}`.
 
 ## Request syntax\{#request-syntax}
 

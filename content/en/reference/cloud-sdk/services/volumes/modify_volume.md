@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Volume (PATCH /v2/volumes/\\{VOLUME_NAME\\}). | Cloud"
+description: "Modify the description of a volume (PATCH /v2/volumes/\\{VOLUME_NAME\\}). | Cloud"
 sidebar_position: 490
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_volume()
 
-Update Volume (PATCH /v2/volumes/\{VOLUME_NAME\}).
+Modify the description of a volume (PATCH /v2/volumes/\{VOLUME_NAME\}).
 
 ## Request syntax\{#request-syntax}
 

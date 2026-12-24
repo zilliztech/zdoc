@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a project-scoped model endpoint in a region (DELETE /v2/models/endpoints/\\{endpointId\\}). | Cloud"
+description: "Delete a model endpoint scoped to a project and region via `DELETE /v2/models/endpoints/{endpointId}`. | Cloud"
 sidebar_position: 407
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_model_endpoint()
 
-Delete a project-scoped model endpoint in a region (DELETE /v2/models/endpoints/\{endpointId\}).
+Delete a model endpoint scoped to a project and region via `DELETE /v2/models/endpoints/{endpointId}`.
 
 ## Request syntax\{#request-syntax}
 

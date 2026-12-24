@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Spark JAR Job (POST /v2/projects/\\{projectId\\}/jobs/jar). | Cloud"
+description: "Create a Spark JAR job with `POST /v2/projects/{projectId}/jobs/jar`. | Cloud"
 sidebar_position: 454
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_jar_job()
 
-Create Spark JAR Job (POST /v2/projects/\{projectId\}/jobs/jar).
+Create a Spark JAR job with `POST /v2/projects/{projectId}/jobs/jar`.
 
 ## Request syntax\{#request-syntax}
 
@@ -52,43 +52,43 @@ create_spark_jar_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Key used to make the request idempotent.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional descriptive text for the resource.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **input** (*Mapping[str, Any] | None*) -
 
-    Input data resource reference for the job.
+    Reference to the job's input data resource.
 - **output** (*Mapping[str, Any] | None*) -
 
-    Output data resource reference for the job.
+    Reference to the job's output data resource.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Resource size assigned to the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Timeout for the job, in seconds.
 - **artifact** (*Mapping[str, Any] | None*) -
 
-    Spark job artifact: a `volume://` URI or mapping with the artifact location.
+    Spark job artifact, provided either as a `volume://` URI or as a mapping that gives the artifact location.
 - **main_class** (*str | None*) -
 
-    Main class of the Spark JAR.
+    Main class specified for the Spark JAR.
 - **arguments** (*list[str] | None*) -
 
-    Command-line arguments passed to the job or script.
+    Command-line arguments supplied to the job or script.
 - **job_parameters** (*Mapping[str, Any] | None*) -
 
-    Template parameters for placeholder substitution in job arguments.
+    A mapping of template names to the values substituted into the JAR job arguments.
 - **spark_conf** (*Mapping[str, Any] | None*) -
 
-    Allowed Spark configuration overrides.
+    Spark configuration overrides allowed for the job.
 
 **TRANSPORT PARAMETERS:**
 

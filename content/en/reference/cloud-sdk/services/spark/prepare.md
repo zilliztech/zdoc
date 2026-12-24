@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Call ComputeProxy/Prepare(ENGINE_SPARK) and poll until READY or failure. | Cloud"
+description: "Invoke ComputeProxy/Prepare(ENGINE_SPARK), polling until READY or until the request fails. | Cloud"
 sidebar_position: 445
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # prepare()
 
-Call ComputeProxy/Prepare(ENGINE_SPARK) and poll until READY or failure.
+Invoke ComputeProxy/Prepare(ENGINE_SPARK), polling until READY or until the request fails.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,37 +43,37 @@ prepare(
 
 - **driver_cu** (*int | None*) -
 
-    Driver compute units.
+    Compute units assigned to the driver.
 - **executor_cu** (*int | None*) -
 
-    Executor compute units.
+    Compute units allocated to the Spark executor.
 - **executor_count** (*int | None*) -
 
-    Number of Spark executors.
+    How many Spark executors to use.
 - **client_engine_version** (*str | None*) -
 
-    Client engine version used for compatibility pre-flight checks.
+    Client engine version supplied for compatibility pre-flight checks.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Timeout, in seconds, applied to gRPC calls.
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster.
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    Optional callback that receives each `PrepareStatus` update.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Explicit endpoint target for gRPC connections.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Use a plaintext (insecure) gRPC channel when enabled.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Extra gRPC channel options supplied as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used to verify TLS.
 
 **TRANSPORT PARAMETERS:**
 

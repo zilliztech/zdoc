@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Volume Files (GET /v2/volumes/\\{VOLUME_NAME\\}/files). | Cloud"
+description: "List files in a volume, optionally filtered by a path prefix (GET /v2/volumes/\\{VOLUME_NAME\\}/files). | Cloud"
 sidebar_position: 488
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_volume_files()
 
-List Volume Files (GET /v2/volumes/\{VOLUME_NAME\}/files).
+List files in a volume, optionally filtered by a path prefix (GET /v2/volumes/\{VOLUME_NAME\}/files).
 
 ## Request syntax\{#request-syntax}
 

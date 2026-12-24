@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a PySpark batch job from a ``volume://<volume>/<path>.py`` URI or artifact mapping. | Cloud"
+description: "Launch a PySpark batch job defined by a ``volume://<volume>/<path>.py`` URI or an artifact mapping. | Cloud"
 sidebar_position: 473
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_pyspark()
 
-Submit a PySpark batch job from a ``volume://<volume>/<path>.py`` URI or artifact mapping.
+Launch a PySpark batch job defined by a ``volume://<volume>/<path>.py`` URI or an artifact mapping.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,16 +36,16 @@ submit_pyspark(
 
     **[REQUIRED]**
 
-    Spark job artifact: a `volume://` URI or mapping with the artifact location.
+    Artifact for the Spark job, provided as a `volume://` URI or a mapping that specifies the artifact location.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments that pass through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

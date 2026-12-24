@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Cancel Spark Job (POST /v2/projects/\\{projectId\\}/jobs/\\{jobId\\}/cancel). | Cloud"
+description: "Cancel a Spark job with `POST /v2/projects/{projectId}/jobs/{jobId}/cancel`. | Cloud"
 sidebar_position: 449
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel_spark_job()
 
-Cancel Spark Job (POST /v2/projects/\{projectId\}/jobs/\{jobId\}/cancel).
+Cancel a Spark job with `POST /v2/projects/{projectId}/jobs/{jobId}/cancel`.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,12 +40,12 @@ cancel_spark_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **job_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Job ID to cancel.
 
 **TRANSPORT PARAMETERS:**
 

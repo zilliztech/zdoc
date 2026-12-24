@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Service Account (POST /v2/serviceAccounts). | Cloud"
+description: "Creates a service account, optionally with an organization role ID and project assignments, by sending `POST /v2/serviceAccounts`. | Cloud"
 sidebar_position: 149
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_create()
 
-Create Service Account (POST /v2/serviceAccounts).
+Creates a service account, optionally with an organization role ID and project assignments, by sending `POST /v2/serviceAccounts`.
 
 ## Request syntax\{#request-syntax}
 

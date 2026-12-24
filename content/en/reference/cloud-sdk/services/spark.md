@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Data-plane client for on-demand Spark Connect sessions via Compute Gateway. | Cloud"
+description: "Client for the Spark data plane that supports on-demand Spark Connect sessions through Compute Gateway. | Cloud"
 sidebar_position: 440
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # spark
 
-Data-plane client for on-demand Spark Connect sessions via Compute Gateway.
+Client for the Spark data plane that supports on-demand Spark Connect sessions through Compute Gateway.
+
+Defined in `zilliz_sdk.data.spark`, `SparkDataClient` provides data-plane access to Spark Connect sessions created on demand through Compute Gateway.
 
 ## Client\{#client}
 

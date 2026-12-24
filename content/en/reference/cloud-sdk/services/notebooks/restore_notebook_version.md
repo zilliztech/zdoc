@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Restore the CURRENT draft cells and default environment binding from a saved HISTORY version (POST /v2/notebooks/\\{notebookId\\}/versions/\\{versionId\\}/restore). | Cloud"
+description: "Restores a Notebook's CURRENT draft cells and default environment binding from a saved HISTORY version by sending `POST /v2/notebooks/{notebookId}/versions/{versionId}/restore`. | Cloud"
 sidebar_position: 254
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_notebook_version()
 
-Restore the CURRENT draft cells and default environment binding from a saved HISTORY version (POST /v2/notebooks/\{notebookId\}/versions/\{versionId\}/restore).
+Restores a Notebook's CURRENT draft cells and default environment binding from a saved HISTORY version by sending `POST /v2/notebooks/{notebookId}/versions/{versionId}/restore`.
 
 ## Request syntax\{#request-syntax}
 

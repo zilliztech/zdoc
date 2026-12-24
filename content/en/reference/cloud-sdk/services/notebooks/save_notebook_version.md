@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Save the Notebook document as an immutable HISTORY version (POST /v2/notebooks/\\{notebookId\\}/versions). | Cloud"
+description: "Saves the Notebook document as an immutable HISTORY version by sending `POST /v2/notebooks/{notebookId}/versions`. | Cloud"
 sidebar_position: 258
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # save_notebook_version()
 
-Save the Notebook document as an immutable HISTORY version (POST /v2/notebooks/\{notebookId\}/versions).
+Saves the Notebook document as an immutable HISTORY version by sending `POST /v2/notebooks/{notebookId}/versions`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Project (PATCH /v2/projects/\\{projectId\\}). | Cloud"
+description: "Apply updates to a project using `PATCH /v2/projects/{projectId}`. | Cloud"
 sidebar_position: 140
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_project()
 
-Update Project (PATCH /v2/projects/\{projectId\}).
+Apply updates to a project using `PATCH /v2/projects/{projectId}`.
 
 ## Request syntax\{#request-syntax}
 

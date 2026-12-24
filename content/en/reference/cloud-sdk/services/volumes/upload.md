@@ -19,12 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Uploads a local file or directory into a managed volume, with multipart transfer and retry support.
 
-Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:
-uploading a single file to a non-empty target without a trailing ``/`` (for example
-``"volume://vol/dir/file.parquet"`` or ``remote_path="dir/file.parquet"``) writes directly to that
-exact object key, whereas an empty target, a trailing ``/`` (``"dir/"``), or a directory source
-treats ``remote_path`` as a target directory prefix. Pass ``exact_path=True`` or ``exact_path=False``
-explicitly to override this inference.
+When ``exact_path`` is omitted, upload behavior follows the trailing-slash conventions of ``zilliz volume cp`` and ``s3 cp``. If a single file is uploaded to a non-empty target that lacks a trailing ``/`` (for example, ``"volume://vol/dir/file.parquet"`` or ``remote_path="dir/file.parquet"``), the file is written directly to that exact object key. Conversely, an empty target, a target ending with ``/`` (``"dir/"``), or a directory source treats ``remote_path`` as a directory prefix. Set ``exact_path=True`` or ``exact_path=False`` to override the inferred behavior.
 
 ## Request syntax\{#request-syntax}
 

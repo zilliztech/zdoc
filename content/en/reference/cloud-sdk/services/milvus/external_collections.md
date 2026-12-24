@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Job operations for Milvus external collections under `/v2/vectordb/jobs/external_collection/*`.
 
+Use `MilvusExternalCollectionsClient` to manage jobs for external collections in Milvus.
+
 ## Client\{#client}
 
 ```python

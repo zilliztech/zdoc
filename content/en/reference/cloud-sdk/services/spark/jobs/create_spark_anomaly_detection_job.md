@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Spark Anomaly Detection Job (POST /v2/projects/\\{projectId\\}/jobs/anomaly-detection). | Cloud"
+description: "Create a Spark anomaly detection job with `POST /v2/projects/{projectId}/jobs/anomaly-detection`. | Cloud"
 sidebar_position: 451
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_anomaly_detection_job()
 
-Create Spark Anomaly Detection Job (POST /v2/projects/\{projectId\}/jobs/anomaly-detection).
+Create a Spark anomaly detection job with `POST /v2/projects/{projectId}/jobs/anomaly-detection`.
 
 ## Request syntax\{#request-syntax}
 
@@ -51,40 +51,40 @@ create_spark_anomaly_detection_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which to create the job.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Key used to make the request idempotent.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the resource.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **input** (*Mapping[str, Any] | None*) -
 
-    Input data resource reference for the job.
+    Reference to the input data resource for the job.
 - **output** (*Mapping[str, Any] | None*) -
 
-    Output data resource reference for the job.
+    Reference to the data resource that stores the job output.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Resource size allocated to the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Maximum duration of the job, in seconds.
 - **primary_key_field** (*str | None*) -
 
-    Primary key field name.
+    Name of the field used as the primary key.
 - **vector_field** (*str | None*) -
 
-    Vector field name.
+    Name of the vector field for the anomaly detection job.
 - **output_with_features** (*bool | None*) -
 
-    Whether to output feature vectors.
+    Controls whether feature vectors are included in the job output.
 - **top_k** (*int | None*) -
 
-    Number of top anomalies to return.
+    Number of top-ranked anomalies to return.
 
 **TRANSPORT PARAMETERS:**
 

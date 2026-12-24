@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Unassign Service Account from Project (DELETE /v2/serviceAccounts/\\{serviceAccountId\\}/projectAssignments/\\{projectId\\}). | Cloud"
+description: "Removes a service account from a Zilliz Cloud project by sending `DELETE /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`. | Cloud"
 sidebar_position: 161
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_unassign()
 
-Unassign Service Account from Project (DELETE /v2/serviceAccounts/\{serviceAccountId\}/projectAssignments/\{projectId\}).
+Removes a service account from a Zilliz Cloud project by sending `DELETE /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}`.
 
 ## Request syntax\{#request-syntax}
 

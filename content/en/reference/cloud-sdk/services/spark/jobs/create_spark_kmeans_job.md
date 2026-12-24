@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Spark KMeans Job (POST /v2/projects/\\{projectId\\}/jobs/kmeans). | Cloud"
+description: "Create a Spark KMeans job with `POST /v2/projects/{projectId}/jobs/kmeans`. | Cloud"
 sidebar_position: 455
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_kmeans_job()
 
-Create Spark KMeans Job (POST /v2/projects/\{projectId\}/jobs/kmeans).
+Create a Spark KMeans job with `POST /v2/projects/{projectId}/jobs/kmeans`.
 
 ## Request syntax\{#request-syntax}
 
@@ -51,44 +51,44 @@ create_spark_kmeans_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **metric** (*str*) -
 
     **[REQUIRED]**
 
-    Distance metric (`L2` or `COSINE`).
+    Distance metric used for the job, either `L2` or `COSINE`.
 - **num_clusters** (*int*) -
 
     **[REQUIRED]**
 
-    Number of clusters.
+    Number of clusters for the KMeans job.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Key that makes the request idempotent.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the resource.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **input** (*Mapping[str, Any] | None*) -
 
-    Input data resource reference for the job.
+    Reference to the input data resource used by the job.
 - **output** (*Mapping[str, Any] | None*) -
 
-    Output data resource reference for the job.
+    Reference to the output data resource for the job.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Resource size setting for the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Timeout for the job, in seconds.
 - **primary_key_field** (*str | None*) -
 
-    Primary key field name.
+    Name of the primary key field.
 - **vector_field** (*str | None*) -
 
-    Vector field name.
+    Name of the vector field for the job.
 
 **TRANSPORT PARAMETERS:**
 

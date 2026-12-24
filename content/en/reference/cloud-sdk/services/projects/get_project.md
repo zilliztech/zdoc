@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Project (GET /v2/projects/\\{projectId\\}). | Cloud"
+description: "Retrieve a project's details via `GET /v2/projects/{projectId}`. | Cloud"
 sidebar_position: 138
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_project()
 
-Describe Project (GET /v2/projects/\{projectId\}).
+Retrieve a project's details via `GET /v2/projects/{projectId}`.
 
 ## Request syntax\{#request-syntax}
 

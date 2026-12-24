@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Stream live cell output deltas and state transitions over Server-Sent Events (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/stream). | Cloud"
+description: "Open a Server-Sent Events stream that emits live cell output deltas and state transitions for an execution (`GET /v2/notebooks/{notebookId}/executions/{executionId}/stream`). | Cloud"
 sidebar_position: 262
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_notebook_execution()
 
-Stream live cell output deltas and state transitions over Server-Sent Events (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/stream).
+Open a Server-Sent Events stream that emits live cell output deltas and state transitions for an execution (`GET /v2/notebooks/{notebookId}/executions/{executionId}/stream`).
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read aggregated model gateway token and request usage for a project in a region (GET /v2/models/usage). | Cloud"
+description: "Retrieve aggregated model gateway token and request usage for a project and region using `GET /v2/models/usage`. | Cloud"
 sidebar_position: 411
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_model_usage()
 
-Read aggregated model gateway token and request usage for a project in a region (GET /v2/models/usage).
+Retrieve aggregated model gateway token and request usage for a project and region using `GET /v2/models/usage`.
 
 ## Request syntax\{#request-syntax}
 

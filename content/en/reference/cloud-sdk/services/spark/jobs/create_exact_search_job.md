@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Exact Search Job (POST /v2/projects/\\{projectId\\}/jobs/exactSearch). | Cloud"
+description: "Create an exact search job with `POST /v2/projects/{projectId}/jobs/exactSearch`. | Cloud"
 sidebar_position: 450
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_exact_search_job()
 
-Create Exact Search Job (POST /v2/projects/\{projectId\}/jobs/exactSearch).
+Create an exact search job with `POST /v2/projects/{projectId}/jobs/exactSearch`.
 
 ## Request syntax\{#request-syntax}
 
@@ -48,39 +48,39 @@ create_exact_search_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **input** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Input data resource reference for the job.
+    Reference to the job's input data resource.
 - **output** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Output data resource reference for the job.
+    Reference to the job's output data resource.
 - **query** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Volume query dataset and exact-search parameters.
+    Volume query dataset and its exact-search parameters.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Idempotency key associated with the request.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the resource.
 - **resource_size** (*str | None*) -
 
-    Resource size for the job.
+    Resource size configured for the job.
 - **timeout_seconds** (*int | None*) -
 
-    Job timeout in seconds.
+    Timeout for the job, expressed in seconds.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark primary-key deduplication job. | Cloud"
+description: "Submit a managed Spark job that deduplicates by primary key. | Cloud"
 sidebar_position: 468
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_dedup_pk()
 
-Submit a managed Spark primary-key deduplication job.
+Submit a managed Spark job that deduplicates by primary key.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ submit_dedup_pk(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments that are forwarded to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

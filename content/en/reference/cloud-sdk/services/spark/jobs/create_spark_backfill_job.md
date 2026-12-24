@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Spark Backfill Job (POST /v2/projects/\\{projectId\\}/jobs/backfill). | Cloud"
+description: "Create a Spark backfill job with `POST /v2/projects/{projectId}/jobs/backfill`. | Cloud"
 sidebar_position: 452
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_backfill_job()
 
-Create Spark Backfill Job (POST /v2/projects/\{projectId\}/jobs/backfill).
+Create a Spark backfill job with `POST /v2/projects/{projectId}/jobs/backfill`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,13 +42,13 @@ create_spark_backfill_job(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used when creating the Spark backfill job.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Idempotency key supplied with the Spark backfill job creation request.
 - **body** (*Mapping[str, Any] | None*) -
 
-    Raw Spark backfill job request body.
+    Raw request payload for the Spark backfill job.
 
 **TRANSPORT PARAMETERS:**
 

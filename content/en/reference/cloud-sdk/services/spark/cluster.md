@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Context manager that connects a SparkSession and calls stop() on exit. | Cloud"
+description: "Context manager that provides a connected SparkSession and invokes stop() when leaving the block. | Cloud"
 sidebar_position: 443
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # cluster()
 
-Context manager that connects a SparkSession and calls stop() on exit.
+Context manager that provides a connected SparkSession and invokes stop() when leaving the block.
 
-Use this when an entire Spark phase should terminate the remote companion cluster
-immediately upon leaving the ``with`` block (stopping billing). For interactive
-exploration that keeps the warm remote cluster alive across cells, use ``connect()``.
+Use this context manager when a complete Spark phase should terminate the remote companion cluster as soon as the ``with`` block exits, stopping billing; for interactive exploration that keeps the warm remote cluster alive across cells, use ``connect()`` instead.
 
 ## Request syntax\{#request-syntax}
 
@@ -58,70 +56,70 @@ cluster(
 
 - **driver_cu** (*int | None*) -
 
-    Driver compute units.
+    Compute units assigned to the Spark driver.
 - **executor_cu** (*int | None*) -
 
-    Executor compute units.
+    The compute units allocated to each Spark executor.
 - **executor_count** (*int | None*) -
 
-    Number of Spark executors.
+    The count of Spark executors used for the cluster.
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    Timeout, in seconds, applied to each gRPC call.
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster.
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    Optional callback that receives each `PrepareStatus` update.
 - **collect_row_limit** (*int | None*) -
 
-    Maximum number of rows a Spark DataFrame action may collect.
+    Caps the number of rows a Spark DataFrame action can collect.
 - **enable_row_cap** (*bool*) -
 
-    Enforce the client-side collect row limit.
+    Whether the client-side cap on collected rows is enforced.
 - **enable_progress** (*bool*) -
 
-    Show Spark progress output.
+    Controls whether Spark progress output is displayed.
 - **enable_cell_tags** (*bool*) -
 
-    Attach cell-correlation tags to Spark requests.
+    Controls whether Spark requests carry cell-correlation tags.
 - **session_tags** (*Sequence[str]*) -
 
-    Additional Spark session tags.
+    Extra tags to attach to the Spark session.
 - **max_retries** (*int | None*) -
 
-    Maximum number of retries.
+    Maximum number of retry attempts.
 - **force_rebuild** (*bool*) -
 
-    Force the compute cluster to rebuild.
+    Forces the compute cluster to be rebuilt.
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    Explicit gRPC target endpoint for the connection.
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    Whether to connect over an insecure, plaintext gRPC channel.
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    Additional gRPC channel options provided as `(name, value)` pairs.
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    PEM-encoded root certificates used to verify TLS.
 - **user_id** (*str | None*) -
 
-    Organization member user ID.
+    User ID of the organization member.
 - **session_id** (*str | None*) -
 
-    Spark Connect session ID.
+    Identifier of the Spark Connect session to use.
 - **params** (*Mapping[str, str] | None*) -
 
-    Additional Spark Connect channel parameters.
+    Additional parameters for the Spark Connect channel.
 - **frame_output** (*Callable[[Any], dict[str, Any]] | None*) -
 
-    Optional callback converting a Spark DataFrame result to a dict.
+    Optional callable that converts a Spark DataFrame result into a dictionary.
 - **interrupt** (*bool*) -
 
-    Interrupt running Spark statements when stopping or closing the session.
+    Whether to interrupt running Spark statements when the session is stopped or closed.
 
 **TRANSPORT PARAMETERS:**
 

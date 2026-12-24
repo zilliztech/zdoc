@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a Spark JAR batch job from a ``volume://<volume>/<path>.jar`` URI or artifact mapping. | Cloud"
+description: "Submit a Spark JAR batch job using either a ``volume://<volume>/<path>.jar`` URI or an artifact mapping. | Cloud"
 sidebar_position: 471
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_jar()
 
-Submit a Spark JAR batch job from a ``volume://<volume>/<path>.jar`` URI or artifact mapping.
+Submit a Spark JAR batch job using either a ``volume://<volume>/<path>.jar`` URI or an artifact mapping.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,21 +37,21 @@ submit_jar(
 
     **[REQUIRED]**
 
-    Spark job artifact: a `volume://` URI or mapping with the artifact location.
+    Spark job artifact, given as a `volume://` URI or a mapping that specifies the artifact location.
 - **main_class** (*str*) -
 
     **[REQUIRED]**
 
-    Main class of the Spark JAR.
+    Main class within the Spark JAR.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments to pass to the underlying client when submitting the JAR.
 
 **TRANSPORT PARAMETERS:**
 

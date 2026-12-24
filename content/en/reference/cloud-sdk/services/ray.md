@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Data-plane client for on-demand Ray clusters, connecting via the Compute Gateway.
 
+The `RayDataClient` in `zilliz_sdk.data.ray` serves as the data-plane entry point for working with on-demand Ray clusters through the Compute Gateway.
+
 ## Client\{#client}
 
 ```python

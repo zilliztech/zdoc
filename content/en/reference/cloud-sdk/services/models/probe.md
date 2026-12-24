@@ -71,7 +71,7 @@ probe(
     Authentication settings specific to the provider.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    The provider API key supplied for authentication.
 - **endpoint_url** (*str | None*) -
 
     URL of the upstream provider endpoint.

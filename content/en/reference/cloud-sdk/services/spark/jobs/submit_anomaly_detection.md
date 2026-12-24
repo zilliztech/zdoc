@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark anomaly-detection job. | Cloud"
+description: "Launch a managed Spark job for anomaly detection. | Cloud"
 sidebar_position: 465
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_anomaly_detection()
 
-Submit a managed Spark anomaly-detection job.
+Launch a managed Spark job for anomaly detection.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ submit_anomaly_detection(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the operation.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

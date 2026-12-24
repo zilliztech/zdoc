@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Cancel a running Spark batch job by ID. | Cloud"
+description: "Cancel an active Spark batch job using its job ID. | Cloud"
 sidebar_position: 448
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel()
 
-Cancel a running Spark batch job by ID.
+Cancel an active Spark batch job using its job ID.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,13 +35,13 @@ cancel(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the Spark batch job to cancel.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project ID.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

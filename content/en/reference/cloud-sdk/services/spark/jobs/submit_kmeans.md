@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark K-Means clustering job. | Cloud"
+description: "Start a managed Spark job that performs K-Means clustering. | Cloud"
 sidebar_position: 472
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_kmeans()
 
-Submit a managed Spark K-Means clustering job.
+Start a managed Spark job that performs K-Means clustering.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,21 +37,21 @@ submit_kmeans(
 
     **[REQUIRED]**
 
-    Distance metric (`L2` or `COSINE`).
+    Distance metric to use; allowed values are `L2` and `COSINE`.
 - **num_clusters** (*int*) -
 
     **[REQUIRED]**
 
-    Number of clusters.
+    Number of clusters to form.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 
