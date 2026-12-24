@@ -225,6 +225,58 @@ it('limits the independently enumerated historical census to its own producer, r
   ]) expect(await observation).toEqual({reason: 'BASE_SCAN_CENSUS_UNPROVEN'})
 })
 
+it('checks every dispatch window for the retired requested Fetch without treating a failed lookup as empty', async () => {
+  const {latestGuidesRun} = await import('../../adapters/updates/guides-run-metadata')
+  const start = Date.parse('2026-12-23T12:00:00Z')
+  const repository = {id: 660446555, full_name: 'zilliztech/zdoc'}
+  const run = {id: 1, repository, workflow_id: 83360731, status: 'completed', conclusion: 'success',
+    head_sha: 'a'.repeat(40), run_attempt: 1, updated_at: '2026-12-23T12:30:00Z'}
+  const old = {...run, id: 2, workflow_id: 355332213, path: '.github/workflows/fetch-guides-requested.yml',
+    event: 'workflow_dispatch', head_branch: 'other', created_at: '2026-10-14T00:00:00Z', updated_at: '2026-12-23T11:59:59Z'}
+  const unrelated = {...old, workflow_id: 42, path: '.github/workflows/other.yml', status: 'in_progress'}
+  const listing = (rows: object[] = [], total = rows.length) => ({total_count: total, workflow_runs: rows})
+  const root = 'repos/zilliztech/zdoc/actions/'
+  const page = (range: string, n = 1) => root + 'runs?event=workflow_dispatch&created=' + range +
+    '&per_page=100&page=' + n + '&exclude_pull_requests=true'
+  const first = page('2026-10-14..2026-10-20'), last = page('%3E%3D2026-12-16')
+  const visits: string[] = []
+  const check = (pages: Record<string, unknown>, observed = run) => latestGuidesRun({zip: async () => new Uint8Array(), async get(path) {
+    if (path.includes('fetch-docs.yml/runs?')) return listing([observed])
+    if (path.includes('sync-master-tooling-to-dev.yml/runs?')) return listing()
+    if (!path.startsWith(root + 'runs?event=workflow_dispatch&')) throw Error('retired endpoint')
+    visits.push(path)
+    if (pages[path] instanceof Error) throw pages[path]
+    return pages[path] ?? listing()
+  }}, observed, start)
+  const full = Array.from({length: 100}, (_, i) => ({...unrelated, id: i + 10}))
+  const second = page('2026-10-14..2026-10-20', 2)
+  const paged = {[first]: listing(full, 101), [second]: listing([old], 101)}
+  expect(await check(paged)).toBe(true)
+  expect(visits).toEqual([first, second, ...['2026-10-21..2026-10-27', '2026-10-28..2026-11-03', '2026-11-04..2026-11-10',
+    '2026-11-11..2026-11-17', '2026-11-18..2026-11-24', '2026-11-25..2026-12-01', '2026-12-02..2026-12-08',
+    '2026-12-09..2026-12-15'].map(range => page(range)), last])
+  for (const patch of [{updated_at: '2026-12-23T12:00:00Z', run_attempt: 2}, {status: 'queued'}, {event: 'push'},
+    {repository: {...repository, id: 9}}, {workflow_id: 99}, {path: unrelated.path}, {path: ''}, {id: run.id},
+    {created_at: '2026-10-21T00:00:00Z'}, {updated_at: '2026-11-31T12:00:00Z'}, {run_attempt: 0}]) {
+    expect(await check({[first]: listing([{...old, ...patch}])}), JSON.stringify(patch)).toBe(false)
+  }
+  const recent = {...old, created_at: '2026-12-24T00:00:00Z', updated_at: '2026-12-24T00:00:01Z'}
+  for (const bad of [{[last]: listing([recent])}, {[first]: listing([old], 2)}, {[first]: listing(full, 1000)},
+    {...paged, [second]: listing([old], 102)}, {...paged, [second]: listing([full[0]], 101)},
+    {...paged, [second]: listing([{...old, status: 'in_progress'}], 101)},
+    {...paged, [last]: listing([{...recent, workflow_id: 42, path: unrelated.path}])}]) {
+    expect(await check(bad)).toBe(false)
+  }
+  await expect(check({[last]: Error('HTTP 404')})).rejects.toThrow('HTTP 404')
+  // A manual Fetch appears both on its own timeline and among repository dispatches.
+  const manual = {...run, event: 'workflow_dispatch', path: '.github/workflows/fetch-docs.yml', head_branch: 'master',
+    created_at: '2026-12-23T11:58:00Z', head_repository: repository, actor: {id: 4}, triggering_actor: {id: 4}}
+  expect(await check({[last]: listing([manual])}, manual)).toBe(true)
+  expect(await check({[last]: listing([{...manual, run_attempt: 2}])}, manual)).toBe(false)
+  expect(await check({[last]: listing([{...manual, head_branch: 'other'}])}, manual)).toBe(false)
+  expect(await check({}, manual)).toBe(false)
+})
+
 it('checks all three workflow histories and holds on newer activity, other attempts and incomplete pagination', async () => {
   const {latestGuidesRun} = await import('../../adapters/updates/selected-lifecycle')
   const row = {id: 1, repository: {id: 660446555}, workflow_id: 83360731, updated_at: new Date(now + 60000).toISOString(),

@@ -978,6 +978,67 @@ class PreparationTest(unittest.TestCase):
                 else:
                     f.verify()
 
+    def test_retired_requested_history(self):
+        start = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
+        run = dict(Fetch().run, updated_at=start.isoformat())
+        old = dict(run, id=2, workflow_id=355332213, path=".github/workflows/fetch-guides-requested.yml",
+                   event="workflow_dispatch", head_branch="other", created_at="2026-10-14T00:00:00Z",
+                   updated_at="2026-12-23T11:59:59Z", repository={"id": p.REPO_ID, "full_name": p.REPO})
+        other = dict(old, workflow_id=42, path=".github/workflows/other.yml", status="in_progress")
+        seen = []
+
+        def page(dates, number=1):
+            return (f"/actions/runs?event=workflow_dispatch&created={dates}"
+                    f"&per_page=100&page={number}&exclude_pull_requests=true")
+
+        def listing(rows, total=None):
+            return {"workflow_runs": rows, "total_count": len(rows) if total is None else total}
+
+        def check(pages, observed=run):
+            def get(path):
+                if "fetch-docs.yml/runs?" in path:
+                    return listing([observed])
+                if "sync-master-tooling-to-dev.yml/runs?" in path:
+                    return listing([])
+                self.assertTrue(path.startswith("/actions/runs?event=workflow_dispatch&"), path)
+                seen.append(path)
+                data = pages.get(path, listing([]))
+                if isinstance(data, Exception):
+                    raise data
+                return data
+            p.check_histories(get, observed, start)
+
+        first, second = (page("2026-10-14..2026-10-20", i) for i in (1, 2))
+        last = page("%3E%3D2026-12-16")
+        full = [dict(other, id=i + 1000) for i in range(100)]
+        paged = {first: listing(full, 101), second: listing([old], 101)}
+        check(paged)
+        self.assertEqual(seen, [first, second, *map(page, (
+            "2026-10-21..2026-10-27", "2026-10-28..2026-11-03", "2026-11-04..2026-11-10",
+            "2026-11-11..2026-11-17", "2026-11-18..2026-11-24", "2026-11-25..2026-12-01",
+            "2026-12-02..2026-12-08", "2026-12-09..2026-12-15")), last])
+        for patch in (dict(updated_at="2026-12-23T12:00:00Z"), dict(status="queued"), dict(event="push"),
+                      dict(repository={"id": 9}), dict(workflow_id=99), dict(path=other["path"]), dict(path=""),
+                      dict(id=run["id"]), dict(created_at="2026-10-21T00:00:00Z"),
+                      dict(updated_at="2026-11-31T12:00:00Z"), dict(run_attempt=0)):
+            with self.subTest(patch=patch), self.assertRaises(p.Hold):
+                check({first: listing([dict(old, **patch)])})
+        recent = dict(old, created_at="2026-12-24T00:00:00Z", updated_at="2026-12-24T00:00:01Z")
+        for bad in ({last: listing([recent])}, {first: listing([old], 2)}, {first: listing(full, 1000)},
+                    {**paged, second: listing([old], 102)}, {**paged, second: listing([full[0]], 101)},
+                    {**paged, second: listing([dict(old, status="in_progress")], 101)},
+                    {**paged, last: listing([dict(recent, workflow_id=42, path=other["path"])])}):
+            with self.assertRaises(p.Hold):
+                check(bad)
+        with self.assertRaisesRegex(RuntimeError, "HTTP 404"):
+            check({last: RuntimeError("HTTP 404")})
+        manual = dict(run, event="workflow_dispatch", repository=old["repository"], run_attempt=1,
+                      created_at="2026-12-23T11:58:00Z", updated_at="2026-12-23T12:30:00Z")
+        check({last: listing([manual])}, manual)
+        for rows in ([], [dict(manual, run_attempt=2)], [dict(manual, head_branch="other")]):
+            with self.assertRaises(p.Hold):
+                check({last: listing(rows)}, manual)
+
     def test_stale_scan_and_truncated_histories(self):
         f = Fetch()
         with self.assertRaisesRegex(p.Hold, "EXPIRED"):

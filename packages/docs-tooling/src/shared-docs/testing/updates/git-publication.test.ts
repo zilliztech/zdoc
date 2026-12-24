@@ -113,6 +113,7 @@ function fixture(both = false) {
     if (endpoint.endsWith('/branches/master')) return {name: 'master', protected: true, commit: {sha: master}}
     if (endpoint.endsWith('/branches/dev')) return {name: 'dev', commit: {sha: dev}}
     if (endpoint.endsWith('/runs/123')) return run
+    if (endpoint.includes('/actions/runs?event=workflow_dispatch&')) return {total_count: 0, workflow_runs: []}
     if (endpoint.includes('/workflows/')) return endpoint.includes('sync-master-tooling') ?
       {total_count: 1, workflow_runs: [run]} : {total_count: 0, workflow_runs: []}
     if (endpoint.includes('/jobs?')) return {total_count: 1, jobs: [job]}
@@ -196,7 +197,12 @@ it('stages one Git ZIP and independently rechecks both heads, the latest scan an
   const upstream = 'repos/milvus-io/milvus-docs'
   const ref = (base: string, branch: string, sha: string) => row(base + '/git/ref/heads/' + branch, {ref: 'refs/heads/' + branch, object: {type: 'commit', sha}})
   const final = [...acquisition, row(root + '/branches/master', {name: 'master', protected: true, commit: {sha: f.master}}),
-    row(workflows + 'fetch-docs.yml/runs' + query(70), empty), row(workflows + 'fetch-guides-requested.yml/runs' + query(70), empty),
+    row(workflows + 'fetch-docs.yml/runs' + query(70), empty),
+    ...Array.from({length: 10}, (_, i) => {
+      const day = (offset: number) => new Date(scanStartMs + (i * 7 - 70 + offset) * 86400_000).toISOString().slice(0, 10)
+      const range = i === 9 ? '%3E%3D' + day(0) : day(0) + '..' + day(6)
+      return row(root + '/actions/runs?event=workflow_dispatch&created=' + range + '&per_page=100&page=1&exclude_pull_requests=true', empty)
+    }),
     row(workflows + 'sync-master-tooling-to-dev.yml/runs' + query(35), latest),
     row(root, {id: 660446555, full_name: 'zilliztech/zdoc'}), row(upstream, {id: 267273319, full_name: 'milvus-io/milvus-docs'}),
     ref(root, 'master', f.master), ref(root, 'dev', f.dev), ref(upstream, 'v3.0.x', pin)]

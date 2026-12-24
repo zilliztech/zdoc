@@ -93,6 +93,58 @@ export function batchSelectionArtifact(run: Row, jobs: Row[], artifacts: Row[]) 
   return selection
 }
 
+// The requested lane was dispatch-only until df3854c177 retired it. Pre-retirement
+// evidence has a sealed, workflow-specific request sequence. Derive the protocol
+// from the authenticated scan time, never the local clock or an HTTP failure.
+const requestedRetiredAt = Date.parse('2026-12-19T11:10:40Z')
+const requestedWorkflow = 355332213
+const requestedPath = '.github/workflows/fetch-guides-requested.yml'
+const dayMs = 24 * 3600_000
+
+function dispatchTime(value: unknown) {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value)) return NaN
+  const time = Date.parse(value)
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 19) === value.slice(0, 19) ? time : NaN
+}
+
+async function checkRequestedHistory(api: ReadonlyGitHub, observed: Row, started: number) {
+  // The repository list is capped at 1,000 results per filtered query. Windows
+  // are inclusive UTC calendar dates. Leave the latest open for new attempts.
+  const ids = new Set<number>()
+  const date = (daysAgo: number) => new Date(started - daysAgo * dayMs).toISOString().slice(0, 10)
+  for (let days = 70; days > 0; days -= 7) {
+    const from = date(days), through = days === 7 ? undefined : date(days - 6)
+    const range = through ? from + '..' + through : '%3E%3D' + from
+    let total: number | undefined
+    for (let page = 1; page <= 10; page++) {
+      const data = object(await api.get(`${apiRoot}/actions/runs?event=workflow_dispatch&created=${range}` +
+        `&per_page=100&page=${page}&exclude_pull_requests=true`))
+      const count = data.total_count
+      if (!Number.isSafeInteger(count) || count < 0 || count >= 1000 || (total !== undefined && total !== count) ||
+          !Array.isArray(data.workflow_runs) || data.workflow_runs.length !== Math.min(100, count - 100 * (page - 1))) return false
+      total = count
+      for (const row of data.workflow_runs) {
+        if (!Number.isSafeInteger(row?.id) || row.id <= 0 || ids.has(row.id) ||
+            row.repository?.id !== 660446555 || row.repository.full_name !== 'zilliztech/zdoc' ||
+            row.event !== 'workflow_dispatch' || !Number.isSafeInteger(row.workflow_id) || row.workflow_id <= 0 ||
+            !Number.isSafeInteger(row.run_attempt) || row.run_attempt <= 0 ||
+            typeof row.path !== 'string' || !/^\.github\/workflows\/[\w.-]+\.ya?ml$/.test(row.path)) return false
+        ids.add(row.id)
+        const created = dispatchTime(row.created_at), updated = dispatchTime(row.updated_at)
+        if (!(created <= updated) || row.created_at.slice(0, 10) < from || (through && row.created_at.slice(0, 10) > through)) return false
+        if (row.id === observed.id && (observed.event !== 'workflow_dispatch' || row.workflow_id !== observed.workflow_id ||
+            row.run_attempt !== observed.run_attempt || row.head_sha !== observed.head_sha || row.path !== observed.path ||
+            row.head_branch !== observed.head_branch || row.status !== 'completed' || row.conclusion !== 'success')) return false
+        const requested = row.workflow_id === requestedWorkflow
+        if (requested !== (row.path === requestedPath)) return false
+        if (requested && (row.status !== 'completed' || updated >= started)) return false
+      }
+      if (page * 100 >= count) break
+    }
+  }
+  return observed.event !== 'workflow_dispatch' || ids.has(observed.id)
+}
+
 // New dispatches and reruns of older runs can supersede an observation. Check
 // all Guides entry points across all branches, including incomplete attempts.
 // Duplicated/truncated/changing pagination cannot prove the absence of a newer run.
@@ -109,8 +161,12 @@ export async function latestGuidesRun(api: ReadonlyGitHub, observed: Row, starte
   }
   let matched = false
   let nonGuidesChecked = 0
-  for (const [file, workflow] of [['fetch-docs.yml', 83360731], ['fetch-guides-requested.yml', 355332213],
+  for (const [file, workflow] of [['fetch-docs.yml', 83360731], ['fetch-guides-requested.yml', requestedWorkflow],
     ['sync-master-tooling-to-dev.yml', syncId]] as const) {
+    if (workflow === requestedWorkflow && started >= requestedRetiredAt) {
+      if (!await checkRequestedHistory(api, observed, started)) return false
+      continue
+    }
     const earliest = new Date(started - (workflow === syncId ? 35 : 70) * 24 * 3600_000).toISOString().slice(0, 10)
     let total: number | undefined
     const ids = new Set<number>()

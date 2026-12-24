@@ -286,6 +286,14 @@ and source job status independently of this check.
   this window. An unresolved attempt, incomplete history, expired archive,
   or changed receipt stops qualification. After rollback, wait for a verified
   publication and deployment of the restored version.
+- The retired requested Fetch accepted only manual dispatches. For English
+  scans since its retirement on 2026-12-19 at 11:10:40 UTC, readers check
+  repository-wide manual runs across all branches for the previous 70 days.
+  They check seven-day UTC ranges and leave the last range open to catch new
+  runs and retries. An incomplete page, a range with 1,000 or more results,
+  or a mismatch between the retired workflow ID and path stops qualification.
+  An API error never means there were no runs. Earlier sealed replays retain
+  their original query sequence.
 
 ## Qualify a production batch on demand
 

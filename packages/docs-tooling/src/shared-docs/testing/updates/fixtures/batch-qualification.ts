@@ -247,7 +247,14 @@ sys.stdout.buffer.write(output.getvalue())`], {input: JSON.stringify(selection)}
   const earliest = new Date(Date.parse(scanAt) - 1000 - 70 * 24 * 3600_000).toISOString().slice(0, 10)
   const earliestSync = new Date(Date.parse(scanAt) - 1000 - 35 * 24 * 3600_000).toISOString().slice(0, 10)
   const qualification = [...metadata, raw(rootApi + `/actions/workflows/fetch-docs.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`, {total_count: 1, workflow_runs: [run]}),
-    raw(rootApi + `/actions/workflows/fetch-guides-requested.yml/runs?created=%3E%3D${earliest}&per_page=100&page=1`, {total_count: 0, workflow_runs: []}),
+    ...Array.from({length: 10}, (_, i) => {
+      const day = (offset: number) => new Date(Date.parse(earliest) + (i * 7 + offset) * 86400_000).toISOString().slice(0, 10)
+      const range = i === 9 ? '%3E%3D' + day(0) : day(0) + '..' + day(6)
+      const rows = i === 9 && scenario.manualFetch ? [{...run, created_at: selectionAt,
+        repository: {id: 660446555, full_name: 'zilliztech/zdoc'}}] : []
+      return raw(rootApi + '/actions/runs?event=workflow_dispatch&created=' + range + '&per_page=100&page=1&exclude_pull_requests=true',
+        {total_count: rows.length, workflow_runs: rows})
+    }),
     raw(rootApi + `/actions/workflows/sync-master-tooling-to-dev.yml/runs?created=%3E%3D${earliestSync}&per_page=100&page=1`, {total_count: 0, workflow_runs: []}),
     raw(rootApi + '/branches/dev', {name: 'dev', commit: {sha: sampledDev}})]
   const pins = [raw(rootApi, {id: 660446555, full_name: 'zilliztech/zdoc'}), raw('repos/milvus-io/milvus-docs', {id: 267273319, full_name: 'milvus-io/milvus-docs'}),
