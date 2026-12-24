@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "faq-backup-and-restore",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/faqs/faq-backup-and-restore.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/faq-backup-and-restore.json",
-    "file_sha256": "cdd716c4224cb55b6d264b24abd897c40148123c69e4588ffc4f18ac1b626cff",
+    "file_sha256": "36b8e6a568a1d8d6f46b28c25224f13252c845f7752407f66075d84b972d1632",
     "channels": {
-      "current_sha256": "a58e35049c3c41ae7aeb6f788c1441c376e7154452bddd1a350083a4b244b0db",
-      "next_sha256": "a58e35049c3c41ae7aeb6f788c1441c376e7154452bddd1a350083a4b244b0db"
+      "current_sha256": "9ac00faf63cdc01e0a26366e165d9b3398692b8bbe1c89bb74d6a43a3b5eb240",
+      "next_sha256": "9ac00faf63cdc01e0a26366e165d9b3398692b8bbe1c89bb74d6a43a3b5eb240"
     }
   },
   "zh_reviewed": {
     "source_sha256": "c8c38256b5a800a2e194456716500cecc6c3a7a60460733124cc36e8182d9e35",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T04:59:31.779Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -40,14 +40,14 @@
     },
     {
       "anchor": "is-the-backup-and-restore-feature-available-in-the-free-trial",
-      "en_sha256": "07f696e9d5d1758d8dfc89c562059b0c429f2fe2c55ee21461f4b5789ab90726",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "bc6a84c7d4077ec9c94c3247933d21b89622fca5dc6a42f307e0dd3707111e60",
       "code_blocks": []
     },
     {
       "anchor": "can-i-choose-the-milvus-version-when-restoring-a-cluster-backup",
-      "en_sha256": "4d0627fa5085568298dd81c111cf03b056b5eeda62e3b8db14d8e0698defa57c",
-      "zh_sha256": "5263171ca05aa812ff01fc48f6615e502634488c317f4da57fd00740ad7eb66a",
+      "en_sha256": "350c1ee2954b939cacc8993c7faa8c0776d3d89a9e0b5c1eb1c89cfb878a7101",
+      "zh_sha256": "0be02f7a2268409686749c9ad3d01e7523859e14a931010bef4b741b2f4808df",
       "code_blocks": []
     }
   ]

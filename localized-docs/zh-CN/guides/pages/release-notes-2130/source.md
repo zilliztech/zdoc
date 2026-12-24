@@ -11,7 +11,7 @@ Zilliz Cloud 现已支持 Milvus 2.5.x 相关特性。本次发布在语义检�
 
 本次发布后创建的所有集群均兼容 **Milvus v2.4.x**。
 
-如果您希望体验 **Milvus v2.5.x** 的各项新功能，可以考虑在集群详情页面单击**试用公测版新功能**升级集群。
+升级集群后，您即可使用 **Milvus v2.5.x** 的新功能。要了解这些功能，请在 Zilliz Cloud 控制台的**集群详情**页面单击**试用公测版新功能**。
 
 ![C9L6b0vgpodxLHxVBF7cZgoCn2d](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/c9l6b0vgpodxlhxvbf7czgocn2d.png "C9L6b0vgpodxLHxVBF7cZgoCn2d")
 
