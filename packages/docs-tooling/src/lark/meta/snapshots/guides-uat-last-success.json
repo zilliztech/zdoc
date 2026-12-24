@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-24T05:38:29.312Z",
+  "generated_at": "2026-12-24T08:57:10.684Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -1793,7 +1793,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-geometry-field",
-        "inputs_sha256": "a137a6f626c8115dbd699797a01e19e50f96fc99a26984865c1f30b393635a0d",
+        "inputs_sha256": "88afaea83533c11ea8643efeb20fd7afae17d937b0ff38fc1231eeb3a33b325d",
         "record": "generated/en/manifests/shared-pages/guides/use-geometry-field.json"
       },
       "source_file": null,
@@ -28230,7 +28230,7 @@
       "shared_page": {
         "group": "guides",
         "page": "use-geometry-field",
-        "inputs_sha256": "a137a6f626c8115dbd699797a01e19e50f96fc99a26984865c1f30b393635a0d",
+        "inputs_sha256": "88afaea83533c11ea8643efeb20fd7afae17d937b0ff38fc1231eeb3a33b325d",
         "record": "generated/en/manifests/shared-pages/guides/use-geometry-field.json"
       }
     },
@@ -35425,7 +35425,7 @@
     "toctbl50f53683be512111f9": "27ac1e72346164813b1906c986869bf6ce333867db1b6d1abd4ecd61c5f8eaf2",
     "toctbl779fffec6e9b107942": "aed5c4e76c00e076ea088f2dd0bd35c06c86f91439d959518cce3b7c5f026272",
     "toctbl7e5a75dc5815e160a3": "4ae2f73315975e88de8dd809d5a71fdc90bab91347c962cfc351fe4b94802552",
-    "toctblb6524bed8b6d3d994e": "23743f58f3284cf1c1d071ae5c7c39aa151a8a21213d57ff0c44d04ba7f0b875",
+    "toctblb6524bed8b6d3d994e": "2bc780d81b38231a1182f142ae124433ecfd5b82d9ab083b70d96d71ad946c1c",
     "toctblbeafc990c780167d83": "68da21dd7962fedc2f575cb6d56db6ac1658438a62745b06e49ae04019c153c0",
     "toctblbed7849ab09bc3ebdf": "2659006d4723deef7a47e2da5493865be29c8ef232d268c72c30e03c0f7d6d2a",
     "toctbld24284967097ff5d48": "e69b1d8d4bbceee22880876ef8dd323f470939bc125768c506e518d1181c80e2"
