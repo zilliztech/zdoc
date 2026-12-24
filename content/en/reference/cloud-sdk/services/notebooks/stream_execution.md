@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Stream live execution state and cell output deltas over SSE. | Cloud"
+description: "Open an SSE stream that delivers live execution state and cell output deltas. | Cloud"
 sidebar_position: 261
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_execution()
 
-Stream live execution state and cell output deltas over SSE.
+Open an SSE stream that delivers live execution state and cell output deltas.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,21 +42,21 @@ stream_execution(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose execution is streamed.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Execution identifier for the Notebook or Pipeline.
 - **after_seq** (*int | None*) -
 
-    Resume an SSE stream after this sequence number.
+    Sequence number from which to resume the SSE stream.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

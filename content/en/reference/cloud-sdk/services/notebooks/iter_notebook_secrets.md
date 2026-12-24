@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_notebook_secrets across pages. | Cloud"
+description: "Yield every item from list_notebook_secrets by paging through the full result set. | Cloud"
 sidebar_position: 219
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebook_secrets()
 
-Iterate all items from list_notebook_secrets across pages.
+Yield every item from list_notebook_secrets by paging through the full result set.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,16 +38,16 @@ iter_notebook_secrets(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to query.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor value returned by the previous page as `nextAfterId`; it is incompatible with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned for the request.
 
 **TRANSPORT PARAMETERS:**
 

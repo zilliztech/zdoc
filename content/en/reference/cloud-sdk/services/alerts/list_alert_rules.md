@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Alert Rules (GET /v2/alertRules). | Cloud"
+description: "Lists alert rules through a `GET` request to `/v2/alertRules`. | Cloud"
 sidebar_position: 44
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_alert_rules()
 
-List Alert Rules (GET /v2/alertRules).
+Lists alert rules through a `GET` request to `/v2/alertRules`.
 
 ## Request syntax\{#request-syntax}
 

@@ -43,16 +43,16 @@ modify_project(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifies the Zilliz Cloud project.
 - **org_id** (*str | None*) -
 
-    Organization ID.
+    The organization's ID.
 - **project_name** (*str | None*) -
 
-    Project name (at most 50 characters).
+    The project's name, which can be at most 50 characters.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the resource.
 
 **TRANSPORT PARAMETERS:**
 

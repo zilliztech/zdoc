@@ -108,6 +108,8 @@ test('an invented rest anchor outside the REST universe fails closed', () => {
 
 test('a drifted docstring body fails parity', () => {
   const root = copyMeta(target => {
+    // Exercise raw parity independently of the optional reviewed docstring hash.
+    fs.rmSync(englishOverlayPath(target), {force: true});
     // notebooks.clone carries one of the multi-line upstream docstrings.
     const file = path.join(target, 'services/notebooks/clone.json');
     const fragment = JSON.parse(fs.readFileSync(file, 'utf8'));

@@ -43,20 +43,20 @@ validate_storage_integration(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the validation request.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **bucket_name** (*str*) -
 
     **[REQUIRED]**
 
-    Bucket, container, or storage name.
+    Name of the bucket, container, or storage target to validate.
 - **external_cred** (*Mapping[str, Any] | None*) -
 
-    Cloud-specific credentials for the customer-managed key.
+    Cloud-specific credentials associated with the customer-managed key.
 
 **TRANSPORT PARAMETERS:**
 

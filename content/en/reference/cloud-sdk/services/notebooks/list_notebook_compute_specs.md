@@ -39,13 +39,13 @@ list_notebook_compute_specs(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project used for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **job_only** (*bool | None*) -
 
-    Return only paid compute specs eligible for Pipelines.
+    When set, return only paid compute specs that are eligible for Pipelines.
 
 **TRANSPORT PARAMETERS:**
 

@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Global cluster control-plane client that consolidates On-Demand Compute operations.
 
+`ClustersClient` provides global control-plane operations for clusters and consolidates On-Demand Compute operations. The client is defined in `zilliz_sdk.control.clusters`.
+
 ## Client\{#client}
 
 ```python

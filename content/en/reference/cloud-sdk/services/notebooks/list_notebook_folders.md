@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List shared Notebook folders in a project and region (all folders by default, or filtered by parentFolderId) (GET /v2/notebooks/folders). | Cloud"
+description: "Retrieve shared Notebook folders in a project and region, returning all folders by default or filtering by parentFolderId (GET /v2/notebooks/folders). | Cloud"
 sidebar_position: 231
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_folders()
 
-List shared Notebook folders in a project and region (all folders by default, or filtered by parentFolderId) (GET /v2/notebooks/folders).
+Retrieve shared Notebook folders in a project and region, returning all folders by default or filtering by parentFolderId (GET /v2/notebooks/folders).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,19 +41,19 @@ list_notebook_folders(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which to list folders.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`, that scopes the folder listing.
 - **parent_folder_id** (*str | None*) -
 
-    Parent Notebook folder ID.
+    Identifier of the parent Notebook folder used to filter the listing.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor from the `nextAfterId` value of the previous page; cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of Notebook folder records to return in a single page.
 
 **TRANSPORT PARAMETERS:**
 

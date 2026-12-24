@@ -43,16 +43,16 @@ rename_notebook(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier for the rename operation.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used to scope the rename request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the rename request, for example `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    New Notebook name.
+    New name to assign to the Notebook.
 
 **TRANSPORT PARAMETERS:**
 

@@ -47,32 +47,32 @@ query_metric(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Required identifier of the cluster whose metrics are queried.
 - **granularity** (*str*) -
 
     **[REQUIRED]**
 
-    Metrics reporting interval as an ISO 8601 duration (minimum `PT30S`).
+    Interval at which metrics are reported, provided as an ISO 8601 duration with a minimum of `PT30S`.
 - **metric_queries** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Metric queries to execute.
+    List of metric queries to run.
 - **start** (*str | None*) -
 
-    Start of the metrics period in ISO 8601 UTC format.
+    Beginning of the metrics period, expressed in ISO 8601 UTC format.
 - **end** (*str | None*) -
 
-    End of the metrics period in ISO 8601 UTC format.
+    Optional end of the metrics period, expressed in ISO 8601 UTC format.
 - **period** (*str | None*) -
 
-    Metrics duration as an ISO 8601 duration.
+    Length of the metrics period, expressed as an ISO 8601 duration.
 - **db_name** (*str | None*) -
 
-    Name of the database.
+    Optional name of the database associated with the metrics query.
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Optional collection name used to narrow the metrics query.
 
 **TRANSPORT PARAMETERS:**
 

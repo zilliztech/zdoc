@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Restore Cluster Backup (POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/restoreCluster). | Cloud"
+description: "Restores a cluster backup through a `POST` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster`. | Cloud"
 sidebar_position: 54
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_cluster_backup()
 
-Restore Cluster Backup (POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/restoreCluster).
+Restores a cluster backup through a `POST` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster`.
 
 ## Request syntax\{#request-syntax}
 

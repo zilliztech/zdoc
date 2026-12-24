@@ -40,12 +40,12 @@ remove_project_region(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifies the Zilliz Cloud project.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

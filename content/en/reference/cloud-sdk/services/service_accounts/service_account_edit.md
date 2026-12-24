@@ -43,16 +43,16 @@ service_account_edit(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    The identifier of the service account being updated.
 - **name** (*str | None*) -
 
-    Service account name or API key name.
+    Optional name to set for the service account.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the service account.
 - **status** (*str | None*) -
 
-    Service account or API key status filter.
+    The status filter for service accounts or API keys.
 
 **TRANSPORT PARAMETERS:**
 

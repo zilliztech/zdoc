@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Jobs (GET /v2/jobs). | Cloud"
+description: "Retrieve a list of jobs in a cloud region (GET /v2/jobs). | Cloud"
 sidebar_position: 123
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_jobs()
 
-List Jobs (GET /v2/jobs).
+Retrieve a list of jobs in a cloud region (GET /v2/jobs).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,25 +45,25 @@ list_jobs(
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Required identifier of the cloud region to query, such as `aws-us-west-2`.
 - **type** (*str | None*) -
 
-    Job type filter (for example, `SPARK`).
+    Optional filter that restricts results to a given job type, such as `SPARK`.
 - **page_token** (*str | None*) -
 
-    Opaque cursor returned by the previous page.
+    Opaque pagination cursor obtained from the previous page.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Controls how many items are returned on each page.
 - **status** (*str | None*) -
 
-    Filter jobs by status.
+    Optional status filter that restricts the returned jobs to those in the given status.
 - **created_after** (*str | None*) -
 
-    Optional ISO 8601 UTC lower bound on job creation time.
+    Lower bound for job creation time, expressed in ISO 8601 UTC format.
 - **created_before** (*str | None*) -
 
-    Optional ISO 8601 UTC upper bound on job creation time.
+    Upper bound for job creation time, expressed in ISO 8601 UTC format.
 
 **TRANSPORT PARAMETERS:**
 

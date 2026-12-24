@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Insert a single cell into a Notebook via PATCH and return the created cellId (1-based position). | Cloud"
+description: "Insert one cell into a Notebook through PATCH and return the created cellId (1-based position). | Cloud"
 sidebar_position: 175
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_cell()
 
-Insert a single cell into a Notebook via PATCH and return the created cellId (1-based position).
+Insert one cell into a Notebook through PATCH and return the created cellId (1-based position).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,39 +45,39 @@ add_cell(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the target Notebook.
 - **code** (*str*) -
 
     **[REQUIRED]**
 
-    Cell source code.
+    Source code of the cell to insert.
 - **cell_type** (*str | int*) -
 
-    Cell type: `code`/`1` for code or `markdown`/`2` for Markdown.
+    Cell type to create; use `code` or `1` for a code cell, and `markdown` or `2` for a Markdown cell.
 - **name** (*str | None*) -
 
-    Optional cell name.
+    Optional name assigned to the cell.
 - **position** (*int | None*) -
 
-    1-based position within the Notebook.
+    Position within the Notebook, using 1-based indexing.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Notebook edit sequence expected by the caller, used to enforce optimistic concurrency.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request ID used to make the Notebook mutation idempotent.
 - **cell_id** (*str | None*) -
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Project identifier within Zilliz Cloud.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

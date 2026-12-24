@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Endpoint Services (GET /v2/privateEndpointServices). | Cloud"
+description: "Retrieve endpoint services via `GET /v2/privateEndpointServices`. | Cloud"
 sidebar_position: 132
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_endpoint_services()
 
-List Endpoint Services (GET /v2/privateEndpointServices).
+Retrieve endpoint services via `GET /v2/privateEndpointServices`.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,16 +40,16 @@ list_endpoint_services(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    1-based page index to request.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Controls how many items are returned on each page.
 
 **TRANSPORT PARAMETERS:**
 

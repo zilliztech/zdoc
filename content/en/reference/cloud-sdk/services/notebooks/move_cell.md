@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Move an existing cell to a 1-based position within a Notebook via PATCH. | Cloud"
+description: "Reposition an existing cell within a Notebook to a 1-based position using PATCH. | Cloud"
 sidebar_position: 247
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # move_cell()
 
-Move an existing cell to a 1-based position within a Notebook via PATCH.
+Reposition an existing cell within a Notebook to a 1-based position using PATCH.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,32 +42,32 @@ move_cell(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the target Notebook.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string that identifies the Notebook cell.
 - **position** (*int*) -
 
     **[REQUIRED]**
 
-    1-based position within the Notebook.
+    Target position in the Notebook, using 1-based indexing.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Expected Notebook edit sequence used to enforce optimistic concurrency.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Idempotency request ID associated with this Notebook mutation.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

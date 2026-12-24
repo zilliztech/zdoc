@@ -45,31 +45,31 @@ list_notebooks(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor supplied by the previous page (`nextAfterId`); cannot be combined with `page`.
 - **page** (*int | None*) -
 
-    1-based page number (1 to 10000).
+    1-based page number to retrieve, in the range 1 to 10000.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items returned per page.
 - **folder_id** (*str | None*) -
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    ID of the Notebook folder; pass an empty string to select the project root where supported.
 - **include_subfolders** (*bool | None*) -
 
-    Include Notebooks in subfolders.
+    Whether to include Notebooks located in subfolders.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword filter applied without regard to letter case.
 - **created_by** (*str | None*) -
 
-    Filter by creator principal ID.
+    Restrict results to Notebooks created by this principal ID.
 
 **TRANSPORT PARAMETERS:**
 

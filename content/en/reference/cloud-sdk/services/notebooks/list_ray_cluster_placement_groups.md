@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List placement groups created within a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/placement-groups). | Cloud"
+description: "Retrieve placement groups created within a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/placement-groups). | Cloud"
 sidebar_position: 239
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_placement_groups()
 
-List placement groups created within a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/placement-groups).
+Retrieve placement groups created within a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/placement-groups).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ list_ray_cluster_placement_groups(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Identifier of the Ray job whose cluster placement groups are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project used for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`, for the request.
 
 **TRANSPORT PARAMETERS:**
 

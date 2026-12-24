@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_spark_applications across pages. | Cloud"
+description: "Fetch every item from list_spark_applications by iterating over successive pages. | Cloud"
 sidebar_position: 228
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_spark_applications()
 
-Iterate all items from list_spark_applications across pages.
+Fetch every item from list_spark_applications by iterating over successive pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,37 +45,37 @@ iter_spark_applications(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **states** (*str | None*) -
 
-    Comma-separated lifecycle states (for example, `RUNNING,SUCCEEDED`).
+    Lifecycle states to match, supplied as a comma-separated list (for example, `RUNNING,SUCCEEDED`).
 - **owner_type** (*str | None*) -
 
-    Filter by owner type (`NOTEBOOK` or `PRINCIPAL`).
+    Filter results by owner type, either `NOTEBOOK` or `PRINCIPAL`.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    The Notebook identifier.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword filter applied without case sensitivity.
 - **submitted_by_me** (*bool | None*) -
 
-    Only return resources submitted by the current user.
+    Restrict results to resources submitted by the current user.
 - **requested_after** (*str | None*) -
 
-    ISO 8601 UTC lower bound on request timestamp.
+    Lower bound on the request timestamp in ISO 8601 UTC format.
 - **requested_before** (*str | None*) -
 
-    ISO 8601 UTC upper bound on request timestamp.
+    Upper bound, in ISO 8601 UTC format, applied to the request timestamp.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque pagination cursor from the preceding page (`nextAfterId`); do not combine it with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

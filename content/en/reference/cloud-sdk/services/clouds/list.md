@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Cloud Providers (GET /v2/clouds). | Cloud"
+description: "Retrieve a list of cloud providers via `GET /v2/clouds`. | Cloud"
 sidebar_position: 67
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List Cloud Providers (GET /v2/clouds).
+Retrieve a list of cloud providers via `GET /v2/clouds`.
 
 ## Request syntax\{#request-syntax}
 

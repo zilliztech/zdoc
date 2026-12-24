@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a Pipeline pinned to a live Notebook and a saved immutable HISTORY version. | Cloud"
+description: "Create a Pipeline tied to a live Notebook and a saved, immutable HISTORY version. | Cloud"
 sidebar_position: 272
 sidebar_custom_props:
   channel: next
@@ -17,10 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a Pipeline pinned to a live Notebook and a saved immutable HISTORY version.
+Create a Pipeline tied to a live Notebook and a saved, immutable HISTORY version.
 
-Each run uses the timeout in effect when submitted (1 to 1440 minutes, default 60).
-Queue time is excluded.
+Every Pipeline run applies the timeout that is in effect at submission time. The valid range is 1 to 1440 minutes, with a default of 60 minutes. Queue time is not counted toward the timeout.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,23 +39,23 @@ create(
 
     **[REQUIRED]**
 
-    Resource name.
+    Name of the Pipeline.
 - **notebook_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **notebook_version_id** (*str*) -
 
     **[REQUIRED]**
 
-    Immutable HISTORY Notebook version ID.
+    The identifier of an immutable HISTORY version of the Notebook.
 - **run_timeout_minutes** (*int | None*) -
 
-    Execution time limit in minutes for Pipeline runs (1 to 1440).
+    Execution time limit in minutes for each Pipeline run; the allowed range is 1 to 1440, and the default is 60.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

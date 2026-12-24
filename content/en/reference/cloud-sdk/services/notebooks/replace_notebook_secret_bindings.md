@@ -43,16 +43,16 @@ replace_notebook_secret_bindings(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose secret bindings are being replaced.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **secret_ids** (*list[str] | None*) -
 
-    Notebook secret IDs to bind to the Notebook.
+    List of Notebook secret IDs to bind to the Notebook.
 
 **TRANSPORT PARAMETERS:**
 

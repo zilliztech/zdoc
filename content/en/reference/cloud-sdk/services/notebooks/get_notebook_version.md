@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a saved HISTORY version with its cells, locked environment and discovered parameters (GET /v2/notebooks/\\{notebookId\\}/versions/\\{versionId\\}). | Cloud"
+description: "Retrieve a saved HISTORY version, including its cells, locked environment, and discovered parameters (GET /v2/notebooks/\\{notebookId\\}/versions/\\{versionId\\}). | Cloud"
 sidebar_position: 200
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_version()
 
-Read a saved HISTORY version with its cells, locked environment and discovered parameters (GET /v2/notebooks/\{notebookId\}/versions/\{versionId\}).
+Retrieve a saved HISTORY version, including its cells, locked environment, and discovered parameters (GET /v2/notebooks/\{notebookId\}/versions/\{versionId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -42,18 +42,18 @@ get_notebook_version(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook that owns the version.
 - **version_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook version ID.
+    Identifier of the notebook version.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

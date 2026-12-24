@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List paginated Ray worker processes belonging to a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/workers). | Cloud"
+description: "Return a paginated collection of Ray worker processes that belong to a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/workers). | Cloud"
 sidebar_position: 241
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_workers()
 
-List paginated Ray worker processes belonging to a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/workers).
+Return a paginated collection of Ray worker processes that belong to a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/workers).
 
 ## Request syntax\{#request-syntax}
 
@@ -46,28 +46,28 @@ list_ray_cluster_workers(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Identifier of the Ray job whose worker processes are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to list Ray worker processes from.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`, to query.
 - **node_id** (*str | None*) -
 
-    Ray node ID filter.
+    Ray node ID used to filter the returned worker processes.
 - **job_id** (*str | None*) -
 
-    Identifier of the job.
+    Identifier of the job to match when listing Ray worker processes.
 - **state** (*str | None*) -
 
-    Filter Ray history records by lifecycle state.
+    Lifecycle state used to filter the returned Ray history records.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque pagination cursor returned for the previous page (`nextAfterId`); it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of Ray worker records to return per page.
 
 **TRANSPORT PARAMETERS:**
 

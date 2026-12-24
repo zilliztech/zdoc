@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Clone an existing Notebook (cells, compute spec, and default environment) into a new Notebook (POST /v2/notebooks/\\{notebookId\\}/clone). | Cloud"
+description: "Create a new Notebook by cloning an existing Notebook's cells, compute spec, and default environment (POST /v2/notebooks/\\{notebookId\\}/clone). | Cloud"
 sidebar_position: 178
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # clone_notebook()
 
-Clone an existing Notebook (cells, compute spec, and default environment) into a new Notebook (POST /v2/notebooks/\{notebookId\}/clone).
+Create a new Notebook by cloning an existing Notebook's cells, compute spec, and default environment (POST /v2/notebooks/\{notebookId\}/clone).
 
 ## Request syntax\{#request-syntax}
 
@@ -46,25 +46,25 @@ clone_notebook(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook to clone.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Optional request identifier that makes the Notebook clone operation idempotent.
 - **name** (*str | None*) -
 
-    Resource name.
+    Name identifying the resource.
 - **folder_id** (*str | None*) -
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    Identifier of the Notebook folder; an empty string chooses the project root where supported.
 - **version_id** (*str | None*) -
 
-    Notebook version ID.
+    Optional version identifier of the Notebook to clone.
 
 **TRANSPORT PARAMETERS:**
 

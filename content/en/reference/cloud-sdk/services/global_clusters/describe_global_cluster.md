@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Global Cluster (GET /v2/globalClusters/\\{globalClusterId\\}). | Cloud"
+description: "Describes a Global Cluster by sending a `GET` request to `/v2/globalClusters/{globalClusterId}`. | Cloud"
 sidebar_position: 107
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_global_cluster()
 
-Describe Global Cluster (GET /v2/globalClusters/\{globalClusterId\}).
+Describes a Global Cluster by sending a `GET` request to `/v2/globalClusters/{globalClusterId}`.
 
 ## Request syntax\{#request-syntax}
 

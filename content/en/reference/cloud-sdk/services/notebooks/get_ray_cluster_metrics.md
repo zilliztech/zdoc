@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read per-pod CPU, memory, Ray Object Store, or GPU metrics for a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics). | Cloud"
+description: "Fetch CPU, memory, Ray Object Store, or GPU metrics for each pod of a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics). | Cloud"
 sidebar_position: 204
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_metrics()
 
-Read per-pod CPU, memory, Ray Object Store, or GPU metrics for a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics).
+Fetch CPU, memory, Ray Object Store, or GPU metrics for each pod of a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,27 +45,27 @@ get_ray_cluster_metrics(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier.
 - **metric** (*str*) -
 
     **[REQUIRED]**
 
-    Metric name to query (for example, `CPU_CORES` or `MEMORY_BYTES`).
+    Name of the metric to query, such as `CPU_CORES` or `MEMORY_BYTES`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier; for example, `aws-us-west-2`.
 - **start** (*int | None*) -
 
-    Start timestamp in UTC epoch milliseconds.
+    Timestamp that marks the start, in UTC epoch milliseconds.
 - **end** (*int | None*) -
 
-    End timestamp in UTC epoch milliseconds.
+    End of the time range, as a UTC epoch timestamp in milliseconds.
 - **step_seconds** (*int | None*) -
 
-    Metrics step interval in seconds.
+    Step interval for the metrics, in seconds.
 
 **TRANSPORT PARAMETERS:**
 

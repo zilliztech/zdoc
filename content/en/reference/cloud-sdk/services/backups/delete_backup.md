@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Backup (DELETE /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}). | Cloud"
+description: "Deletes a backup through a `DELETE` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}`. | Cloud"
 sidebar_position: 48
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_backup()
 
-Delete Backup (DELETE /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}).
+Deletes a backup through a `DELETE` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}`.
 
 ## Request syntax\{#request-syntax}
 

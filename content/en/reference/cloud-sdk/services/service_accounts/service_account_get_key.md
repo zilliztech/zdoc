@@ -40,12 +40,12 @@ service_account_get_key(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account whose API key is retrieved.
 - **api_key_id** (*str*) -
 
     **[REQUIRED]**
 
-    Service account API key ID.
+    Identifier of the service account API key to retrieve.
 
 **TRANSPORT PARAMETERS:**
 

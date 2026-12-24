@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all principals from list_role_principals across pages. | Cloud"
+description: "Yields all principals for a role by iterating through the pages returned by list_role_principals. | Cloud"
 sidebar_position: 23
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_role_principals()
 
-Iterate all principals from list_role_principals across pages.
+Yields all principals for a role by iterating through the pages returned by list_role_principals.
 
 ## Request syntax\{#request-syntax}
 

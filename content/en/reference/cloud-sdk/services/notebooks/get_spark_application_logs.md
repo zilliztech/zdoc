@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read Spark Driver and Executor logs for an authorized Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history/logs). | Cloud"
+description: "Retrieve Spark Driver and Executor logs for an authorized Spark application via `GET /v2/spark/applications/{applicationId}/spark-history/logs`. | Cloud"
 sidebar_position: 209
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_logs()
 
-Read Spark Driver and Executor logs for an authorized Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history/logs).
+Retrieve Spark Driver and Executor logs for an authorized Spark application via `GET /v2/spark/applications/{applicationId}/spark-history/logs`.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,29 +45,29 @@ get_spark_application_logs(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application whose logs are requested.
 - **start** (*int*) -
 
     **[REQUIRED]**
 
-    Start timestamp in UTC epoch milliseconds.
+    Start of the requested time range, in UTC epoch milliseconds.
 - **end** (*int*) -
 
     **[REQUIRED]**
 
-    End timestamp in UTC epoch milliseconds.
+    End of the requested time range, in UTC epoch milliseconds.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project associated with the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, for example `aws-us-west-2`.
 - **keyword** (*str | None*) -
 
-    Optional substring filter applied to log lines.
+    Optional substring used to filter the returned log lines.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items returned in the response.
 
 **TRANSPORT PARAMETERS:**
 

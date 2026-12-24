@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Prepare Customer Managed Encryption Key Authorization Materials (POST /v2/customerManagedEncryptionKeys/authorizationMaterials). | Cloud"
+description: "Prepares authorization materials for a customer-managed encryption key by sending a `POST` request to `/v2/customerManagedEncryptionKeys/authorizationMaterials`. | Cloud"
 sidebar_position: 100
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # prepare_customer_managed_encryption_key_authorization()
 
-Prepare Customer Managed Encryption Key Authorization Materials (POST /v2/customerManagedEncryptionKeys/authorizationMaterials).
+Prepares authorization materials for a customer-managed encryption key by sending a `POST` request to `/v2/customerManagedEncryptionKeys/authorizationMaterials`.
 
 ## Request syntax\{#request-syntax}
 

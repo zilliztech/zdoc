@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for regions. | Cloud"
+description: "Global control-plane operations for the regions service. | Cloud"
 sidebar_position: 143
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # regions
 
-Generated global control-plane operations for regions.
+Global control-plane operations for the regions service.
+
+`GeneratedRegionsClient`, defined in `zilliz_sdk.control._generated.global_plane.regions`, exposes global control-plane operations for regions.
 
 ## Client\{#client}
 

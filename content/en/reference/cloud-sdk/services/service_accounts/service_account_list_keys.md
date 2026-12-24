@@ -43,19 +43,19 @@ service_account_list_keys(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account whose API keys are listed.
 - **api_key_id** (*str | None*) -
 
-    Service account API key ID.
+    Optional ID of a service account API key.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items included on each page of results.
 - **name** (*str | None*) -
 
-    Service account name or API key name.
+    Name of either the service account or the API key.
 
 **TRANSPORT PARAMETERS:**
 

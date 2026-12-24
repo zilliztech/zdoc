@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read Spark execution details using current Notebook result-view permission (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/details). | Cloud"
+description: "Retrieve Spark execution details with the current Notebook result-view permission through `GET /v2/notebooks/{notebookId}/executions/{executionId}/spark-history/details`. | Cloud"
 sidebar_position: 216
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_history_details()
 
-Read Spark execution details using current Notebook result-view permission (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/details).
+Retrieve Spark execution details with the current Notebook result-view permission through `GET /v2/notebooks/{notebookId}/executions/{executionId}/spark-history/details`.
 
 ## Request syntax\{#request-syntax}
 
@@ -47,37 +47,37 @@ get_spark_history_details(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution.
 - **kind** (*str*) -
 
     **[REQUIRED]**
 
-    History record kind to read (for example, `JOB`, `STAGE`, or `TASK`).
+    History record type to retrieve (for example, `JOB`, `STAGE`, or `TASK`).
 - **cell_execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell execution ID.
+    Execution identifier for the cell.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **object_key** (*str | None*) -
 
-    Object key to read from Spark history details.
+    Object key used to read Spark history details.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque pagination cursor supplied by the previous page (`nextAfterId`); not valid together with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items returned in the response.
 
 **TRANSPORT PARAMETERS:**
 

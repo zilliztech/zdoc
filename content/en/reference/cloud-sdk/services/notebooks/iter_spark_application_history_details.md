@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from get_spark_application_history_details across pages. | Cloud"
+description: "Yield every item from get_spark_application_history_details, paging through all results. | Cloud"
 sidebar_position: 227
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_spark_application_history_details()
 
-Iterate all items from get_spark_application_history_details across pages.
+Yield every item from get_spark_application_history_details, paging through all results.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,27 +43,27 @@ iter_spark_application_history_details(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application.
 - **kind** (*str*) -
 
     **[REQUIRED]**
 
-    History record kind to read (for example, `JOB`, `STAGE`, or `TASK`).
+    Kind of history record to retrieve (for example, `JOB`, `STAGE`, or `TASK`).
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **object_key** (*str | None*) -
 
-    Object key to read from Spark history details.
+    Key of the object to retrieve from the Spark history details.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor supplied by the previous page (`nextAfterId`) to continue paging; it cannot be used together with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

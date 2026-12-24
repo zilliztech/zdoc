@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read Spark application summary, executors, and Spark properties in one request (GET /v2/spark/applications/\\{applicationId\\}/spark-history/overview). | Cloud"
+description: "Retrieve a Spark application's summary, executors, and Spark properties in a single request (GET /v2/spark/applications/\\{applicationId\\}/spark-history/overview). | Cloud"
 sidebar_position: 208
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_history_overview()
 
-Read Spark application summary, executors, and Spark properties in one request (GET /v2/spark/applications/\{applicationId\}/spark-history/overview).
+Retrieve a Spark application's summary, executors, and Spark properties in a single request (GET /v2/spark/applications/\{applicationId\}/spark-history/overview).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ get_spark_application_history_overview(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application for which the history overview is requested.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used for this request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

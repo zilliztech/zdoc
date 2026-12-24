@@ -45,24 +45,24 @@ restore_notebook_version(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose version is restored.
 - **version_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook version ID.
+    Identifier of the Notebook version to restore.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional identifier of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request ID used to ensure idempotency for the Notebook mutation.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Expected edit sequence for the Notebook, used to enforce optimistic concurrency.
 
 **TRANSPORT PARAMETERS:**
 

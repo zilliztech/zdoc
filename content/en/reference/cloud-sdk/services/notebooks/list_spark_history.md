@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read Spark cell history using the original Notebook's current result-view permission (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history). | Cloud"
+description: "Retrieve Spark cell history, authorized by the original Notebook's current result-view permission (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history). | Cloud"
 sidebar_position: 245
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_spark_history()
 
-Read Spark cell history using the original Notebook's current result-view permission (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history).
+Retrieve Spark cell history, authorized by the original Notebook's current result-view permission (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history).
 
 ## Request syntax\{#request-syntax}
 
@@ -48,40 +48,40 @@ list_spark_history(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier for the Notebook whose Spark history is read.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution.
 - **kind** (*str*) -
 
     **[REQUIRED]**
 
-    History record kind to read (for example, `JOB`, `STAGE`, or `TASK`).
+    Kind of history record to retrieve (for example, `JOB`, `STAGE`, or `TASK`).
 - **cell_execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell execution ID.
+    Identifier of the cell execution.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **stage_id** (*int | None*) -
 
-    Spark stage ID.
+    Identifier of the Spark stage.
 - **stage_attempt** (*int | None*) -
 
-    Spark stage attempt number.
+    Attempt number of the Spark stage.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor returned as `nextAfterId` by a previous page; do not combine it with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

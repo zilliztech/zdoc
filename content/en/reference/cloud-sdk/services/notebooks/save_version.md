@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Save the current Notebook draft as an immutable HISTORY version. | Cloud"
+description: "Create an immutable HISTORY version from the current Notebook draft. | Cloud"
 sidebar_position: 259
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # save_version()
 
-Save the current Notebook draft as an immutable HISTORY version.
+Create an immutable HISTORY version from the current Notebook draft.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,25 +41,25 @@ save_version(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose draft is being saved.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the saved version.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Expected Notebook edit sequence, used to enforce optimistic concurrency.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request ID that makes the Notebook mutation idempotent.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

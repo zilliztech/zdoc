@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Global Member Cluster (DELETE /v2/globalClusters/\\{globalClusterId\\}/clusters/\\{clusterId\\}). | Cloud"
+description: "Deletes a member cluster from a Global Cluster by sending a `DELETE` request to `/v2/globalClusters/{globalClusterId}/clusters/{clusterId}`. | Cloud"
 sidebar_position: 106
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_cluster()
 
-Delete Global Member Cluster (DELETE /v2/globalClusters/\{globalClusterId\}/clusters/\{clusterId\}).
+Deletes a member cluster from a Global Cluster by sending a `DELETE` request to `/v2/globalClusters/{globalClusterId}/clusters/{clusterId}`.
 
 ## Request syntax\{#request-syntax}
 

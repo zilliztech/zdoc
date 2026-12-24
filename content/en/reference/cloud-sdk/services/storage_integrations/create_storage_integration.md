@@ -45,7 +45,7 @@ create_storage_integration(
 
     **[REQUIRED]**
 
-    Storage integration name.
+    Name to assign to the storage integration.
 - **bucket_name** (*str*) -
 
     **[REQUIRED]**
@@ -53,16 +53,16 @@ create_storage_integration(
     Bucket, container, or storage name.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional identifier of the Zilliz Cloud project.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description associated with the storage integration.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Optional identifier of the cloud region, for example `aws-us-west-2`.
 - **external_cred** (*Mapping[str, Any] | None*) -
 
-    Cloud-specific credentials for the customer-managed key.
+    Optional mapping of cloud-specific credentials for the customer-managed key.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read lightweight live Ray progress, cluster prepare phase, and background task state for one Notebook cell execution (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellExecutionId\\}/ray-progress). | Cloud"
+description: "Retrieve lightweight live Ray progress, cluster prepare phase, and background task state for a single Notebook cell execution. | Cloud"
 sidebar_position: 190
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_ray_progress()
 
-Read lightweight live Ray progress, cluster prepare phase, and background task state for one Notebook cell execution (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellExecutionId\}/ray-progress).
+Retrieve lightweight live Ray progress, cluster prepare phase, and background task state for a single Notebook cell execution.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_cell_ray_progress(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution.
 - **cell_execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell execution ID.
+    Identifier of the cell execution.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the request, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for metrics. | Cloud"
+description: "Global control-plane operations for metrics, exposed through `GeneratedMetricsClient`. | Cloud"
 sidebar_position: 124
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # metrics
 
-Generated global control-plane operations for metrics.
+Global control-plane operations for metrics, exposed through `GeneratedMetricsClient`.
+
+`GeneratedMetricsClient` is the client entry point for the metrics service in the global control plane. Its generated implementation resides in the `zilliz_sdk.control._generated.global_plane.metrics` module.
 
 ## Client\{#client}
 

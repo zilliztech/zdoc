@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List active compute specs in a region (GET /v2/environments/specs). | Cloud"
+description: "Retrieve active compute specs for a region (GET /v2/environments/specs). | Cloud"
 sidebar_position: 173
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_compute_specs()
 
-List active compute specs in a region (GET /v2/environments/specs).
+Retrieve active compute specs for a region (GET /v2/environments/specs).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,13 +39,13 @@ list_compute_specs(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **compute_type** (*str | None*) -
 
-    Compute type filter: `GENERAL`, `SPARK`, or `RAY`.
+    Filters results by compute type; accepted values are `GENERAL`, `SPARK`, and `RAY`.
 
 **TRANSPORT PARAMETERS:**
 

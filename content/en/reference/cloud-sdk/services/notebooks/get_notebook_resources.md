@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read live sandbox compute resources and runtime status for a Notebook (GET /v2/notebooks/\\{notebookId\\}/resources). | Cloud"
+description: "Retrieve the live sandbox compute resources and runtime status of a Notebook (GET /v2/notebooks/\\{notebookId\\}/resources). | Cloud"
 sidebar_position: 199
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_resources()
 
-Read live sandbox compute resources and runtime status for a Notebook (GET /v2/notebooks/\{notebookId\}/resources).
+Retrieve the live sandbox compute resources and runtime status of a Notebook (GET /v2/notebooks/\{notebookId\}/resources).
 
 ## Request syntax\{#request-syntax}
 
@@ -42,16 +42,16 @@ get_notebook_resources(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose sandbox resources are read.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to target.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **sample** (*bool | None*) -
 
-    Set to false to use cached metrics without probing the sandbox.
+    When set to false, returns cached metrics without probing the sandbox.
 
 **TRANSPORT PARAMETERS:**
 

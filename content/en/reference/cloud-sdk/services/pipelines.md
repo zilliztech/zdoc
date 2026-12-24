@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Region Pipeline client adding Notebook-version publishing, run trigger/polling, and log convenience helpers. | Cloud"
+description: "Region-scoped Pipeline client that adds Notebook-version publishing, run triggering and polling, and log convenience helpers. | Cloud"
 sidebar_position: 270
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # pipelines
 
-Region Pipeline client adding Notebook-version publishing, run trigger/polling, and log convenience helpers.
+Region-scoped Pipeline client that adds Notebook-version publishing, run triggering and polling, and log convenience helpers.
+
+A Pipeline client scoped to a region. It adds convenience helpers for Notebook-version publishing, triggering and polling Pipeline runs, and working with logs.
 
 ## Client\{#client}
 

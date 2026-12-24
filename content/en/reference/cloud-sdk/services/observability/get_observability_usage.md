@@ -39,13 +39,13 @@ get_observability_usage(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the usage request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier for the cloud region, such as `aws-us-west-2`.
 - **window_hours** (*int | None*) -
 
-    Rolling lookback window in hours.
+    Size of the rolling lookback window, in hours.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for projects. | Cloud"
+description: "Global control-plane operations for projects via `GeneratedProjectsClient`. | Cloud"
 sidebar_position: 134
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # projects
 
-Generated global control-plane operations for projects.
+Global control-plane operations for projects via `GeneratedProjectsClient`.
+
+This service exposes generated global control-plane operations for projects through `GeneratedProjectsClient`, located in the `zilliz_sdk.control._generated.global_plane.projects` module.
 
 ## Client\{#client}
 

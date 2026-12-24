@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Job (GET /v2/jobs/\\{JOB_ID\\}). | Cloud"
+description: "Retrieve a job by its identifier (GET /v2/jobs/\\{JOB_ID\\}). | Cloud"
 sidebar_position: 122
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_job()
 
-Describe Job (GET /v2/jobs/\{JOB_ID\}).
+Retrieve a job by its identifier (GET /v2/jobs/\{JOB_ID\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ describe_job(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the job whose details are requested.
 
 **TRANSPORT PARAMETERS:**
 

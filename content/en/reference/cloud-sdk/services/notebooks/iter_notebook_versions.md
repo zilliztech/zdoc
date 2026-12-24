@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_notebook_versions across pages. | Cloud"
+description: "Yield every item from list_notebook_versions by paging through the results. | Cloud"
 sidebar_position: 221
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebook_versions()
 
-Iterate all items from list_notebook_versions across pages.
+Yield every item from list_notebook_versions by paging through the results.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,19 +41,19 @@ iter_notebook_versions(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **before_version_no** (*int | None*) -
 
-    Only return Notebook versions older than this version number.
+    Restrict results to Notebook versions older than the specified version number.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

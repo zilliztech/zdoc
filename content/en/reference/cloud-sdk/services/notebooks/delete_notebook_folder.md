@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Soft-delete a Notebook folder (rejects non-empty folders unless recursive=true) (DELETE /v2/notebooks/folders/\\{folderId\\}). | Cloud"
+description: "Soft-delete a Notebook folder; non-empty folders are rejected unless `recursive=true`, using `DELETE /v2/notebooks/folders/{folderId}`. | Cloud"
 sidebar_position: 185
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook_folder()
 
-Soft-delete a Notebook folder (rejects non-empty folders unless recursive=true) (DELETE /v2/notebooks/folders/\{folderId\}).
+Soft-delete a Notebook folder; non-empty folders are rejected unless `recursive=true`, using `DELETE /v2/notebooks/folders/{folderId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,16 +42,16 @@ delete_notebook_folder(
 
     **[REQUIRED]**
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    The ID of the Notebook folder; where supported, an empty string selects the project root.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier; for example, `aws-us-west-2`.
 - **recursive** (*bool | None*) -
 
-    Recurse into subdirectories.
+    Whether to recurse into subdirectories when deleting the folder.
 
 **TRANSPORT PARAMETERS:**
 

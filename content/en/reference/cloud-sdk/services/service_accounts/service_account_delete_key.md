@@ -40,12 +40,12 @@ service_account_delete_key(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account for which the API key is deleted.
 - **api_key_id** (*str*) -
 
     **[REQUIRED]**
 
-    Service account API key ID.
+    Identifier of the API key to delete for the service account.
 
 **TRANSPORT PARAMETERS:**
 

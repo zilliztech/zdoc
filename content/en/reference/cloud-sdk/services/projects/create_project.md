@@ -43,18 +43,18 @@ create_project(
 
     **[REQUIRED]**
 
-    Project name (at most 50 characters).
+    Name of the project to create; limited to 50 characters.
 - **plan** (*str*) -
 
     **[REQUIRED]**
 
-    Project subscription plan.
+    Subscription plan to assign to the project.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the project being created.
 - **region_ids** (*list[str] | None*) -
 
-    Identifiers of the cloud regions.
+    Optional cloud region identifiers to assign to the project.
 
 **TRANSPORT PARAMETERS:**
 

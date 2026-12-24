@@ -43,16 +43,16 @@ service_account_create(
 
     **[REQUIRED]**
 
-    Service account name or API key name.
+    Name of the service account or API key.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the service account.
 - **org_role_id** (*str | None*) -
 
-    Predefined organization role ID.
+    ID of the predefined organization role.
 - **project_assignments** (*list[Mapping[str, Any]] | None*) -
 
-    Project assignments and roles for the service account.
+    Project-level assignments and their associated roles for the service account.
 
 **TRANSPORT PARAMETERS:**
 

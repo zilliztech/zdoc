@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get summary metadata, job views, completeness, and diagnostics for a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}). | Cloud"
+description: "Retrieve a Ray cluster's summary metadata, job views, completeness details, and diagnostics (GET /v2/ray/clusters/\\{rayJobId\\}). | Cloud"
 sidebar_position: 201
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster()
 
-Get summary metadata, job views, completeness, and diagnostics for a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}).
+Retrieve a Ray cluster's summary metadata, job views, completeness details, and diagnostics (GET /v2/ray/clusters/\{rayJobId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ get_ray_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

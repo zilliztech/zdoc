@@ -42,15 +42,15 @@ service_account_assign(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account being assigned.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used in the assignment.
 - **project_role_ids** (*list[str] | None*) -
 
-    Project role IDs.
+    List of project role IDs.
 
 **TRANSPORT PARAMETERS:**
 

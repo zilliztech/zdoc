@@ -42,19 +42,19 @@ create_notebook_variable(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which to create the Variable.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region to use, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    Name of the variable.
+    Name to assign to the new Variable.
 - **value** (*str | None*) -
 
-    Secret or variable value.
+    Plaintext value to store for the Variable.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the Variable being created.
 
 **TRANSPORT PARAMETERS:**
 

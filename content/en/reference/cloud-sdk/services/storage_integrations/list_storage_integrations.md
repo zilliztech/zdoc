@@ -39,13 +39,13 @@ list_storage_integrations(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the storage integrations listing.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, where the first page is 1.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items included in each page of results.
 
 **TRANSPORT PARAMETERS:**
 

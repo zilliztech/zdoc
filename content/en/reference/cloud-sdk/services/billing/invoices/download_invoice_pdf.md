@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download Invoice PDF (GET /v2/invoices/\\{INVOICE_ID\\}/downloadPdf). | Cloud"
+description: "Retrieve the PDF for an invoice via `GET /v2/invoices/{INVOICE_ID}/downloadPdf`. | Cloud"
 sidebar_position: 59
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download_invoice_pdf()
 
-Download Invoice PDF (GET /v2/invoices/\{INVOICE_ID\}/downloadPdf).
+Retrieve the PDF for an invoice via `GET /v2/invoices/{INVOICE_ID}/downloadPdf`.
 
 ## Request syntax\{#request-syntax}
 

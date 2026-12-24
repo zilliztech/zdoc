@@ -39,7 +39,7 @@ get_project(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifies the Zilliz Cloud project.
 
 **TRANSPORT PARAMETERS:**
 

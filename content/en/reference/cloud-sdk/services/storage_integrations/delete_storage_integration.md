@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Storage Integration (DELETE /v2/storageIntegrations/\\{integrationId\\}). | Cloud"
+description: "Deletes a storage integration through `DELETE /v2/storageIntegrations/{integrationId}`. | Cloud"
 sidebar_position: 165
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_storage_integration()
 
-Delete Storage Integration (DELETE /v2/storageIntegrations/\{integrationId\}).
+Deletes a storage integration through `DELETE /v2/storageIntegrations/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ delete_storage_integration(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the storage integration to delete.
 
 **TRANSPORT PARAMETERS:**
 

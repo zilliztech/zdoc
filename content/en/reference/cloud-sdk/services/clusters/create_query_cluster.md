@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create On-Demand Cluster (POST /v2/clusters/createOnDemandCluster). | Cloud"
+description: "Create an On-Demand cluster via `POST /v2/clusters/createOnDemandCluster`. | Cloud"
 sidebar_position: 71
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_query_cluster()
 
-Create On-Demand Cluster (POST /v2/clusters/createOnDemandCluster).
+Create an On-Demand cluster via `POST /v2/clusters/createOnDemandCluster`.
 
 ## Request syntax\{#request-syntax}
 

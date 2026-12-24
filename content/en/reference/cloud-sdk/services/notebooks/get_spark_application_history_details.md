@@ -45,27 +45,27 @@ get_spark_application_history_details(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Spark application identifier used to select the history records to read.
 - **kind** (*str*) -
 
     **[REQUIRED]**
 
-    History record kind to read (for example, `JOB`, `STAGE`, or `TASK`).
+    Kind of history record to retrieve, for example `JOB`, `STAGE`, or `TASK`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used for this request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **object_key** (*str | None*) -
 
-    Object key to read from Spark history details.
+    Object key for the Spark history detail record to retrieve.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Pagination cursor (`nextAfterId`) supplied by the previous page; do not combine it with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of history detail items to include in each page of results.
 
 **TRANSPORT PARAMETERS:**
 

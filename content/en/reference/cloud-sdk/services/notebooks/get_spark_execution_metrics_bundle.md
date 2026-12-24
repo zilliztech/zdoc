@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read multiple per-pod Spark resource metrics in one request (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/metrics/bundle). | Cloud"
+description: "Retrieve multiple per-pod Spark resource metrics in a single request (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/metrics/bundle). | Cloud"
 sidebar_position: 215
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_execution_metrics_bundle()
 
-Read multiple per-pod Spark resource metrics in one request (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/metrics/bundle).
+Retrieve multiple per-pod Spark resource metrics in a single request (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/metrics/bundle).
 
 ## Request syntax\{#request-syntax}
 
@@ -47,39 +47,39 @@ get_spark_execution_metrics_bundle(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    ID of the Notebook or Pipeline execution.
 - **start** (*int*) -
 
     **[REQUIRED]**
 
-    Start timestamp in UTC epoch milliseconds.
+    Timestamp marking the start of the query interval, in UTC epoch milliseconds.
 - **end** (*int*) -
 
     **[REQUIRED]**
 
-    End timestamp in UTC epoch milliseconds.
+    Timestamp marking the end of the query interval, in UTC epoch milliseconds.
 - **spark_application_id** (*str*) -
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **metrics** (*list[str] | None*) -
 
-    Metric names to return.
+    Names of the metrics to retrieve.
 - **step_seconds** (*int | None*) -
 
-    Metrics step interval in seconds.
+    Step interval, in seconds, for the returned metrics.
 
 **TRANSPORT PARAMETERS:**
 

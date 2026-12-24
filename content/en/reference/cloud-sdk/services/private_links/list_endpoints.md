@@ -41,13 +41,13 @@ list_endpoints(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used for the request.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    1-based page index to request.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items included in each returned page.
 
 **TRANSPORT PARAMETERS:**
 

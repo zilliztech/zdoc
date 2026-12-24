@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read task 5-point quantile distribution and executor metrics for a Spark stage attempt (GET /v2/spark/applications/\\{applicationId\\}/spark-history/stages/\\{stageId\\}/attempts/\\{stageAttempt\\}/summary). | Cloud"
+description: "Retrieve the 5-point task quantile distribution and executor metrics for a Spark stage attempt (GET /v2/spark/applications/\\{applicationId\\}/spark-history/stages/\\{stageId\\}/attempts/\\{stageAttempt\\}/summary). | Cloud"
 sidebar_position: 212
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_stage_summary()
 
-Read task 5-point quantile distribution and executor metrics for a Spark stage attempt (GET /v2/spark/applications/\{applicationId\}/spark-history/stages/\{stageId\}/attempts/\{stageAttempt\}/summary).
+Retrieve the 5-point task quantile distribution and executor metrics for a Spark stage attempt (GET /v2/spark/applications/\{applicationId\}/spark-history/stages/\{stageId\}/attempts/\{stageAttempt\}/summary).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_spark_application_stage_summary(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application.
 - **stage_id** (*int*) -
 
     **[REQUIRED]**
 
-    Spark stage ID.
+    Identifier of the Spark stage.
 - **stage_attempt** (*int*) -
 
     **[REQUIRED]**
 
-    Spark stage attempt number.
+    Attempt number of the Spark stage.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

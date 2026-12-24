@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Backup Policy (GET /v2/clusters/\\{CLUSTER_ID\\}/backups/policy). | Cloud"
+description: "Gets the backup policy through a `GET` request to `/v2/clusters/{CLUSTER_ID}/backups/policy`. | Cloud"
 sidebar_position: 51
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_backup_policy()
 
-Get Backup Policy (GET /v2/clusters/\{CLUSTER_ID\}/backups/policy).
+Gets the backup policy through a `GET` request to `/v2/clusters/{CLUSTER_ID}/backups/policy`.
 
 ## Request syntax\{#request-syntax}
 

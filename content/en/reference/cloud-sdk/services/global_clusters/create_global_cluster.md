@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Global Cluster (POST /v2/globalClusters/create). | Cloud"
+description: "Creates a Global Cluster by sending a `POST` request to `/v2/globalClusters/create`. | Cloud"
 sidebar_position: 105
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_global_cluster()
 
-Create Global Cluster (POST /v2/globalClusters/create).
+Creates a Global Cluster by sending a `POST` request to `/v2/globalClusters/create`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List active compute specs available for Notebooks (or paid-only Job specs when ``job_only=True``). | Cloud"
+description: "Return active compute specs available to Notebooks, or paid-only Job specs when ``job_only=True``. | Cloud"
 sidebar_position: 246
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_specs()
 
-List active compute specs available for Notebooks (or paid-only Job specs when ``job_only=True``).
+Return active compute specs available to Notebooks, or paid-only Job specs when ``job_only=True``.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,13 +36,13 @@ list_specs(
 
 - **job_only** (*bool*) -
 
-    Return only paid compute specs eligible for Pipelines.
+    Restrict results to paid compute specs eligible for Pipelines.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

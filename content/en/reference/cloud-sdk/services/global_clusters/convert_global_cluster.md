@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Convert Cluster to Global Cluster (POST /v2/globalClusters/convert). | Cloud"
+description: "Converts a cluster into a Global Cluster by sending a `POST` request to `/v2/globalClusters/convert`. | Cloud"
 sidebar_position: 104
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # convert_global_cluster()
 
-Convert Cluster to Global Cluster (POST /v2/globalClusters/convert).
+Converts a cluster into a Global Cluster by sending a `POST` request to `/v2/globalClusters/convert`.
 
 ## Request syntax\{#request-syntax}
 

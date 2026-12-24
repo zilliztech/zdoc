@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Bind or switch a Notebook's compute spec (restarts an active idle session) (PATCH /v2/notebooks/\\{notebookId\\}/spec). | Cloud"
+description: "Set or change a Notebook's compute spec with PATCH /v2/notebooks/\\{notebookId\\}/spec, restarting an active idle session. | Cloud"
 sidebar_position: 265
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_notebook_compute_spec()
 
-Bind or switch a Notebook's compute spec (restarts an active idle session) (PATCH /v2/notebooks/\{notebookId\}/spec).
+Set or change a Notebook's compute spec with PATCH /v2/notebooks/\{notebookId\}/spec, restarting an active idle session.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,16 +43,16 @@ update_notebook_compute_spec(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    ID of the Notebook whose compute spec is being changed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the operation.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **compute_spec_id** (*str | None*) -
 
-    Compute spec ID; `None` resets to the free default tier.
+    Compute spec identifier; when set to `None`, the Notebook resets to the free default tier.
 
 **TRANSPORT PARAMETERS:**
 

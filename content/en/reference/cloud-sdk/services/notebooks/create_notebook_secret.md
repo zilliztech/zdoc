@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create an encrypted project-scoped Secret (value is write-only) (POST /v2/notebooks/secrets). | Cloud"
+description: "Create an encrypted Secret scoped to a project, with a write-only value, by sending a `POST` request to `/v2/notebooks/secrets`. | Cloud"
 sidebar_position: 181
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook_secret()
 
-Create an encrypted project-scoped Secret (value is write-only) (POST /v2/notebooks/secrets).
+Create an encrypted Secret scoped to a project, with a write-only value, by sending a `POST` request to `/v2/notebooks/secrets`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,19 +42,19 @@ create_notebook_secret(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    Name of the secret.
+    Name to assign to the Secret.
 - **value** (*str | None*) -
 
-    Secret or variable value.
+    Value to assign to the Secret; this field is write-only.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the Secret.
 
 **TRANSPORT PARAMETERS:**
 

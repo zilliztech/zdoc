@@ -39,7 +39,7 @@ delete_project(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to delete.
 
 **TRANSPORT PARAMETERS:**
 

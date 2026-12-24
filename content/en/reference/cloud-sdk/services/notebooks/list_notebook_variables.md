@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List project-scoped plaintext Variables (GET /v2/notebooks/variables). | Cloud"
+description: "Retrieve the plaintext Variables scoped to a project (GET /v2/notebooks/variables). | Cloud"
 sidebar_position: 234
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_variables()
 
-List project-scoped plaintext Variables (GET /v2/notebooks/variables).
+Retrieve the plaintext Variables scoped to a project (GET /v2/notebooks/variables).
 
 ## Request syntax\{#request-syntax}
 
@@ -40,16 +40,16 @@ list_notebook_variables(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the listing.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`, used to scope the listing.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor returned as `nextAfterId` for fetching the next page; do not combine it with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of Variable records to return in one page.
 
 **TRANSPORT PARAMETERS:**
 

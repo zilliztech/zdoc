@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List paginated Ray tasks with parent_task_id hierarchy and log byte ranges (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/tasks). | Cloud"
+description: "Retrieve a paginated list of Ray tasks for a cluster, including parent_task_id hierarchy information and log byte ranges (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/tasks). | Cloud"
 sidebar_position: 240
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_tasks()
 
-List paginated Ray tasks with parent_task_id hierarchy and log byte ranges (GET /v2/ray/clusters/\{rayJobId\}/ray-history/tasks).
+Retrieve a paginated list of Ray tasks for a cluster, including parent_task_id hierarchy information and log byte ranges (GET /v2/ray/clusters/\{rayJobId\}/ray-history/tasks).
 
 ## Request syntax\{#request-syntax}
 
@@ -51,43 +51,43 @@ list_ray_cluster_tasks(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job that owns the tasks returned by the request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used to scope the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region for the request, for example `aws-us-west-2`.
 - **job_id** (*str | None*) -
 
-    Identifier of the job.
+    Identifier of the job used to filter the listed Ray tasks.
 - **func_name** (*str | None*) -
 
-    Filter Ray tasks by function name.
+    Filter Ray tasks by the name of the executed function.
 - **state** (*str | None*) -
 
-    Filter Ray history records by lifecycle state.
+    Return only Ray history records whose lifecycle state matches the specified value.
 - **parent_task_id** (*str | None*) -
 
-    Filter Ray tasks by parent task ID.
+    Return only Ray tasks whose parent task ID matches the specified value.
 - **actor_id** (*str | None*) -
 
-    Filter Ray logs by actor ID.
+    Actor ID used to filter the Ray logs.
 - **node_id** (*str | None*) -
 
-    Ray node ID filter.
+    Return only Ray tasks associated with the given Ray node ID.
 - **worker_id** (*str | None*) -
 
-    Ray worker ID filter.
+    Return only Ray tasks associated with the specified Ray worker ID.
 - **cell_execution_id** (*str | None*) -
 
-    Cell execution ID.
+    Identifier of the cell execution.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor supplied by `nextAfterId` from a previous page; it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items to return per page.
 
 **TRANSPORT PARAMETERS:**
 

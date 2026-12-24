@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Backup (GET /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}). | Cloud"
+description: "Describes a backup through a `GET` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}`. | Cloud"
 sidebar_position: 49
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_backup()
 
-Describe Backup (GET /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}).
+Describes a backup through a `GET` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}`.
 
 ## Request syntax\{#request-syntax}
 

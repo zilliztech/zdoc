@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a Notebook document (GET /v2/notebooks/\\{notebookId\\}). | Cloud"
+description: "Retrieve a Notebook document by calling `GET /v2/notebooks/{notebookId}`. | Cloud"
 sidebar_position: 193
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook()
 
-Read a Notebook document (GET /v2/notebooks/\{notebookId\}).
+Retrieve a Notebook document by calling `GET /v2/notebooks/{notebookId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ get_notebook(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    The ID of the Notebook whose document is being retrieved.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -42,17 +42,17 @@ add_endpoint_whitelist(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **outer_user_id** (*str*) -
 
     **[REQUIRED]**
 
-    External cloud account identifier.
+    Identifier of the external cloud account.
 
 **TRANSPORT PARAMETERS:**
 

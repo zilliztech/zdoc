@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List encrypted Secret metadata in a project and region (values are never returned) (GET /v2/notebooks/secrets). | Cloud"
+description: "List metadata for encrypted Secrets in a project and region; Secret values are never returned (GET /v2/notebooks/secrets). | Cloud"
 sidebar_position: 233
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_secrets()
 
-List encrypted Secret metadata in a project and region (values are never returned) (GET /v2/notebooks/secrets).
+List metadata for encrypted Secrets in a project and region; Secret values are never returned (GET /v2/notebooks/secrets).
 
 ## Request syntax\{#request-syntax}
 
@@ -40,16 +40,16 @@ list_notebook_secrets(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used to scope this request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`, that scopes the request.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque pagination cursor from the previous page (`nextAfterId`); it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of Secret records to include in the response.
 
 **TRANSPORT PARAMETERS:**
 

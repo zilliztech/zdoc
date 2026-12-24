@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generate Storage Integration Authorization Materials (POST /v2/storageIntegrations/authorizationMaterials). | Cloud"
+description: "Generates authorization materials for a storage integration through `POST /v2/storageIntegrations/authorizationMaterials`. | Cloud"
 sidebar_position: 167
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # generate_authorization_materials()
 
-Generate Storage Integration Authorization Materials (POST /v2/storageIntegrations/authorizationMaterials).
+Generates authorization materials for a storage integration through `POST /v2/storageIntegrations/authorizationMaterials`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,17 +42,17 @@ generate_authorization_materials(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **bucket_name** (*str*) -
 
     **[REQUIRED]**
 
-    Bucket, container, or storage name.
+    Name of the bucket, container, or storage.
 
 **TRANSPORT PARAMETERS:**
 

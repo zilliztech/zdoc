@@ -43,20 +43,20 @@ service_account_create_key(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the target service account.
 - **name** (*str*) -
 
     **[REQUIRED]**
 
-    Service account name or API key name.
+    Name of the API key.
 - **expire_days** (*int*) -
 
     **[REQUIRED]**
 
-    API key validity in days (1 to 730).
+    Number of days the API key remains valid, from 1 to 730.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the API key.
 
 **TRANSPORT PARAMETERS:**
 

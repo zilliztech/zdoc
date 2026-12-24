@@ -41,13 +41,13 @@ get_spark_application(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application whose summary metadata and diagnostics are retrieved.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`, supplied with the request.
 
 **TRANSPORT PARAMETERS:**
 

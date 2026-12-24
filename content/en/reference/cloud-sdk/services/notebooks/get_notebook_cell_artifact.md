@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Stream a binary artifact emitted by a Notebook execution cell (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellId\\}/artifacts/\\{artifactId\\}). | Cloud"
+description: "Stream a binary artifact produced by a Notebook execution cell through `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellId}/artifacts/{artifactId}`. | Cloud"
 sidebar_position: 194
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_cell_artifact()
 
-Stream a binary artifact emitted by a Notebook execution cell (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellId\}/artifacts/\{artifactId\}).
+Stream a binary artifact produced by a Notebook execution cell through `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellId}/artifacts/{artifactId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -47,37 +47,37 @@ get_notebook_cell_artifact(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook that contains the artifact.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    ID of the Notebook or Pipeline execution.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    Notebook cell identifier, provided as a UUID string.
 - **artifact_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell artifact ID.
+    Identifier of the cell artifact to stream.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **byte_start** (*int | None*) -
 
-    Start byte offset for a partial artifact download.
+    Byte offset at which a partial artifact download starts.
 - **byte_end** (*int | None*) -
 
-    End byte offset (exclusive) for a partial artifact download.
+    Exclusive end byte offset for a partial artifact download.
 - **if_none_match** (*str | None*) -
 
-    ETag value for a conditional artifact download.
+    ETag value used to make the artifact download conditional.
 
 **TRANSPORT PARAMETERS:**
 

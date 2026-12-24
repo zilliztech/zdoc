@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from get_spark_history_details across pages. | Cloud"
+description: "Yield all items from get_spark_history_details while paging through the full result set. | Cloud"
 sidebar_position: 229
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_spark_history_details()
 
-Iterate all items from get_spark_history_details across pages.
+Yield all items from get_spark_history_details while paging through the full result set.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,37 +45,37 @@ iter_spark_history_details(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose Spark history details are requested.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution.
 - **kind** (*str*) -
 
     **[REQUIRED]**
 
-    History record kind to read (for example, `JOB`, `STAGE`, or `TASK`).
+    Specifies which kind of history record to read (for example, `JOB`, `STAGE`, or `TASK`).
 - **cell_execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell execution ID.
+    Identifier for the cell execution.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project used for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **object_key** (*str | None*) -
 
-    Object key to read from Spark history details.
+    Key of the object to retrieve from the Spark history details.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor returned for the previous page (`nextAfterId`); it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

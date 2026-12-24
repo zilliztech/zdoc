@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return the Notebook's declared Python dependencies and their locked versions. | Cloud"
+description: "Retrieve the Python dependencies declared by a Notebook together with their locked versions. | Cloud"
 sidebar_position: 192
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_draft_dependencies()
 
-Return the Notebook's declared Python dependencies and their locked versions.
+Retrieve the Python dependencies declared by a Notebook together with their locked versions.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,7 +33,7 @@ get_draft_dependencies(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose dependencies are returned.
 
 **TRANSPORT PARAMETERS:**
 

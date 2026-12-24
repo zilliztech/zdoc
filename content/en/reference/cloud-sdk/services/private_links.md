@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for private_links. | Cloud"
+description: "Global control-plane operations for private links. | Cloud"
 sidebar_position: 126
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # private_links
 
-Generated global control-plane operations for private_links.
+Global control-plane operations for private links.
+
+The `GeneratedPrivateLinksClient` provides control-plane operations for private links across the global plane.
+
+Its implementation is in the `zilliz_sdk.control._generated.global_plane.private_links` module.
 
 ## Client\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read Loki logs for a Ray cluster with system heartbeat noise filtered by default (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/logs). | Cloud"
+description: "Retrieve Loki logs for a Ray cluster, filtering out system heartbeat noise by default (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/logs). | Cloud"
 sidebar_position: 203
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_logs()
 
-Read Loki logs for a Ray cluster with system heartbeat noise filtered by default (GET /v2/ray/clusters/\{rayJobId\}/ray-history/logs).
+Retrieve Loki logs for a Ray cluster, filtering out system heartbeat noise by default (GET /v2/ray/clusters/\{rayJobId\}/ray-history/logs).
 
 ## Request syntax\{#request-syntax}
 
@@ -51,43 +51,43 @@ get_ray_cluster_logs(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **start** (*int | None*) -
 
-    Start timestamp in UTC epoch milliseconds.
+    Start of the time range, as a UTC epoch timestamp in milliseconds.
 - **end** (*int | None*) -
 
-    End timestamp in UTC epoch milliseconds.
+    End timestamp, given in UTC epoch milliseconds.
 - **pod** (*str | None*) -
 
-    Filter Ray logs by pod name.
+    Restrict the returned Ray logs to a specific pod name.
 - **node_id** (*str | None*) -
 
-    Ray node ID filter.
+    Filter Ray logs by node ID.
 - **worker_id** (*str | None*) -
 
-    Ray worker ID filter.
+    Restrict Ray logs to the specified worker ID.
 - **actor_id** (*str | None*) -
 
-    Filter Ray logs by actor ID.
+    Actor ID used to filter Ray logs.
 - **role** (*str | None*) -
 
-    Filter Ray logs by role (`driver`, `worker`, `runtime-env`, or `system`).
+    Restrict Ray logs to the given role (`driver`, `worker`, `runtime-env`, or `system`).
 - **include_system** (*bool | None*) -
 
-    Include `ray-system` heartbeat logs (excluded by default).
+    Whether to include `ray-system` heartbeat logs, which are excluded by default.
 - **keyword** (*str | None*) -
 
-    Optional substring filter applied to log lines.
+    Optional substring used to filter log lines.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

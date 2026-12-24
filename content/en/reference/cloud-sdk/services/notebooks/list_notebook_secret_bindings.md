@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Secrets explicitly bound to a Notebook (metadata only) (GET /v2/notebooks/\\{notebookId\\}/secrets). | Cloud"
+description: "List metadata for Secrets explicitly bound to a Notebook (GET /v2/notebooks/\\{notebookId\\}/secrets). | Cloud"
 sidebar_position: 232
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_secret_bindings()
 
-List Secrets explicitly bound to a Notebook (metadata only) (GET /v2/notebooks/\{notebookId\}/secrets).
+List metadata for Secrets explicitly bound to a Notebook (GET /v2/notebooks/\{notebookId\}/secrets).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ list_notebook_secret_bindings(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook ID whose explicitly bound Secrets are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project associated with the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the request, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

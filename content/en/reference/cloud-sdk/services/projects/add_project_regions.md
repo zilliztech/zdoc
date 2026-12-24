@@ -41,12 +41,12 @@ add_project_regions(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifies the Zilliz Cloud project whose regions are being updated.
 - **region_ids** (*list[str]*) -
 
     **[REQUIRED]**
 
-    Identifiers of the cloud regions.
+    List of cloud region identifiers to add to the project.
 
 **TRANSPORT PARAMETERS:**
 

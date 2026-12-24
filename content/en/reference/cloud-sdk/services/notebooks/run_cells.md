@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a Notebook execution with optional runtime params and optionally poll to completion. | Cloud"
+description: "Execute the selected Notebook cells with optional runtime parameters, optionally waiting for the operation to reach a terminal state. | Cloud"
 sidebar_position: 257
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # run_cells()
 
-Submit a Notebook execution with optional runtime params and optionally poll to completion.
+Execute the selected Notebook cells with optional runtime parameters, optionally waiting for the operation to reach a terminal state.
 
 ## Request syntax\{#request-syntax}
 
@@ -46,31 +46,31 @@ run_cells(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose cells will be executed.
 - **cell_ids** (*Sequence[str] | None*) -
 
-    Notebook cell IDs to execute, in order; omit to run all code cells.
+    Ordered IDs of the Notebook cells to execute; when omitted, all code cells are run.
 - **params** (*Mapping[str, str] | None*) -
 
-    Runtime parameters passed to the execution (string keys and values).
+    String key-value pairs of runtime parameters for the Notebook execution.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Notebook edit sequence expected by the caller, used for optimistic concurrency control.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request ID used to make the Notebook mutation idempotent.
 - **wait** (*bool*) -
 
-    Wait for the operation to reach a terminal state.
+    When enabled, poll the Notebook execution until it reaches a terminal state.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project targeted by the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-    Per-request HTTP timeout in seconds; `None` uses the client default.
+    HTTP timeout for each request, in seconds; when `None`, the client default applies.
 
 **TRANSPORT PARAMETERS:**
 

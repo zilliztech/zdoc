@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Region Notebook client adding cell editing, version management, and execution helpers. | Cloud"
+description: "Region-scoped Notebook client providing cell editing, version management, and execution helpers. | Cloud"
 sidebar_position: 174
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # notebooks
 
-Region Notebook client adding cell editing, version management, and execution helpers.
+Region-scoped Notebook client providing cell editing, version management, and execution helpers.
+
+NotebooksClient provides region-scoped Notebook workflows, including cell editing, version management, and execution helpers.
 
 ## Client\{#client}
 

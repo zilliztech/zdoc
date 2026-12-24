@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a Notebook execution directly to QUEUED (POST /v2/notebooks/\\{notebookId\\}/executions). | Cloud"
+description: "Submit a Notebook execution so that it enters the QUEUED state immediately (POST /v2/notebooks/\\{notebookId\\}/executions). | Cloud"
 sidebar_position: 263
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_notebook_execution()
 
-Submit a Notebook execution directly to QUEUED (POST /v2/notebooks/\{notebookId\}/executions).
+Submit a Notebook execution so that it enters the QUEUED state immediately (POST /v2/notebooks/\{notebookId\}/executions).
 
 ## Request syntax\{#request-syntax}
 
@@ -46,25 +46,25 @@ submit_notebook_execution(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook to submit for execution.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for the execution submission.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request ID that makes the Notebook mutation idempotent.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Expected Notebook edit sequence used for optimistic concurrency control.
 - **cell_ids** (*list[str] | None*) -
 
-    Notebook cell IDs to execute, in order; omit to run all code cells.
+    Ordered list of Notebook cell IDs to execute; if omitted, all code cells run.
 - **params** (*Mapping[str, Any] | None*) -
 
-    Runtime parameters passed to the execution (string keys and values).
+    Runtime parameters supplied to the execution, with string keys and string values.
 
 **TRANSPORT PARAMETERS:**
 

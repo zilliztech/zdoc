@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all SCIM groups from list_groups across pages. | Cloud"
+description: "Yields all SCIM groups by iterating through the pages returned by list_groups. | Cloud"
 sidebar_position: 22
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_groups()
 
-Iterate all SCIM groups from list_groups across pages.
+Yields all SCIM groups by iterating through the pages returned by list_groups.
 
 ## Request syntax\{#request-syntax}
 

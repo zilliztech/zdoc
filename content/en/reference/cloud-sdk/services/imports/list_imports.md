@@ -46,10 +46,10 @@ list_imports(
     Identifier of the cluster to query.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project whose import jobs are being listed.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **db_name** (*str | None*) -
 
     Name of the database to query.
@@ -58,7 +58,7 @@ list_imports(
     Page index to request, with the first page numbered 1.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Controls how many items are returned on each page.
 
 **TRANSPORT PARAMETERS:**
 
