@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "87e6d7c635f22dbf7f89b4439ad6de119b1891aa328a446eaf15bdc6305b7205",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-24T00:11:00.349Z"
+    "source_sha256": "8f35b3610ec03c9b39b0204c2204fc6c93b1fb4aa39d36d67fe9228656e64c34",
+    "reviewed_pr": 2697,
+    "updated_at": "2026-12-24T01:10:17.145Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -29,7 +29,7 @@
     {
       "anchor": "milvus-compatibility",
       "en_sha256": "f7005d4e5ee0535649e0b3b17495b88d9ae4ff91a7a516ccbdda141cfe6dd703",
-      "zh_sha256": "4c1073d76e52dbefae792e0b15400b0fcb1036456597b5efd665b1355bc26eba",
+      "zh_sha256": "d848aa54ca62b209602bc7fdcc344d1d0992934463661eb63fd402157fe6f857",
       "code_blocks": []
     },
     {
