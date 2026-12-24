@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "changelogs",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/changelogs.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/changelogs.json",
-    "file_sha256": "6e11b6889c15373f95bf68683b625550cfd8aecea2ce777e17694ccbdff1b1d2",
+    "file_sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54",
     "channels": {
-      "current_sha256": "73653d7347e0e918db32bb0058792e6993bb5d93082eb8bc8a76c967ba0c0987",
-      "next_sha256": "73653d7347e0e918db32bb0058792e6993bb5d93082eb8bc8a76c967ba0c0987"
+      "current_sha256": "4b1aae82f5707cc11fb914bb14f0c0c11ebbdbb7398a19c0ffb465b12934cd0b",
+      "next_sha256": "4b1aae82f5707cc11fb914bb14f0c0c11ebbdbb7398a19c0ffb465b12934cd0b"
     }
   },
   "zh_reviewed": {
     "source_sha256": "1b84d7d258e841efa517ec319e98aedb89d8c68765cd48060b15879d30d060a3",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-24T08:23:26.598Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,27 +28,71 @@
     },
     {
       "anchor": "2026",
-      "en_sha256": "03eea4fe51aa81cf4ffada94dbabe6393a7cf79b843ea12b36b2a6bc3320926a",
-      "zh_sha256": "be0ce44435bc4546d767095f1158251aef2dbb376932595cd8fc4281683db420",
+      "en_sha256": "d24edebb0be264e4cd03bb454b87e23d768096e1eeb8f651f030815654cfd6d2",
+      "zh_sha256": "c76e03e197517da7cf30aa86ae4606dacac4a7606a58a2148bdb47e815d83238",
       "code_blocks": []
     },
     {
       "anchor": "2025",
       "en_sha256": "57839f87d3b46e59d46c44054678d9e9f828c6b2f9685594e38ba4e2fec0a68d",
-      "zh_sha256": "5dd38d7eba61ffbc3ed17df8e5ffa25c2c807eae84d6eb808b6eea5845e9892b",
+      "zh_sha256": "bbdd0f6ae50b7f4567ae9bd37e892a9d4b54b5fcfb5e725bdfc00f61e2ea1a64",
       "code_blocks": []
     },
     {
       "anchor": "2024",
-      "en_sha256": "a2cc9fa11080c1c349780a350623d7860bf8f47186ca81f496ce433a2c7593c5",
+      "en_sha256": "5f25884ab0cac11a66a903d55ab71650d9f71fcd4c2768b0ab04da5eb26d39d2",
       "zh_sha256": "e0f77d88248f77470058b8722716cfdba26f9374accb53b2d86d70b0a3dc5f1a",
       "code_blocks": []
     },
     {
       "anchor": "2023",
-      "en_sha256": "04e5fad18285bc6dbcab7c82663329aa56b0e2d0893586dd3dcfed0c8aada047",
-      "zh_sha256": "ed822a3e410eb477d29cb668c6377b55e90e25793cd76960b6c4ee92bf76e6f9",
+      "en_sha256": "0ad7d5482d7a40814ea375e87b4141007934c57fb462551d04f52517abc079dd",
+      "zh_sha256": "7d80902c79724ec78b283238df800d286ca6bcd8f26f1e60928d235b3d8832d4",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "6e11b6889c15373f95bf68683b625550cfd8aecea2ce777e17694ccbdff1b1d2"
+    },
+    "items": [
+      {
+        "id": "7c44a36b6881",
+        "section": "2026",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "c76e03e197517da7cf30aa86ae4606dacac4a7606a58a2148bdb47e815d83238"
+      },
+      {
+        "id": "3c4994c800ea",
+        "section": "2024",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "e0f77d88248f77470058b8722716cfdba26f9374accb53b2d86d70b0a3dc5f1a"
+      },
+      {
+        "id": "304cac85c15b",
+        "section": "2023",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "7d80902c79724ec78b283238df800d286ca6bcd8f26f1e60928d235b3d8832d4"
+      }
+    ]
+  }
 }
