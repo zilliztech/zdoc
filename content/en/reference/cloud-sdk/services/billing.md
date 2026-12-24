@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Global Billing control-plane namespace (`client.billing.usage` and `client.billing.invoices`). | Cloud"
+description: "Control-plane billing namespace exposing `client.billing.usage` and `client.billing.invoices`. | Cloud"
 sidebar_position: 57
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # billing
 
-Global Billing control-plane namespace (`client.billing.usage` and `client.billing.invoices`).
+Control-plane billing namespace exposing `client.billing.usage` and `client.billing.invoices`.
+
+The global billing namespace is implemented by the `BillingClient` class in the `zilliz_sdk.control.billing` module. It exposes the child namespaces `client.billing.usage` and `client.billing.invoices`.
 
 ## Client\{#client}
 

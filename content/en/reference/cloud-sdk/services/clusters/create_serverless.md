@@ -43,20 +43,20 @@ create_serverless(
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **cluster_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the cluster.
+    Name to assign to the new cluster.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the Serverless cluster.
 
 **TRANSPORT PARAMETERS:**
 

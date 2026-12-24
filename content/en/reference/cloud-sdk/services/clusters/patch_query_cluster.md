@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update On-Demand Cluster (PATCH /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}). | Cloud"
+description: "Update properties of an On-Demand Cluster (PATCH /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}). | Cloud"
 sidebar_position: 87
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # patch_query_cluster()
 
-Update On-Demand Cluster (PATCH /v2/clusters/onDemandClusters/\{CLUSTER_ID\}).
+Update properties of an On-Demand Cluster (PATCH /v2/clusters/onDemandClusters/\{CLUSTER_ID\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,22 +45,22 @@ patch_query_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster whose properties are updated.
 - **auto_suspend** (*str | None*) -
 
-    Idle auto-suspend window as a duration string such as `60s`, `5m`, `1h`, or `10d`.
+    Duration string for the idle auto-suspend window, such as `60s`, `5m`, `1h`, or `10d`.
 - **cluster_name** (*str | None*) -
 
-    Name of the cluster.
+    Name of the On-Demand Cluster.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the On-Demand Cluster.
 - **cu_size** (*int | None*) -
 
-    Compute unit (CU) size.
+    Size of the compute unit (CU).
 - **keep_warm** (*Mapping[str, Any] | None*) -
 
-    Optional keep-warm schedule.
+    An optional schedule for keeping the cluster warm.
 
 **TRANSPORT PARAMETERS:**
 

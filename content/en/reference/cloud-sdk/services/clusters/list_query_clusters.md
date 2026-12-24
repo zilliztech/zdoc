@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List On-Demand Clusters (GET /v2/clusters/onDemandClusters). | Cloud"
+description: "Retrieves On-Demand Clusters via `GET /v2/clusters/onDemandClusters`, using the required `project_id` and `region_id` parameters. | Cloud"
 sidebar_position: 81
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_query_clusters()
 
-List On-Demand Clusters (GET /v2/clusters/onDemandClusters).
+Retrieves On-Demand Clusters via `GET /v2/clusters/onDemandClusters`, using the required `project_id` and `region_id` parameters.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,12 +40,12 @@ list_query_clusters(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The required Zilliz Cloud project identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The required cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

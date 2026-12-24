@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe On-Demand Cluster (GET /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}). | Cloud"
+description: "Retrieve details for an on-demand cluster (GET /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}). | Cloud"
 sidebar_position: 74
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_query_cluster()
 
-Describe On-Demand Cluster (GET /v2/clusters/onDemandClusters/\{CLUSTER_ID\}).
+Retrieve details for an on-demand cluster (GET /v2/clusters/onDemandClusters/\{CLUSTER_ID\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ describe_query_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier.
 
 **TRANSPORT PARAMETERS:**
 

@@ -31,7 +31,7 @@ iter_groups(
 
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

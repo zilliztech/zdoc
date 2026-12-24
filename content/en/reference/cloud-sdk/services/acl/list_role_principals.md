@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List principals bound to a role (GET /v2/roles/\\{roleId\\}/principals). | Cloud"
+description: "Return the principals bound to a role (GET /v2/roles/\\{roleId\\}/principals). | Cloud"
 sidebar_position: 31
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_role_principals()
 
-List principals bound to a role (GET /v2/roles/\{roleId\}/principals).
+Return the principals bound to a role (GET /v2/roles/\{roleId\}/principals).
 
 ## Request syntax\{#request-syntax}
 
@@ -37,19 +37,19 @@ list_role_principals(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Role identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Specifies the 1-based page number to retrieve.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Specifies how many items are returned per page.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Accepts additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

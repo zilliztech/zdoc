@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Invoices (GET /v2/invoices). | Cloud"
+description: "List invoices by issuing a `GET /v2/invoices` request. | Cloud"
 sidebar_position: 63
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_invoices()
 
-List Invoices (GET /v2/invoices).
+List invoices by issuing a `GET /v2/invoices` request.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,10 +38,10 @@ list_invoices(
 
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Determines how many items are returned per page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to fetch, counted from 1.
 
 **TRANSPORT PARAMETERS:**
 

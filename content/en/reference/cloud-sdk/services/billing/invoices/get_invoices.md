@@ -39,7 +39,7 @@ get_invoices(
 
     **[REQUIRED]**
 
-    Identifier of the invoice.
+    Identifier of the invoice supplied in the `/v2/invoices/{INVOICE_ID}` request path.
 
 **TRANSPORT PARAMETERS:**
 

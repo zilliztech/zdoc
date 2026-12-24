@@ -51,52 +51,52 @@ update_alert_rule(
 
     **[REQUIRED]**
 
-    Alert rule ID.
+    ID of the alert rule.
 - **enabled** (*bool*) -
 
     **[REQUIRED]**
 
-    Whether the resource or rule is enabled.
+    Controls whether the alert rule is active.
 - **send_resolved** (*bool*) -
 
     **[REQUIRED]**
 
-    Whether to send notifications when the alert rule resolves.
+    Whether the alert rule sends a notification when the alert resolves.
 - **level** (*str*) -
 
     **[REQUIRED]**
 
-    Alert rule level: `WARNING` or `CRITICAL`.
+    Severity level of the alert rule: `WARNING` or `CRITICAL`.
 - **metric_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the metric that the alert rule monitors.
+    Name of the metric monitored by the alert rule.
 - **comparison_method** (*str*) -
 
     **[REQUIRED]**
 
-    Comparison operator for the alert rule.
+    Comparison operator the alert rule uses when evaluating the monitored metric.
 - **actions** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Actions to take when the alert rule is triggered.
+    Actions to perform when the alert rule triggers.
 - **rule_name** (*str | None*) -
 
-    Alert rule name.
+    Name assigned to the alert rule.
 - **window_size** (*str | None*) -
 
-    Alert rule time window in minutes.
+    Time window of the alert rule, in minutes.
 - **threshold** (*str | None*) -
 
-    Alert rule threshold value.
+    Threshold value against which the alert rule compares the monitored metric.
 - **target_instance_ids** (*list[str] | None*) -
 
-    Cluster IDs to which the alert rule applies.
+    Cluster IDs targeted by the alert rule.
 - **repeat_interval_seconds** (*int | None*) -
 
-    Minimum interval in seconds between repeated alert notifications.
+    Minimum interval, in seconds, between repeated notifications from the alert rule.
 
 **TRANSPORT PARAMETERS:**
 

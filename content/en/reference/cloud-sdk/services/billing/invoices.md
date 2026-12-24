@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Global Invoice client adding validated Base64 PDF byte decoding. | Cloud"
+description: "Global invoice client that adds validated Base64 decoding of PDF data into bytes. | Cloud"
 sidebar_position: 58
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # invoices
 
-Global Invoice client adding validated Base64 PDF byte decoding.
+Global invoice client that adds validated Base64 decoding of PDF data into bytes.
+
+The `InvoicesClient` class in `zilliz_sdk.control.invoices` represents the global invoice namespace and adds validated decoding of Base64 PDF data into bytes.
 
 ## Client\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Cluster Version Options (GET /v2/clusters/versions). | Cloud"
+description: "Retrieve the cluster version options through `GET /v2/clusters/versions`. | Cloud"
 sidebar_position: 79
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_cluster_version_options()
 
-List Cluster Version Options (GET /v2/clusters/versions).
+Retrieve the cluster version options through `GET /v2/clusters/versions`.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,10 +38,10 @@ list_cluster_version_options(
 
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **backup_id** (*str | None*) -
 
-    Identifier of the backup.
+    Identifier of the backup associated with the request.
 
 **TRANSPORT PARAMETERS:**
 

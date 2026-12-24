@@ -42,20 +42,20 @@ list_acl_role_principals(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role whose principals are listed.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to fetch, using 1-based numbering.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of principals to return on each page.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional Zilliz Cloud project identifier for the principal listing.
 
 **TRANSPORT PARAMETERS:**
 

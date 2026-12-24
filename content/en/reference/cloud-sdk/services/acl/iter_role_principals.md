@@ -34,10 +34,10 @@ iter_role_principals(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier for the role.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Import Job Progress (POST /v2/vectordb/jobs/import/describe). | Cloud"
+description: "Retrieve the progress of an import job (POST /v2/vectordb/jobs/import/describe). | Cloud"
 sidebar_position: 118
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_import_job_progress()
 
-Get Import Job Progress (POST /v2/vectordb/jobs/import/describe).
+Retrieve the progress of an import job (POST /v2/vectordb/jobs/import/describe).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,16 +43,16 @@ get_import_job_progress(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the import job whose progress is requested.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Identifier of the cluster for this request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for this request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

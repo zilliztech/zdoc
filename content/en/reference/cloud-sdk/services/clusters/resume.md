@@ -39,7 +39,7 @@ resume(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    The identifier of the cluster to resume.
 
 **TRANSPORT PARAMETERS:**
 

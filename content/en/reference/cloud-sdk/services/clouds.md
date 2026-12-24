@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for clouds. | Cloud"
+description: "Generated operations for clouds on the global control plane. | Cloud"
 sidebar_position: 66
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # clouds
 
-Generated global control-plane operations for clouds.
+Generated operations for clouds on the global control plane.
 
 ## Client\{#client}
 

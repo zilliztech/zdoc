@@ -44,19 +44,19 @@ modify_query_cluster_properties(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the on-demand cluster to update.
 - **org_id** (*str | None*) -
 
-    Organization ID.
+    The organization's ID.
 - **cluster_name** (*str | None*) -
 
-    Name of the cluster.
+    The name of the cluster to update.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the resource.
 - **public_address_enabled** (*bool | None*) -
 
-    Whether the cluster's public address is enabled.
+    Specifies whether the cluster's public address is enabled.
 
 **TRANSPORT PARAMETERS:**
 

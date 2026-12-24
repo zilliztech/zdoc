@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for backups. | Cloud"
+description: "Control-plane operations for backups in the global plane. | Cloud"
 sidebar_position: 46
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # backups
 
-Generated global control-plane operations for backups.
+Control-plane operations for backups in the global plane.
+
+Exposes global control-plane backup operations through `GeneratedBackupsClient` from the `zilliz_sdk.control._generated.global_plane.backups` module.
 
 ## Client\{#client}
 

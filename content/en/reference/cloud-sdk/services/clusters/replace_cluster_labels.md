@@ -41,10 +41,10 @@ replace_cluster_labels(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    The identifier of the cluster whose labels will be replaced.
 - **labels** (*Mapping[str, Any] | None*) -
 
-    Cluster labels.
+    The labels to set for the cluster.
 
 **TRANSPORT PARAMETERS:**
 

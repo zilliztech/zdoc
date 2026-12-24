@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Global Cluster control-plane client with consolidated On-Demand Compute operations. | Cloud"
+description: "Global cluster control-plane client that consolidates On-Demand Compute operations. | Cloud"
 sidebar_position: 68
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # clusters
 
-Global Cluster control-plane client with consolidated On-Demand Compute operations.
+Global cluster control-plane client that consolidates On-Demand Compute operations.
 
 ## Client\{#client}
 

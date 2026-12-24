@@ -40,12 +40,12 @@ delete_cluster(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    Identifier of the Global Cluster whose member cluster should be deleted.
 - **cluster_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    ID of the cluster to delete.
 
 **TRANSPORT PARAMETERS:**
 

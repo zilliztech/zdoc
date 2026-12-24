@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Modify Cluster (POST /v2/clusters/\\{CLUSTER_ID\\}/modify). | Cloud"
+description: "Modifies a cluster through `POST /v2/clusters/{CLUSTER_ID}/modify`, with optional `cu_size`, `replica`, and `autoscaling` values. | Cloud"
 sidebar_position: 82
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify()
 
-Modify Cluster (POST /v2/clusters/\{CLUSTER_ID\}/modify).
+Modifies a cluster through `POST /v2/clusters/{CLUSTER_ID}/modify`, with optional `cu_size`, `replica`, and `autoscaling` values.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,16 +43,16 @@ modify(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster to modify.
 - **cu_size** (*int | None*) -
 
-    Compute unit (CU) size.
+    Size of the compute unit (CU) for the cluster.
 - **replica** (*int | None*) -
 
-    Number of replicas.
+    Number of replicas to use for the cluster.
 - **autoscaling** (*Mapping[str, Any] | None*) -
 
-    Autoscaling configuration for the cluster.
+    A mapping containing the autoscaling settings for the cluster.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for imports. | Cloud"
+description: "Operations on the global control plane for imports. | Cloud"
 sidebar_position: 116
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # imports
 
-Generated global control-plane operations for imports.
+Operations on the global control plane for imports.
+
+The `imports` mount exposes the `GeneratedImportsClient` class, defined in `zilliz_sdk.control._generated.global_plane.imports`, for managing import operations on the global control plane.
 
 ## Client\{#client}
 

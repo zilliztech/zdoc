@@ -283,7 +283,11 @@ async function main(argv, {adapters = null, env = process.env, createClient = de
     try {
         const result = await runOverlayTranslation({...args, env, createClient, adapters})
         process.stdout.write(`${renderReportMarkdown(result.report, result.pending, result.pendingEntries)}\n`)
-        return result.status === 'incomplete' ? 1 : 0
+        // Exit 0 when the adapter delivered a partial overlay (writtenPaths
+        // non-empty), even if the status is incomplete — the delivery aspect
+        // succeeded and the workflow should proceed. Exit 1 only when nothing
+        // was delivered so the workflow fails closed.
+        return result.status === 'incomplete' && result.writtenPaths.length === 0 ? 1 : 0
     } catch (error) {
         process.stderr.write(`${error.message}\n`)
         return 2

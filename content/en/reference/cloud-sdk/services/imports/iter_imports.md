@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_imports across pages. | Cloud"
+description: "Yield all items from list_imports, page by page. | Cloud"
 sidebar_position: 119
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_imports()
 
-Iterate all items from list_imports across pages.
+Yield all items from list_imports, page by page.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,22 +41,22 @@ iter_imports(
 
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Cluster identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **db_name** (*str | None*) -
 
-    Name of the database.
+    Database name.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, where numbering starts at 1.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items returned in each page.
 
 **TRANSPORT PARAMETERS:**
 

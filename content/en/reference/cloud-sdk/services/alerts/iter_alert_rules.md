@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_alert_rules across pages. | Cloud"
+description: "Yield alert rules across pages by iterating over `list_alert_rules`. | Cloud"
 sidebar_position: 43
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_alert_rules()
 
-Iterate all items from list_alert_rules across pages.
+Yield alert rules across pages by iterating over `list_alert_rules`.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,13 +37,13 @@ iter_alert_rules(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Count of items included in each returned page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 
 **TRANSPORT PARAMETERS:**
 

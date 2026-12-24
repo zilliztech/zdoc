@@ -7,7 +7,7 @@
 // brain of the lightweight handoff workflow that closes it:
 //
 //   1. parse the push diff and map `shared-docs/<group>/...` paths to the
-//      affected Fetch group(s);
+//      affected Fetch group(s), excluding Guides when Git publishes them;
 //   2. dispatch the existing `fetch-docs.yml` with `group=<affected>`,
 //      `publish=true`, `target_branch=dev` (the Fetch run joins the existing
 //      `docs-production-dev` durable queue — the handoff never bypasses it);
@@ -73,17 +73,25 @@ function affectedSharedDocsGroups({paths, knownGroups} = {}) {
  * dispatcher inputs never include the `dispatch` flag: the repository's
  * `TRANSLATION_DISPATCHER_DISPATCH` variable stays the single armed control
  * for paid producer runs. */
-function buildHandoffPlan({groups, budget = '300', guidesMaxFiles = '150'} = {}) {
+function buildHandoffPlan({groups, guidesPublishMode = 'fetch', budget = '300', guidesMaxFiles = '150'} = {}) {
     const affected = [...new Set(groups ?? [])].sort()
     if (affected.some(group => !FETCH_SUPPORTED_GROUPS.includes(group))) {
         fail('HANDOFF_GROUP_UNKNOWN', `groups must be Fetch-supported: ${affected.join(', ')}`)
     }
-    if (affected.length === 0) {
+    // Match fetch-docs.yml's dev writer guard. Shadow still publishes via Fetch.
+    if (!['', 'fetch', 'shadow', 'git'].includes(guidesPublishMode)) {
+        fail('HANDOFF_MODE_UNKNOWN', 'Invalid GUIDES_PUBLISH_MODE')
+    }
+    const skipGuides = guidesPublishMode === 'git' && affected.includes('guides')
+    const fetchGroups = skipGuides ? affected.filter(group => group !== 'guides') : affected
+    const skipped = skipGuides ? {skippedGroups: ['guides']} : {}
+    if (fetchGroups.length === 0) {
         return {
             schemaVersion: '1.0',
-            translationHandoff: 'pending',
+            translationHandoff: skipGuides ? 'skipped' : 'pending',
             state: 'no-op',
-            reason: 'no shared-docs group changes',
+            reason: skipGuides ? 'Guides Fetch skipped' : 'no shared-docs group changes',
+            ...skipped,
             groups: [],
             fetch: null,
             dispatcher: null,
@@ -93,11 +101,12 @@ function buildHandoffPlan({groups, budget = '300', guidesMaxFiles = '150'} = {})
         schemaVersion: '1.0',
         translationHandoff: 'pending',
         state: 'planned',
-        groups: affected,
+        ...skipped,
+        groups: fetchGroups,
         fetch: {
             workflow: FETCH_WORKFLOW,
             inputs: {
-                group: affected.join(','),
+                group: fetchGroups.join(','),
                 publish: 'true',
                 target_branch: 'dev',
             },
@@ -236,7 +245,7 @@ function runSharedDocsTranslationHandoff({
     // Tests inject a sleep hook; production falls back to a blocking sleep so
     // the resolve/watch loops actually wait between polls.
     const loopSleep = sleep ?? blockingSleep
-    const plan = buildHandoffPlan({groups, budget, guidesMaxFiles})
+    const plan = buildHandoffPlan({groups, budget, guidesMaxFiles, guidesPublishMode: env.GUIDES_PUBLISH_MODE})
     const report = {
         ...plan,
         repository,
@@ -311,7 +320,11 @@ function renderReportMarkdown(report) {
     if (report.fetchRun) lines.push(`Fetch (${report.fetch.workflow}): ${report.fetchRun.url}`)
     if (report.dispatcherRun) lines.push(`Translation dispatcher (${report.dispatcher.workflow}): ${report.dispatcherRun.url}`)
     if (report.reason) lines.push(`Note: ${report.reason}`)
-    if (report.state === 'no-op') lines.push('No shared-docs group changes; nothing dispatched.')
+    if (report.skippedGroups?.includes('guides')) {
+        lines.push('The Git publisher owns Guides on dev. The hourly dispatcher checks for pending translations.')
+    } else if (report.state === 'no-op') {
+        lines.push('No shared-docs group changes; nothing dispatched.')
+    }
     return lines.join('\n')
 }
 
@@ -341,14 +354,16 @@ async function main() {
             paths: runGitDiffPaths({baseSha: readFlag('base-sha'), headSha: readFlag('head-sha')}),
         })
     }
-    const plan = buildHandoffPlan({groups, budget: readFlag('budget') ?? '300', guidesMaxFiles: readFlag('guides-max-files') ?? '150'})
+    const options = {
+        groups,
+        budget: readFlag('budget') ?? '300',
+        guidesMaxFiles: readFlag('guides-max-files') ?? '150',
+    }
     const report = dryRun
-        ? {...plan, repository, fetchRun: null, dispatcherRun: null}
+        ? {...buildHandoffPlan({...options, guidesPublishMode: process.env.GUIDES_PUBLISH_MODE}), repository, fetchRun: null, dispatcherRun: null}
         : runSharedDocsTranslationHandoff({
-            groups,
+            ...options,
             repository,
-            budget: readFlag('budget') ?? '300',
-            guidesMaxFiles: readFlag('guides-max-files') ?? '150',
             fetchTimeoutSeconds: Number(readFlag('fetch-timeout-seconds') ?? '10800'),
             pollIntervalSeconds: Number(readFlag('poll-interval-seconds') ?? '60'),
             resolveTimeoutSeconds: Number(readFlag('resolve-timeout-seconds') ?? '300'),

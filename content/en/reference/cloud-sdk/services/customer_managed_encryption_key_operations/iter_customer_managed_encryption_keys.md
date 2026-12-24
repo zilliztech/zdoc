@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_customer_managed_encryption_keys across pages. | Cloud"
+description: "Iterate over all items returned by list_customer_managed_encryption_keys, fetching successive pages. | Cloud"
 sidebar_position: 98
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_customer_managed_encryption_keys()
 
-Iterate all items from list_customer_managed_encryption_keys across pages.
+Iterate over all items returned by list_customer_managed_encryption_keys, fetching successive pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,20 +40,20 @@ iter_customer_managed_encryption_keys(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to return, using 1-based indexing.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of items returned on each page.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_global_clusters across pages. | Cloud"
+description: "Yield every global cluster by walking the pages returned by list_global_clusters. | Cloud"
 sidebar_position: 110
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_global_clusters()
 
-Iterate all items from list_global_clusters across pages.
+Yield every global cluster by walking the pages returned by list_global_clusters.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,10 +36,10 @@ iter_global_clusters(
 
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Count of items returned on each page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, counted from 1.
 
 **TRANSPORT PARAMETERS:**
 

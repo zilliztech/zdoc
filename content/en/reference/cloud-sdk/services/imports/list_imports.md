@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Import Jobs (POST /v2/vectordb/jobs/import/list). | Cloud"
+description: "Retrieve import jobs using `POST /v2/vectordb/jobs/import/list`. | Cloud"
 sidebar_position: 120
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_imports()
 
-List Import Jobs (POST /v2/vectordb/jobs/import/list).
+Retrieve import jobs using `POST /v2/vectordb/jobs/import/list`.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,7 +43,7 @@ list_imports(
 
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Identifier of the cluster to query.
 - **project_id** (*str | None*) -
 
     Identifier of the Zilliz Cloud project.
@@ -52,10 +52,10 @@ list_imports(
     Identifier of the cloud region (for example, `aws-us-west-2`).
 - **db_name** (*str | None*) -
 
-    Name of the database.
+    Name of the database to query.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page index to request, with the first page numbered 1.
 - **page_size** (*int | None*) -
 
     Number of items to return per page.

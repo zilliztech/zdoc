@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Export Cluster Metrics (GET /v2/clusters/\\{CLUSTER_ID\\}/metrics/export). | Cloud"
+description: "Export the metrics for a cluster (`GET /v2/clusters/{CLUSTER_ID}/metrics/export`). | Cloud"
 sidebar_position: 42
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # export_cluster_metrics()
 
-Export Cluster Metrics (GET /v2/clusters/\{CLUSTER_ID\}/metrics/export).
+Export the metrics for a cluster (`GET /v2/clusters/{CLUSTER_ID}/metrics/export`).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ export_cluster_metrics(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster whose metrics are exported.
 
 **TRANSPORT PARAMETERS:**
 

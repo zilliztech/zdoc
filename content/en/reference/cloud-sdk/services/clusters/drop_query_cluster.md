@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete On-Demand Cluster (DELETE /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}). | Cloud"
+description: "Remove an on-demand cluster (DELETE /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}). | Cloud"
 sidebar_position: 76
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop_query_cluster()
 
-Delete On-Demand Cluster (DELETE /v2/clusters/onDemandClusters/\{CLUSTER_ID\}).
+Remove an on-demand cluster (DELETE /v2/clusters/onDemandClusters/\{CLUSTER_ID\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ drop_query_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier.
 
 **TRANSPORT PARAMETERS:**
 

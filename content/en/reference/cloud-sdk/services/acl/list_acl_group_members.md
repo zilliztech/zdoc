@@ -41,17 +41,17 @@ list_acl_group_members(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group whose members are listed.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to retrieve, starting at 1.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of members to return on each page.
 
 **TRANSPORT PARAMETERS:**
 

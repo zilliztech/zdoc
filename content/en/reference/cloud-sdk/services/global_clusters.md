@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for global_clusters. | Cloud"
+description: "Global control-plane operations for the global_clusters service, provided by GeneratedGlobalClustersClient. | Cloud"
 sidebar_position: 102
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # global_clusters
 
-Generated global control-plane operations for global_clusters.
+Global control-plane operations for the global_clusters service, provided by GeneratedGlobalClustersClient.
+
+Encapsulates the control-plane operations for global_clusters. Use GeneratedGlobalClustersClient when issuing requests against this service.
 
 ## Client\{#client}
 

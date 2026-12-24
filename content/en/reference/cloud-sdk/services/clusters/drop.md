@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop Cluster (DELETE /v2/clusters/\\{CLUSTER_ID\\}/drop). | Cloud"
+description: "Remove a cluster (DELETE /v2/clusters/\\{CLUSTER_ID\\}/drop). | Cloud"
 sidebar_position: 75
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop Cluster (DELETE /v2/clusters/\{CLUSTER_ID\}/drop).
+Remove a cluster (DELETE /v2/clusters/\{CLUSTER_ID\}/drop).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ drop(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier.
 
 **TRANSPORT PARAMETERS:**
 

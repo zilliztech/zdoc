@@ -41,12 +41,12 @@ add_secondary_cluster(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    Identifier of the Global Cluster to which the secondary clusters are added.
 - **secondary_clusters** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Secondary cluster configurations for the Global Cluster.
+    A list of secondary cluster configurations to add to the Global Cluster.
 
 **TRANSPORT PARAMETERS:**
 

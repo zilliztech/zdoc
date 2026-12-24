@@ -52,55 +52,55 @@ create_alert_rule(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which the alert rule is created.
 - **enabled** (*bool*) -
 
     **[REQUIRED]**
 
-    Whether the resource or rule is enabled.
+    Controls whether the new alert rule is enabled.
 - **send_resolved** (*bool*) -
 
     **[REQUIRED]**
 
-    Whether to send notifications when the alert rule resolves.
+    Controls whether a notification is sent once the alert rule resolves.
 - **level** (*str*) -
 
     **[REQUIRED]**
 
-    Alert rule level: `WARNING` or `CRITICAL`.
+    Severity assigned to the alert rule, either `WARNING` or `CRITICAL`.
 - **metric_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the metric that the alert rule monitors.
+    Metric monitored by this alert rule.
 - **comparison_method** (*str*) -
 
     **[REQUIRED]**
 
-    Comparison operator for the alert rule.
+    Operator that the alert rule uses to compare the monitored metric against the threshold.
 - **actions** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Actions to take when the alert rule is triggered.
+    List of actions to execute when the alert rule fires.
 - **rule_name** (*str | None*) -
 
-    Alert rule name.
+    Optional name assigned to the alert rule.
 - **metric_unit** (*str | None*) -
 
-    Unit of the alert metric.
+    Measurement unit for the monitored alert metric.
 - **window_size** (*str | None*) -
 
-    Alert rule time window in minutes.
+    Time window, expressed in minutes, used by the alert rule.
 - **threshold** (*str | None*) -
 
-    Alert rule threshold value.
+    Threshold value that the alert rule compares against.
 - **target_instance_ids** (*list[str] | None*) -
 
-    Cluster IDs to which the alert rule applies.
+    IDs of the clusters that the alert rule targets.
 - **repeat_interval_seconds** (*int | None*) -
 
-    Minimum interval in seconds between repeated alert notifications.
+    Shortest interval, in seconds, between repeated notifications for the alert.
 
 **TRANSPORT PARAMETERS:**
 

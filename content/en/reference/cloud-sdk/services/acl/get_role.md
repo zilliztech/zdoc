@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe ACL Role (GET /v2/roles/\\{roleId\\}). | Cloud"
+description: "Retrieve the details of an ACL role using `GET /v2/roles/{roleId}`. | Cloud"
 sidebar_position: 16
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_role()
 
-Describe ACL Role (GET /v2/roles/\{roleId\}).
+Retrieve the details of an ACL role using `GET /v2/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,7 +37,7 @@ get_role(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the ACL role to describe.
 
 **TRANSPORT PARAMETERS:**
 

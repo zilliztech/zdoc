@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Cluster Labels (GET /v2/clusters/\\{CLUSTER_ID\\}/labels). | Cloud"
+description: "Retrieve the labels of a cluster with `GET /v2/clusters/{CLUSTER_ID}/labels`. | Cloud"
 sidebar_position: 77
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cluster_labels()
 
-Get Cluster Labels (GET /v2/clusters/\{CLUSTER_ID\}/labels).
+Retrieve the labels of a cluster with `GET /v2/clusters/{CLUSTER_ID}/labels`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ get_cluster_labels(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster whose labels are requested.
 
 **TRANSPORT PARAMETERS:**
 

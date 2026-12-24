@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List members of a SCIM group (GET /v2/groups/\\{groupId\\}/members). | Cloud"
+description: "Retrieve the members of a SCIM group via `GET /v2/groups/{groupId}/members`. | Cloud"
 sidebar_position: 29
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_group_members()
 
-List members of a SCIM group (GET /v2/groups/\{groupId\}/members).
+Retrieve the members of a SCIM group via `GET /v2/groups/{groupId}/members`.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,16 +36,16 @@ list_group_members(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group whose members are listed.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page to fetch, using 1-based numbering.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Specifies how many items are returned per page.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed along to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

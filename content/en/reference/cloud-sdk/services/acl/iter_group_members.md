@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all members from list_group_members across pages. | Cloud"
+description: "Yield every member returned by `list_group_members`, paging through the complete result set. | Cloud"
 sidebar_position: 21
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_group_members()
 
-Iterate all members from list_group_members across pages.
+Yield every member returned by `list_group_members`, paging through the complete result set.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ iter_group_members(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

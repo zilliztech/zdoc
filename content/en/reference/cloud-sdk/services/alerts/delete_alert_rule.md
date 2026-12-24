@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Alert Rule (DELETE /v2/alertRules/\\{ALERT_RULE_ID\\}). | Cloud"
+description: "Delete an alert rule by ID (`DELETE /v2/alertRules/{ALERT_RULE_ID}`). | Cloud"
 sidebar_position: 41
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_alert_rule()
 
-Delete Alert Rule (DELETE /v2/alertRules/\{ALERT_RULE_ID\}).
+Delete an alert rule by ID (`DELETE /v2/alertRules/{ALERT_RULE_ID}`).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ delete_alert_rule(
 
     **[REQUIRED]**
 
-    Alert rule ID.
+    ID of the alert rule to delete.
 
 **TRANSPORT PARAMETERS:**
 

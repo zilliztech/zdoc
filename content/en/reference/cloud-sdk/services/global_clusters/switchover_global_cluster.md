@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Switchover Global Cluster (POST /v2/globalClusters/\\{globalClusterId\\}/switchover). | Cloud"
+description: "Switch a global cluster to a new primary cluster via `POST /v2/globalClusters/{globalClusterId}/switchover`. | Cloud"
 sidebar_position: 115
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # switchover_global_cluster()
 
-Switchover Global Cluster (POST /v2/globalClusters/\{globalClusterId\}/switchover).
+Switch a global cluster to a new primary cluster via `POST /v2/globalClusters/{globalClusterId}/switchover`.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,12 +41,12 @@ switchover_global_cluster(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    Global cluster ID on which the switchover is performed.
 - **new_primary_cluster_id** (*str*) -
 
     **[REQUIRED]**
 
-    Secondary cluster ID to promote as the new primary cluster.
+    Cluster ID of the secondary cluster that becomes the new primary cluster.
 
 **TRANSPORT PARAMETERS:**
 

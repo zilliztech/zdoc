@@ -37,7 +37,7 @@ get_group_roles(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    SCIM group ID of the group whose roles are listed.
 
 **TRANSPORT PARAMETERS:**
 

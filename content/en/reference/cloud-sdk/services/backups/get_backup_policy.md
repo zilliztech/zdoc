@@ -39,7 +39,7 @@ get_backup_policy(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    The cluster's identifier.
 
 **TRANSPORT PARAMETERS:**
 

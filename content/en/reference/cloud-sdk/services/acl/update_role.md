@@ -38,22 +38,22 @@ update_role(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier for the role.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **role_name** (*str | None*) -
 
-    Name of the role.
+    Name for the role.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the resource.
 - **policies** (*Sequence[Mapping[str, Any]] | None*) -
 
-    Policy statements assigned to the role.
+    Policy statements associated with the role.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

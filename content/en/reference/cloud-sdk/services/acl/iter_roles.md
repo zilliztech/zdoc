@@ -34,10 +34,10 @@ iter_roles(
 
     **[REQUIRED]**
 
-    Role scope: `org` or `project`.
+    Scope of the role: `org` or `project`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

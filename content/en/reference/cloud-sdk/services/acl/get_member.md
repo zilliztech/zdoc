@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Resolve an organization member by email or user_id (GET /v2/members). | Cloud"
+description: "Look up an organization member by email address or user ID through `GET /v2/members`. | Cloud"
 sidebar_position: 13
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_member()
 
-Resolve an organization member by email or user_id (GET /v2/members).
+Look up an organization member by email address or user ID through `GET /v2/members`.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,10 +38,10 @@ get_member(
 
 - **email** (*str | None*) -
 
-    Organization member email address.
+    Email address of the organization member to look up.
 - **user_id** (*str | None*) -
 
-    Organization member user ID.
+    User ID of the organization member to look up.
 
 **TRANSPORT PARAMETERS:**
 

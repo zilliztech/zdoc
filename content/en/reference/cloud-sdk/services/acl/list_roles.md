@@ -37,19 +37,19 @@ list_roles(
 
     **[REQUIRED]**
 
-    Role scope: `org` or `project`.
+    Scope of the role, which can be `org` or `project`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to return, using 1-based indexing.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Items to return on each page.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

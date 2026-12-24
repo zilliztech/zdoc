@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Clusters (GET /v2/clusters). | Cloud"
+description: "Lists clusters via `GET /v2/clusters`, using page-number pagination with `current_page` and `page_size`. | Cloud"
 sidebar_position: 80
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_clusters()
 
-List Clusters (GET /v2/clusters).
+Lists clusters via `GET /v2/clusters`, using page-number pagination with `current_page` and `page_size`.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,16 +40,16 @@ list_clusters(
 
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Specifies how many items each page of results should contain.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Specifies which 1-based page of results to fetch.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier, such as `aws-us-west-2`; optional for this request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier, which is optional for this request.
 
 **TRANSPORT PARAMETERS:**
 

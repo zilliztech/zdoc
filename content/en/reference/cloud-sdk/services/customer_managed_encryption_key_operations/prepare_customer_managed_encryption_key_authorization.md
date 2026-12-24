@@ -43,18 +43,18 @@ prepare_customer_managed_encryption_key_authorization(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **key_identifier** (*str | None*) -
 
-    Cloud KMS key identifier.
+    Identifier of the Cloud KMS key.
 - **external_cred** (*Mapping[str, Any] | None*) -
 
-    Cloud-specific credentials for the customer-managed key.
+    Credentials specific to the cloud for the customer-managed key.
 
 **TRANSPORT PARAMETERS:**
 

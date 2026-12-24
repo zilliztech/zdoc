@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_clusters across pages. | Cloud"
+description: "Iterate through all clusters by paging over `list_clusters` results. | Cloud"
 sidebar_position: 78
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_clusters()
 
-Iterate all items from list_clusters across pages.
+Iterate through all clusters by paging over `list_clusters` results.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,16 +38,16 @@ iter_clusters(
 
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    How many items each page of results should contain.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, counted from 1.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region ID, for example `aws-us-west-2`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project ID used by the request.
 
 **TRANSPORT PARAMETERS:**
 

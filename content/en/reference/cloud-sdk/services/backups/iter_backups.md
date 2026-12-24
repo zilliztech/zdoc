@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_backups across pages. | Cloud"
+description: "Iterate over all items returned by list_backups, one page at a time. | Cloud"
 sidebar_position: 52
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_backups()
 
-Iterate all items from list_backups across pages.
+Iterate over all items returned by list_backups, one page at a time.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,28 +42,28 @@ iter_backups(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    The cluster's identifier.
 - **creation_method** (*str | None*) -
 
-    Filter by backup creation method.
+    Filter backups by the method used to create them.
 - **backup_type** (*str | None*) -
 
-    Backup type: `CLUSTER` or `COLLECTION`.
+    The backup type, either `CLUSTER` or `COLLECTION`.
 - **start** (*str | None*) -
 
-    Start of the backup time range in ISO 8601 UTC format.
+    The start of the backup time range, expressed in ISO 8601 UTC format.
 - **end** (*str | None*) -
 
-    End of the backup time range in ISO 8601 UTC format.
+    The end of the backup time range, expressed in ISO 8601 UTC format.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    The number of items returned on each page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    The 1-based page number to retrieve.
 
 **TRANSPORT PARAMETERS:**
 

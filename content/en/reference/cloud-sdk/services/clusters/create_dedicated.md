@@ -52,47 +52,47 @@ create_dedicated(
 
     **[REQUIRED]**
 
-    Name of the cluster.
+    The name of the cluster to create.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier used when creating the cluster.
 - **cu_type** (*str*) -
 
     **[REQUIRED]**
 
-    Compute unit (CU) type.
+    The compute unit (CU) type to use for the cluster.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The identifier of the cloud region, such as `aws-us-west-2`.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the cluster.
 - **plan** (*str | None*) -
 
-    Project subscription plan.
+    The subscription plan associated with the project.
 - **cu_size** (*int | None*) -
 
-    Compute unit (CU) size.
+    The compute unit (CU) size for the cluster.
 - **replica** (*int | None*) -
 
-    Number of replicas.
+    Number of replicas configured for the cluster.
 - **autoscaling** (*Mapping[str, Any] | None*) -
 
-    Autoscaling configuration for the cluster.
+    Autoscaling settings applied to the cluster.
 - **labels** (*Mapping[str, Any] | None*) -
 
-    Cluster labels.
+    The labels to apply to the cluster.
 - **bucket_info** (*Mapping[str, Any] | None*) -
 
-    Custom bucket configuration.
+    Configuration for a custom bucket.
 - **key_identifier** (*str | None*) -
 
-    Cloud KMS key identifier.
+    The identifier of the Cloud KMS key.
 - **version** (*Mapping[str, Any] | None*) -
 
-    Version selection or version metadata.
+    Version selection or related version metadata for the cluster.
 
 **TRANSPORT PARAMETERS:**
 

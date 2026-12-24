@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for alerts. | Cloud"
+description: "Generated client for global control-plane operations related to alerts. | Cloud"
 sidebar_position: 39
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # alerts
 
-Generated global control-plane operations for alerts.
+Generated client for global control-plane operations related to alerts.
+
+The `GeneratedAlertsClient` class in the `zilliz_sdk.control._generated.global_plane.alerts` module exposes the generated global control-plane operations for the alerts service.
 
 ## Client\{#client}
 

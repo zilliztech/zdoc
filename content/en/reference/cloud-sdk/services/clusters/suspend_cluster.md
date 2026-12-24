@@ -39,7 +39,7 @@ suspend_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    The identifier of the cluster to suspend.
 
 **TRANSPORT PARAMETERS:**
 

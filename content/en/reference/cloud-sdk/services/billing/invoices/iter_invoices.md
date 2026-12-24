@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_invoices across pages. | Cloud"
+description: "Iterate over every item returned by `list_invoices`, fetching successive pages. | Cloud"
 sidebar_position: 62
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_invoices()
 
-Iterate all items from list_invoices across pages.
+Iterate over every item returned by `list_invoices`, fetching successive pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,10 +36,10 @@ iter_invoices(
 
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Controls how many items are returned on each page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 
 **TRANSPORT PARAMETERS:**
 

@@ -40,12 +40,12 @@ describe_backup(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier for the backup description request.
 - **backup_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the backup.
+    Backup identifier for the describe request.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Dedicated Cluster (PATCH /v2/clusters/\\{CLUSTER_ID\\}). | Cloud"
+description: "Modify the properties of a dedicated cluster (PATCH /v2/clusters/\\{CLUSTER_ID\\}). | Cloud"
 sidebar_position: 86
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # patch_properties()
 
-Update Dedicated Cluster (PATCH /v2/clusters/\{CLUSTER_ID\}).
+Modify the properties of a dedicated cluster (PATCH /v2/clusters/\{CLUSTER_ID\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -44,19 +44,19 @@ patch_properties(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the target cluster.
 - **org_id** (*str | None*) -
 
-    Organization ID.
+    Identifier of the organization.
 - **cluster_name** (*str | None*) -
 
-    Name of the cluster.
+    Name of the cluster to update.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description of the cluster resource.
 - **public_address_enabled** (*bool | None*) -
 
-    Whether the cluster's public address is enabled.
+    Controls whether the cluster's public address is enabled.
 
 **TRANSPORT PARAMETERS:**
 

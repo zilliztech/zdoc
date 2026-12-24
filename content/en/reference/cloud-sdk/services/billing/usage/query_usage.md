@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Query Daily Usage (POST /v2/usage/query). | Cloud"
+description: "Query daily usage by sending a request to `POST /v2/usage/query`. | Cloud"
 sidebar_position: 65
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # query_usage()
 
-Query Daily Usage (POST /v2/usage/query).
+Query daily usage by sending a request to `POST /v2/usage/query`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,10 +39,10 @@ query_usage(
 
 - **start** (*str | None*) -
 
-    Start of the usage period in RFC 3339 UTC format (must be midnight UTC).
+    Start boundary of the usage period, expressed in RFC 3339 UTC format and required to be midnight UTC.
 - **end** (*str | None*) -
 
-    End of the usage period in RFC 3339 UTC format (must be midnight UTC).
+    End boundary of the usage period, expressed in RFC 3339 UTC format and required to be midnight UTC.
 
 **TRANSPORT PARAMETERS:**
 

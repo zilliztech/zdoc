@@ -46,33 +46,33 @@ create_global_cluster(
 
     **[REQUIRED]**
 
-    Global Cluster name.
+    Name of the Global Cluster to create.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **cu_type** (*str*) -
 
     **[REQUIRED]**
 
-    Compute unit (CU) type.
+    The compute unit (CU) type to use for the Global Cluster.
 - **primary_cluster** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Primary cluster configuration for the Global Cluster.
+    Configuration for the primary cluster of the Global Cluster.
 - **secondary_clusters** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Secondary cluster configurations for the Global Cluster.
+    List of secondary cluster configurations for the Global Cluster.
 - **cu_size** (*int | None*) -
 
-    Compute unit (CU) size.
+    The optional compute unit (CU) size for the cluster.
 - **autoscaling** (*Mapping[str, Any] | None*) -
 
-    Autoscaling configuration for the cluster.
+    Autoscaling settings to apply to the cluster.
 
 **TRANSPORT PARAMETERS:**
 

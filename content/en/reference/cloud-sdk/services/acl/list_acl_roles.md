@@ -42,20 +42,20 @@ list_acl_roles(
 
     **[REQUIRED]**
 
-    Role scope: `org` or `project`.
+    Scope of the role, either `org` or `project`.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    The page to retrieve, numbered from 1.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Count of items included in each returned page.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 
 **TRANSPORT PARAMETERS:**
 

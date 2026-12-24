@@ -40,12 +40,12 @@ delete_backup(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier for the backup deletion request.
 - **backup_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the backup.
+    Identifier of the backup to delete.
 
 **TRANSPORT PARAMETERS:**
 

@@ -43,18 +43,18 @@ create_backup(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier.
 - **backup_type** (*str*) -
 
     **[REQUIRED]**
 
-    Backup type: `CLUSTER` or `COLLECTION`.
+    Type of backup to create: `CLUSTER` or `COLLECTION`.
 - **db_collections** (*list[Mapping[str, Any]] | None*) -
 
-    Databases and collections to back up or restore.
+    Databases and collections covered by a backup or restore.
 - **cross_region_copies** (*list[Mapping[str, Any]] | None*) -
 
-    Cross-region backup copies or policies.
+    Cross-region backup copies or associated policies.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_acl_role_principals across pages. | Cloud"
+description: "Walk through every page of list_acl_role_principals results, yielding each item. | Cloud"
 sidebar_position: 19
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_acl_role_principals()
 
-Iterate all items from list_acl_role_principals across pages.
+Walk through every page of list_acl_role_principals results, yielding each item.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,20 +40,20 @@ iter_acl_role_principals(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Role identifier.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to retrieve, beginning at 1.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of items included in each returned page.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 
 **TRANSPORT PARAMETERS:**
 

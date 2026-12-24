@@ -43,18 +43,18 @@ export_backup(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Cluster identifier for the backup export request.
 - **backup_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the backup.
+    Backup identifier for the export request.
 - **integration_id** (*str | None*) -
 
-    Identifier of the integration.
+    Integration identifier used for the backup export.
 - **directory** (*str | None*) -
 
-    Directory in the external storage where backup files are exported.
+    Target directory in external storage for the exported backup files.
 
 **TRANSPORT PARAMETERS:**
 

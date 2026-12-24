@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Restore Collection Backup (POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/restoreCollection). | Cloud"
+description: "Restore a collection from a backup (POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/restoreCollection). | Cloud"
 sidebar_position: 55
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_collection_backup()
 
-Restore Collection Backup (POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/restoreCollection).
+Restore a collection from a backup (POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/restoreCollection).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,20 +43,20 @@ restore_collection_backup(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    The ID of the cluster.
 - **backup_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the backup.
+    The ID of the backup to restore.
 - **dest_cluster_id** (*str*) -
 
     **[REQUIRED]**
 
-    ID of the cluster to restore the collection into.
+    The ID of the destination cluster into which the collection is restored.
 - **db_collections** (*list[Mapping[str, Any]] | None*) -
 
-    Databases and collections to back up or restore.
+    The databases and collections to include in the backup or restore.
 
 **TRANSPORT PARAMETERS:**
 
