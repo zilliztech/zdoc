@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "select-zilliz-cloud-service-plans",
-  "master_sha": "07c391b1a16b19984e1dfd9084d4bb3e5180aaa3",
-  "dev_commit": "88c1e023655f07539cc45bc2337fb79a6ff9131c",
+  "master_sha": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
+  "dev_commit": "cf52d43a35cdae352704ffe6ed28a699cce8cb8c",
   "channel": null,
   "source_sha256": "bf0961ba67bb541fbad88b4e5f54c51cdad0c2c052fc0e9951e13cc2dd4e2c94",
   "shared_config_sha256": "7e3850909345098a290f980c6c67be531bd2be417d1a86371ed05fa0cb6d5f74",

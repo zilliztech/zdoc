@@ -2802,7 +2802,7 @@
     },
     "zdoc": {
       "repository": "zilliztech/zdoc",
-      "commit": "6b324c2a54bc5c5cd7daaaac52f24423ea2e2fa0",
+      "commit": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
       "files": [
         {
           "path": "config/guides/en/Variables.json",
@@ -4859,7 +4859,7 @@
       ]
     },
     "dev": {
-      "commit": "cb6596297f875068db925d016296c6190ee9403a",
+      "commit": "cf52d43a35cdae352704ffe6ed28a699cce8cb8c",
       "files": [
         {
           "path": "content/en/byoc/.gitkeep",
@@ -5427,7 +5427,7 @@
         },
         {
           "path": "content/en/byoc/tutorials/development/schema/use-geometry-field.md",
-          "sha256": "ded63c883f6c17cbfc7fe46a10bfd45a3eae6d1f85f6ef23019c69a198e9ad5e"
+          "sha256": "67500251037b65d76a7d1b93b80191d844f42db98e21a76e44e9ea802c50d541"
         },
         {
           "path": "content/en/byoc/tutorials/development/schema/use-number-field.md",
@@ -6703,7 +6703,7 @@
         },
         {
           "path": "content/en/guides/tutorials/development/schema/use-geometry-field.md",
-          "sha256": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9"
+          "sha256": "224314ef6c74a5f75be7a9e4f5833a244613c602790a48615e0c4f6af68c82f3"
         },
         {
           "path": "content/en/guides/tutorials/development/schema/use-number-field.md",
@@ -7807,7 +7807,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/_publication.json",
-          "sha256": "7550354d44b71cae7161b15f843ed8b2da4720c06c730498c9e9e2eadc9f632f"
+          "sha256": "2eb0021a3b5cde1deebc9f0fed8f54a10ec8c98b8917ef836c57643584e27a0f"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/active.json",
@@ -8299,7 +8299,7 @@
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-geometry-field.json",
-          "sha256": "d9f15ae2a3e6ed6948c4f3b24e0c4b8664487f2d90eed9c0aaec1aee2e69fe4a"
+          "sha256": "492d87363c5248a6677228b3156e4c355ff86ebb7336b3c6de847b183235ae4e"
         },
         {
           "path": "generated/en/manifests/shared-pages/guides/use-mmap.json",
@@ -8351,7 +8351,7 @@
         },
         {
           "path": "packages/docs-tooling/src/lark/meta/snapshots/guides-uat-last-success.json",
-          "sha256": "e07488d561dc55e8cd779650d06741a7a3202827255108f6f8708a87be25e99a"
+          "sha256": "e4642d4847bece05a770b0bb09f678d0f28e6feaf917477ff199d57382e4bba8"
         }
       ]
     },
@@ -24086,9 +24086,9 @@
       }
     },
     "tools": {
-      "zdoc": "6b324c2a54bc5c5cd7daaaac52f24423ea2e2fa0",
+      "zdoc": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
       "md2md": "1.3.0",
-      "engine_sha256": "32f5eab27a4cbe72e6d50f6ff8984f1624925eb54798e840fb21baabe2b91822"
+      "engine_sha256": "4dd941460924eab1c680cd1913094496ec055835db24dfc5c33d16ec163d911d"
     },
     "images": []
   },

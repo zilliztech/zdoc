@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "release-notes-2605",
-  "master_sha": "07c391b1a16b19984e1dfd9084d4bb3e5180aaa3",
-  "dev_commit": "88c1e023655f07539cc45bc2337fb79a6ff9131c",
+  "master_sha": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
+  "dev_commit": "cf52d43a35cdae352704ffe6ed28a699cce8cb8c",
   "channel": null,
   "source_sha256": "7a2bb53211a57ce8d9fdfe3b6c25e914d89e1df2ad196a84a49e83d4c4d36447",
   "shared_config_sha256": "7e3850909345098a290f980c6c67be531bd2be417d1a86371ed05fa0cb6d5f74",
