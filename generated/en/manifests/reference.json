@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "86619662f0244be733bf7ecf611d03b3816355bd",
+  "sourceCommit": "02841fe72627afa407b5f2a29924be6a45557e36",
   "records": [
     {
       "manual": "cli",
@@ -9840,7 +9840,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/data-plane/collection-operations-v2/alter-collection-properties-v2.mdx",
-      "sourceHash": "05e72792964b0dde6b8864fdb03e01385ef1c66d1efea04fbb7a752201fd75ba"
+      "sourceHash": "50b2b1528e6d13aa0ad36168cad40966679015a5ab2217e6bfa77b430813f7cf"
     },
     {
       "manual": "rest",

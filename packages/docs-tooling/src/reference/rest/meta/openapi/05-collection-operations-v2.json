@@ -9126,13 +9126,13 @@
           },
           "collection.replica.number": {
             "type": "integer",
-            "description": "The number of replicas for the collection.",
+            "description": "The number of replicas of the collection. This value is the default replica count used when you load the collection, and altering it on a loaded collection resizes the replicas in place, without releasing and reloading the collection.",
             "x-i18n": {
               "zh-CN": {
-                "description": "当前 Collection 的副本数量。"
+                "description": "当前 Collection 的副本数量。该值是加载 Collection 时使用的默认副本数；对已加载的 Collection 修改该属性会原地调整副本，无需释放并重新加载。"
               },
               "ja-JP": {
-                "description": "コレクションのレプリカ数。"
+                "description": "コレクションのレプリカ数。この値は、コレクションをロードする際のデフォルトのレプリカ数として使用されます。ロード済みのコレクションでこのプロパティを変更すると、解放と再ロードを行わずにレプリカがその場でスケールされます。"
               }
             },
             "x-added-at": "2.6.x",
@@ -9141,13 +9141,13 @@
           },
           "collection.resource_groups": {
             "type": "string",
-            "description": "A comma-separated list of resource group names associated with the collection.",
+            "description": "The resource groups that host the replicas of the collection, formatted as a comma-separated list without spaces (for example, rg1,rg2). This value is the default set of resource groups used when you load the collection, and altering it on a loaded collection redistributes the replicas across the specified resource groups in place.",
             "x-i18n": {
               "zh-CN": {
-                "description": "与当前 Collection 关联的资源组名称列表，以逗号分隔。"
+                "description": "承载当前 Collection 副本的资源组名称列表，以逗号分隔且不含空格（例如 rg1,rg2）。该值是加载 Collection 时使用的默认资源组；对已加载的 Collection 修改该属性会在指定资源组间原地重新分布副本。"
               },
               "ja-JP": {
-                "description": "コレクションに関連付けられる resource group 名のカンマ区切りリスト。"
+                "description": "コレクションのレプリカをホストする resource group 名のリスト。スペースを入れずにカンマ区切りで指定します（例: rg1,rg2）。この値は、コレクションをロードする際のデフォルトの resource group として使用されます。ロード済みのコレクションでこのプロパティを変更すると、指定した resource group 間でレプリカがその場で再配置されます。"
               }
             },
             "x-added-at": "2.6.x",

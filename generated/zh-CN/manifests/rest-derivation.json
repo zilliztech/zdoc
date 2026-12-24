@@ -4,7 +4,7 @@
     "02-collection-operations.json": "ae8c57b09ca4891a59093be41c7ba417393a47a0b5572a0a68b00445789c6306",
     "03-vector-operations.json": "27bc31e809dd503fdb59fbb0e34e928f1e4345f8e8c866bdb7d5baef03ff21f2",
     "04-vector-operations-v2.json": "ef8763deb84ecd3e3bbf19dc7d0d320273755ae08c13dba4a57ab01090135c65",
-    "05-collection-operations-v2.json": "f1c5deb49ba635f0c1ff7f3ae39e9a64819e9ebbbff973f5e334abbe602ee043",
+    "05-collection-operations-v2.json": "5176ea953606411de19127b2788ac02a627c779f1533085594b836664710eeea",
     "06-database-operations-v2.json": "877a182cd01f9f2cc292d8e72476443c12e4361b6407934b5a57f3df9d82fd33",
     "07-index-operations-v2.json": "3795c4d7b035335505738bdc148457a40d84f1cf4991c80cf2ed9f2640afe26c",
     "08-partition-operations-v2.json": "bef54883b31fde0ee4e23058976af1b77bc78f41a7818c644d9dfc428d937841",
@@ -43,8 +43,8 @@
     "41-customer-managed-encryption-keys-v2.json": "3692776839cad1e94df828ba2cd92497dc73a279ed0f4acf2265ee50595b095a",
     "42-studio-access.json": "948706cb50fea36e349eb3429901eaf71fd59b370c6ff03d40b9c9154229ea3d"
   },
-  "generatedAt": "2026-12-24T06:03:28.286Z",
+  "generatedAt": "2026-12-24T06:11:27.706Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "8ec6e3e98e1ed086cdc28a846833dfa2549e0810"
+  "toolingSha": "073ccc2d3a0ed7f601298c48c380f21bf44c30b3"
 }
