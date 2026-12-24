@@ -302,6 +302,10 @@ allow:
   - "Local URL: http://localhost:8501"
   - "To export the data from Milvus, use the query iterator"
   - "collection is compatible with Milvus v3.0.x or above"
+  # Batch-jobs snapshot engine-version requirement (VDC-11255); the version
+  # names the engine, not the product.
+  - "This feature requires a cluster compatible with Milvus v3.0.x or above."
+  - "A cluster compatible with Milvus v3.0.x or above. Batch jobs read source collections through snapshots, and snapshots require Milvus v3.0.x or above."
 
   # SDK names, compatibility matrix, and installation commands.
   - "Zilliz Cloud offers a managed Milvus vector database as a service."
