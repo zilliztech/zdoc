@@ -1331,9 +1331,9 @@
       "translatedAt": "2026-12-16T19:54:01.059Z"
     },
     "content/en/byoc/tutorials/management/cost-management/analyze-cost.md": {
-      "sourceHash": "3ee0c3af58c51ed2ba2c063bcbacd8b1a6181990d4c3255b84ab5e61c94da64c",
+      "sourceHash": "bfaf114d0358acf5f3e7c79e7c884d04d2dc63e0232a39c9e3cdfc4a485fc950",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/cost-management/analyze-cost.md",
-      "translatedAt": "2026-12-23T03:49:58.109Z"
+      "translatedAt": "2026-12-24T04:44:19.329Z"
     },
     "content/en/byoc/tutorials/management/identity-management/identity-management-overview.md": {
       "sourceHash": "b1a52a5538d172cb0def4b123867d95ab59057c22b3c45085b297c36be60c03b",
@@ -2691,9 +2691,9 @@
       "translatedAt": "2026-12-16T05:56:30.072Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md": {
-      "sourceHash": "5990a72d02e107de6db487e6ff66c1228fec4d07f478034268891c9f744f9c4e",
+      "sourceHash": "1d1e3bf59419ad1a687ff4d561d7b305990e14437ae41a4f43ffafbd3a4db95d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/release-notes/release-notes-2100.md",
-      "translatedAt": "2026-12-23T03:49:58.109Z"
+      "translatedAt": "2026-12-24T04:44:19.329Z"
     },
     "content/en/guides/tutorials/get-started/release-notes/release-notes-2102.md": {
       "sourceHash": "e89db2d79a01f7e3a1b4d34e4b6fbe62dd2bb8d4233ad64b64b8d4bf93f4b56c",
@@ -3216,9 +3216,9 @@
       "translatedAt": "2026-12-16T19:54:01.059Z"
     },
     "content/en/guides/tutorials/management/cost-management/analyze-cost.md": {
-      "sourceHash": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1",
+      "sourceHash": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/cost-management/analyze-cost.md",
-      "translatedAt": "2026-12-23T03:54:35.791Z"
+      "translatedAt": "2026-12-24T04:44:19.329Z"
     },
     "content/en/guides/tutorials/management/cost-management/cost-optimization.md": {
       "sourceHash": "55518bba989b5fd9fcc211d76dd521be3a85838aaa9c988f4e557deccd955afe",
