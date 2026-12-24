@@ -25,8 +25,4 @@ transforms:
       block: array-append-upsert-reference
     content:
       file: cloud-array-append-upsert-reference.md
-  - operation: replace
-    target:
-      block: array-remove-upsert-reference
-    content:
-      file: cloud-array-remove-upsert-reference.md
+
