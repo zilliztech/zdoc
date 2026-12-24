@@ -28,25 +28,25 @@ import TabItem from '@theme/TabItem';
 
 マルチベクトルハイブリッド検索は、異なる検索方法を統合するか、さまざまなモダリティの埋め込みを横断します：
 
-- **スパース・デンスベクトル検索**: [デンスベクトル](./use-dense-vector) は意味的な関係を捉えるのに優れており、[スパースベクトル](./use-sparse-vector) は正確なキーワードマッチングに非常に効果的です。ハイブリッド検索はこれらのアプローチを組み合わせ、広範な概念的理解と正確な用語の関連性の両方を提供することで、検索結果を改善します。各手法の強みを活用することで、ハイブリッド検索は個々のアプローチの制限を克服し、複雑なクエリに対して優れたパフォーマンスを提供します。セマンティック検索と全文検索を組み合わせたハイブリッド検索の詳細な[ガイド](./full-text-search)はこちらです。
+- **スパース・デンスベクトル検索**: [デンスベクトル](./use-dense-vector) は意味的な関係を捉えるのに優れており、[スパースベクトル](./use-sparse-vector) は正確なキーワードマッチングに非常に効果的です。ハイブリッド検索はこれらのアプローチを組み合わせ、広範な概念的理解と正確な用語の関連性の両方を提供することで、検索結果を改善します。各手法の強みを活用することで、ハイブリッド検索は個々のアプローチの限界を克服し、複雑なクエリに対して優れたパフォーマンスを提供します。セマンティック検索と全文検索を組み合わせたハイブリッド検索の詳細については、[ガイド](./full-text-search) を参照してください。
 
-- **マルチモーダルベクトル検索**：マルチモーダルベクトル検索は、テキスト、画像、音声など、さまざまなデータ型を横断して検索できる強力な手法です。このアプローチの主な利点は、異なるモダリティをシームレスで一貫性のある検索体験に統合できることです。たとえば、商品検索では、ユーザーがテキストクエリを入力して、テキストと画像の両方で説明されている商品を検索できます。ハイブリッド検索方法を通じてこれらのモダリティを組み合わせることで、検索精度を高めたり、検索結果を充実させたりできます。
+- **マルチモーダルベクトル検索**: マルチモーダルベクトル検索は、テキスト、画像、音声など、さまざまなデータ型を横断して検索できる強力な手法です。このアプローチの主な利点は、異なるモダリティをシームレスで一貫性のある検索体験に統合できることです。たとえば、商品検索では、ユーザーがテキストクエリを入力して、テキストと画像の両方で説明されている商品を検索できます。ハイブリッド検索方法を通じてこれらのモダリティを組み合わせることで、検索精度を高めたり、検索結果を充実させたりできます。
 
 ## 例\{#example}
 
 各商品にテキストの説明と画像が含まれる実世界のユースケースを考えます。利用可能なデータに基づいて、次の 3 種類の検索を実行できます：
 
-- **セマンティックテキスト検索：** これは、デンスベクトルを使用して商品のテキスト説明をクエリするものです。テキスト埋め込みは、[BERT](https://zilliz.com/learn/explore-colbert-token-level-embedding-and-ranking-model-for-similarity-search?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#A-Quick-Recap-of-BERT) や [Transformers](https://zilliz.com/learn/NLP-essentials-understanding-transformers-in-AI?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.) などのモデル、または [OpenAI](https://zilliz.com/learn/guide-to-using-openai-text-embedding-models) のようなサービスを使用して生成できます。
+- **セマンティックテキスト検索**: これは、デンスベクトルを使用して商品のテキスト説明をクエリするものです。テキスト埋め込みは、[BERT](https://zilliz.com/learn/explore-colbert-token-level-embedding-and-ranking-model-for-similarity-search?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#A-Quick-Recap-of-BERT) や [Transformers](https://zilliz.com/learn/NLP-essentials-understanding-transformers-in-AI?_gl=1*d243m9*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.) などのモデル、または [OpenAI](https://zilliz.com/learn/guide-to-using-openai-text-embedding-models) のようなサービスを使用して生成できます。
 
-- **全文検索**：ここでは、スパースベクトルによるキーワードマッチングを使用して、商品のテキスト説明をクエリします。[BM25](https://zilliz.com/learn/mastering-bm25-a-deep-dive-into-the-algorithm-and-application-in-milvus) などのアルゴリズム、または [BGE-M3](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*1cde1oq*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#BGE-M3) や [SPLADE](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*ov2die*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#SPLADE) などのスパース埋め込みモデルをこの目的に使用できます。
+- **全文検索**: ここでは、スパースベクトルによるキーワードマッチングを使用して、商品のテキスト説明をクエリします。[BM25](https://zilliz.com/learn/mastering-bm25-a-deep-dive-into-the-algorithm-and-application-in-milvus) などのアルゴリズム、または [BGE-M3](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*1cde1oq*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#BGE-M3) や [SPLADE](https://zilliz.com/learn/bge-m3-and-splade-two-machine-learning-models-for-generating-sparse-embeddings?_gl=1*ov2die*_gcl_au*MjcyNTAwMzUyLjE3NDMxMzE1MjY.*_ga*MTQ3OTI4MDc5My4xNzQzMTMxNTI2*_ga_KKMVYG8YF2*MTc0NTkwODU0Mi45NC4xLjE3NDU5MDg4MzcuMC4wLjA.#SPLADE) などのスパース埋め込みモデルを、この目的に利用できます。
 
-- **マルチモーダル画像検索：** この方法では、デンスベクトルを使用したテキストクエリで画像を検索します。画像埋め込みは、[CLIP](https://zilliz.com/learn/exploring-openai-clip-the-future-of-multimodal-ai-learning) などのモデルで生成できます。
+- **マルチモーダル画像検索**: この方法では、デンスベクトルを使用したテキストクエリで画像を検索します。画像埋め込みは、[CLIP](https://zilliz.com/learn/exploring-openai-clip-the-future-of-multimodal-ai-learning) などのモデルで生成できます。
 
-このガイドでは、商品の生のテキスト説明と画像埋め込みが与えられた場合に、上記の検索方法を組み合わせたマルチモーダルハイブリッド検索の例を説明します。マルチベクトルデータを保存し、リランキング戦略を使用してハイブリッド検索を実行する方法を示します。
+このガイドでは、商品の生のテキスト説明と画像埋め込みを入力として、上記の検索方法を組み合わせたマルチモーダルハイブリッド検索の例を順を追って説明します。マルチベクトルデータを保存し、リランキング戦略を使用してハイブリッド検索を実行する方法を示します。
 
 ## 複数のベクトルフィールドを持つコレクションを作成する\{#create-a-collection-with-multiple-vector-fields}
 
-コレクションを作成するプロセスには、コレクションスキーマの定義、インデックスパラメーターの構成、コレクションの作成という 3 つの主要なステップがあります。
+コレクションを作成するプロセスには、コレクションスキーマの定義、インデックスパラメーターの設定、コレクションの作成という 3つの主要なステップがあります。
 
 ### スキーマを定義する\{#define-schema}
 
@@ -494,13 +494,13 @@ EOF
 
 ### インデックスを作成する\{#create-index}
 
-コレクションスキーマを定義した後、次のステップはベクトルインデックスを構成し、類似度メトリクスを指定することです。次の例では：
+コレクションスキーマを定義した後、次のステップはベクトルインデックスを設定し、類似度メトリクスを指定することです。次の例では：
 
-- `text_dense_index`: テキストのデンスベクトルフィールドに対して、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
+- `text_dense_index`: テキストのデンスベクトルフィールドに対して、`IP` メトリクスタイプを持つ `AUTOINDEX` タイプのインデックスが作成されます。
 
-- `text_sparse_index`: テキストのスパースベクトルフィールドには、`BM25` メトリクスタイプの `SPARSE_INVERTED_INDEX` タイプのインデックスが使用されます。
+- `text_sparse_index`: テキストのスパースベクトルフィールドに対して、`BM25` メトリクスタイプを持つ `SPARSE_INVERTED_INDEX` タイプのインデックスが使用されます。
 
-- `image_dense_index`: 画像のデンスベクトルフィールドに対して、`IP` メトリクスタイプの `AUTOINDEX` タイプのインデックスが作成されます。
+- `image_dense_index`: 画像のデンスベクトルフィールドに対して、`IP` メトリクスタイプを持つ `AUTOINDEX` タイプのインデックスが作成されます。
 
 必要に応じて、ニーズとデータ型に最適な他のインデックスタイプを選択できます。サポートされているインデックスタイプの詳細については、[利用可能なインデックスタイプ](https://milvus.io/docs/index-vector-fields.md) のドキュメントを参照してください。
 
@@ -711,7 +711,7 @@ EOF
 
 ### コレクションを作成する\{#create-collection}
 
-前の 2 つのステップで構成したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
+前の 2つのステップで設定したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
 
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
@@ -866,19 +866,19 @@ zilliz collection create --body file://collection.json
 
 ## データを挿入する\{#insert-data}
 
-このセクションでは、前述のスキーマに基づいて `my_collection` コレクションにデータを挿入します。挿入時には、自動生成された値を除くすべてのフィールドに正しい形式でデータが指定されていることを確認してください。この例では：
+このセクションでは、先に定義したスキーマに基づいて `my_collection` コレクションにデータを挿入します。挿入時には、自動生成された値を持つフィールドを除き、すべてのフィールドに正しい形式でデータが指定されていることを確認してください。この例では：
 
-- `id`: 商品 ID を表す整数
+- `id`: 商品 ID を表す整数です。
 
-- `text`: 商品の説明を含む文字列
+- `text`: 商品の説明を含む文字列です。
 
-- `text_dense`: テキスト説明のデンス埋め込みを表す 768 個の浮動小数点値のリスト
+- `text_dense`: テキスト説明のデンス埋め込みを表す 768 個の浮動小数点値のリストです。
 
-- `image_dense`: 商品画像のデンス埋め込みを表す 512 個の浮動小数点値のリスト
+- `image_dense`: 商品画像のデンス埋め込みを表す 512 個の浮動小数点値のリストです。
 
-各フィールドのデンス埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2 つのデンス埋め込みの次元が異なるため、異なるモデルによって生成されたことがわかります。後で各検索を定義するときは、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
+各フィールドのデンス埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2つのデンス埋め込みの次元が異なるため、異なるモデルによって生成されたことがわかります。後で各検索を定義するときは、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
 
-この例では組み込みの BM25 関数を使用してテキストフィールドからスパース埋め込みを生成するため、スパースベクトルを手動で指定する必要はありません。ただし、BM25 を使用しない場合は、スパース埋め込みを事前に計算して指定する必要があります。
+この例では、組み込みの BM25 関数を使用してテキストフィールドからスパース埋め込みを生成するため、スパースベクトルを手動で指定する必要はありません。ただし、BM25 を使用しない場合は、スパース埋め込みを事前に計算して指定する必要があります。
 
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
@@ -1153,25 +1153,52 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 ## ハイブリッド検索を実行する\{#perform-hybrid-search}
 
-### ステップ 1：複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
+### ステップ 1: 複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
 
-ハイブリッド検索は、`hybrid_search()` 関数で複数の `AnnSearchRequest` を作成することで実装されます。各 `AnnSearchRequest` は、特定のベクトルフィールドに対する基本的な ANN 検索リクエストを表します。したがって、ハイブリッド検索を実行する前に、各ベクトルフィールドに対して `AnnSearchRequest` を作成する必要があります。
+ハイブリッド検索は、`hybrid_search()` 関数で複数の `AnnSearchRequest` を作成することで実装されます。各 `AnnSearchRequest` は、特定のベクトルフィールドに対する基本的な ANN 検索リクエストを表します。したがって、ハイブリッド検索を実行する前に、ベクトルフィールドごとに `AnnSearchRequest` を作成する必要があります。
 
-また、`AnnSearchRequest` の `expr` パラメーターを構成することで、ハイブリッド検索のフィルタリング条件を設定できます。[フィルター検索](./filtered-search) と [フィルタリングの概要](./filtering-overview) を参照してください。
+また、`AnnSearchRequest` の `expr` パラメーターを設定することで、ハイブリッド検索のフィルタリング条件を設定できます。詳細については、[フィルター検索](./filtered-search) と [フィルタリングの概要](./filtering-overview) を参照してください。
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ハイブリッド検索では、各 `AnnSearchRequest` は 1 つのクエリデータのみをサポートします。
+ハイブリッド検索では、各 `AnnSearchRequest` に 1つ以上のクエリを含めることができます。同じハイブリッド検索内のすべての `AnnSearchRequest` オブジェクトには、同じ数のクエリを含める必要があります。Zilliz Cloud は、リクエスト間で位置に基づいてクエリをペアにし、各位置についてマージされた結果を個別に返します。クエリの順序は検証されないため、すべてのリクエストで同じ順序でクエリをリストしてください。順序が一致しない場合、異なる論理クエリがペアになり、マージ結果が混在します。
 
 </Admonition>
 
-さまざまな検索ベクトルフィールドの機能を実証するため、サンプルクエリを使用して 3 つの `AnnSearchRequest` 検索リクエストを構築します。また、このプロセスには事前に計算されたデンスベクトルを使用します。検索リクエストの対象となるベクトルフィールドは次のとおりです：
+次の例では、それぞれ 2つのクエリを含む 2つの `AnnSearchRequest` オブジェクトを作成します：
 
-- `text_dense` はセマンティックテキスト検索用で、直接的なキーワードマッチングではなく意味に基づくコンテキスト理解と取得を可能にします。
+```python
+from pymilvus import AnnSearchRequest
 
-- `text_sparse` は全文検索またはキーワードマッチング用で、テキスト内の正確な単語またはフレーズの一致に焦点を当てます。
+query_dense_vectors = [generate_dense_vector(768), generate_dense_vector(768)]
+query_texts = ["noise-cancelling over-ear headphones", "portable bluetooth speaker"]
 
-- `image_dense` はマルチモーダルなテキストから画像への検索用で、クエリのセマンティックコンテンツに基づいて関連する商品画像を取得します。
+# text semantic search (dense): two queries in one request
+search_param_1 = {
+    "data": query_dense_vectors,
+    "anns_field": "text_dense",
+    "param": {"nprobe": 10},
+    "limit": 2
+}
+request_1 = AnnSearchRequest(**search_param_1)
+
+# full-text search (sparse): also two queries, matching the first request
+search_param_2 = {
+    "data": query_texts,
+    "anns_field": "text_sparse",
+    "param": {},
+    "limit": 2
+}
+request_2 = AnnSearchRequest(**search_param_2)
+```
+
+さまざまな検索ベクトルフィールドの機能を示すため、サンプルクエリを使用して 3つの `AnnSearchRequest` 検索リクエストを作成します。このプロセスでは、事前に計算されたデンスベクトルも使用します。検索リクエストは、次のベクトルフィールドを対象とします：
+
+- `text_dense`: セマンティックテキスト検索用であり、直接的なキーワードマッチングではなく意味に基づくコンテキスト理解と取得を可能にします。
+
+- `text_sparse`: 全文検索またはキーワードマッチング用であり、テキスト内の正確な単語またはフレーズの一致に重点を置きます。
+
+- `image_dense`: マルチモーダルなテキストから画像への検索用であり、クエリのセマンティックコンテンツに基づいて関連する商品画像を取得します。
 
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
@@ -1427,11 +1454,11 @@ EOF
 </Tabs>
 
 
-`limit` パラメーターが 2 に設定されているため、各 `AnnSearchRequest` は 2 つの検索結果を返します。この例では 3 つの `AnnSearchRequest` インスタンスが作成され、合計 6 つの検索結果になります。
+パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2 件の検索結果を返します。この例では 3つの `AnnSearchRequest` インスタンスが作成され、合計 6 件の検索結果が得られます。
 
-### ステップ 2：リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
+### ステップ 2: リランキング戦略を設定する\{#step-2-configure-a-reranking-strategy}
 
-ANN 検索結果のセットをマージしてリランクするには、適切なリランキング戦略を選択することが重要です。Zilliz Cloud は、いくつかのタイプのリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
+ANN 検索結果のセットをマージしてリランキングするには、適切なリランキング戦略を選択することが不可欠です。Zilliz Cloud は、いくつかの種類のリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
 
 この例では、特定の検索クエリを特に重視しないため、RRFRanker 戦略を使用して進めます。
 
@@ -1549,9 +1576,9 @@ EOF
 </Tabs>
 
 
-### ステップ 3：ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
+### ステップ 3: ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
 
-ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のベクトルフィールドにインデックスがない場合、またはメモリにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
+ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のいずれかのベクトルフィールドにインデックスがない場合、またはメモリーにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
 
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
@@ -1754,23 +1781,23 @@ zilliz vector hybrid-search --collection my_collection --body file://hybrid.json
 </Tabs>
 
 
-出力は次のとおりです：
+出力は以下の通りです。
 
 ```text
 ["['id: 1, distance: 0.006047376897186041, entity: {}', 'id: 2, distance: 0.006422005593776703, entity: {}']"]
 ```
 
-ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3 つの検索から取得した 6 つの結果をリランクします。最終的に、最も類似した上位 2 つの結果のみが返されます。
+ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3つの検索から取得した 6 件の結果をリランキングします。最終的に、最も類似した上位 2 件の結果のみが返されます。
 
 ## 高度な使用方法\{#advanced-usage}
 
 ### ハイブリッド検索のタイムゾーンを一時的に設定する\{#temporarily-set-a-timezone-for-a-hybrid-search}
 
-コレクションに `TIMESTAMPTZ` フィールドがある場合は、ハイブリッド検索の呼び出しで `timezone` パラメーターを設定することで、1 回の操作に対してデータベースまたはコレクションのデフォルトタイムゾーンを一時的に上書きできます。これにより、操作中に `TIMESTAMPTZ` 値が表示および比較される方法を制御できます。
+コレクションに `TIMESTAMPTZ` フィールドがある場合は、ハイブリッド検索の呼び出しで `timezone` パラメーターを設定することで、単一の操作に対してデータベースまたはコレクションのデフォルトタイムゾーンを一時的に上書きできます。これにより、操作中に `TIMESTAMPTZ` 値が表示および比較される方法を制御できます。
 
 `timezone` の値は、有効な [IANA タイムゾーン識別子](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法の詳細については、[TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。
 
-次の例では、ハイブリッド検索操作のためにタイムゾーンを一時的に設定する方法を示します：
+次の例では、ハイブリッド検索操作のタイムゾーンを一時的に設定する方法を示します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1958,3 +1985,4 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+

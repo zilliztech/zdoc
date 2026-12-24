@@ -1,16 +1,16 @@
 ---
-title: "フレーズ一致 | Cloud"
+title: "フレーズマッチ | Cloud"
 slug: /phrase-match
 beta: FALSE
 added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "フレーズ一致を使用すると、クエリの用語が完全なフレーズとして含まれるドキュメントを検索できます。デフォルトでは、単語は同じ順序で互いに直接隣接している必要があります。たとえば、「robotics machine learning」というクエリは、「…typical robotics machine learning models…」のようなテキストに一致します。ここでは、「robotics」「machine」「learning」という単語が間に他の単語を挟まずに順番に現れています。 | Cloud"
+description: "フレーズマッチを使用すると、クエリの用語を完全なフレーズとして含むドキュメントを検索できます。デフォルトでは、単語は同じ順序で直接隣り合って出現している必要があります。たとえば、\"robotics machine learning\" に対するクエリは、\"…typical robotics machine learning models…\" のようなテキストに一致し、\"robotics\"、\"machine\"、\"learning\" という単語が間に他の単語を挟まずに連続して出現します。 | Cloud"
 type: origin
 displayed_sidebar: default
 token: shared-phrase-match
-sidebar_label: "フレーズ一致"
+sidebar_label: "フレーズマッチ"
 sidebar_position: 15
 custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/userGuide/search-query-get/phrase-match.md"
 
@@ -20,43 +20,43 @@ import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# フレーズ一致
+# フレーズマッチ
 
-フレーズ一致を使用すると、クエリの用語が完全なフレーズとして含まれるドキュメントを検索できます。デフォルトでは、単語は同じ順序で、かつ互いに直接隣接して出現する必要があります。たとえば、**「robotics machine learning」**というクエリは、*「…typical robotics machine learning models…」*のようなテキストに一致します。ここでは、**「robotics」**、**「machine」**、**「learning」**という単語が、間に他の単語を挟まずに順番に出現しています。
+フレーズマッチを使用すると、クエリの用語を完全なフレーズとして含むドキュメントを検索できます。デフォルトでは、単語は同じ順序で直接隣り合って出現している必要があります。たとえば、**"robotics machine learning"** に対するクエリは、*"…typical robotics machine learning models…"* のようなテキストに一致し、**"robotics"**、**"machine"**、**"learning"** という単語が間に他の単語を挟まずに連続して出現します。
 
-しかし、実際のシナリオでは、厳密なフレーズ一致は厳しすぎる場合があります。*「…machine learning models widely adopted in robotics…」*のようなテキストに一致させたい場合もあります。ここでは、同じキーワードが含まれていますが、隣接しておらず、元の順序でもありません。これに対処するため、フレーズ一致は柔軟性を導入する `slop` パラメーターをサポートしています。`slop` の値は、フレーズ内の用語間に許容される位置のずれの数を定義します。たとえば、`slop` が 1 の場合、**「machine learning」**というクエリは、*「...machine deep learning...」*のようなテキストに一致させることができます。ここでは、1 つの単語（**「deep」**）が元の用語を分離しています。
+ただし、実際のシナリオでは、厳密なフレーズマッチングは柔軟性に欠ける場合があります。*"…machine learning models widely adopted in robotics…"* のようなテキストに一致させたい場合もあります。ここでは、同じキーワードが含まれていますが、隣接しておらず、元の順序でもありません。これに対処するため、フレーズマッチは柔軟性を導入する `slop` パラメーターをサポートしています。`slop` の値は、フレーズ内の用語間に許容される位置のずれの数を定義します。たとえば、`slop` が 1 の場合、**"machine learning"** に対するクエリは *"...machine deep learning..."* のようなテキストに一致できます。ここでは、1 つの単語（**"deep"**）が元の用語を分離しています。
 
 ## 概要\{#overview}
 
-フレーズ一致は、[Tantivy](https://github.com/quickwit-oss/tantivy) 検索エンジンライブラリを基盤としており、ドキュメント内の単語の位置情報を分析することで機能します。次の図は、そのプロセスを示しています。
+フレーズマッチは、[Tantivy](https://github.com/quickwit-oss/tantivy) 検索エンジンライブラリを基盤としており、ドキュメント内の単語の位置情報を分析することで機能します。以下の図はそのプロセスを示しています。
 
-![フレーズ一致のワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/59d8435353d1cdee064aeb4762742ac75d9917f714d50037e0f597cc6aaa0101.png)
+![フレーズマッチのワークフロー](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/59d8435353d1cdee064aeb4762742ac75d9917f714d50037e0f597cc6aaa0101.png)
 
-1. **ドキュメントのトークン化**: Zilliz Cloud にドキュメントを挿入すると、アナライザーを使用してテキストがトークン（個々の単語または用語）に分割され、各トークンの位置情報が記録されます。たとえば、**doc_1** は **[「machine」（pos=0）、「learning」（pos=1）、「boosts」（pos=2）、「efficiency」（pos=3）]** にトークン化されます。アナライザーの詳細については、[Analyzer Overview](./analyzer-overview) を参照してください。
+1. **ドキュメントのトークン化**：Zilliz Cloud にドキュメントを挿入すると、アナライザーを使用してテキストがトークン（個々の単語または用語）に分割され、各トークンの位置情報が記録されます。たとえば、**doc_1** は **["machine" (pos=0), "learning" (pos=1), "boosts" (pos=2), "efficiency" (pos=3)]** にトークン化されます。アナライザーの詳細については、[アナライザーの概要](./analyzer-overview) を参照してください。
 
-1. **転置インデックスの作成**: Zilliz Cloud は転置インデックスを構築し、各トークンを、そのトークンが出現するドキュメントと、それらのドキュメント内でのトークンの位置にマッピングします。
+1. **転置インデックスの作成**：Zilliz Cloud は転置インデックスを構築し、各トークンを、そのトークンが出現するドキュメントと、それらのドキュメント内でのトークンの位置にマッピングします。
 
-1. **フレーズ一致**: フレーズクエリが実行されると、Zilliz Cloud は転置インデックス内の各トークンを検索し、その位置を確認して、正しい順序と近接性で出現するかどうかを判断します。`slop` パラメーターは、一致するトークン間に許容される最大位置数を制御します。
+1. **フレーズマッチング**：フレーズクエリが実行されると、Zilliz Cloud は転置インデックス内で各トークンを検索し、その位置を確認して、正しい順序と近接性で出現するかどうかを判定します。`slop` パラメーターは、一致するトークン間に許容される最大位置数を制御します。
 
-    - **slop = 0** は、トークンが**正確な順序で、かつ直ちに隣接して**出現する必要があることを意味します（つまり、間に余分な単語はありません）。
+    - **slop = 0** は、トークンが**正確な順序で直接隣り合って**出現する必要があることを意味します（つまり、間に余分な単語はありません）。
 
-        - この例では、**doc_1**（**pos=0** の**「machine」**、**pos=1** の**「learning」**）のみが完全に一致します。
+        - この例では、**doc_1**（**pos=0** の **「machine」**、**pos=1** の **「learning」**）のみが完全に一致します。
 
-    - **slop = 2** は、一致するトークン間に最大 2 位置の柔軟性または並べ替えを許可します。
+    - **slop = 2** は、一致するトークン間に最大 2 つの位置の柔軟性または並べ替えを許容します。
 
-        - これにより、逆順（**「learning machine」**）またはトークン間の小さな間隔が許可されます。
+        - これにより、逆順（**「learning machine」**）やトークン間の小さなギャップが許容されます。
 
-        - その結果、**doc_1**、**doc_2**（**pos=0** の**「learning」**、**pos=1** の**「machine」**）、および **doc_3**（**pos=1** の**「learning」**、**pos=2** の**「machine」**）がすべて一致します。
+        - その結果、**doc_1**、**doc_2**（**pos=0** の **「learning」**、**pos=1** の **「machine」**）、および **doc_3**（**pos=1** の **「learning」**、**pos=2** の **「machine」**）がすべて一致します。
 
-## フレーズ一致を有効にする\{#enable-phrase-match}
+## フレーズマッチを有効にする\{#enable-phrase-match}
 
-フレーズ一致は、Zilliz Cloud の文字列データ型である `VARCHAR` フィールド型で動作します。フレーズ一致を有効にするには、[テキスト一致](./text-match) と同様に、コレクションスキーマで `enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。
+フレーズマッチは `VARCHAR` フィールドで動作し、Milvus v3.0.x と互換性のあるクラスターでは `TEXT` フィールドでも動作します。
 
 ### `enable_analyzer` と `enable_match` を設定する\{#set-enableanalyzer-and-enablematch}
 
-特定の `VARCHAR` フィールドでフレーズ一致を有効にするには、フィールドスキーマを定義するときに `enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。この設定により、Zilliz Cloud はテキストをトークン化し、効率的なフレーズ一致に必要な位置情報を持つ転置インデックスを作成します。
+特定の `VARCHAR` または `TEXT` フィールドでフレーズマッチを有効にするには、フィールドスキーマを定義するときに、`enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。この構成により、Zilliz Cloud はテキストをトークン化し、効率的なフレーズマッチに必要な位置情報を含む転置インデックスを作成します。
 
-フレーズ一致を有効にするスキーマ定義の例を次に示します：
+フレーズマッチを有効にするスキーマ定義の例は次のとおりです。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -331,13 +331,13 @@ zilliz collection create --collection-name tech_articles --schema '{
 </Tabs>
 
 
-### オプション：アナライザーを設定する\{#optional-configure-an-analyzer}
+### オプション：アナライザーを構成する\{#optional-configure-an-analyzer}
 
-フレーズ一致の精度は、テキストデータのトークン化に使用するアナライザーによって大きく左右されます。アナライザーは言語やテキスト形式によって適したものが異なり、トークン化と位置の精度に影響します。ユースケースに適したアナライザーを選択すると、フレーズ一致の結果を最適化できます。
+フレーズマッチングの精度は、テキストデータのトークン化に使用するアナライザーに大きく依存します。異なるアナライザーはそれぞれ異なる言語やテキスト形式に適しており、トークン化と位置精度に影響します。特定のユースケースに適したアナライザーを選択すると、フレーズマッチングの結果を最適化できます。
 
-デフォルトでは、Zilliz Cloud は標準アナライザーを使用します。このアナライザーは、空白と句読点に基づいてテキストをトークン化し、40 文字を超えるトークンを削除し、テキストを小文字に変換します。デフォルトの使用法では、追加のパラメーターは必要ありません。詳細については、[Standard Analyzer](./standard-analyzer) を参照してください。
+デフォルトでは、Zilliz Cloud は標準アナライザーを使用します。このアナライザーは、空白と句読点に基づいてテキストをトークン化し、40 文字を超えるトークンを削除し、テキストを小文字に変換します。デフォルトの使用には追加のパラメーターは必要ありません。詳細については、[標準アナライザー](./standard-analyzer) を参照してください。
 
-アプリケーションで特定のアナライザーが必要な場合は、`analyzer_params` パラメーターを使用して構成します。たとえば、英語テキストのフレーズ一致用に `english` アナライザーを構成する方法を次に示します：
+アプリケーションで特定のアナライザーが必要な場合は、`analyzer_params` パラメーターを使用して構成します。たとえば、英語テキストのフレーズマッチ用に `english` アナライザーを構成する方法は次のとおりです。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -547,11 +547,11 @@ zilliz collection create --collection-name tech_articles --schema '{
 </Tabs>
 
 
-Zilliz Cloud は、さまざまな言語やユースケースに合わせた複数のアナライザーをサポートしています。詳細については、[Analyzer Overview](./analyzer-overview) を参照してください。
+Zilliz Cloud は、さまざまな言語やユースケースに合わせた複数のアナライザーをサポートしています。詳細については、[アナライザーの概要](./analyzer-overview) を参照してください。
 
 ### コレクションを作成する\{#create-the-collection}
 
-必要なフィールドを定義したら、次のコードを使用してコレクションを作成します：
+必要なフィールドを定義したら、次のコードを使用してコレクションを作成します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -758,7 +758,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create" \
 </Tabs>
 
 
-コレクションを作成した後、[フレーズ一致を使用する](#use-phrase-match) 前に、次の必要な手順が実行されていることを確認してください：
+コレクションの作成後、[フレーズマッチを使用する](#use-phrase-match) 前に、次の必要な手順が実行されていることを確認してください。
 
 - エンティティがコレクションに挿入されていること。
 
@@ -770,7 +770,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/create" \
 
 <summary>サンプルコードを表示</summary>
 
-次の自己完結型の例では、別の `phrase_match_demo` コレクションを作成し、5 つのドキュメントを挿入し、ベクトルインデックスを構築して、コレクションをロードします。このページで後述するクエリと検索の例では、[サンプルデータセット](#example-dataset) で説明する `tech_articles` データセットを使用します。
+次の自己完結型の例では、別の `phrase_match_demo` コレクションを作成し、5 つのドキュメントを挿入し、ベクトルインデックスを構築して、コレクションをロードします。このページで後述するクエリと検索の例では、[データセットの例](#example-dataset) で説明されている `tech_articles` データセットを使用します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1176,9 +1176,9 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/load" \
 
 </details>
 
-## フレーズ一致を使用する\{#use-phrase-match}
+## フレーズマッチを使用する\{#use-phrase-match}
 
-コレクションスキーマで `VARCHAR` フィールドのマッチを有効にしたら、`PHRASE_MATCH` 式を使用してフレーズ一致を実行できます。
+コレクションスキーマで `VARCHAR` または `TEXT` フィールドのマッチを有効にすると、`PHRASE_MATCH` 式を使用してフレーズマッチを実行できます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -1259,21 +1259,21 @@ export filter="PHRASE_MATCH(field_name, phrase, slop)"
 </Tabs>
 
 
-- `field_name`**:** フレーズ一致の対象となる `VARCHAR` フィールドの名前です。
+- `field_name`**：** フレーズマッチを実行する対象となる、マッチが有効な `VARCHAR` または `TEXT` フィールドの名前です。
 
-- `phrase`**:** 検索する完全なフレーズです。
+- `phrase`**：** 検索する正確なフレーズです。
 
-- `slop`（オプション）**:** 一致するトークンに許容される最大位置数を指定する整数です。
+- `slop`（オプション）**：** 一致するトークンに許容される最大位置数を指定する整数です。
 
-    - `0`（デフォルト）: 完全なフレーズのみに一致します。例: **「machine learning」**のフィルターは、**「machine learning」**には完全に一致しますが、**「machine boosts learning」**や**「learning machine」**には一致しません。
+    - `0`（デフォルト）：完全なフレーズのみに一致します。例：**「machine learning」** のフィルターは **「machine learning」** に完全に一致しますが、**「machine boosts learning」** や **「learning machine」** には一致しません。
 
-    - `1`: 用語が 1 つ増える、位置がわずかにずれるなど、軽微な変動を許可します。例: **「machine learning」**のフィルターは、**「machine boosts learning」**（**「machine」**と**「learning」**の間に 1 つのトークン）には一致しますが、**「learning machine」**（用語が逆順）には一致しません。
+    - `1`：1 つの余分な用語や位置のわずかなずれなど、軽微な変動を許容します。例：**「machine learning」** のフィルターは **「machine boosts learning」**（**「machine」** と **「learning」** の間に 1 トークン）には一致しますが、**「learning machine」**（用語が逆順）には一致しません。
 
-    - `2`: 用語の逆順や、間に最大 2 つのトークンを許容するなど、より大きな柔軟性を許可します。例: **「machine learning」**のフィルターは、**「learning machine」**（用語が逆順）や**「machine quickly boosts learning」**（**「machine」**と**「learning」**の間に 2 つのトークン）に一致します。
+    - `2`：用語の逆順や間に最大 2 つのトークンを許容するなど、より大きな柔軟性を提供します。例：**「machine learning」** のフィルターは **「learning machine」**（用語が逆順）または **「machine quickly boosts learning」**（**「machine」** と **「learning」** の間に 2 トークン）に一致します。
 
-### サンプルデータセット\{#example-dataset}
+### データセットの例\{#example-dataset}
 
-**tech_articles** という名前のコレクションに、次の 5 つのエンティティが含まれているとします：
+次の 5 つのエンティティを含む **tech_articles** という名前のコレクションがあるとします。
 
 <table>
    <tr>
@@ -1302,15 +1302,15 @@ export filter="PHRASE_MATCH(field_name, phrase, slop)"
    </tr>
 </table>
 
-以下のクエリと検索の例では、このデータセットを使用します。[コレクションを作成する](#create-the-collection) の実行可能な例では、独自の行を別の `phrase_match_demo` コレクションに挿入するため、出力される結果は以下の期待される結果とは異なります。
+以下のクエリと検索の例では、このデータセットを使用します。[コレクションを作成する](#create-the-collection) の実行可能な例は、別の `phrase_match_demo` コレクションに独自の行を挿入するため、その出力結果は以下の期待される結果とは異なります。
 
-### フレーズ一致を使用したクエリ\{#query-with-phrase-match}
+### フレーズマッチを使用したクエリ\{#query-with-phrase-match}
 
-`query()` メソッドを使用する場合、**PHRASE_MATCH** はスカラーフィルターとして機能します。指定されたフレーズを含むドキュメント（許容される slop の範囲内）のみが返されます。
+`query()` メソッドを使用する場合、**PHRASE_MATCH** はスカラーフィルターとして機能します。指定したフレーズを含むドキュメント（許容される slop の範囲内）のみが返されます。
 
-#### 例: slop = 0（完全一致）\{#example-slop-0-exact-match}
+#### 例：slop = 0（完全一致）\{#example-slop-0-exact-match}
 
-この例では、間に余分なトークンを含まずに、完全なフレーズ**「machine learning」**を含むドキュメントを返します。
+この例では、間に余分なトークンを含まずに、完全なフレーズ **「machine learning」** を含むドキュメントを返します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1477,15 +1477,15 @@ zilliz collection query --collection-name tech_articles --filter "PHRASE_MATCH(t
    </tr>
 </table>
 
-ドキュメント 1 のみが、指定された順序で追加のトークンを含まずに、正確なフレーズ **「machine learning」** を含みます。
+ドキュメント 1 だけが、追加のトークンを挟まずに指定された順序で完全なフレーズ **「machine learning」** を含んでいます。
 
-### フレーズ一致を使用した検索\{#search-with-phrase-match}
+### フレーズマッチを使用した検索\{#search-with-phrase-match}
 
-検索操作では、ベクトル類似度ランキングを適用する前に、**PHRASE_MATCH** を使用してドキュメントをフィルター処理します。この 2 段階のアプローチでは、まずテキスト一致によって候補セットを絞り込み、次にベクトル埋め込みに基づいてそれらの候補を再ランキングします。
+検索操作では、**PHRASE_MATCH** はベクトル類似度ランキングを適用する前にドキュメントをフィルタリングするために使用されます。この 2 段階のアプローチでは、まずテキストマッチングによって候補セットを絞り込み、次にベクトル埋め込みに基づいてそれらの候補を再ランキングします。
 
-#### 例: slop = 1\{#example-slop-1}
+#### 例：slop = 1\{#example-slop-1}
 
-ここでは、slop を 1 に設定します。このフィルターは、わずかな柔軟性を伴ってフレーズ**「learning machine」**を含むドキュメントに適用されます。
+ここでは slop を 1 に設定します。フィルターは、**「learning machine」** というフレーズをわずかな柔軟性をもって含むドキュメントに適用されます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1709,9 +1709,9 @@ zilliz collection search --collection-name tech_articles --vector-field embeddin
    </tr>
 </table>
 
-#### 例: slop = 2\{#example-slop-2}
+#### 例：slop = 2\{#example-slop-2}
 
-この例では slop を 2 に設定します。これは、**「machine」**と**「learning」**という単語の間に最大 2 つの余分なトークン（または逆順の用語）を許容することを意味します。
+この例では slop を 2 に設定します。これは、**「machine」** と **「learning」** の間に最大 2 つの余分なトークン（または逆順の用語）を許容することを意味します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1931,9 +1931,9 @@ zilliz collection search --collection-name tech_articles --vector-field embeddin
    </tr>
 </table>
 
-#### 例: slop = 3\{#example-slop-3}
+#### 例：slop = 3\{#example-slop-3}
 
-この例では、slop を 3 にすることでさらに柔軟性が高まります。このフィルターは、単語間に最大 3 つのトークン位置を許容して**「machine learning」**を検索します。
+この例では、slop を 3 にするとさらに柔軟性が高まります。フィルターは、単語間に最大 3 つのトークン位置を許容して **「machine learning」** を検索します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -2163,16 +2163,16 @@ zilliz collection search --collection-name tech_articles --vector-field embeddin
 
 ## 考慮事項\{#considerations}
 
-- フィールドでフレーズ一致を有効にすると、転置インデックスが作成され、ストレージリソースが消費されます。この機能は、テキストサイズ、一意のトークン、使用するアナライザーによって異なるため、有効にするかどうかを決定する際はストレージへの影響を考慮してください。
+- フィールドでフレーズマッチングを有効にすると、転置インデックスが作成され、ストレージリソースが消費されます。この機能を有効にするか決定する際は、テキストサイズ、一意のトークン、使用するアナライザーによってストレージへの影響が異なるため、考慮してください。
 
 - スキーマでアナライザーを定義すると、その設定はそのコレクションで永続的になります。別のアナライザーの方がニーズに適していると判断した場合は、既存のコレクションを削除し、目的のアナライザー構成で新しいコレクションを作成することを検討してください。
 
-- フレーズ一致のパフォーマンスは、テキストがどのようにトークン化されるかによって異なります。アナライザーをコレクション全体に適用する前に、`run_analyzer` メソッドを使用してトークン化の出力を確認してください。詳細については、[使用例](./analyzer-overview#example-use) を参照してください。
+- フレーズマッチのパフォーマンスは、テキストがどのようにトークン化されるかによって異なります。アナライザーをコレクション全体に適用する前に、`run_analyzer` メソッドを使用してトークン化の出力を確認してください。詳細については、[使用例](./analyzer-overview#example-use) を参照してください。
 
-- `filter` 式のエスケープ規則:
+- `filter` 式のエスケープルール：
 
     - 式内で二重引用符または一重引用符で囲まれた文字は、文字列定数として解釈されます。文字列定数にエスケープ文字が含まれる場合、エスケープ文字はエスケープシーケンスで表現する必要があります。たとえば、`\` を表すには `\\`、タブ `\t` を表すには `\\t`、改行を表すには `\\n` を使用します。
 
-    - 文字列定数が一重引用符で囲まれている場合、定数内の一重引用符は `\\'` で表す必要があり、二重引用符は `"` または `\\"` のいずれかで表すことができます。例: `'It\\'s milvus'`。
+    - 文字列定数が一重引用符で囲まれている場合、定数内の一重引用符は `\\'` と表し、二重引用符は `"` または `\\"` のいずれかで表すことができます。例：`'It\\'s milvus'`。
 
-    - 文字列定数が二重引用符で囲まれている場合、定数内の二重引用符は `\\"` で表す必要があり、一重引用符は `'` または `\\'` のいずれかで表すことができます。例: `"He said \\"Hi\\""`。
+    - 文字列定数が二重引用符で囲まれている場合、定数内の二重引用符は `\\"` と表し、一重引用符は `'` または `\\'` のいずれかで表すことができます。例：`"He said \\"Hi\\""`。

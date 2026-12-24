@@ -46,17 +46,17 @@ import TabItem from '@theme/TabItem';
 
 ## 複数のベクトルフィールドを持つコレクションを作成する\{#create-a-collection-with-multiple-vector-fields}
 
-コレクションを作成するプロセスには、コレクションスキーマの定義、インデックスパラメーターの構成、コレクションの作成という 3 つの主要な手順があります。
+コレクションを作成するプロセスには、コレクションスキーマの定義、インデックスパラメーターの構成、コレクションの作成という 3つの主要な手順があります。
 
 ### スキーマを定義する\{#define-schema}
 
-マルチベクトルハイブリッド検索では、コレクションスキーマ内に複数のベクトルフィールドを定義する必要があります。コレクションで許可されるベクトルフィールド数の制限については、[Zilliz Cloud の制限](./limits) を参照してください。
+マルチベクトルハイブリッド検索では、コレクションスキーマ内に複数のベクトルフィールドを定義する必要があります。コレクション内で許可されるベクトルフィールド数の制限については、[Zilliz Cloud の制限](./limits) を参照してください。
 
 この例では、次のフィールドをスキーマに組み込みます：
 
-- `id`：テキスト ID を格納するための主キーとして使用します。このフィールドのデータ型は `INT64` です。
+- `id`：テキスト ID を格納するための主キーとして機能します。このフィールドのデータ型は `INT64` です。
 
-- `text`：テキストコンテンツの格納に使用します。このフィールドのデータ型は `VARCHAR` で、最大長は 1000 バイトです。全文検索を有効にするため、`enable_analyzer` オプションは `True` に設定されています。
+- `text`：テキストコンテンツの格納に使用します。このフィールドのデータ型は `VARCHAR` で、最大長は 1000 バイトです。全文検索を容易にするため、`enable_analyzer` オプションは `True` に設定されています。
 
 - `text_dense`：テキストの密ベクトルを格納するために使用します。このフィールドのデータ型は `FLOAT_VECTOR` で、ベクトル次元は 768 です。
 
@@ -711,7 +711,7 @@ EOF
 
 ### コレクションを作成する\{#create-collection}
 
-前の 2 つの手順で構成したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
+前の 2つの手順で構成したコレクションスキーマとインデックスを使用して、`demo` という名前のコレクションを作成します。
 
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
@@ -876,7 +876,7 @@ zilliz collection create --body file://collection.json
 
 - `image_dense`：商品画像の密埋め込みを表す 512 個の浮動小数点値のリスト
 
-各フィールドの密埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2 つの密埋め込みの次元が異なるため、異なるモデルによって生成されたことを示唆しています。後で各検索を定義する際は、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
+各フィールドの密埋め込みを生成するには、同じモデルまたは異なるモデルを使用できます。この例では、2つの密埋め込みの次元が異なるため、異なるモデルによって生成されたことを示唆しています。後で各検索を定義する際は、対応するモデルを使用して適切なクエリ埋め込みを生成してください。
 
 この例では、組み込みの BM25 関数を使用してテキストフィールドから疎埋め込みを生成するため、疎ベクトルを手動で指定する必要はありません。ただし、BM25 を使用しない場合は、疎埋め込みを事前に計算して指定する必要があります。
 
@@ -1153,7 +1153,7 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 ## ハイブリッド検索を実行する\{#perform-hybrid-search}
 
-### ステップ 1：複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
+### ステップ 1: 複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
 
 ハイブリッド検索は、`hybrid_search()` 関数内で複数の `AnnSearchRequest` を作成することによって実装されます。各 `AnnSearchRequest` は、特定のベクトルフィールドに対する基本的な ANN 検索リクエストを表します。したがって、ハイブリッド検索を実行する前に、ベクトルフィールドごとに `AnnSearchRequest` を作成する必要があります。
 
@@ -1161,11 +1161,38 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ハイブリッド検索では、各 `AnnSearchRequest` は 1 つのクエリデータのみをサポートします。
+ハイブリッド検索では、各 `AnnSearchRequest` に1つ以上のクエリを含めることができます。同じハイブリッド検索内のすべての `AnnSearchRequest` オブジェクトには、同じ数のクエリが含まれている必要があります。Zilliz Cloud は、リクエスト間でクエリを位置に基づいてペアリングし、各位置のマージ結果を個別に返します。クエリの順序は検証されないため、すべてのリクエストで同じ順序でクエリを指定してください。順序が一致しない場合、異なる論理クエリがペアリングされ、それぞれのマージ結果が混在します。
 
 </Admonition>
 
-さまざまな検索ベクトルフィールドの機能を示すため、サンプルクエリを使用して 3 つの `AnnSearchRequest` 検索リクエストを作成します。このプロセスでは、あらかじめ計算された密ベクトルも使用します。検索リクエストは、次のベクトルフィールドを対象とします：
+次の例では、それぞれ2つのクエリを持つ2つの `AnnSearchRequest` オブジェクトを作成します：
+
+```python
+from pymilvus import AnnSearchRequest
+
+query_dense_vectors = [generate_dense_vector(768), generate_dense_vector(768)]
+query_texts = ["noise-cancelling over-ear headphones", "portable bluetooth speaker"]
+
+# text semantic search (dense): two queries in one request
+search_param_1 = {
+    "data": query_dense_vectors,
+    "anns_field": "text_dense",
+    "param": {"nprobe": 10},
+    "limit": 2
+}
+request_1 = AnnSearchRequest(**search_param_1)
+
+# full-text search (sparse): also two queries, matching the first request
+search_param_2 = {
+    "data": query_texts,
+    "anns_field": "text_sparse",
+    "param": {},
+    "limit": 2
+}
+request_2 = AnnSearchRequest(**search_param_2)
+```
+
+さまざまな検索用ベクトルフィールドの機能を示すため、サンプルクエリを使用して3つの `AnnSearchRequest` 検索リクエストを作成します。また、このプロセスでは、その事前計算済みの密ベクトルを使用します。検索リクエストは、次のベクトルフィールドを対象とします：
 
 - `text_dense`：セマンティックテキスト検索用です。キーワードの直接一致ではなく、意味に基づくコンテキストの理解と取得を可能にします。
 
@@ -1427,9 +1454,9 @@ EOF
 </Tabs>
 
 
-パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2 つの検索結果を返します。この例では 3 つの `AnnSearchRequest` インスタンスが作成され、合計 6 つの検索結果になります。
+パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2つの検索結果を返します。この例では3つの `AnnSearchRequest` インスタンスが作成され、合計6つの検索結果になります。
 
-### ステップ 2：リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
+### ステップ 2: リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
 
 ANN 検索結果のセットをマージしてリランクするには、適切なリランキング戦略を選択することが不可欠です。Zilliz Cloud は、いくつかの種類のリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
 
@@ -1549,7 +1576,7 @@ EOF
 </Tabs>
 
 
-### ステップ 3：ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
+### ステップ 3: ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
 
 ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のベクトルフィールドにインデックスがない場合、またはメモリにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
 
@@ -1754,13 +1781,13 @@ zilliz vector hybrid-search --collection my_collection --body file://hybrid.json
 </Tabs>
 
 
-出力は次のとおりです：
+出力は次のとおりです。
 
 ```text
 ["['id: 1, distance: 0.006047376897186041, entity: {}', 'id: 2, distance: 0.006422005593776703, entity: {}']"]
 ```
 
-ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3 つの検索から得られた 6 つの結果をリランキングします。最終的には、類似度が最も高い上位 2 つの結果のみが返されます。
+ハイブリッド検索に `limit=2` パラメーターを指定すると、Zilliz Cloud は 3つの検索から得られた6つの結果をリランキングします。最終的に、類似度が最も高い上位2つの結果のみが返されます。
 
 ## 高度な使用方法\{#advanced-usage}
 

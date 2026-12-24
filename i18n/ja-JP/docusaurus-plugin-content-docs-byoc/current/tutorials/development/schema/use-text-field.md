@@ -173,6 +173,12 @@ export contentField='{
 - `TEXT` フィールドを入力として使用する BM25 または MinHash 関数は、コレクションの作成時に定義する必要があります。既存のコレクションが空であっても、`add_function_field` または `AlterCollectionSchema` を使用して後から追加することはできません。これは、Zilliz Cloud が保存済みの `TEXT` 値から関数の出力をバックフィルできないためです。このような関数を既存のコレクションに追加するには、`VARCHAR` 入力フィールドを使用するか、関数をスキーマに含めてコレクションを再作成します。関数とその生成されたベクトルフィールドの追加について詳しくは、[コレクションスキーマの変更](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field) を参照してください。
 - テキスト埋め込み関数も、コレクションの作成時に定義する必要があります。実行時の追加はサポートされていません。
 
+<Admonition type="info" title="Note">
+
+Milvus v3.0.x と互換性のあるクラスターでは、`enable_analyzer` と `enable_match` の両方が `True` に設定されている場合、`TEXT` フィールドは `TEXT_MATCH` と `PHRASE_MATCH` をサポートします。詳細については、[フレーズマッチ](./phrase-match) を参照してください。
+
+</Admonition>
+
 ## TEXT または VARCHAR を選択する\{#choose-text-or-varchar}
 
 `TEXT` と `VARCHAR` はどちらも文字列値を保存しますが、それぞれ異なるアプリケーションのニーズに対応します。エンティティを識別、分類、またはフィルタリングするための、長さが制限された短いメタデータには `VARCHAR` を使用します。LLM またはエージェントが内容を読み取り、引用、要約、またはプロンプトを構築するための十分なコンテキストを得られる、より長いソースコンテンツには `TEXT` を使用します。
