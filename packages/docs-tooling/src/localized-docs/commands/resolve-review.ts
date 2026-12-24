@@ -2,8 +2,10 @@ import { randomUUID } from 'node:crypto'
 import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
+import { checkPythonSyntax } from '../adapters/python-syntax.ts'
 import { readLocalizedGroup } from '../adapters/fs-reader.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
+import { allowedActions, priorityLabel, reviewPriority } from '../core/review-policy.ts'
 import { decisionSchema, enVersion, isOutstanding } from '../core/review-state.ts'
 import { sha256Hex } from '../core/types.ts'
 
@@ -29,6 +31,10 @@ export async function resolveReview(args: string[], repositoryRoot: string): Pro
   if (!page?.sourceMdText || !baseline || !state || !item || !isOutstanding(item)) {
     throw new Error('找不到对应的未决项，请确认当前分支、页面和审校编号。')
   }
+  const allowed = allowedActions(item)
+  if (!allowed.includes(decision.data.action)) {
+    throw new Error(`${priorityLabel[reviewPriority(item)]} · ${item.id}。可用的处理方式为 ${allowed.join('、')}。${item.reason}`)
+  }
   item.decision = decision.data
   const remaining = state.items.filter(isOutstanding).length
   if (!remaining) state.last_synced_en = enVersion(baseline.en_baseline)
@@ -41,6 +47,7 @@ export async function resolveReview(args: string[], repositoryRoot: string): Pro
   if ('errors' in parsed) throw new Error(parsed.errors[0].message)
   const errors = validateBaselineConsistency({
     baseline, dirPageId: page.pageId, pageConfig: page.config, sourceMdText: page.sourceMdText,
+    checkPythonSyntax,
   })
   if (errors.length) throw new Error(errors[0].message)
 

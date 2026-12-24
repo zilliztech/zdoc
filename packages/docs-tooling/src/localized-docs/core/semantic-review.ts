@@ -1,4 +1,6 @@
 import * as z from 'zod'
+import { upgradeButton } from './content-rules.ts'
+import type { ContentCheck } from './review-policy.ts'
 import type { ReviewTodo } from './diff.ts'
 import { maskCodeAndComments } from './ui-tags.ts'
 
@@ -6,6 +8,7 @@ export const verdictSchema = z.enum(['aligned', 'partial', 'missing', 'localized
 export type ReviewVerdict = z.infer<typeof verdictSchema>
 
 export interface SemanticReview {
+  check?: ContentCheck
   verdict: ReviewVerdict
   reason: string
   suggestion?: string
@@ -27,10 +30,8 @@ export interface ReviewProvider {
 
 // Compare the purpose of the specific action, not the presence of "upgrade"
 // elsewhere in a paragraph or in a localized UI label.
-function buttonMismatch(before: string, en: string, zh: string, hasImage: boolean): SemanticReview | undefined {
-  const removedPreview = /\b(?:public|private) preview\b/i.test(before) && !/\b(?:public|private) preview\b/i.test(en)
-  const change = removedPreview ? '英文删去了预览状态说明。' : ''
-  const button = /(?:单击|点击)\s*(\*\*[^*\n]{1,70}\*\*|“[^”\n]{1,70}”)\s*(?:即可|以|来)?升级集群/.exec(zh)
+export function buttonMismatch(en: string, zh: string, hasImage: boolean): SemanticReview | undefined {
+  const button = upgradeButton.exec(zh)
   if (button && /\bclick\b[^.!?\n]{1,180}\bto (?:learn more about|view|review) (?:the |available |new )*features\b/i.test(en)) {
     const available = /\*\*(Milvus [\dv.x]+)\*\* features are available after the upgrade/i.exec(en)
     const version = /\*\*(Milvus [\dv.x]+)\*\*/i.exec(zh)?.[1]
@@ -39,7 +40,8 @@ function buttonMismatch(before: string, en: string, zh: string, hasImage: boolea
     const location = /\bCluster Details\b/i.test(en) ? '在 Zilliz Cloud 控制台的集群详情页面' : ''
     return {
       origin: 'rule', verdict: 'partial',
-      reason: `${change}单击按钮可以了解功能，中文却说会升级集群。请保留界面上的按钮名称，改正操作结果。`,
+      check: { rule: 'button-effect', scope: 'related' },
+      reason: '英文说明单击按钮可以了解新功能，中文却说会升级集群，容易让用户误以为单击就会触发升级。',
       suggestion: `${intro}${location}单击${button[1]}，即可了解这些功能。`,
     }
   }
@@ -48,7 +50,8 @@ function buttonMismatch(before: string, en: string, zh: string, hasImage: boolea
     const image = hasImage ? '请一并核对下方截图是否仍适用。' : ''
     return {
       origin: 'rule', verdict: 'partial',
-      reason: `${change}英文只说明可在使用前查看功能，中文还提到升级按钮。${image}`,
+      check: { rule: 'console-button', scope: 'related' },
+      reason: `英文只说明可在使用前查看功能，中文还提到升级按钮。${image}`,
       suggestion: '使用新发布的功能前，您可以在控制台查看功能介绍。',
     }
   }
@@ -57,7 +60,7 @@ function buttonMismatch(before: string, en: string, zh: string, hasImage: boolea
 
 // Only escalate when the changed passage itself contains one of the claims.
 // Keep both excerpts for the author. Never decide the correct product fact.
-function sourceConcern(en: string, page: string): SemanticReview | undefined {
+export function sourceConcern(en: string, page: string): SemanticReview | undefined {
   const precision = /RESTful API\**(?: are precise to|:[^\n]{0,150}returned with exactly)\s+\**(\d+)\s+decimal places/i
   const current = precision.exec(en)
   if (current) {
@@ -66,6 +69,7 @@ function sourceConcern(en: string, page: string): SemanticReview | undefined {
       if (other && other[1] !== current[1]) {
         return {
           origin: 'rule', verdict: 'source-conflict',
+          check: { rule: 'precision', scope: 'changed' },
           reason: `同一页对 RESTful API 的精度分别写了 ${current[1]} 位和 ${other[1]} 位小数。请英文作者核对口径，再同步中文。`,
           evidence: [excerpt(en, current.index), excerpt(line, other.index)],
         }
@@ -77,6 +81,7 @@ function sourceConcern(en: string, page: string): SemanticReview | undefined {
   if (released && unstable && released[2].toLowerCase() === unstable[1].toLowerCase()) {
     return {
       origin: 'rule', verdict: 'source-conflict',
+      check: { rule: 'release-status', scope: 'changed' },
       reason: `标题宣布 ${released[2]} 的功能正式可用，正文却提示版本尚未稳定。请确认正式可用的范围和升级建议。`,
       evidence: [released[1], excerpt(en, unstable.index)],
     }
@@ -98,6 +103,7 @@ function changedLimit(before: string, after: string, zh: string): SemanticReview
       before.replace(units, '#') !== after.replace(units, '#')) return
   return {
     verdict: 'partial', origin: 'rule',
+    check: { rule: 'limit', scope: 'changed' },
     reason: `英文已从 ${old[0][0]} 改成 ${next[0][0]}，中文仍为 ${cur[0][0]}。请核实中国站是否适用。`,
     suggestion: zh.replace(cur[0][0], next[0][0]),
   }
@@ -160,7 +166,7 @@ function reviewCustomCode(todo: ReviewTodo): SemanticReview {
 }
 
 export async function reviewProtectedChanges(todos: ReviewTodo[], provider: ReviewProvider, enBody = ''): Promise<ReviewTodo[]> {
-  const page = /decimal places/i.test(enBody) ? maskCodeAndComments(enBody) : ''
+  const page = /decimal places/i.test(enBody) && !/<NextChannel\b/i.test(enBody) ? maskCodeAndComments(enBody) : ''
   const candidates: { index: number; unit: ReviewUnit }[] = []
   const result = todos.map((todo, index) => {
     if (todo.autoApplied) return todo
@@ -183,7 +189,7 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
     if (enBefore === enAfter) {
       return { ...todo, review: uncertain('去掉受保护的内容后文字相同，请核对链接、代码或界面名称。') }
     }
-    const review = buttonMismatch(enBefore, enAfter, zhCurrent, Boolean(todo.zhCurrent?.includes('![')))
+    const review = buttonMismatch(enAfter, zhCurrent, Boolean(todo.zhCurrent?.includes('![')))
       ?? changedLimit(enBefore, enAfter, zhCurrent)
     if (review) return { ...todo, review }
     candidates.push({ index, unit: { id: String(index + 1), enBefore, enAfter, zhCurrent } })

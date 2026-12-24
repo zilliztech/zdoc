@@ -1,4 +1,5 @@
 import { isCommit, isRepositoryPath } from '../../shared-docs/core/yaml.ts'
+import type { PythonSyntaxCheck } from './content-rules.ts'
 import { unsubstantiatedFixes, validReviewState } from './review-state.ts'
 import { validatePageId } from './config.ts'
 import type {
@@ -332,6 +333,7 @@ export function validateBaselineConsistency(options: {
   dirPageId: string
   pageConfig: PageConfig
   sourceMdText?: string
+  checkPythonSyntax?: PythonSyntaxCheck
   context?: DiagnosticContext
 }): LocalizedDocsError[] {
   const { baseline, dirPageId, pageConfig, sourceMdText } = options
@@ -379,10 +381,10 @@ export function validateBaselineConsistency(options: {
   }
 
   if (sourceMdText !== undefined) {
-    for (const item of unsubstantiatedFixes(baseline, sourceMdText)) {
+    for (const item of unsubstantiatedFixes(baseline, sourceMdText, options.checkPythonSyntax)) {
       errors.push(localizedError(
         'REVIEW_FIX_UNVERIFIED',
-        `未检测到待办 ${item.id} 对应小节的中文修改。请核实修改位置或记录实际审校决定。`,
+        `审校项 ${item.id} 未通过复查。请修改对应小节并确认原问题已消失。`,
         location, 1,
       ))
     }

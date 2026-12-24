@@ -381,7 +381,8 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
       return JSON.parse(await readFile(join(out, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
     }
     const first = await run('first')
-    expect(first.prs[0]).toMatchObject({ todoCount: 1, requiredCount: 1, draftedUnits: 0 })
+    expect(first.prs[0]).toMatchObject({ todoCount: 1, requiredCount: 1, fixCount: 0, confirmationCount: 1, noticeCount: 0, draftedUnits: 0 })
+    expect(await readFile(join(work, 'first/digest-note.md'), 'utf8')).toContain('1 项必须确认')
     expect(githubAdapter.createCalls[0].body).toContain('容量上限为 80 GB。')
     const pr = await run('active')
     expect(pr.pending_review?.[0].url).toMatch(/pull\/100$/)

@@ -1,4 +1,5 @@
 import { validatePageId } from './config.ts'
+import { priorityLabel, reviewPriority } from './review-policy.ts'
 import { pendingItems, type ReviewItem } from './review-state.ts'
 import type { VerifiedEnSnapshot } from './draft.ts'
 import { parseStructuredDocument } from './sections.ts'
@@ -214,6 +215,10 @@ export interface SchedulePrDigestItem {
   prUrl: string | null
   todoCount: number
   requiredCount?: number
+  fixCount?: number
+  confirmationCount?: number
+  alignedCount?: number
+  noticeCount?: number
   draftedUnits?: number
   enBaseCommit: string | null
   enNewCommit: string
@@ -1017,10 +1022,18 @@ export function renderDailyDigestCardNote(
       const range = item.enBaseCommit
         ? `\`dev@${shortCommit(item.enBaseCommit)}\` ➔ \`dev@${shortCommit(item.enNewCommit)}\``
         : `\`dev@${shortCommit(item.enNewCommit)}\``
-      const required = item.requiredCount ? ` · **合并前需处理 ${item.requiredCount} 项**` : ''
-      const units = item.draftedUnits === undefined ? '' : ` · 送译 ${item.draftedUnits} 个单元`
+      const counts = [
+        item.fixCount && `${item.fixCount} 项必须修正`,
+        item.confirmationCount && `${item.confirmationCount} 项必须确认`,
+      ].filter(Boolean)
+      const required = counts.length ? ` · **${counts.join(' · ')}**`
+        : item.requiredCount ? ` · **合并前需处理 ${item.requiredCount} 项**` : ''
+      const other = item.noticeCount ?? (item.todoCount - (item.alignedCount ?? 0) - (item.requiredCount ?? 0))
+      const focus = item.alignedCount === undefined ? ` · 审校重点 ${item.todoCount} 项`
+        : other > 0 ? ` · 仅提醒 ${other} 项` : ''
+      const units = item.draftedUnits ? ` · 已起草 ${item.draftedUnits} 个翻译单元` : ''
       lines.push(
-        `- **\`${item.pageId}\`**（${actionLabel} · ${modeLabel}）：${prRef}${required} · 审校重点 ${item.todoCount} 项${units} · ${range}`,
+        `- **\`${item.pageId}\`**（${actionLabel} · ${modeLabel}）：${prRef}${required}${focus}${units} · ${range}`,
       )
     }
   }
@@ -1075,7 +1088,7 @@ export function renderDailyDigestCardNote(
       for (const item of page.items) {
         const note = item.decision?.note ? `（暂缓原因　${item.decision.note}）` : ''
         const reason = sanitizeDigestInline(item.reason + note).replace(/[<>\[\]@]/g, ' ')
-        lines.push(`  - \`${item.id}\` · dev@${item.observed_en.commit.slice(0, 7)} · ${reason}`)
+        lines.push(`  - \`${item.id}\` · ${priorityLabel[reviewPriority(item)]} · dev@${item.observed_en.commit.slice(0, 7)} · ${reason}`)
       }
     }
     lines.push('')

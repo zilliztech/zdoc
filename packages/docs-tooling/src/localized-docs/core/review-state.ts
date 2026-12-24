@@ -1,7 +1,9 @@
 import * as z from 'zod'
+import { pythonIssues, sectionProse, stillFails, type PythonSyntaxCheck } from './content-rules.ts'
 import { parseStructuredDocument } from './sections.ts'
 import type { ReviewTodo } from './diff.ts'
-import { verdictSchema, type ReviewVerdict } from './semantic-review.ts'
+import { allowedActions, checkSchema, reviewPriority } from './review-policy.ts'
+import { verdictSchema } from './semantic-review.ts'
 import type { BaselineEnBaseline, BaselineJson } from './types.ts'
 import { sha256Hex } from './types.ts'
 
@@ -19,13 +21,15 @@ const itemSchema = z.strictObject({
   section: note,
   verdict: verdictSchema.exclude(['aligned']),
   reason: note,
+  origin: z.enum(['rule', 'model', 'fallback']).optional(),
+  check: checkSchema.optional(),
   observed_en: version,
   zh_section_sha256: hash.nullable(),
   decision: decisionSchema.optional(),
-})
+}).refine(item => !item.check || item.origin === 'rule')
 
 const stateSchema = z.strictObject({
-  last_synced_en: version,
+  last_synced_en: version.nullable(),
   items: z.array(itemSchema).min(1),
 }).refine(state => new Set(state.items.map(item => item.id)).size === state.items.length)
 
@@ -37,7 +41,7 @@ export function enVersion(en: BaselineEnBaseline) {
 }
 
 export function isOutstanding(item: ReviewItem): boolean {
-  return !item.decision || item.decision.action === 'defer'
+  return !item.decision || item.decision.action === 'defer' || !allowedActions(item).includes(item.decision.action)
 }
 
 export function pendingItems(baseline?: BaselineJson | null): ReviewItem[] {
@@ -46,34 +50,39 @@ export function pendingItems(baseline?: BaselineJson | null): ReviewItem[] {
 
 // A later source PR may refresh a baseline. Retain the original evidence
 // until a decision about this exact finding is committed.
-export function lostFindings(previous: BaselineJson, current: BaselineJson): ReviewItem[] {
-  const next = new Map(current.review_state?.items.map(item => [item.id, item]))
-  return pendingItems(previous).filter(item => {
-    const saved = next.get(item.id)
-    return !saved || saved.section !== item.section || saved.verdict !== item.verdict ||
-      saved.reason !== item.reason || saved.zh_section_sha256 !== item.zh_section_sha256 ||
-      saved.observed_en.commit !== item.observed_en.commit || saved.observed_en.sha256 !== item.observed_en.sha256
-  })
-}
-
-export function isMaterialVerdict(verdict: ReviewVerdict): boolean {
-  return verdict === 'partial' || verdict === 'missing' || verdict === 'source-conflict'
+export function sameFinding(item: ReviewItem, saved?: ReviewItem): boolean {
+  return !!saved && saved.id === item.id && saved.section === item.section && saved.verdict === item.verdict &&
+    saved.origin === item.origin && saved.check?.rule === item.check?.rule && saved.check?.scope === item.check?.scope &&
+    saved.reason === item.reason && saved.zh_section_sha256 === item.zh_section_sha256 &&
+    saved.observed_en.commit === item.observed_en.commit && saved.observed_en.sha256 === item.observed_en.sha256
 }
 
 export function needsDecision(item: ReviewItem): boolean {
-  return !item.decision && isMaterialVerdict(item.verdict)
+  return isOutstanding(item) && reviewPriority(item) !== 'notice'
+}
+
+export function reviewCounts(items: ReviewItem[]) {
+  const pending = items.filter(isOutstanding)
+  const fixes = pending.filter(item => reviewPriority(item) === 'fix').length
+  const confirmations = pending.filter(item => reviewPriority(item) === 'confirm').length
+  return { fixes, confirmations, required: fixes + confirmations, pending: pending.length, resolved: items.length - pending.length }
 }
 
 // A note alone cannot substantiate "fixed". Compare against the reviewed
 // section, not the file hash, so edits elsewhere cannot clear the finding.
-export function unsubstantiatedFixes(baseline: BaselineJson, source: string): ReviewItem[] {
+export function unsubstantiatedFixes(baseline: BaselineJson, source: string, checkPythonSyntax?: PythonSyntaxCheck): ReviewItem[] {
   const fixed = baseline.review_state?.items.filter(i => i.decision?.action === 'fixed') ?? []
   if (!fixed.length) return []
   const parsed = parseStructuredDocument({ kind: 'zh', text: source })
   if ('errors' in parsed) return fixed
+  const prose = sectionProse(parsed.doc)
+  const python = fixed.some(item => item.check?.rule === 'python-syntax') && pythonIssues(parsed.doc, checkPythonSyntax)
   return fixed.filter(item => {
     const sections = parsed.doc.sections.filter(s => s.anchor === item.section)
-    return sections.length > 1 || (sections[0]?.sha256 ?? null) === item.zh_section_sha256
+    if (sections.length > 1 || (sections[0]?.sha256 ?? null) === item.zh_section_sha256) return true
+    if (!item.check) return false
+    if (item.check.rule === 'python-syntax' && python && python.has(item.section)) return true
+    return !sections.length || stillFails(item.check, sections[0], prose(sections[0]))
   })
 }
 
@@ -81,7 +90,7 @@ export function validReviewState(raw: unknown, en: BaselineEnBaseline): boolean 
   const parsed = stateSchema.safeParse(raw)
   if (!parsed.success) return false
   const { last_synced_en: synced, items } = parsed.data
-  const current = synced.commit === en.dev_commit && synced.sha256 === en.file_sha256
+  const current = synced?.commit === en.dev_commit && synced.sha256 === en.file_sha256
   return current === !items.some(isOutstanding)
 }
 
@@ -93,11 +102,11 @@ export function trackReviews(
   previous: BaselineJson | undefined | null,
   todos: ReviewTodo[],
 ): void {
-  if (!previous) return
   // Keep a regional exception until the next assessment of that section.
   // An unrelated update must not make local prose eligible for overwriting.
-  const assessed = new Set(todos.filter(t => t.review).map(t => t.sectionAnchor ?? '__h1__'))
-  const items = previous.review_state?.items.filter(item =>
+  const assessed = new Set(todos.filter(t => t.review && t.review.check?.scope !== 'historical')
+    .map(t => t.sectionAnchor ?? '__h1__'))
+  const items = previous?.review_state?.items.filter(item =>
     isOutstanding(item) || (item.decision?.action === 'keep-local' && !assessed.has(item.section)),
   ) ?? []
   const observed = enVersion(baseline.en_baseline)
@@ -109,13 +118,14 @@ export function trackReviews(
     todo.reviewId = id
     items.push({
       id, section, verdict: review.verdict, reason: review.reason, observed_en: observed,
+      origin: review.origin, ...(review.check && { check: review.check }),
       zh_section_sha256: baseline.sections.find(s => s.anchor === section)?.zh_sha256 ?? null,
     })
   }
   if (items.length) {
     baseline.review_state = {
       last_synced_en: items.some(isOutstanding)
-        ? previous.review_state?.last_synced_en ?? enVersion(previous.en_baseline)
+        ? (previous?.review_state ? previous.review_state.last_synced_en : previous ? enVersion(previous.en_baseline) : null)
         : observed,
       items,
     }

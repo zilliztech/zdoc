@@ -477,6 +477,20 @@ describe('core/schedule renderDailyDigestCardNote', () => {
     expect(digest.markdown).toContain('/pull/123')
   })
 
+  it('keeps new reminders visible when prior required findings roll forward', () => {
+    const digest = renderDailyDigestCardNote({
+      ...emptySummary,
+      prs: [{
+        pageId: 'example', branch: 'translate/zh-guides-example', action: 'updated', mode: 'incremental',
+        prNumber: 123, prUrl: null, enBaseCommit: COMMIT_1, enNewCommit: COMMIT_2, dryRun: false,
+        todoCount: 2, alignedCount: 1, noticeCount: 1, requiredCount: 1, fixCount: 1,
+      }],
+    })
+    expect(digest.markdown).toContain('1 项必须修正')
+    expect(digest.markdown).toContain('仅提醒 1 项')
+    expect(digest.markdown).not.toContain('初判已同步')
+  })
+
   it('renders ONE combined daily digest card note with all 4 sections', () => {
     const populated: ScheduleRunSummary = {
       ...emptySummary,

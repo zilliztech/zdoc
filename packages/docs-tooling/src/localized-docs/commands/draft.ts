@@ -17,6 +17,7 @@ import {
 } from '../adapters/image-mirror.ts'
 import { createDraftLlmProvider } from '../adapters/llm.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
+import { checkPythonSyntax } from '../adapters/python-syntax.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
 import { validatePageId } from '../core/config.ts'
@@ -400,6 +401,7 @@ export async function runDraft(
       newEn,
       baseEn,
       llmProvider,
+      checkPythonSyntax,
       contractSupport,
       ...(imageMirror ? { imageMirror } : {}),
       reviewedPr,

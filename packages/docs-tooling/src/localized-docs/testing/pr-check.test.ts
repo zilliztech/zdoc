@@ -6,6 +6,7 @@ import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 })
+import { resolveReview } from '../commands/resolve-review.ts'
 import { parsePrCheckArgs, runPrCheck } from '../commands/pr-check.ts'
 import { REVIEW_TODOS_END_MARKER, REVIEW_TODOS_START_MARKER } from '../core/review-gate.ts'
 import { parseStructuredDocument } from '../core/sections.ts'
@@ -247,6 +248,119 @@ describe('localized-docs pr-check CLI & command', () => {
     }
   })
 
+  it('distinguishes a proven wrong action, an English ambiguity and an unconfirmed model finding', async () => {
+    const dir = tempDir()
+    try {
+      const root = createSampleGroup(dir)
+      const folder = path.join(root, 'pages/delete-entities')
+      const file = path.join(folder, '.baseline.json')
+      const source = readFileSync(path.join(folder, 'source.md'), 'utf8')
+      const parsed = parseStructuredDocument({ kind: 'zh', text: source })
+      if ('errors' in parsed) throw new Error('fixture')
+      const item = {
+        id: '123456789abc', section: '__h1__', reason: '按钮用途与英文不一致。', verdict: 'partial',
+        observed_en: { commit: '1'.repeat(40), sha256: 'a'.repeat(64) },
+        zh_section_sha256: parsed.doc.sections[0].sha256,
+      }
+      const fix = { ...item, origin: 'rule', check: { rule: 'button-effect', scope: 'related' } }
+      const confirm = { ...item, id: '223456789abc', origin: 'rule', verdict: 'source-conflict',
+        reason: '原文精度有两种说法。', check: { rule: 'precision', scope: 'changed' } }
+      const hint = { ...item, id: '323456789abc', origin: 'model' }
+      const before = JSON.parse(readFileSync(file, 'utf8'))
+      const write = (items: unknown[]) => writeFileSync(file, JSON.stringify({ ...before, review_state: {
+        last_synced_en: { commit: '2'.repeat(40), sha256: 'b'.repeat(64) }, items,
+      } }))
+      const check = async () => {
+        let text = ''
+        await runPrCheck({ repositoryRoot: dir, root, json: true }, s => { text += s }, s => { text += s })
+        return JSON.parse(text)
+      }
+      const decide = (id: string, action: string) => resolveReview([
+        '--root', root, '--page', 'delete-entities', '--id', id, '--action', action, '--note', '已向产品负责人核实 API 的精度。',
+      ], dir)
+      write([fix, confirm, hint])
+      const raw = await check()
+      expect(raw.errors.map((e: { code: string }) => e.code)).toEqual(['REVIEW_FIX_REQUIRED', 'REVIEW_CONFIRMATION_REQUIRED'])
+      expect(raw.pages[0].review).toMatchObject({ required: 2, fixes: 1, confirmations: 1, pending: 3 })
+      for (const action of ['verified', 'keep-local', 'defer']) {
+        await expect(decide(fix.id, action)).rejects.toThrow('必须修正')
+      }
+      for (const action of ['fixed', 'keep-local', 'defer']) {
+        await expect(decide(confirm.id, action)).rejects.toThrow('必须确认')
+      }
+      await decide(confirm.id, 'verified')
+      await decide(hint.id, 'defer')
+      expect((await check()).errors.map((e: { code: string }) => e.code)).toEqual(['REVIEW_FIX_REQUIRED'])
+      write([{ ...fix, decision: { action: 'defer', note: '稍后处理' } }, hint])
+      expect((await check()).errors[0].code).toBe('REVIEW_FIX_REQUIRED')
+      write([hint])
+      expect((await check()).errors).toEqual([])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('cannot clear a bot finding by deleting its record, downgrading its evidence or editing unrelated prose', async () => {
+    const dir = tempDir()
+    try {
+      const root = createSampleGroup(dir)
+      const folder = path.join(root, 'pages/delete-entities')
+      const file = path.join(folder, '.baseline.json')
+      const sourceFile = path.join(folder, 'source.md')
+      const original = readFileSync(sourceFile, 'utf8').replace('按条件删除 Entity', '单击**了解功能**升级集群')
+      const parsed = parseStructuredDocument({ kind: 'zh', text: original })
+      if ('errors' in parsed) throw new Error('fixture')
+      const git = initSourceRepo(dir)
+      const commit = (label: string) => {
+        git('add', '.')
+        git('commit', '--quiet', '-m', label)
+        return git('rev-parse', 'HEAD')
+      }
+      const base = commit('base')
+      writeFileSync(sourceFile, original)
+      const initial = JSON.parse(makeBaseline('delete-entities', original))
+      const issue = {
+        id: '123456789abc', section: '__h1__', reason: '按钮用途与英文不一致。', verdict: 'partial',
+        observed_en: { commit: '1'.repeat(40), sha256: 'a'.repeat(64) },
+        zh_section_sha256: parsed.doc.sections[0].sha256, origin: 'rule',
+        check: { rule: 'button-effect', scope: 'related' },
+      }
+      const state = { last_synced_en: { commit: '2'.repeat(40), sha256: 'b'.repeat(64) }, items: [issue] }
+      const draft = JSON.stringify({ ...initial, review_state: state })
+      writeFileSync(file, draft)
+      commit('draft')
+      const check = async (head: string) => {
+        let text = ''
+        await runPrCheck({ repositoryRoot: dir, root, base, head, json: true }, s => { text += s }, s => { text += s })
+        return JSON.parse(text).errors.map((e: { code: string }) => e.code)
+      }
+      const fix = () => resolveReview(['--root', root, '--page', 'delete-entities', '--id', issue.id,
+        '--action', 'fixed', '--note', '已改正按钮用途。'], dir)
+      writeFileSync(sourceFile, original.replace('您可以', '可以'))
+      await expect(fix()).rejects.toThrow('未通过复查')
+      expect(readFileSync(file, 'utf8')).toBe(draft)
+      writeFileSync(sourceFile, original)
+      writeFileSync(file, draft.replace('"related"', '"historical"'))
+      expect(await check(commit('downgrade'))).toContain('REVIEW_ITEM_LOST')
+      writeFileSync(file, JSON.stringify(initial))
+      expect(await check(commit('erase'))).toContain('REVIEW_ITEM_LOST')
+      writeFileSync(file, draft)
+      writeFileSync(sourceFile, original.replace('升级集群', '查看功能介绍'))
+      await fix()
+      expect(await check(commit('correct'))).toEqual([])
+      // A later scheduled snapshot may compact resolved items. The earlier
+      // commit still records the reviewed correction on this same branch.
+      const next = JSON.parse(readFileSync(file, 'utf8'))
+      delete next.review_state
+      next.en_baseline.dev_commit = '3'.repeat(40)
+      next.en_baseline.file_sha256 = 'c'.repeat(64)
+      writeFileSync(file, JSON.stringify(next))
+      expect(await check(commit('subsequent snapshot'))).toEqual([])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
   it('requires an explicit disposition for a material gap and records decisions against the reviewed source', async () => {
     const dir = tempDir()
     try {
@@ -278,9 +392,9 @@ describe('localized-docs pr-check CLI & command', () => {
       expect(decide('fixed').status).not.toBe(0)
       expect(decide('verified', 'nonexistent').status).not.toBe(0)
       const deferred = decide('defer')
-      expect(deferred.status, deferred.stderr).toBe(0)
+      expect(deferred.status).not.toBe(0)
       expect(read().review_state.last_synced_en).toEqual(previous)
-      expect(check().status).toBe(0)
+      expect(check().status).toBe(1)
       expect(decide('keep-local', items[1].id).status).toBe(0)
       expect(read().review_state.last_synced_en).toEqual(previous)
       const changed = source.replace('按条件删除', '按 ID 或过滤条件删除')

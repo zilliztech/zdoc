@@ -32,11 +32,12 @@ export type ReviewTodoKind =
   | 'ui-term'
   | 'locale-warning'
   | 'baseline-blocked'
+  | 'content-check'
 
 export interface ReviewTodo {
   review?: SemanticReview
   reviewId?: string
-  zhLocation?: { label: string; line: number }
+  zhLocation?: { label: string; line: number; approximate?: boolean }
   id: string
   kind: ReviewTodoKind
   sectionAnchor?: string

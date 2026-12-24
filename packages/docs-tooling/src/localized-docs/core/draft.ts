@@ -22,6 +22,8 @@ import {
   type ChannelScope,
   type ParsedDocStructure,
 } from './sections.ts'
+import { reviewContent } from './content-review.ts'
+import type { PythonSyntaxCheck } from './content-rules.ts'
 import { pendingItems, trackReviews } from './review-state.ts'
 import { reviewProtectedChanges, type ReviewProvider } from './semantic-review.ts'
 import { validatePageId } from './config.ts'
@@ -159,6 +161,7 @@ export interface DraftEngineInput {
   llmProvider: DraftLlmProvider
   contractSupport: LocaleContractSupport
   codeSyncRules?: readonly CodeSyncRule[]
+  checkPythonSyntax?: PythonSyntaxCheck
   imageMirror?: DraftImageMirror
   reviewedPr?: number
   nowIso?: string
@@ -541,6 +544,24 @@ function isPurelyWhitespaceBetween(text: string, from: number, to: number): bool
   return text.slice(from, to).trim().length === 0
 }
 
+// A navigation aid for reviewers only. Never use a similar slug to choose
+// a translation target, compare product facts, or change a finding's ID.
+function possibleHeading(candidate: ParsedDocStructure, todo: ReviewTodo) {
+  if (todo.kind !== 'heading-rename' || !todo.sectionAnchor) return
+  const old = /^\s*#{1,6}[^\n]*?\\?\{#([^}\n]+)\}\s*$/m.exec(todo.zhCurrent ?? '')?.[1]
+  if (old) return candidate.sections.find(section => section.anchor === old)
+  const normalize = (slug: string) => slug.toLowerCase()
+    .replace(/-(?:public|private)-preview$|-(?:ga|generally-available)(?=-|$)/g, '')
+    .replace(/(^|-)v(?=\d)/g, '$1')
+  const target = normalize(todo.sectionAnchor)
+  const similar = candidate.sections.filter(section => {
+    const anchor = normalize(section.anchor)
+    return anchor === target || anchor + 's' === target || target + 's' === anchor ||
+      (target.includes('-') && anchor.endsWith('-' + target))
+  })
+  return similar.length === 1 ? similar[0] : undefined
+}
+
 export async function executeDraftEngine(input: DraftEngineInput): Promise<DraftPageResult> {
   const { pageId, pageConfig, curZh, newEn, baseEn, llmProvider, contractSupport } = input
   const nowIso = input.nowIso ?? '1970-01-01T00:00:00Z'
@@ -902,7 +923,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   const overlaps = pendingItems(resolvedBaseline).filter(item => {
     const before = parsedBaseEn?.sections.find(s => s.anchor === item.section)
     const after = parsedNewEn.sections.find(s => s.anchor === item.section)
-    return !before || before.sha256 !== after?.sha256
+    return before?.sha256 !== after?.sha256
   })
   if (overlaps.length) {
     return {
@@ -1437,21 +1458,36 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   ]
 
   const todos = await reviewProtectedChanges(allTodos, llmProvider, newEn.stripped.body)
-  trackReviews(updatedBaseline, resolvedBaseline, todos)
-
   // Deep links target the final file (including front matter and any earlier
   // automatic edits), never a line number relative to the old stripped body.
   const candidate = parsedCandidateZh.doc
   const frontLines = candidate.frontMatterRaw.split('\n').length - 1
   for (const todo of todos) {
-    const section = candidate.sections.find(s => s.anchor === todo.sectionAnchor)
+    const exact = candidate.sections.find(s => s.anchor === todo.sectionAnchor)
+    const section = exact ?? possibleHeading(candidate, todo)
     if (!section?.blocks[0]) continue
     const target = (todo.autoApplied ? todo.zhCandidate : todo.zhCurrent)?.trim()
     const offset = target ? section.raw.indexOf(target) : -1
     const unique = target && offset >= 0 && section.raw.lastIndexOf(target) === offset
     const within = unique ? section.raw.slice(0, offset).split('\n').length - 1 : 0
     todo.zhLocation = { label: section.headingText, line: frontLines + section.blocks[0].startLine + within }
+    if (!exact) todo.zhLocation.approximate = true
   }
+
+  // Inspect the finished text, including automatic edits and protected
+  // examples. Existing observations remain attached to their original input.
+  const content = reviewContent({
+    en: parsedNewEn, baseEn: parsedBaseEn, zh: candidate, beforeZh: parsedCurZh,
+    checkPythonSyntax: input.checkPythonSyntax,
+  })
+  const open = pendingItems(resolvedBaseline)
+  for (const todo of content) {
+    const rule = todo.review?.check?.rule
+    if (open.some(item => item.section === todo.sectionAnchor && item.check?.rule === rule)) continue
+    if (todos.some(t => t.review?.check?.rule === rule && (rule === 'precision' || t.sectionAnchor === todo.sectionAnchor))) continue
+    todos.push(todo)
+  }
+  trackReviews(updatedBaseline, resolvedBaseline, todos)
 
   const baselineParseCheck = parseBaselineJson(JSON.stringify(updatedBaseline), {
     file: `pages/${pageId}/.baseline.json`,

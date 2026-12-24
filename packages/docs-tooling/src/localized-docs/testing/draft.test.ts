@@ -643,6 +643,11 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
     expect(body).toContain('123456789abc')
     const overlaps = await draft(base.replace('80 GB', '100 GB'))
     expect(overlaps).toMatchObject({ status: 'blocked', reason: 'review-pending' })
+    // Local-only headings may have no matching EN anchor in either snapshot.
+    baseline.review_state.items[0].section = 'local-only'
+    const absent = await draft(base.replace('Click here.', 'Select a region.'))
+    expect(absent.status).toBe('drafted')
+    if (absent.status === 'drafted') expect(absent.updatedBaseline.review_state).toEqual(baseline.review_state)
   })
 
   it('preserves a confirmed China-specific exception across unrelated and later overlapping English changes', async () => {
@@ -671,7 +676,7 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
     expect(first.status).toBe('drafted')
     if (first.status !== 'drafted') return
     expect(first.updatedBaseline.review_state?.items).toEqual(baseline.review_state.items)
-    expect(first.updatedBaseline.review_state?.last_synced_en.commit).toBe(other.provenance.devCommit)
+    expect(first.updatedBaseline.review_state?.last_synced_en?.commit).toBe(other.provenance.devCommit)
     const changed = makeEnSnapshot(other.rawMdx.replace('80 GB', '100 GB'), 'delete-entities', '4'.repeat(40))
     const second = await draft(other, changed, first.updatedBaseline, first.candidateSourceMd)
     expect(second.status).toBe('drafted')
@@ -679,6 +684,35 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
     expect(second.candidateSourceMd).toContain('中国站最大容量为 50 GB。')
     expect(second.providerUsed.unitCount).toBe(0)
     expect(second.todos.some(t => t.kind === 'manual-zh-conflict')).toBe(true)
+  })
+
+  it('links a unique older Chinese heading as a lead only, leaving ambiguous matches unlinked', async () => {
+    const baseEn = makeEnSnapshot('# Title\n\n## Custom groups\\{#custom-groups}\n\nPreview.\n')
+    const newEn = makeEnSnapshot(baseEn.rawMdx.replace('Preview.', 'Available.'), 'delete-entities', '2'.repeat(40))
+    for (const ambiguous of [false, true]) {
+      const sourceMdText = '# 标题\n\n## 权限组\\{#custom-group}\n\n旧版。\n' +
+        (ambiguous ? '\n## 权限组预览\\{#custom-groups-private-preview}\n\n旧版。\n' : '')
+      const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
+      const result = await executeDraftEngine({
+        pageId: 'delete-entities', pageConfig: incrementalConfig, newEn, baseEn,
+        curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+        llmProvider: { name: 'offline', draft: async () => { throw new Error('Unexpected write') } },
+        contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+      })
+      expect(result.status).toBe('drafted')
+      if (result.status !== 'drafted') return
+      expect(result.candidateSourceMd).toBe(sourceMdText)
+      const body = renderPrBody(buildPrBodyInputFromDraftResult(result, { repo: 'zilliztech/zdoc', branch: 'translate/zh-guides-delete-entities' }))
+      expect(result.todos.find(t => t.kind === 'heading-rename')?.sectionAnchor).toBe('custom-groups')
+      if (ambiguous) {
+        expect(body).not.toContain('source.md?plain=1#L')
+        expect(body).toContain('找不到对应的中文小节')
+      } else {
+        expect(body).toContain('可能对应')
+        expect(body).toContain('source.md?plain=1#L3)')
+        expect(body).not.toContain('找不到对应的中文小节')
+      }
+    }
   })
 
   it('flags a change in button behavior even when the reviewer says aligned, without drafting over human text', async () => {
@@ -717,6 +751,24 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
       verdict: 'partial', reason: expect.stringContaining('升级集群'),
       suggestion: expect.stringMatching(/试用公测版新功能.*了解/),
     })
+  })
+
+  it('checks the resulting draft even for a new page and never invents a previous synced English version', async () => {
+    const newEn = makeEnSnapshot('# New page\n\nThe cost goes down.\n')
+    const result = await executeDraftEngine({
+      pageId: 'delete-entities', pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: false, hasBaselineJson: false, lifecycleState: 'pending-initial-translation' },
+      newEn, baseEn: null, contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+      llmProvider: new FakeDraftLlmProvider({ responder: unit =>
+        unit.maskedEnText.startsWith('#') ? '# 新页' : '费用从 4 元降至 1 元，降幅为 50%。' }),
+    })
+    expect(result.status).toBe('drafted')
+    if (result.status !== 'drafted') return
+    expect(result.candidateSourceMd).toContain('降幅为 50%')
+    expect(result.updatedBaseline.review_state).toMatchObject({
+      last_synced_en: null, items: [{ origin: 'rule', check: { rule: 'discount', scope: 'changed' } }],
+    })
+    expect(result.todos.find(t => t.kind === 'content-check')?.review?.suggestion).toContain('75%')
   })
 
   it('fails closed when openai provider env variables are missing', () => {

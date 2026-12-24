@@ -14,15 +14,19 @@ import {
 } from '../adapters/fs-reader.ts'
 import type { ReadLocalizedGroupResult, ReadPageEntry } from '../adapters/fs-reader.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
+import { checkPythonSyntax } from '../adapters/python-syntax.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
-import { lostFindings, needsDecision, pendingItems } from '../core/review-state.ts'
+import { allowedActions, priorityLabel, reviewPriority } from '../core/review-policy.ts'
+import {
+  isOutstanding, needsDecision, pendingItems, reviewCounts, sameFinding, unsubstantiatedFixes, type ReviewItem,
+} from '../core/review-state.ts'
 import { validatePageId } from '../core/config.ts'
 import { localizedPublishManuals } from '../core/publish.ts'
 import { evaluateReviewTodos, projectDualChannelMdx } from '../core/review-gate.ts'
 import type { ReviewTodosResult } from '../core/review-gate.ts'
-import type { AdaptedLocalizedPage, LocalizedDocsError } from '../core/types.ts'
+import type { AdaptedLocalizedPage, BaselineJson, LocalizedDocsError } from '../core/types.ts'
 import { formatDiagnostic, localizedError, sha256Hex } from '../core/types.ts'
 
 const execFileAsync = promisify(execFile)
@@ -54,7 +58,7 @@ export interface PrCheckPageSummary {
   status: 'ready' | 'zh-only-ready' | 'pending-initial-translation' | 'paused'
   components?: string[]
   uiTagCount?: number
-  review?: { required: number; pending: number; resolved: number }
+  review?: ReturnType<typeof reviewCounts>
   sourcePair?: { commit: string; enDirectory: string; zhSha256: string }
   currentHeadingCount?: number
   nextHeadingCount?: number
@@ -305,6 +309,41 @@ async function changedSources(repoRoot: string, base: string, head: string) {
   return { commit, files: new Set(files), directories: new Set(files.map(p => p.split('/').slice(0, 4).join('/'))) }
 }
 
+// The bot typically adds review_state in the first commit of the PR, not
+// on master. Compare its evidence too, including on a later human edit.
+// Inspect only commits on this branch that changed this page's baseline.
+async function lostBranchFindings(repoRoot: string, base: string, head: string, path: string, current: BaselineJson) {
+  const { stdout } = await execFileAsync('git', [
+    'log', '--reverse', '--first-parent', '--format=%H', `${base}..${head}`, '--', path,
+  ], { cwd: repoRoot, encoding: 'utf8' })
+  const refs = [base, ...stdout.trim().split('\n').filter(ref => ref && ref !== head)]
+  const latest = new Map(current.review_state?.items.map(item => [item.id, item]))
+  const lost = new Map<string, ReviewItem>()
+  for (const ref of refs) {
+    const raw = await readGitFileAtRef(repoRoot, ref, path)
+    const prior = raw && parseBaselineJson(raw)
+    if (!prior || !('baseline' in prior)) continue
+    const snapshot = prior.baseline
+    for (const item of pendingItems(snapshot)) {
+      if (ref !== base && !(item.origin === 'rule' && needsDecision(item))) continue
+      if (!lost.has(item.id) && !sameFinding(item, latest.get(item.id))) lost.set(item.id, item)
+    }
+    // A new EN snapshot can retire an earlier, resolved record. Check
+    // decisions against the exact intermediate commit, including the edit.
+    if (!lost.size || snapshot.en_baseline.file_sha256 === current.en_baseline.file_sha256) continue
+    const resolved = snapshot.review_state?.items.filter(item =>
+      !isOutstanding(item) && sameFinding(item, lost.get(item.id))) ?? []
+    if (!resolved.length) continue
+    const source = await readGitFileAtRef(repoRoot, ref, path.replace(/\.baseline\.json$/, 'source.md'))
+    if (!source || sha256Hex(source) !== snapshot.zh_reviewed.source_sha256) continue
+    const invalid = unsubstantiatedFixes(snapshot, source, checkPythonSyntax)
+    for (const item of resolved) {
+      if (!invalid.includes(item)) lost.delete(item.id)
+    }
+  }
+  return [...lost.values()]
+}
+
 async function collectRelativeFilesSafe(dir: string, realBase: string, prefix = ''): Promise<string[]> {
   const results: string[] = []
   const entries = await readdir(dir, { withFileTypes: true })
@@ -466,8 +505,8 @@ function buildSummaryMarkdown(report: PrCheckReport): string {
       lines.push(`- \`${page.pageId}\` · 双语源文件同改 · \`${pair.enDirectory}@${pair.commit.slice(0, 12)}\` · 中文 SHA-256 \`${pair.zhSha256}\` · 英文发布后再核对`)
     }
     if (page.review) {
-      const { required, pending, resolved } = page.review
-      lines.push(`- \`${page.pageId}\` · 已处理 ${resolved} 项 · 待核实 ${pending} 项（其中 ${required} 项需在合并前处理）`)
+      const { fixes, confirmations, pending, resolved } = page.review
+      lines.push(`- \`${page.pageId}\` · 已处理 ${resolved} 项 · 必须修正 ${fixes} 项 · 必须确认 ${confirmations} 项 · 提醒 ${pending - fixes - confirmations} 项`)
     }
   }
 
@@ -826,9 +865,11 @@ export async function runPrCheck(
       const pageErrors: LocalizedDocsError[] = []
       if (page.baseline) {
         for (const item of pendingItems(page.baseline).filter(needsDecision)) {
+          const priority = reviewPriority(item)
+          const code = priority === 'fix' ? 'REVIEW_FIX_REQUIRED' : 'REVIEW_CONFIRMATION_REQUIRED'
           decisionErrors.push(localizedError(
-            'REVIEW_DECISION_REQUIRED',
-            `请处理 ${item.id}（${item.section}）。${item.reason} 请运行 localized-docs resolve-review 登记决定。`,
+            item.origin ? code : 'REVIEW_DECISION_REQUIRED',
+            `${priorityLabel[priority]} · ${item.id}（${item.section}）。${item.reason} 请运行 localized-docs resolve-review，使用 ${allowedActions(item).join('、')} 登记依据。`,
             { file: `pages/${page.pageId}/.baseline.json`, page: page.pageId }, 1,
           ))
         }
@@ -838,6 +879,7 @@ export async function runPrCheck(
             dirPageId: page.pageId,
             pageConfig: page.config,
             sourceMdText: page.sourceMdText,
+            checkPythonSyntax,
             context: { file: `pages/${page.pageId}/.baseline.json`, page: page.pageId },
           }),
         )
@@ -854,17 +896,13 @@ export async function runPrCheck(
 
       const relSourceMd = relative(repoRoot, join(group.realRoot, 'pages', page.pageId, 'source.md')).replace(/\\/g, '/')
       const baselinePath = relSourceMd.replace(/source\.md$/, '.baseline.json')
-      if (comparisonBase && page.baseline && changes?.files.has(baselinePath)) {
-        const raw = await readGitFileAtRef(repoRoot, comparisonBase, baselinePath)
-        const prior = raw && parseBaselineJson(raw)
-        if (prior && 'baseline' in prior) {
-          for (const item of lostFindings(prior.baseline, page.baseline)) {
-            decisionErrors.push(localizedError(
-              'REVIEW_ITEM_LOST',
-              `未决项 ${item.id} 已被删除或改写。请恢复原记录并使用 resolve-review 登记决定。`,
-              { file: baselinePath, page: page.pageId }, 1,
-            ))
-          }
+      if (comparisonBase && page.baseline && changes && (changes.files.has(baselinePath) || changes.files.has(relSourceMd))) {
+        for (const item of await lostBranchFindings(repoRoot, comparisonBase, changes.commit, baselinePath, page.baseline)) {
+          decisionErrors.push(localizedError(
+            'REVIEW_ITEM_LOST',
+            `未决项 ${item.id} 已被删除或改写。请恢复原记录并使用 resolve-review 登记决定。`,
+            { file: baselinePath, page: page.pageId }, 1,
+          ))
         }
       }
       const en = page.config.en_source
@@ -982,11 +1020,7 @@ export async function runPrCheck(
         pageId: page.pageId,
         status: pageStatus,
         ...(sourcePair ? { sourcePair } : {}),
-        ...(page.baseline?.review_state ? { review: {
-          required: pendingItems(page.baseline).filter(needsDecision).length,
-          pending: pendingItems(page.baseline).length,
-          resolved: page.baseline.review_state.items.length - pendingItems(page.baseline).length,
-        } } : {}),
+        ...(page.baseline?.review_state ? { review: reviewCounts(page.baseline.review_state.items) } : {}),
         components: primaryAssembled.components,
         uiTagCount: primaryAssembled.uiTags.length,
         currentHeadingCount: primaryProjection.current.headings.length,

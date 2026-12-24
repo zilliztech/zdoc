@@ -25,9 +25,10 @@ import {
 } from '../adapters/image-mirror.ts'
 import { createDraftLlmProvider } from '../adapters/llm.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
+import { checkPythonSyntax } from '../adapters/python-syntax.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
-import { needsDecision, pendingItems } from '../core/review-state.ts'
+import { pendingItems, reviewCounts } from '../core/review-state.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
 import { validatePageId } from '../core/config.ts'
 import {
@@ -1076,6 +1077,7 @@ export async function runSchedule(
           newEn: newEn!,
           baseEn: usePrBranchCurZh ? prBaseEn : masterBaseEn,
           llmProvider,
+          checkPythonSyntax,
           contractSupport,
           imageMirror,
           reviewedPr: activePr?.number ?? page.baseline?.zh_reviewed.reviewed_pr ?? 1,
@@ -1196,9 +1198,14 @@ export async function runSchedule(
         ? `docs(zh-CN): initial translation for guides/${page.pageId}`
         : `docs(zh-CN): update translation for guides/${page.pageId}`
 
+      const counts = reviewCounts(draftResult.updatedBaseline.review_state?.items ?? [])
+      const alignedCount = draftResult.todos.filter(todo => todo.review?.verdict === 'aligned').length
       const reviewSummary = {
+        fixCount: counts.fixes, confirmationCount: counts.confirmations,
+        alignedCount,
+        noticeCount: draftResult.todos.length + (prBodyInput.previousFindings?.length ?? 0) - alignedCount - counts.required,
         todoCount: draftResult.todos.length,
-        requiredCount: pendingItems(draftResult.updatedBaseline).filter(needsDecision).length,
+        requiredCount: counts.required,
         draftedUnits: draftResult.providerUsed.unitCount,
       }
 
