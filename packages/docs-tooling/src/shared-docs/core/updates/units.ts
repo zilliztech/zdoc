@@ -74,6 +74,9 @@ export function provesStableFragmentPair(source: ObservedPage, peer: ObservedPag
     for (const role of [page.current, page.oldNext, page.candidateNext]) {
       if (!role.source || role.errors.length || role.dependencies.some(d => d.state !== 'resolved') ||
           role.manuals.some(m => !m.output)) return false
+      // The aggregate image status covers uses, not the provenance or bytes of each image.
+      if (role.images.some(image => image.origin.kind === 'unavailable' || !image.observed ||
+          image.observed.sha256 !== image.emitted.sha256)) return false
     }
     for (const axis of [impact.sourceImpact, impact.promotion]) {
       if (axis.outputChanged === 'unknown' || axis.anchors.some(a => a.axis !== axis.axis || a.status !== 'confirmed' ||

@@ -75,6 +75,31 @@ function observedPage(identity: typeof a, links: string[]) {
 }
 
 const toPeer = './beta#section'
+it('requires observed bytes, provenance and matching output for images on both pages', () => {
+  const source = observedPage(a, [toPeer]), peer = observedPage(b, ['#section'])
+  const original = 'https://example.test/figure.png', sha256 = 'c'.repeat(64)
+  for (const item of [source, peer]) {
+    const role = item.page.current, {commit} = role
+    const image: PageObservation['images'][number] = {
+      original, origin: {kind: 'external', uri: original, policy: 'paired-read'}, observed: {sha256, bytes: 42},
+      emitted: {sha256, address: '/images/figure.png'},
+      uses: [{...role.targets[0], channel: 'next', commit, adaptedLine: 3, origins: [],
+        reference: {url: original, line: 3, start: 0, end: original.length}}],
+    }
+    const prove = (candidate: typeof image) => {
+      const observed = {...role, images: [candidate]}
+      const page = {...item.page, current: observed, oldNext: observed, candidateNext: observed}
+      const impact = analyzeUpdates({schema_version: 1, pages: [page], versions: {master: commit, dev: commit, tools: {test: '1'}}}).pages[0]
+      return item === source ? provesStableFragmentPair({page, impact}, peer, [a, b, c])
+        : provesStableFragmentPair(source, {page, impact}, [a, b, c])
+    }
+    expect(prove(image)).toBe(true)
+    expect(prove({...image, observed: null})).toBe(false)
+    expect(prove({...image, origin: {kind: 'unavailable', reason: 'missing'}})).toBe(false)
+    expect(prove({...image, emitted: {...image.emitted, sha256: 'd'.repeat(64)}})).toBe(false)
+  }
+})
+
 it('accepts only a closed fragment pair with complete observations on both comparison axes', () => {
   const source = observedPage(a, [toPeer, 'https://example.test/page#external']), peer = observedPage(b, ['#section'])
   const members = [a, b, c]
