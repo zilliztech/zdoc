@@ -5,8 +5,8 @@
   "page": "external-collection-limits",
   "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
   "inputs": {
-    "master_commit": "07c391b1a16b19984e1dfd9084d4bb3e5180aaa3",
-    "dev_commit": "88c1e023655f07539cc45bc2337fb79a6ff9131c",
+    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
+    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51512460993",
+  "fetch_run_id": "51541282410",
   "reference_record_id": "toc2da1792db4a1c5214949787f"
 }

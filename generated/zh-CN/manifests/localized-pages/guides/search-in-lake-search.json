@@ -5,8 +5,8 @@
   "page": "search-in-lake-search",
   "page_url": "tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search",
   "inputs": {
-    "master_commit": "1338d38ce08e0c36cbccbef30142a5d3eb338ccc",
-    "dev_commit": "9860f5de57646e2f92238c8682e8193929c3dcec",
+    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
+    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51485753321",
+  "fetch_run_id": "51541282410",
   "reference_record_id": "toc4acea4726e0fdbc3893d5139"
 }

@@ -5,8 +5,8 @@
   "page": "cluster-privileges",
   "page_url": "tutorials/management/access-control/privilege-reference/cluster-privileges",
   "inputs": {
-    "master_commit": "0539a2b37aba6f3c004050daadd2792ade45ba02",
-    "dev_commit": "eb19968d085fb87512f405c2a1dc460538bfb016",
+    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
+    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51485621291",
+  "fetch_run_id": "51541282410",
   "reference_record_id": "toc1345b517d011d73624eb6cf6"
 }
