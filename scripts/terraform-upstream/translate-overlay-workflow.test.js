@@ -122,6 +122,15 @@ test('evidence upload and the step summary run even when the paid run fails clos
     assert.match(String(summary.if || ''), /always\(\)/)
 })
 
+test('the overlay workflow restores and persists the cross-run translation cache', () => {
+    const job = overlay.jobs['translate-overlay']
+    const restore = job.steps.find(step => step.uses === 'actions/cache@v5')
+    assert.ok(restore, 'the cache restore step must exist before the paid run')
+    assert.equal(restore.with.path, 'tmp/terraform-translate-overlay/translation-cache.json')
+    assert.match(restore.with.key, /terraform-translate-overlay-cache-\$\{\{ github\.run_id \}\}/)
+    assert.match(restore.with['restore-keys'], /^terraform-translate-overlay-cache-/)
+})
+
 test('the overlay workflow never reads the refresh dispatch PAT', () => {
     assert.doesNotMatch(overlaySource, /REST_UPSTREAM_REFRESH_PAT/)
 })
