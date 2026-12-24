@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "870147505346073c62b12edebdaf32e918065a739b15a6e2a741532f51a8cb36",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-24T00:11:00.349Z"
+    "source_sha256": "d9430c7ab3f241192005be948a7c6372b85dc0a3a622a8707d3e8b1e0ec0f367",
+    "reviewed_pr": 2701,
+    "updated_at": "2026-12-24T01:10:17.161Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -35,7 +35,7 @@
     {
       "anchor": "tiered-storage-upgrade",
       "en_sha256": "3cb637493e4d2fa94ee168ca6b91c1bcfdefc4467932553b09f66459c4e0a839",
-      "zh_sha256": "87489ac85e2f8ffd7466de12c2bddf9bfe318a5614e03a28ea801f6051407534",
+      "zh_sha256": "9e4e672756b177bbdba3b2c86908abda50645d179167fffec48aaf44fb56b039",
       "code_blocks": []
     },
     {
