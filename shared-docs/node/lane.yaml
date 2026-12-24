@@ -107,6 +107,7 @@ decisions:
   store: shared-docs/node/decisions.jsonl
   legacy_readers:
     - shared-docs/node/ledger.json
+    - shared-docs/node/cloud-proposals-adjudication.json
     - shared-docs/node/cloud-pages-adjudication.json
   appliers:
     - adopt_new_page

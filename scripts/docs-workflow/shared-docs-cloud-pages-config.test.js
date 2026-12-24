@@ -629,6 +629,46 @@ test('all six real groups run cloud-pages staging in report mode with zero write
     }
 })
 
+// Migration records refer to an input file. New adjudications identify the
+// GitHub comment that supplied the decision, including its original ID.
+function assertDecisionEvidence(record, legacyFiles) {
+    const meta = record.details?.legacy
+    assert.strictEqual(record.evidence?.length, 1, 'a decision needs one source reference')
+    const [evidence] = record.evidence
+    if (evidence.source === 'adjudication-comment') {
+        assert.strictEqual(meta?.format, 'shared-docs-adjudication')
+        assert.strictEqual(meta.path, undefined)
+        assert.match(meta.comment_id, /^[1-9][0-9]*$/, 'expected a positive GitHub comment ID')
+        assert.strictEqual(evidence.ref, `comment:${meta.comment_id}`)
+        return
+    }
+    assert.ok(legacyFiles.has(meta?.path), 'expected a registered legacy file for this group')
+    const format = meta.path.endsWith('/ledger.json') ? 'shared-docs-ledger' : 'shared-docs-adjudication'
+    assert.strictEqual(meta.format, format)
+    assert.strictEqual(evidence.source, `legacy:${format}`)
+    assert.strictEqual(evidence.ref, meta.path)
+}
+
+test('decision evidence binds adjudication comments to the recorded ID and legacy decisions to their own files', () => {
+    const files = new Set(['shared-docs/node/ledger.json'])
+    const comment = {source: 'adjudication-comment', ref: 'comment:42'}
+    const details = {format: 'shared-docs-adjudication', comment_id: '42'}
+    const ledger = {source: 'legacy:shared-docs-ledger', ref: 'shared-docs/node/ledger.json'}
+    const legacy = {format: 'shared-docs-ledger', path: ledger.ref}
+    const check = (meta, evidence) => assertDecisionEvidence({details: {legacy: meta}, evidence: [evidence]}, files)
+    check(details, comment)
+    check(legacy, ledger)
+    for (const [meta, evidence] of [
+        [details, {...comment, source: 'unknown'}],
+        [details, {...comment, ref: 'comment:43'}],
+        [{...details, comment_id: '0'}, {...comment, ref: 'comment:0'}],
+        [{...details, comment_id: 'abc'}, {...comment, ref: 'comment:abc'}],
+        [{...details, path: ledger.ref}, comment],
+        [legacy, {...ledger, ref: 'shared-docs/python/ledger.json'}],
+        [{...legacy, path: 'shared-docs/node/../ledger.json'}, {...ledger, ref: 'shared-docs/node/../ledger.json'}],
+    ]) assert.throws(() => check(meta, evidence), {code: 'ERR_ASSERTION'})
+})
+
 test('real shared-docs groups have deterministic migrated decision stores that dual-read cleanly', () => {
     const {planDecisionMigration} = require(path.join(REPOSITORY_ROOT, 'packages/docs-tooling/src/reference/common/upstream/decision-store'))
     const {readSharedDocsDecisions} = require(path.join(REPOSITORY_ROOT, 'scripts/lib/shared-docs-decisions'))
@@ -638,6 +678,7 @@ test('real shared-docs groups have deterministic migrated decision stores that d
         const legacyFiles = legacyNames
             .map(name => path.join(groupDir, name))
             .filter(file => existsSync(file))
+        const registered = new Set(legacyFiles.map(file => `shared-docs/${group}/${path.basename(file)}`))
         const storePath = path.join(groupDir, 'decisions.jsonl')
         const plan = planDecisionMigration({
             lane: `shared-docs/${group}`,
@@ -664,8 +705,7 @@ test('real shared-docs groups have deterministic migrated decision stores that d
         for (const record of view.records) {
             assert.doesNotMatch(JSON.stringify(record), /\/Users\/|\\Users\\|\/private\/var\//,
                 `${group}: migrated decision details must not embed an absolute checkout path`)
-            assert.match(record.details?.legacy?.path ?? record.evidence?.[0]?.ref ?? '', new RegExp(`^shared-docs/${group}/`),
-                `${group}: legacy evidence uses a repository-relative reference`)
+            assertDecisionEvidence(record, registered)
         }
     }
 })
