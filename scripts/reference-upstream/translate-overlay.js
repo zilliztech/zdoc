@@ -51,6 +51,7 @@ const DEFAULT_ESTIMATE_USD_PER_ITEM = 0.005
 // lazy so the runner stays loadable before a registered adapter's file lands.
 const ADAPTER_MODULE_PATHS = Object.freeze({
     terraform: path.join(__dirname, '..', 'terraform-upstream', 'translate-overlay-adapter.js'),
+    'cloud-sdk': path.join(__dirname, '..', 'cloud-sdk-upstream', 'translate-overlay-adapter.js'),
 })
 
 function fail(code, message) {
