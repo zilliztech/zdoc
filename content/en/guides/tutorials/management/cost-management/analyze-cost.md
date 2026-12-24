@@ -34,9 +34,9 @@ To access and analyze costs via the Zilliz Cloud usage page, you must have **Org
 
 There are two ways to analyze costs on Zilliz Cloud.
 
-- [Via Web UI](./analyze-cost#via-web-ui): If you need to visualize the cost trends, we recommend using the web UI. Usage details on the web UI are rounded to **10 decimal places**.
+- Use the [web console](./analyze-cost#via-web-ui) to view usage and cost trends. Unit prices, usage quantities, and usage amounts have a precision of **10 decimal places**. The console omits trailing zeros.
 
-- [Via RESTful API](./analyze-cost#via-restful-api): If you need more detailed insights into the daily usage, we recommend using the RESTful API. Usage details obtained from the RESTful API are precise to **10 decimal places**.
+- Use the [RESTful API](./analyze-cost#via-restful-api) to retrieve daily usage details for aggregation and reconciliation. The API and the console use the same precision.
 
 ### Via Web UI\{#via-web-ui}
 
@@ -97,9 +97,9 @@ You can combine multiple filters based on your analysis needs to view visualized
 
 ### Via RESTful API\{#via-restful-api}
 
-You can also use the [Query Daily Usage](/reference/restful/query-daily-usage-v2) API to query the daily usage of an organization. Usage details you get from this RESTful API are precise to 8 decimal places. If you need to understand how daily costs are accumulated and rounded to 2 decimal places, we recommend using the RESTful API. By adding up the daily usage, you will obtain a total usage amount that is precise to 8 decimal places. Then round this total usage amount to 2 decimal places (eg. &#36;60.56724390 is rounded to &#36;60.57). The final total usage amount should be consistent with the figured displayed on your invoice.
+Use the [Query Daily Usage](/reference/restful/query-daily-usage-v2) API to retrieve daily usage details for your organization. To reconcile an invoice, sum the daily usage amounts for the same billing period and currency. Keep the original precision of each amount. Round the total to two decimal places, then compare it with the corresponding usage amount on the invoice.
 
-The following example demonstrates how to query the daily usage of an organization.
+The following example retrieves daily usage for January 2024.
 
 ```bash
 export TOKEN="YOUR_API_KEY"
@@ -110,22 +110,22 @@ curl --request POST \
 --header "Content-Type: application/json" \
 -d '{
     "start": "2024-01-01T00:00:00Z",
-    "end": "2024-02-01T00:00:00Z"
+    "end": "2024-01-31T00:00:00Z"
 }'
 ```
 
 In the command above,
 
-- `start`: The start of the query period, in RFC 3339 format (for example, `2024-01-01T00:00:00Z`). Must be midnight UTC. A non-UTC offset is converted to UTC first, which shifts the day. A start that is not midnight UTC returns that day's bucket with an empty `items` array and a `total` of `0`, without an error.
+- `start` specifies the start of the query period in RFC 3339 format (for example, `2024-01-01T00:00:00Z`). Set it to midnight UTC. The API converts timestamps with other offsets to UTC, which can change the date. If the start time is not midnight UTC, the API returns an empty `items` array and a `total` of `0` for that day without reporting an error.
 
-- `end`: The end of the query period, in RFC 3339 format (for example, `2024-02-01T00:00:00Z`). The end date is inclusive: setting `end` equal to `start` returns a single daily bucket.
+- `end` specifies the end of the query period in RFC 3339 format (for example, `2024-01-31T00:00:00Z`). The end date is inclusive. If you set `end` equal to `start`, the API returns one day of usage.
 
 ## FAQ\{#faq}
 
 **How precise are the amounts displayed in the usage details on Zilliz Cloud?**
 
-Zilliz Cloud calculates charges with a precision of **10 decimal places**, and all billing is computed to this level of accuracy. Daily charges are first calculated to 10 decimals, then summed and rounded to 10 decimals during the billing process.
+Zilliz Cloud calculates charges to **10 decimal places**. This precision applies to the unit price, quantity, and amount of each usage item. Invoice totals are shown to two decimal places.
 
-- **RESTful API**: All numeric values (e.g., Unit Price, Usage, Usage Amount) are always returned with exactly 10 decimal places. If the value has fewer than 10 decimal digits, trailing zeros are padded to reach 10 digits. For more information about how to use the RESTful API, see [Query Daily Usage](/reference/restful/query-daily-usage-v2).
+- Call the [Query Daily Usage](/reference/restful/query-daily-usage-v2) API to retrieve daily usage details. Keep the original precision of each amount when calculating the total.
 
-- **Web Console UI**: The displayed amounts are consistent with the API values, but trailing zeros are omitted for readability. For example, `0.1234000000` would be displayed as `0.1234` in the UI.
+- The **web console** omits trailing zeros. For example, it displays `0.1234000000` as `0.1234`.

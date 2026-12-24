@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "analyze-cost",
-  "master_sha": "e43e8006d4b0c9c5e1391cd948e735a8b2174bd7",
-  "dev_commit": "673a53d41a2bdd2b88a48dd0a9751b207c58a21c",
+  "master_sha": "dc46d16cf9d0ff52a01383a5384aefa8f4601c2d",
+  "dev_commit": "40aec71a4530bd756f8a1a7341fca26049cba06c",
   "channel": null,
-  "source_sha256": "9f372b1bf13d47629f1bad5b104a10f2d581e1d1b8b14ba00ec0b10d88a9d07b",
+  "source_sha256": "0606f03d75210b8c0152c058cc4dea3f64e0f102e43c6ce1d6cd070e181a7237",
   "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1",
+      "sha256": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f",
       "channels": {
-        "current_sha256": "4b475c8ca03deb433f3cc9f094ea0b3f77fb6ebaeacd50ba8f6473bfa63720d8",
-        "next_sha256": "4b475c8ca03deb433f3cc9f094ea0b3f77fb6ebaeacd50ba8f6473bfa63720d8"
+        "current_sha256": "538e41b2b61c61dde23f7017451f6e61694770a9f1cdcc64143fa425310ba92b",
+        "next_sha256": "538e41b2b61c61dde23f7017451f6e61694770a9f1cdcc64143fa425310ba92b"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "3ee0c3af58c51ed2ba2c063bcbacd8b1a6181990d4c3255b84ab5e61c94da64c",
+      "sha256": "bfaf114d0358acf5f3e7c79e7c884d04d2dc63e0232a39c9e3cdfc4a485fc950",
       "channels": {
-        "current_sha256": "e42c983a0d6fb87e1dfeb8fcb5523cbddf3d89fff20d18b84897df5a528d227f",
-        "next_sha256": "e42c983a0d6fb87e1dfeb8fcb5523cbddf3d89fff20d18b84897df5a528d227f"
+        "current_sha256": "a89af20c38c05da6c16654f03dd407452427a805ea1156df5da2272b70b41e5e",
+        "next_sha256": "a89af20c38c05da6c16654f03dd407452427a805ea1156df5da2272b70b41e5e"
       }
     }
   ],

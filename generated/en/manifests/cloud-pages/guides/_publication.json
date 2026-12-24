@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "2828fc1c20a040fe8641b54e540acbfd05aa9648",
-  "dev_baseline_commit": "57a2ccb59d9e08cad8dbe3df05afb34c25835dde",
+  "master_commit": "dc46d16cf9d0ff52a01383a5384aefa8f4601c2d",
+  "dev_baseline_commit": "40aec71a4530bd756f8a1a7341fca26049cba06c",
   "cache_eligible": true,
   "pages": [
     {
@@ -1765,10 +1765,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md",
-          "sha256": "5990a72d02e107de6db487e6ff66c1228fec4d07f478034268891c9f744f9c4e"
+          "sha256": "1d1e3bf59419ad1a687ff4d561d7b305990e14437ae41a4f43ffafbd3a4db95d"
         }
       ],
-      "inputs_sha256": "304d3fb82283ca1e7bd9b4f5d3d2d1bccb40731694150942b41a5ef56132023a"
+      "inputs_sha256": "9057a1b180807f0e344b59430b4c022784780abbf3dca76e8adbd3e05106fe78"
     },
     {
       "page_url": "tutorials/get-started/release-notes/release-notes-2102",
@@ -3526,15 +3526,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/cost-management/analyze-cost.md",
-          "sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1"
+          "sha256": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/cost-management/analyze-cost.md",
-          "sha256": "3ee0c3af58c51ed2ba2c063bcbacd8b1a6181990d4c3255b84ab5e61c94da64c"
+          "sha256": "bfaf114d0358acf5f3e7c79e7c884d04d2dc63e0232a39c9e3cdfc4a485fc950"
         }
       ],
-      "inputs_sha256": "ad60a64ef34004c16c38ea7ba4a050b1a2870e4d0e89ec8e3c6a9d53b7221d39"
+      "inputs_sha256": "0fcc057746e327b784d1b4176722394b5080149d504959386976b10df0951944"
     },
     {
       "page_url": "tutorials/management/cost-management/cost-optimization",
