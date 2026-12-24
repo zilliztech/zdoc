@@ -20,13 +20,6 @@ transforms:
       block: text-field-limits
     content:
       file: cloud-limits.md
-  # On v3.0.x clusters, TEXT fields support TEXT_MATCH and PHRASE_MATCH (CD-66).
-  - operation: add
-    target:
-      block: text-field-limits
-    position: after
-    content:
-      file: cloud-text-match-note.md
   # Remove internal anchor pointing to the omitted self-hosted storage internals section.
   - operation: replace
     target:
