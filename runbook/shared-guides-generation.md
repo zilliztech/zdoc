@@ -339,6 +339,14 @@ expected change, repeat those inputs with `create_draft=true`. Leave
 `accepted_run_id` empty. The pilot prepares the change again before writing.
 Check the resulting Draft against the reviewed change.
 
+For a link to a section on one other shared page, the pilot can limit
+rendering to the requested page and its target. It checks all configured
+manuals at the current, previous next and proposed next revisions. Both
+pages must keep their anchors, the target must be unchanged, and all local
+section links must resolve within the pair. Incomplete evidence or another
+possible dependency requires a full scan. The pilot still verifies the
+published revision before it can propose an edit.
+
 The pilot checks each input history for missing objects. It reuses verified
 ancestry when importing overlapping histories into the scratch repository
 and checks the combined objects again. If a Git command still exceeds the
