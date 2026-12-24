@@ -920,7 +920,7 @@ test('A filtered checkout authenticates the previous snapshot before reusing sha
     dependencies: offlineDeps(),
   }
 
-  // A restricted caller must still get a full, verified rebuild.
+  // Fall back to normal verified generation when lazy fetching is prohibited.
   process.env.GIT_NO_LAZY_FETCH = '1'
   const restricted = await publishPureGitGuides(options)
   assert.equal(restricted.status, 'dry_run', JSON.stringify(restricted.failure))
@@ -945,6 +945,18 @@ test('A filtered checkout authenticates the previous snapshot before reusing sha
   assert.equal(mismatch.sites.en.sharedSkipped, false)
   assert.match(mismatch.sites.en.sharedSkipReason, /activation baseline snapshot mismatch/)
   assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), damaged)
+
+  // Even a byte-identical snapshot must come from the dev baseline's ancestry.
+  const unrelated = git(repo, 'commit-tree', authority.dev_commit + '^{tree}', '-m', 'unrelated history')
+  assert.equal(git(repo, 'rev-parse', unrelated + ':' + snapshot), previous)
+  writeRel(fx.devRoot, manifest, JSON.stringify({ ...authority, dev_commit: unrelated }))
+  const detached = commitAll(fx.devRoot, 'fixture: reference a disconnected snapshot')
+  git(fx.devRoot, 'push', 'replay', 'dev')
+  const disconnected = await publishPureGitGuides({ ...options, expectedDevSha: detached })
+  assert.equal(disconnected.status, 'dry_run', JSON.stringify(disconnected.failure))
+  assert.equal(disconnected.sites.en.sharedSkipped, false)
+  assert.match(disconnected.sites.en.sharedSkipReason, /^baseline-evidence-check-failed:/)
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), detached)
 })
 
 test('[WP4a-1] Single-page EN cloud-docs edit performs incremental compile with zero milvus-docs rebuild, refreshes inventory, and preserves ja-JP checkpoint & sourceChanges', { timeout }, async t => {
