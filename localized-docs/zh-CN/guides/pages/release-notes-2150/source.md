@@ -9,7 +9,15 @@ description: "我们很高兴地宣布，Zilliz Cloud 现已推出在线迁移�
 
 ## Milvus 兼容性\{#milvus-compatibility}
 
-本次发布后创建的所有集群均兼容 **Milvus v2.5.x**。同时，所有 Milvus v2.5.x 相关特性在 Zilliz Cloud 上均已全面可用。
+本次发布兼容 **Milvus v2.5.x**。
+
+- 本次发布后创建的所有 Zilliz Cloud 集群均兼容 **Milvus v2.5.x**。
+
+- 对于本次发布前创建的集群，您可能需要点击下图中黄色方框标记的按钮，以体验 Milvus v2.5.x 的功能和特性。
+
+升级完成后，Milvus v2.5.x 的相关特性即可使用。
+
+![GeJSbANVto14OtxFg6zcPFAYnZz](https://zdoc-images.oss-cn-hangzhou.aliyuncs.com/shared/453ca75a7064dbc10a3d86cdf33a6d24cefa43f0cbf827227d28473af11bb879.png "GeJSbANVto14OtxFg6zcPFAYnZz")
 
 ## 无缝数据迁移，最小化服务中断\{#seamless-data-migration-with-minimal-service-interruption}
 

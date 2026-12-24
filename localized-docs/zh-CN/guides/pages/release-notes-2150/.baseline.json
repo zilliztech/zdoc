@@ -4,38 +4,38 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2150",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2150.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2150.json",
-    "file_sha256": "50b705fb465a0822222b1ac20e63610fc992198067f57ca6d71a85f8e0439eef",
+    "file_sha256": "2299b7c9b2646a951cbdb32fef93c7f99493716d6b90f30266854846d741b866",
     "channels": {
-      "current_sha256": "3470e6646d7180106553875316c439f885eea8113a6775173d84a0e3c0b849f0",
-      "next_sha256": "3470e6646d7180106553875316c439f885eea8113a6775173d84a0e3c0b849f0"
+      "current_sha256": "25d3c5e19c62f29ce260f7d7ce5017fd1944242d4c16d096621df80031e42f6c",
+      "next_sha256": "25d3c5e19c62f29ce260f7d7ce5017fd1944242d4c16d096621df80031e42f6c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1b8755866ad0a98a892e0e57be6770bbe5879a2fa9dcc66c6cae4d2b2b2f08d1",
+    "source_sha256": "93542c2db2910136acb6e0eb69835ccf3e739fa217bd97441ee9c55e31b37db9",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T04:59:56.768Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
       "en_sha256": "5759651b98114f9119369e4fed9030ac31d7d88f9003be6ba27ae2c9cbe6f09d",
-      "zh_sha256": "ffa612fbe6fec797c659353a4b6ac47ebe8a0d7fc45ed1da4d29527bb21b9f7b",
+      "zh_sha256": "02b07578f5d580121395662911d998e4ab834208bad59d3114a11785aad7785a",
       "code_blocks": []
     },
     {
       "anchor": "milvus-compatibility",
-      "en_sha256": "c5c4b53450df80023aecc65379092a4708f603d262b5495824100cd6caf87719",
-      "zh_sha256": "8ff3c85cfeebe29bafcef0a21da77e82f23eb1f29eac3106d4be5d6d32e34bc0",
+      "en_sha256": "265f3aa086987b7bbe644222577a7cd4abadfb42938cb5f60aaadec966face4f",
+      "zh_sha256": "ff09cd1b39564070568eeede8736038bc3ed2bc636b76db2b09098bb06b6d0f3",
       "code_blocks": []
     },
     {
       "anchor": "seamless-data-migration-with-minimal-service-interruption",
-      "en_sha256": "206b79f2d2bc57e581de8948242eccf4005b4c233878f1b1ce92ddd4d2f32d55",
-      "zh_sha256": "c041fd77b7e556d9f59317e2b21a40d3c37b0c9a0f8eb15265fa9ba82636f8e7",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "fe92b0e217cfac9dfd1c776f435c1b2bdd76f008277143700d92154f4e377d56",
       "code_blocks": []
     },
     {
