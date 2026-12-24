@@ -126,6 +126,7 @@ test('every dispatch-pr-validation caller writes a repository-relative plan', ()
   assert.deepEqual(callers.map(entry => entry.file), [
     'cli-upstream-refresh.yml',
     'cloud-sdk-english-curation.yml',
+    'cloud-sdk-translate-overlay.yml',
     'cloud-sdk-upstream-refresh.yml',
     'ga4-404-remediation.yml',
     'product-doc-links-remediation.yml',
