@@ -111,6 +111,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Cross-run translation cache: accepted keys are reused without model
+      # calls, so a rerun after an incomplete (fail-closed) run converges
+      # instead of re-paying for every key. actions/cache saves the file at
+      # job end under this run's unique key; the next run restores the newest
+      # cache via the key prefix.
+      - name: Restore the overlay translation cache
+        uses: actions/cache@v5
+        with:
+          path: tmp/terraform-translate-overlay/translation-cache.json
+          key: terraform-translate-overlay-cache-${{ github.run_id }}
+          restore-keys: terraform-translate-overlay-cache-
+
       # The runner is fail-closed: a non-zero exit (incomplete apply, budget
       # exhaustion, guard failure) fails the run before any delivery happens.
       - name: Run the overlay translation stage
