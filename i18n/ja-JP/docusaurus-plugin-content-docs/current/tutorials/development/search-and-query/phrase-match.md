@@ -50,11 +50,11 @@ import TabItem from '@theme/TabItem';
 
 ## フレーズ一致を有効にする\{#enable-phrase-match}
 
-フレーズ一致は、Zilliz Cloud の文字列データ型である `VARCHAR` フィールド型で動作します。フレーズ一致を有効にするには、[テキスト一致](./text-match) と同様に、コレクションスキーマで `enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。
+フレーズ一致は `VARCHAR` フィールドで動作し、Milvus v3.0.x と互換性のあるクラスターでは `TEXT` フィールドでも動作します。
 
 ### `enable_analyzer` と `enable_match` を設定する\{#set-enableanalyzer-and-enablematch}
 
-特定の `VARCHAR` フィールドでフレーズ一致を有効にするには、フィールドスキーマを定義するときに `enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。この設定により、Zilliz Cloud はテキストをトークン化し、効率的なフレーズ一致に必要な位置情報を持つ転置インデックスを作成します。
+特定の `VARCHAR` または `TEXT` フィールドでフレーズ一致を有効にするには、フィールドスキーマを定義するときに、`enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。この構成により、Zilliz Cloud はテキストをトークン化し、効率的なフレーズ一致に必要な位置情報を含む転置インデックスを作成します。
 
 フレーズ一致を有効にするスキーマ定義の例を次に示します：
 
@@ -1178,7 +1178,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/load" \
 
 ## フレーズ一致を使用する\{#use-phrase-match}
 
-コレクションスキーマで `VARCHAR` フィールドのマッチを有効にしたら、`PHRASE_MATCH` 式を使用してフレーズ一致を実行できます。
+コレクションスキーマで `VARCHAR` または `TEXT` フィールドのマッチを有効にすると、`PHRASE_MATCH` 式を使用してフレーズ一致を実行できます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -1259,7 +1259,7 @@ export filter="PHRASE_MATCH(field_name, phrase, slop)"
 </Tabs>
 
 
-- `field_name`**:** フレーズ一致の対象となる `VARCHAR` フィールドの名前です。
+- `field_name`**:** フレーズ一致を実行する、一致が有効な `VARCHAR` または `TEXT` フィールドの名前です。
 
 - `phrase`**:** 検索する完全なフレーズです。
 

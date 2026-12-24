@@ -1153,7 +1153,7 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 ## ハイブリッド検索を実行する\{#perform-hybrid-search}
 
-### ステップ 1：複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
+### ステップ 1: 複数の AnnSearchRequest インスタンスを作成する\{#step-1-create-multiple-annsearchrequest-instances}
 
 ハイブリッド検索は、`hybrid_search()` 関数内で複数の `AnnSearchRequest` を作成することによって実装されます。各 `AnnSearchRequest` は、特定のベクトルフィールドに対する基本的な ANN 検索リクエストを表します。したがって、ハイブリッド検索を実行する前に、ベクトルフィールドごとに `AnnSearchRequest` を作成する必要があります。
 
@@ -1161,9 +1161,36 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ハイブリッド検索では、各 `AnnSearchRequest` は 1 つのクエリデータのみをサポートします。
+ハイブリッド検索では、各 `AnnSearchRequest` に 1 つ以上のクエリを含めることができます。同じハイブリッド検索内のすべての `AnnSearchRequest` オブジェクトには、同じ数のクエリを含める必要があります。Zilliz Cloud は、リクエスト間で位置に基づいてクエリを対応付け、位置ごとにマージされた結果を個別に返します。クエリの順序は検証されないため、すべてのリクエストで同じ順序でクエリを列挙してください。順序が一致しない場合、異なる論理クエリが対応付けられ、それぞれのマージ結果が混在します。
 
 </Admonition>
+
+次の例では、2 つのクエリをそれぞれ保持する 2 つの `AnnSearchRequest` オブジェクトを作成します：
+
+```python
+from pymilvus import AnnSearchRequest
+
+query_dense_vectors = [generate_dense_vector(768), generate_dense_vector(768)]
+query_texts = ["noise-cancelling over-ear headphones", "portable bluetooth speaker"]
+
+# text semantic search (dense): two queries in one request
+search_param_1 = {
+    "data": query_dense_vectors,
+    "anns_field": "text_dense",
+    "param": {"nprobe": 10},
+    "limit": 2
+}
+request_1 = AnnSearchRequest(**search_param_1)
+
+# full-text search (sparse): also two queries, matching the first request
+search_param_2 = {
+    "data": query_texts,
+    "anns_field": "text_sparse",
+    "param": {},
+    "limit": 2
+}
+request_2 = AnnSearchRequest(**search_param_2)
+```
 
 さまざまな検索ベクトルフィールドの機能を示すため、サンプルクエリを使用して 3 つの `AnnSearchRequest` 検索リクエストを作成します。このプロセスでは、あらかじめ計算された密ベクトルも使用します。検索リクエストは、次のベクトルフィールドを対象とします：
 
@@ -1429,7 +1456,7 @@ EOF
 
 パラメーター `limit` が 2 に設定されているため、各 `AnnSearchRequest` は 2 つの検索結果を返します。この例では 3 つの `AnnSearchRequest` インスタンスが作成され、合計 6 つの検索結果になります。
 
-### ステップ 2：リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
+### ステップ 2: リランキング戦略を構成する\{#step-2-configure-a-reranking-strategy}
 
 ANN 検索結果のセットをマージしてリランクするには、適切なリランキング戦略を選択することが不可欠です。Zilliz Cloud は、いくつかの種類のリランキング戦略を提供しています。これらのリランキングメカニズムの詳細については、[Weighted Ranker](./reranking-weighted-reranker) または [RRF Ranker](./reranking-rrf) を参照してください。
 
@@ -1549,7 +1576,7 @@ EOF
 </Tabs>
 
 
-### ステップ 3：ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
+### ステップ 3: ハイブリッド検索を実行する\{#step-3-perform-a-hybrid-search}
 
 ハイブリッド検索を開始する前に、コレクションがロードされていることを確認してください。コレクション内のベクトルフィールドにインデックスがない場合、またはメモリにロードされていない場合、ハイブリッド検索メソッドの実行時にエラーが発生します。
 

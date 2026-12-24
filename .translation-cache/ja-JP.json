@@ -811,14 +811,14 @@
       "translatedAt": "2026-12-21T10:37:28.056Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/hybrid-search.md": {
-      "sourceHash": "4f065a6ceac44bb1b822efa9c981c269d3c76884e4acc985c975bdb4b6bff356",
+      "sourceHash": "abaf70d013d65bc0a5c8e656c36f964efb9015bc5bd230585642f1bfd8f23743",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/hybrid-search.md",
-      "translatedAt": "2026-12-07T15:45:40.321Z"
+      "translatedAt": "2026-12-24T05:51:38.305Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/phrase-match.md": {
-      "sourceHash": "cd8648393c4a618cd70b1b535d1db0920f5b35bc258f4e74a7ddbeeef59913e0",
+      "sourceHash": "c57eaf2585717bdaaf3aafa14da52cb498e2274e1d8d0a144eb01cb9a87d5656",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/phrase-match.md",
-      "translatedAt": "2026-12-07T15:45:40.321Z"
+      "translatedAt": "2026-12-24T05:51:38.305Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/primary-key-search.md": {
       "sourceHash": "d82f6b072f2300d2b3d136054727d8256bd3ccebc63e70ca35d33f827adf0fac",
@@ -2396,14 +2396,14 @@
       "translatedAt": "2026-12-21T11:27:45.691Z"
     },
     "content/en/guides/tutorials/development/search-and-query/hybrid-search.md": {
-      "sourceHash": "ea65063449fd6808ad39e7806d6757eb85628b882b29aeb2b6e63ea0c8a5dd26",
+      "sourceHash": "de130cb8f3588dfc3013f6461cdb2770908869fdd77586252a8442c252a77b9a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/hybrid-search.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-24T05:51:38.305Z"
     },
     "content/en/guides/tutorials/development/search-and-query/phrase-match.md": {
-      "sourceHash": "317969495784e687f6302f7125a779fa478cd4c1830e25b1f769087a52bf967b",
+      "sourceHash": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/phrase-match.md",
-      "translatedAt": "2026-12-07T16:45:06.698Z"
+      "translatedAt": "2026-12-24T05:51:38.305Z"
     },
     "content/en/guides/tutorials/development/search-and-query/primary-key-search.md": {
       "sourceHash": "d4fb6888252353c63c7fda02732dcd79c83565e71d289fb43ea8786dccd4999b",

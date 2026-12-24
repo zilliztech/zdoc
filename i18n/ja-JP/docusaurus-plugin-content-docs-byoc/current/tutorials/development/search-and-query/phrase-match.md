@@ -50,11 +50,11 @@ import TabItem from '@theme/TabItem';
 
 ## フレーズマッチを有効にする\{#enable-phrase-match}
 
-フレーズマッチは、Zilliz Cloud の文字列データ型である `VARCHAR` フィールド型で動作します。フレーズマッチングを有効にするには、[テキストマッチ](./text-match) と同様に、`enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定してコレクションスキーマを構成します。
+フレーズマッチは `VARCHAR` フィールドで機能し、Milvus v3.0.x と互換性のあるクラスターでは `TEXT` フィールドでも機能します。
 
 ### `enable_analyzer` と `enable_match` を設定する\{#set-enableanalyzer-and-enablematch}
 
-特定の `VARCHAR` フィールドでフレーズマッチを有効にするには、フィールドスキーマを定義するときに `enable_analyzer` と `enable_match` の両方のパラメーターを `True` に設定します。この設定は、Zilliz Cloud にテキストをトークン化させ、効率的なフレーズマッチに必要な位置情報を含む転置インデックスを作成するよう指示します。
+特定の `VARCHAR` または `TEXT` フィールドでフレーズマッチを有効にするには、フィールドスキーマを定義するときに、`enable_analyzer` と `enable_match` パラメーターの両方を `True` に設定します。この構成は、Zilliz Cloud に対して、テキストをトークン化し、効率的なフレーズマッチに必要な位置情報を含む転置インデックスを作成するよう指示します。
 
 フレーズマッチを有効にするスキーマ定義の例を次に示します:
 
@@ -1178,7 +1178,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/load" \
 
 ## フレーズマッチを使用する\{#use-phrase-match}
 
-コレクションスキーマで `VARCHAR` フィールドのマッチを有効にすると、`PHRASE_MATCH` 式を使用してフレーズマッチを実行できます。
+コレクションスキーマで `VARCHAR` または `TEXT` フィールドのマッチを有効にしたら、`PHRASE_MATCH` 式を使用してフレーズマッチを実行できます。
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -1259,7 +1259,7 @@ export filter="PHRASE_MATCH(field_name, phrase, slop)"
 </Tabs>
 
 
-- `field_name`**:** フレーズマッチを実行する `VARCHAR` フィールドの名前。
+- `field_name`**:** フレーズマッチを実行する、マッチが有効になっている `VARCHAR` または `TEXT` フィールドの名前。
 
 - `phrase`**:** 検索する正確なフレーズ。
 
