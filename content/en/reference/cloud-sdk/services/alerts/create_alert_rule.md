@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Alert Rule (POST /v2/alertRules). | Cloud"
+description: "Creates an alert rule through a `POST` request to `/v2/alertRules`. | Cloud"
 sidebar_position: 40
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_alert_rule()
 
-Create Alert Rule (POST /v2/alertRules).
+Creates an alert rule through a `POST` request to `/v2/alertRules`.
 
 ## Request syntax\{#request-syntax}
 

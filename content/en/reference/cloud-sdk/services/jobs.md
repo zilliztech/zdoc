@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for jobs. | Cloud"
+description: "Operations for jobs on the global control plane. | Cloud"
 sidebar_position: 121
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # jobs
 
-Generated global control-plane operations for jobs.
+Operations for jobs on the global control plane.
+
+The `jobs` service groups client operations for jobs on the global control plane. Its client class is `GeneratedJobsClient`.
 
 ## Client\{#client}
 

@@ -41,13 +41,13 @@ get_notebook_dependencies(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    The identifier of the Notebook whose dependencies are read.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The identifier of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

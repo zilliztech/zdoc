@@ -44,19 +44,19 @@ update_notebook_variable(
 
     **[REQUIRED]**
 
-    Notebook variable ID.
+    Identifier of the notebook variable to update.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **value** (*str | None*) -
 
-    Secret or variable value.
+    Value of the secret or variable.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional descriptive text for the variable.
 
 **TRANSPORT PARAMETERS:**
 

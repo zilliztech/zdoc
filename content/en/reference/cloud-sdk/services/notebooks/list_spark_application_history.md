@@ -47,33 +47,33 @@ list_spark_application_history(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application whose history is queried.
 - **kind** (*str*) -
 
     **[REQUIRED]**
 
-    History record kind to read (for example, `JOB`, `STAGE`, or `TASK`).
+    Kind of history record to retrieve, such as `JOB`, `STAGE`, or `TASK`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **job_id** (*int | None*) -
 
-    Identifier of the job.
+    Identifier for the Spark job.
 - **stage_id** (*int | None*) -
 
-    Spark stage ID.
+    Identifier of the Spark stage.
 - **stage_attempt** (*int | None*) -
 
-    Spark stage attempt number.
+    Attempt number for the Spark stage.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor returned as `nextAfterId` by the previous page; it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items to return per page.
 
 **TRANSPORT PARAMETERS:**
 

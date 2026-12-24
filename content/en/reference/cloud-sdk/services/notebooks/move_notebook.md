@@ -43,16 +43,16 @@ move_notebook(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    ID of the Notebook to move.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for this request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, for example `aws-us-west-2`.
 - **folder_id** (*str | None*) -
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    Notebook folder identifier; pass an empty string to select the project root where supported.
 
 **TRANSPORT PARAMETERS:**
 

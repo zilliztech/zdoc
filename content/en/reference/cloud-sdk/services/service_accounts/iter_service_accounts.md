@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from service_account_list across pages. | Cloud"
+description: "Yield each item from `service_account_list` by paging through the results. | Cloud"
 sidebar_position: 147
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_service_accounts()
 
-Iterate all items from service_account_list across pages.
+Yield each item from `service_account_list` by paging through the results.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,22 +40,22 @@ iter_service_accounts(
 
 - **service_account_id** (*str | None*) -
 
-    Identifier of the service account.
+    Service account identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **status** (*str | None*) -
 
-    Service account or API key status filter.
+    Filters service accounts or API keys by status.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items included in each page of results.
 - **name** (*str | None*) -
 
-    Service account name or API key name.
+    Name of either the service account or its API key.
 
 **TRANSPORT PARAMETERS:**
 

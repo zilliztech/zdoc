@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read lightweight live Spark progress and cluster prepare phase for one Notebook cell execution (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellExecutionId\\}/spark-progress). | Cloud"
+description: "Fetch lightweight live Spark progress and the cluster prepare phase for a single Notebook cell execution through `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress`. | Cloud"
 sidebar_position: 191
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_spark_progress()
 
-Read lightweight live Spark progress and cluster prepare phase for one Notebook cell execution (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellExecutionId\}/spark-progress).
+Fetch lightweight live Spark progress and the cluster prepare phase for a single Notebook cell execution through `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress`.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_cell_spark_progress(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook that contains the target cell execution.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution.
 - **cell_execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell execution ID.
+    Identifier of the cell execution whose progress is queried.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier associated with the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the request, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -37,7 +37,7 @@ list(
 
 - **cloud_id** (*str | None*) -
 
-    Cloud provider ID.
+    Optional cloud provider identifier.
 
 **TRANSPORT PARAMETERS:**
 

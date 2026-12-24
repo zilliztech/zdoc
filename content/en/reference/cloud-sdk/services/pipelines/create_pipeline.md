@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Publish an offline Pipeline from a saved HISTORY Notebook version (POST /v2/pipelines). | Cloud"
+description: "Publish an offline Pipeline from a Notebook HISTORY version that has been saved (POST /v2/pipelines). | Cloud"
 sidebar_position: 273
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_pipeline()
 
-Publish an offline Pipeline from a saved HISTORY Notebook version (POST /v2/pipelines).
+Publish an offline Pipeline from a Notebook HISTORY version that has been saved (POST /v2/pipelines).
 
 ## Request syntax\{#request-syntax}
 
@@ -50,40 +50,40 @@ create_pipeline(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project where the Pipeline is created.
 - **region_id** (*str | None*) -
 
     Identifier of the cloud region (for example, `aws-us-west-2`).
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    Identifier of the Notebook associated with the Pipeline.
 - **notebook_version_id** (*str | None*) -
 
-    Immutable HISTORY Notebook version ID.
+    Identifier of the immutable HISTORY Notebook version used for the Pipeline.
 - **name** (*str | None*) -
 
-    Name of the Pipeline.
+    Name to assign to the new Pipeline.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description to attach to the Pipeline.
 - **run_as_principal_id** (*str | None*) -
 
     Principal ID that Pipeline runs execute as.
 - **general_spec_id** (*str | None*) -
 
-    General compute spec ID for the Pipeline.
+    Identifier of the general compute spec used by the Pipeline.
 - **default_params** (*Mapping[str, Any] | None*) -
 
-    Default runtime parameters for Pipeline runs.
+    Runtime parameter values applied by default to Pipeline runs.
 - **max_concurrent_runs** (*int | None*) -
 
-    Maximum number of concurrent Pipeline runs.
+    Maximum number of Pipeline runs that can execute concurrently.
 - **queue_enabled** (*bool | None*) -
 
     Whether Pipeline runs queue when the concurrency limit is reached.
 - **max_queue_size** (*int | None*) -
 
-    Maximum number of queued Pipeline runs.
+    Maximum number of Pipeline runs that can wait in the queue.
 - **run_timeout_minutes** (*int | None*) -
 
     Execution time limit in minutes for Pipeline runs (1 to 1440).

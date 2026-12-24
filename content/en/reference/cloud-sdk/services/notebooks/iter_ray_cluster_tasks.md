@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_ray_cluster_tasks across pages. | Cloud"
+description: "Page through every item returned by list_ray_cluster_tasks. | Cloud"
 sidebar_position: 224
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_ray_cluster_tasks()
 
-Iterate all items from list_ray_cluster_tasks across pages.
+Page through every item returned by list_ray_cluster_tasks.
 
 ## Request syntax\{#request-syntax}
 
@@ -49,43 +49,43 @@ iter_ray_cluster_tasks(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Identifier of the Ray job whose tasks are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to query.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example, `aws-us-west-2`.
 - **job_id** (*str | None*) -
 
-    Identifier of the job.
+    Job identifier.
 - **func_name** (*str | None*) -
 
-    Filter Ray tasks by function name.
+    Restrict results to Ray tasks whose function name matches this value.
 - **state** (*str | None*) -
 
-    Filter Ray history records by lifecycle state.
+    Lifecycle state used to filter Ray history records.
 - **parent_task_id** (*str | None*) -
 
-    Filter Ray tasks by parent task ID.
+    Restrict results to Ray tasks with this parent task ID.
 - **actor_id** (*str | None*) -
 
-    Filter Ray logs by actor ID.
+    Actor ID used to filter Ray logs.
 - **node_id** (*str | None*) -
 
-    Ray node ID filter.
+    Filter for a specific Ray node ID.
 - **worker_id** (*str | None*) -
 
-    Ray worker ID filter.
+    Ray worker ID used as a filter.
 - **cell_execution_id** (*str | None*) -
 
-    Cell execution ID.
+    Identifier of the cell execution.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor returned as `nextAfterId` by the previous page; cannot be used together with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

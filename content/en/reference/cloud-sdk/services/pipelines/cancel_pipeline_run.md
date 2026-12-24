@@ -43,18 +43,18 @@ cancel_pipeline_run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier for the Pipeline whose run is being canceled.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run to cancel.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier for the cloud region, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

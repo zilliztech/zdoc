@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Modify Cluster Properties (POST /v2/clusters/\\{CLUSTER_ID\\}/modifyProperties). | Cloud"
+description: "Modify a cluster's properties via `POST /v2/clusters/{CLUSTER_ID}/modifyProperties`. | Cloud"
 sidebar_position: 83
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_cluster_properties()
 
-Modify Cluster Properties (POST /v2/clusters/\{CLUSTER_ID\}/modifyProperties).
+Modify a cluster's properties via `POST /v2/clusters/{CLUSTER_ID}/modifyProperties`.
 
 ## Request syntax\{#request-syntax}
 

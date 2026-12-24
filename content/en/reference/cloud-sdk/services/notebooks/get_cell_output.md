@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read the full structured output manifest of one cell execution. | Cloud"
+description: "Retrieve the complete structured output manifest for a single cell execution. | Cloud"
 sidebar_position: 189
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_output()
 
-Read the full structured output manifest of one cell execution.
+Retrieve the complete structured output manifest for a single cell execution.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_cell_output(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    Notebook cell identifier, provided as a UUID string.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

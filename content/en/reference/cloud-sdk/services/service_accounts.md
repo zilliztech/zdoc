@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for service_accounts. | Cloud"
+description: "Service account operations on the global control plane. | Cloud"
 sidebar_position: 145
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_accounts
 
-Generated global control-plane operations for service_accounts.
+Service account operations on the global control plane.
+
+`GeneratedServiceAccountsClient`, defined in `zilliz_sdk.control._generated.global_plane.service_accounts`, exposes global control-plane operations for service accounts.
 
 ## Client\{#client}
 

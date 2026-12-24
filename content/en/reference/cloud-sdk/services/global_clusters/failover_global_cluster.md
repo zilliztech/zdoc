@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Failover Global Cluster (POST /v2/globalClusters/\\{globalClusterId\\}/failover). | Cloud"
+description: "Fails over a Global Cluster by sending a `POST` request to `/v2/globalClusters/{globalClusterId}/failover`. | Cloud"
 sidebar_position: 108
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # failover_global_cluster()
 
-Failover Global Cluster (POST /v2/globalClusters/\{globalClusterId\}/failover).
+Fails over a Global Cluster by sending a `POST` request to `/v2/globalClusters/{globalClusterId}/failover`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download a binary output artifact (such as a rendered PNG plot) for a cell execution. | Cloud"
+description: "Retrieve a binary output artifact, such as a rendered PNG plot, produced by a cell execution. | Cloud"
 sidebar_position: 188
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_artifact()
 
-Download a binary output artifact (such as a rendered PNG plot) for a cell execution.
+Retrieve a binary output artifact, such as a rendered PNG plot, produced by a cell execution.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,28 +43,28 @@ get_cell_artifact(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the target Notebook.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    ID of the Notebook or Pipeline execution.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell.
 - **artifact_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell artifact ID.
+    Identifier of the cell artifact to download.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

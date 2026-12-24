@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Invoice (GET /v2/invoices/\\{INVOICE_ID\\}). | Cloud"
+description: "Retrieve the details of an invoice via `GET /v2/invoices/{INVOICE_ID}`. | Cloud"
 sidebar_position: 61
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_invoices()
 
-Describe Invoice (GET /v2/invoices/\{INVOICE_ID\}).
+Retrieve the details of an invoice via `GET /v2/invoices/{INVOICE_ID}`.
 
 ## Request syntax\{#request-syntax}
 

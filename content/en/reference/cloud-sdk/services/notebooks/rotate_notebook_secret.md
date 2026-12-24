@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Rotate an encrypted Secret value or update its description (PUT /v2/notebooks/secrets/\\{secretId\\}). | Cloud"
+description: "Rotate an encrypted Notebook Secret value or update its description with `PUT /v2/notebooks/secrets/{secretId}`. | Cloud"
 sidebar_position: 256
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rotate_notebook_secret()
 
-Rotate an encrypted Secret value or update its description (PUT /v2/notebooks/secrets/\{secretId\}).
+Rotate an encrypted Notebook Secret value or update its description with `PUT /v2/notebooks/secrets/{secretId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,19 +44,19 @@ rotate_notebook_secret(
 
     **[REQUIRED]**
 
-    Notebook secret ID.
+    Identifier of the Notebook secret to rotate or update.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **value** (*str | None*) -
 
-    Secret or variable value.
+    Value of the Secret or variable involved in the rotation.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description to set for the resource.
 
 **TRANSPORT PARAMETERS:**
 

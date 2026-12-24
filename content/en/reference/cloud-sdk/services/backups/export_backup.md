@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Export Backup Files (POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/export). | Cloud"
+description: "Exports backup files through a `POST` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export`. | Cloud"
 sidebar_position: 50
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # export_backup()
 
-Export Backup Files (POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/export).
+Exports backup files through a `POST` request to `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export`.
 
 ## Request syntax\{#request-syntax}
 

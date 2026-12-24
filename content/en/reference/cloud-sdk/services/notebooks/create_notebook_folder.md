@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a shared Notebook folder in a project and region (POST /v2/notebooks/folders). | Cloud"
+description: "Create a shared Notebook folder for a project and region by sending a `POST` request to `/v2/notebooks/folders`. | Cloud"
 sidebar_position: 180
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook_folder()
 
-Create a shared Notebook folder in a project and region (POST /v2/notebooks/folders).
+Create a shared Notebook folder for a project and region by sending a `POST` request to `/v2/notebooks/folders`.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,16 +41,16 @@ create_notebook_folder(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    Name of the folder.
+    The name to assign to the Notebook folder.
 - **parent_folder_id** (*str | None*) -
 
-    Parent Notebook folder ID.
+    Identifier of the parent Notebook folder.
 
 **TRANSPORT PARAMETERS:**
 

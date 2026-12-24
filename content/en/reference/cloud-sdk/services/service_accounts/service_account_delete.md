@@ -39,7 +39,7 @@ service_account_delete(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account to delete.
 
 **TRANSPORT PARAMETERS:**
 

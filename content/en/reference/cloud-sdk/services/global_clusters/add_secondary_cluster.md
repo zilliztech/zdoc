@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Add Secondary Clusters (POST /v2/globalClusters/\\{globalClusterId\\}/secondaryClusters). | Cloud"
+description: "Adds secondary clusters to a Global Cluster by sending a `POST` request to `/v2/globalClusters/{globalClusterId}/secondaryClusters`. | Cloud"
 sidebar_position: 103
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_secondary_cluster()
 
-Add Secondary Clusters (POST /v2/globalClusters/\{globalClusterId\}/secondaryClusters).
+Adds secondary clusters to a Global Cluster by sending a `POST` request to `/v2/globalClusters/{globalClusterId}/secondaryClusters`.
 
 ## Request syntax\{#request-syntax}
 

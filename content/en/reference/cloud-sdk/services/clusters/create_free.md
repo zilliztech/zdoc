@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Free Cluster (POST /v2/clusters/createFree). | Cloud"
+description: "Create a free cluster via `POST /v2/clusters/createFree`. | Cloud"
 sidebar_position: 70
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_free()
 
-Create Free Cluster (POST /v2/clusters/createFree).
+Create a free cluster via `POST /v2/clusters/createFree`.
 
 ## Request syntax\{#request-syntax}
 

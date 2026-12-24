@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Alert Rule (PUT /v2/alertRules/\\{ALERT_RULE_ID\\}). | Cloud"
+description: "Updates an alert rule by sending a `PUT` request to `/v2/alertRules/{ALERT_RULE_ID}`. | Cloud"
 sidebar_position: 45
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_alert_rule()
 
-Update Alert Rule (PUT /v2/alertRules/\{ALERT_RULE_ID\}).
+Updates an alert rule by sending a `PUT` request to `/v2/alertRules/{ALERT_RULE_ID}`.
 
 ## Request syntax\{#request-syntax}
 

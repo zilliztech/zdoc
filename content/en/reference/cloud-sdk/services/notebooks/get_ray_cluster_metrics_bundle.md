@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read multiple per-pod Ray cluster telemetry series in one request (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics/bundle). | Cloud"
+description: "Retrieve several per-pod telemetry series for a Ray cluster in a single request (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics/bundle). | Cloud"
 sidebar_position: 205
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_metrics_bundle()
 
-Read multiple per-pod Ray cluster telemetry series in one request (GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics/bundle).
+Retrieve several per-pod telemetry series for a Ray cluster in a single request (GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics/bundle).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,25 +45,25 @@ get_ray_cluster_metrics_bundle(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier for the cluster whose telemetry metrics bundle is requested.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`, supplied with the request.
 - **start** (*int | None*) -
 
-    Start timestamp in UTC epoch milliseconds.
+    Starting timestamp, in UTC epoch milliseconds, for the returned metrics.
 - **end** (*int | None*) -
 
-    End timestamp in UTC epoch milliseconds.
+    Timestamp that marks the end, in UTC epoch milliseconds.
 - **metrics** (*list[str] | None*) -
 
-    Metric names to return.
+    Names of the metrics to include in the result.
 - **step_seconds** (*int | None*) -
 
-    Metrics step interval in seconds.
+    Interval between metric points, in seconds, for the returned series.
 
 **TRANSPORT PARAMETERS:**
 

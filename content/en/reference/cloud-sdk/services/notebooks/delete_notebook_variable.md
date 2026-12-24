@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a project-scoped plaintext Variable (DELETE /v2/notebooks/variables/\\{variableId\\}). | Cloud"
+description: "Delete a plaintext Variable scoped to a project using `DELETE /v2/notebooks/variables/{variableId}`. | Cloud"
 sidebar_position: 187
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook_variable()
 
-Delete a project-scoped plaintext Variable (DELETE /v2/notebooks/variables/\{variableId\}).
+Delete a plaintext Variable scoped to a project using `DELETE /v2/notebooks/variables/{variableId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ delete_notebook_variable(
 
     **[REQUIRED]**
 
-    Notebook variable ID.
+    ID of the Notebook variable to delete.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

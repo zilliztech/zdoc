@@ -42,13 +42,13 @@ service_account_replace_access(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account whose access is being replaced.
 - **org_role_id** (*str | None*) -
 
-    Predefined organization role ID.
+    Identifier of a predefined organization role.
 - **project_assignments** (*list[Mapping[str, Any]] | None*) -
 
-    Project assignments and roles for the service account.
+    List of project assignments and associated roles for the service account.
 
 **TRANSPORT PARAMETERS:**
 

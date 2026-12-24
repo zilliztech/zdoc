@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a Notebook (POST /v2/notebooks). | Cloud"
+description: "Create a new Notebook, optionally supplying its name, cells, folder, and compute spec (POST /v2/notebooks). | Cloud"
 sidebar_position: 179
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook()
 
-Create a Notebook (POST /v2/notebooks).
+Create a new Notebook, optionally supplying its name, cells, folder, and compute spec (POST /v2/notebooks).
 
 ## Request syntax\{#request-syntax}
 
@@ -44,25 +44,25 @@ create_notebook(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project in which the Notebook is created.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request identifier that makes this Notebook creation operation idempotent.
 - **name** (*str | None*) -
 
-    Name of the Notebook.
+    Name to assign to the new Notebook.
 - **cells** (*list[Mapping[str, Any]] | None*) -
 
-    Initial Notebook cells.
+    Optional collection of cells used to initialize the Notebook.
 - **folder_id** (*str | None*) -
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    ID of the Notebook folder; where supported, an empty string selects the project root.
 - **compute_spec_id** (*str | None*) -
 
-    Compute spec ID; `None` resets to the free default tier.
+    Identifier of the compute spec to use; passing `None` resets to the free default tier.
 
 **TRANSPORT PARAMETERS:**
 

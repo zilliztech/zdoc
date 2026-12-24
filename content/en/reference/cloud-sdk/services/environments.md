@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Regional metadata client for compute specs and Ray runtime info. | Cloud"
+description: "Exposes regional metadata for compute specs and Ray runtime information. | Cloud"
 sidebar_position: 171
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # environments
 
-Regional metadata client for compute specs and Ray runtime info.
+Exposes regional metadata for compute specs and Ray runtime information.
+
+The `EnvironmentsClient` class provides regional metadata, including compute specifications and Ray runtime information. It is defined in the `zilliz_sdk.control.environments` module.
 
 ## Client\{#client}
 

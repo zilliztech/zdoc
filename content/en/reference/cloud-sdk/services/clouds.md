@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Generated operations for clouds on the global control plane.
 
+Use `GeneratedCloudsClient` to access global control-plane operations for clouds. The client is defined in `zilliz_sdk.control._generated.global_plane.clouds`.
+
 ## Client\{#client}
 
 ```python

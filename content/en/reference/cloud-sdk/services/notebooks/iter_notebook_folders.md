@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_notebook_folders across pages. | Cloud"
+description: "Iterate over the full set of items returned by list_notebook_folders, spanning multiple pages. | Cloud"
 sidebar_position: 218
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebook_folders()
 
-Iterate all items from list_notebook_folders across pages.
+Iterate over the full set of items returned by list_notebook_folders, spanning multiple pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,19 +39,19 @@ iter_notebook_folders(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the notebook folder iteration.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **parent_folder_id** (*str | None*) -
 
-    Parent Notebook folder ID.
+    Identifier of the parent Notebook folder.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor token from a previous page (`nextAfterId`); it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Cap on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

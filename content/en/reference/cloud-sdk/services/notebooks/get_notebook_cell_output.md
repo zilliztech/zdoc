@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read the full structured output manifest for a Notebook execution cell (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellId\\}/output). | Cloud"
+description: "Fetch the complete structured output manifest for a Notebook execution cell (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellId\\}/output). | Cloud"
 sidebar_position: 195
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_cell_output()
 
-Read the full structured output manifest for a Notebook execution cell (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellId\}/output).
+Fetch the complete structured output manifest for a Notebook execution cell (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellId\}/output).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_notebook_cell_output(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook associated with the execution cell.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Execution ID for the Notebook or Pipeline run.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell whose output is read.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier associated with the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

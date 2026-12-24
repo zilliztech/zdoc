@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Bind or switch a Notebook's compute spec (pass ``None`` to reset to the free default tier). | Cloud"
+description: "Attach or change a Notebook's compute spec; pass ``None`` to restore the free default tier. | Cloud"
 sidebar_position: 260
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # set_spec()
 
-Bind or switch a Notebook's compute spec (pass ``None`` to reset to the free default tier).
+Attach or change a Notebook's compute spec; pass ``None`` to restore the free default tier.
 
 ## Request syntax\{#request-syntax}
 
@@ -40,16 +40,16 @@ set_spec(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose compute spec is being set.
 - **compute_spec_id** (*str | None*) -
 
-    Compute spec ID; `None` resets to the free default tier.
+    Compute spec identifier; `None` resets to the free default tier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

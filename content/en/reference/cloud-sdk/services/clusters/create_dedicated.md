@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Dedicated Cluster (POST /v2/clusters/createDedicated). | Cloud"
+description: "Create a dedicated cluster via `POST /v2/clusters/createDedicated`. | Cloud"
 sidebar_position: 69
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_dedicated()
 
-Create Dedicated Cluster (POST /v2/clusters/createDedicated).
+Create a dedicated cluster via `POST /v2/clusters/createDedicated`.
 
 ## Request syntax\{#request-syntax}
 

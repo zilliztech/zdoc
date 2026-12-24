@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read per-pod Spark CPU cores or working-set memory bytes for a Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history/metrics). | Cloud"
+description: "Retrieve per-pod Spark CPU cores or working-set memory bytes for a Spark application via `GET /v2/spark/applications/{applicationId}/spark-history/metrics`. | Cloud"
 sidebar_position: 210
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_metrics()
 
-Read per-pod Spark CPU cores or working-set memory bytes for a Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history/metrics).
+Retrieve per-pod Spark CPU cores or working-set memory bytes for a Spark application via `GET /v2/spark/applications/{applicationId}/spark-history/metrics`.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,31 +45,31 @@ get_spark_application_metrics(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application whose metrics are requested.
 - **start** (*int*) -
 
     **[REQUIRED]**
 
-    Start timestamp in UTC epoch milliseconds.
+    Start of the queried time range, expressed as a UTC epoch timestamp in milliseconds.
 - **end** (*int*) -
 
     **[REQUIRED]**
 
-    End timestamp in UTC epoch milliseconds.
+    End of the queried time range, expressed as a UTC epoch timestamp in milliseconds.
 - **metric** (*str*) -
 
     **[REQUIRED]**
 
-    Metric name to query (for example, `CPU_CORES` or `MEMORY_BYTES`).
+    Name of the metric to query, for example `CPU_CORES` or `MEMORY_BYTES`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **step_seconds** (*int | None*) -
 
-    Metrics step interval in seconds.
+    Step interval for the metrics, in seconds.
 
 **TRANSPORT PARAMETERS:**
 

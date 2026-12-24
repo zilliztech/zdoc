@@ -39,7 +39,7 @@ service_account_get(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    The identifier of the service account to retrieve.
 
 **TRANSPORT PARAMETERS:**
 

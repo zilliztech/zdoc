@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update an existing cell's source (and optionally cellType or name) via PATCH. | Cloud"
+description: "Modify an existing Notebook cell's source and, optionally, its type or name with a PATCH request. | Cloud"
 sidebar_position: 264
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_cell()
 
-Update an existing cell's source (and optionally cellType or name) via PATCH.
+Modify an existing Notebook cell's source and, optionally, its type or name with a PATCH request.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,41 +45,41 @@ update_cell(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    ID of the Notebook whose cell is being updated.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string that identifies the Notebook cell.
 - **code** (*str*) -
 
     **[REQUIRED]**
 
-    Cell source code.
+    Source code for the cell.
 - **cell_type** (*str | int | None*) -
 
-    Cell type: `code`/`1` for code or `markdown`/`2` for Markdown.
+    Type of the cell: `code` or `1` for code cells, and `markdown` or `2` for Markdown cells.
 - **name** (*str | None*) -
 
-    Optional cell name.
+    Name to assign to the cell, if provided.
 - **expected_content_version** (*int | None*) -
 
-    Expected cell content version for optimistic concurrency.
+    Cell content version the caller expects, used for optimistic concurrency.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Notebook edit sequence the caller expects, used for optimistic concurrency.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Idempotency key that identifies this Notebook mutation request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the operation.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

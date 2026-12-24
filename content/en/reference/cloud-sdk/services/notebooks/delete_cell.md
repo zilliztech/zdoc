@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a single cell from a Notebook via PATCH. | Cloud"
+description: "Remove one cell from a Notebook with a PATCH request. | Cloud"
 sidebar_position: 183
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_cell()
 
-Delete a single cell from a Notebook via PATCH.
+Remove one cell from a Notebook with a PATCH request.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,30 +42,30 @@ delete_cell(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the target Notebook.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell to delete.
 - **expected_content_version** (*int | None*) -
 
-    Expected cell content version for optimistic concurrency.
+    Cell content version expected by the caller, used for optimistic concurrency.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Edit sequence expected for the Notebook, used check optimistic concurrency.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Idempotency key (request ID) for this Notebook mutation.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier for the cloud region (for example, `aws-us-west-2`).
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

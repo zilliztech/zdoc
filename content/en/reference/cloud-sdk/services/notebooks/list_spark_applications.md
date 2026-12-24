@@ -47,37 +47,37 @@ list_spark_applications(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier, such as `aws-us-west-2`.
 - **states** (*str | None*) -
 
-    Comma-separated lifecycle states (for example, `RUNNING,SUCCEEDED`).
+    Lifecycle states to include, supplied as a comma-separated list (for example, `RUNNING,SUCCEEDED`).
 - **owner_type** (*str | None*) -
 
-    Filter by owner type (`NOTEBOOK` or `PRINCIPAL`).
+    Restricts results to a specific owner type: `NOTEBOOK` or `PRINCIPAL`.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    The identifier assigned to the Notebook.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Filters results by a case-insensitive keyword match.
 - **submitted_by_me** (*bool | None*) -
 
-    Only return resources submitted by the current user.
+    When set, restricts results to resources submitted by the current user.
 - **requested_after** (*str | None*) -
 
-    ISO 8601 UTC lower bound on request timestamp.
+    Lower bound for the request timestamp, expressed in ISO 8601 UTC.
 - **requested_before** (*str | None*) -
 
-    ISO 8601 UTC upper bound on request timestamp.
+    Upper bound for the request timestamp, expressed in ISO 8601 UTC.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor value taken from `nextAfterId` on the preceding page; do not combine it with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps how many items are returned in a single response.
 
 **TRANSPORT PARAMETERS:**
 

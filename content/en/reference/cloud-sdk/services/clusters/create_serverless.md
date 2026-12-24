@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Serverless Cluster (POST /v2/clusters/createServerless). | Cloud"
+description: "Create a serverless cluster via `POST /v2/clusters/createServerless`. | Cloud"
 sidebar_position: 72
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_serverless()
 
-Create Serverless Cluster (POST /v2/clusters/createServerless).
+Create a serverless cluster via `POST /v2/clusters/createServerless`.
 
 ## Request syntax\{#request-syntax}
 

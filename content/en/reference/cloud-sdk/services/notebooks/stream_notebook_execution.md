@@ -44,24 +44,24 @@ stream_notebook_execution(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook for the execution stream.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution being streamed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for the stream request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region (for example, `aws-us-west-2`) for the stream request.
 - **after_seq** (*int | None*) -
 
-    Resume an SSE stream after this sequence number.
+    Sequence number from which the SSE stream resumes.
 - **last_event_id** (*str | None*) -
 
-    Resume an SSE stream after this event ID.
+    Event ID after which to resume the SSE stream.
 
 **TRANSPORT PARAMETERS:**
 

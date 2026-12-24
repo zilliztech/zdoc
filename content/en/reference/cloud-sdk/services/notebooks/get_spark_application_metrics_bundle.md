@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read multiple per-pod Spark resource metrics in one request for a Spark application (GET /v2/spark/applications/\\{applicationId\\}/spark-history/metrics/bundle). | Cloud"
+description: "Retrieve several per-pod Spark resource metrics for a Spark application in one request (GET /v2/spark/applications/\\{applicationId\\}/spark-history/metrics/bundle). | Cloud"
 sidebar_position: 211
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_metrics_bundle()
 
-Read multiple per-pod Spark resource metrics in one request for a Spark application (GET /v2/spark/applications/\{applicationId\}/spark-history/metrics/bundle).
+Retrieve several per-pod Spark resource metrics for a Spark application in one request (GET /v2/spark/applications/\{applicationId\}/spark-history/metrics/bundle).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,29 +45,29 @@ get_spark_application_metrics_bundle(
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application.
 - **start** (*int*) -
 
     **[REQUIRED]**
 
-    Start timestamp in UTC epoch milliseconds.
+    Starting timestamp, expressed in UTC epoch milliseconds.
 - **end** (*int*) -
 
     **[REQUIRED]**
 
-    End timestamp in UTC epoch milliseconds.
+    End of the queried time range, expressed as a UTC epoch timestamp in milliseconds.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **metrics** (*list[str] | None*) -
 
-    Metric names to return.
+    Names of the metrics to include in the response.
 - **step_seconds** (*int | None*) -
 
-    Metrics step interval in seconds.
+    Step interval for the metrics, expressed in seconds.
 
 **TRANSPORT PARAMETERS:**
 

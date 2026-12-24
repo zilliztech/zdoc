@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Restore the current Notebook draft from a saved immutable HISTORY version. | Cloud"
+description: "Restore a Notebook's current draft from a saved immutable HISTORY version. | Cloud"
 sidebar_position: 255
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_version()
 
-Restore the current Notebook draft from a saved immutable HISTORY version.
+Restore a Notebook's current draft from a saved immutable HISTORY version.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,27 +41,27 @@ restore_version(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose current draft is restored from a saved HISTORY version.
 - **version_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook version ID.
+    Identifier of the saved HISTORY version to restore into the current Notebook draft.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Expected edit sequence for the Notebook, used to enforce optimistic concurrency.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Idempotency request ID to supply for the Notebook restore mutation.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

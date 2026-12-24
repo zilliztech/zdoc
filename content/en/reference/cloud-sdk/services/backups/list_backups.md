@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Backups (GET /v2/backups). | Cloud"
+description: "Lists backups through a `GET` request to `/v2/backups`. | Cloud"
 sidebar_position: 53
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_backups()
 
-List Backups (GET /v2/backups).
+Lists backups through a `GET` request to `/v2/backups`.
 
 ## Request syntax\{#request-syntax}
 

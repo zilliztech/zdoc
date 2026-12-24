@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_notebook_variables across pages. | Cloud"
+description: "Iterate through all items returned by list_notebook_variables, fetching successive pages. | Cloud"
 sidebar_position: 220
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebook_variables()
 
-Iterate all items from list_notebook_variables across pages.
+Iterate through all items returned by list_notebook_variables, fetching successive pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,16 +38,16 @@ iter_notebook_variables(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor supplied by the previous page (`nextAfterId`), which cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum count of items to return in the response.
 
 **TRANSPORT PARAMETERS:**
 

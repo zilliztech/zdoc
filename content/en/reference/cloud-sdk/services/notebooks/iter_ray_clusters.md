@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_ray_clusters across pages. | Cloud"
+description: "Walk every page of `list_ray_clusters` and yield each item. | Cloud"
 sidebar_position: 226
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_ray_clusters()
 
-Iterate all items from list_ray_clusters across pages.
+Walk every page of `list_ray_clusters` and yield each item.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,37 +45,37 @@ iter_ray_clusters(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **states** (*str | None*) -
 
-    Comma-separated lifecycle states (for example, `RUNNING,SUCCEEDED`).
+    Lifecycle states supplied as a comma-separated list (for example, `RUNNING,SUCCEEDED`).
 - **owner_type** (*str | None*) -
 
-    Filter by owner type (`NOTEBOOK` or `PRINCIPAL`).
+    Restricts results to an owner type: `NOTEBOOK` or `PRINCIPAL`.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    The Notebook's identifier.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword filter applied as a case-insensitive search.
 - **submitted_by_me** (*bool | None*) -
 
-    Only return resources submitted by the current user.
+    Restricts results to resources submitted by the current user.
 - **requested_after** (*str | None*) -
 
-    ISO 8601 UTC lower bound on request timestamp.
+    Lower bound, in ISO 8601 UTC, for the request timestamp.
 - **requested_before** (*str | None*) -
 
-    ISO 8601 UTC upper bound on request timestamp.
+    Upper bound on the request timestamp, expressed in ISO 8601 UTC.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor for the previous page (`nextAfterId`); cannot be used together with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

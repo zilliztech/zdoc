@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create backup (POST /v2/clusters/\\{CLUSTER_ID\\}/backups/create). | Cloud"
+description: "Creates a backup through a `POST` request to `/v2/clusters/{CLUSTER_ID}/backups/create`. | Cloud"
 sidebar_position: 47
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_backup()
 
-Create backup (POST /v2/clusters/\{CLUSTER_ID\}/backups/create).
+Creates a backup through a `POST` request to `/v2/clusters/{CLUSTER_ID}/backups/create`.
 
 ## Request syntax\{#request-syntax}
 

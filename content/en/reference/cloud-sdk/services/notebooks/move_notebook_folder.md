@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Move a shared Notebook folder to another parent folder or project root (POST /v2/notebooks/folders/\\{folderId\\}/move). | Cloud"
+description: "Relocate a shared Notebook folder under a different parent folder or to the project root (POST /v2/notebooks/folders/\\{folderId\\}/move). | Cloud"
 sidebar_position: 249
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # move_notebook_folder()
 
-Move a shared Notebook folder to another parent folder or project root (POST /v2/notebooks/folders/\{folderId\}/move).
+Relocate a shared Notebook folder under a different parent folder or to the project root (POST /v2/notebooks/folders/\{folderId\}/move).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,16 +43,16 @@ move_notebook_folder(
 
     **[REQUIRED]**
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    Identifier of the Notebook folder being moved; an empty string selects the project root where supported.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for this folder move request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, for example `aws-us-west-2`, for this folder move request.
 - **parent_folder_id** (*str | None*) -
 
-    Parent Notebook folder ID.
+    ID of the destination parent Notebook folder.
 
 **TRANSPORT PARAMETERS:**
 

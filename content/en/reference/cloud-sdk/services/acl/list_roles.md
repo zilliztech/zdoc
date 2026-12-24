@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List ACL roles for a scope (GET /v2/roles). | Cloud"
+description: "Returns a page of ACL roles for the requested scope. | Cloud"
 sidebar_position: 32
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_roles()
 
-List ACL roles for a scope (GET /v2/roles).
+Returns a page of ACL roles for the requested scope.
 
 ## Request syntax\{#request-syntax}
 

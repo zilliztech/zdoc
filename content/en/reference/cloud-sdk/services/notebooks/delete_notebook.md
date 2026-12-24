@@ -41,13 +41,13 @@ delete_notebook(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook to remove.
 - **project_id** (*str | None*) -
 
     Identifier of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

@@ -42,18 +42,18 @@ get_notebook_execution(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    The identifier of the Notebook whose execution is read.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    The ID of the Notebook or Pipeline execution.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The identifier of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

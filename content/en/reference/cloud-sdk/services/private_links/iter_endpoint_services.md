@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_endpoint_services across pages. | Cloud"
+description: "Walk through all pages of list_endpoint_services and yield each endpoint service. | Cloud"
 sidebar_position: 130
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_endpoint_services()
 
-Iterate all items from list_endpoint_services across pages.
+Walk through all pages of list_endpoint_services and yield each endpoint service.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,16 +38,16 @@ iter_endpoint_services(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, counting from 1.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    How many items each returned page should contain.
 
 **TRANSPORT PARAMETERS:**
 

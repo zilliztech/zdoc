@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete an encrypted Secret, wipe its ciphertext, and remove all Notebook bindings (DELETE /v2/notebooks/secrets/\\{secretId\\}). | Cloud"
+description: "Delete an encrypted Secret, clear its ciphertext, and remove every Notebook binding using `DELETE /v2/notebooks/secrets/{secretId}`. | Cloud"
 sidebar_position: 186
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook_secret()
 
-Delete an encrypted Secret, wipe its ciphertext, and remove all Notebook bindings (DELETE /v2/notebooks/secrets/\{secretId\}).
+Delete an encrypted Secret, clear its ciphertext, and remove every Notebook binding using `DELETE /v2/notebooks/secrets/{secretId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ delete_notebook_secret(
 
     **[REQUIRED]**
 
-    Notebook secret ID.
+    The ID of the Notebook secret.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier; for example, `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

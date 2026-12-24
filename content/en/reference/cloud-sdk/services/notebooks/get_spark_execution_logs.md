@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read Spark Driver and Executor logs with current Notebook view permission (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/logs). | Cloud"
+description: "Fetches Spark Driver and Executor logs for a Notebook execution, requiring current Notebook view permission (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/logs). | Cloud"
 sidebar_position: 213
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_execution_logs()
 
-Read Spark Driver and Executor logs with current Notebook view permission (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/logs).
+Fetches Spark Driver and Executor logs for a Notebook execution, requiring current Notebook view permission (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/logs).
 
 ## Request syntax\{#request-syntax}
 
@@ -47,39 +47,39 @@ get_spark_execution_logs(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier used to locate the requested execution logs.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution whose Spark logs are retrieved.
 - **start** (*int*) -
 
     **[REQUIRED]**
 
-    Start timestamp in UTC epoch milliseconds.
+    Start of the time range, expressed as a UTC epoch timestamp in milliseconds.
 - **end** (*int*) -
 
     **[REQUIRED]**
 
-    End timestamp in UTC epoch milliseconds.
+    End timestamp for the query range, expressed in UTC epoch milliseconds.
 - **spark_application_id** (*str*) -
 
     **[REQUIRED]**
 
-    Spark application ID.
+    Identifier of the Spark application whose logs are requested.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier associated with the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **keyword** (*str | None*) -
 
-    Optional substring filter applied to log lines.
+    Optional substring used to filter the returned log lines.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum count of items the response can include.
 
 **TRANSPORT PARAMETERS:**
 

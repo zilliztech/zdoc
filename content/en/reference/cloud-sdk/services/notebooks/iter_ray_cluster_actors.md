@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_ray_cluster_actors across pages. | Cloud"
+description: "Walk through every item returned by list_ray_cluster_actors, covering all pages. | Cloud"
 sidebar_position: 223
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_ray_cluster_actors()
 
-Iterate all items from list_ray_cluster_actors across pages.
+Walk through every item returned by list_ray_cluster_actors, covering all pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,31 +45,31 @@ iter_ray_cluster_actors(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the target Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **job_id** (*str | None*) -
 
-    Identifier of the job.
+    Job identifier.
 - **state** (*str | None*) -
 
-    Filter Ray history records by lifecycle state.
+    Lifecycle state used to filter Ray history records.
 - **cell_execution_id** (*str | None*) -
 
-    Cell execution ID.
+    Identifier of the cell execution.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword used for case-insensitive search filtering.
 - **after_id** (*int | None*) -
 
     Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

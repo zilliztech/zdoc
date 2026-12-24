@@ -43,18 +43,18 @@ cancel_notebook_execution(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook that contains the execution to cancel.
 - **execution_id** (*str*) -
 
     **[REQUIRED]**
 
-    Notebook or Pipeline execution ID.
+    Identifier of the Notebook or Pipeline execution to cancel.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for the Notebook cancellation request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`) used for the Notebook cancellation request.
 
 **TRANSPORT PARAMETERS:**
 

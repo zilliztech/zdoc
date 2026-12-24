@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete PrivateLink Endpoint (DELETE /v2/projects/\\{projectId\\}/privateEndpoints/\\{endpointId\\}). | Cloud"
+description: "Delete a PrivateLink endpoint by calling `DELETE /v2/projects/{projectId}/privateEndpoints/{endpointId}`. | Cloud"
 sidebar_position: 129
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_endpoint()
 
-Delete PrivateLink Endpoint (DELETE /v2/projects/\{projectId\}/privateEndpoints/\{endpointId\}).
+Delete a PrivateLink endpoint by calling `DELETE /v2/projects/{projectId}/privateEndpoints/{endpointId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,20 +42,20 @@ delete_endpoint(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **endpoint_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the model endpoint.
+    Model endpoint identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **gcp_project_id** (*str | None*) -
 
-    Google Cloud project ID.
+    ID of the Google Cloud project.
 
 **TRANSPORT PARAMETERS:**
 

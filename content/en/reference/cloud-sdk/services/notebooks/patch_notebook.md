@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Apply Notebook cell edits with optimistic concurrency (PATCH /v2/notebooks/\\{notebookId\\}). | Cloud"
+description: "Apply edits to Notebook cells under optimistic concurrency control (PATCH /v2/notebooks/\\{notebookId\\}). | Cloud"
 sidebar_position: 250
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # patch_notebook()
 
-Apply Notebook cell edits with optimistic concurrency (PATCH /v2/notebooks/\{notebookId\}).
+Apply edits to Notebook cells under optimistic concurrency control (PATCH /v2/notebooks/\{notebookId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,22 +45,22 @@ patch_notebook(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Notebook identifier targeted by the patch request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the request, for example `aws-us-west-2`.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Idempotency request identifier for the Notebook mutation call.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Edit sequence number the Notebook is expected to have for optimistic concurrency.
 - **operations** (*list[Mapping[str, Any]] | None*) -
 
-    Notebook cell patch operations.
+    List of cell-level patch operations to apply to the Notebook.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Validate Customer Managed Encryption Key Configuration (POST /v2/customerManagedEncryptionKeys/validate). | Cloud"
+description: "Validates a customer-managed encryption key configuration by sending a `POST` request to `/v2/customerManagedEncryptionKeys/validate`. | Cloud"
 sidebar_position: 101
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate_customer_managed_encryption_key()
 
-Validate Customer Managed Encryption Key Configuration (POST /v2/customerManagedEncryptionKeys/validate).
+Validates a customer-managed encryption key configuration by sending a `POST` request to `/v2/customerManagedEncryptionKeys/validate`.
 
 ## Request syntax\{#request-syntax}
 

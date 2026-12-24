@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Ray nodes belonging to a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/nodes). | Cloud"
+description: "Retrieve the Ray nodes that belong to a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/nodes). | Cloud"
 sidebar_position: 238
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_nodes()
 
-List Ray nodes belonging to a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/nodes).
+Retrieve the Ray nodes that belong to a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/nodes).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ list_ray_cluster_nodes(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier associated with the cluster whose nodes are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for this request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, for example `aws-us-west-2`, to use for this request.
 
 **TRANSPORT PARAMETERS:**
 

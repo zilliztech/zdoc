@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe Storage Integration (GET /v2/storageIntegrations/\\{integrationId\\}). | Cloud"
+description: "Retrieves a storage integration through `GET /v2/storageIntegrations/{integrationId}`. | Cloud"
 sidebar_position: 166
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_storage_integration()
 
-Describe Storage Integration (GET /v2/storageIntegrations/\{integrationId\}).
+Retrieves a storage integration through `GET /v2/storageIntegrations/{integrationId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ describe_storage_integration(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the storage integration to describe.
 
 **TRANSPORT PARAMETERS:**
 

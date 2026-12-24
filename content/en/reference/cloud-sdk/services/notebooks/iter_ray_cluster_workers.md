@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_ray_cluster_workers across pages. | Cloud"
+description: "Page through list_ray_cluster_workers, yielding every ray cluster worker. | Cloud"
 sidebar_position: 225
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_ray_cluster_workers()
 
-Iterate all items from list_ray_cluster_workers across pages.
+Page through list_ray_cluster_workers, yielding every ray cluster worker.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,28 +44,28 @@ iter_ray_cluster_workers(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **node_id** (*str | None*) -
 
-    Ray node ID filter.
+    Ray node ID used as a filter.
 - **job_id** (*str | None*) -
 
-    Identifier of the job.
+    Identifier for the job.
 - **state** (*str | None*) -
 
-    Filter Ray history records by lifecycle state.
+    Lifecycle state used to filter Ray history records.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque pagination cursor taken from `nextAfterId` of the previous page; not allowed together with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper limit on the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

@@ -41,12 +41,12 @@ update_project_plan(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **plan** (*str*) -
 
     **[REQUIRED]**
 
-    Project subscription plan.
+    The subscription plan to apply to the project.
 
 **TRANSPORT PARAMETERS:**
 

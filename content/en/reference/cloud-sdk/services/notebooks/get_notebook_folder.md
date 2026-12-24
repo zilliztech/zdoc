@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a shared Notebook folder with recursive subfolder, notebook, and active pipeline counts (GET /v2/notebooks/folders/\\{folderId\\}). | Cloud"
+description: "Retrieve a shared Notebook folder together with recursive counts of subfolders, notebooks, and active pipelines (GET /v2/notebooks/folders/\\{folderId\\}). | Cloud"
 sidebar_position: 198
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_folder()
 
-Read a shared Notebook folder with recursive subfolder, notebook, and active pipeline counts (GET /v2/notebooks/folders/\{folderId\}).
+Retrieve a shared Notebook folder together with recursive counts of subfolders, notebooks, and active pipelines (GET /v2/notebooks/folders/\{folderId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ get_notebook_folder(
 
     **[REQUIRED]**
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    Folder ID of the Notebook folder to read; an empty string selects the project root where supported.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to target.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

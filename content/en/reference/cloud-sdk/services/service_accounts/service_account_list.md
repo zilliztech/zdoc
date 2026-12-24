@@ -42,22 +42,22 @@ service_account_list(
 
 - **service_account_id** (*str | None*) -
 
-    Identifier of the service account.
+    Identifier of the service account to filter the listed results by.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to filter by.
 - **status** (*str | None*) -
 
-    Service account or API key status filter.
+    Filters results by the status of a service account or API key.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to fetch, starting at 1.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Count of items returned on each page.
 - **name** (*str | None*) -
 
-    Service account name or API key name.
+    Name used to filter for a service account or API key.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Project Service Account (POST /v2/project/\\{projectId\\}/serviceAccounts). | Cloud"
+description: "Create a service account in a project with a `POST` request to `/v2/project/{projectId}/serviceAccounts`. | Cloud"
 sidebar_position: 151
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_create_project()
 
-Create Project Service Account (POST /v2/project/\{projectId\}/serviceAccounts).
+Create a service account in a project with a `POST` request to `/v2/project/{projectId}/serviceAccounts`.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,18 +43,18 @@ service_account_create_project(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier under which the service account is created.
 - **name** (*str*) -
 
     **[REQUIRED]**
 
-    Service account name or API key name.
+    Name of the project service account.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the project service account.
 - **project_role_ids** (*list[str] | None*) -
 
-    Project role IDs.
+    Optional list of project role IDs for the service account.
 
 **TRANSPORT PARAMETERS:**
 

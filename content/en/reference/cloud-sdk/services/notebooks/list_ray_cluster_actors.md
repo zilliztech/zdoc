@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List paginated Ray actors created within a Ray cluster (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/actors). | Cloud"
+description: "Retrieve Ray actors created in a Ray cluster as a paginated list (GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/actors). | Cloud"
 sidebar_position: 237
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_actors()
 
-List paginated Ray actors created within a Ray cluster (GET /v2/ray/clusters/\{rayJobId\}/ray-history/actors).
+Retrieve Ray actors created in a Ray cluster as a paginated list (GET /v2/ray/clusters/\{rayJobId\}/ray-history/actors).
 
 ## Request syntax\{#request-syntax}
 
@@ -47,31 +47,31 @@ list_ray_cluster_actors(
 
     **[REQUIRED]**
 
-    Identifier of the Ray job.
+    Ray job whose actors are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier that scopes the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`, used for the request.
 - **job_id** (*str | None*) -
 
-    Identifier of the job.
+    Job identifier.
 - **state** (*str | None*) -
 
-    Filter Ray history records by lifecycle state.
+    Lifecycle state used to filter Ray history records.
 - **cell_execution_id** (*str | None*) -
 
-    Cell execution ID.
+    Identifier of the cell execution.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Case-insensitive keyword that filters the search results.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque continuation cursor from the preceding page (`nextAfterId`); it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps how many items are returned.
 
 **TRANSPORT PARAMETERS:**
 

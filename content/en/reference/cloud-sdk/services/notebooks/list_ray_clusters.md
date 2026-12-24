@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Ray clusters visible to the caller in a project and region (GET /v2/ray/clusters). | Cloud"
+description: "Retrieve Ray clusters visible to the caller within a project and region (GET /v2/ray/clusters). | Cloud"
 sidebar_position: 242
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_clusters()
 
-List Ray clusters visible to the caller in a project and region (GET /v2/ray/clusters).
+Retrieve Ray clusters visible to the caller within a project and region (GET /v2/ray/clusters).
 
 ## Request syntax\{#request-syntax}
 
@@ -47,37 +47,37 @@ list_ray_clusters(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project whose Ray clusters are listed.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region in which to list clusters (for example, `aws-us-west-2`).
 - **states** (*str | None*) -
 
-    Comma-separated lifecycle states (for example, `RUNNING,SUCCEEDED`).
+    Comma-separated list of lifecycle states to include (for example, `RUNNING,SUCCEEDED`).
 - **owner_type** (*str | None*) -
 
-    Filter by owner type (`NOTEBOOK` or `PRINCIPAL`).
+    Restricts results to the given owner type, `NOTEBOOK` or `PRINCIPAL`.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    Identifier of the Notebook to filter the results by.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword filter applied as a case-insensitive search.
 - **submitted_by_me** (*bool | None*) -
 
-    Only return resources submitted by the current user.
+    When enabled, returns only resources submitted by the current user.
 - **requested_after** (*str | None*) -
 
-    ISO 8601 UTC lower bound on request timestamp.
+    Lower bound on the request timestamp, expressed in ISO 8601 UTC.
 - **requested_before** (*str | None*) -
 
-    ISO 8601 UTC upper bound on request timestamp.
+    Upper bound on the request timestamp, expressed in ISO 8601 UTC.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque pagination cursor from the preceding page (`nextAfterId`); it cannot be combined with `page`.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of Ray cluster records to return per page.
 
 **TRANSPORT PARAMETERS:**
 

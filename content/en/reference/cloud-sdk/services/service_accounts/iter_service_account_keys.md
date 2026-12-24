@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from service_account_list_keys across pages. | Cloud"
+description: "Yield each item from `service_account_list_keys` by paging through the results. | Cloud"
 sidebar_position: 146
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_service_account_keys()
 
-Iterate all items from service_account_list_keys across pages.
+Yield each item from `service_account_list_keys` by paging through the results.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,19 +41,19 @@ iter_service_account_keys(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Service account identifier.
 - **api_key_id** (*str | None*) -
 
-    Service account API key ID.
+    API key identifier for the service account.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of items included in each page of results.
 - **name** (*str | None*) -
 
-    Service account name or API key name.
+    Name of either the service account or its API key.
 
 **TRANSPORT PARAMETERS:**
 

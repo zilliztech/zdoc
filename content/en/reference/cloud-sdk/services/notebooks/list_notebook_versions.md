@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List saved HISTORY versions of a Notebook, newest first (GET /v2/notebooks/\\{notebookId\\}/versions). | Cloud"
+description: "Retrieve a Notebook's saved HISTORY versions in newest-first order (GET /v2/notebooks/\\{notebookId\\}/versions). | Cloud"
 sidebar_position: 235
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_versions()
 
-List saved HISTORY versions of a Notebook, newest first (GET /v2/notebooks/\{notebookId\}/versions).
+Retrieve a Notebook's saved HISTORY versions in newest-first order (GET /v2/notebooks/\{notebookId\}/versions).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,19 +43,19 @@ list_notebook_versions(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose versions are listed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project to query.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **before_version_no** (*int | None*) -
 
-    Only return Notebook versions older than this version number.
+    Restrict results to Notebook versions with a version number lower than this value.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Maximum number of items returned in the response.
 
 **TRANSPORT PARAMETERS:**
 

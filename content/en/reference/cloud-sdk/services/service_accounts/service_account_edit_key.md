@@ -43,18 +43,18 @@ service_account_edit_key(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    The identifier of the service account for the API key update.
 - **api_key_id** (*str*) -
 
     **[REQUIRED]**
 
-    Service account API key ID.
+    The identifier of the service account API key being updated.
 - **name** (*str | None*) -
 
-    Service account name or API key name.
+    The name of the service account or API key.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the resource.
 
 **TRANSPORT PARAMETERS:**
 

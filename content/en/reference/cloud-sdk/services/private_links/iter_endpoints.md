@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_endpoints across pages. | Cloud"
+description: "Traverse all pages of list_endpoints and yield each endpoint. | Cloud"
 sidebar_position: 131
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_endpoints()
 
-Iterate all items from list_endpoints across pages.
+Traverse all pages of list_endpoints and yield each endpoint.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,13 +39,13 @@ iter_endpoints(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, counting from 1.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    How many items each returned page should contain.
 
 **TRANSPORT PARAMETERS:**
 

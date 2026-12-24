@@ -45,22 +45,22 @@ save_notebook_version(
 
     **[REQUIRED]**
 
-    Identifier of the Notebook.
+    Identifier of the Notebook whose version is saved.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **request_id** (*str | None*) -
 
-    Idempotency request ID for the Notebook mutation.
+    Request ID used to make the Notebook mutation idempotent.
 - **expected_edit_seq** (*int | None*) -
 
-    Expected Notebook edit sequence for optimistic concurrency.
+    Expected edit sequence of the Notebook, used to enforce optimistic concurrency.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional descriptive text attached to the saved version.
 
 **TRANSPORT PARAMETERS:**
 

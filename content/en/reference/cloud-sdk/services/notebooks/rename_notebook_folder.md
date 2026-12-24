@@ -43,16 +43,16 @@ rename_notebook_folder(
 
     **[REQUIRED]**
 
-    Notebook folder ID; an empty string selects the project root where supported.
+    ID of the Notebook folder; where supported, pass an empty string to select the project root.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    New folder name.
+    Name to give the Notebook folder when renaming it.
 
 **TRANSPORT PARAMETERS:**
 
