@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "542f7fc6d021eceb50a5fc23a2f1a94b4beaa84d5270bb60ebf001274cbf91b3",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-24T00:11:00.349Z"
+    "source_sha256": "f6e9285eba76ba0ee5738107a870dec60dd38b4cbe08da5ec7f2ebd6aa5baf6b",
+    "reviewed_pr": 2704,
+    "updated_at": "2026-12-24T01:10:17.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -35,13 +35,13 @@
     {
       "anchor": "public-preview",
       "en_sha256": "5c0702049323ab2699d586f9ac82ba7d9d58792178001908d35a0ef5c4f88737",
-      "zh_sha256": "7c137882edf5f097fce5d9093f3460a4672dbccdca47d5ddafd53d72f0201347",
+      "zh_sha256": "fc140cced0364df1b832d2c27ebbd6adb412ae8e97beafa759266ce21582b7dc",
       "code_blocks": []
     },
     {
       "anchor": "milvus-30-public-preview",
       "en_sha256": "6707e5af9901312996212648d0eefadcadf7e4a478ed920ef5cdb16c16330802",
-      "zh_sha256": "ac4f531e22d8bd19b94c844db55205d3061cdecd9663d60b42e93ff6b8e162c6",
+      "zh_sha256": "b2474ab72573e4d7908d396640b214ca5b89f75caf2a619148117d5de03e7f43",
       "code_blocks": []
     },
     {
