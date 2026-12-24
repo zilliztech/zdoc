@@ -527,5 +527,7 @@ allow:
   - "For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files"
 
   # Preserve the TEXT-field match support note on the Text Field page (CD-66);
-  # the version names the engine, not the product.
+  # the version names the engine, not the product. The prefix form ends before
+  # the relative link because link rewriting changes the generated suffix.
+  - "On clusters compatible with Milvus v3.0.x, `TEXT` fields support `TEXT_MATCH` and `PHRASE_MATCH` when both `enable_analyzer` and `enable_match` are set to `True`."
   - "On clusters compatible with Milvus v3.0.x, `TEXT` fields support `TEXT_MATCH` and `PHRASE_MATCH` when both `enable_analyzer` and `enable_match` are set to `True`. For details, refer to [Phrase Match](phrase-match.md)."
