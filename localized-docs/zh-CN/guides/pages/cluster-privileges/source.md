@@ -123,20 +123,28 @@ description: "权限指的是对 Zilliz Cloud 资源（如集群、Database 和 
 | ListPrivilegeGroups | ✔️ | ✔️ | ✔️ |
 | OperatePrivilegeGroup | ❌ | ❌ | ❌ |
 
-### 自定义权限组\{#custom-privilege-group}
+<a id="custom-privilege-group"></a>
+
+### 自定义权限组\{#custom-privilege-groups}
 
 如果内置权限组无法满足您的需求，您可以使用 SDK 创建自定义权限组，并将所需权限添加到这些权限组中。
 
 #### 创建自定义权限组\{#create-a-custom-privilege-group}
 
-以下示例展示了如何创建一个名为 `privilege_group_1` 的权限组。
+以下示例创建名为 `privilege_group_1` 的权限组。后续 Python 示例会复用这里创建的 `client`。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
 from pymilvus import MilvusClient
-client.create_privilege_group(group_name='privilege_group_1'）
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
+)
+
+client.create_privilege_group(group_name='privilege_group_1')
 ```
 
 </TabItem>
@@ -196,13 +204,12 @@ curl --request POST \
 
 #### 向自定义权限组添加权限\{#add-privileges-to-a-custom-privilege-group}
 
-以下示例展示了如何将权限 `PrivilegeBackupRBAC` 和 `PrivilegeRestoreRBAC` 添加到刚创建的权限组 `privilege_group_1` 中。有关 Zilliz Cloud 中可用的所有权限的详细信息，请参考[所有权限](./cluster-privileges#all-privileges)。
+以下示例将 `Query` 和 `Search` 权限添加到刚创建的权限组 `privilege_group_1` 中。有关可用权限的详细信息，请参见[所有权限](./cluster-privileges#all-privileges)。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
 client.add_privileges_to_group(group_name='privilege_group_1', privileges=['Query', 'Search'])
 ```
 
@@ -227,6 +234,7 @@ if err != nil {
 
 ```java
 import io.milvus.v2.service.rbac.request.AddPrivilegesToGroupReq;
+import java.util.Arrays;
 
 client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
         .groupName("privilege_group_1")
@@ -240,7 +248,7 @@ client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
 
 ```javascript
 await client.addPrivilegesToGroup({
-  group_name: privilege_group_1,
+  group_name: "privilege_group_1",
   privileges: ['Query', 'Search'],
 });
 ```
@@ -267,14 +275,13 @@ curl --request POST \
 
 #### 从自定义权限组中移除权限\{#remove-privileges-from-a-custom-privilege-group}
 
-以下示例展示了如何从权限组 `privilege_group_1` 中移除权限 `PrivilegeRestoreRBAC`。
+以下示例从权限组 `privilege_group_1` 中移除 `Search` 权限。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
-client.remove_privileges_from_group(group_name='privilege_group_1', privileges='Search')
+client.remove_privileges_from_group(group_name='privilege_group_1', privileges=['Search'])
 ```
 
 </TabItem>
@@ -297,6 +304,7 @@ if err != nil {
 
 ```java
 import io.milvus.v2.service.rbac.request.RemovePrivilegesFromGroupReq;
+import java.util.Collections;
 
 client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
         .groupName("privilege_group_1")
@@ -341,7 +349,6 @@ curl --request POST \
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
 client.list_privilege_groups()
 ```
 
@@ -367,6 +374,7 @@ if err != nil {
 import io.milvus.v2.service.rbac.PrivilegeGroup;
 import io.milvus.v2.service.rbac.request.ListPrivilegeGroupsReq;
 import io.milvus.v2.service.rbac.response.ListPrivilegeGroupsResp;
+import java.util.List;
 
 ListPrivilegeGroupsResp resp = client.listPrivilegeGroups(ListPrivilegeGroupsReq.builder()
         .build());
@@ -396,7 +404,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-以下为示例返回结果。
+以下是移除 `Search` 权限前的示例输出。移除后，该权限组中只剩下 `Query` 权限。
 
 ```bash
 PrivilegeGroupItem: <privilege_group:privilege_group_1>, <privileges:('Search', 'Query')>
@@ -404,13 +412,12 @@ PrivilegeGroupItem: <privilege_group:privilege_group_1>, <privileges:('Search', 
 
 #### 删除自定义权限组\{#drop-a-custom-privilege-group}
 
-以下示例展示了如何删除权限组`privilege_group_1`。
+以下示例删除权限组 `privilege_group_1`。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
 ```python
-from pymilvus import MilvusClient
 client.drop_privilege_group(group_name='privilege_group_1')
 ```
 
