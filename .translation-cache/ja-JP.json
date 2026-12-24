@@ -696,9 +696,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/schema/use-geometry-field.md": {
-      "sourceHash": "ded63c883f6c17cbfc7fe46a10bfd45a3eae6d1f85f6ef23019c69a198e9ad5e",
+      "sourceHash": "67500251037b65d76a7d1b93b80191d844f42db98e21a76e44e9ea802c50d541",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/use-geometry-field.md",
-      "translatedAt": "2026-12-07T15:23:39.628Z"
+      "translatedAt": "2026-12-24T09:47:00.205Z"
     },
     "content/en/byoc/tutorials/development/schema/use-number-field.md": {
       "sourceHash": "05f8c6a056888675ee0a4788012469cfd7195e153504e791223d766f08782184",
@@ -2281,9 +2281,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/use-geometry-field.md": {
-      "sourceHash": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9",
+      "sourceHash": "224314ef6c74a5f75be7a9e4f5833a244613c602790a48615e0c4f6af68c82f3",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-geometry-field.md",
-      "translatedAt": "2026-12-07T16:25:58.775Z"
+      "translatedAt": "2026-12-24T09:47:00.205Z"
     },
     "content/en/guides/tutorials/development/schema/use-number-field.md": {
       "sourceHash": "4e08b5ed5cb5aad93ae48d232fc914a63655bc1f6881232a693e71db368fa4ef",

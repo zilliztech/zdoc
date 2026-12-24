@@ -1540,7 +1540,17 @@ curl --request POST \
 
 ### GEOMETRY フィールドは mmap 機能をサポートしていますか？\{#does-the-geometry-field-support-the-mmap-feature}
 
+<NextChannel action="exclude">
+
 はい、`GEOMETRY` フィールドは mmap をサポートしています。詳細については、[Use mmap](https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb) を参照してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+はい、`GEOMETRY` フィールドは mmap をサポートしています。詳細については、[Use mmap](./use-mmap) を参照してください。
+
+</NextChannel>
 
 ### GEOMETRY フィールドを nullable として定義したり、デフォルト値を設定したりできますか？\{#can-i-define-the-geometry-field-as-nullable-or-set-a-default-value}
 
