@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "948fe487f1321b5cfe50b83b01de6f337bf15da2ba3cec1911b5c2d4f8d1437f",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-24T00:11:00.349Z"
+    "source_sha256": "3bb722aaa8f0e485539dfce3184f41bf1d0803449a7b2843a1090628c277d33b",
+    "reviewed_pr": 2698,
+    "updated_at": "2026-12-24T01:10:17.149Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -29,13 +29,13 @@
     {
       "anchor": "milvus-compatibility",
       "en_sha256": "c98780d48155879fabfdb0c6195804cc5c99e198e094378f825a41311792323b",
-      "zh_sha256": "66da1d5096e9e9641db742287b33d94e2a142677fffb244d1f2322a1c09b1834",
+      "zh_sha256": "936a17e9020a46b6919261515aa6b18879f03f7786aec97e3a7f0324bbd23c3c",
       "code_blocks": []
     },
     {
       "anchor": "data-plane-audit-logs-protect-your-data-operations-with-comprehensive-action-logs-for-auditing",
       "en_sha256": "30f171cd3184da2999f58e2ed2756b0a4a5adda0bf3cfe0c6790af36b3aae3de",
-      "zh_sha256": "1593bd1f8eb79830d90fe178000c38d3201552d9c6f1c472fa925804d9d93d4d",
+      "zh_sha256": "88b4df613407de81d86aec999b2c7feda391327a00e7a7116e770ba6f2ec189d",
       "code_blocks": []
     },
     {
