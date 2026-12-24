@@ -196,6 +196,96 @@ def sync_steps(job):
     return publish, retain
 
 
+# This is a closed signature of a manual Fetch rejected at selection.
+# No producers or writers ran. Only setup, cleanup and terminal reporting
+# may have executed. Unknown workflow shapes need a new observation.
+REJECTED_FETCH_SKIPPED = {
+    "finalize_card_fallback",
+    "monitor_docs_progress",
+    "produce_${{ matrix.group }}",
+    "produce_guides",
+    "produce_guides_sources",
+    "produce_zh_guides",
+    "produce_zh_guides_sources",
+    "publish_cli_zh-CN",
+    "publish_cloud-sdk_zh-CN",
+    "publish_ready",
+    "publish_rest_zh-CN",
+    "publish_terraform_zh-CN",
+    "reconcile_reference_state",
+    "record_pending_reconciliation",
+    "render_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}",
+    "render_zh_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}",
+    "verify",
+}
+REJECTED_FETCH_STEPS = {
+    "prepare": [
+        (1, "Set up job", "success"),
+        (2, "Run actions/checkout@v5", "success"),
+        (3, "Resolve immutable refs and selection", "failure"),
+        (4, "Run pnpm/action-setup@v5", "skipped"),
+        (5, "Run actions/setup-node@v5", "skipped"),
+        (6, "Run pnpm install --frozen-lockfile", "skipped"),
+        (7, "Compute selected SDK reference producer matrix", "skipped"),
+        (8, "Validate selected publication groups", "skipped"),
+        (9, "Detect whether the selected groups yield translation units", "skipped"),
+        (10, "Verify publication readiness", "skipped"),
+        (11, "Verify immutable target localization inventory", "skipped"),
+        (12, "Create immutable Fetch publication selection", "skipped"),
+        (13, "Qualify exact manual Guides dispatch inputs", "skipped"),
+        (14, "Upload immutable Fetch publication selection", "skipped"),
+        (15, "Create progress card", "skipped"),
+        (30, "Post Run actions/checkout@v5", "success"),
+        (31, "Complete job", "success"),
+    ],
+    "aggregate": [
+        (1, "Set up job", "success"),
+        (2, "Run actions/checkout@v5", "success"),
+        (3, "Run pnpm/action-setup@v5", "success"),
+        (4, "Run actions/setup-node@v5", "success"),
+        (5, "Run pnpm install --frozen-lockfile", "success"),
+        (6, "Download immutable Fetch publication selection", "success"),
+        (7, "Download immutable Fetch publication results", "success"),
+        (8, "Aggregate terminal source results", "failure"),
+        (9, "Download current English Guides reports", "skipped"),
+        (10, "Download current Chinese Guides reports", "skipped"),
+        (11, "Resolve exact Guides report artifact links", "success"),
+        (12, "Collect card report summaries", "success"),
+        (13, "Create final card report artifact", "success"),
+        (14, "Upload final card report artifact", "success"),
+        (15, "Fail unsuccessful workflow", "skipped"),
+        (28, "Post Run actions/setup-node@v5", "skipped"),
+        (29, "Post Run pnpm/action-setup@v5", "success"),
+        (30, "Post Run actions/checkout@v5", "success"),
+        (31, "Complete job", "success"),
+    ],
+}
+
+
+def check_rejected_manual_fetch(get, run):
+    reason = "SCHEDULED_FETCH_UNAVAILABLE"
+    require(all(isinstance(run.get(key), dict) and positive(run[key].get("id"))
+                for key in ("actor", "triggering_actor", "head_repository")), reason)
+    check_run(run, FETCH)
+    require(run["event"] == "workflow_dispatch" and run["run_attempt"] == 1
+            and run["status"] == "completed" and run["conclusion"] == "failure"
+            and run["actor"]["id"] == run["triggering_actor"]["id"], reason)
+    jobs = attempt_jobs(get, run)
+    names = REJECTED_FETCH_SKIPPED | REJECTED_FETCH_STEPS.keys()
+    require(len(jobs) == len(names) and {job["name"] for job in jobs} == names, reason)
+    for job in jobs:
+        require(positive(job["run_id"]) and positive(job["run_attempt"])
+                and job.get("head_branch") == "master" and type(job.get("steps")) is list, reason)
+        if job["name"] in REJECTED_FETCH_SKIPPED:
+            require(job.get("conclusion") == "skipped" and not job["steps"], reason)
+            continue
+        require(job.get("conclusion") == "failure"
+                and all(type(step) is dict and positive(step.get("number")) and step.get("status") == "completed"
+                        for step in job["steps"])
+                and [(step["number"], step.get("name"), step.get("conclusion")) for step in job["steps"]]
+                == REJECTED_FETCH_STEPS[job["name"]], reason)
+
+
 def publication_job(get, run):
     # Never bypass an unknown, failed or partial attempt to reach an older green run.
     check_run(run, run["workflow_id"])
@@ -367,7 +457,7 @@ def dispatch_time(value):
         raise Hold("FETCH_TIME_INVALID") from error
 
 
-def check_requested_history(get, observed, start, manual_fetches):
+def check_requested_history(get, observed, start, manual_fetches, rejected):
     """Mirror checkRequestedHistory. The retired lane accepted only workflow_dispatch."""
     ids = set()
     today = start.astimezone(timezone.utc).date()
@@ -418,6 +508,10 @@ def check_requested_history(get, observed, start, manual_fetches):
                     require(prior and all(prior.get(key) == row.get(key) for key in (
                         "run_attempt", "path", "head_branch", "head_sha", "status", "conclusion", "created_at", "updated_at"))
                         and (prior.get("actor") or {}).get("id") == (row.get("actor") or {}).get("id"), "FETCH_ATTEMPT_DRIFT")
+                    if row["id"] in rejected:
+                        require(all(isinstance(row.get(key), dict) and positive(row[key].get("id"))
+                                    and row[key]["id"] == prior[key]["id"]
+                                    for key in ("actor", "triggering_actor", "head_repository")), "FETCH_ATTEMPT_DRIFT")
             if page * 100 >= count:
                 break
     require(not manual_fetches and (observed["event"] != "workflow_dispatch" or observed["id"] in ids),
@@ -427,12 +521,13 @@ def check_requested_history(get, observed, start, manual_fetches):
 def check_histories(get, run, start, skipped=None):
     pending = dict(skipped or {})
     manual_fetches = {}
+    rejected = set()
     matched = False
     checked = 0
     for workflow, filename in WORKFLOWS.items():
         # Keep sealed pre-retirement observations on their original request sequence.
         if workflow == REQUESTED and start >= REQUESTED_RETIRED_AT:
-            check_requested_history(get, run, start, manual_fetches)
+            check_requested_history(get, run, start, manual_fetches, rejected)
             continue
         # Fetch reruns count for 70 days. Sync can only publish on attempt 1,
         # so one full workflow lifetime covers it without GitHub's 1000-run cap.
@@ -467,8 +562,14 @@ def check_histories(get, run, start, skipped=None):
                     if workflow == FETCH:
                         checked += 1
                     require(workflow in (SYNC, FETCH) and checked <= 20
-                            and (workflow == SYNC or row["status"] == "completed")
-                            and publication_job(get, row) is None, "FETCH_SUPERSEDED")
+                            and (workflow == SYNC or row["status"] == "completed"), "FETCH_SUPERSEDED")
+                    if (run["workflow_id"] == SYNC and start >= REQUESTED_RETIRED_AT and workflow == FETCH
+                            and row.get("event") == "workflow_dispatch" and row.get("conclusion") == "failure"):
+                        # History only. Never select a failed run as publication evidence.
+                        check_rejected_manual_fetch(get, row)
+                        rejected.add(row["id"])
+                    else:
+                        require(publication_job(get, row) is None, "FETCH_SUPERSEDED")
             if len(ids) == count:
                 break
         require(len(ids) == total, "FETCH_INVENTORY_INCOMPLETE")
