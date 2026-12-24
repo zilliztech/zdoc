@@ -81,6 +81,58 @@ test('the plan is a no-op without group changes', () => {
     assert.throws(() => buildHandoffPlan({groups: ['unknown-lane']}), /HANDOFF_GROUP_UNKNOWN/)
 })
 
+test('Git-owned Guides skip both dispatches and leave translation to the schedule', () => {
+    const {calls, runner} = ghRecorder()
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['guides'],
+        env: {GUIDES_PUBLISH_MODE: 'git'},
+        repository: 'zilliztech/zdoc',
+        runner,
+    })
+    assert.deepEqual(calls, [])
+    assert.deepEqual(report.groups, [])
+    assert.deepEqual(report.skippedGroups, ['guides'])
+    assert.equal(report.state, 'no-op')
+    assert.equal(report.translationHandoff, 'skipped')
+    assert.equal(report.fetch, null)
+    assert.equal(report.dispatcher, null)
+    const summary = renderReportMarkdown(report)
+    assert.match(summary, /Git publisher.*hourly dispatcher/)
+    assert.doesNotMatch(summary, /translation-handoff: pending|No shared-docs group changes/)
+})
+
+test('a mixed Git push keeps Reference groups and chains only after their Fetch succeeds', () => {
+    const {calls, runner} = ghRecorder()
+    const report = runSharedDocsTranslationHandoff({
+        groups: ['python', 'guides', 'node', 'guides'],
+        env: {GUIDES_PUBLISH_MODE: 'git'},
+        repository: 'zilliztech/zdoc',
+        runner,
+        sleep: () => {},
+    })
+    assert.deepEqual(report.groups, ['node', 'python'])
+    assert.deepEqual(report.skippedGroups, ['guides'])
+    assert.equal(report.translationHandoff, 'dispatched')
+    assert.match(renderReportMarkdown(report), /Git publisher/)
+    const runs = calls.filter(call => call.startsWith('workflow run'))
+    assert.equal(runs.length, 2)
+    assert.match(runs[0], /fetch-docs\.yml .* -f group=node,python -f publish=true -f target_branch=dev/)
+    assert.match(runs[1], /translation-dispatcher\.yml/)
+    assert.doesNotMatch(runs[1], /-f dispatch=/)
+})
+
+test('handoff modes match Fetch ownership and unknown groups or modes fail closed', () => {
+    const groups = ['guides', 'rest']
+    const legacy = buildHandoffPlan({groups})
+    assert.equal(legacy.fetch.inputs.group, 'guides,rest')
+    for (const guidesPublishMode of ['fetch', 'shadow', '']) {
+        assert.deepEqual(buildHandoffPlan({groups, guidesPublishMode}), legacy)
+    }
+    assert.deepEqual(buildHandoffPlan({groups: ['rest'], guidesPublishMode: 'git'}), buildHandoffPlan({groups: ['rest']}))
+    assert.throws(() => buildHandoffPlan({groups, guidesPublishMode: 'other'}), /GUIDES_PUBLISH_MODE/)
+    assert.throws(() => buildHandoffPlan({groups: ['guides', 'unknown'], guidesPublishMode: 'git'}), /HANDOFF_GROUP_UNKNOWN/)
+})
+
 test('runSharedDocsTranslationHandoff dispatches fetch, waits for success, then chains the dispatcher', () => {
     const {calls, runner} = ghRecorder()
     const report = runSharedDocsTranslationHandoff({
@@ -318,6 +370,32 @@ test('the handoff workflow stays single-flight, least-privilege, and never arms 
     // Dispatch inputs reach gh through env, never through shell interpolation.
     assert.doesNotMatch(handoffStep.run, /\$\{\{ inputs\./)
     assert.doesNotMatch(handoffStep.run, /\$\{\{ github\.event\./)
+})
+
+test('the workflow uses the Fetch mode for planning and preserves the skipped Guides evidence', () => {
+    const workflow = yaml.load(fs.readFileSync(WORKFLOW_PATH, 'utf8'))
+    assert.equal(workflow.env.GUIDES_PUBLISH_MODE, "${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}")
+    const steps = workflow.jobs.handoff.steps
+    assert.match(steps.find(step => step.id === 'handoff').if, /steps\.groups\.outputs\.groups != ''/)
+    assert.match(steps.find(step => step.uses?.startsWith('actions/upload-artifact')).if, /steps\.groups\.outcome == 'success'/)
+    assert.match(steps.find(step => step.name === 'Report the handoff state').run, /plan\.json/)
+})
+
+test('the CLI applies Git ownership to dry runs and explicit groups without invoking gh', () => {
+    const {spawnSync} = require('node:child_process')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-git-'))
+    for (const args of [['--groups', 'guides,java', '--dry-run'], ['--groups', 'guides']]) {
+        const out = path.join(dir, args[1] + '.json')
+        const run = spawnSync(process.execPath, [
+            path.join(__dirname, 'shared-docs-translation-handoff.js'),
+            '--repository', 'zilliztech/zdoc', ...args, '--out', out,
+        ], {encoding: 'utf8', env: {GUIDES_PUBLISH_MODE: 'git', PATH: dir}})
+        assert.equal(run.status, 0, run.stderr)
+        const report = JSON.parse(fs.readFileSync(out, 'utf8'))
+        assert.deepEqual(report.groups, args.includes('--dry-run') ? ['java'] : [])
+        assert.deepEqual(report.skippedGroups, ['guides'])
+        assert.equal(report.fetchRun, null)
+    }
 })
 
 test('the CLI plans a dry run without gh and writes the report artifact', () => {

@@ -16,7 +16,14 @@ Armed cycles carry three guards. A **source build gate** builds the current `dev
 
 ## Shared-docs post-merge translation handoff
 
-A [`shared-docs-translation-handoff.yml`](../.github/workflows/shared-docs-translation-handoff.yml) run starts on every master push that touches `shared-docs/**` English sources (PR-9/H15). It parses the push diff into the affected Fetch groups (an unknown `shared-docs/<dir>/` fails closed), dispatches the existing `fetch-docs.yml` with `group=<affected>`, `publish=true`, `target_branch=dev` — joining the same `docs-production-dev` durable queue as every other Fetch — and only after that Fetch run succeeds dispatches the existing `translation-dispatcher.yml` WITHOUT the `dispatch` input, so the dispatcher's own `TRANSLATION_DISPATCHER_DISPATCH` armed setting, selection, budget and single-flight controls decide whether a paid producer run actually starts. The handoff never dispatches `translate-codex.yml` directly and never bypasses the production queue. A push with no shared-docs group changes dispatches nothing; a Fetch watch timeout keeps `translation-handoff: pending` in the run summary and the hourly dispatcher schedule above picks the work up on its own. The workflow runs single-flight (`shared-docs-translation-handoff` concurrency) and uploads its `pending -> dispatched` report as an artifact.
+The [shared-docs handoff](../.github/workflows/shared-docs-translation-handoff.yml) runs on master pushes that touch `shared-docs/**`. It checks all affected groups and stops on unknown directories. `GUIDES_PUBLISH_MODE` determines which groups need Fetch.
+
+- In `git` mode the Git publisher writes Guides to `dev`. A Guides-only push records `translation-handoff: skipped` and starts no child workflow. The hourly dispatcher checks for translations after publication. A mixed push sends only the affected Reference groups to Fetch.
+- In `fetch` (default) and `shadow` modes the handoff includes Guides alongside any affected Reference groups.
+
+For groups that need Fetch, the handoff runs `fetch-docs.yml` with `publish=true` and `target_branch=dev` in the `docs-production-dev` queue. After Fetch succeeds it starts `translation-dispatcher.yml` without a `dispatch` override. The dispatcher's existing selection, budget, single-flight checks and `TRANSLATION_DISPATCHER_DISPATCH` setting control paid translation. If the Fetch watch times out the handoff stays pending and the hourly schedule checks again.
+
+Inspect `plan.json` in the `shared-docs-translation-handoff` artifact for the Fetch groups and any `skippedGroups`. A completed dispatch also records the run links in `report.json`.
 
 ### Target-movement rebaseline in `translate-codex`
 
