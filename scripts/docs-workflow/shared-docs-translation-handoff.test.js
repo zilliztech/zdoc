@@ -381,6 +381,35 @@ test('the workflow uses the Fetch mode for planning and preserves the skipped Gu
     assert.match(steps.find(step => step.name === 'Report the handoff state').run, /plan\.json/)
 })
 
+test('the planning step gates on Fetch groups and passes the original groups to the CLI', () => {
+    const {spawnSync} = require('node:child_process')
+    const {steps} = yaml.load(fs.readFileSync(WORKFLOW_PATH, 'utf8')).jobs.handoff
+    const script = steps.find(step => step.id === 'groups').run
+    const handoff = steps.find(step => step.id === 'handoff')
+    assert.equal(handoff.env.AFFECTED_GROUPS, '${{ steps.groups.outputs.requested }}')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-step-'))
+    // Only the list of changed paths is synthetic. Run the actual Bash and planning CLI.
+    fs.writeFileSync(path.join(dir, 'git'), '#!/bin/sh\nprintf "%s\\n" "$CHANGED_PATHS"\n', {mode: 0o700})
+    for (const [paths, expected] of [
+        ['shared-docs/guides/pages/example/lock.yaml', 'groups=\nrequested=guides'],
+        ['shared-docs/guides/pages/example/lock.yaml\nshared-docs/node/lane.yaml', 'groups=node\nrequested=node,guides'],
+    ]) {
+        const output = path.join(dir, 'output')
+        fs.writeFileSync(output, '')
+        const run = spawnSync('bash', ['-c', script], {
+            cwd: path.resolve(__dirname, '../..'),
+            encoding: 'utf8',
+            env: {
+                PATH: dir + path.delimiter + process.env.PATH, CHANGED_PATHS: paths,
+                BASE_SHA: 'a'.repeat(40), HEAD_SHA: 'b'.repeat(40), GUIDES_PUBLISH_MODE: 'git',
+                RUNNER_TEMP: dir, GITHUB_OUTPUT: output, GITHUB_REPOSITORY: 'zilliztech/zdoc',
+            },
+        })
+        assert.equal(run.status, 0, run.stderr)
+        assert.equal(fs.readFileSync(output, 'utf8').trim(), expected)
+    }
+})
+
 test('the CLI applies Git ownership to dry runs and explicit groups without invoking gh', () => {
     const {spawnSync} = require('node:child_process')
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handoff-git-'))
