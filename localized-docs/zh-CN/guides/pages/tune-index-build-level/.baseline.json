@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "tune-index-build-level",
-    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/tune-index-build-level.json",
-    "file_sha256": "4f76d5c73a2eb66f97dd7d58775a626b5f562f0f4159e41f2cbd4e1f7879dd64",
+    "file_sha256": "3bffd4d424ce22e9728843c784346a60e412396b5f66c16450a3037e4e0d801e",
     "channels": {
-      "current_sha256": "3159f9426c1423830309d77aa8ec1e9353ab21b02a983c0d8cca84c3723c3349",
-      "next_sha256": "3159f9426c1423830309d77aa8ec1e9353ab21b02a983c0d8cca84c3723c3349"
+      "current_sha256": "61e7af6e8ad62aa219cb878eec8694e141d5a496f29e39a77e040729868a33d7",
+      "next_sha256": "61e7af6e8ad62aa219cb878eec8694e141d5a496f29e39a77e040729868a33d7"
     }
   },
   "zh_reviewed": {
     "source_sha256": "0901f45649c8aa7e8a1282d8bfd317cf749bb329470b77d40bc5975744527d7b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T19:23:08.259Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "ee574ecbcb8d5dfa23183dda830452e908391b8389f5ef06c57b1ffa6c694b1f",
-      "zh_sha256": "2643248dd3e655636f841acdf6d267f37a2c506beca432dbc4f667756c11befc",
+      "en_sha256": "7fcb4dc58e7ad629d5c7551a4c9d00f2d5cd5b82b515c6efe9a83358c1d2d4b0",
+      "zh_sha256": "307b6d7778af79fa27163d4f35ccaed82eb79699880b9b2e2f9f1353ae6bbff0",
       "code_blocks": []
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "anchor": "set-build_level-programmatically",
-      "en_sha256": "154291f38ad9d7dffeeff3ad45e7e047b351571060bd31b1b201f7eebd8514da",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "725ece58fe3257da1f99295df9b89c3a37cd651852d51fb54440f18fb4256459",
       "code_blocks": [
         {
@@ -105,7 +105,7 @@
     },
     {
       "anchor": "set-build_level-one-the-zilliz-cloud-console",
-      "en_sha256": "09fdadae816fe9433667635f26c5368be071bb4f13a69cf86639b4debbbab621",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "4eb783302b361ea5bf43b32432d93cbf13558d1181dfca723180c1023ace380b",
       "code_blocks": []
     }
