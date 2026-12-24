@@ -14,52 +14,58 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0901f45649c8aa7e8a1282d8bfd317cf749bb329470b77d40bc5975744527d7b",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-24T00:11:00.349Z"
+    "source_sha256": "5a00ffa5f29af6c77efd97bb61f6f4523bd5582848999670439363140c01d474",
+    "reviewed_pr": 2707,
+    "updated_at": "2026-12-24T01:10:17.183Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
       "en_sha256": "7fcb4dc58e7ad629d5c7551a4c9d00f2d5cd5b82b515c6efe9a83358c1d2d4b0",
-      "zh_sha256": "307b6d7778af79fa27163d4f35ccaed82eb79699880b9b2e2f9f1353ae6bbff0",
+      "zh_sha256": "a4609838c66fe9bb133fdc20b4bd8a2ce09e7f81f8d70ea8439fd7862722adf1",
       "code_blocks": []
     },
     {
       "anchor": "overview",
       "en_sha256": "11be20beda276ecc6b5241ea73cde1ecd537fcc806e4baec2067333fc79addd4",
-      "zh_sha256": "cf55676ff16db4f3edbb2af2b6fd8dd7541f1081816e2c1df76f064bf696611e",
+      "zh_sha256": "c59d365f5a1eba9efdd1a089e0f2bafd793f522f131759237632b2c568ea4956",
       "code_blocks": []
     },
     {
       "anchor": "performance-optimized-clusters",
       "en_sha256": "66eb636c767f3f2c310be308264f7fbf9b7cb0cb9bacf2cae1a4e19c6539aa0f",
-      "zh_sha256": "efaaa640742c0dc6e9afbe313fbcc61a020b9baa13f7c20eb4f00c8f415d966a",
+      "zh_sha256": "31d2a72f6d4c4f037bc12cb547b91668e95ca41351b172a6d08c52bce3a99938",
       "code_blocks": []
     },
     {
       "anchor": "capacity-optimized-clusters",
       "en_sha256": "3e9d4e90889a755eaaf29f1df290268755ab8e8ff63898cbc947ab133a754131",
-      "zh_sha256": "a011955c1874ee5fb91eebe9377204d3e0e3c6218467f87974618c5c30aee2a3",
+      "zh_sha256": "58b9aa3887f6be4140c0444c2fa878e87027e9193ea6a6d1ae008d9936097e90",
+      "code_blocks": []
+    },
+    {
+      "anchor": "tiered-storage-clusters",
+      "en_sha256": "c2b5ffdd6c0e0044c0a3082b6160f3028013ad060d9fb8db3369df38f76ea3f9",
+      "zh_sha256": "6bbd19db31f6e1849dd07e02bcebd7bf383ee6f7eefb964c7a526eae781b5e3c",
       "code_blocks": []
     },
     {
       "anchor": "limits",
       "en_sha256": "a887dd401cbfdedaf05110e11e0750692ef749781c3acb27ab1061cd5039473e",
-      "zh_sha256": "890acf71529d28a96777801ca4b4373eef83d1ebf9bd981375f306551431a240",
+      "zh_sha256": "6ba75aa3f6c72cd15b4e475b372cf7ecc121c7cfe6e6cb08c474e04cd795ff1d",
       "code_blocks": []
     },
     {
       "anchor": "procedure",
       "en_sha256": "54a22157b2f618e37956a8a52bf873b8d01afb9cc88c96d65484651992b2395d",
-      "zh_sha256": "1a761f55e1de0262abfaf3da5426eef727a1055522d32e83c8099c5991df8ffc",
+      "zh_sha256": "8cf12b7df0e3e158a04c3b3c6f1c38643fed919537673b5abd7f08f9152909eb",
       "code_blocks": []
     },
     {
       "anchor": "set-build_level-programmatically",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "725ece58fe3257da1f99295df9b89c3a37cd651852d51fb54440f18fb4256459",
+      "zh_sha256": "d2413473c8ef7ae117396282f042cc44afef4f4e68257af15182b4196e1d11e3",
       "code_blocks": [
         {
           "lang": "python",
@@ -106,7 +112,7 @@
     {
       "anchor": "set-build_level-one-the-zilliz-cloud-console",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "4eb783302b361ea5bf43b32432d93cbf13558d1181dfca723180c1023ace380b",
+      "zh_sha256": "19b956e6aff5c435ff5b3ed218bd82a963f07bfb81cb4d3bb707b7dfdbdc01ba",
       "code_blocks": []
     }
   ]
