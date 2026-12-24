@@ -447,7 +447,20 @@ function canSkipSharedGeneration({
   baselineRoot,
   imageBaseUrl = 'https://assets.zilliz.com',
   allowDevPageIndexDrift = false,
+  prefetchBaselineSnapshot = false,
 }) {
+  function verifyBaseline(snapshot, authority) {
+    // A blob:none checkout can have today's files but lack the snapshot used
+    // to activate them. The evidence reader intentionally forbids lazy fetch.
+    // Let Git materialize just that historical path before the normal checks.
+    if (prefetchBaselineSnapshot && authority.baseline_snapshot) {
+      const prior = requireSha40(authority.dev_commit, 'shared authority dev_commit')
+      git(baselineRoot, ['--no-replace-objects', '--no-lazy-fetch', 'merge-base', '--is-ancestor', prior, 'HEAD'])
+      git(baselineRoot, ['--no-replace-objects', 'cat-file', '-e', `${prior}:${EN_SNAPSHOT_PATH}`])
+    }
+    sharedPagePublication.publishedEvidence(baselineRoot, snapshot)
+  }
+
   const inputIds = Object.keys(preparation?.inputs || {}).sort(compareCodePoints)
   const hasErrors = Array.isArray(preparation?.errors) && preparation.errors.length > 0
   const hasRetired = Array.isArray(preparation?.retired) && preparation.retired.length > 0
@@ -489,7 +502,7 @@ function canSkipSharedGeneration({
       return { skip: false, noSharedPages: false, reason: 'candidate-snapshot-has-shared-records' }
     }
     try {
-      sharedPagePublication.publishedEvidence(baselineRoot, previousSnapshot)
+      verifyBaseline(previousSnapshot, baselineAuthority)
     } catch (error) {
       return { skip: false, noSharedPages: false, reason: `retained-authority-evidence-failed:${error.message}` }
     }
@@ -653,7 +666,7 @@ function canSkipSharedGeneration({
 
   // Authenticate baseline publication evidence and every receipt against the candidate projection.
   try {
-    sharedPagePublication.publishedEvidence(baselineRoot, previousSnapshot)
+    verifyBaseline(previousSnapshot, baselineAuthority)
     for (const recordId of inputIds) {
       const candidateRecord = candidateClone.records.find(row => row.record_id === recordId)
       sharedPagePublication.validatePublishedReceipt(receiptsByRecordId.get(recordId), candidateRecord, {
@@ -794,6 +807,7 @@ function preserveUnchangedCloudPublicationAuthority({ buildWorktree, baselineWor
 
 async function buildAndValidateEnglishSite({
   timing,
+  production,
   buildWorktree,
   baselineWorktree,
   masterSha,
@@ -852,6 +866,7 @@ async function buildAndValidateEnglishSite({
           baselineRoot: baselineWorktree,
           imageBaseUrl: enImageBaseUrl,
           allowDevPageIndexDrift: !sitePlan.needsUpstreamMilvusRepo && !forceSharedRebuild,
+          prefetchBaselineSnapshot: production,
         })
       : { skip: false, noSharedPages: false, reason: forceSharedRebuild ? 'rebuild-all' : 'needs-upstream-milvus-repo' }
 
@@ -2005,6 +2020,7 @@ async function publishPureGitGuides(options = {}) {
         seedWorktreeFromBaseline(enBuildWorktree, baselineWorktree, effectiveMasterAuthoritativePaths)
         enSummary = await buildAndValidateEnglishSite({
           timing,
+          production,
           buildWorktree: enBuildWorktree,
           baselineWorktree,
           masterSha,

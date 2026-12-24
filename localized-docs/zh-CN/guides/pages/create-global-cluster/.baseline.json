@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "create-global-cluster",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/management/clusters/global-cluster/create-global-cluster.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/create-global-cluster.json",
-    "file_sha256": "c8899af3534bc54bbcb0d333e482472447f7da2df9810ba67cf1a8851a1d82b3",
+    "file_sha256": "51409f8805bc15d3382b8d75d323fe5fc97256cecb1c91a699a07a19609fb065",
     "channels": {
-      "current_sha256": "cda07dad970830b9aa96afda9b451784abb60b0b205574892b8e1a8493baac9a",
-      "next_sha256": "cda07dad970830b9aa96afda9b451784abb60b0b205574892b8e1a8493baac9a"
+      "current_sha256": "2e34c84ed69bbe40bbf06284b35ecc09dd8cccaf0c553cf4bcfca6df1b34f9ad",
+      "next_sha256": "2e34c84ed69bbe40bbf06284b35ecc09dd8cccaf0c553cf4bcfca6df1b34f9ad"
     }
   },
   "zh_reviewed": {
     "source_sha256": "0e99f5cdb79184c7fc68674988912a842c3783f27224dfb8b4e98c164136f4c4",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T03:53:00.136Z"
+    "updated_at": "2026-12-24T08:26:21.524Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "before-you-start",
-      "en_sha256": "18cf4ab84aa2662159b196434f0a67730802707c2fd81bf31838779264771d08",
-      "zh_sha256": "95a5ed697c22b965e11f583c1027f06f4334215d4afb91d484d7e2574600082e",
+      "en_sha256": "4bc575e2e735d3ce6cc841445b6b78d540fe80b906be9694369cd24433c8e007",
+      "zh_sha256": "cca72ca339cb77cfef01597abaad4f6c0a1b03f9a4e3bd19a97e89ca408b0e74",
       "code_blocks": []
     },
     {

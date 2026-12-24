@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "create-cluster",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/management/clusters/dedicated-cluster/create-cluster.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/create-cluster.json",
-    "file_sha256": "4e9fc76941f39b6db6ec4fd6c9ab062650be1d8b15fe6b719dd50f50e40bb49b",
+    "file_sha256": "46f191a6b824f51f0c8b37aaf58d4451470972654ab4315ec9edf4f1d0ebf60f",
     "channels": {
-      "current_sha256": "612e46a4a6b4005c02fa2e9501d3e33bdfc4b5f31b72ec4f973abf6eaa0c5643",
-      "next_sha256": "612e46a4a6b4005c02fa2e9501d3e33bdfc4b5f31b72ec4f973abf6eaa0c5643"
+      "current_sha256": "a0085096dd66334fa6954795a09128f70180eba66f086bd8b49af3b1ca06599e",
+      "next_sha256": "a0085096dd66334fa6954795a09128f70180eba66f086bd8b49af3b1ca06599e"
     }
   },
   "zh_reviewed": {
     "source_sha256": "29d08a068324a1be376ab81170289cb6044f0a3223674870d433acc97416201b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-24T08:24:51.235Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -32,5 +32,25 @@
       "zh_sha256": "e9977d6cf7a06ba83234049f9f1df93252e3bc20fb7253d0853699d4e49dec54",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "4e9fc76941f39b6db6ec4fd6c9ab062650be1d8b15fe6b719dd50f50e40bb49b"
+    },
+    "items": [
+      {
+        "id": "ecea8ed169b7",
+        "section": "create-a-dedicated-cluster",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "46f191a6b824f51f0c8b37aaf58d4451470972654ab4315ec9edf4f1d0ebf60f"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }
