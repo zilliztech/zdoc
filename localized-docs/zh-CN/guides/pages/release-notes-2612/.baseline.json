@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "3eada4d7be0f5c840b28eaccfe1ae6c1e6de871cf3aac106f2dea524a022cab6",
+    "source_sha256": "f29f5f589d30d9e66406f1908b146630450cf974059baf1c1dd41cd3a8a15754",
     "reviewed_pr": 2602,
     "updated_at": "2026-12-24T08:33:12.639Z"
   },
@@ -83,8 +83,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
-      "sha256": "195a7840b92f494b0d02d0b30964283387779cfa6c7b84de1110e9cea998d36f"
+      "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+      "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
     },
     "items": [
       {
@@ -97,7 +97,11 @@
           "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
         },
         "origin": "fallback",
-        "zh_section_sha256": "0c12a2b518fb9759522ae30d71cc5bcedc1101a0c68bbca7ca341dfd3c35ec6a"
+        "zh_section_sha256": "0c12a2b518fb9759522ae30d71cc5bcedc1101a0c68bbca7ca341dfd3c35ec6a",
+        "decision": {
+          "action": "verified",
+          "note": "已对照 12 月 21 日的英文变更。中文已明确全球集群兼容 Milvus 3.0.x，未保留旧的创建或转换限制。"
+        }
       },
       {
         "id": "906dbc15945e",
@@ -109,7 +113,11 @@
           "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
         },
         "origin": "fallback",
-        "zh_section_sha256": "c9462bffe7f81eb4f13d5f05a7186d0f6603a04daf86a7720647076fb188c848"
+        "zh_section_sha256": "c9462bffe7f81eb4f13d5f05a7186d0f6603a04daf86a7720647076fb188c848",
+        "decision": {
+          "action": "verified",
+          "note": "12 月 7 日的中文已说明可选 Milvus 2.6 或已开放的 3.0，默认版本自动选中，未将 3.0 标为公测。"
+        }
       },
       {
         "id": "3885894162ec",
@@ -121,7 +129,11 @@
           "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
         },
         "origin": "fallback",
-        "zh_section_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967"
+        "zh_section_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967",
+        "decision": {
+          "action": "verified",
+          "note": "中文 StructArray 标题没有公测标记，保留了英文沿用的原锚点，以免已发布的链接失效。"
+        }
       },
       {
         "id": "7ed262917746",
@@ -133,7 +145,11 @@
           "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
         },
         "origin": "fallback",
-        "zh_section_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967"
+        "zh_section_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967",
+        "decision": {
+          "action": "verified",
+          "note": "中文已说明标量 Array、可空子字段及创建或升级到 Milvus 3.0 的方式，没有要求加入公测。"
+        }
       },
       {
         "id": "93a13cf54c7e",
@@ -145,7 +161,11 @@
           "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
         },
         "origin": "fallback",
-        "zh_section_sha256": "efef29a420fc3ebbd083a0a2b0b3d9c507ccd258f4c75dc6d2460bacef6951c9"
+        "zh_section_sha256": "efef29a420fc3ebbd083a0a2b0b3d9c507ccd258f4c75dc6d2460bacef6951c9",
+        "decision": {
+          "action": "keep-local",
+          "note": "12 月 7 日的中文已说明兼容 Milvus v3.0.x 及以上的 Dedicated 集群可使用 Function Chain。中国站在 12 月 21 日的版本说明中介绍定时 Snapshot，保留该日期和本地编排。"
+        }
       }
     ]
   }

@@ -105,18 +105,6 @@ description: "(placeholder)"
 
         可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
 
-## 将 Dedicated Collection 用作 External Collection 数据源\{#use-a-dedicated-collection-as-an-external-collection-source-public-preview}
-
-Lake-Search 可以直接查询 Dedicated 集群中的常规 Collection，而无需导出到对象存储。目标 Lake-Search Database 和源集群必须位于同一项目和同一区域。此功能在受支持的 AWS 区域中的 Enterprise SaaS 上提供。
-
-- **配置数据源。** 使用 SDK 或 RESTful API 将 `external_source` 指向兼容 Milvus v3.0.x 集群上的 Dedicated Collection。
-
-- **投影所选字段。** 您可以映射支持的 Struct 和 Array 字段，并从源 Collection 中选择 StructArray 子字段。
-
-- **刷新 Collection。** 刷新您的 External Collection，以获取源中的更改。使用一个对源具有读取权限、对目标具有读写权限的 API Key。
-
-详情请参阅 [将 Dedicated 集群中的 Collection 用作数据源](/docs/use-collection-from-a-dedicated-cluster-as-data-source) 和 [External Collection 限制](/docs/external-collection-limits)。
-
         ## 功能增强（Enhancements）\{#enhancements}
 
         - <strong>通过控制台向 Managed Volume 上传文件。</strong>打开目标 Managed Volume 的 **文件**页签，点击**上传文件**，选择本地文件或文件夹。更多内容，可以查看[Managed Volume](./managed-volume)。
