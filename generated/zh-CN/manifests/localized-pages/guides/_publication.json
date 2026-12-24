@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "13736fa318d24449dcc59f20182a25557ba5136a33872685ba2e587e1f98257e",
+  "effective_sha256": "96725fc4e4820514f98536bf81c0e16b3fe2d8ba75be030b2c95e0675e23386e",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1569,7 +1569,7 @@
       "page": "release-notes-2612",
       "page_url": "tutorials/get-started/release-notes/release-notes-2612",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
-      "output_sha256": "68c034fcc5985495948ea49a187a4951ee535d90c384c260947b7ed511f1d394"
+      "output_sha256": "bc46e9b9f8cd83f4b03955af167ee9bb70d734b9f9dd56e53cdeaa9f9853acb9"
     },
     {
       "page": "release-notes-270",
@@ -1767,7 +1767,7 @@
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json",
-      "output_sha256": "fdd8516d0a024025fc6a1d61aeddee80dde2304ed2078c1c480ce6f51b113735"
+      "output_sha256": "ad1da022541f13ffea64cbb917c7095d643657f6571f4fe2ed431c0ee716a842"
     },
     {
       "page": "slow-log-reference",

@@ -100,12 +100,6 @@ import Grid from '@site/src/components/Grid';
 
         更多内容，可以查看[平台审计日志](/docs/view-activities)。
 
-        ## StructArray 支持标量 Array 和可空子字段\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
-
-        在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
-
-        可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
-
         ## 监控湖检索型集群和查看用量\{#monitor-lake-search-activity-and-usage}
 
         您可以在控制台查看集群活动，分析单次请求，并下载账单中的计算用量明细。
@@ -119,6 +113,12 @@ import Grid from '@site/src/components/Grid';
         - <strong>下载用量明细。</strong>按账单导出 Query CU 或 Indexing CU 用量的 CSV 文件。
 
         更多内容，可以查看[监控湖检索型集群](./monitor-lake-search-clusters)和[了解湖检索型用量](./understand-lake-search-usage)。
+
+        ## StructArray 支持标量 Array 和可空子字段\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
+
+        在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
+
+        可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
 
         ## 功能增强（Enhancements）\{#enhancements}
 

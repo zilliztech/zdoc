@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-24T09:37:37.759Z",
+  "generated_at": "2026-12-24T10:05:20.187Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -1741,7 +1741,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "bb7c992ee7c4b6c4a3402bcffedb0a05b18af9d7a2a747ef9577398ffd3936fd",
+        "inputs_sha256": "8aa881e64c853934ba518fc735b025314109163c833ee02cfaeeee3186bfefdc",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {
@@ -11110,7 +11110,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "e930c53e26ee62719a6fb1a5e35bfebfaa1f05f7c69ca3c35262fe4f8a6e6321",
+        "inputs_sha256": "c795c4d63555929cdb3e10c695c81920ae08680e6b9cbfad2432a3e71cd9487b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -18774,7 +18774,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "e930c53e26ee62719a6fb1a5e35bfebfaa1f05f7c69ca3c35262fe4f8a6e6321",
+        "inputs_sha256": "c795c4d63555929cdb3e10c695c81920ae08680e6b9cbfad2432a3e71cd9487b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -27984,7 +27984,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "bb7c992ee7c4b6c4a3402bcffedb0a05b18af9d7a2a747ef9577398ffd3936fd",
+        "inputs_sha256": "8aa881e64c853934ba518fc735b025314109163c833ee02cfaeeee3186bfefdc",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {

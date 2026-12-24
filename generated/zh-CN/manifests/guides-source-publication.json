@@ -1468,7 +1468,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/single-vector-search.md",
-      "sha256": "d661069ac8f348a440043a86d7e87be417bd427d1a2909978823d63489365550",
+      "sha256": "b9888f2db0b253cec23f547a530e55cef31ea2560f233ee80fe1b4d393b3330d",
       "docToken": "zh-single-vector-search",
       "revisionId": null
     },
@@ -3202,7 +3202,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/single-vector-search.md",
-      "sha256": "fdd8516d0a024025fc6a1d61aeddee80dde2304ed2078c1c480ce6f51b113735",
+      "sha256": "ad1da022541f13ffea64cbb917c7095d643657f6571f4fe2ed431c0ee716a842",
       "docToken": "zh-single-vector-search",
       "revisionId": null
     },
@@ -3628,7 +3628,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2612.md",
-      "sha256": "68c034fcc5985495948ea49a187a4951ee535d90c384c260947b7ed511f1d394",
+      "sha256": "bc46e9b9f8cd83f4b03955af167ee9bb70d734b9f9dd56e53cdeaa9f9853acb9",
       "docToken": "zh-release-notes-2612",
       "revisionId": null
     },
