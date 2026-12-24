@@ -353,6 +353,57 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     expect(githubAdapter.pushCalls).toHaveLength(0)
   })
 
+  it('keeps the material finding in the digest after the bot PR merges, without a second write or review charge', async () => {
+    const work = await makeTempDir()
+    const root = join(work, 'localized-docs/zh-CN/guides')
+    const page = 'delete-entities'
+    const dir = join(root, 'pages', page)
+    const devRoot = join(work, 'dev')
+    await seedGroupRoot(root)
+    await mkdir(dir, { recursive: true })
+    const old = await writeVerifiedDevPage(devRoot, page, COMMIT_1, makeEnMdx('Title', '# Title\n\nLimit 50 GB.\n'))
+    const baseline = createBaselineFromSnapshots(page, old, '# 标题\n\n容量限制为 50 GB。\n')
+    const reviewed = '# 标题\n\n容量上限为 50 GB。\n'
+    baseline.zh_reviewed.source_sha256 = sha256Hex(reviewed)
+    await writeFile(join(dir, 'page.yaml'), 'schema_version: 1\nmode: incremental\nen_source:\n  shared_page: delete-entities\n')
+    await writeFile(join(dir, 'source.md'), reviewed)
+    await writeFile(join(dir, '.baseline.json'), JSON.stringify(baseline))
+    const current = await writeVerifiedDevPage(devRoot, page, COMMIT_2, makeEnMdx('Title', '# Title\n\nLimit 80 GB.\n'))
+    const githubAdapter = new FakeGitHubPrAdapter()
+    const run = async (name: string) => {
+      const out = join(work, name)
+      const code = await runSchedule({ root, out, devRoot, devCommit: COMMIT_2, localeContractRoot: REPO_ROOT }, {
+        githubAdapter, repositoryRoot: work, write: () => {},
+        llmProvider: new FakeDraftLlmProvider({ responder: () => { throw new Error('must preserve reviewed content') } }),
+        enSnapshotReader: async req => ({ snapshot: req.devCommit === COMMIT_1 ? old : current }),
+      })
+      expect(code).toBe(0)
+      return JSON.parse(await readFile(join(out, 'schedule-summary.json'), 'utf8')) as ScheduleSummaryFile
+    }
+    const first = await run('first')
+    expect(first.prs[0]).toMatchObject({ todoCount: 1, requiredCount: 1, draftedUnits: 0 })
+    expect(githubAdapter.createCalls[0].body).toContain('容量上限为 80 GB。')
+    const pr = await run('active')
+    expect(pr.pending_review?.[0].url).toMatch(/pull\/100$/)
+    const files = githubAdapter.branchFiles.get(first.prs[0].branch)!
+    const tracked = [...files.keys()].find(file => file.endsWith('/.baseline.json'))!
+    files.set(tracked, '{"review_state":{"items":[]}}')
+    const invalid = await run('invalid')
+    expect(invalid.blocked[0]?.reason).toBe('baseline-invalid')
+    expect(invalid.skipped_pages).toHaveLength(0)
+    for (const [file, text] of Object.entries(githubAdapter.pushCalls[0].files)) await writeFile(join(work, file), text)
+    githubAdapter.prsByBranch.clear()
+    const merged = await run('merged')
+    expect(merged.pending_review?.[0].items[0].observed_en.commit).toBe(COMMIT_2)
+    expect(merged.should_notify).toBe(true)
+    expect(merged.blocked).toHaveLength(0)
+    expect(merged.skipped_pages).toHaveLength(0)
+    expect(githubAdapter.pushCalls).toHaveLength(1)
+    expect(githubAdapter.createCalls).toHaveLength(1)
+    expect(githubAdapter.dispatchCalls).toHaveLength(3)
+    expect(await readFile(join(dir, 'source.md'), 'utf8')).toBe(reviewed)
+  })
+
   it('opens a rolling PR, updates it on subsequent EN change, handles deferred silent skip & dual-diff notify once, and dispatches validation', async () => {
     const work = await makeTempDir()
     const root = join(work, 'localized-docs/zh-CN/guides')

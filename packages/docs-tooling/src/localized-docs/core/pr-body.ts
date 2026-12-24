@@ -1,6 +1,7 @@
 import { validateSourceShell } from './assemble.ts'
 import type { ReviewTodo, ReviewTodoKind } from './diff.ts'
 import type { DraftPageResult } from './draft.ts'
+import { isMaterialVerdict, needsDecision, pendingItems, type ReviewItem } from './review-state.ts'
 import { projectChannelText } from './sections.ts'
 
 export type { ReviewTodo, ReviewTodoKind }
@@ -61,6 +62,8 @@ export interface PrBodyInput {
     mdxAndChannelPassed: boolean
     linksAndImagesChecked?: boolean
   }
+  draftedUnits?: number
+  previousFindings?: ReviewItem[]
   sourceChanged?: boolean
   reviewTodos: ReviewTodo[]
   localeContractWarnings?: string[]
@@ -99,7 +102,8 @@ function formatSectionLabel(anchor: string): string {
 }
 
 function formatIndentedEvidence(label: string, value: string): string {
-  const sanitized = sanitizeControlledMarkerText(value).trim()
+  const text = sanitizeControlledMarkerText(value).trim()
+  const sanitized = text.length > 1600 ? text.slice(0, 1600) + '…（节选，请参阅完整页面）' : text
   const lines = sanitized.split(/\r?\n/)
   if (lines.length === 1) {
     return `  - ${label}：\`${lines[0].replace(/`/g, "'")}\``
@@ -437,6 +441,89 @@ export function buildSingleFileEnglishDiff(
   }
 }
 
+// A writer reviews the outcome. The alignment algorithm and raw identifiers
+// are useful when debugging, so keep them inside the evidence disclosure.
+const reviewActions = ['先核实英文', '建议改中文', '需要判断', '复核已写入的中文', '初判已同步'] as const
+type ReviewAction = typeof reviewActions[number]
+
+function reviewAction(todo: ReviewTodo): ReviewAction {
+  if (todo.autoApplied) return '复核已写入的中文'
+  switch (todo.review?.verdict) {
+    case 'source-conflict': return '先核实英文'
+    case 'partial':
+    case 'missing': return '建议改中文'
+    case 'aligned': return '初判已同步'
+    default: return '需要判断'
+  }
+}
+
+function writerContext(todo: ReviewTodo): string {
+  switch (todo.kind) {
+    case 'interstitial-zh':
+    case 'ambiguous-merge':
+    case 'ambiguous-split':
+      return todo.autoApplied ? '中英文分段不同，已按新英文起草，请检查衔接和遗漏。'
+        : '中英文分段不同，保留了中文原有的段落安排。'
+    case 'manual-zh-conflict': return '中文经过人工修订，保留原文。'
+    case 'heading-rename': return todo.zhCurrent
+      ? '标题或链接锚点有变化，请核对小节标题和旧链接。'
+      : '找不到对应的中文小节，请先核对标题和旧链接。'
+    case 'code-conflict': return '核对中国站定制代码，确认是否需要同步本次英文修改。'
+    case 'en-deleted': return todo.autoApplied === 'removed' ? '英文已删除，中文已同步删除。'
+      : '英文已删除，请判断中文是否仍需保留。'
+    default: return sanitizeInline(todo.title)
+  }
+}
+
+function reviewProse(value: string): string {
+  return sanitizeInline(value).replace(/@/g, '＠').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/([`\\[\]()*_])/g, '\\$1')
+}
+
+function reviewLocation(todo: ReviewTodo, input: PrBodyInput): string {
+  const anchor = todo.sectionAnchor ?? '__h1__'
+  const section = todo.zhLocation
+  const title = section?.label || (todo.kind === 'heading-rename' ? todo.enAfter?.split('\n')[0]?.replace(/^\s*#{1,6}\s+|\\?\{#.*\}$/g, '') : '')
+  const label = title && anchor !== '__h1__' ? reviewProse(title) : formatSectionLabel(anchor)
+  const url = formatSafeUrl(input.links?.zhRenderedUrl)
+  return section?.line && url ? `[${label}](${url}?plain=1#L${section.line})` : label
+}
+
+function requiresDecision(todo: ReviewTodo): boolean {
+  return Boolean(todo.reviewId && todo.review && isMaterialVerdict(todo.review.verdict))
+}
+
+function renderDecisionHelp(lines: string[], input: PrBodyInput): void {
+  const pending = input.reviewTodos.filter(t => t.reviewId)
+  const previous = input.previousFindings ?? []
+  if (!pending.length && !previous.length) return
+  const required = pending.filter(requiresDecision)
+  const held = previous.filter(needsDecision)
+  const requiredCount = required.length + held.length
+  const first = required[0]?.reviewId ?? held[0]?.id ?? pending[0]?.reviewId ?? previous[0].id
+  if (previous.length) {
+    lines.push('### 上次审校尚未确认的内容', '')
+    for (const item of previous) {
+      const note = item.decision ? ` 暂缓原因　${reviewProse(item.decision.note)}` : ''
+      lines.push(`- \`${item.id}\` · dev@${shortCommit(item.observed_en.commit)} · ${formatSectionLabel(item.section)}　${reviewProse(item.reason)}${note}`)
+    }
+    lines.push('')
+  }
+  lines.push('### 记录审校决定', '')
+  if (requiredCount) {
+    lines.push(`合并前请处理 **${requiredCount} 项**。请在本 PR 的分支上记录决定，提交更新后的 \`.baseline.json\` 和正文改动。`, '')
+  }
+  for (const item of pending) {
+    const action = requiresDecision(item) ? '需处理' : '待核实'
+    lines.push(`- ${action} · ${reviewLocation(item, input)} · \`${item.reviewId}\``)
+  }
+  lines.push('')
+  lines.push('选择已修改正文（`fixed`）、已核实无须修改（`verified`）、保留中国站差异（`keep-local`）或暂缓（`defer`）。未确认或暂缓的事项会保留在每日摘要中。', '')
+  lines.push('例如，修正对应小节后可运行这条命令。请根据实际决定修改编号和理由。', '')
+  lines.push('```sh', `pnpm docs-tooling localized-docs resolve-review --page ${input.pageId} --id ${first} --action fixed --note "已按英文修正对应中文小节"`,
+    '```', '')
+}
+
 export function renderPrBody(input: PrBodyInput): string {
   const manualLabel = input.manualLabel ?? 'Cloud Guides'
   const isInitial = input.mode === 'initial'
@@ -463,7 +550,7 @@ export function renderPrBody(input: PrBodyInput): string {
     ? `[查看完整中文渲染页（\`source.md\`）](${zhRenderedUrl})`
     : '请打开中文原文，对照本次英文改动审校。'
   const scope = input.sourceChanged === false
-    ? '仅更新翻译基线，中文正文未改动。请对照英文改动核实原译文是否仍然适用。'
+    ? '仅更新翻译基线，中文正文未改动。请核对下方英文变化和中文原稿。'
     : '请在 **Files changed** 中核对 `source.md` 的改动。'
 
   const channelDiffs = input.channelDiffSections ?? []
@@ -482,45 +569,56 @@ export function renderPrBody(input: PrBodyInput): string {
   )
   checkBadges.push(`${input.autoChecks.mdxAndChannelPassed ? '✅' : '❌'} MDX 与双通道边界校验`)
 
-  const lines: string[] = [
+  const groups = reviewActions.map(action => ({
+    action, items: input.reviewTodos.filter(todo => reviewAction(todo) === action),
+  })).filter(g => g.items.length)
+  const summary = groups.map(g => `${g.action} ${g.items.length}`).join(' · ')
+  const required = input.reviewTodos.filter(requiresDecision).length + (input.previousFindings?.filter(needsDecision).length ?? 0)
+  const modeled = input.reviewTodos.filter(t => t.review?.origin === 'model').length
+  const disposition = required ? `**合并前需处理 ${required} 项。** ` : ''
+  const units = input.draftedUnits !== undefined ? `送译 ${input.draftedUnits} 个单元` : ''
+  const reviewed = modeled ? `模型审校 ${modeled} 项` : ''
+  const lines = [
     `## 中文 Guides 翻译审校：\`${sanitizeInline(input.pageId)}\``,
     '',
-    reviewEntryLine,
+    disposition + scope, '',
+    [summary, units, reviewed].filter(Boolean).join(' · '),
     '',
-    scope,
+    [reviewEntryLine, enSourceUrl ? `[查看英文原文](${enSourceUrl})` : ''].filter(Boolean).join(' · '),
     '',
-    '- **确认无误**　进入 **Files changed → Review changes → Approve → Submit review**，一次批准整篇译文。',
-    '- **需要修改**　选择 **Request changes** 并说明原因。',
-    '',
-    '若 `localized-docs-validate` 提示「等待审校」，批准后会自动重跑。若有新提交，请重新审校。',
-    '',
-    `- **类型**：${modeLabel}（${sanitizeInline(manualLabel)}）`,
-    `- **英文来源**：${enVersionLine}`,
-    `- **通道差异**：${channelStatusLine}`,
-    `- **自动检查**：${checkBadges.join(' · ')}`,
-    '',
+    `### 审校重点（${todoCount} 项）`, '',
+    REVIEW_TODOS_START_MARKER, '',
   ]
 
-  if (input.localeContractWarnings && input.localeContractWarnings.length > 0) {
-    lines.push('### 术语契约告警')
-    lines.push('')
-    for (const warning of input.localeContractWarnings) {
-      lines.push(`- ${sanitizeInline(warning)}`)
-    }
-    lines.push('')
-  }
-
-  lines.push(`### 审校重点（${todoCount} 项）`)
-  lines.push('')
-  lines.push(REVIEW_TODOS_START_MARKER)
-  if (todoCount === 0) {
-    lines.push('本次没有额外的审校重点。')
-  } else {
-    for (const todo of input.reviewTodos) {
+  if (!todoCount) lines.push('本次没有额外的审校重点。', '')
+  for (const { action, items } of groups) {
+    lines.push(`#### ${action}（${items.length}）`, '')
+    for (const todo of items) {
+      const review = todo.review
+      const id = todo.reviewId ? ` · \`${todo.reviewId}\`` : ''
+      const location = reviewLocation(todo, input)
+      const reason = review ? reviewProse(review.reason) : writerContext(todo)
+      lines.push(`**${location}**　${reason}`, '')
+      if (review?.verdict === 'localized') lines.push('请确认是否保留中国站的差异。', '')
+      if (review?.evidence) {
+        for (const quote of review.evidence) lines.push(`> ${reviewProse(quote)}`, '')
+      }
+      if (review?.suggestion) {
+        lines.push(`**建议替换（未写入）**　\`${sanitizeInline(review.suggestion).replace(/`/g, "'").replace(/@/g, '＠')}\``, '')
+      }
       const anchorTag = todo.sectionAnchor ? ` · ${formatSectionLabel(todo.sectionAnchor)}` : ''
-      lines.push(
-        `- **${sanitizeInline(todo.title)}**（\`${todo.kind}\`${anchorTag}）：${sanitizeInline(todo.details)}`,
-      )
+      const context = review ? writerContext(todo) : ''
+      lines.push('<details>', '<summary>查看改前、改后英文和中文对照</summary>', '')
+      if (context) lines.push(context, '')
+      const trace = `（\`${todo.kind}\`${anchorTag}${id}）`
+      if (review) {
+        const source = { model: '模型审校', rule: '本地规则', fallback: '需人工核对' }[review.origin]
+        lines.push(`- ${source}${trace}`)
+        if (todo.kind === 'heading-rename') lines.push(`  - ${sanitizeInline(todo.details)}`)
+      } else {
+        lines.push(`- **${sanitizeInline(todo.title)}**${trace}：${sanitizeInline(todo.details)}`)
+      }
+
       if (todo.enBefore !== undefined && todo.enBefore.trim()) {
         lines.push(formatIndentedEvidence('英文改前', todo.enBefore))
       }
@@ -547,11 +645,34 @@ export function renderPrBody(input: PrBodyInput): string {
       } else if (hasZhCurrent && todo.kind !== 'ui-term') {
         lines.push('  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
       }
+      lines.push('', '</details>', '')
     }
   }
-  lines.push(REVIEW_TODOS_END_MARKER)
+  lines.push(REVIEW_TODOS_END_MARKER, '')
+  renderDecisionHelp(lines, input)
+  lines.push('### 提交审校', '',
+    '- **确认无误**　进入 **Files changed → Review changes → Approve → Submit review**，一次批准整篇译文。',
+    '- **需要修改**　选择 **Request changes** 并说明原因。',
+    '',
+    '若 `localized-docs-validate` 提示「等待审校」，批准后会自动重跑。若有新提交，请重新审校。',
+    '',
+    `- **类型**：${modeLabel}（${sanitizeInline(manualLabel)}）`,
+    `- **英文来源**：${enVersionLine}`,
+    `- **通道差异**：${channelStatusLine}`,
+    `- **自动检查**：${checkBadges.join(' · ')}`,
+    '',
+    '以上检查覆盖格式和保护规则。请审校人确认内容是否准确。',
+    '',
+  )
 
-  lines.push('')
+  if (input.localeContractWarnings && input.localeContractWarnings.length > 0) {
+    lines.push('### 术语契约告警')
+    lines.push('')
+    for (const warning of input.localeContractWarnings) {
+      lines.push(`- ${sanitizeInline(warning)}`)
+    }
+    lines.push('')
+  }
 
   if (input.sourceChanged !== false && (input.sectionChanges.length > 0 || input.codeBlockSyncNotes?.length)) {
     lines.push('### 变更摘要')
@@ -718,6 +839,8 @@ export function buildPrBodyInputFromDraftResult(
       mdxAndChannelPassed: result.gateChecks.channelBoundariesVerified && result.gateChecks.sourceShellVerified,
       linksAndImagesChecked: false,
     },
+    previousFindings: pendingItems(result.updatedBaseline).filter(item => !result.todos.some(t => t.reviewId === item.id)),
+    draftedUnits: result.providerUsed.unitCount,
     reviewTodos: result.todos,
     localeContractWarnings: result.localeWarnings.map(
       w => `[${w.severity}/${w.type}] ${w.location}: ${w.comment}`,

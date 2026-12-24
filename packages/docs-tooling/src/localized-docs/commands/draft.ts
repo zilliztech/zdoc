@@ -494,7 +494,7 @@ export async function runDraft(
       baseEnBody: baseEn?.stripped.body,
       newEnBody: newEn.stripped.body,
     })
-    const prBodyMd = renderPrBody(prBodyInput)
+    const prBodyMd = renderPrBody({ ...prBodyInput, sourceChanged: result.candidateSourceMd !== page.sourceMdText })
 
     let unchangedCount = 0
     let modifiedCount = 0

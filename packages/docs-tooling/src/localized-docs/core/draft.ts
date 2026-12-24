@@ -22,6 +22,8 @@ import {
   type ChannelScope,
   type ParsedDocStructure,
 } from './sections.ts'
+import { pendingItems, trackReviews } from './review-state.ts'
+import { reviewProtectedChanges, type ReviewProvider } from './semantic-review.ts'
 import { validatePageId } from './config.ts'
 import type {
   BaselineCodeBlock,
@@ -112,7 +114,7 @@ export interface DraftLlmResponse {
   model?: string
 }
 
-export interface DraftLlmProvider {
+export interface DraftLlmProvider extends ReviewProvider {
   readonly name: string
   draft(request: DraftLlmRequest): Promise<DraftLlmResponse>
 }
@@ -205,6 +207,7 @@ export type DraftPageResult =
         | 'cur-zh-corrupt-or-conflict'
         | 'llm-gate-rejected'
         | 'image-mirror-failed'
+        | 'review-pending'
       diagnostics: LocalizedDocsError[]
       gateViolations?: string[]
     }
@@ -894,6 +897,22 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     parsedCurZh = parsedZhRes.doc
   }
 
+  // The offline draft command can be called without the scheduler. Never
+  // let a fresh translation overwrite a still-disputed section on that path.
+  const overlaps = pendingItems(resolvedBaseline).filter(item => {
+    const before = parsedBaseEn?.sections.find(s => s.anchor === item.section)
+    const after = parsedNewEn.sections.find(s => s.anchor === item.section)
+    return !before || before.sha256 !== after?.sha256
+  })
+  if (overlaps.length) {
+    return {
+      status: 'blocked', pageId, reason: 'review-pending',
+      diagnostics: overlaps.map(item => localizedError(
+        'REVIEW_PENDING', `请先核实 ${item.id}（${item.section}）。${item.reason}`, { page: pageId }, 1,
+      )),
+    }
+  }
+
   // 4. Compute 3-way diff
   const diff = computeThreeWayDiff({
     baseEn: parsedBaseEn,
@@ -1391,6 +1410,49 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     sections,
   }
 
+  const hydratedDiffTodos: ReviewTodo[] = diff.todos.map(todo => {
+    if (!todo.restructuredBlockIds || todo.restructuredBlockIds.length === 0) {
+      return todo
+    }
+    const candidateParts = todo.restructuredBlockIds
+      .map(id => restoredByBlockId.get(id))
+      .filter((text): text is string => Boolean(text && text.trim()))
+    if (candidateParts.length === 0) {
+      return todo
+    }
+    let zhCandidate = candidateParts.join('\n\n')
+    for (const [sourceUrl, targetUrl] of mirroredImageMap.entries()) {
+      zhCandidate = zhCandidate.split(sourceUrl).join(targetUrl)
+    }
+    return {
+      ...todo,
+      zhCandidate,
+    }
+  })
+
+  const allTodos: ReviewTodo[] = [
+    ...hydratedDiffTodos,
+    ...codeSyncResults.flatMap(r => (r.todo ? [r.todo] : [])),
+    ...extraTodos,
+  ]
+
+  const todos = await reviewProtectedChanges(allTodos, llmProvider, newEn.stripped.body)
+  trackReviews(updatedBaseline, resolvedBaseline, todos)
+
+  // Deep links target the final file (including front matter and any earlier
+  // automatic edits), never a line number relative to the old stripped body.
+  const candidate = parsedCandidateZh.doc
+  const frontLines = candidate.frontMatterRaw.split('\n').length - 1
+  for (const todo of todos) {
+    const section = candidate.sections.find(s => s.anchor === todo.sectionAnchor)
+    if (!section?.blocks[0]) continue
+    const target = (todo.autoApplied ? todo.zhCandidate : todo.zhCurrent)?.trim()
+    const offset = target ? section.raw.indexOf(target) : -1
+    const unique = target && offset >= 0 && section.raw.lastIndexOf(target) === offset
+    const within = unique ? section.raw.slice(0, offset).split('\n').length - 1 : 0
+    todo.zhLocation = { label: section.headingText, line: frontLines + section.blocks[0].startLine + within }
+  }
+
   const baselineParseCheck = parseBaselineJson(JSON.stringify(updatedBaseline), {
     file: `pages/${pageId}/.baseline.json`,
     page: pageId,
@@ -1419,32 +1481,6 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     }
   }
 
-  const hydratedDiffTodos: ReviewTodo[] = diff.todos.map(todo => {
-    if (!todo.restructuredBlockIds || todo.restructuredBlockIds.length === 0) {
-      return todo
-    }
-    const candidateParts = todo.restructuredBlockIds
-      .map(id => restoredByBlockId.get(id))
-      .filter((text): text is string => Boolean(text && text.trim()))
-    if (candidateParts.length === 0) {
-      return todo
-    }
-    let zhCandidate = candidateParts.join('\n\n')
-    for (const [sourceUrl, targetUrl] of mirroredImageMap.entries()) {
-      zhCandidate = zhCandidate.split(sourceUrl).join(targetUrl)
-    }
-    return {
-      ...todo,
-      zhCandidate,
-    }
-  })
-
-  const allTodos: ReviewTodo[] = [
-    ...hydratedDiffTodos,
-    ...codeSyncResults.flatMap(r => (r.todo ? [r.todo] : [])),
-    ...extraTodos,
-  ]
-
   return {
     status: 'drafted',
     pageId,
@@ -1455,7 +1491,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     codeSyncResults,
     uiTagsExtracted,
     localeWarnings,
-    todos: allTodos,
+    todos,
     gateChecks: {
       unchangedBytesVerified: true,
       codeProtectionVerified: true,

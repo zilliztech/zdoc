@@ -396,3 +396,68 @@ uri = "next"
     expect(md.split(REVIEW_TODOS_END_MARKER)).toHaveLength(2)
   })
 })
+
+describe('writer-facing review priorities', () => {
+  it('puts action, evidence, scope and a suggested sentence before technical details and approval', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      sourceChanged: false, draftedUnits: 0,
+      reviewTodos: [
+        { ...sample, id: 'one', review: { origin: 'model', verdict: 'aligned', reason: '中文已删去公测字样。' } },
+        { ...sample, id: 'two', reviewId: 'abc012345678', kind: 'manual-zh-conflict',
+          review: { origin: 'rule', verdict: 'partial', reason: '查看说明被写成升级集群。', suggestion: '单击按钮即可了解功能。' } },
+      ],
+    }))
+    const first = md.split('<details>')[0]
+    expect(first).toContain('中文正文未改动')
+    expect(first).toContain('建议改中文 1')
+    expect(first).toContain('初判已同步 1')
+    expect(first).toContain('送译 0')
+    expect(first).toContain('合并前需处理 1 项')
+    expect(first).toContain('模型审校 1 项')
+    expect(first).not.toContain('abc012345678')
+    expect(first).toContain('查看说明被写成升级集群')
+    expect(first).toContain('单击按钮即可了解功能。')
+    expect(first).not.toMatch(/interstitial-zh|manual-zh-conflict|Approve/)
+    expect(md.indexOf('查看说明被写成')).toBeLessThan(md.indexOf('中文已删去'))
+    expect(md).toContain('建议替换（未写入）')
+    expect(md).toContain('resolve-review --page delete-entities --id abc012345678')
+    expect(md).toContain('英文改前')
+    expect(md).toContain('英文改后')
+    expect(md).toContain('原中文')
+    expect(md).toContain('Approve')
+  })
+
+  it('separates rewritten paragraphs from protected prose and identifies missing Chinese headings', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      draftedUnits: 4, reviewTodos: [
+        { ...sample, autoApplied: 'drafted', zhCandidate: '新译文' },
+        { ...sample, id: 'two', kind: 'heading-rename', zhCurrent: undefined },
+        { ...sample, id: 'three', kind: 'code-conflict' },
+      ],
+    }))
+    expect(md).toContain('送译 4')
+    expect(md).toContain('复核已写入的中文')
+    expect(md).toContain('找不到对应的中文小节')
+    expect(md).toContain('核对中国站定制代码')
+    expect(md).toContain('中英文分段不同')
+  })
+
+  it('shows English contradictions with both excerpts and treats provider text as plain text', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      reviewTodos: [{
+        ...sample, review: { origin: 'rule', verdict: 'source-conflict',
+          reason: '需核实 @team <details> [点击](https://invalid) ' + REVIEW_TODOS_END_MARKER,
+          evidence: ['8 decimal places', '10 decimal places'] },
+      }],
+    }))
+    expect(md).toContain('先核实英文')
+    expect(md).toContain('8 decimal places')
+    expect(md).toContain('10 decimal places')
+    expect(md).not.toContain('@team')
+    expect(md).not.toContain('](https://invalid)')
+    expect(md.split(REVIEW_TODOS_END_MARKER)).toHaveLength(2)
+  })
+})

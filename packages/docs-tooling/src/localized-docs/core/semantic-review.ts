@@ -1,0 +1,221 @@
+import * as z from 'zod'
+import type { ReviewTodo } from './diff.ts'
+import { maskCodeAndComments } from './ui-tags.ts'
+
+export const verdictSchema = z.enum(['aligned', 'partial', 'missing', 'localized', 'source-conflict', 'uncertain'])
+export type ReviewVerdict = z.infer<typeof verdictSchema>
+
+export interface SemanticReview {
+  verdict: ReviewVerdict
+  reason: string
+  suggestion?: string
+  evidence?: [string, string]
+  origin: 'rule' | 'model' | 'fallback'
+}
+
+export interface ReviewUnit {
+  id: string
+  enBefore: string
+  enAfter: string
+  zhCurrent: string
+}
+
+export interface ReviewProvider {
+  readonly reviewBatchSize?: number
+  review?(units: readonly ReviewUnit[]): Promise<unknown>
+}
+
+// Compare the purpose of the specific action, not the presence of "upgrade"
+// elsewhere in a paragraph or in a localized UI label.
+function buttonMismatch(before: string, en: string, zh: string, hasImage: boolean): SemanticReview | undefined {
+  const removedPreview = /\b(?:public|private) preview\b/i.test(before) && !/\b(?:public|private) preview\b/i.test(en)
+  const change = removedPreview ? '英文删去了预览状态说明。' : ''
+  const button = /(?:单击|点击)\s*(\*\*[^*\n]{1,70}\*\*|“[^”\n]{1,70}”)\s*(?:即可|以|来)?升级集群/.exec(zh)
+  if (button && /\bclick\b[^.!?\n]{1,180}\bto (?:learn more about|view|review) (?:the |available |new )*features\b/i.test(en)) {
+    const available = /\*\*(Milvus [\dv.x]+)\*\* features are available after the upgrade/i.exec(en)
+    const version = /\*\*(Milvus [\dv.x]+)\*\*/i.exec(zh)?.[1]
+    const intro = available && version && available[1].replace(' v', ' ') === version.replace(' v', ' ')
+      ? `升级集群后，您即可使用 **${version}** 的新功能。` : ''
+    const location = /\bCluster Details\b/i.test(en) ? '在 Zilliz Cloud 控制台的集群详情页面' : ''
+    return {
+      origin: 'rule', verdict: 'partial',
+      reason: `${change}单击按钮可以了解功能，中文却说会升级集群。请保留界面上的按钮名称，改正操作结果。`,
+      suggestion: `${intro}${location}单击${button[1]}，即可了解这些功能。`,
+    }
+  }
+  if (/\b(?:view|review) (?:newly released |new )?features in the console before (?:you )?us(?:e|ing) them\b/i.test(en)
+      && !/\bupgrad(?:e|ing)\b/i.test(en) && /升级按钮/.test(zh)) {
+    const image = hasImage ? '请一并核对下方截图是否仍适用。' : ''
+    return {
+      origin: 'rule', verdict: 'partial',
+      reason: `${change}英文只说明可在使用前查看功能，中文还提到升级按钮。${image}`,
+      suggestion: '使用新发布的功能前，您可以在控制台查看功能介绍。',
+    }
+  }
+  return undefined
+}
+
+// Only escalate when the changed passage itself contains one of the claims.
+// Keep both excerpts for the author. Never decide the correct product fact.
+function sourceConcern(en: string, page: string): SemanticReview | undefined {
+  const precision = /RESTful API\**(?: are precise to|:[^\n]{0,150}returned with exactly)\s+\**(\d+)\s+decimal places/i
+  const current = precision.exec(en)
+  if (current) {
+    for (const line of page.split('\n')) {
+      const other = precision.exec(line)
+      if (other && other[1] !== current[1]) {
+        return {
+          origin: 'rule', verdict: 'source-conflict',
+          reason: `同一页对 RESTful API 的精度分别写了 ${current[1]} 位和 ${other[1]} 位小数。请英文作者核对口径，再同步中文。`,
+          evidence: [excerpt(en, current.index), excerpt(line, other.index)],
+        }
+      }
+    }
+  }
+  const released = /^(#{1,6} [^\n]*?\b([A-Za-z][\w-]* v?\d+(?:\.\d+)+)(?:\.x)?\b[^\n]{0,80}\b(?:GA|Generally Available)\b[^\n]*)/im.exec(en)
+  const unstable = /\b([A-Za-z][\w-]* v?\d+(?:\.\d+)+)(?:\.x)? (?:has not reached a stable version|is not yet stable)\b/i.exec(en)
+  if (released && unstable && released[2].toLowerCase() === unstable[1].toLowerCase()) {
+    return {
+      origin: 'rule', verdict: 'source-conflict',
+      reason: `标题宣布 ${released[2]} 的功能正式可用，正文却提示版本尚未稳定。请确认正式可用的范围和升级建议。`,
+      evidence: [released[1], excerpt(en, unstable.index)],
+    }
+  }
+}
+
+function excerpt(text: string, index: number): string {
+  const start = Math.max(text.lastIndexOf('\n', index), text.lastIndexOf('. ', index)) + 1
+  const end = text.indexOf('. ', index)
+  return text.slice(Math.max(start, index - 90), Math.min(end < 0 ? text.length : end + 1, index + 200)).trim()
+}
+
+function changedLimit(before: string, after: string, zh: string): SemanticReview | undefined {
+  const units = /(?<![\d.,-])(\d+(?:\.\d+)?)\s*(KiB|MiB|GiB|TiB|KB|MB|GB|TB|ms|QPS)(?![A-Za-z])/g
+  const [old, next, cur] = [before, after, zh].map(text => [...text.matchAll(units)])
+  if (old.length !== 1 || next.length !== 1 || cur.length !== 1 || zh.length > 240 ||
+      old[0][2] !== next[0][2] || old[0][2] !== cur[0][2] ||
+      old[0][1] !== cur[0][1] || old[0][1] === next[0][1] ||
+      before.replace(units, '#') !== after.replace(units, '#')) return
+  return {
+    verdict: 'partial', origin: 'rule',
+    reason: `英文已从 ${old[0][0]} 改成 ${next[0][0]}，中文仍为 ${cur[0][0]}。请核实中国站是否适用。`,
+    suggestion: zh.replace(cur[0][0], next[0][0]),
+  }
+}
+
+// The completion is displayed on GitHub. Accept only single-line prose and
+// never use a model-supplied identifier to route content into source.md.
+const plainText = z.string().trim().min(4).max(360).regex(/\p{Script=Han}/u)
+  .refine(value => !/[<>\x00-\x1f\x7f@`\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(value)
+    && !/localized-docs:|ZDOC-|https?:\/\/|\]\(/i.test(value))
+const quote = z.string().trim().min(2).max(240).regex(/^[^\x00-\x1f<>`@]+$/)
+const response = z.strictObject({
+  reviews: z.array(z.strictObject({
+    id: z.string(),
+    verdict: verdictSchema,
+    reason: plainText,
+    suggestion: plainText.optional(),
+    evidence: z.tuple([quote, quote]).transform(([a, b]): [string, string] => [a, b]).optional(),
+  }).refine(r => (r.verdict === 'partial' || r.verdict === 'missing') === Boolean(r.suggestion))),
+})
+
+function reviewText(raw: string | undefined): string | undefined {
+  if (!raw || raw.length > 8000 || raw.trimEnd().endsWith('…') || /`{3}|~{3}|<pre\b|<code\b/i.test(raw)) return
+  // MDX components commonly indent every paragraph. Strip only the common
+  // margin. Trimming just the first line makes the rest look like code.
+  const lines = raw.split(/\r?\n/)
+  const margin = Math.min(...lines.filter(line => line.trim()).map(line => line.search(/\S/)))
+  const prose = lines.map(line => line.slice(margin)).join('\n')
+  const text = maskCodeAndComments(prose)
+    .replace(/^(?: {4}|\t)(?![ \t]*(?:[-+*]|\d+[.)])\s).*$/gm, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<UI>[\s\S]*?<\/UI>/g, '[UI]')
+    .replace(/!\[[^\]\n]*\]\([^\n)]*\)/g, '[图片]')
+    .replace(/\]\([^\n)]*\)/g, ']')
+    .replace(/\\?\{#[^}\n]+\}/g, '')
+    .replace(/\{\{[^}\n]+\}\}|\$\{[^}\n]+\}/g, '[变量]')
+    .replace(/https?:\/\/\S+/g, '[URL]')
+    .trim()
+  return /[`<>]|ZDOC-/i.test(text) || !text ? undefined : text
+}
+
+const uncertain = (reason: string): SemanticReview => ({ origin: 'fallback', verdict: 'uncertain', reason })
+
+function reviewCustomCode(todo: ReviewTodo): SemanticReview {
+  // A customized plaintext example can be thousands of lines long. Prove
+  // the narrow case of a single deleted preview notice entirely locally.
+  const { enBefore = '', enAfter = '', zhCurrent = '' } = todo
+  if ([enBefore, enAfter, zhCurrent].every(s => /^```plaintext\s*\n/i.test(s.trim()))) {
+    const lines = enBefore.split('\n')
+    const deleted = lines.findIndex(line => /^- .{1,100} is in (?:Public|Private) Preview\.$/i.test(line))
+    if (deleted >= 0 && lines.filter((_, i) => i !== deleted).join('\n') === enAfter &&
+        !/公测|内测|预览|试用|preview/i.test(zhCurrent)) {
+      return {
+        verdict: 'aligned', origin: 'rule',
+        reason: '英文只删去了一行公测或内测说明，中文定制示例里已无此标记。已保留中国站的其他内容。',
+      }
+    }
+  }
+  return uncertain('核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。')
+}
+
+export async function reviewProtectedChanges(todos: ReviewTodo[], provider: ReviewProvider, enBody = ''): Promise<ReviewTodo[]> {
+  const page = /decimal places/i.test(enBody) ? maskCodeAndComments(enBody) : ''
+  const candidates: { index: number; unit: ReviewUnit }[] = []
+  const result = todos.map((todo, index) => {
+    if (todo.autoApplied) return todo
+    if (todo.kind === 'code-conflict') return { ...todo, review: reviewCustomCode(todo) }
+    const enAfter = reviewText(todo.enAfter)
+    const conflict = enAfter && sourceConcern(enAfter, page)
+    if (conflict) return { ...todo, review: conflict }
+    if (todo.kind === 'heading-rename' && !todo.zhCurrent?.trim()) {
+      return { ...todo, review: uncertain('找不到对应的中文小节，请核对标题、旧链接和遗漏内容。') }
+    }
+    if (todo.kind === 'en-deleted') {
+      return { ...todo, review: uncertain('英文已删除，中文仍保留这段内容。请确认中国站是否仍然适用。') }
+    }
+    if (!['manual-zh-conflict', 'interstitial-zh', 'ambiguous-merge', 'ambiguous-split'].includes(todo.kind)) return todo
+    const enBefore = reviewText(todo.enBefore)
+    const zhCurrent = reviewText(todo.zhCurrent)
+    if (!enBefore || !enAfter || !zhCurrent) {
+      return { ...todo, review: uncertain('缺少完整、可比对的文字，请核对原文和当前中文。') }
+    }
+    if (enBefore === enAfter) {
+      return { ...todo, review: uncertain('去掉受保护的内容后文字相同，请核对链接、代码或界面名称。') }
+    }
+    const review = buttonMismatch(enBefore, enAfter, zhCurrent, Boolean(todo.zhCurrent?.includes('![')))
+      ?? changedLimit(enBefore, enAfter, zhCurrent)
+    if (review) return { ...todo, review }
+    candidates.push({ index, unit: { id: String(index + 1), enBefore, enAfter, zhCurrent } })
+    return { ...todo, review: uncertain('未获得有效的语义审校结果，请人工核对这段中文。') }
+  })
+  if (!provider.review) return result
+  // Bound incremental cost even if a large page has many protected sections.
+  const batchSize = Math.max(1, Math.min(Math.trunc(provider.reviewBatchSize || 6), 6))
+  for (let start = 0; start < candidates.length;) {
+    const batch = candidates.slice(start, start + batchSize)
+    while (batch.length && JSON.stringify({ units: batch.map(c => c.unit) }).length > 24_000) batch.pop()
+    start += batch.length || 1
+    if (!batch.length) continue
+    try {
+      const parsed = response.safeParse(await provider.review(batch.map(c => c.unit)))
+      if (!parsed.success || parsed.data.reviews.length !== batch.length) continue
+      const byId = new Map(parsed.data.reviews.map(r => [r.id, r]))
+      if (!batch.every(c => byId.has(c.unit.id))) continue
+      for (const { index, unit } of batch) {
+        const { verdict, reason, suggestion, evidence } = byId.get(unit.id)!
+        const second = verdict === 'source-conflict' ? unit.enAfter : unit.zhCurrent
+        if (evidence && (!unit.enAfter.includes(evidence[0]) || !second.includes(evidence[1]) || evidence[0] === evidence[1])) continue
+        if (!evidence && ['partial', 'missing', 'source-conflict'].includes(verdict)) continue
+        result[index] = {
+          ...result[index],
+          review: { verdict, origin: 'model', reason, ...(suggestion && { suggestion }), ...(evidence && { evidence }) },
+        }
+      }
+    } catch {
+      // Preserve protected prose on timeout. Do not leak provider errors to PRs.
+      break
+    }
+  }
+  return result
+}

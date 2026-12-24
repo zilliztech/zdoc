@@ -1,4 +1,5 @@
 import { validatePageId } from './config.ts'
+import { pendingItems, type ReviewItem } from './review-state.ts'
 import type { VerifiedEnSnapshot } from './draft.ts'
 import { parseStructuredDocument } from './sections.ts'
 import type {
@@ -97,6 +98,7 @@ export interface PageSchedulePlanInput {
 
 export type ScheduleBlockedReason =
   | 'conflict-paused'
+  | 'review-pending'
   | 'baseline-missing-error'
   | 'source-missing-error'
   | 'baseline-invalid'
@@ -109,7 +111,15 @@ export type ScheduleBlockedReason =
   | 'llm-request-failed'
   | 'pr-delivery-failed'
 
+interface PendingReviewNotice {
+  pageId: string
+  url: string
+  items: ReviewItem[]
+  enChanged: boolean
+}
+
 export type PageScheduleDecision =
+  | (PendingReviewNotice & { action: 'pending-review'; branch: string })
   | {
       action:
         | 'skip-paused'
@@ -203,6 +213,8 @@ export interface SchedulePrDigestItem {
   prNumber: number | null
   prUrl: string | null
   todoCount: number
+  requiredCount?: number
+  draftedUnits?: number
   enBaseCommit: string | null
   enNewCommit: string
   dryRun: boolean
@@ -261,6 +273,7 @@ export interface ScheduleRunSummary {
   deferred: ScheduleDeferredDigestItem[]
   manual: ScheduleManualDigestItem[]
   blocked: ScheduleBlockedDigestItem[]
+  pending_review?: PendingReviewNotice[]
   manual_notified_updates: {
     page_id: string
     last_notified_en_sha: string
@@ -760,6 +773,27 @@ export function planPageSchedule(input: PageSchedulePlanInput): PageScheduleDeci
     }
   }
 
+  // A published EN snapshot is only an observation. Pending work on a merged
+  // page (or the immutable head of its rolling PR) must not vanish on SHA dedup.
+  const observed = activePr?.prBaseline ?? baseline
+  const items = pendingItems(observed)
+  if (items.length && observed) {
+    const enChanged = observed.en_baseline.file_sha256 !== newEnSha
+    const prior = activePr?.prBaseline ? input.prBaseEn : input.masterBaseEn
+    const deferred = activePr?.labels.some(label => label.toLowerCase() === DEFERRED_LABEL)
+    const changed = enChanged ? computeChangedEnSections(prior, newEn, pageId) : []
+    const overlaps = items.some(item => changed.includes(item.section))
+    const unverified = !prior?.provenance.verified || prior.provenance.fileSha256 !== observed.en_baseline.file_sha256 ||
+      (activePr && (!activePr.prBaseline || !activePr.prSourceMdText ||
+        sha256Hex(activePr.prSourceMdText) !== observed.zh_reviewed.source_sha256))
+    if ((!enChanged && !deferred) || (enChanged && (unverified || overlaps || !changed.length))) {
+      return {
+        action: 'pending-review', pageId, branch, items, enChanged,
+        url: activePr?.url ?? buildGitHubZhSourceUrl(repo, baseBranch, pageId),
+      }
+    }
+  }
+
   // If master already matches newEnSha and there is no active PR, nothing to do
   if (!isInitial && masterBaseEnSha === newEnSha && !activePr) {
     return {
@@ -940,13 +974,14 @@ export function renderDailyDigestCardNote(
   summary: ScheduleRunSummary,
   options: { alwaysNotify?: boolean } = {},
 ): DailyDigestRenderResult {
+  const pending = summary.pending_review ?? []
   const counts = {
     prs: summary.prs.length,
     deferred: summary.deferred.length,
     manual: summary.manual.length,
     blocked: summary.blocked.length,
     totalActionable:
-      summary.prs.length + summary.deferred.length + summary.manual.length + summary.blocked.length,
+      summary.prs.length + summary.deferred.length + summary.manual.length + summary.blocked.length + pending.length,
   }
 
   const shouldNotify = counts.totalActionable > 0 || options.alwaysNotify === true
@@ -963,7 +998,7 @@ export function renderDailyDigestCardNote(
   const lines: string[] = [
     `# 中文 Guides 每日翻译汇总（${dateLabel}）${dryRunBadge}`,
     '',
-    `扫描页面：${summary.scanned_pages} · 翻译 PR：${counts.prs} · 暂缓提醒：${counts.deferred} · 手工页变更：${counts.manual} · 阻塞待办：${counts.blocked}`,
+    `扫描页面：${summary.scanned_pages} · 翻译 PR：${counts.prs} · 暂缓提醒：${counts.deferred} · 手工页变更：${counts.manual} · 阻塞待办：${counts.blocked}${pending.length ? ` · 未确认同步：${pending.length}` : ''}`,
     '',
   ]
 
@@ -982,8 +1017,10 @@ export function renderDailyDigestCardNote(
       const range = item.enBaseCommit
         ? `\`dev@${shortCommit(item.enBaseCommit)}\` ➔ \`dev@${shortCommit(item.enNewCommit)}\``
         : `\`dev@${shortCommit(item.enNewCommit)}\``
+      const required = item.requiredCount ? ` · **合并前需处理 ${item.requiredCount} 项**` : ''
+      const units = item.draftedUnits === undefined ? '' : ` · 送译 ${item.draftedUnits} 个单元`
       lines.push(
-        `- **\`${item.pageId}\`**（${actionLabel} · ${modeLabel}）：${prRef} · ${range} · 审校重点 ${item.todoCount} 项`,
+        `- **\`${item.pageId}\`**（${actionLabel} · ${modeLabel}）：${prRef}${required} · 审校重点 ${item.todoCount} 项${units} · ${range}`,
       )
     }
   }
@@ -1029,6 +1066,20 @@ export function renderDailyDigestCardNote(
     }
   }
   lines.push('')
+
+  if (pending.length) {
+    lines.push(`### 尚未确认同步（${pending.length} 页）`, '')
+    for (const page of pending) {
+      const status = page.enChanged ? '英文又有更新，已暂停自动改写' : '英文未变，仍需核对'
+      lines.push(`- [${page.pageId}](${page.url}) · ${status}`)
+      for (const item of page.items) {
+        const note = item.decision?.note ? `（暂缓原因　${item.decision.note}）` : ''
+        const reason = sanitizeDigestInline(item.reason + note).replace(/[<>\[\]@]/g, ' ')
+        lines.push(`  - \`${item.id}\` · dev@${item.observed_en.commit.slice(0, 7)} · ${reason}`)
+      }
+    }
+    lines.push('')
+  }
 
   // Section 4: Blocked items
   lines.push('### 4. 阻塞待办')

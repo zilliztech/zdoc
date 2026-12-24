@@ -8,6 +8,7 @@ import {
   type ParsedDocStructure,
   type SectionNode,
 } from './sections.ts'
+import type { SemanticReview } from './semantic-review.ts'
 import type { BaselineCodeBlock, BaselineJson, BaselineSection } from './types.ts'
 import { sha256Hex } from './types.ts'
 
@@ -33,6 +34,9 @@ export type ReviewTodoKind =
   | 'baseline-blocked'
 
 export interface ReviewTodo {
+  review?: SemanticReview
+  reviewId?: string
+  zhLocation?: { label: string; line: number }
   id: string
   kind: ReviewTodoKind
   sectionAnchor?: string
@@ -592,6 +596,7 @@ function alignSectionBlocks(options: {
   newEnSec: SectionNode
   curZhSec: SectionNode
   baselineSec: BaselineSection | undefined
+  keepLocal: boolean
   curZhBodyText: string
 }): {
   plan: DiffSectionPlan
@@ -602,7 +607,7 @@ function alignSectionBlocks(options: {
   const todos: ReviewTodo[] = []
   const lockedSpans: { sectionAnchor: string; start: number; end: number; raw: string }[] = []
 
-  const zhEdited = baselineSec ? curZhSec.sha256 !== baselineSec.zh_sha256 : false
+  const zhEdited = options.keepLocal || (baselineSec ? curZhSec.sha256 !== baselineSec.zh_sha256 : false)
   const baseBlocks = baseEnSec.blocks
   const newBlocks = newEnSec.blocks
   const zhBlocks = curZhSec.blocks
@@ -1645,7 +1650,7 @@ function alignSectionBlocks(options: {
                 blockId: firstBlockId,
                 title:
                   reasonKind === 'interstitial-zh'
-                    ? '确认中文独有提示或夹层段落的摆放位置'
+                    ? '中英文分段不同，请核实中文是否完整'
                     : reasonKind === 'en-deleted'
                       ? '英文已删除该段落，请确认中文是否同步删除'
                       : reasonKind === 'ambiguous-merge'
@@ -1655,9 +1660,10 @@ function alignSectionBlocks(options: {
                   reasonKind === 'en-deleted'
                     ? '英文已删除以下段落。为避免误删中文独有说明，工具已逐字保留原中文正文，请确认保留或同步删除。'
                     : '由于英文存在拆并段或当前区间含中文独有段落，工具已逐字保留原中文正文未改写，请结合改前/改后英文确认调整。',
-                enBefore: clipContext(rawEnBefore, 1200) ?? '',
-                enAfter: isEnDeletion ? '' : (clipContext(rawEnAfter, 1200) ?? ''),
-                zhCurrent: clipContext(rawZhCurrent, 1200) ?? '',
+                // Keep the complete prose for review. Only clip when rendering the PR.
+                enBefore: rawEnBefore,
+                enAfter: isEnDeletion ? '' : rawEnAfter,
+                zhCurrent: rawZhCurrent,
               })
             }
 
@@ -1976,6 +1982,8 @@ export function computeThreeWayDiff(input: {
 
   const curZhByAnchor = new Map(curZh.sections.map(s => [s.anchor, s]))
   const baselineByAnchor = new Map(baseline?.sections.map(s => [s.anchor, s]) ?? [])
+  const localSections = new Set(baseline?.review_state?.items
+    .filter(item => item.decision?.action === 'keep-local').map(item => item.section))
   const newEnByAnchor = new Map(newEn.sections.map(s => [s.anchor, s]))
   const baseAnchorsSet = new Set(baseEn.sections.map(s => s.anchor))
   const newAnchorsSet = new Set(newEn.sections.map(s => s.anchor))
@@ -1995,7 +2003,7 @@ export function computeThreeWayDiff(input: {
     if (!zhSec) return false
     const baselineSec = baselineByAnchor.get(anchor)
     const zhEdited = baselineSec ? zhSec.sha256 !== baselineSec.zh_sha256 : false
-    if (zhEdited) return false
+    if (zhEdited || localSections.has(anchor)) return false
     if (hasExplicitZhOnlyBlock(zhSec.blocks)) return false
     return true
   }
@@ -2174,7 +2182,7 @@ export function computeThreeWayDiff(input: {
     const baselineSec = baselineByAnchor.get(baseSec.anchor)
     if (zhSec) emittedZhAnchors.add(zhSec.anchor)
     const zhEdited = zhSec && baselineSec ? zhSec.sha256 !== baselineSec.zh_sha256 : false
-    if (zhSec && zhEdited) {
+    if (zhSec && (zhEdited || localSections.has(zhSec.anchor))) {
       emitZhOnlyPreservedBefore(zhSec.anchor)
       lockedSpans.push({
         sectionAnchor: zhSec.anchor,
@@ -2294,6 +2302,7 @@ export function computeThreeWayDiff(input: {
           newEnSec: newSec,
           curZhSec: zhSec,
           baselineSec,
+          keepLocal: localSections.has(zhSec.anchor),
           curZhBodyText: curZh.bodyText,
         })
         plans.push(aligned.plan)

@@ -16,13 +16,14 @@ import type { ReadLocalizedGroupResult, ReadPageEntry } from '../adapters/fs-rea
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
-import { validateBaselineConsistency } from '../core/baseline.ts'
+import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
+import { lostFindings, needsDecision, pendingItems } from '../core/review-state.ts'
 import { validatePageId } from '../core/config.ts'
 import { localizedPublishManuals } from '../core/publish.ts'
 import { evaluateReviewTodos, projectDualChannelMdx } from '../core/review-gate.ts'
 import type { ReviewTodosResult } from '../core/review-gate.ts'
 import type { AdaptedLocalizedPage, LocalizedDocsError } from '../core/types.ts'
-import { formatDiagnostic, localizedError } from '../core/types.ts'
+import { formatDiagnostic, localizedError, sha256Hex } from '../core/types.ts'
 
 const execFileAsync = promisify(execFile)
 
@@ -53,6 +54,8 @@ export interface PrCheckPageSummary {
   status: 'ready' | 'zh-only-ready' | 'pending-initial-translation' | 'paused'
   components?: string[]
   uiTagCount?: number
+  review?: { required: number; pending: number; resolved: number }
+  sourcePair?: { commit: string; enDirectory: string; zhSha256: string }
   currentHeadingCount?: number
   nextHeadingCount?: number
   imageUrls?: string[]
@@ -289,6 +292,19 @@ async function readGitFileAtRef(
   }
 }
 
+// Capture the two source inputs on a bilingual PR for the review artifact.
+// A source commit is not a published snapshot and cannot advance en_baseline.
+async function changedSources(repoRoot: string, base: string, head: string) {
+  const git = async (args: string[]) => (await execFileAsync('git', args, {
+    cwd: repoRoot, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
+  })).stdout
+  const commit = (await git(['rev-parse', '--verify', `${head}^{commit}`])).trim()
+  const files = (await git(['diff', '--no-renames', '--name-only', '-z', base, commit, '--',
+    'cloud-docs/guides/pages/', 'shared-docs/guides/pages/', 'localized-docs/zh-CN/guides/pages/',
+  ])).split('\0').filter(Boolean)
+  return { commit, files: new Set(files), directories: new Set(files.map(p => p.split('/').slice(0, 4).join('/'))) }
+}
+
 async function collectRelativeFilesSafe(dir: string, realBase: string, prefix = ''): Promise<string[]> {
   const results: string[] = []
   const entries = await readdir(dir, { withFileTypes: true })
@@ -442,6 +458,17 @@ function buildSummaryMarkdown(report: PrCheckReport): string {
       )
     }
     lines.push('')
+  }
+
+  for (const page of report.pages) {
+    if (page.sourcePair) {
+      const pair = page.sourcePair
+      lines.push(`- \`${page.pageId}\` · 双语源文件同改 · \`${pair.enDirectory}@${pair.commit.slice(0, 12)}\` · 中文 SHA-256 \`${pair.zhSha256}\` · 英文发布后再核对`)
+    }
+    if (page.review) {
+      const { required, pending, resolved } = page.review
+      lines.push(`- \`${page.pageId}\` · 已处理 ${resolved} 项 · 待核实 ${pending} 项（其中 ${required} 项需在合并前处理）`)
+    }
   }
 
   if (report.errors.length > 0) {
@@ -756,8 +783,11 @@ export async function runPrCheck(
       hasFragmentsDir: group.hasFragmentsDir,
     })
 
+    const changes = comparisonBase && options.head ? await changedSources(repoRoot, comparisonBase, options.head) : undefined
     const pageSummaries: PrCheckPageSummary[] = []
     const previewPages: PreviewPageOutput[] = []
+    // Findings require disposition, but valid MDX previews must remain available for that decision.
+    const decisionErrors: LocalizedDocsError[] = []
 
     for (const page of selectedPages) {
       if (page.lifecycleState === 'pending-initial-translation') {
@@ -795,6 +825,13 @@ export async function runPrCheck(
 
       const pageErrors: LocalizedDocsError[] = []
       if (page.baseline) {
+        for (const item of pendingItems(page.baseline).filter(needsDecision)) {
+          decisionErrors.push(localizedError(
+            'REVIEW_DECISION_REQUIRED',
+            `请处理 ${item.id}（${item.section}）。${item.reason} 请运行 localized-docs resolve-review 登记决定。`,
+            { file: `pages/${page.pageId}/.baseline.json`, page: page.pageId }, 1,
+          ))
+        }
         pageErrors.push(
           ...validateBaselineConsistency({
             baseline: page.baseline,
@@ -816,6 +853,31 @@ export async function runPrCheck(
       pageErrors.push(...rawImageCheck.errors)
 
       const relSourceMd = relative(repoRoot, join(group.realRoot, 'pages', page.pageId, 'source.md')).replace(/\\/g, '/')
+      const baselinePath = relSourceMd.replace(/source\.md$/, '.baseline.json')
+      if (comparisonBase && page.baseline && changes?.files.has(baselinePath)) {
+        const raw = await readGitFileAtRef(repoRoot, comparisonBase, baselinePath)
+        const prior = raw && parseBaselineJson(raw)
+        if (prior && 'baseline' in prior) {
+          for (const item of lostFindings(prior.baseline, page.baseline)) {
+            decisionErrors.push(localizedError(
+              'REVIEW_ITEM_LOST',
+              `未决项 ${item.id} 已被删除或改写。请恢复原记录并使用 resolve-review 登记决定。`,
+              { file: baselinePath, page: page.pageId }, 1,
+            ))
+          }
+        }
+      }
+      const en = page.config.en_source
+      let sourcePair: PrCheckPageSummary['sourcePair']
+      if (en && changes?.files.has(relSourceMd)) {
+        const enDirectory = en.cloud_page
+          ? `cloud-docs/guides/pages/${en.cloud_page}`
+          : `shared-docs/guides/pages/${en.shared_page}`
+        if (changes.directories.has(enDirectory) &&
+            await readGitFileAtRef(repoRoot, changes.commit, relSourceMd) === page.sourceMdText) {
+          sourcePair = { commit: changes.commit, enDirectory, zhSha256: sha256Hex(page.sourceMdText!) }
+        }
+      }
       let baseImageUrls = new Set<string>()
       if (comparisonBase && !relSourceMd.startsWith('..')) {
         const baseSourceText = await readGitFileAtRef(repoRoot, comparisonBase, relSourceMd)
@@ -919,6 +981,12 @@ export async function runPrCheck(
       pageSummaries.push({
         pageId: page.pageId,
         status: pageStatus,
+        ...(sourcePair ? { sourcePair } : {}),
+        ...(page.baseline?.review_state ? { review: {
+          required: pendingItems(page.baseline).filter(needsDecision).length,
+          pending: pendingItems(page.baseline).length,
+          resolved: page.baseline.review_state.items.length - pendingItems(page.baseline).length,
+        } } : {}),
         components: primaryAssembled.components,
         uiTagCount: primaryAssembled.uiTags.length,
         currentHeadingCount: primaryProjection.current.headings.length,
@@ -969,7 +1037,7 @@ export async function runPrCheck(
           })
         : undefined
     const todoErrors = todoResult?.errors ?? []
-    const allErrors = [...contentErrors, ...todoErrors]
+    const allErrors = [...contentErrors, ...decisionErrors, ...todoErrors]
 
     const report: PrCheckReport = {
       schema_version: 1,

@@ -157,6 +157,37 @@ describe('core/schedule planPageSchedule & conflict detection', () => {
   const baselineV1 = makeBaseline(enV1, zhV1)
   const baselineV2Pr = makeBaseline(enV2, zhV2Bot)
 
+  it('reminds on outstanding findings without opening duplicate PRs or freezing unrelated changes', () => {
+    const baseline = structuredClone(baselineV2Pr)
+    const item = {
+      id: '123456789abc', section: 'overview', verdict: 'partial' as const, reason: '删除方式待确认。',
+      observed_en: { commit: COMMIT_2, sha256: enV2.provenance.fileSha256 }, zh_section_sha256: null,
+      decision: { action: 'defer' as const, note: '等控制台发布。' },
+    }
+    baseline.review_state = {
+      last_synced_en: { commit: COMMIT_1, sha256: enV1.provenance.fileSha256 },
+      items: [item],
+    }
+    const input = {
+      pageId: 'delete-entities', pageConfig: makeConfig('incremental'), lifecycleState: 'ready' as const,
+      baseline, newEn: enV2, masterBaseEn: enV2, activePr: null, repo: 'zilliztech/zdoc',
+      baseBranch: 'master', nowIso: '2026-11-27T00:00:00Z',
+    }
+    const same = planPageSchedule(input)
+    expect(same).toMatchObject({ action: 'pending-review', items: [item], enChanged: false })
+    expect(planPageSchedule({ ...input, newEn: enV3 }).action).toBe('open-pr')
+    expect(planPageSchedule({ ...input, newEn: enV1 })).toMatchObject({ action: 'pending-review', enChanged: true })
+    const activePr = {
+      number: 123, url: 'https://github.com/zilliztech/zdoc/pull/123', title: '', body: '',
+      headRef: 'translate/zh-guides-delete-entities', headSha: COMMIT_3,
+      baseRef: 'master', labels: [], commits: [], prBaseline: baseline,
+    }
+    expect(planPageSchedule({ ...input, activePr, baseline: baselineV1 })).toMatchObject({
+      action: 'pending-review', url: activePr.url,
+    })
+    expect(planPageSchedule({ ...input, activePr: { ...activePr, labels: ['deferred'] } }).action).toBe('skip-deferred-unchanged')
+  })
+
   it('silently skips paused pages and manual pages with notifications disabled', () => {
     const paused = planPageSchedule({
       pageId: 'delete-entities',
@@ -428,6 +459,22 @@ describe('core/schedule renderDailyDigestCardNote', () => {
     const forced = renderDailyDigestCardNote(emptySummary, { alwaysNotify: true })
     expect(forced.shouldNotify).toBe(true)
     expect(forced.markdown).toContain('中文 Guides 每日翻译汇总')
+  })
+
+  it('notifies for remaining review work even when no PR changed and there are no operational errors', () => {
+    const digest = renderDailyDigestCardNote({
+      ...emptySummary, pending_review: [{
+        pageId: 'delete-entities', enChanged: false, url: 'https://github.com/zilliztech/zdoc/pull/123',
+        items: [{ id: '123456789abc', section: 'overview', verdict: 'missing', reason: '遗漏新的删除条件。',
+          observed_en: { commit: COMMIT_2, sha256: 'a'.repeat(64) }, zh_section_sha256: null }],
+      }],
+    })
+    expect(digest.shouldNotify).toBe(true)
+    expect(digest.counts.totalActionable).toBe(1)
+    expect(digest.counts.blocked).toBe(0)
+    expect(digest.markdown).toContain('遗漏新的删除条件')
+    expect(digest.markdown).toContain('123456789abc')
+    expect(digest.markdown).toContain('/pull/123')
   })
 
   it('renders ONE combined daily digest card note with all 4 sections', () => {
