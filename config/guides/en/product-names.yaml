@@ -525,7 +525,3 @@ allow:
   - "compared with Milvus 2.6.x, even though the backup storage unit price remains unchanged"
   - "including built index files for a cluster running Milvus 3.0.x"
   - "For clusters running Milvus 3.0.x, Backup File Size includes the size of built index files"
-
-  # Preserve the hybrid-search multi-query pairing note re-pinned from milvus-docs#3955;
-  # the sentence names the engine's query-pairing behavior, not the product.
-  - "Milvus pairs the queries across requests by position and returns the merged results separately for each position."
