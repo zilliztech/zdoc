@@ -499,7 +499,7 @@
     "services/volumes/read_bytes.json": "4601e551fece121c9a450c087069730ddd4ff9cd5a3e5a59b006d92440a9687d",
     "services/volumes/upload.json": "8b4b3d2f7e164c2f7ddf6d60c347d3fae27962d751aac9efa79322e5228d4146"
   },
-  "generatedAt": "2026-12-24T14:38:49.228Z",
+  "generatedAt": "2026-12-24T18:16:08.711Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
   "toolingSha": "0ecbe29994649f4cc687fac2a4fa9a0d0cd5d0c6"
