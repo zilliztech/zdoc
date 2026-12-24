@@ -947,9 +947,16 @@ test('A filtered checkout authenticates the previous snapshot before reusing sha
   assert.equal(git(fx.remoteGit, 'rev-parse', 'dev'), damaged)
 
   // Even a byte-identical snapshot must come from the dev baseline's ancestry.
-  const unrelated = git(repo, 'commit-tree', authority.dev_commit + '^{tree}', '-m', 'unrelated history')
+  const unrelated = git(fx.devRoot, 'commit-tree', authority.dev_commit + '^{tree}', '-m', 'unrelated history')
+  git(repo, 'fetch', '--quiet', '--no-tags', fx.devRoot, unrelated)
   assert.equal(git(repo, 'rev-parse', unrelated + ':' + snapshot), previous)
-  writeRel(fx.devRoot, manifest, JSON.stringify({ ...authority, dev_commit: unrelated }))
+  writeRel(fx.devRoot, manifest, JSON.stringify({
+    ...authority, dev_commit: unrelated,
+    alias_evidence: { dev_commit: unrelated, snapshots: [], caches: [], gaps: [] },
+  }))
+  // The original publication checks alone accept these bytes and bindings.
+  const { publishedEvidence } = require('../../packages/docs-tooling/src/lark/sharedPagePublication')
+  publishedEvidence(fx.devRoot, JSON.parse(git(fx.devRoot, 'show', 'HEAD:' + snapshot)))
   const detached = commitAll(fx.devRoot, 'fixture: reference a disconnected snapshot')
   git(fx.devRoot, 'push', 'replay', 'dev')
   const disconnected = await publishPureGitGuides({ ...options, expectedDevSha: detached })
