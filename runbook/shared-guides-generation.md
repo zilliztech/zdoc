@@ -323,6 +323,18 @@ qualification after verifying earlier writer attempts and can open a Draft in
 the same run when the complete batch is eligible. The manual `scope=pilot` path
 accepts scheduled Fetch or verified Git publication evidence for its one page.
 
+For a single page, set `scope=pilot`, `page` and the reviewed upstream commit
+in `source_sha`. Start with `create_draft=false`. Check the preparation result,
+the selected page and its proposed `next` value. If the run prepared the
+expected change, repeat those inputs with `create_draft=true`. Leave
+`accepted_run_id` empty. The pilot prepares the change again before writing.
+Check the resulting Draft against the reviewed change.
+
+The pilot checks each input history for missing objects. It reuses verified
+ancestry when importing overlapping histories into the scratch repository
+and checks the combined objects again. If a Git command still exceeds the
+256 MiB output limit, investigate the size of the remaining history.
+
 The selector keeps pages linked by the same upstream change or a proven
 dependency in one group. It first looks for a complete group with at least
 two advancing locks, then a multi-page group with one advancing lock. A group
