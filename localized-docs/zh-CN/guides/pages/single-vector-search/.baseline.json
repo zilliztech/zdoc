@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "f148de694e893aa396158fd92e0d7d876c8545c6bc693699de73b35a328d171b",
+    "source_sha256": "2e17c6cf0e19ce09e46b5c47cc89d8af4b15bcca7e6ad2a7862c366059f54abd",
     "reviewed_pr": 1,
     "updated_at": "2026-12-24T08:36:19.068Z"
   },
@@ -606,8 +606,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
-      "sha256": "0a2380f8d318d1647ee656e291b7aae5aa32b98b10871a7d9bf0d9c4cd930721"
+      "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+      "sha256": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841"
     },
     "items": [
       {
@@ -620,7 +620,11 @@
           "sha256": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841"
         },
         "origin": "fallback",
-        "zh_section_sha256": "0af11066918998eaa2106d812dbabcc202f31622063e6e707807851f6267130e"
+        "zh_section_sha256": "0af11066918998eaa2106d812dbabcc202f31622063e6e707807851f6267130e",
+        "decision": {
+          "action": "fixed",
+          "note": "已把触发条件改为无法将 level 设为大于 5 的值，并保留先使用 1 到 5 范围内的值或联系支持的说明。"
+        }
       },
       {
         "id": "3e6a6dd0818a",
@@ -632,7 +636,11 @@
           "sha256": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841"
         },
         "origin": "fallback",
-        "zh_section_sha256": "44e97b49fd8bf6e9b6e1c9b9ef612b6148a7d5db071752313ec1900fc62c09e7"
+        "zh_section_sha256": "44e97b49fd8bf6e9b6e1c9b9ef612b6148a7d5db071752313ec1900fc62c09e7",
+        "decision": {
+          "action": "fixed",
+          "note": "已对照英文和同页的 8 个代码示例，将两处正文参数名统一为 enable_recall_calculation，并说明兼容性问题可能导致参数不可用。"
+        }
       }
     ]
   }
