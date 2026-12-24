@@ -97,6 +97,157 @@ class GitPublication(Fetch):
                                                    "producer": MASTER, "profileSha256": "e" * 64})
 
 
+class RejectedManualFetchTest(unittest.TestCase):
+    """A failed manual dispatch can only be excluded as a competitor to Git."""
+
+    def setUp(self):
+        self.start = datetime(2026, 12, 24, 5, tzinfo=timezone.utc)
+        self.selected = dict(GitPublication().run, updated_at="2026-12-24T05:30:00Z")
+        self.manual = dict(Fetch().run, id=101, event="workflow_dispatch", run_attempt=1,
+                           actor={"id": 23}, triggering_actor={"id": 23}, conclusion="failure",
+                           created_at="2026-12-24T05:15:00Z", updated_at="2026-12-24T05:50:00Z",
+                           repository={"id": p.REPO_ID, "full_name": p.REPO})
+        # Sanitized attempt-jobs response. The two reporting/cleanup tails
+        # have gaps in their step numbers even on the original attempt.
+        executed = {
+            "aggregate": (
+                (1, "Set up job", "success"),
+                (2, "Run actions/checkout@v5", "success"),
+                (3, "Run pnpm/action-setup@v5", "success"),
+                (4, "Run actions/setup-node@v5", "success"),
+                (5, "Run pnpm install --frozen-lockfile", "success"),
+                (6, "Download immutable Fetch publication selection", "success"),
+                (7, "Download immutable Fetch publication results", "success"),
+                (8, "Aggregate terminal source results", "failure"),
+                (9, "Download current English Guides reports", "skipped"),
+                (10, "Download current Chinese Guides reports", "skipped"),
+                (11, "Resolve exact Guides report artifact links", "success"),
+                (12, "Collect card report summaries", "success"),
+                (13, "Create final card report artifact", "success"),
+                (14, "Upload final card report artifact", "success"),
+                (15, "Fail unsuccessful workflow", "skipped"),
+                (28, "Post Run actions/setup-node@v5", "skipped"),
+                (29, "Post Run pnpm/action-setup@v5", "success"),
+                (30, "Post Run actions/checkout@v5", "success"),
+                (31, "Complete job", "success"),
+            ),
+            "prepare": (
+                (1, "Set up job", "success"),
+                (2, "Run actions/checkout@v5", "success"),
+                (3, "Resolve immutable refs and selection", "failure"),
+                (4, "Run pnpm/action-setup@v5", "skipped"),
+                (5, "Run actions/setup-node@v5", "skipped"),
+                (6, "Run pnpm install --frozen-lockfile", "skipped"),
+                (7, "Compute selected SDK reference producer matrix", "skipped"),
+                (8, "Validate selected publication groups", "skipped"),
+                (9, "Detect whether the selected groups yield translation units", "skipped"),
+                (10, "Verify publication readiness", "skipped"),
+                (11, "Verify immutable target localization inventory", "skipped"),
+                (12, "Create immutable Fetch publication selection", "skipped"),
+                (13, "Qualify exact manual Guides dispatch inputs", "skipped"),
+                (14, "Upload immutable Fetch publication selection", "skipped"),
+                (15, "Create progress card", "skipped"),
+                (30, "Post Run actions/checkout@v5", "success"),
+                (31, "Complete job", "success"),
+            ),
+        }
+        skipped = (
+            "finalize_card_fallback",
+            "monitor_docs_progress",
+            "produce_${{ matrix.group }}",
+            "produce_guides",
+            "produce_guides_sources",
+            "produce_zh_guides",
+            "produce_zh_guides_sources",
+            "publish_cli_zh-CN",
+            "publish_cloud-sdk_zh-CN",
+            "publish_ready",
+            "publish_rest_zh-CN",
+            "publish_terraform_zh-CN",
+            "reconcile_reference_state",
+            "record_pending_reconciliation",
+            "render_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}",
+            "render_zh_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}",
+            "verify",
+        )
+        self.jobs = [
+            dict(id=200 + i, run_id=101, run_attempt=1, head_sha=MASTER, head_branch="master",
+                 name=name, status="completed", conclusion="failure" if name in executed else "skipped",
+                 steps=[dict(number=n, name=label, status="completed", conclusion=result)
+                        for n, label, result in executed.get(name, ())])
+            for i, name in enumerate((*executed, *skipped))
+        ]
+
+    def check(self, *, jobs=None, manual=None, dispatched=None, selected=None):
+        manual = self.manual if manual is None else manual
+        selected = self.selected if selected is None else selected
+        jobs = self.jobs if jobs is None else jobs
+        dispatched = [manual] if dispatched is None else dispatched
+
+        def get(path):
+            if path.startswith("/actions/runs/101/attempts/"):
+                return {"total_count": len(jobs), "jobs": jobs}
+            if "fetch-docs.yml/runs?" in path:
+                rows = [manual] + ([selected] if selected["workflow_id"] == p.FETCH else [])
+            elif "sync-master-tooling-to-dev.yml/runs?" in path:
+                rows = [selected] if selected["workflow_id"] == p.SYNC else []
+            elif path.startswith("/actions/runs?event=workflow_dispatch&"):
+                rows = dispatched if "created=%3E%3D" in path else []
+            else:
+                self.fail(path)
+            return {"total_count": len(rows), "workflow_runs": rows}
+
+        p.check_histories(get, selected, self.start)
+
+    def test_excludes_exact_rejection_only_from_git_history(self):
+        self.check(jobs=self.jobs[::-1])
+        with self.assertRaises(p.Hold):
+            p.publication_job(Mock(), self.manual)
+        with self.assertRaises(p.Hold):
+            self.check(selected=dict(Fetch().run, updated_at=self.selected["updated_at"]))
+        for change in (dict(event="schedule"), dict(status="queued"), dict(conclusion="cancelled"),
+                       dict(run_attempt=2), dict(head_branch="other"), dict(triggering_actor={"id": 42}),
+                       dict(triggering_actor={"id": 23.0}), dict(actor=None)):
+            with self.subTest(change=change), self.assertRaises(p.Hold):
+                self.check(manual=dict(self.manual, **change))
+        for rows in ([], [dict(self.manual, run_attempt=2)], [dict(self.manual, status="in_progress")],
+                     [dict(self.manual, triggering_actor={"id": 42})], [dict(self.manual, triggering_actor=None)],
+                     [dict(self.manual, head_repository={"id": 999})], [dict(self.manual, head_repository=None)],
+                     [dict(self.manual, actor={"id": 23.0})]):
+            with self.subTest(rows=rows), self.assertRaises(p.Hold):
+                self.check(dispatched=rows)
+
+    def test_requires_all_jobs_and_the_exact_attempt(self):
+        for i, job in enumerate(self.jobs):
+            remaining = self.jobs[:i] + self.jobs[i+1:]
+            for change in (None, dict(conclusion="success"), dict(status="in_progress"),
+                           dict(name="unexpected"), dict(head_sha=DEV), dict(run_attempt=2),
+                           dict(run_attempt=True), dict(run_id=123), dict(steps=None)):
+                with self.subTest(job=job["name"], change=change), self.assertRaises(p.Hold):
+                    self.check(jobs=remaining + ([] if change is None else [dict(job, **change)]))
+            if not job["steps"]:
+                with self.subTest(job=job["name"]), self.assertRaises(p.Hold):
+                    self.check(jobs=remaining + [dict(job, steps=self.jobs[0]["steps"])])
+        for name in ("prepare", "publish_ready", "new_writer"):
+            with self.subTest(extra=name), self.assertRaises(p.Hold):
+                self.check(jobs=[*self.jobs, dict(self.jobs[-1], id=999, name=name)])
+
+    def test_rejects_step_drift_including_early_or_late_failure(self):
+        for job in self.jobs:
+            for i, step in enumerate(job["steps"]):
+                changed = "skipped" if step["conclusion"] == "success" else "success"
+                for change in (None, dict(conclusion=changed), dict(status="queued"),
+                               dict(name="unknown"), dict(number=0)):
+                    with self.subTest(job=job["name"], step=step["name"], change=change), self.assertRaises(p.Hold):
+                        jobs = deepcopy(self.jobs)
+                        steps = jobs[self.jobs.index(job)]["steps"]
+                        if change is None:
+                            steps.pop(i)
+                        else:
+                            steps[i].update(change)
+                        self.check(jobs=jobs)
+
+
 class PublicationTest(unittest.TestCase):
     def test_git_publication_binds_head_and_later_master_on_push_and_schedule(self):
         for event in ("push", "schedule"):
