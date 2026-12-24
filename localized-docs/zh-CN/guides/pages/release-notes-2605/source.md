@@ -61,11 +61,11 @@ description: "(placeholder)"
 
         交互式探索与批处理分析通常运行在比在线服务大 1 到 3 个数量级的数据集上，包含反馈数据、日志、Agent 笔记和爬取语料等。这类负载通常是任务驱动而非持续运行，计算资源有超过 97% 的时间处于空闲状态。因此，从成本角度看，使用长期常开的超大向量数据库集群往往难以合理化。
 
-        Zilliz &#36;1&#36;2湖检索&#36;1&#36;2直&#36;1&#36;2接按对象存储与湖检索型计费——类似 AWS Lambda，费用主要由分配资源规模和执行时间决定，同时存储成本基本贴近底层 S3 成本。
+        湖检索型按对象存储用量和计算资源用量计费。与 AWS Lambda 类似，计算费用主要取决于分配的资源量和执行时长，存储费用则接近底层 S3 的存储成本。
 
-        对于这类非持续在线负载，&#36;1&#36;2湖检索&#36;1&#36;2与&#36;1&#36;2 Serverless 都采用按量付费模型。但实验显示：在 10 亿向量规模、每月累计 10 小时活跃计算的场景下，&#36;1&#36;2湖检索&#36;1&#36;2总&#36;1&#36;2成本仅约为 Serverless 的 1/15（318 美元 vs. 4,937 美元）。
+        对于这类间歇性工作负载，湖检索型和 Serverless 均按量计费。在一项包含 10 亿向量、每月累计使用 10 小时计算资源的测试中，湖检索型的总费用为 318 美元，约为 Serverless（4,937 美元）的 1/15。
 
-        详情请参考 [快速开始：按需搜索](./quick-start-to-lake-search) 与 [按需计算费用](./lake-search-cost)。
+        详情请参见[快速开始：湖检索（Managed Collection）](./quick-start-to-lake-search)和[湖检索型费用](./lake-search-cost)。
 
         **外部数据湖搜索（External Data Lake Search）**
 
@@ -85,7 +85,7 @@ description: "(placeholder)"
 
         <Admonition type="info" title="说明">
 
-        本次发布中，Milvus 3.0 能力仅支持 On-demand Clusters，尚不支持 Serving Clusters。
+        本次发布中，只有湖检索型（Lake-Search）支持 Milvus 3.0 的功能，Serving Clusters 暂不支持。
 
         </Admonition>
 

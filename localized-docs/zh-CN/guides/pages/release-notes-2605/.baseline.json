@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2605",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2605.json",
-    "file_sha256": "4a1b919097cc8d278b4e4162eef9ef8dd12a5aacb14381643fcc51e4e3d14945",
+    "file_sha256": "1c52780aa01972941ddbb4722acbccdc70e2e67a8f31f2cf9a1b70ba4cb9f7c8",
     "channels": {
-      "current_sha256": "1476dc80b8150b7aecd986dd7aeb39e782ebf65dbe3cbed8b37cd230f468199f",
-      "next_sha256": "1476dc80b8150b7aecd986dd7aeb39e782ebf65dbe3cbed8b37cd230f468199f"
+      "current_sha256": "91dff20f71c846921d0e6f6f810cd113de6f017b5ea84c966913aa55e52f7afb",
+      "next_sha256": "91dff20f71c846921d0e6f6f810cd113de6f017b5ea84c966913aa55e52f7afb"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "542f7fc6d021eceb50a5fc23a2f1a94b4beaa84d5270bb60ebf001274cbf91b3",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-16T05:04:21.276Z"
+    "source_sha256": "f6e9285eba76ba0ee5738107a870dec60dd38b4cbe08da5ec7f2ebd6aa5baf6b",
+    "reviewed_pr": 2704,
+    "updated_at": "2026-12-24T01:10:17.171Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,20 +28,20 @@
     },
     {
       "anchor": "byoc",
-      "en_sha256": "3a540793d6a9f53e873a2a4b08a4b89b429008fd73aabcd6e603d518647b8ace",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "3ffb4278390f98194c48ad244bfbd54b8857b4a4556d599cb11863191e339da0",
       "code_blocks": []
     },
     {
       "anchor": "public-preview",
-      "en_sha256": "38015b03c0a2341e88f4bf16ce235d84724ad992c19a6bba21372ca20470b851",
-      "zh_sha256": "a6dcd2669e58d7f19895e716b3f8776dc07096739c5844c1d89ae744dcf37b41",
+      "en_sha256": "5c0702049323ab2699d586f9ac82ba7d9d58792178001908d35a0ef5c4f88737",
+      "zh_sha256": "fc140cced0364df1b832d2c27ebbd6adb412ae8e97beafa759266ce21582b7dc",
       "code_blocks": []
     },
     {
       "anchor": "milvus-30-public-preview",
-      "en_sha256": "aaebbc12843f3b4b45969a54c1e20fcce2f13b0fcdbabfcf96bbf441d2b9e29a",
-      "zh_sha256": "a4ebe761aac51241bfc7cd78c9d1a80c1ad13256dea2b1faa7a205256cb00639",
+      "en_sha256": "6707e5af9901312996212648d0eefadcadf7e4a478ed920ef5cdb16c16330802",
+      "zh_sha256": "b2474ab72573e4d7908d396640b214ca5b89f75caf2a619148117d5de03e7f43",
       "code_blocks": []
     },
     {

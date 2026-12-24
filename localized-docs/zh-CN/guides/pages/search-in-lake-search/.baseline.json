@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "search-in-lake-search",
-    "dev_commit": "e56783bb9451993e840a264380d6bcd42f1ab197",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/tools/agents-and-prompts/zilliz-ai-prompts/search-in-lake-search.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/search-in-lake-search.json",
-    "file_sha256": "ed38158fabcc0ff02d0781beb622a3387c3112bd31f67502833e16d6c65c29a4",
+    "file_sha256": "b7cd49f832a04fee47f06013aa12e42e2f91d2a18eac3163628bcb9e6865073b",
     "channels": {
-      "current_sha256": "b73122af012742f2e6d924dd59ec8729126e6467cca85872bee99b254045d622",
-      "next_sha256": "b73122af012742f2e6d924dd59ec8729126e6467cca85872bee99b254045d622"
+      "current_sha256": "701c6263699a35d688390bceee06c0dbf25923e9ea1e40fb0e4dcd2622a047ab",
+      "next_sha256": "701c6263699a35d688390bceee06c0dbf25923e9ea1e40fb0e4dcd2622a047ab"
     }
   },
   "zh_reviewed": {
     "source_sha256": "a38b0702f28e1db89291d2706f8c3016bb147c54f2005481efadfdde991b101e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T19:23:12.658Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "prompt",
-      "en_sha256": "2264fa09cb348da286ad6c25af33e3a493855e44fd0d05cd99ff24e92acce12a",
-      "zh_sha256": "38404dc62cb8107f20ce78f40f19224549ed703eb04d323acfc22ab54c2b196e",
+      "en_sha256": "340b02ca4c2a4e984c9ca8af5d539122a6c842ac14d392ad399a4822c612daba",
+      "zh_sha256": "a704d5531e103ecffe1e9ab03d11543033df8b4c3d6a5d72b80803fc68c220a5",
       "code_blocks": [
         {
           "lang": "plaintext",

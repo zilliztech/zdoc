@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2604",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2604.json",
-    "file_sha256": "61211573ff9a88d2bf00b9765d2e18c69f56ece0a87e01348862b41f3d378b36",
+    "file_sha256": "8c57dd698a67f543f10b643cbffd1cbd6fe005c5a034e390970de185a8eeccfb",
     "channels": {
-      "current_sha256": "8877694e530e1d18a66c948995c5bcc1e45c0ba047febf7fc585a1e8a73c4833",
-      "next_sha256": "8877694e530e1d18a66c948995c5bcc1e45c0ba047febf7fc585a1e8a73c4833"
+      "current_sha256": "e3abf289a519aa0de0d501a25055ec612dcaee4b22f318c0cde886220788ba7f",
+      "next_sha256": "e3abf289a519aa0de0d501a25055ec612dcaee4b22f318c0cde886220788ba7f"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "a26515b80b47dd9b305f16067598bb29ecd56dd85b97ca75cd65af190950a8de",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-16T04:59:52.789Z"
+    "source_sha256": "5888957c9531095c20650d19523c80b6eb9333ad6330d2afc4495f60ed47379a",
+    "reviewed_pr": 2703,
+    "updated_at": "2026-12-24T01:10:17.164Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -35,13 +35,13 @@
     {
       "anchor": "collection-level-metrics",
       "en_sha256": "0d3a511cc8fdd1c9a2eebe619434839d1f57acfd1711f70045e5f1640b88d040",
-      "zh_sha256": "7e07a2a056742c67216a0b52c8267246afb4796b2f9ce8c4b4a4a7169b06621b",
+      "zh_sha256": "6863a025cf8a9fe4d153fc474b6659564bc7aa39f0f0ec3723ed5d4cba274a5b",
       "code_blocks": []
     },
     {
-      "anchor": "performance-logs-access-logs",
-      "en_sha256": "f204fd5d186bf8c44b737c8587ec108d997d285c604854a4223fb12cd2bf0f1f",
-      "zh_sha256": "f6e284b075cb9e95d8dc2f05e7556b770c0556e41616ad7bc4b907cbfb73a239",
+      "anchor": "access-logs",
+      "en_sha256": "7da900e6e302d488094dfd3608e34533d73227a1ad26a7dc689e1b7c1d190e37",
+      "zh_sha256": "4af3280b339b7f4767a0ca83604442f6deef4c5a46cdc876ad005faa3e2967e9",
       "code_blocks": []
     },
     {
@@ -53,7 +53,7 @@
     {
       "anchor": "cluster-admin-role",
       "en_sha256": "b7d36c80772c5e0dc0d00cb4ec7d593d9e0aa9675de6075609520c9eedc5f0d5",
-      "zh_sha256": "fff3c6b0eea770d584156949b21d4f2837fc306e59d841e916bd419b6f6732a6",
+      "zh_sha256": "872c91488f14543e35cf71be4960a2a39ef0268ed45b2f6ad83a4898b4af2209",
       "code_blocks": []
     },
     {
