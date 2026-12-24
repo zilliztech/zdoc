@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "register-with-zilliz-cloud",
-  "master_sha": "1bc7c4a694b5507097f4558020ecaeb6ded7fba9",
-  "dev_commit": "d81916f4b46729e4ada57b6cb33d96130dcb49f0",
+  "master_sha": "07c391b1a16b19984e1dfd9084d4bb3e5180aaa3",
+  "dev_commit": "88c1e023655f07539cc45bc2337fb79a6ff9131c",
   "channel": null,
   "source_sha256": "35f0d45d276a34425bcccaa8e15921a21ae780913edd9e819a7cb0dc361b6e14",
-  "shared_config_sha256": "9c54e938f899eb9c1a0f72f187eeb57b5a8e62d3e17d256d9ca8e6353012a38d",
+  "shared_config_sha256": "7e3850909345098a290f980c6c67be531bd2be417d1a86371ed05fa0cb6d5f74",
   "outputs": [
     {
       "manual": "guides",

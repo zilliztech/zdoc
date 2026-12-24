@@ -173,6 +173,12 @@ After the field is defined, each entity can include a string value in that field
 - A BM25 or MinHash Function that uses a `TEXT` field as input must be defined when the collection is created. It cannot be added later through `add_function_field` or `AlterCollectionSchema`, even if the existing collection is empty, because Zilliz Cloud cannot backfill the Function output from stored `TEXT` values. To add such a Function to an existing collection, use a `VARCHAR` input field, or recreate the collection with the Function included in its schema. For details about adding a Function and its generated vector field, refer to [Alter Collection Schema](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field).
 - Text Embedding Functions also must be defined when the collection is created. Adding them at runtime is not supported.
 
+<Admonition type="info" title="Note">
+
+On clusters compatible with Milvus v3.0.x, `TEXT` fields support `TEXT_MATCH` and `PHRASE_MATCH` when both `enable_analyzer` and `enable_match` are set to `True`. For details, refer to [Phrase Match](./phrase-match).
+
+</Admonition>
+
 ## Choose TEXT or VARCHAR\{#choose-text-or-varchar}
 
 `TEXT` and `VARCHAR` both store string values, but they support different application needs. Use `VARCHAR` for short, bounded metadata that identifies, categorizes, or filters entities. Use `TEXT` for longer source content that gives an LLM or agent enough context to read, cite, summarize, or build a prompt.
