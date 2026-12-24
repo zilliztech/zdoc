@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "feature-availability",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/get-started/feature-availability.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/feature-availability.json",
-    "file_sha256": "f9cff93d10cfb3b8167f86e45886e56bf018c44d0d7acef3a2c9f478fcd21fcc",
+    "file_sha256": "5d88027257b6fcc79e17f5560f4311b61d50c05b7837f52cc5e422342a116cd8",
     "channels": {
-      "current_sha256": "e1e06dc105ad62f1af94490e3b459725c8f373e7f6215e9312d9eeb7bfa1c9db",
-      "next_sha256": "e1e06dc105ad62f1af94490e3b459725c8f373e7f6215e9312d9eeb7bfa1c9db"
+      "current_sha256": "f46f0edeadaf2f025882dce45496572fc92f92d3e73f09e50ba8b9326907031b",
+      "next_sha256": "f46f0edeadaf2f025882dce45496572fc92f92d3e73f09e50ba8b9326907031b"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "36b84dbd29db29422a4af3b2b533a37e277a38a7c6bd17cfe7b1834f377e735a",
+    "source_sha256": "090907ac65368126f715c5d9d42bb1408070d1bc22a5d2057502ad7c3665f8a1",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-24T08:28:09.988Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "145536f9db297b3e7de5592b91e5d69b999ca5d5377fe539891571db0144b26b",
-      "zh_sha256": "990998bae68bc666039b9dc809ebc55313ff1cf3ff5b6e17ada85d81e2bed085",
+      "en_sha256": "02fb680c3bd7b24dd262a7abf5122193ee85231aed62855b4ccfc45f43d42f48",
+      "zh_sha256": "c95ed28d14ed1964828619d3eece8ea836dc3dfee55619d84df81db085e88180",
       "code_blocks": []
     },
     {
@@ -45,6 +45,12 @@
       "code_blocks": []
     },
     {
+      "anchor": "public-preview",
+      "en_sha256": "8474c5ad616a40f1a8483e7369a265f06cdc56c79f95b7d1d519eae34f62a1ec",
+      "zh_sha256": "fe648c1de0d5f787d27488d8bce056ca8637ce84e175dfcbe7bf99ed78dc14df",
+      "code_blocks": []
+    },
+    {
       "anchor": "deprecation-notice",
       "en_sha256": "6e318ab599de74b32bc6d1f8b9fa7f9e7322f8174cd4701371c444de26d1c375",
       "zh_sha256": "28539cf33c1d794d114d504a2faba924c01790d38cd82931d7473f8847f2aca4",
@@ -56,5 +62,25 @@
       "zh_sha256": "2e00f921096f7ec25b33315956125fa558ecd467daeec7632dccbd1bdfc64531",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "f9cff93d10cfb3b8167f86e45886e56bf018c44d0d7acef3a2c9f478fcd21fcc"
+    },
+    "items": [
+      {
+        "id": "361b9c7709cb",
+        "section": "__h1__",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "5d88027257b6fcc79e17f5560f4311b61d50c05b7837f52cc5e422342a116cd8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "c95ed28d14ed1964828619d3eece8ea836dc3dfee55619d84df81db085e88180"
+      }
+    ]
+  }
 }
