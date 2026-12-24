@@ -3,7 +3,8 @@ import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { createBuildDemo, git, write, externalImage, imageBytes } from '../build/demo'
+import { createBuildDemo, git, write, externalImage, imageBytes, pageYaml } from '../build/demo'
+import { guidesSnapshotPath } from '../../adapters/guides-snapshot'
 import { FakeImageFetcher } from '../../adapters/images'
 import { collectGuidesWithDependencies, collectGuidesWorker, createBatchImageCapture, type GuidesCollectionResult } from '../../adapters/updates/guides-provider'
 import { digest } from '../../core/updates/canonical'
@@ -286,6 +287,56 @@ it('proves an isolated selected page from both rendered manual observations whil
     expect(detail.impact.pages).toEqual(JSON.parse(full.detail['guides-impact-v1/report.json']).impact.pages.filter((p: any) => p.pageId === 'shared-target'))
     expect(selected.grouping).toEqual(full.grouping)
     expect(selected.pages[0].report.authority.updateState).toBe('unknown')
+  } finally {await f.dispose()}
+}, 120_000)
+
+it('limits a single fragment-peer check to two proven pages and falls back on a peer edit', async () => {
+  const f = await fixture()
+  try {
+    // The unrelated page sorts before the peer, so a prefix of the inventory is not sufficient.
+    const target = await readFile(join(f.d.repo, 'site/en/source-target.md'), 'utf8')
+    await write(f.d.repo, 'site/en/extra.md', target.replace('public-target.md', 'extra.md'))
+    await write(f.d.repo, 'site/en/source-target.md', target + '\n[Here](#Target--API).\n')
+    const pipeline = (await readFile(join(f.d.repo, 'site/en/build-pipeline.md'), 'utf8')).split('<!-- doc:block:')[0]
+      + '\n[External](https://example.test/doc#part).\n'
+    await f.sourceChange('site/en/build-pipeline.md', pipeline)
+    const baseline = await git(f.d.repo, 'rev-parse', 'HEAD')
+    await write(f.d.sharedDocs, 'pages/extra/page.yaml', pageYaml('site/en/extra.md', 'tutorials/extra'))
+    for (const page of ['build-pipeline', 'extra', 'shared-target'])
+      await write(f.d.sharedDocs, `pages/${page}/lock.yaml`, JSON.stringify({schema_version: 1, current: baseline, next: baseline}))
+    for (const path of ['guides/tutorials/extra.mdx', 'byoc/tutorials/extra.md'])
+      await write(f.d.dev, 'content/en/' + path, '---\nslug: /extra\ntitle: Extra\n---\n\nExisting content.\n')
+    const snapshot = JSON.parse(await readFile(join(f.d.dev, guidesSnapshotPath), 'utf8'))
+    snapshot.records.push({...snapshot.records[0], record_id: 'extra', slug: 'extra', title: 'Extra'})
+    await write(f.d.dev, guidesSnapshotPath, JSON.stringify(snapshot))
+    await git(f.d.dev, 'add', '.'); await git(f.d.dev, 'commit', '-qm', 'third published page')
+    await git(f.root, 'add', 'shared-docs'); await git(f.root, 'commit', '-qm', 'three registered pages')
+    const master = await git(f.root, 'rev-parse', 'HEAD')
+    const request = {...f.request, master, configSnapshot: master, dev: await git(f.d.dev, 'rev-parse', 'HEAD')}
+    const selected = () => collect({...request, evidenceRun: '1'}, {b1: {...f.dependencies.b1, github: missingLifecycle}})
+    const report = (r: GuidesCollectionResult) => JSON.parse(r.detail['guides-impact-v1/report.json'])
+    await f.sourceChange('site/en/build-pipeline.md', pipeline + '\nA prose edit.\n')
+    const full = await collect(request, {b1: f.dependencies.b1}), bounded = await selected()
+    expect(report(full).counts.analyzed).toBe(3)
+    expect(report(bounded).counts).toMatchObject({configured: 3, selected: 2, analyzed: 2, outputs: 4})
+    expect(report(bounded).impact.pages).toEqual(report(full).impact.pages.filter((p: any) => p.pageId !== 'extra'))
+    expect(bounded.inventory.map(p => p.pageId)).toEqual(['build-pipeline', 'extra', 'shared-target'])
+    expect(bounded.grouping).toEqual(full.grouping)
+    expect(bounded.pages).toHaveLength(1)
+    expect(bounded.pages[0].report.authority.updateState).toBe('unknown')
+    expect(planUpdateUnit([bounded.pages[0].report], [bounded.pages[0].context])).toMatchObject({disposition: 'hold', nextEdits: []})
+    await f.sourceChange('site/en/source-target.md', target + '\nA changed peer.\n')
+    const fallback = await selected()
+    expect(report(fallback).counts.analyzed).toBe(3)
+    expect(report(fallback).impact).toEqual(report(await collect(request, {b1: f.dependencies.b1})).impact)
+    await write(f.d.sharedDocs, 'pages/shared-target/lock.yaml', JSON.stringify({schema_version: 1, current: 'f'.repeat(40), next: baseline}))
+    await git(f.root, 'add', 'shared-docs'); await git(f.root, 'commit', '-qm', 'unavailable peer history')
+    const incomplete = await git(f.root, 'rev-parse', 'HEAD')
+    const missing = await collect({...request, master: incomplete, configSnapshot: incomplete, evidenceRun: '1'},
+      {b1: {...f.dependencies.b1, github: missingLifecycle}})
+    expect(report(missing).counts.selected).toBe(3)
+    expect(report(missing).pages.find((p: any) => p.pageId === 'build-pipeline').unobservedAdoptionPeers).toEqual(['shared-target'])
+    expect(missing.pages[0].context.holdReasons).toContain('CROSS_UNIT_DEPENDENCY_UNAVAILABLE')
   } finally {await f.dispose()}
 }, 120_000)
 
