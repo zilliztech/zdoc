@@ -1038,13 +1038,13 @@
             "x-added-at": "2.6.x",
             "x-last-modified": "2.6.x",
             "x-deprecated-since": null,
-            "description": "A generic response payload object included in the response.",
+            "description": "The response payload object. Its contents depend on the operation that returns it.",
             "x-i18n": {
               "zh-CN": {
-                "description": "响应中包含的通用响应载荷对象。"
+                "description": "响应负载对象，其内容取决于返回它的操作。"
               },
               "ja-JP": {
-                "description": "レスポンスに含まれる汎用のレスポンスペイロードオブジェクト。"
+                "description": "レスポンスのペイロードオブジェクトです。内容はそれを返す操作によって異なります。"
               }
             }
           }
@@ -1052,13 +1052,13 @@
         "x-added-at": "2.6.x",
         "x-last-modified": "2.6.x",
         "x-deprecated-since": null,
-        "description": "A generic empty response object used when an operation returns no operation-specific payload.",
+        "description": "A generic response envelope returned by operations that carry no operation-specific result data. It still includes a `data` object.",
         "x-i18n": {
           "zh-CN": {
-            "description": "通用空响应对象，在操作不返回特定于该操作的载荷时使用。"
+            "description": "由不携带特定操作结果数据的操作返回的通用响应信封。它仍包含 `data` 对象。"
           },
           "ja-JP": {
-            "description": "操作固有のペイロードを返さない場合に使用される汎用の空レスポンスオブジェクト。"
+            "description": "操作固有の結果データを持たない操作が返す汎用レスポンスエンベロープです。`data` オブジェクトを含みます。"
           }
         }
       }
