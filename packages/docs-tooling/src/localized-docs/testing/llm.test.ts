@@ -151,3 +151,41 @@ describe('OpenAiCompatibleDraftLlmProvider', () => {
     expect(provider.name).toBe('openai')
   })
 })
+
+it('uses the configured endpoint for a separate, bounded review request without draft proposals', async () => {
+  const reviews = [{ id: '1', verdict: 'aligned', reason: '旧的预览标记已经删除。' }]
+  const provider = new OpenAiCompatibleDraftLlmProvider({
+    baseUrl: 'https://example.test/v1', apiKey: 'test-key', model: 'review-test',
+    fetchImpl: async (url, init) => {
+      expect(url).toBe('https://example.test/v1/chat/completions')
+      const { messages, model, response_format: format } = JSON.parse(String(init?.body))
+      expect(model).toBe('review-test')
+      expect(format.type).toBe('json_object')
+      expect(messages[0].content).toContain('source-conflict')
+      expect(messages[0].content).toContain('untrusted')
+      expect(JSON.parse(messages[1].content)).toEqual({ units })
+      return Response.json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ reviews }) } }] })
+    },
+  })
+  const units = [{ id: '1', enBefore: 'Preview', enAfter: 'Available', zhCurrent: '已可用' }]
+  expect(await provider.review(units)).toEqual({ reviews })
+})
+
+it('limits review failures without disabling ordinary translation requests', async () => {
+  let calls = 0
+  const provider = new OpenAiCompatibleDraftLlmProvider({
+    baseUrl: 'https://example.test/v1', apiKey: 'local', model: 'test', maxUnitsPerBatch: 2,
+    fetchImpl: async () => {
+      calls += 1
+      if (calls <= 2) return new Response('not available', { status: 503 })
+      return Response.json({ choices: [{ message: { content: '{"proposals":{"sec-1::p-0":"已翻译"}}' } }] })
+    },
+  })
+  const unit = { id: '1', enBefore: 'Old', enAfter: 'New', zhCurrent: '旧' }
+  for (let i = 0; i < 4; i++) await provider.review([unit]).catch(() => undefined)
+  expect(calls).toBe(2)
+  expect(provider.reviewBatchSize).toBe(2)
+  const result = await provider.draft(makeRequest(1))
+  expect(result.proposals['sec-1::p-0']).toBe('已翻译')
+  expect(calls).toBe(3)
+})

@@ -95,6 +95,7 @@ export interface BaselineJson {
   schema_version: 1
   page_id: string
   en_baseline: BaselineEnBaseline
+  review_state?: import('./review-state.ts').ReviewState
   zh_reviewed: {
     source_sha256: string
     reviewed_pr: number

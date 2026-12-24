@@ -1,4 +1,6 @@
 import { isCommit, isRepositoryPath } from '../../shared-docs/core/yaml.ts'
+import type { PythonSyntaxCheck } from './content-rules.ts'
+import { unsubstantiatedFixes, validReviewState } from './review-state.ts'
 import { validatePageId } from './config.ts'
 import type {
   BaselineJson,
@@ -98,7 +100,7 @@ export function parseBaselineJson(
   }
 
   const errors: LocalizedDocsError[] = []
-  if (!checkStrictKeys(parsed, ROOT_FIELDS, 'baseline', location, errors)) {
+  if (!checkStrictKeys(parsed, ROOT_FIELDS, 'baseline', location, errors, [...ROOT_FIELDS, 'review_state'])) {
     return { errors }
   }
 
@@ -319,7 +321,11 @@ export function parseBaselineJson(
     }
   }
 
-  return errors.length ? { errors } : { baseline: parsed as unknown as BaselineJson }
+  const baseline = parsed as unknown as BaselineJson
+  if (!errors.length && Object.hasOwn(parsed, 'review_state') && !validReviewState(parsed.review_state, baseline.en_baseline)) {
+    errors.push(localizedError('BASELINE_INVALID', 'Invalid review_state or inconsistent last_synced_en', location, 1))
+  }
+  return errors.length ? { errors } : { baseline }
 }
 
 export function validateBaselineConsistency(options: {
@@ -327,6 +333,7 @@ export function validateBaselineConsistency(options: {
   dirPageId: string
   pageConfig: PageConfig
   sourceMdText?: string
+  checkPythonSyntax?: PythonSyntaxCheck
   context?: DiagnosticContext
 }): LocalizedDocsError[] {
   const { baseline, dirPageId, pageConfig, sourceMdText } = options
@@ -374,6 +381,13 @@ export function validateBaselineConsistency(options: {
   }
 
   if (sourceMdText !== undefined) {
+    for (const item of unsubstantiatedFixes(baseline, sourceMdText, options.checkPythonSyntax)) {
+      errors.push(localizedError(
+        'REVIEW_FIX_UNVERIFIED',
+        `审校项 ${item.id} 未通过复查。请修改对应小节并确认原问题已消失。`,
+        location, 1,
+      ))
+    }
     const actualSha = sha256Hex(sourceMdText)
     if (actualSha !== baseline.zh_reviewed.source_sha256) {
       errors.push(
