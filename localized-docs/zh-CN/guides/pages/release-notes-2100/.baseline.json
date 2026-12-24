@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2100",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2100.json",
-    "file_sha256": "2c2a641b4185207f4dd621160b3598c34ce90c15c21abbe2624f01ea8ecf42d4",
+    "file_sha256": "5990a72d02e107de6db487e6ff66c1228fec4d07f478034268891c9f744f9c4e",
     "channels": {
-      "current_sha256": "fae0133463d7a021175a5c779ea5995bf73dd9b38f7131df8c085c88d9bcf39e",
-      "next_sha256": "fae0133463d7a021175a5c779ea5995bf73dd9b38f7131df8c085c88d9bcf39e"
+      "current_sha256": "2d8c00eeca35d9bc3e6746e20f5d567e9e61cd89a021b47554a03ea5f4e0f228",
+      "next_sha256": "2d8c00eeca35d9bc3e6746e20f5d567e9e61cd89a021b47554a03ea5f4e0f228"
     }
   },
   "zh_reviewed": {
     "source_sha256": "b5ac819f27991fff3c4a8c04cd015406923c00f05b6870440b209e33412eba57",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T05:04:24.595Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "65f1d92a15c35ec5edfc1d1e95b4e513cab7a80409a71efc138a7ad57acf894c",
-      "zh_sha256": "455b20ffc8299887dcc35aa1eb0de8209c43e543eb5bbdba517a4d5ff391d402",
+      "en_sha256": "b2d0e7621e556d189fd93f18a38ecca12c561ed36a3790aae9f86053b468ea39",
+      "zh_sha256": "49f0faf2bf7ce64db77f392eff48579b86e14dd783f913ac53bc459e1fb7eeeb",
       "code_blocks": []
     },
     {
@@ -41,7 +41,7 @@
     {
       "anchor": "milvus-v24x-new-features-on-zilliz-cloud",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "09e4c19da9ce3be0e87b6b9abe4a1ce6e519ffcaad4d8407b9f88c2ed05bc7f3",
+      "zh_sha256": "44bc724a7cd8489869b9c4acbf68d61b3ffb2d5f2e66b9692b395222da17bc1c",
       "code_blocks": []
     },
     {
@@ -76,8 +76,8 @@
     },
     {
       "anchor": "multi-replica",
-      "en_sha256": "23bdbb78a071b191b05b859796ec55722cba8a0eb796d7bdd0ac2bfe65284ff1",
-      "zh_sha256": "0f465de17528b36d0d873cdb7e2dd96370f1bd8976bce6564781c75ac38ad8ba",
+      "en_sha256": "00aa835470f90dd8aaa73af24c14f27be739da5e719aab952cb541979203a291",
+      "zh_sha256": "6fdc914ba8985e207013d84a6f5065669b5d19e698464a0b042833041c36eabf",
       "code_blocks": []
     },
     {
