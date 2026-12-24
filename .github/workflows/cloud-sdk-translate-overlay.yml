@@ -145,7 +145,7 @@ jobs:
 
       - name: Run the ja-JP overlay translation stage
         id: overlay_run_ja
-        if: ${{ steps.overlay_mode.outputs.mode != 'off' && success() }}
+        if: ${{ steps.overlay_mode.outputs.mode != 'off' && steps.overlay_run_zh.conclusion == 'success' }}
         env:
           OVERLAY_MODE: ${{ steps.overlay_mode.outputs.mode }}
           OVERLAY_BUDGET_USD: ${{ steps.overlay_caps.outputs.budget_usd }}
@@ -168,7 +168,7 @@ jobs:
       # else.
       - name: Guard the overlay delivery scope
         id: delivery
-        if: ${{ steps.overlay_mode.outputs.mode == 'apply' && success() }}
+        if: ${{ steps.overlay_mode.outputs.mode == 'apply' }}
         env:
           META: packages/docs-tooling/src/reference/cloud-sdk/meta
         run: |
