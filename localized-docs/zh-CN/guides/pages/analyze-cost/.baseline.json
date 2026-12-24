@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "analyze-cost",
-    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/management/cost-management/analyze-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/analyze-cost.json",
-    "file_sha256": "9f3716e299ac555e4a59806ed40ff9a0b6561192360fa6432c67f0ad74dc5f85",
+    "file_sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1",
     "channels": {
-      "current_sha256": "7715c88df844ac82e447cb878f493fe9bec9d8afb55f4c0dfcfe9e1a931189a3",
-      "next_sha256": "7715c88df844ac82e447cb878f493fe9bec9d8afb55f4c0dfcfe9e1a931189a3"
+      "current_sha256": "5ebe5e2c377ec4c1418632597808a0cc65acdf3eabf948c6b4230e8b7a434a73",
+      "next_sha256": "5ebe5e2c377ec4c1418632597808a0cc65acdf3eabf948c6b4230e8b7a434a73"
     }
   },
   "zh_reviewed": {
     "source_sha256": "6300588104e09fdbed45737f24e9ee97681d296ca174b87585db4622e9aed293",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:52:49.394Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "via-restful-api",
-      "en_sha256": "191010704debb74cb39da834aaf72c3463f17f470a46a0a8b51f814c1d1b69fe",
-      "zh_sha256": "cf68f7372c78866d125922f3c3fdd203e20d5ca6889bc70ff697ac37be0b6da5",
+      "en_sha256": "6366cb89681d2bbc3e880642dc95c230522ca65468f3e505dca74b28b75313d3",
+      "zh_sha256": "8b14112e3b8adbf96ecc99c122582ce90312e3ee8811c805cf08c3d6a5bc77a8",
       "code_blocks": [
         {
           "lang": "bash",
