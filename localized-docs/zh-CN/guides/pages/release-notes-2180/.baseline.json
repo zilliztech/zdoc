@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2180",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2180.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2180.json",
-    "file_sha256": "2a3c319412ddcb6d79df31cda438db44bd339f68b4d630150b23326f9ec00624",
+    "file_sha256": "949f1633eeabc7a8f5cf8b5f8d83195da3f2506dce487d9ba0689cad242d508c",
     "channels": {
-      "current_sha256": "cff5aaf1d82964aa2505b07f9b8d4a9cf310a16d00312f21bde0b52799b52a4f",
-      "next_sha256": "cff5aaf1d82964aa2505b07f9b8d4a9cf310a16d00312f21bde0b52799b52a4f"
+      "current_sha256": "f40c89c9d06d336593d8fffcf4b51ed79aa3976483a0ff154fde06359b8a7978",
+      "next_sha256": "f40c89c9d06d336593d8fffcf4b51ed79aa3976483a0ff154fde06359b8a7978"
     }
   },
   "zh_reviewed": {
     "source_sha256": "06201edccc558769ea2a018bc95e8beacd4c5e3980066cda03b93717c8ae1dbe",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T05:04:23.626Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,14 +34,14 @@
     },
     {
       "anchor": "schema-evolution-via-merge-data-api",
-      "en_sha256": "2768ee729c3270484f495d787771bf48dd7fddd8143db11d7fe29a28e70327a7",
-      "zh_sha256": "e84f25e5009ac88de44741523431f963fc77403ebb045124cc0c97e102e238d9",
+      "en_sha256": "99487e283ab8f6313645b47f075caaa755affdeb71ea487f1a385ec9f513aceb",
+      "zh_sha256": "a653a2c417c88abf6437b73e619d6de465eb3b6cf5050d823f11d1224a6f7849",
       "code_blocks": []
     },
     {
       "anchor": "introducing-stage-the-data-layer-of-zilliz-cloud",
-      "en_sha256": "e73ea9f5c5ae062bab9e2201ec15b3c862ec7b1133b8d2e8f56190b3cdc8a691",
-      "zh_sha256": "c35d41c7d4b81f3e3ba497f929633504305caa13e3eaf9dee501eaf02212be60",
+      "en_sha256": "bd01dbf7d5a41d9e731e12b4e812925dae40b26ba2adf0d4d06d67a7dbd29720",
+      "zh_sha256": "752b265db8aa03f74051455496fc82de080b9b0efee709a173759df12595af0e",
       "code_blocks": []
     },
     {
@@ -64,14 +64,14 @@
     },
     {
       "anchor": "anual-payment-clusters-support-aliyun-and-amazon-marketplaces",
-      "en_sha256": "3327f47db803679bea274bf5e5464e6d6d7baf1406d017165f107d978060087a",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "e54a79ec5faa45f9729dbab4597ead989d596f9563086d3cd9f4e42f49db5403",
       "code_blocks": []
     },
     {
       "anchor": "other-enhancements",
-      "en_sha256": "b765531e4767a273f155ca05e777b1081d5d14e696196be2019e64c8f81ff9e4",
-      "zh_sha256": "726cc6b1868436ed16ea4675154802b037516bbc30314b10808b92554840ba8a",
+      "en_sha256": "178bf1227b4dba1a52cb980acba42b9f7e81e444cafccfb3d7a445ff1b47b5a0",
+      "zh_sha256": "28ea9e6cb56754fa5cf75203407416bf9ae73c446bb717d3202bdf92b31eb94b",
       "code_blocks": []
     }
   ]
