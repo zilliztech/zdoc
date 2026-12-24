@@ -72,6 +72,7 @@ test('report mode lists pending ja keys with reasons and zero model calls and ze
     assert.equal(result.locale, 'ja-JP')
     assert.ok(result.pendingCount > 0)
     assert.equal(result.pendingCount, result.pending.length)
+    assert.ok(result.pendingEnglishReview > 0)
     const reasons = new Set(result.pendingEntries.map(entry => entry.reason))
     assert.ok(reasons.has('pending-english-review'), 'seeded English fields must be pending-english-review')
     assert.deepEqual(result.writtenPaths, [])
@@ -119,10 +120,11 @@ test('an incomplete apply restores the pre-run bytes so the lane tree stays byte
     for (const entry of result.pendingEntries) {
         assert.match(entry.reason, /^(omitted-by-model|missing|changed|pending-english-review)$/)
     }
-    // Partial delivery: the overlay persists when some keys were translated
-    assert.ok(result.writtenPaths.length > 0, 'partial overlay must be delivered')
-    assert.ok(fs.existsSync(path.join(metaDir, 'i18n', 'ja-JP.json')), 'partial overlay must exist')
-    assert.ok(fs.existsSync(path.join(metaDir, 'i18n', 'ja-JP.provenance.json')), 'partial provenance must exist')
+    assert.deepEqual(result.writtenPaths, [])
+    // The partial overlay the module wrote during apply must be gone.
+    assert.equal(fs.existsSync(path.join(metaDir, 'i18n', 'ja-JP.json')), false)
+    assert.equal(fs.existsSync(path.join(metaDir, 'i18n', 'ja-JP.provenance.json')), false)
+    assert.deepEqual(fs.readdirSync(path.join(metaDir, 'i18n')).sort(), i18nBefore)
 })
 
 test('the adapter refuses locales outside the cloud-sdk translation set', async () => {
