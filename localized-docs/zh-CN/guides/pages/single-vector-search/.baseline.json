@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "single-vector-search",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/development/search-and-query/single-vector-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/single-vector-search.json",
-    "file_sha256": "0a2380f8d318d1647ee656e291b7aae5aa32b98b10871a7d9bf0d9c4cd930721",
+    "file_sha256": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841",
     "channels": {
-      "current_sha256": "d12ba46c537bd816b37a5adbe9864c9e68d7e2462a65c0bc45cf9562088791ae",
-      "next_sha256": "d12ba46c537bd816b37a5adbe9864c9e68d7e2462a65c0bc45cf9562088791ae"
+      "current_sha256": "b0f8b6d52183ef76f7774436726332cd35d06508e056a3007800c8d9bb664243",
+      "next_sha256": "b0f8b6d52183ef76f7774436726332cd35d06508e056a3007800c8d9bb664243"
     }
   },
   "zh_reviewed": {
     "source_sha256": "f148de694e893aa396158fd92e0d7d876c8545c6bc693699de73b35a328d171b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-24T08:36:19.068Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -501,8 +501,8 @@
     },
     {
       "anchor": "use-level",
-      "en_sha256": "7b4875f734fca37494d9154da7de87efc97575d375bf01a3dec131f8de51ccd1",
-      "zh_sha256": "c533edd368427c5245cb2bc72d21f24d4627a6802f9c315cb0406fd54374b15e",
+      "en_sha256": "eb57bbbe398f64d84de94d1c2d440fd0f03230da93969b2b9efc79052ce3a026",
+      "zh_sha256": "0af11066918998eaa2106d812dbabcc202f31622063e6e707807851f6267130e",
       "code_blocks": [
         {
           "lang": "python",
@@ -553,8 +553,8 @@
     },
     {
       "anchor": "get-recall-rate",
-      "en_sha256": "db8f3f6d5cebe1fe9c63ceedf5cf2224921d679e8637eabce82fd09f6e7ad3fd",
-      "zh_sha256": "fb86de4fbefb75aabe41f3807ab2cb09c9ccdae02831d87578a5d36e339556e8",
+      "en_sha256": "1bf8179f30e34c6d1de228696eef10742163aa1410d4f4337c510e72de7c96ad",
+      "zh_sha256": "44e97b49fd8bf6e9b6e1c9b9ef612b6148a7d5db071752313ec1900fc62c09e7",
       "code_blocks": [
         {
           "lang": "python",
@@ -603,5 +603,37 @@
         }
       ]
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "0a2380f8d318d1647ee656e291b7aae5aa32b98b10871a7d9bf0d9c4cd930721"
+    },
+    "items": [
+      {
+        "id": "aa67b558f5ad",
+        "section": "use-level",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "0af11066918998eaa2106d812dbabcc202f31622063e6e707807851f6267130e"
+      },
+      {
+        "id": "3e6a6dd0818a",
+        "section": "get-recall-rate",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "44e97b49fd8bf6e9b6e1c9b9ef612b6148a7d5db071752313ec1900fc62c09e7"
+      }
+    ]
+  }
 }
