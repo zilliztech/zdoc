@@ -58084,11 +58084,11 @@
       "fragment": "37-file-resource-operations-v2.json",
       "jsonPointer": "/components/schemas/EmptyResponse",
       "elementType": "schema",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -58096,24 +58096,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "7a4fb804ef6b49767c64bc7056a02982a111cc6f",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go; internal/distributed/proxy/httpserver/file_resource_handler_v2.go; internal/distributed/proxy/httpserver/handler_v2.go",
-        "symbol": "FileResourceReq / HandlersV2.addFileResource"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 file resource API and validates the required request fields before invoking AddFileResource."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "37-file-resource-operations-v2.json",
       "jsonPointer": "/components/schemas/EmptyResponse/properties/code",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -58121,24 +58122,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "7a4fb804ef6b49767c64bc7056a02982a111cc6f",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go; internal/distributed/proxy/httpserver/file_resource_handler_v2.go; internal/distributed/proxy/httpserver/handler_v2.go",
-        "symbol": "FileResourceReq / HandlersV2.addFileResource"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 file resource API and validates the required request fields before invoking AddFileResource."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "37-file-resource-operations-v2.json",
       "jsonPointer": "/components/schemas/EmptyResponse/properties/data",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -58146,24 +58148,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "7a4fb804ef6b49767c64bc7056a02982a111cc6f",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go; internal/distributed/proxy/httpserver/file_resource_handler_v2.go; internal/distributed/proxy/httpserver/handler_v2.go",
-        "symbol": "FileResourceReq / HandlersV2.addFileResource"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 file resource API and validates the required request fields before invoking AddFileResource."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "37-file-resource-operations-v2.json",
       "jsonPointer": "/components/schemas/ErrorResponse",
       "elementType": "schema",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -58171,24 +58174,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "7a4fb804ef6b49767c64bc7056a02982a111cc6f",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go; internal/distributed/proxy/httpserver/file_resource_handler_v2.go; internal/distributed/proxy/httpserver/handler_v2.go",
-        "symbol": "FileResourceReq / HandlersV2.addFileResource"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 file resource API and validates the required request fields before invoking AddFileResource."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "37-file-resource-operations-v2.json",
       "jsonPointer": "/components/schemas/ErrorResponse/properties/code",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -58196,24 +58200,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "7a4fb804ef6b49767c64bc7056a02982a111cc6f",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go; internal/distributed/proxy/httpserver/file_resource_handler_v2.go; internal/distributed/proxy/httpserver/handler_v2.go",
-        "symbol": "FileResourceReq / HandlersV2.addFileResource"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 file resource API and validates the required request fields before invoking AddFileResource."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "37-file-resource-operations-v2.json",
       "jsonPointer": "/components/schemas/ErrorResponse/properties/message",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -58221,14 +58226,15 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "7a4fb804ef6b49767c64bc7056a02982a111cc6f",
-        "file": "internal/distributed/proxy/httpserver/request_v2.go; internal/distributed/proxy/httpserver/file_resource_handler_v2.go; internal/distributed/proxy/httpserver/handler_v2.go",
-        "symbol": "FileResourceReq / HandlersV2.addFileResource"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 file resource API and validates the required request fields before invoking AddFileResource."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "37-file-resource-operations-v2.json",
@@ -59184,11 +59190,11 @@
       "fragment": "38-snapshot-operations-v2.json",
       "jsonPointer": "/components/schemas/EmptyResponse",
       "elementType": "schema",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -59196,24 +59202,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "4e1bf7a36c13e42329767e9516d6e193571fd703",
-        "file": "internal/distributed/proxy/httpserver/handler_v2.go; internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "getRestoreSnapshotState"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 get restore snapshot job state snapshot route."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "38-snapshot-operations-v2.json",
       "jsonPointer": "/components/schemas/EmptyResponse/properties/code",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -59221,24 +59228,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "4e1bf7a36c13e42329767e9516d6e193571fd703",
-        "file": "internal/distributed/proxy/httpserver/handler_v2.go; internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "getRestoreSnapshotState"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 get restore snapshot job state snapshot route."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "38-snapshot-operations-v2.json",
       "jsonPointer": "/components/schemas/EmptyResponse/properties/data",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -59246,24 +59254,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "4e1bf7a36c13e42329767e9516d6e193571fd703",
-        "file": "internal/distributed/proxy/httpserver/handler_v2.go; internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "getRestoreSnapshotState"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 get restore snapshot job state snapshot route."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "38-snapshot-operations-v2.json",
       "jsonPointer": "/components/schemas/ErrorResponse",
       "elementType": "schema",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -59271,24 +59280,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "4e1bf7a36c13e42329767e9516d6e193571fd703",
-        "file": "internal/distributed/proxy/httpserver/handler_v2.go; internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "getRestoreSnapshotState"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 get restore snapshot job state snapshot route."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "38-snapshot-operations-v2.json",
       "jsonPointer": "/components/schemas/ErrorResponse/properties/code",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -59296,24 +59306,25 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "4e1bf7a36c13e42329767e9516d6e193571fd703",
-        "file": "internal/distributed/proxy/httpserver/handler_v2.go; internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "getRestoreSnapshotState"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 get restore snapshot job state snapshot route."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "38-snapshot-operations-v2.json",
       "jsonPointer": "/components/schemas/ErrorResponse/properties/message",
       "elementType": "schema-property",
-      "change": "added",
-      "releaseTrack": "3.0.x",
+      "change": "baseline-floor",
+      "releaseTrack": "2.6.x",
       "lifecycle": {
-        "x-added-at": "3.0.x",
-        "x-last-modified": "3.0.x",
+        "x-added-at": "2.6.x",
+        "x-last-modified": "2.6.x",
         "x-deprecated-since": null
       },
       "previousLifecycle": {},
@@ -59321,14 +59332,15 @@
         "repository": "milvus-io/milvus",
         "baseTag": "v2.6.14",
         "baseCommit": "8222ecadcd947230af3bff2c61924cd1e4c6dd65",
-        "headTag": "v3.0.0",
-        "headCommit": "f46a0328558be155d11266a1a2b90602ccc9b366",
-        "commit": "4e1bf7a36c13e42329767e9516d6e193571fd703",
-        "file": "internal/distributed/proxy/httpserver/handler_v2.go; internal/distributed/proxy/httpserver/request_v2.go",
-        "symbol": "getRestoreSnapshotState"
+        "headTag": "v2.6.22",
+        "headCommit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "releaseBranch": "2.6",
+        "commit": "830fdd6806a057dd7d1ffd1b7b470df7e2af9186",
+        "file": "internal/distributed/proxy/httpserver",
+        "symbol": null
       },
-      "confidence": "high",
-      "rationale": "Milvus 3.0 adds the REST v2 get restore snapshot job state snapshot route."
+      "confidence": "managed-floor",
+      "rationale": "Shared response-envelope component deduplicated across fragments (the merged data-plane spec carries one definition per component name, so every fragment copy must be identical); this copy adopts the collections/databases/roles/privilege-groups baseline-floor attestation, superseding the per-fragment 3.0.x stamp that accompanied the fragment landing. 2.6.x is a management floor and does not claim true first introduction."
     },
     {
       "fragment": "38-snapshot-operations-v2.json",
@@ -65154,7 +65166,7 @@
   "reproducibility": {
     "capturedAt": "2026-08-15",
     "bridgeCommit": "cc5fc33c64a42714a341103f0d29f598fbe6e032",
-    "fragmentInventorySha256": "97fcc3dc4702cfe03941c39ccb6d7b26af03e57da7e19326d93065e14784ec2f",
+    "fragmentInventorySha256": "e7992629387f9ec96865d2902b1ba4667ce213d388e6d919eda5e00c80016fbb",
     "generatorInputs": [
       {
         "path": ".claude/skills/api-reference-sync/scripts/fix-openapi-spec.js",

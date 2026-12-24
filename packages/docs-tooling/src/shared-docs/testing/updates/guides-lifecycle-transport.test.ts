@@ -14,6 +14,13 @@ import { createRemoteTransport } from '../../adapters/updates/remote-github'
 
 afterEach(() => {vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs()})
 const repository = 'repos/zilliztech/zdoc'
+const dispatchHistory = ['2026-10-14..2026-10-20', '%3E%3D2026-12-16'].map(range =>
+  repository + '/actions/runs?event=workflow_dispatch&created=' + range + '&per_page=100&page=10&exclude_pull_requests=true')
+const invalidHistory = [
+  dispatchHistory[0].replace('2026-10-14', '../other'), dispatchHistory[0].replace('10-20', '10-21'),
+  dispatchHistory[0].replace('workflow_dispatch', 'push'), dispatchHistory[1].replace('page=10&', 'page=11&'),
+  dispatchHistory[1].replace('true', 'false'), dispatchHistory[1] + '&branch=master', dispatchHistory[0].replace('10-14', '02-30'),
+]
 
 it('reads both fixed Guides timelines over the stock transport and holds an unsuccessful Fetch', async () => {
   const {evidence} = await stagingFixture()
@@ -48,7 +55,9 @@ it('reads both fixed Guides timelines over the stock transport and holds an unsu
     const response = await transport({...request, path: syncPath + '&page=' + page})
     expect(response.status).toBe(200)
   }
+  for (const route of dispatchHistory) expect((await transport({...request, path: '/' + route})).status).toBe(200)
   for (const rejected of [
+    ...invalidHistory.map(route => ({...request, path: '/' + route})),
     {...request, path: path.replace('fetch-docs.yml', 'fetch-guides-requested.yml')},
     {...request, path: path.replace('fetch-docs.yml', '83360731')},
     {...request, path: path.replace('branch=master', 'branch=dev')},
@@ -69,11 +78,13 @@ it('reads both fixed Guides timelines over the stock transport and holds an unsu
   ]) await expect(transport(rejected)).rejects.toThrow('ENDPOINT_INVALID')
   const wrongRepository = createRemoteTransport({repositoryFullName: 'example/zdoc', token})
   await expect(wrongRepository({...request, path: path.replace('zilliztech', 'example')})).rejects.toThrow('ENDPOINT_INVALID')
+  await expect(wrongRepository({...request, path: '/' + dispatchHistory[0].replace('zilliztech', 'example')})).rejects.toThrow('ENDPOINT_INVALID')
   expect(calls).toEqual([
     {origin: 'https://api.github.com', method: 'GET', resource: path, auth: 'Bearer ' + token},
     {origin: 'https://api.github.com', method: 'GET', resource: syncPath, auth: 'Bearer ' + token},
     {origin: 'https://api.github.com', method: 'GET', resource: jobsPath, auth: 'Bearer ' + token},
     ...[2, 3, 4, 5].map(page => ({origin: 'https://api.github.com', method: 'GET', resource: syncPath + '&page=' + page, auth: 'Bearer ' + token})),
+    ...dispatchHistory.map(route => ({origin: 'https://api.github.com', method: 'GET', resource: '/' + route, auth: 'Bearer ' + token})),
   ])
 })
 
@@ -221,7 +232,9 @@ it('observes only fixed lifecycle endpoints directly over public TLS without cre
   for (const other of [repository + '/branches/dev?token=x', repository + '/branches/master?token=x', repository + '/../../other', path + '&token=x', path.replace('page=2','page=11'), sync + '&token=x',
     comparePath.replace('per_page=100', 'per_page=1')])
     await expect(reader.get(other)).rejects.toThrow('Unsupported')
-  expect(get).toHaveBeenCalledTimes(4)
+  for (const route of dispatchHistory) await expect(reader.get(route)).resolves.toEqual({ok: true})
+  for (const route of invalidHistory) await expect(reader.get(route)).rejects.toThrow('Unsupported')
+  expect(get).toHaveBeenCalledTimes(6)
   await expect(reader.zip(123)).rejects.toThrow('unavailable')
 })
 

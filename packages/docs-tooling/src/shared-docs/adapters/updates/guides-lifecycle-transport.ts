@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { parseStrictJson } from '../../core/updates/canonical'
 import { createOwnedDirectory, rawSha256, readRegularBytes, type EvidenceStore } from './evidence'
-import { boundArtifact, object, retainedMetadata, type ReadonlyGitHub } from './github'
+import { boundArtifact, isGuidesHistoryResource, object, retainedMetadata, type ReadonlyGitHub } from './github'
 import { decodeGitPublication, gitPublicationWindow, readGitCandidate } from './git-publication-binding'
 import { latestGuidesRun, guidesScanWindow, successfulJob, latestBatchFetchRunPath, isGitRun, batchSelectionArtifact, batchSelectionLimit, sameBatchFetchRun, selectBatchFetchRun } from './guides-run-metadata'
 import { createRemoteTransport } from './remote-github'
@@ -12,7 +12,7 @@ const sourceLimit = 256 * 1024 * 1024
 const publicationLimit = 1024 * 1024
 export const metadataLimit = 16 * 1024 * 1024
 const runResource = /^\/actions\/runs\/[1-9][0-9]*(?:\/(?:attempts\/[1-9][0-9]*\/jobs|artifacts)\?per_page=100&page=(?:[1-9]|1[0-9]|20))?$/
-const workflowResource = /^\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D[0-9]{4}-[0-9]{2}-[0-9]{2}&per_page=100&page=(?:[1-9]|10)$/
+
 const devCompareResource = /^\/compare\/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=100$/
 
 function deadline(milliseconds: number, signal?: AbortSignal) {
@@ -26,7 +26,7 @@ export function publicGuidesReads(archives: StageResult, signal?: AbortSignal): 
     async get(path) {
       const resource = path.slice(repository.length)
       if (!path.startsWith(repository) || !(resource === '' || resource === '/branches/dev' || resource === '/branches/master' ||
-        devCompareResource.test(resource) || runResource.test(resource) || workflowResource.test(resource))) throw new Error('Unsupported public lifecycle endpoint')
+        devCompareResource.test(resource) || runResource.test(resource) || isGuidesHistoryResource(resource))) throw new Error('Unsupported public lifecycle endpoint')
       const response = await fetch(`https://api.github.com/${path}`, {
         method: 'GET', credentials: 'omit', redirect: 'error', signal: deadline(30_000, signal),
         headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'zdoc-guides-lifecycle', 'X-GitHub-Api-Version': '2022-11-28' },

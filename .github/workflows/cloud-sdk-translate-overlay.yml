@@ -1,0 +1,268 @@
+name: Cloud-sdk overlay translation
+
+# Dispatch-only standalone overlay translation for the cloud-sdk reference
+# lane (design: .claude/specs/2026-12-23-reference-translate-overlay-design.md).
+# The cloud-sdk P3b translation normally runs inside the upstream refresh's
+# apply phase, which is coupled to an SDK release tag; when the pin is already
+# current no translation runs. This workflow runs the shared standalone runner
+# (`scripts/reference-upstream/translate-overlay.js` with the cloud-sdk
+# adapter) against the committed meta tree instead — translating the zh-CN and
+# ja-JP overlays derived from the reviewed English curation.
+#
+# Default mode is `report`: it lists the exact pending keys without model
+# calls and without repo writes. `apply` is the explicit paid run: budget and
+# item caps are enforced by the shared stage's own accounting, an incomplete
+# run fails closed (the adapter restores the pre-run bytes, so nothing is
+# written into the lane meta tree), and a complete run delivers ONLY
+# `meta/i18n/<locale>.json` + the provenance sidecars into a Draft PR for
+# human merge. The workflow never merges or auto-merges anything, and the ja
+# activation flip (lane.yaml translation locales/publication locales/overlay
+# files + the sync contract) stays a separate human-approved PR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'report lists the exact pending keys without model calls or repo writes; apply is the paid run that writes the zh/ja overlays'
+        required: false
+        default: 'report'
+        type: choice
+        options:
+          - report
+          - apply
+      budget_usd:
+        description: 'Paid-run spend cap in USD per locale, binding on a conservative per-item planning estimate (the shared gateway returns no usage metrics; default 5, rate 0.005 USD/item)'
+        required: false
+        default: '5'
+        type: string
+      max_items:
+        description: 'Paid-run item cap per locale (positive integer; default 3200)'
+        required: false
+        default: '3200'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: cloud-sdk-translate-overlay
+  cancel-in-progress: false
+
+jobs:
+  translate-overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Resolve the overlay run mode
+        id: overlay_mode
+        env:
+          OVERLAY_MODE_INPUT: ${{ inputs.mode || 'report' }}
+          OVERLAY_KILL_SWITCH: ${{ vars.CLOUD_SDK_TRANSLATE_OVERLAY_DISABLED || '' }}
+        run: |
+          mode="$OVERLAY_MODE_INPUT"
+          case "$mode" in
+            report|apply) ;;
+            *)
+              echo '::error::mode must be report or apply' >&2
+              exit 1;;
+          esac
+          if [ "$OVERLAY_KILL_SWITCH" = 'true' ]; then
+            echo '::notice::CLOUD_SDK_TRANSLATE_OVERLAY_DISABLED is true; the overlay translation run is disabled'
+            mode='off'
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve the overlay run caps
+        id: overlay_caps
+        env:
+          BUDGET_USD_INPUT: ${{ inputs.budget_usd || '5' }}
+          MAX_ITEMS_INPUT: ${{ inputs.max_items || '3200' }}
+        run: |
+          case "$BUDGET_USD_INPUT" in
+            ''|*[!0-9]*|0)
+              echo '::error::budget_usd must be a positive integer' >&2
+              exit 1;;
+          esac
+          case "$MAX_ITEMS_INPUT" in
+            ''|*[!0-9]*|0)
+              echo '::error::max_items must be a positive integer' >&2
+              exit 1;;
+          esac
+          echo "budget_usd=$BUDGET_USD_INPUT" >> "$GITHUB_OUTPUT"
+          echo "max_items=$MAX_ITEMS_INPUT" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the overlay base
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore the overlay translation cache
+        uses: actions/cache@v5
+        with:
+          path: tmp/cloud-sdk-translate-overlay/translation-cache.json
+          key: cloud-sdk-translate-overlay-cache-${{ github.run_id }}
+          restore-keys: cloud-sdk-translate-overlay-cache-
+
+      # One shared-stage run per locale (H14): zh-CN and ja-JP each fail
+      # closed independently; the runner is fail-closed, so a non-zero exit
+      # (incomplete apply, budget exhaustion, guard failure) fails the run
+      # before any delivery happens. Both steps share the cross-run cache.
+      - name: Run the zh-CN overlay translation stage
+        id: overlay_run_zh
+        if: ${{ steps.overlay_mode.outputs.mode != 'off' }}
+        env:
+          OVERLAY_MODE: ${{ steps.overlay_mode.outputs.mode }}
+          OVERLAY_BUDGET_USD: ${{ steps.overlay_caps.outputs.budget_usd }}
+          OVERLAY_MAX_ITEMS: ${{ steps.overlay_caps.outputs.max_items }}
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+        run: |
+          node scripts/reference-upstream/translate-overlay.js \
+            --lane cloud-sdk \
+            --locale zh-CN \
+            --mode "$OVERLAY_MODE" \
+            --budget-usd "$OVERLAY_BUDGET_USD" \
+            --max-items "$OVERLAY_MAX_ITEMS" \
+            --cache-file tmp/cloud-sdk-translate-overlay/translation-cache.json \
+            --out-dir tmp/cloud-sdk-translate-overlay/zh-CN
+
+      - name: Run the ja-JP overlay translation stage
+        id: overlay_run_ja
+        if: ${{ steps.overlay_mode.outputs.mode != 'off' && steps.overlay_run_zh.conclusion == 'success' }}
+        env:
+          OVERLAY_MODE: ${{ steps.overlay_mode.outputs.mode }}
+          OVERLAY_BUDGET_USD: ${{ steps.overlay_caps.outputs.budget_usd }}
+          OVERLAY_MAX_ITEMS: ${{ steps.overlay_caps.outputs.max_items }}
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+        run: |
+          node scripts/reference-upstream/translate-overlay.js \
+            --lane cloud-sdk \
+            --locale ja-JP \
+            --mode "$OVERLAY_MODE" \
+            --budget-usd "$OVERLAY_BUDGET_USD" \
+            --max-items "$OVERLAY_MAX_ITEMS" \
+            --cache-file tmp/cloud-sdk-translate-overlay/translation-cache.json \
+            --out-dir tmp/cloud-sdk-translate-overlay/ja-JP
+
+      # Delivery is path-scoped to the cloud-sdk meta i18n tree: the lane
+      # overlays for both locales plus their provenance sidecars, nothing
+      # else.
+      - name: Guard the overlay delivery scope
+        id: delivery
+        if: ${{ steps.overlay_mode.outputs.mode == 'apply' }}
+        env:
+          META: packages/docs-tooling/src/reference/cloud-sdk/meta
+        run: |
+          if git -c status.renames=false status --porcelain | grep -qv '^[ AMD?][ AMD?] packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/'; then
+            echo '::error::the overlay delivery changed paths outside packages/docs-tooling/src/reference/cloud-sdk/meta/i18n/' >&2
+            git status --porcelain >&2
+            exit 1
+          fi
+          if [ -z "$(git status --porcelain -- "$META/i18n")" ]; then
+            echo '::notice::The overlay run produced no changes; nothing to deliver.'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          pnpm test:cloud-sdk-upstream
+          pnpm test:cloud-sdk-publication-contract
+          git add "$META/i18n"
+          if git -c status.renames=false status --porcelain -- "$META/i18n" | grep -qv '^[AMD]  '; then
+            echo '::error::files under the cloud-sdk meta i18n tree remain unstaged or untracked after git add' >&2
+            git status --porcelain >&2
+            exit 1
+          fi
+          if [ -n "$(git ls-files --others --ignored --exclude-standard -- "$META/i18n")" ]; then
+            echo '::error::ignored files under the cloud-sdk meta i18n tree would be missing from the commit' >&2
+            exit 1
+          fi
+          git diff --cached --check
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      # Draft PR only, never auto-merge. The translated overlays are inert for
+      # publication until the separate ja activation flip PR lands.
+      - name: Open the overlay translation Draft PR
+        if: ${{ steps.delivery.outputs.changed == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="cloud-sdk-translate-overlay/${GITHUB_RUN_ID}"
+          git config user.name 'zdoc cloud-sdk-upstream bot'
+          git config user.email 'bot@zilliz.com'
+          git commit -m "docs(cloud-sdk): stage zh/ja overlay translations (translated)"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
+          gh label create cloud-sdk-translate-overlay --color 0E8A16 --description 'Automated cloud-sdk overlay translation (translated; Draft PR)' 2>/dev/null || true
+          gh label create awaiting-adjudication --color FBCA04 --description 'Shared-docs/cloud-sdk candidate awaiting human adjudication or review' 2>/dev/null || true
+          {
+            cat tmp/cloud-sdk-translate-overlay/zh-CN/run-report.md
+            echo
+            cat tmp/cloud-sdk-translate-overlay/ja-JP/run-report.md
+          } > tmp/cloud-sdk-translate-overlay/combined-run-report.md
+          gh pr create \
+            --base master \
+            --head "$branch" \
+            --title "docs(cloud-sdk): zh/ja overlay translations (${GITHUB_RUN_ID})" \
+            --body-file tmp/cloud-sdk-translate-overlay/combined-run-report.md \
+            --label 'cloud-sdk-translate-overlay' \
+            --label 'awaiting-adjudication' \
+            --draft
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')
+          test -n "$pr_number" || {
+            echo "the overlay translation PR for ${branch} could not be queried back after creation" >&2
+            exit 1
+          }
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$pr_number" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/cloud-sdk-translate-overlay/dispatch.json \
+            --execute
+          read -r head_sha base_sha < <(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefOid --jq '"\(.headRefOid) \(.baseRefOid)"')
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$branch" \
+            -f pr_number="$pr_number" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo 'dispatched site-validation, shared-docs-validate, and localized-docs-validate'
+
+      - name: Upload the overlay run evidence
+        if: ${{ always() && hashFiles('tmp/cloud-sdk-translate-overlay/**') != '' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-sdk-translate-overlay-${{ github.run_id }}
+          path: tmp/cloud-sdk-translate-overlay
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Append the overlay run reports to the step summary
+        if: ${{ always() }}
+        run: |
+          for report in tmp/cloud-sdk-translate-overlay/zh-CN/run-report.md tmp/cloud-sdk-translate-overlay/ja-JP/run-report.md; do
+            if [ -f "$report" ]; then
+              cat "$report" >> "$GITHUB_STEP_SUMMARY"
+              echo >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          if [ ! -s "$GITHUB_STEP_SUMMARY" ]; then
+            echo '::notice::No overlay run reports were produced; the run was disabled or failed before evidence.'
+          fi

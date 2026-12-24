@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2510",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2510.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2510.json",
-    "file_sha256": "cb4c59c329ab539f2306f69a9108d2a0c8692aa699b275b3c58ee7552e730a8c",
+    "file_sha256": "81d4f18f2a5b91f53b0a7d45a806ee90db08a143ee3b9d7cddb4d31fef467dbf",
     "channels": {
-      "current_sha256": "44f9547e10106e2b5d1c42956a184b8357623ccef73f7d715c622ae5bba54547",
-      "next_sha256": "44f9547e10106e2b5d1c42956a184b8357623ccef73f7d715c622ae5bba54547"
+      "current_sha256": "c771be7b3d4c560a1377575f076e11cf1bcad9450128e26aa69c6c868f684ce4",
+      "next_sha256": "c771be7b3d4c560a1377575f076e11cf1bcad9450128e26aa69c6c868f684ce4"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "870147505346073c62b12edebdaf32e918065a739b15a6e2a741532f51a8cb36",
-    "reviewed_pr": 1,
-    "updated_at": "2026-12-16T05:04:22.693Z"
+    "source_sha256": "d9430c7ab3f241192005be948a7c6372b85dc0a3a622a8707d3e8b1e0ec0f367",
+    "reviewed_pr": 2701,
+    "updated_at": "2026-12-24T01:10:17.161Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,14 +28,14 @@
     },
     {
       "anchor": "milvus-v26x-public-preview",
-      "en_sha256": "6185bc9779d096dd1ef6338ba27fb84ac30fdbfb39c2f473ff30d62149d5ff0d",
-      "zh_sha256": "0f6ecbf363a7f4905e678663332ce07f7f8aac32c1de32952bdb267f9f0b7532",
+      "en_sha256": "157994e6432e14732bc28a707dc01330cbd323955b494f65ecaa3bb0f2d5cef7",
+      "zh_sha256": "5f7f3ff3afa65fd470acb929ff7f4536b704c36b4c5249a33e598486a7ab4edc",
       "code_blocks": []
     },
     {
       "anchor": "tiered-storage-upgrade",
       "en_sha256": "3cb637493e4d2fa94ee168ca6b91c1bcfdefc4467932553b09f66459c4e0a839",
-      "zh_sha256": "87489ac85e2f8ffd7466de12c2bddf9bfe318a5614e03a28ea801f6051407534",
+      "zh_sha256": "9e4e672756b177bbdba3b2c86908abda50645d179167fffec48aaf44fb56b039",
       "code_blocks": []
     },
     {

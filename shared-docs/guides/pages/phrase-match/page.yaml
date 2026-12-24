@@ -10,6 +10,14 @@ publish:
     path: tutorials/development/search-and-query/phrase-match
 
 transforms:
+  # Cloud states the version requirement over the cluster-compatible engine
+  # version and drops the OSS Storage V3 prerequisite (CD-66); mirrors the
+  # text-match page's enable-intro overlay.
+  - operation: replace
+    target:
+      block: phrase-match-enable-intro
+    content:
+      file: cloud-enable-intro.md
   # Cloud carries Zilliz CLI examples for schema setup, analyzer setup, and phrase queries.
   - operation: add
     target:

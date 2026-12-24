@@ -38,6 +38,7 @@ export async function createScratchTransaction(input:{evidence:EvidenceStore;git
   if(!isAbsolute(input.gitBinary)) throw new Error('Absolute trusted Git required')
   const store=input.evidence,repository=join(store.root,'scratch.git')
   let batchOutputBytes = 0
+  let previousHistory = new Set<string>()
   if (!input.resume) await input.batch?.reserve(4096, 32)
   await writeOwnedBlob(store,canonicalBytes({kind:'scratch-owner',schemaVersion:1}))
   if(input.resume) {
@@ -351,13 +352,25 @@ export async function createScratchTransaction(input:{evidence:EvidenceStore;git
       if((await run(root,['for-each-ref','--format=%(refname)','refs/replace'])).length)hold('INCOMPLETE_OR_REWRITTEN_HISTORY')
       const headers=(await run(root,['rev-list','--max-count=100001',...unique],undefined,{},budget)).toString().trim().split('\n')
       if(headers.length>100_000)hold('ANCESTRY_VERIFICATION_LIMIT')
-      const missing=(await run(root,['rev-list','--objects','--missing=print',...unique],undefined,{},budget)).toString()
-      if(/^\?/m.test(missing))hold('GIT_OBJECT_MISSING')
-      const pack=await run(root,['pack-objects','--stdout','--revs'],Buffer.from(unique.join('\n')+'\n'),{},budget)
-      await run(repository,['index-pack','--stdin','--strict'],pack,{},budget)
+      async function requireComplete(directory:string) {
+        const objects=await run(directory,['rev-list','--objects','--missing=print','--no-object-names',...unique],undefined,{},budget)
+        if(/^\?/m.test(objects.toString()))hold('GIT_OBJECT_MISSING')
+      }
+      await requireComplete(root)
+      // The separately checked out master and dev histories overlap. Exclude
+      // only an ancestor already imported by this transaction. Keep both the
+      // full input check and the per-command output limit.
+      const shared=headers.find(oid=>previousHistory.has(oid))
+      if(!unique.every(oid=>previousHistory.has(oid))) {
+        const revisions=shared?[...unique,'^'+GitShaSchema.parse(shared)]:unique
+        const pack=await run(root,['pack-objects','--stdout','--revs'],Buffer.from(revisions.join('\n')+'\n'),{},budget)
+        await run(repository,['index-pack','--stdin','--strict'],pack,{},budget)
+      }
+      if(shared)await requireComplete(repository)
       for(const head of unique)await commit(head,budget)
       await validateLayout()
       budget?.()
+      previousHistory=new Set(headers)
     },
     async createCandidate(value:CandidateInput,budget?:()=>void) {
       const treeOid=await candidateTree(value,budget),candidate=await deterministicCommit(treeOid,[value.base.prepared.base],encodeRevisionMessage(value.revision).commitMessage,budget)
