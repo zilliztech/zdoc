@@ -98,6 +98,47 @@ sudo systemctl enable --now reconciliation-card-action-consumer
 
 Adjust `User`, `Group`, `WorkingDirectory`, `ReadWritePaths`, and the env file path for the actual host. The service keeps the `lark-cli` bot identity from the host and never receives Feishu credentials through the unit file.
 
+## Review Chinese Guides translation PRs
+
+For `translate/zh-guides-*` PRs into `master`, start with the summary and follow the section link to the Chinese text. Expand a finding to compare the old English, new English, and existing Chinese. Check the latest `localized-docs-validate` result after any edits. The generated PR description describes the bot draft and may predate a human correction.
+
+| PR heading | What to do | Merge requirement |
+| --- | --- | --- |
+| 必须修正 | Correct the Chinese section and record `fixed`. The validator checks the section edit and repeats the local check. | `REVIEW_FIX_REQUIRED` until corrected |
+| 必须确认 | For contradictory English, check with the owner, correct the sources as needed and record `verified` with the basis for the decision. For regional limits and benchmarks, follow the allowed actions in the finding. | `REVIEW_CONFIRMATION_REQUIRED` until recorded |
+| 仅提醒 | Review potential regional differences, uncertain passages, section links, examples and historical issues. You can approve without recording each reminder. | Advisory |
+| 初判已同步 | This count summarizes matching passages. Check any drafted text in Files changed. | No separate decision |
+
+The scheduler preserves protected Chinese text. It can ask the configured draft provider for a separate, read-only assessment of retained prose. Model-only concerns and an unavailable assessment are advisory. The draft count excludes review requests. Suggestions in the description have not been applied.
+
+Local checks inspect the final candidate, including automatic edits. They cover specific patterns such as leaked substitution markers, inconsistent price reductions, permission examples, product restrictions and the effect of an action. A change to a section brings its examples into scope. Historical issues in unrelated sections are generally advisory. Clear permission and destructive-operation errors still require a fix. For example, a stale discount in a different section merits a reminder, while instructions to create a collection instead of rebuilding an index require correction.
+
+The Python check uses `python3` to parse fenced examples without running them. Definite bracket errors and invalid punctuation in affected examples require a correction. Incomplete fragments or an unavailable parser trigger a reminder for affected examples. A previously flagged Python error needs a successful recheck. The checks cover a limited set of cases. Reviewers still verify facts, code behavior and applicability to the Chinese site.
+
+When a PR edits both a Chinese page and its configured English source directory, the preview artifact records the source commit, English directory and Chinese file hash in `report.json` under `sourcePair`. The record identifies the files under review. The scheduler still compares the Chinese with the verified published English after publication. A source edit alone never advances the published baseline.
+
+### Record a finding
+
+The validation report and both channel previews remain available when only review decisions are pending. Work on the PR branch. Expand the finding and use its page, ID and suggested command. Set `REVIEW_NOTE` to a specific explanation of the correction or the verified source of the decision. For example, after correcting a button description, run the command with the ID from your PR.
+
+```sh
+pnpm docs-tooling localized-docs resolve-review --page release-notes-2130 \
+  --id f4dc8bece0a6 --action fixed --note "Corrected the button action while preserving its label"
+```
+
+- `fixed` records a correction. An unrelated edit cannot clear a required fix. Keep the section anchor so that validation can find the corrected text.
+- `verified` records a conclusion and its basis. For conflicting English claims, identify which claim applies and how the owner confirmed it. This is the only accepted decision for that conflict.
+- `keep-local` records why the Chinese site deliberately differs when the finding allows a regional exception. The next English change to that section triggers another review while preserving the local wording.
+- `defer` leaves an advisory finding open with a reason. Neither required category accepts it. A `deferred` PR label also leaves these checks in force.
+
+Commit the resulting `.baseline.json` with any `source.md` edits. The command never writes the Chinese text or the published English snapshot. An ordinary PR without a required finding only needs one human approval on the current head. Editing the PR description cannot resolve a tracked finding. If the source needs a correction, follow the normal English publication path and verify the next published snapshot.
+
+### Follow up on unresolved findings
+
+`en_baseline` identifies the latest English snapshot used for the diff. While work is pending, `review_state.last_synced_en` retains the previous synchronized version or `null` for a first draft. Entries refer to the exact English commit and file hash. Existing baselines without review state remain valid. Older unresolved records with limited evidence may still report `REVIEW_DECISION_REQUIRED`.
+
+The daily digest and `schedule-summary.json` list remaining items under `pending_review` without creating duplicate PRs on unchanged English. An existing deferred PR keeps its reminder schedule. A later update to the disputed section pauses automatic writing until review. Changes to other sections can proceed and carry the finding forward. If validation reports `REVIEW_ITEM_LOST`, restore the original record from the base branch or the bot commit on the PR before recording a decision. Editing the severity or deleting a record cannot substitute for resolving it.
+
 ## Chinese guides code locale
 
 Chinese guides keep code examples byte-for-byte with English unless a deterministic rule rewrites them. The translation agent never edits fenced code; `localized-docs` code sync and the zh-CN publication adapters supply the Chinese values.

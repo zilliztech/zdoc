@@ -25,8 +25,10 @@ import {
 } from '../adapters/image-mirror.ts'
 import { createDraftLlmProvider } from '../adapters/llm.ts'
 import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
+import { checkPythonSyntax } from '../adapters/python-syntax.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
+import { pendingItems, reviewCounts } from '../core/review-state.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
 import { validatePageId } from '../core/config.ts'
 import {
@@ -607,6 +609,7 @@ export async function runSchedule(
     deferred: [],
     manual: [],
     blocked: [],
+    pending_review: [],
     manual_notified_updates: [],
     validation_dispatches: [],
   }
@@ -876,13 +879,20 @@ export async function runSchedule(
             : null
 
           let prBaseline: BaselineJson | null = null
-          if (prBaselineRaw) {
+          if (prBaselineRaw != null) {
             const parsed = parseBaselineJson(prBaselineRaw, {
               file: prBaselineRel,
               page: page.pageId,
             })
             if ('baseline' in parsed) {
               prBaseline = parsed.baseline
+              baselineDiagnostics.push(...validateBaselineConsistency({
+                baseline: prBaseline, dirPageId: page.pageId, pageConfig: page.config,
+                context: { file: prBaselineRel, page: page.pageId },
+              }))
+            } else {
+              // A mutable PR description cannot stand in for unreadable review state.
+              baselineDiagnostics.push(...parsed.errors)
             }
           }
 
@@ -964,6 +974,13 @@ export async function runSchedule(
         continue
       }
 
+      if (decision.action === 'pending-review') {
+        const { pageId, url, items, enChanged } = decision
+        summary.pending_review!.push({ pageId, url, items, enChanged })
+        write(`[${pageId}] pending review (${items.length}, enChanged=${enChanged})\n`)
+        continue
+      }
+
       if (decision.action === 'deferred-due-reminder') {
         summary.deferred.push({
           pageId: decision.pageId,
@@ -1031,7 +1048,7 @@ export async function runSchedule(
       }
       const usePrBranchCurZh =
         (decision.action === 'update-pr' || decision.action === 'update-deferred-pr') &&
-        decision.hasNonOverlappingHumanEdits &&
+        (decision.hasNonOverlappingHumanEdits || pendingItems(activePr?.prBaseline).length > 0) &&
         activePr?.prSourceMdText != null &&
         activePr.prBaseline != null &&
         prBaseEn != null
@@ -1060,6 +1077,7 @@ export async function runSchedule(
           newEn: newEn!,
           baseEn: usePrBranchCurZh ? prBaseEn : masterBaseEn,
           llmProvider,
+          checkPythonSyntax,
           contractSupport,
           imageMirror,
           reviewedPr: activePr?.number ?? page.baseline?.zh_reviewed.reviewed_pr ?? 1,
@@ -1180,6 +1198,17 @@ export async function runSchedule(
         ? `docs(zh-CN): initial translation for guides/${page.pageId}`
         : `docs(zh-CN): update translation for guides/${page.pageId}`
 
+      const counts = reviewCounts(draftResult.updatedBaseline.review_state?.items ?? [])
+      const alignedCount = draftResult.todos.filter(todo => todo.review?.verdict === 'aligned').length
+      const reviewSummary = {
+        fixCount: counts.fixes, confirmationCount: counts.confirmations,
+        alignedCount,
+        noticeCount: draftResult.todos.length + (prBodyInput.previousFindings?.length ?? 0) - alignedCount - counts.required,
+        todoCount: draftResult.todos.length,
+        requiredCount: counts.required,
+        draftedUnits: draftResult.providerUsed.unitCount,
+      }
+
       const metaBase = {
         schema_version: 1 as const,
         page_id: page.pageId,
@@ -1221,7 +1250,7 @@ export async function runSchedule(
             mode: draftResult.isInitialTranslation ? 'initial' : 'incremental',
             prNumber: decision.action === 'update-pr' ? decision.prNumber : null,
             prUrl: decision.action === 'update-pr' ? decision.prUrl : null,
-            todoCount: draftResult.todos.length,
+            ...reviewSummary,
             enBaseCommit: decision.baseEnCommit,
             enNewCommit: decision.newEnCommit,
             dryRun: true,
@@ -1274,7 +1303,7 @@ export async function runSchedule(
             mode: draftResult.isInitialTranslation ? 'initial' : 'incremental',
             prNumber: prSummary.number,
             prUrl: prSummary.url,
-            todoCount: draftResult.todos.length,
+            ...reviewSummary,
             enBaseCommit: decision.baseEnCommit,
             enNewCommit: decision.newEnCommit,
             dryRun: false,
@@ -1313,7 +1342,7 @@ export async function runSchedule(
               mode: draftResult.isInitialTranslation ? 'initial' : 'incremental',
               prNumber: prSummary.number,
               prUrl: prSummary.url,
-              todoCount: draftResult.todos.length,
+              ...reviewSummary,
               enBaseCommit: decision.baseEnCommit,
               enNewCommit: decision.newEnCommit,
               dryRun: false,

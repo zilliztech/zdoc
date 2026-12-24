@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
+import MarkdownIt from 'markdown-it'
 import {
   REVIEW_TODOS_END_MARKER,
   REVIEW_TODOS_START_MARKER,
@@ -330,7 +331,7 @@ uri = "next"
       ],
     })
 
-    expect(md).toContain('  - 原中文：\n    旧中文一')
+    expect(md).toContain('  - 原中文：\n    ```text\n    旧中文一\n\n    旧中文二\n    ```')
     expect(md).toContain('  - 更新后中文（已写入）：`更新后的中文。`')
     expect(md).toContain('  - 更新后中文：（已按最新英文重新起草并写入，详见 Files changed）')
     expect(md).toContain('  - 原中文：`旧概览正文。`\n  - 更新后中文：（已同步删除）')
@@ -393,6 +394,130 @@ uri = "next"
     const md = renderPrBody(makeBasePrBodyInput({ englishDiff: diff }))
     expect(md).toContain('<details>\n<summary>展开查看本次英文正文 Diff（<code>large.md</code>')
     expect(md).toContain(`_……已省略后续 ${diff!.omittedLines} 行，完整历史请点上方「英文单文件提交历史」。_`)
+    expect(md.split(REVIEW_TODOS_END_MARKER)).toHaveLength(2)
+  })
+})
+
+describe('writer-facing review priorities', () => {
+  it('renders quoted headings, links, and code as literal evidence inside the review details', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const body = renderPrBody(makeBasePrBodyInput({
+      reviewTodos: [{ ...sample, enAfter: '## Preview\n\n![x](https://example.org/a.png)\n\n```py\nrun()\n```',
+        zhCurrent: '单击`开始`。' }],
+    }))
+    const rendered = new MarkdownIt({ html: true }).render(extractControlledTodoBlock(body))
+    expect(rendered).not.toContain('<h2>Preview')
+    expect(rendered).not.toContain('<img')
+    expect(rendered).toContain('## Preview')
+    expect(rendered).toContain('```py')
+    expect(rendered).toContain('<code>单击`开始`。</code>')
+  })
+
+  it('summarizes the English delta without claiming a change to an unchanged preview label', () => {
+    const body = (before: string, after: string) => renderPrBody(makeBasePrBodyInput({
+      englishDiff: buildSingleFileEnglishDiff(before, after, 'example.md'), reviewTodos: [],
+    })).split('<details>')[0]
+    expect(body('API (Public Preview) v1', 'API (Public Preview) v2')).not.toContain('预览标记')
+    expect(body('API (Public Preview)', 'API')).toContain('英文移除了预览标记')
+    expect(body('API', 'API (Private Preview)')).toContain('英文新增了预览标记')
+    expect(body('API (Private Preview)', 'API (Public Preview)')).toContain('英文调整了预览标记')
+  })
+
+  it('puts action, evidence, scope and a suggested sentence before technical details and approval', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      sourceChanged: false, draftedUnits: 0,
+      reviewTodos: [
+        { ...sample, id: 'one', review: { origin: 'model', verdict: 'aligned', reason: '中文已删去公测字样。' } },
+        { ...sample, id: 'two', reviewId: 'abc012345678', kind: 'manual-zh-conflict',
+          review: { origin: 'rule', check: { rule: 'button-effect', scope: 'related' }, verdict: 'partial', reason: '查看说明被写成升级集群。', suggestion: '单击按钮即可了解功能。' } },
+      ],
+    }))
+    const first = md.split('<details>')[0]
+    expect(first).toContain('中文正文未改动')
+    expect(first).toContain('🔴 **暂不能合并 · 1 项必须修正**')
+    expect(first).toContain('1 处初判已同步')
+    expect(first).not.toContain('送译 0')
+    expect(first).not.toContain('已同步 2')
+    expect(first).not.toContain('abc012345678')
+    expect(first).toContain('查看说明被写成升级集群')
+    expect(first).toContain('单击按钮即可了解功能。')
+    expect(first).not.toMatch(/interstitial-zh|manual-zh-conflict|Approve/)
+    expect(md).not.toContain('中文已删去')
+    expect(md).toContain('建议修改（未写入）')
+    expect(md).not.toContain('--action defer')
+    expect(md).not.toContain('--action verified')
+    expect(md).toContain('resolve-review --page delete-entities --id abc012345678')
+    expect(md).toContain('英文改前')
+    expect(md).toContain('英文改后')
+    expect(md).toContain('原中文')
+    expect(md).toContain('Approve')
+  })
+
+  it('summarizes aligned and local examples without individual tasks, guidance or a misleading approval', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      pageTitle: '构建索引', sourceChanged: false, draftedUnits: 0, channelDiffSections: [],
+      reviewTodos: [1, 2, 3].map(i => ({ ...sample, id: String(i),
+        review: { origin: 'model', verdict: 'aligned', reason: '不应逐条出现。' } })),
+    }))
+    expect(md).toContain('## 中文翻译审校 · 构建索引')
+    expect(md).toContain('**未发现阻塞项 · 请人工审校**')
+    expect(md).toContain('3 处初判已同步')
+    expect(md).not.toMatch(/不应逐条出现|resolve-review|已批准|可直接合并|interstitial-zh|送译 0/)
+    expect(md).toContain('Review changes → Approve → Submit review')
+  })
+
+  it('keeps an uncorroborated model conflict advisory and carries a prior blocker before it', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const input = makeBasePrBodyInput({
+      reviewTodos: [{ ...sample, reviewId: '622334445566',
+        review: { origin: 'model', verdict: 'source-conflict', reason: '模型推测精度有冲突。' } }],
+    })
+    const body = renderPrBody(input)
+    expect(body).toContain('仅提醒')
+    expect(body).not.toContain('暂不能合并')
+    const previous = renderPrBody({ ...input, previousFindings: [{
+      id: '555666777888', section: 'billing', reason: '请确认精度。', verdict: 'source-conflict',
+      origin: 'rule', check: { rule: 'precision', scope: 'changed' },
+      observed_en: { sha256: 'a'.repeat(64), commit: 'b'.repeat(40) }, zh_section_sha256: null,
+    }] })
+    expect(previous).toContain('1 项必须确认')
+    expect(previous.indexOf('请确认精度')).toBeLessThan(previous.indexOf('模型推测精度'))
+    expect(previous).toContain('--id 555666777888 --action verified')
+    expect(previous).not.toContain('--action fixed')
+  })
+
+  it('separates rewritten paragraphs from protected prose and identifies missing Chinese headings', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      draftedUnits: 4, reviewTodos: [
+        { ...sample, autoApplied: 'drafted', zhCandidate: '新译文' },
+        { ...sample, id: 'two', kind: 'heading-rename', zhCurrent: undefined },
+        { ...sample, id: 'three', kind: 'code-conflict' },
+      ],
+    }))
+    expect(md).toContain('已起草 4 个翻译单元')
+    expect(md).toContain('复核已写入的中文')
+    expect(md).toContain('找不到对应的中文小节')
+    expect(md).toContain('核对中国站定制代码')
+    expect(md).toContain('中英文分段不同')
+  })
+
+  it('shows English contradictions with both excerpts and treats provider text as plain text', () => {
+    const sample = makeBasePrBodyInput().reviewTodos[0]
+    const md = renderPrBody(makeBasePrBodyInput({
+      reviewTodos: [{
+        ...sample, review: { origin: 'rule', verdict: 'source-conflict',
+          reason: '需核实 @team <details> [点击](https://invalid) ' + REVIEW_TODOS_END_MARKER,
+          evidence: ['8 decimal places', '10 decimal places'] },
+      }],
+    }))
+    expect(md).toContain('🟠 **暂不能合并 · 1 项必须确认**')
+    expect(md).toContain('8 decimal places')
+    expect(md).toContain('10 decimal places')
+    expect(md).not.toContain('@team')
+    expect(md).not.toContain('](https://invalid)')
     expect(md.split(REVIEW_TODOS_END_MARKER)).toHaveLength(2)
   })
 })

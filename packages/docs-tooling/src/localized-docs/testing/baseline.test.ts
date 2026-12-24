@@ -197,3 +197,21 @@ describe('parseBaselineJson & validateBaselineConsistency', () => {
     expect('errors' in bothSources && bothSources.errors.some(e => e.code === 'BASELINE_INVALID')).toBe(true)
   })
 })
+
+it('accepts legacy baselines and validates unresolved review state without accepting silent closure', () => {
+  const item = {
+    id: 'ab'.repeat(6), section: 'timeout', verdict: 'missing', reason: '遗漏了新的超时限制。',
+    observed_en: { commit: COMMIT_A, sha256: SHA_A }, zh_section_sha256: SHA_B,
+  }
+  const valid = { last_synced_en: { commit: '2'.repeat(40), sha256: SHA_B }, items: [item] }
+  const parse = (review_state: unknown) => parseBaselineJson(JSON.stringify(makeValidBaseline({ review_state })))
+  expect(parse(undefined)).toHaveProperty('baseline')
+  expect(parse(valid)).toHaveProperty('baseline')
+  for (const value of [
+    { ...valid, items: [] }, { ...valid, items: [item, item] }, { ...valid, typo: true },
+    { ...valid, items: [{ ...item, verdict: 'aligned' }] }, { ...valid, items: [{ ...item, decision: { action: 'keep-local', note: '' } }] },
+    { ...valid, items: [{ ...item, observed_en: { commit: 'not a commit', sha256: SHA_A } }] },
+    { ...valid, items: [{ ...item, decision: { action: 'verified', note: '已复核新限制。' } }] },
+    { ...valid, last_synced_en: item.observed_en },
+  ]) expect(parse(value)).toHaveProperty('errors')
+})
