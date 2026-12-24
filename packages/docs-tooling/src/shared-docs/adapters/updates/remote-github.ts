@@ -3,6 +3,7 @@ import { rootCertificates } from 'node:tls'
 import { inflateRawSync } from 'node:zlib'
 import { performance } from 'node:perf_hooks'
 import * as z from 'zod'
+import { isGuidesHistoryResource } from './github'
 import { canonicalBytes, parseStrictJson } from '../../core/updates/canonical'
 import { GitShaSchema, RepoPathSchema, type BlobRef } from '../../core/updates/envelope'
 import { ApprovedProducerDefinitionSchema, REMOTE_IO_LIMITS as IO, REMOTE_LIMITS as LIMIT,
@@ -33,7 +34,8 @@ export function createRemoteTransport(options: { repositoryFullName: string; tok
     const prefix=`/repos/${options.repositoryFullName}`
     if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(options.repositoryFullName))fail('ENDPOINT_INVALID')
     // Only these historical listing queries need percent-encoded comparison operators.
-    const lifecycleList = options.repositoryFullName === 'zilliztech/zdoc' && /^\/repos\/zilliztech\/zdoc\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D[0-9]{4}-[0-9]{2}-[0-9]{2}&per_page=100&page=(?:[1-9]|10)$/.test(input.path)
+    const lifecycleList = options.repositoryFullName === 'zilliztech/zdoc' && input.path.startsWith(prefix) &&
+      isGuidesHistoryResource(input.path.slice(prefix.length))
     const batchFetch = options.repositoryFullName === 'zilliztech/zdoc' &&
       (input.path === '/' + latestBatchFetchRunPath || input.path === '/' + recentBatchFetchRunsPath || syncPages.some(page => input.path === '/' + page))
     const lifecycleTip = options.repositoryFullName === 'zilliztech/zdoc' && (input.path === prefix + '/branches/dev' || input.path === prefix + '/branches/master')

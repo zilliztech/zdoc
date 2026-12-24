@@ -286,6 +286,20 @@ and source job status independently of this check.
   this window. An unresolved attempt, incomplete history, expired archive,
   or changed receipt stops qualification. After rollback, wait for a verified
   publication and deployment of the restored version.
+- The retired requested Fetch accepted only manual dispatches. For English
+  scans since its retirement on 2026-12-19 at 11:10:40 UTC, readers check
+  repository-wide manual runs across all branches for the previous 70 days.
+  They check seven-day UTC ranges and leave the last range open to catch new
+  runs and retries. An incomplete page, a range with 1,000 or more results,
+  or a mismatch between the retired workflow ID and path stops qualification.
+  Manual Fetch runs must agree across both histories. A new or changed
+  attempt between reads stops qualification. An API error never means
+  there were no runs. Earlier sealed replays retain
+  their original query sequence.
+- The final check selects the English publication, then independently checks
+  the history and branch tips again. Each pass can make up to 100 reads.
+  Both passes share a 64 MiB limit and the original deadline. If either limit
+  is exceeded, qualification stops without issuing a handoff.
 
 ## Qualify a production batch on demand
 
@@ -310,6 +324,18 @@ reported reason and the producer's retained artifacts before continuing. The dai
 qualification after verifying earlier writer attempts and can open a Draft in
 the same run when the complete batch is eligible. The manual `scope=pilot` path
 accepts scheduled Fetch or verified Git publication evidence for its one page.
+
+For a single page, set `scope=pilot`, `page` and the reviewed upstream commit
+in `source_sha`. Start with `create_draft=false`. Check the preparation result,
+the selected page and its proposed `next` value. If the run prepared the
+expected change, repeat those inputs with `create_draft=true`. Leave
+`accepted_run_id` empty. The pilot prepares the change again before writing.
+Check the resulting Draft against the reviewed change.
+
+The pilot checks each input history for missing objects. It reuses verified
+ancestry when importing overlapping histories into the scratch repository
+and checks the combined objects again. If a Git command still exceeds the
+256 MiB output limit, investigate the size of the remaining history.
 
 The selector keeps pages linked by the same upstream change or a proven
 dependency in one group. It first looks for a complete group with at least

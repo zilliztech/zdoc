@@ -724,7 +724,8 @@ with zipfile.ZipFile(sys.stdout.buffer,'w') as z:z.writestr('guides-source.tar',
     if (path.endsWith('/branches/dev')) return {name: 'dev', commit: {sha: published}}
     if (path.includes('/jobs?')) return {total_count: jobs.length, jobs}
     if (path.includes('/artifacts?')) return {total_count: artifacts.length, artifacts}
-    if (path.includes('fetch-guides-requested.yml') || path.includes('sync-master-tooling-to-dev.yml')) return {total_count: 0, workflow_runs: []}
+    if (path.includes('/actions/runs?event=workflow_dispatch&created=') ||
+        path.includes('sync-master-tooling-to-dev.yml')) return {total_count: 0, workflow_runs: []}
     if (path.includes('fetch-docs.yml')) return {total_count: 1, workflow_runs: [latest]}
     if (path.endsWith('/' + runId)) return run
     throw new Error('Unexpected local metadata read')

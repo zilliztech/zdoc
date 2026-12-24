@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtemp, readFile, realpath, symlink, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, readdir, realpath, rename, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -53,6 +53,39 @@ async function candidate(disposition:'candidate'|'draft-failure'='candidate') {
   return {f,before,transaction,evidence,value,patch}
 }
 describe('isolated ordinary Git preparation',()=>{
+  it('imports a second full repository without packing its shared history twice', async () => {
+    const f=await history()
+    const master=await f.branch('ahead',f.base,{'master.md':'upstream'})
+    const dev=await f.branch('published',f.base,{'dev.md':'published'})
+    const copy=join(f.root,'dev.git')
+    await git(f.repository,'clone','--bare','--no-local',f.repository,copy)
+    const before=await f.state(),{transaction}=await f.scratch('incremental',[master])
+    await transaction.importObjects(copy,[dev])
+    const dir=join(transaction.repository,'objects','pack')
+    const indexes=(await readdir(dir)).filter(file=>file.endsWith('.idx'))
+    const contents=await Promise.all(indexes.map(file=>git(transaction.repository,'verify-pack','-v',join(dir,file))))
+    const commits=contents.flatMap(text=>text.split('\n').filter(line=>/^[a-f0-9]{40} commit /.test(line)).map(line=>line.slice(0,40)))
+    expect(commits.sort()).toEqual([f.base,master,dev].sort())
+    expect(await transaction.isAncestor(f.base,dev)).toBe(true)
+    expect(await transaction.isAncestor(f.base,master)).toBe(true)
+    expect(await git(transaction.repository,'rev-list','--objects','--missing=print',master,dev)).not.toMatch(/^\?/m)
+    expect(await f.state()).toEqual(before)
+  })
+
+  it('rejects reuse when the previously imported pack disappears', async () => {
+    const f=await history(),{transaction}=await f.scratch('missing-pack',[f.base])
+    const dir=join(transaction.repository,'objects','pack')
+    for(const file of await readdir(dir)) await rename(join(dir,file),join(f.root,file))
+    await expect(transaction.importObjects(f.repository,[f.base])).rejects.toThrow()
+  })
+
+  it('still rejects an incomplete input when the scratch copy already has its objects', async () => {
+    const f=await history(),{transaction}=await f.scratch('missing-input',[f.base])
+    const blob=await git(f.repository,'rev-parse',f.base+':'+lockPath)
+    await rename(join(f.repository,'.git','objects',blob.slice(0,2),blob.slice(2)),join(f.root,'lost-blob'))
+    await expect(transaction.importObjects(f.repository,[f.base])).rejects.toThrow('GIT_OBJECT_MISSING')
+  })
+
   it('reproduces ordinary H+M merges, preserves both donors and never changes input refs or blobs',async()=>{
     const f=await history(),human=await f.branch('human',f.base,{'content/en/fixture/human.md':'human\n'}),master=await f.branch('reviewed',f.base,{'content/en/fixture/master.md':'master\n'})
     const donor1=await f.branch('donor1',human,{'content/en/fixture/donor1.md':'one\n'}),donor2=await f.branch('donor2',human,{'content/en/fixture/donor2.md':'two\n'})
