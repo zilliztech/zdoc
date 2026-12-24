@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Grant Role to Group (PUT /v2/groups/\\{groupId\\}/roles/\\{roleId\\}). | Cloud"
+description: "Grant a role to a group, optionally scoped to a Zilliz Cloud project. | Cloud"
 sidebar_position: 3
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_group_role()
 
-Grant Role to Group (PUT /v2/groups/\{groupId\}/roles/\{roleId\}).
+Grant a role to a group, optionally scoped to a Zilliz Cloud project.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,15 +39,15 @@ add_group_role(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group.
 - **role_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to grant to the SCIM group.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 
 **TRANSPORT PARAMETERS:**
 

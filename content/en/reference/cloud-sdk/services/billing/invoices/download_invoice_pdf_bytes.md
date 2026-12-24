@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download an invoice PDF and decode the Base64 JSON payload into raw PDF bytes. | Cloud"
+description: "Fetch an invoice PDF, decoding the Base64 JSON payload to return raw PDF bytes. | Cloud"
 sidebar_position: 60
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download_invoice_pdf_bytes()
 
-Download an invoice PDF and decode the Base64 JSON payload into raw PDF bytes.
+Fetch an invoice PDF, decoding the Base64 JSON payload to return raw PDF bytes.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,7 +36,7 @@ download_invoice_pdf_bytes(
 
     **[REQUIRED]**
 
-    Identifier of the invoice.
+    Identifier of the invoice whose PDF bytes are returned.
 
 **TRANSPORT PARAMETERS:**
 

@@ -43,20 +43,20 @@ create_acl_role(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project where the role is created.
 - **role_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the role.
+    Name to give the ACL role being created.
 - **policies** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Policy statements assigned to the role.
+    Policy statements to assign to the new role.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional text describing the ACL role.
 
 **TRANSPORT PARAMETERS:**
 

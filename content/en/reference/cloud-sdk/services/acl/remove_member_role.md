@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Revoke Role from Member (DELETE /v2/members/\\{user_id\\}/roles/\\{roleId\\}). | Cloud"
+description: "Revokes the specified role from an organization member by calling `DELETE /v2/members/{user_id}/roles/{roleId}`. | Cloud"
 sidebar_position: 36
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_member_role()
 
-Revoke Role from Member (DELETE /v2/members/\{user_id\}/roles/\{roleId\}).
+Revokes the specified role from an organization member by calling `DELETE /v2/members/{user_id}/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,15 +39,15 @@ remove_member_role(
 
     **[REQUIRED]**
 
-    Organization member user ID.
+    User ID of the organization member.
 - **role_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to revoke from the member.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional identifier of the Zilliz Cloud project.
 
 **TRANSPORT PARAMETERS:**
 

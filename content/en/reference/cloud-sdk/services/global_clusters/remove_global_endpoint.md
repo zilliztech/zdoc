@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Remove Global Endpoint (POST /v2/globalClusters/\\{globalClusterId\\}/removeGlobalEndpoint). | Cloud"
+description: "Remove the global endpoint of a global cluster via `POST /v2/globalClusters/{globalClusterId}/removeGlobalEndpoint`. | Cloud"
 sidebar_position: 114
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_global_endpoint()
 
-Remove Global Endpoint (POST /v2/globalClusters/\{globalClusterId\}/removeGlobalEndpoint).
+Remove the global endpoint of a global cluster via `POST /v2/globalClusters/{globalClusterId}/removeGlobalEndpoint`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ remove_global_endpoint(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    Identifier of the global cluster whose global endpoint is removed.
 
 **TRANSPORT PARAMETERS:**
 

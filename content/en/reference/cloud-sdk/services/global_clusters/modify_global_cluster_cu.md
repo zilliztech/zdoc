@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Modify Global Cluster CU (POST /v2/globalClusters/\\{globalClusterId\\}/modifyCU). | Cloud"
+description: "Update a global cluster's compute unit (CU) settings via `POST /v2/globalClusters/{globalClusterId}/modifyCU`. | Cloud"
 sidebar_position: 113
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_global_cluster_cu()
 
-Modify Global Cluster CU (POST /v2/globalClusters/\{globalClusterId\}/modifyCU).
+Update a global cluster's compute unit (CU) settings via `POST /v2/globalClusters/{globalClusterId}/modifyCU`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,13 +42,13 @@ modify_global_cluster_cu(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    Identifier of the global cluster whose CU configuration is updated.
 - **cu_size** (*int | None*) -
 
-    Compute unit (CU) size.
+    Compute unit (CU) size for the global cluster.
 - **autoscaling** (*Mapping[str, Any] | None*) -
 
-    Autoscaling configuration for the cluster.
+    Autoscaling settings applied to the global cluster.
 
 **TRANSPORT PARAMETERS:**
 

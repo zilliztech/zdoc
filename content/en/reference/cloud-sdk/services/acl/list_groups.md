@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List organization SCIM groups (GET /v2/groups). | Cloud"
+description: "Return the organization's SCIM groups (GET /v2/groups). | Cloud"
 sidebar_position: 30
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_groups()
 
-List organization SCIM groups (GET /v2/groups).
+Return the organization's SCIM groups (GET /v2/groups).
 
 ## Request syntax\{#request-syntax}
 
@@ -34,16 +34,16 @@ list_groups(
 
 - **group_name** (*str | None*) -
 
-    Substring to match against group display names.
+    A substring matched against group display names to select matching groups.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Specifies the 1-based page number to retrieve.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Specifies how many items are returned per page.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Accepts additional keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

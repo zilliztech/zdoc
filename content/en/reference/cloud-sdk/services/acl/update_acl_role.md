@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update ACL Role (PUT /v2/roles/\\{roleId\\}). | Cloud"
+description: "Updates the specified ACL role through `PUT /v2/roles/{roleId}`. | Cloud"
 sidebar_position: 37
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_acl_role()
 
-Update ACL Role (PUT /v2/roles/\{roleId\}).
+Updates the specified ACL role through `PUT /v2/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,19 +44,19 @@ update_acl_role(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to update.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional identifier of the Zilliz Cloud project.
 - **role_name** (*str | None*) -
 
-    Name of the role.
+    Name assigned to the role.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    An optional description for the resource.
 - **policies** (*list[Mapping[str, Any]] | None*) -
 
-    Policy statements assigned to the role.
+    List of policy statements assigned to the role.
 
 **TRANSPORT PARAMETERS:**
 

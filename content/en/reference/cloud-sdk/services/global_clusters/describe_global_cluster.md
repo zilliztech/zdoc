@@ -39,7 +39,7 @@ describe_global_cluster(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    ID of the Global Cluster to describe.
 
 **TRANSPORT PARAMETERS:**
 

@@ -44,28 +44,28 @@ list_backups(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project that scopes the backup list.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Identifier of the cluster whose backups are returned.
 - **creation_method** (*str | None*) -
 
-    Filter by backup creation method.
+    Only return backups created with this method.
 - **backup_type** (*str | None*) -
 
-    Backup type: `CLUSTER` or `COLLECTION`.
+    Filter backups by type: `CLUSTER` or `COLLECTION`.
 - **start** (*str | None*) -
 
-    Start of the backup time range in ISO 8601 UTC format.
+    Lower bound of the backup time range, in ISO 8601 UTC format.
 - **end** (*str | None*) -
 
-    End of the backup time range in ISO 8601 UTC format.
+    Upper bound of the backup time range, in ISO 8601 UTC format.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of backup items included on each page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 
 **TRANSPORT PARAMETERS:**
 

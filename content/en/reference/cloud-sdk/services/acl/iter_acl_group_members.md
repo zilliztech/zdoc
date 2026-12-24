@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_acl_group_members across pages. | Cloud"
+description: "Iterate through all pages returned by `list_acl_group_members` and yield each item. | Cloud"
 sidebar_position: 17
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_acl_group_members()
 
-Iterate all items from list_acl_group_members across pages.
+Iterate through all pages returned by `list_acl_group_members` and yield each item.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,17 +39,17 @@ iter_acl_group_members(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to retrieve, beginning at 1.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of items included in each returned page.
 
 **TRANSPORT PARAMETERS:**
 

@@ -39,7 +39,7 @@ get_acl_role(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to describe.
 
 **TRANSPORT PARAMETERS:**
 

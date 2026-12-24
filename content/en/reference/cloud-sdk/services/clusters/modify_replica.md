@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Modify Cluster Replica (POST /v2/clusters/\\{CLUSTER_ID\\}/modifyReplica). | Cloud"
+description: "Change the replica settings of a cluster (POST /v2/clusters/\\{CLUSTER_ID\\}/modifyReplica). | Cloud"
 sidebar_position: 85
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_replica()
 
-Modify Cluster Replica (POST /v2/clusters/\{CLUSTER_ID\}/modifyReplica).
+Change the replica settings of a cluster (POST /v2/clusters/\{CLUSTER_ID\}/modifyReplica).
 
 ## Request syntax\{#request-syntax}
 
@@ -42,13 +42,13 @@ modify_replica(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the target cluster.
 - **replica** (*int | None*) -
 
-    Number of replicas.
+    Number of replicas for the cluster.
 - **autoscaling** (*Mapping[str, Any] | None*) -
 
-    Autoscaling configuration for the cluster.
+    Autoscaling settings for the cluster.
 
 **TRANSPORT PARAMETERS:**
 

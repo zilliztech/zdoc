@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Global Cluster Replication Lag (GET /v2/globalClusters/\\{globalClusterId\\}/replicationLag). | Cloud"
+description: "Retrieve the replication lag of a global cluster (GET /v2/globalClusters/\\{globalClusterId\\}/replicationLag). | Cloud"
 sidebar_position: 109
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_replication_lag()
 
-Get Global Cluster Replication Lag (GET /v2/globalClusters/\{globalClusterId\}/replicationLag).
+Retrieve the replication lag of a global cluster (GET /v2/globalClusters/\{globalClusterId\}/replicationLag).
 
 ## Request syntax\{#request-syntax}
 
@@ -39,7 +39,7 @@ get_replication_lag(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    ID of the global cluster whose replication lag you want to retrieve.
 
 **TRANSPORT PARAMETERS:**
 

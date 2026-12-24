@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "ZillizCloudClient reference for the zilliz-sdk Python package: install the package, construct the client, and locate every service client across the global control plane, the region control plane and the data plane. | Cloud"
+description: "Reference for ZillizCloudClient in the zilliz-sdk Python package, covering installation, client construction, and locating service clients across the global control plane, region control plane, and data plane. | Cloud"
 sidebar_position: 0
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # Zilliz SDK (Python)
 
-ZillizCloudClient reference for the zilliz-sdk Python package: install the package, construct the client, and locate every service client across the global control plane, the region control plane and the data plane.
+Reference for ZillizCloudClient in the zilliz-sdk Python package, covering installation, client construction, and locating service clients across the global control plane, region control plane, and data plane.
 
 ## Installation\{#installation}
 

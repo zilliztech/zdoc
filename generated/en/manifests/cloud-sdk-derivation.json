@@ -1,7 +1,7 @@
 {
   "fragmentHashes": {
     "fragments/transport-parameters.md": "167a545a49b052984eb343467c01495d0824933b28583a92c869e0387a36f4c8",
-    "i18n/en.json": "45ce273ba84a543e9810c39c107d480b4f9d47c776321635ccced1b8bf7ca167",
+    "i18n/en.json": "7b4cad29527a9f579edd13d11ef7f0ef5c51239dacbd4b1f438207950e757721",
     "i18n/zh-CN.json": "c28c5b1fc9560d51a6af2f6343d9b8326b939572d8c7c2191b71eef82abab1e3",
     "landing.json": "6166243057a4335e3c1bc1f003258c227f6f51d489d43f99d847c82bfc1ef0ce",
     "services/acl.json": "1d91ae0275295cdd6ec55a2ddb6885f27dd6b8265238a82f50d535d8d0c5ba53",
@@ -499,8 +499,8 @@
     "services/volumes/read_bytes.json": "4601e551fece121c9a450c087069730ddd4ff9cd5a3e5a59b006d92440a9687d",
     "services/volumes/upload.json": "8b4b3d2f7e164c2f7ddf6d60c347d3fae27962d751aac9efa79322e5228d4146"
   },
-  "generatedAt": "2026-12-24T04:44:42.256Z",
+  "generatedAt": "2026-12-24T05:28:00.498Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "1bc7c4a694b5507097f4558020ecaeb6ded7fba9"
+  "toolingSha": "07c391b1a16b19984e1dfd9084d4bb3e5180aaa3"
 }

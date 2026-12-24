@@ -39,13 +39,13 @@ list_alert_rules(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Count of items included in each returned page.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based indexing.
 
 **TRANSPORT PARAMETERS:**
 

@@ -41,15 +41,15 @@ list_acl_groups(
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to retrieve, using 1-based numbering.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of groups to return on each page.
 - **group_name** (*str | None*) -
 
-    Substring to match against group display names.
+    Optional substring used to match group display names.
 
 **TRANSPORT PARAMETERS:**
 

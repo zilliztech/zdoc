@@ -48,39 +48,39 @@ restore_cluster_backup(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster for the restore operation.
 - **backup_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the backup.
+    Identifier of the backup to restore.
 - **cluster_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the cluster.
+    Name of the cluster for the restore operation.
 - **cu_size** (*int*) -
 
     **[REQUIRED]**
 
-    Compute unit (CU) size.
+    Compute unit (CU) size for the restore.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description associated with the resource.
 - **collection_status** (*str | None*) -
 
-    Status of collections in a restored cluster (defaults to `RELEASE`).
+    Status to apply to collections in the restored cluster; defaults to `RELEASE`.
 - **restore_version_policy** (*str | None*) -
 
-    Milvus version selection policy for the restored cluster: `LATEST` or `ORIGINAL`.
+    Policy for selecting the Milvus version of the restored cluster: `LATEST` or `ORIGINAL`.
 - **version** (*Mapping[str, Any] | None*) -
 
-    Version selection or version metadata.
+    Version selection or metadata for the restore.
 
 **TRANSPORT PARAMETERS:**
 

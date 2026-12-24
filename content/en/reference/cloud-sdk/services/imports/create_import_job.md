@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Import Jobs (POST /v2/vectordb/jobs/import/create). | Cloud"
+description: "Create an import job by sending a `POST` request to `/v2/vectordb/jobs/import/create`. | Cloud"
 sidebar_position: 117
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_import_job()
 
-Create Import Jobs (POST /v2/vectordb/jobs/import/create).
+Create an import job by sending a `POST` request to `/v2/vectordb/jobs/import/create`.
 
 ## Request syntax\{#request-syntax}
 
@@ -54,55 +54,55 @@ create_import_job(
 
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Idempotency key that identifies the request.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Cluster identifier for the import job.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **db_name** (*str | None*) -
 
-    Name of the database.
+    Database name for the import job.
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Collection name for the import job.
 - **partition_name** (*str | None*) -
 
-    Name of the partition.
+    Name identifying the partition.
 - **object_url** (*str | None*) -
 
-    URL of the object to import.
+    URL of the object that should be imported.
 - **object_urls** (*list[list[str]] | None*) -
 
-    List of object URL groups to import.
+    Object URL groups to import, provided as a list.
 - **access_key** (*str | None*) -
 
-    Access key used to access the source objects.
+    Access key authorizing access to the source objects.
 - **secret_key** (*str | None*) -
 
-    Secret key used to access the source objects.
+    Secret key for accessing the source objects.
 - **token** (*str | None*) -
 
-    Session token used to access the source objects.
+    Session token for accessing the source objects.
 - **inner_call** (*bool | None*) -
 
-    Whether the request is an internal service call.
+    Indicates whether the request is an internal service call.
 - **options** (*Mapping[str, Any] | None*) -
 
-    Additional import options.
+    Additional options for the import.
 - **stage_name** (*str | None*) -
 
-    Name of the import stage.
+    Name of the stage used for the import.
 - **volume_name** (*str | None*) -
 
-    Name of the volume.
+    Name of the volume used for the import.
 - **data_paths** (*list[list[str]] | None*) -
 
-    Paths of data files to import from the stage or Volume.
+    Data file paths to import from the stage or Volume, provided as a list of lists.
 
 **TRANSPORT PARAMETERS:**
 

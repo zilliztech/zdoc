@@ -39,7 +39,7 @@ delete_customer_managed_encryption_key(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the integration to delete.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for usage. | Cloud"
+description: "Global control-plane usage operations exposed through `GeneratedUsageClient`. | Cloud"
 sidebar_position: 64
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # usage
 
-Generated global control-plane operations for usage.
+Global control-plane usage operations exposed through `GeneratedUsageClient`.
+
+Provides global control-plane operations for the usage service.
+
+The operations are exposed through `GeneratedUsageClient`, from the `zilliz_sdk.control._generated.global_plane.usage` module.
 
 ## Client\{#client}
 

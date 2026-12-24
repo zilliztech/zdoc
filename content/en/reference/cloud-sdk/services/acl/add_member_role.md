@@ -39,15 +39,15 @@ add_member_role(
 
     **[REQUIRED]**
 
-    Organization member user ID.
+    User ID of the organization member who is granted the role.
 - **role_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to grant to the organization member.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional identifier of the Zilliz Cloud project for the request.
 
 **TRANSPORT PARAMETERS:**
 

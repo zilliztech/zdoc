@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Available Global Cluster Regions (GET /v2/globalClusters/availableRegions). | Cloud"
+description: "Retrieve the regions available for global clusters (GET /v2/globalClusters/availableRegions). | Cloud"
 sidebar_position: 111
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_available_regions()
 
-List Available Global Cluster Regions (GET /v2/globalClusters/availableRegions).
+Retrieve the regions available for global clusters (GET /v2/globalClusters/availableRegions).
 
 ## Request syntax\{#request-syntax}
 

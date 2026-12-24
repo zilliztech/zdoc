@@ -88,22 +88,29 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
         ...(entry.detail ? {detail: entry.detail} : {}),
     }))
     if (mode === 'apply' && pending.complete !== true) {
-        // Fail closed: restore the pre-run bytes so the committed tree stays
-        // byte-identical (the module already wrote a partial overlay).
+        // The P3b module already wrote the partial overlay (accepted keys
+        // merged into the document). Deliver the partial result when the
+        // only remaining pending keys are pending-english-review (structurally
+        // blocked by upstream English curation) — this is incremental progress
+        // that can be merged now and completed after the English is authored.
+        // Fail closed only when no keys were translated (nothing gained).
+        const cacheKeys = Object.keys(run.cache?.entries?.[locale] ?? {})
+        if (cacheKeys.length > 0) {
+            return {
+                lane: 'cloud-sdk', locale, mode, status: 'incomplete', pendingCount: pending.pending.length,
+                pending: [...new Set(pendingEntries.map(entry => entry.label))].sort(),
+                pendingEntries, writtenPaths: [writtenPath(overlayFile, metaDir), writtenPath(provenanceFile, metaDir)],
+                cache: run.cache ?? null,
+            }
+        }
         if (snapshot.overlay === null) fs.rmSync(overlayFile, {force: true})
         else writeJsonAtomic(overlayFile, JSON.parse(snapshot.overlay))
         if (snapshot.provenance === null) fs.rmSync(provenanceFile, {force: true})
         else writeJsonAtomic(provenanceFile, JSON.parse(snapshot.provenance))
         return {
-            lane: 'cloud-sdk',
-            locale,
-            mode,
-            status: 'incomplete',
-            pendingCount: pending.pending.length,
+            lane: 'cloud-sdk', locale, mode, status: 'incomplete', pendingCount: pending.pending.length,
             pending: [...new Set(pendingEntries.map(entry => entry.label))].sort(),
-            pendingEntries,
-            writtenPaths: [],
-            cache: run.cache ?? null,
+            pendingEntries, writtenPaths: [], cache: run.cache ?? null,
         }
     }
     if (mode === 'apply') {

@@ -41,15 +41,15 @@ remove_acl_group_role(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group.
 - **role_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to be revoked.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 
 **TRANSPORT PARAMETERS:**
 

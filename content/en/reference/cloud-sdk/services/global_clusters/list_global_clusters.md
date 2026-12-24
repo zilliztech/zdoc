@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Global Clusters (GET /v2/globalClusters). | Cloud"
+description: "Return a paginated collection of global clusters (GET /v2/globalClusters). | Cloud"
 sidebar_position: 112
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_global_clusters()
 
-List Global Clusters (GET /v2/globalClusters).
+Return a paginated collection of global clusters (GET /v2/globalClusters).
 
 ## Request syntax\{#request-syntax}
 
@@ -38,10 +38,10 @@ list_global_clusters(
 
 - **page_size** (*int | None*) -
 
-    Number of items to return per page.
+    Number of global clusters to request for each page of results.
 - **current_page** (*int | None*) -
 
-    1-based page number to return.
+    Page index to return, starting at 1.
 
 **TRANSPORT PARAMETERS:**
 

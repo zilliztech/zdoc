@@ -39,7 +39,7 @@ download_invoice_pdf(
 
     **[REQUIRED]**
 
-    Identifier of the invoice.
+    Identifier of the invoice whose PDF should be downloaded.
 
 **TRANSPORT PARAMETERS:**
 

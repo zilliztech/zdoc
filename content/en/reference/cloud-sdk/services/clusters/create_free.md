@@ -43,20 +43,20 @@ create_free(
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **cluster_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the cluster.
+    Name assigned to the Free Cluster.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the Free Cluster resource.
 
 **TRANSPORT PARAMETERS:**
 

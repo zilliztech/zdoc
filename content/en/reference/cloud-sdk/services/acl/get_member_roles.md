@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Member Roles (GET /v2/members/\\{user_id\\}/roles). | Cloud"
+description: "Fetch the roles for a given organization member with `GET /v2/members/{user_id}/roles`. | Cloud"
 sidebar_position: 15
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_member_roles()
 
-List Member Roles (GET /v2/members/\{user_id\}/roles).
+Fetch the roles for a given organization member with `GET /v2/members/{user_id}/roles`.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,7 +37,7 @@ get_member_roles(
 
     **[REQUIRED]**
 
-    Organization member user ID.
+    User ID of the organization member whose roles are listed.
 
 **TRANSPORT PARAMETERS:**
 

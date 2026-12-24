@@ -43,16 +43,16 @@ modify_cluster_properties(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster whose properties are being modified.
 - **cluster_name** (*str | None*) -
 
-    Name of the cluster.
+    Name to set for the cluster.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional descriptive text for the resource.
 - **public_address_enabled** (*bool | None*) -
 
-    Whether the cluster's public address is enabled.
+    Whether to enable the cluster's public address.
 
 **TRANSPORT PARAMETERS:**
 

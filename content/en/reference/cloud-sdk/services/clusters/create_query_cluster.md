@@ -48,37 +48,37 @@ create_query_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for the new cluster.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region where the cluster is created (for example, `aws-us-west-2`).
 - **cu_size** (*int*) -
 
     **[REQUIRED]**
 
-    Compute unit (CU) size.
+    Compute unit (CU) size assigned to the cluster.
 - **cluster_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the cluster.
+    Name assigned to the On-Demand Cluster.
 - **auto_suspend** (*str | None*) -
 
-    Idle auto-suspend window as a duration string such as `60s`, `5m`, `1h`, or `10d`.
+    Duration string for the idle auto-suspend window, for example `60s`, `5m`, `1h`, or `10d`.
 - **max_query_node_cu** (*int | None*) -
 
-    Maximum query-node compute units.
+    Maximum compute units available to query nodes.
 - **max_query_node_replicas** (*int | None*) -
 
-    Maximum number of query-node replicas.
+    Maximum number of query-node replicas that can run.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the cluster being created.
 - **keep_warm** (*Mapping[str, Any] | None*) -
 
-    Optional keep-warm schedule.
+    Optional keep-warm schedule for the cluster.
 
 **TRANSPORT PARAMETERS:**
 

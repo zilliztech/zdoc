@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Revoke Role from Group (DELETE /v2/groups/\\{groupId\\}/roles/\\{roleId\\}). | Cloud"
+description: "Revokes a role from a group by sending a `DELETE` request to `/v2/groups/{groupId}/roles/{roleId}`. | Cloud"
 sidebar_position: 34
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_group_role()
 
-Revoke Role from Group (DELETE /v2/groups/\{groupId\}/roles/\{roleId\}).
+Revokes a role from a group by sending a `DELETE` request to `/v2/groups/{groupId}/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,15 +39,15 @@ remove_group_role(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    SCIM group identifier.
 - **role_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to be revoked.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 
 **TRANSPORT PARAMETERS:**
 

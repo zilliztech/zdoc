@@ -37,7 +37,7 @@ delete_role(
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    Identifier of the role to delete.
 
 **TRANSPORT PARAMETERS:**
 

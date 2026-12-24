@@ -41,15 +41,15 @@ add_acl_group_role(
 
     **[REQUIRED]**
 
-    SCIM group ID.
+    Identifier of the SCIM group.
 - **role_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the role.
+    ID of the role to grant.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 
 **TRANSPORT PARAMETERS:**
 

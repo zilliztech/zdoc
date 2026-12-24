@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for on_demand_compute. | Cloud"
+description: "Control-plane operations in the global plane for `on_demand_compute`. | Cloud"
 sidebar_position: 91
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # on_demand
 
-Generated global control-plane operations for on_demand_compute.
+Control-plane operations in the global plane for `on_demand_compute`.
+
+This service exposes control-plane operations for `on_demand_compute` in the global plane. The operations are available through `GeneratedOnDemandComputeClient`, which is defined in the `zilliz_sdk.control._generated.global_plane.on_demand_compute` module.
 
 ## Client\{#client}
 

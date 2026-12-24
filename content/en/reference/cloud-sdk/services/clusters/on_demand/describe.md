@@ -40,12 +40,12 @@ describe(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example, `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for customer_managed_encryption_key_operations. | Cloud"
+description: "Global control-plane operations for customer-managed encryption keys. | Cloud"
 sidebar_position: 94
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # customer_managed_encryption_key_operations
 
-Generated global control-plane operations for customer_managed_encryption_key_operations.
+Global control-plane operations for customer-managed encryption keys.
+
+Provides global control-plane operations for customer-managed encryption keys through `GeneratedCustomerManagedEncryptionKeyOperationsClient`.
+
+The client is available from `zilliz_sdk.control._generated.global_plane.customer_managed_encryption_key_operations`.
 
 ## Client\{#client}
 

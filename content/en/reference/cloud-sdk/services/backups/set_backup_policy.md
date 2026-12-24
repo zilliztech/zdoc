@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Set Backup Policy (POST /v2/clusters/\\{CLUSTER_ID\\}/backups/policy). | Cloud"
+description: "Set the backup policy for a cluster through `POST /v2/clusters/{CLUSTER_ID}/backups/policy`. | Cloud"
 sidebar_position: 56
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # set_backup_policy()
 
-Set Backup Policy (POST /v2/clusters/\{CLUSTER_ID\}/backups/policy).
+Set the backup policy for a cluster through `POST /v2/clusters/{CLUSTER_ID}/backups/policy`.
 
 ## Request syntax\{#request-syntax}
 
@@ -45,24 +45,24 @@ set_backup_policy(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    The ID of the cluster to apply the backup policy to.
 - **enabled** (*bool*) -
 
     **[REQUIRED]**
 
-    Whether the resource or rule is enabled.
+    Whether the backup policy is enabled.
 - **frequency** (*str | None*) -
 
-    Week days for the backup policy as comma-separated numbers from 1 (Monday) to 7 (Sunday).
+    Comma-separated weekday numbers from 1 (Monday) to 7 (Sunday) specifying when the backup policy runs.
 - **start_time** (*str | None*) -
 
-    Start timestamp in ISO 8601 UTC format.
+    Start time for the backup policy, given as an ISO 8601 UTC timestamp.
 - **retention_days** (*int | None*) -
 
-    Number of days to retain backups.
+    The number of days that backups are retained.
 - **cross_region_copies** (*list[Mapping[str, Any]] | None*) -
 
-    Cross-region backup copies or policies.
+    The cross-region backup copies or policies configured for the backup policy.
 
 **TRANSPORT PARAMETERS:**
 

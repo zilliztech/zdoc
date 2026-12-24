@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Global ACL (RBAC) control-plane client aliasing generated V2 operations onto concise resource names. | Cloud"
+description: "AclClient provides the global ACL (RBAC) control-plane surface, exposing generated V2 operations under concise resource names. | Cloud"
 sidebar_position: 1
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # acl
 
-Global ACL (RBAC) control-plane client aliasing generated V2 operations onto concise resource names.
+AclClient provides the global ACL (RBAC) control-plane surface, exposing generated V2 operations under concise resource names.
+
+AclClient, from zilliz_sdk.control.acl, provides the global ACL (RBAC) control-plane surface. It exposes generated V2 operations under concise resource names.
 
 ## Client\{#client}
 

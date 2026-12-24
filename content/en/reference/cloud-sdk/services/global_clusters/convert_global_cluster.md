@@ -42,17 +42,17 @@ convert_global_cluster(
 
     **[REQUIRED]**
 
-    Identifier of the cluster.
+    Identifier of the cluster to convert into a Global Cluster.
 - **global_cluster_name** (*str*) -
 
     **[REQUIRED]**
 
-    Global Cluster name.
+    Name to assign to the Global Cluster during conversion.
 - **secondary_clusters** (*list[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Secondary cluster configurations for the Global Cluster.
+    A list of secondary cluster configurations to include in the converted Global Cluster.
 
 **TRANSPORT PARAMETERS:**
 

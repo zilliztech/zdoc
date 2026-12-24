@@ -254,6 +254,13 @@ test('main exits 0 for a reported run, 1 for incomplete and 2 for usage errors',
     }
     const deps = {adapters: {terraform: stub}, env: {}, createClient: throwingClient()}
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report', '--out-dir', outDir], deps), 0)
+    const incompleteWithPaths = {
+        async runLaneOverlay(opts) {
+            const r = await stub.runLaneOverlay(opts)
+            return {...r, writtenPaths: ['i18n/ja-JP.json'], report: {...r.report, writtenPaths: ['i18n/ja-JP.json']}}
+        },
+    }
+    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], {...deps, adapters: {terraform: incompleteWithPaths}}), 0)
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], deps), 1)
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report'], deps), 2)
     assert.equal(await main(['--help'], deps), 0)

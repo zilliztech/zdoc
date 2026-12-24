@@ -41,12 +41,12 @@ failover_global_cluster(
 
     **[REQUIRED]**
 
-    Global Cluster ID.
+    ID of the global cluster to fail over.
 - **new_primary_cluster_id** (*str*) -
 
     **[REQUIRED]**
 
-    Secondary cluster ID to promote as the new primary cluster.
+    ID of the secondary cluster that is promoted to primary during failover.
 
 **TRANSPORT PARAMETERS:**
 

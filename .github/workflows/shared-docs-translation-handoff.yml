@@ -2,7 +2,8 @@ name: shared-docs translation handoff
 
 # PR-9 / H15: close the brief English-only translation window that opens when
 # a shared-docs self-production PR merges to master. The workflow parses the
-# push diff for affected shared-docs groups, dispatches the existing
+# push diff for affected shared-docs groups, excludes Git-owned Guides
+# (the hourly dispatcher still checks dev), dispatches the existing
 # `fetch-docs.yml` (group=<affected>, publish=true, target_branch=dev) and —
 # only after that Fetch run succeeds — dispatches the existing
 # `translation-dispatcher.yml` WITHOUT the `dispatch` input, so the
@@ -45,6 +46,7 @@ permissions:
 
 env:
   FEISHU_NOTIFICATIONS_DISABLED: ${{ vars.FEISHU_NOTIFICATIONS_DISABLED || '' }}
+  GUIDES_PUBLISH_MODE: ${{ vars.GUIDES_PUBLISH_MODE || 'fetch' }}
 
 jobs:
   handoff:
@@ -86,18 +88,20 @@ jobs:
             --head-sha "$head_sha" \
             --dry-run \
             --out "$RUNNER_TEMP/handoff/plan.json"
-          affected_groups=$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8')).groups.join(',')" "$RUNNER_TEMP/handoff/plan.json")
-          echo "groups=$affected_groups" >> "$GITHUB_OUTPUT"
-          if [[ -z "$affected_groups" ]]; then
-            echo 'No shared-docs group changes; nothing to dispatch'
-          fi
+          # Gate on Fetch groups only. Replay the validated input groups so
+          # a mixed run's final report also records the skipped Guides.
+          node - "$RUNNER_TEMP/handoff/plan.json" >> "$GITHUB_OUTPUT" <<'NODE'
+          const {groups, skippedGroups = []} = JSON.parse(require('node:fs').readFileSync(process.argv[2], 'utf8'))
+          console.log('groups=' + groups.join(','))
+          console.log('requested=' + [...groups, ...skippedGroups].join(','))
+          NODE
       - name: Dispatch Fetch and chain the translation dispatcher
         if: ${{ steps.groups.outputs.groups != '' && inputs.dry_run != true }}
         id: handoff
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          AFFECTED_GROUPS: ${{ steps.groups.outputs.groups }}
+          AFFECTED_GROUPS: ${{ steps.groups.outputs.requested }}
           FETCH_TIMEOUT_SECONDS: '10800'
           POLL_INTERVAL_SECONDS: '60'
         run: |
@@ -112,25 +116,22 @@ jobs:
       - name: Report the handoff state
         if: ${{ !cancelled() }}
         env:
-          AFFECTED_GROUPS: ${{ steps.groups.outputs.groups }}
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
         run: |
           set -euo pipefail
           {
-            echo '## shared-docs translation handoff'
-            echo ''
-            if [[ "$DRY_RUN" = 'true' ]]; then
-              echo "\`translation-handoff: pending\` — dry run, nothing dispatched"
-              echo ''
-              echo "Planned groups: ${AFFECTED_GROUPS:-none}"
-            elif [[ -z "$AFFECTED_GROUPS" ]]; then
-              echo "\`translation-handoff: pending\` — no shared-docs group changes; nothing dispatched"
-            elif [[ -f "$RUNNER_TEMP/handoff/report.json" ]]; then
+            if [[ -f "$RUNNER_TEMP/handoff/report.json" ]]; then
               node scripts/docs-workflow/shared-docs-translation-handoff.js --summary < "$RUNNER_TEMP/handoff/report.json"
+            elif [[ -f "$RUNNER_TEMP/handoff/plan.json" ]]; then
+              node scripts/docs-workflow/shared-docs-translation-handoff.js --summary < "$RUNNER_TEMP/handoff/plan.json"
+            fi
+            if [[ "$DRY_RUN" = 'true' ]]; then
+              echo ''
+              echo 'Dry run, nothing dispatched.'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the handoff evidence
-        if: ${{ !cancelled() && steps.groups.outputs.groups != '' }}
+        if: ${{ !cancelled() && steps.groups.outcome == 'success' }}
         uses: actions/upload-artifact@v6
         with:
           name: shared-docs-translation-handoff

@@ -37,23 +37,23 @@ create_role(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project in which the custom role is created.
 - **role_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the role.
+    Name of the custom ACL role to create.
 - **policies** (*Sequence[Mapping[str, Any]]*) -
 
     **[REQUIRED]**
 
-    Policy statements assigned to the role.
+    Policy statements to attach to the custom role.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description for the custom ACL role.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

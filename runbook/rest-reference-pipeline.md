@@ -435,10 +435,17 @@ master-side files; explicit-path runs skip this check)
 (`--allow-stale-base` is the reviewed escape hatch; a concurrent
 shared-docs grouped-gate run produces a warning, since overlapping runs
 flake). Fragment edits then run the integrated-spec generation smoke
-(`scripts/rest-upstream/smoke-integrated-spec.mjs`) — generation is the only
+(`scripts/rest-upstream/smoke-integrated-spec.mjs`, both surfaces by default
+— `--api-surface` narrows) — generation is the only
 check that fails on a missing `titles.json` mapping for a hand-edited
 fragment PR (master PRs skip site builds; the upstream refresh lane instead
-proposes missing mappings in its land step, see the upstream section) — and
+proposes missing mappings in its land step, see the upstream section), and
+the smoke is also the only gate that assembles the real fragments through
+the strict collection loader — cross-fragment same-name component drift
+(`REST_COMPONENT_CONFLICT`) is invisible to every other selected command,
+which all ride fixtures or the lenient merge, so it is registered on the
+fragment paths in the test matrix and runs in both the PR and refresh CI
+lanes — and
 print the informational fragment audit
 (`scripts/rest-upstream/fragment-audit-report.mjs`) covering misplaced
 example blocks, placeholder/opaque `data` descriptions, success envelopes
