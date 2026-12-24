@@ -67,7 +67,7 @@ test('rejects a lane with no registered adapter', async () => {
     const outDir = tempDir()
     await assert.rejects(
         runOverlayTranslation({
-            lane: 'cloud-sdk',
+            lane: 'rest',
             locale: 'ja-JP',
             mode: 'report',
             outDir,
