@@ -85,12 +85,6 @@ description: "(placeholder)"
 
         更多内容，可以查看[平台审计日志](/docs/view-activities)。
 
-        ## StructArray 支持标量 Array 和可空子字段\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
-
-        在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
-
-        可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
-
         ## 监控湖检索型集群和查看用量\{#monitor-lake-search-activity-and-usage}
 
         您可以在控制台查看集群活动，分析单次请求，并下载账单中的计算用量明细。
@@ -104,6 +98,24 @@ description: "(placeholder)"
         - <strong>下载用量明细。</strong>按账单导出 Query CU 或 Indexing CU 用量的 CSV 文件。
 
         更多内容，可以查看[监控湖检索型集群](./monitor-lake-search-clusters)和[了解湖检索型用量](./understand-lake-search-usage)。
+
+        ## StructArray 支持标量 Array 和可空子字段\{#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview}
+
+        在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
+
+        可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
+
+## 将 Dedicated Collection 用作 External Collection 数据源\{#use-a-dedicated-collection-as-an-external-collection-source-public-preview}
+
+Lake-Search 可以直接查询 Dedicated 集群中的常规 Collection，而无需导出到对象存储。目标 Lake-Search Database 和源集群必须位于同一项目和同一区域。此功能在受支持的 AWS 区域中的 Enterprise SaaS 上提供。
+
+- **配置数据源。** 使用 SDK 或 RESTful API 将 `external_source` 指向兼容 Milvus v3.0.x 集群上的 Dedicated Collection。
+
+- **投影所选字段。** 您可以映射支持的 Struct 和 Array 字段，并从源 Collection 中选择 StructArray 子字段。
+
+- **刷新 Collection。** 刷新您的 External Collection，以获取源中的更改。使用一个对源具有读取权限、对目标具有读写权限的 API Key。
+
+详情请参阅 [将 Dedicated 集群中的 Collection 用作数据源](/docs/use-collection-from-a-dedicated-cluster-as-data-source) 和 [External Collection 限制](/docs/external-collection-limits)。
 
         ## 功能增强（Enhancements）\{#enhancements}
 

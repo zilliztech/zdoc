@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2612",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2612.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2612.json",
-    "file_sha256": "195a7840b92f494b0d02d0b30964283387779cfa6c7b84de1110e9cea998d36f",
+    "file_sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338",
     "channels": {
-      "current_sha256": "9ca7f3bbb8e003afe5bcdbddce7789ed7bedf8a98330230320747d4edff11aaf",
-      "next_sha256": "9ca7f3bbb8e003afe5bcdbddce7789ed7bedf8a98330230320747d4edff11aaf"
+      "current_sha256": "101c9d896069d91a8bd7297e855b2ff252d57cffbd51fe2e6bf577b5be3b98ce",
+      "next_sha256": "101c9d896069d91a8bd7297e855b2ff252d57cffbd51fe2e6bf577b5be3b98ce"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "752de75403f5882bba8a1f2867dc11bbd72465bb9c7467ec077e6abaadd4103b",
+    "source_sha256": "3eada4d7be0f5c840b28eaccfe1ae6c1e6de871cf3aac106f2dea524a022cab6",
     "reviewed_pr": 2602,
-    "updated_at": "2026-12-22T02:43:45.399Z"
+    "updated_at": "2026-12-24T08:33:12.639Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "milvus-30-is-generally-available-for-dedicated-clusters",
-      "en_sha256": "1321093b3168f19c709b50ca2d9cb5441312c90fa755094479c57621622a7487",
-      "zh_sha256": "6c9866b1688c4b312634b9fb2b27b4ccb1a7559c8835bec0e5b784bc77e11ed9",
+      "en_sha256": "e221004cd74690315f42d60b14ef2dd6fe5e99844422f07464ab0536f13f7502",
+      "zh_sha256": "0c12a2b518fb9759522ae30d71cc5bcedc1101a0c68bbca7ca341dfd3c35ec6a",
       "code_blocks": []
     },
     {
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "choose-the-milvus-version-when-creating-a-dedicated-cluster",
-      "en_sha256": "8a6a3cb2eda39e0eb7513cea871d0da349f1a6cde02fb7756fe612a1967427ef",
-      "zh_sha256": "a30c7a3f27f88d434345530f1099ca6db3494187332de6632466c87f8b849dd0",
+      "en_sha256": "6c7fa491a7b878320faf63014cc30c2991b49a312a62e6f8c7cc013fa58f27b9",
+      "zh_sha256": "c9462bffe7f81eb4f13d5f05a7186d0f6603a04daf86a7720647076fb188c848",
       "code_blocks": []
     },
     {
@@ -57,22 +57,96 @@
       "code_blocks": []
     },
     {
-      "anchor": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
-      "en_sha256": "958bb6687c5600ade4511514962ff2633d786428e206e352e0446e73ccc77cfb",
-      "zh_sha256": "0018ecf3b2e241e3fbde244b0213530cad2722894887b2d16c5e3846ac512a1c",
-      "code_blocks": []
-    },
-    {
       "anchor": "monitor-lake-search-activity-and-usage",
       "en_sha256": "f4c616df2d3d0cf02d41399838c46f6df977ca0af39c1c9eeb92c7b151ab9e1c",
       "zh_sha256": "a7c6ffed3e75b53664a78cf4e9eb1e6a62f921fc0cc961db38b6663dad072630",
       "code_blocks": []
     },
     {
+      "anchor": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+      "en_sha256": "abed3a3db83a29730192156b81455d543024f7fffd1a6b5b8bed591b386d9d87",
+      "zh_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967",
+      "code_blocks": []
+    },
+    {
+      "anchor": "use-a-dedicated-collection-as-an-external-collection-source-public-preview",
+      "en_sha256": "b1f8737f6876e86af22c86a6f2e87d00cf7f82400f1e3a06eb87cc49018619e5",
+      "zh_sha256": "9479bc94d8954cb47d524989bc2aade1fc5cdb38efc7db7cdecab8ec71c4ec9c",
+      "code_blocks": []
+    },
+    {
       "anchor": "enhancements",
-      "en_sha256": "d57aef5c989951330cf077e286ddf1d6a0527c3468ca5123ce5952014bc83f85",
-      "zh_sha256": "bf2b1ca264fa58b4e665a2a568fe5f74f92301b5b2cf7920f1a56874b7a1b0c0",
+      "en_sha256": "b5e108e83c369b4a9d37f4ae0e49b4c3b841e34ce91be4c2701df0adee83e390",
+      "zh_sha256": "efef29a420fc3ebbd083a0a2b0b3d9c507ccd258f4c75dc6d2460bacef6951c9",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "195a7840b92f494b0d02d0b30964283387779cfa6c7b84de1110e9cea998d36f"
+    },
+    "items": [
+      {
+        "id": "08de1127ce1e",
+        "section": "milvus-30-is-generally-available-for-dedicated-clusters",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "0c12a2b518fb9759522ae30d71cc5bcedc1101a0c68bbca7ca341dfd3c35ec6a"
+      },
+      {
+        "id": "906dbc15945e",
+        "section": "choose-the-milvus-version-when-creating-a-dedicated-cluster",
+        "verdict": "uncertain",
+        "reason": "未获得有效的语义审校结果，请人工核对这段中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "c9462bffe7f81eb4f13d5f05a7186d0f6603a04daf86a7720647076fb188c848"
+      },
+      {
+        "id": "3885894162ec",
+        "section": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+        "verdict": "uncertain",
+        "reason": "未获得有效的语义审校结果，请人工核对这段中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967"
+      },
+      {
+        "id": "7ed262917746",
+        "section": "nested-arrays-and-schema-changes-for-structarray-subfields-public-preview",
+        "verdict": "uncertain",
+        "reason": "未获得有效的语义审校结果，请人工核对这段中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "041a81b0f87b49d9eab3f5bf43507d7a31b6a2cc66eee9bfe43b59a66a787967"
+      },
+      {
+        "id": "93a13cf54c7e",
+        "section": "enhancements",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+          "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "efef29a420fc3ebbd083a0a2b0b3d9c507ccd258f4c75dc6d2460bacef6951c9"
+      }
+    ]
+  }
 }
