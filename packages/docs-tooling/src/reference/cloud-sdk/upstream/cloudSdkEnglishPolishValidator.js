@@ -250,6 +250,8 @@ function validateEnglishPolishText({text, candidate}) {
   const endpointGroundingExempt = index => inSpans(index, destinationSpans)
   for (const token of extractCodeSpans(trimmed)) {
     if (!token) return {ok: false, reason: 'empty-code-span'}
+    // JSON grounding escapes quotes and backslashes in literal SDK examples.
+    if (seedSpans.includes(token)) continue
     if (!grounding.includes(token)) return {ok: false, reason: `unknown-identifier: ${token}`}
   }
   for (const token of trimmed.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/gu) ?? []) {

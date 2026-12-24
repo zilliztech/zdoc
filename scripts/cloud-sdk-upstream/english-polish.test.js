@@ -73,7 +73,7 @@ test('CLI parseArgs defaults to the lane toolchain and accepts the workflow invo
   assert.equal(invocation.paths, 'notebooks,acl#list_acl_groups')
   assert.equal(invocation.promote, true)
   assert.deepEqual(limitsFromArgs({}), {})
-  assert.deepEqual(limitsFromArgs({'max-items': '12'}), {maxItems: 12})
+  assert.deepEqual(limitsFromArgs({'max-items': '12'}), {maxItems: 12, maxBatches: 12})
   assert.throws(() => limitsFromArgs({'max-items': '12x'}), /positive integer/)
   assert.throws(() => limitsFromArgs({'max-items': '0'}), /positive integer/)
 })
@@ -83,6 +83,10 @@ test('CLI resolve defaults off, resolves env/replay/explicit fake clients and va
   assert.equal(off.settings.mode, 'off')
   assert.equal(off.client, null)
   assert.equal(off.replayPath, null)
+
+  const bulk = resolveEnglishPolishRun({args: parseArgs(['--mode', 'apply', '--max-items', '5000']), env: {}})
+  assert.equal(bulk.settings.limits.maxBatches, 5000)
+  assert.equal(bulk.settings.limits.deadlineMs, off.settings.limits.deadlineMs)
 
   const proposals = resolveEnglishPolishRun({
     args: parseArgs(['--mode', 'proposals', '--candidate-set', 'backfill', '--paths', 'notebooks']),

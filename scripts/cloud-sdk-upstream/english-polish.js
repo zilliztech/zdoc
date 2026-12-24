@@ -86,7 +86,9 @@ function limitsFromArgs(args) {
   if (!/^[0-9]+$/u.test(value) || Number(value) <= 0) {
     throw new Error(`CLOUD_SDK_ENGLISH_POLISH_WIRING: --max-items must be a positive integer; got ${JSON.stringify(value).slice(0, 40)}`)
   }
-  return {maxItems: Number(value)}
+  // Byte limits can split even small batches. Allow at most one batch per
+  // requested item without relaxing the deadline, budget or item cap.
+  return {maxItems: Number(value), maxBatches: Number(value)}
 }
 
 /** Resolve the stage settings + client/replay wiring for one CLI invocation.

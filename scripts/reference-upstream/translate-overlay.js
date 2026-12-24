@@ -138,6 +138,9 @@ function renderReportMarkdown(report, pending, pendingEntries = []) {
         `- mode: ${report.mode}`,
         `- status: ${report.status}`,
         `- pending: ${report.pendingCount}`,
+        ...(report.pendingEnglishReview ? [
+            `- blocked-english-review: ${report.pendingEnglishReview} fields require reviewed English before any translation can run. Resume English curation and promote reviewed proposals first.`,
+        ] : []),
         `- budget_usd cap (per-item planning estimate): ${report.budgetUsd}`,
         `- max_items cap: ${report.maxItems}`,
         `- estimate_usd_per_item: ${report.estimateUsdPerItem}`,
@@ -229,6 +232,7 @@ async function runOverlayTranslation({
         mode,
         status: run.status,
         pendingCount: run.pendingCount,
+        ...(run.pendingEnglishReview !== undefined ? {pendingEnglishReview: run.pendingEnglishReview} : {}),
         budgetUsd,
         maxItems,
         estimateUsdPerItem,
@@ -283,11 +287,7 @@ async function main(argv, {adapters = null, env = process.env, createClient = de
     try {
         const result = await runOverlayTranslation({...args, env, createClient, adapters})
         process.stdout.write(`${renderReportMarkdown(result.report, result.pending, result.pendingEntries)}\n`)
-        // Exit 0 when the adapter delivered a partial overlay (writtenPaths
-        // non-empty), even if the status is incomplete — the delivery aspect
-        // succeeded and the workflow should proceed. Exit 1 only when nothing
-        // was delivered so the workflow fails closed.
-        return result.status === 'incomplete' && result.writtenPaths.length === 0 ? 1 : 0
+        return result.status === 'incomplete' ? 1 : 0
     } catch (error) {
         process.stderr.write(`${error.message}\n`)
         return 2
