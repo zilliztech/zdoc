@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2604",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2604.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2604.json",
-    "file_sha256": "61211573ff9a88d2bf00b9765d2e18c69f56ece0a87e01348862b41f3d378b36",
+    "file_sha256": "8c57dd698a67f543f10b643cbffd1cbd6fe005c5a034e390970de185a8eeccfb",
     "channels": {
-      "current_sha256": "8877694e530e1d18a66c948995c5bcc1e45c0ba047febf7fc585a1e8a73c4833",
-      "next_sha256": "8877694e530e1d18a66c948995c5bcc1e45c0ba047febf7fc585a1e8a73c4833"
+      "current_sha256": "e3abf289a519aa0de0d501a25055ec612dcaee4b22f318c0cde886220788ba7f",
+      "next_sha256": "e3abf289a519aa0de0d501a25055ec612dcaee4b22f318c0cde886220788ba7f"
     }
   },
   "zh_reviewed": {
     "source_sha256": "a26515b80b47dd9b305f16067598bb29ecd56dd85b97ca75cd65af190950a8de",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T04:59:52.789Z"
+    "updated_at": "2026-12-24T00:11:00.349Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -40,8 +40,8 @@
     },
     {
       "anchor": "performance-logs-access-logs",
-      "en_sha256": "f204fd5d186bf8c44b737c8587ec108d997d285c604854a4223fb12cd2bf0f1f",
-      "zh_sha256": "f6e284b075cb9e95d8dc2f05e7556b770c0556e41616ad7bc4b907cbfb73a239",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "bbe61fed3e8fa482cd201eb146a962b83e69dd5b3f2d4475595d181c4b2f1bd0",
       "code_blocks": []
     },
     {
