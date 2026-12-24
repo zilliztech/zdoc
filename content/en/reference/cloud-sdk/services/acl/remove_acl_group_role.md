@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Revoke Role from Group (DELETE /v2/groups/\\{groupId\\}/roles/\\{roleId\\}). | Cloud"
+description: "Revoke a role from a SCIM group by calling `DELETE /v2/groups/{groupId}/roles/{roleId}`. | Cloud"
 sidebar_position: 33
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_acl_group_role()
 
-Revoke Role from Group (DELETE /v2/groups/\{groupId\}/roles/\{roleId\}).
+Revoke a role from a SCIM group by calling `DELETE /v2/groups/{groupId}/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 

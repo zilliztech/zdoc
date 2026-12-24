@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Revoke a privilege or privilege group from a role. | Cloud"
+description: "Remove a privilege or privilege group from a role. | Cloud"
 sidebar_position: 357
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # revoke_privilege()
 
-Revoke a privilege or privilege group from a role.
+Remove a privilege or privilege group from a role.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,17 +36,17 @@ revoke_privilege(
 
     **[REQUIRED]**
 
-    Name of the role.
+    Name of the role from which the privilege is revoked.
 - **privilege** (*str*) -
 
     **[REQUIRED]**
 
-    Privilege or privilege group to grant or revoke.
+    Privilege or privilege group to revoke.
 - **collection_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection that the revoked privilege applies to.
 - **options** -
 
     Additional keyword arguments forwarded to the Milvus REST operation.

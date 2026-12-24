@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe On-Demand Compute (GET /v2/on-demand-compute). | Cloud"
+description: "Fetches the on-demand compute details for a project and region via `GET /v2/on-demand-compute`. | Cloud"
 sidebar_position: 92
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe On-Demand Compute (GET /v2/on-demand-compute).
+Fetches the on-demand compute details for a project and region via `GET /v2/on-demand-compute`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete entities matching a filter expression. | Cloud"
+description: "Remove entities that satisfy a filter expression. | Cloud"
 sidebar_position: 376
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete()
 
-Delete entities matching a filter expression.
+Remove entities that satisfy a filter expression.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,18 +36,18 @@ delete(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Collection whose entities are targeted by the delete operation.
 - **filter** (*str*) -
 
     **[REQUIRED]**
 
-    Scalar boolean filter expression.
+    Scalar boolean expression that determines which entities are deleted.
 - **partition_name** (*str | None*) -
 
-    Name of the partition.
+    Name of the partition to restrict the delete to.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

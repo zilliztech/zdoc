@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get summary metadata and diagnostics for a Spark application (GET /v2/spark/applications/\\{applicationId\\}). | Cloud"
+description: "Retrieve summary metadata and diagnostics for a Spark application (GET /v2/spark/applications/\\{applicationId\\}). | Cloud"
 sidebar_position: 206
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application()
 
-Get summary metadata and diagnostics for a Spark application (GET /v2/spark/applications/\{applicationId\}).
+Retrieve summary metadata and diagnostics for a Spark application (GET /v2/spark/applications/\{applicationId\}).
 
 ## Request syntax\{#request-syntax}
 

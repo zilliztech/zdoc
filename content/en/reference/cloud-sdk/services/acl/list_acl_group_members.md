@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Group Members (GET /v2/groups/\\{groupId\\}/members). | Cloud"
+description: "List the members of a SCIM group by calling `GET /v2/groups/{groupId}/members`. | Cloud"
 sidebar_position: 25
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_acl_group_members()
 
-List Group Members (GET /v2/groups/\{groupId\}/members).
+List the members of a SCIM group by calling `GET /v2/groups/{groupId}/members`.
 
 ## Request syntax\{#request-syntax}
 

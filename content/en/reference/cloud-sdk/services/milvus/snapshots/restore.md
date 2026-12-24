@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Start restoring a snapshot into a target collection. | Cloud"
+description: "Initiate a snapshot restore into a target collection. | Cloud"
 sidebar_position: 365
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore()
 
-Start restoring a snapshot into a target collection.
+Initiate a snapshot restore into a target collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -38,26 +38,26 @@ restore(
 
     **[REQUIRED]**
 
-    Source collection name.
+    The name of the source collection to restore the snapshot from.
 - **target_collection_name** (*str*) -
 
     **[REQUIRED]**
 
-    Target collection name.
+    Name of the collection that receives the restored snapshot.
 - **snapshot_name** (*str*) -
 
     **[REQUIRED]**
 
-    Snapshot name.
+    The name of the snapshot to restore.
 - **source_db_name** (*str | None*) -
 
-    Source database name.
+    Optional name of the database that holds the source collection.
 - **target_db_name** (*str | None*) -
 
-    Target database name.
+    Optional name of the target database for the restored collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments that are passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop a collection and all of its stored data. | Cloud"
+description: "Delete a collection along with all data stored in it. | Cloud"
 sidebar_position: 320
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop a collection and all of its stored data.
+Delete a collection along with all data stored in it.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ drop(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection to drop.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

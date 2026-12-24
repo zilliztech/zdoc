@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read the active Ray cluster Python and Ray runtime versions in this region (GET /v2/environments/ray-runtime). | Cloud"
+description: "Returns the Python and Ray runtime versions for the active Ray cluster in the specified region (`GET /v2/environments/ray-runtime`). | Cloud"
 sidebar_position: 172
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_runtime_info()
 
-Read the active Ray cluster Python and Ray runtime versions in this region (GET /v2/environments/ray-runtime).
+Returns the Python and Ray runtime versions for the active Ray cluster in the specified region (`GET /v2/environments/ray-runtime`).
 
 ## Request syntax\{#request-syntax}
 

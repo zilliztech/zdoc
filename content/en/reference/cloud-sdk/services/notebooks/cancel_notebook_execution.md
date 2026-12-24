@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Cancel a Notebook execution (POST /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cancel). | Cloud"
+description: "Cancels the specified Notebook execution through `POST /v2/notebooks/{notebookId}/executions/{executionId}/cancel`. | Cloud"
 sidebar_position: 176
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel_notebook_execution()
 
-Cancel a Notebook execution (POST /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cancel).
+Cancels the specified Notebook execution through `POST /v2/notebooks/{notebookId}/executions/{executionId}/cancel`.
 
 ## Request syntax\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus database user operations (/v2/vectordb/users/*, Dedicated only). | Cloud"
+description: "Milvus database user management operations exposed through `/v2/vectordb/users/*` and available on Dedicated only. | Cloud"
 sidebar_position: 367
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # users
 
-Milvus database user operations (/v2/vectordb/users/*, Dedicated only).
+Milvus database user management operations exposed through `/v2/vectordb/users/*` and available on Dedicated only.
+
+The `MilvusUsersClient` provides operations for managing Milvus database users. Its methods target the `/v2/vectordb/users/*` endpoints and apply to Dedicated only.
 
 ## Client\{#client}
 

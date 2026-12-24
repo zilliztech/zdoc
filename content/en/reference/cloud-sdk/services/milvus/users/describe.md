@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe a database user and assigned roles. | Cloud"
+description: "Retrieves a database user's details and assigned roles. | Cloud"
 sidebar_position: 369
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe a database user and assigned roles.
+Retrieves a database user's details and assigned roles.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ describe(
 
     **[REQUIRED]**
 
-    Database user name.
+    Name of the database user to describe.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

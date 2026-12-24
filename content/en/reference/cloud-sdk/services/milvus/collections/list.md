@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all collection names in the target database. | Cloud"
+description: "Retrieve the names of every collection in the target database. | Cloud"
 sidebar_position: 325
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List all collection names in the target database.
+Retrieve the names of every collection in the target database.
 
 ## Request syntax\{#request-syntax}
 
@@ -31,7 +31,7 @@ list(
 
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

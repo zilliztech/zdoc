@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus collection snapshot operations (/v2/vectordb/snapshots/* and /v2/vectordb/jobs/snapshot/*). | Cloud"
+description: "Manage Milvus collection snapshot operations across the `/v2/vectordb/snapshots/*` and `/v2/vectordb/jobs/snapshot/*` paths. | Cloud"
 sidebar_position: 358
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # snapshots
 
-Milvus collection snapshot operations (/v2/vectordb/snapshots/* and /v2/vectordb/jobs/snapshot/*).
+Manage Milvus collection snapshot operations across the `/v2/vectordb/snapshots/*` and `/v2/vectordb/jobs/snapshot/*` paths.
+
+`MilvusSnapshotsClient` provides collection snapshot operations for Milvus, covering the `/v2/vectordb/snapshots/*` and `/v2/vectordb/jobs/snapshot/*` paths.
+
+The client is defined in `zilliz_sdk.data.milvus_rest` and groups the endpoints used to work with collection snapshots and snapshot jobs.
 
 ## Client\{#client}
 

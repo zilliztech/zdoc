@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Regional model endpoints client (`client.models.endpoints`). | Cloud"
+description: "Client for regional model endpoints, accessible as `client.models.endpoints`. | Cloud"
 sidebar_position: 397
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # endpoints
 
-Regional model endpoints client (`client.models.endpoints`).
+Client for regional model endpoints, accessible as `client.models.endpoints`.
+
+Use `client.models.endpoints` to access regional model endpoints through the `ModelEndpointsClient` class from the `zilliz_sdk.data.models` module.
 
 ## Client\{#client}
 

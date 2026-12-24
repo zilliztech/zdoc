@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Restore a collection snapshot and optionally wait until the restore job completes. | Cloud"
+description: "Restore a snapshot of a collection, with optional waiting for the restore job to finish. | Cloud"
 sidebar_position: 309
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_snapshot()
 
-Restore a collection snapshot and optionally wait until the restore job completes.
+Restore a snapshot of a collection, with optional waiting for the restore job to finish.
 
 ## Request syntax\{#request-syntax}
 
@@ -50,47 +50,47 @@ restore_snapshot(
 
     **[REQUIRED]**
 
-    Source collection name.
+    Name of the source collection for the snapshot restore.
 - **target_collection_name** (*str*) -
 
     **[REQUIRED]**
 
-    Target collection name.
+    Name of the destination collection for the restore.
 - **snapshot_name** (*str*) -
 
     **[REQUIRED]**
 
-    Snapshot name.
+    Name of the snapshot to restore.
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Cluster identifier used for the restore.
 - **endpoint** (*str | None*) -
 
-    Milvus endpoint URL.
+    URL of the Milvus endpoint.
 - **db_name** (*str*) -
 
-    Name of the database.
+    Database name for the request.
 - **source_db_name** (*str | None*) -
 
-    Source database name.
+    Name of the source database for the restore.
 - **target_db_name** (*str | None*) -
 
-    Target database name.
+    Name of the destination database for the restore.
 - **wait** (*bool*) -
 
-    Wait for the operation to reach a terminal state.
+    Whether to wait until the operation reaches a terminal state before returning.
 - **token** (*str | None*) -
 
-    Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key.
+    Token or `user:password` credential for Milvus authentication; when not supplied, the SDK inserts the current API key automatically.
 - **on_demand** (*bool | None*) -
 
-    Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs.
+    Whether to target an On-Demand Kite query cluster; the value is inferred for `in07-` cluster IDs.
 - **allow_custom_endpoint** (*bool*) -
 
-    Allow an explicit endpoint outside the standard Zilliz Cloud domains.
+    Whether to permit an explicitly supplied endpoint outside the standard Zilliz Cloud domains.
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-    Per-request HTTP timeout in seconds; `None` uses the client default.
+    HTTP timeout applied to this individual request, in seconds; when `None`, the client default is used.
 
 **TRANSPORT PARAMETERS:**
 

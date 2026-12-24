@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Query Cluster Metrics (POST /v2/clusters/\\{CLUSTER_ID\\}/metrics/query). | Cloud"
+description: "Executes one or more metric queries for a cluster via `POST /v2/clusters/{CLUSTER_ID}/metrics/query`. | Cloud"
 sidebar_position: 125
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # query_metric()
 
-Query Cluster Metrics (POST /v2/clusters/\{CLUSTER_ID\}/metrics/query).
+Executes one or more metric queries for a cluster via `POST /v2/clusters/{CLUSTER_ID}/metrics/query`.
 
 ## Request syntax\{#request-syntax}
 

@@ -45,22 +45,22 @@ trigger_pipeline_run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline whose run is triggered.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **idempotency_key** (*str | None*) -
 
-    Idempotency key for the request.
+    Idempotency key sent with the request.
 - **params** (*Mapping[str, Any] | None*) -
 
-    Runtime parameters passed to the execution (string keys and values).
+    Mapping of string keys and values that supplies runtime parameters to the execution.
 - **general_spec_id** (*str | None*) -
 
-    General compute spec ID for the Pipeline.
+    Identifier of the general compute spec assigned to the Pipeline.
 
 **TRANSPORT PARAMETERS:**
 

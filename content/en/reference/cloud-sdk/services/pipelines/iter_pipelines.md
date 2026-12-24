@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Iterate all items from list_pipelines across pages. | Cloud"
+description: "Yield every item from list_pipelines by traversing its pages. | Cloud"
 sidebar_position: 289
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_pipelines()
 
-Iterate all items from list_pipelines across pages.
+Yield every item from list_pipelines by traversing its pages.
 
 ## Request syntax\{#request-syntax}
 
@@ -41,25 +41,25 @@ iter_pipelines(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    The Notebook identifier.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Keyword filter applied without regard to letter case.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor returned by the previous page (`nextAfterId`), which cannot be combined with `page`.
 - **page** (*int | None*) -
 
-    1-based page number (1 to 10000).
+    The 1-based index of the page to fetch, from 1 to 10000.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

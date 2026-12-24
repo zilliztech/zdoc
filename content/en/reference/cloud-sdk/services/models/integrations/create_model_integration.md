@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Model Integration (POST /v2/model-integrations). | Cloud"
+description: "Create a Model Integration by issuing a `POST` request to `/v2/model-integrations`. | Cloud"
 sidebar_position: 419
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_model_integration()
 
-Create Model Integration (POST /v2/model-integrations).
+Create a Model Integration by issuing a `POST` request to `/v2/model-integrations`.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,25 +44,25 @@ create_model_integration(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **name** (*str*) -
 
     **[REQUIRED]**
 
-    Model integration display name.
+    Display name for the model integration.
 - **provider** (*str*) -
 
     **[REQUIRED]**
 
-    Model provider identifier.
+    Identifier of the model provider.
 - **config** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Provider-specific credentials and settings.
+    Credentials and settings that are specific to the provider.
 - **description** (*str | None*) -
 
-    Optional description of the resource.
+    Optional description of the model integration being created.
 
 **TRANSPORT PARAMETERS:**
 

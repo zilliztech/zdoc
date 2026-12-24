@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update On-Demand Cluster Info (POST /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}/modifyProperties). | Cloud"
+description: "Update information for an On-Demand cluster, such as its name, description, or public address setting, via `POST /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties`. | Cloud"
 sidebar_position: 84
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_query_cluster_properties()
 
-Update On-Demand Cluster Info (POST /v2/clusters/onDemandClusters/\{CLUSTER_ID\}/modifyProperties).
+Update information for an On-Demand cluster, such as its name, description, or public address setting, via `POST /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties`.
 
 ## Request syntax\{#request-syntax}
 

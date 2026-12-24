@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Grant a privilege or privilege group to a role. | Cloud"
+description: "Assign a privilege or privilege group to a role. | Cloud"
 sidebar_position: 355
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # grant_privilege()
 
-Grant a privilege or privilege group to a role.
+Assign a privilege or privilege group to a role.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,20 +36,20 @@ grant_privilege(
 
     **[REQUIRED]**
 
-    Name of the role.
+    Name of the role to which the privilege is granted.
 - **privilege** (*str*) -
 
     **[REQUIRED]**
 
-    Privilege or privilege group to grant or revoke.
+    Privilege or privilege group to grant.
 - **collection_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection that the granted privilege applies to.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

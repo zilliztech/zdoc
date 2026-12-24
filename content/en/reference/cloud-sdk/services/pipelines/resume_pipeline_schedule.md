@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Resume a Cron schedule of a Pipeline (POST /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/resume). | Cloud"
+description: "Resume a Pipeline's Cron schedule by issuing `POST /v2/pipelines/{pipelineId}/schedules/{scheduleId}/resume`. | Cloud"
 sidebar_position: 298
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # resume_pipeline_schedule()
 
-Resume a Cron schedule of a Pipeline (POST /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/resume).
+Resume a Pipeline's Cron schedule by issuing `POST /v2/pipelines/{pipelineId}/schedules/{scheduleId}/resume`.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,18 +43,18 @@ resume_pipeline_schedule(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    ID of the Pipeline whose schedule should be resumed.
 - **schedule_id** (*str*) -
 
     **[REQUIRED]**
 
-    Pipeline schedule ID.
+    Identifier of the Pipeline schedule to resume.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project's identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

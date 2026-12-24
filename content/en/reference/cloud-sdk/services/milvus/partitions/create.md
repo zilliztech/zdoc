@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a partition in a collection. | Cloud"
+description: "Create a partition for a collection. | Cloud"
 sidebar_position: 344
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a partition in a collection.
+Create a partition for a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ create(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection in which the partition is created.
 - **partition_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the partition.
+    Name of the partition to create in the collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

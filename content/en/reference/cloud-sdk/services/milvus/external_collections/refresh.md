@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Trigger a refresh job for an external collection. | Cloud"
+description: "Start a refresh job for an external collection, optionally supplying an external data source URI and source specification. | Cloud"
 sidebar_position: 337
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # refresh()
 
-Trigger a refresh job for an external collection.
+Start a refresh job for an external collection, optionally supplying an external data source URI and source specification.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,16 +36,16 @@ refresh(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the external collection to refresh.
 - **external_source** (*str | None*) -
 
-    External data source URI.
+    Optional URI of the external data source for the refresh.
 - **external_spec** (*str | Mapping[str, Any] | None*) -
 
-    External source specification.
+    Specification of the external source, provided as a string or a mapping.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

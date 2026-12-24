@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Service Account API Key (POST /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys). | Cloud"
+description: "Creates an API key for a service account via `POST /v2/serviceAccounts/{serviceAccountId}/apiKeys`. | Cloud"
 sidebar_position: 150
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_create_key()
 
-Create Service Account API Key (POST /v2/serviceAccounts/\{serviceAccountId\}/apiKeys).
+Creates an API key for a service account via `POST /v2/serviceAccounts/{serviceAccountId}/apiKeys`.
 
 ## Request syntax\{#request-syntax}
 

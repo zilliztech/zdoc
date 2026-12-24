@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create Customer Managed Encryption Key Configuration (POST /v2/customerManagedEncryptionKeys). | Cloud"
+description: "Creates a customer-managed encryption key configuration for a project and region via `POST /v2/customerManagedEncryptionKeys`. | Cloud"
 sidebar_position: 95
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_customer_managed_encryption_key()
 
-Create Customer Managed Encryption Key Configuration (POST /v2/customerManagedEncryptionKeys).
+Creates a customer-managed encryption key configuration for a project and region via `POST /v2/customerManagedEncryptionKeys`.
 
 ## Request syntax\{#request-syntax}
 

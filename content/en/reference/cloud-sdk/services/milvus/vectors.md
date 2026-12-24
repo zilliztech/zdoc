@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus entity/vector search, upsert, insert, query, get, and delete operations. | Cloud"
+description: "Operations for Milvus entities and vectors, including search, query, get, insert, upsert, and delete. | Cloud"
 sidebar_position: 375
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # vectors
 
-Milvus entity/vector search, upsert, insert, query, get, and delete operations.
+Operations for Milvus entities and vectors, including search, query, get, insert, upsert, and delete.
+
+This service exposes Milvus operations on entities and vectors, including search, query, get, insert, upsert, and delete. It is accessed through `MilvusVectorsClient`, which is defined in `zilliz_sdk.data.milvus_rest`.
 
 ## Client\{#client}
 

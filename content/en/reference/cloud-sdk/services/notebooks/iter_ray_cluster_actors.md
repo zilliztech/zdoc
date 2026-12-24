@@ -66,7 +66,7 @@ iter_ray_cluster_actors(
     Keyword used for case-insensitive search filtering.
 - **after_id** (*int | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Opaque cursor returned by the previous page (`nextAfterId`); cannot be used together with `page`.
 - **limit** (*int | None*) -
 
     Upper bound on the number of items returned.

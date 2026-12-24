@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Entrypoint for Milvus REST data-plane operations and native pymilvus connections. | Cloud"
+description: "Milvus data-plane entrypoint supporting REST operations and native pymilvus connections. | Cloud"
 sidebar_position: 305
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # milvus
 
-Entrypoint for Milvus REST data-plane operations and native pymilvus connections.
+Milvus data-plane entrypoint supporting REST operations and native pymilvus connections.
+
+This service is the entrypoint for working with Milvus data-plane operations over REST and establishing native pymilvus connections.
 
 ## Client\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a new database. | Cloud"
+description: "Create a database, optionally setting its name and properties. | Cloud"
 sidebar_position: 330
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a new database.
+Create a database, optionally setting its name and properties.
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ create(
 
 - **db_name** (*str | None*) -
 
-    Name of the database.
+    Optional name for the database being created.
 - **properties** (*Mapping[str, Any] | None*) -
 
-    Database properties.
+    Optional mapping of database properties to configure for the database.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

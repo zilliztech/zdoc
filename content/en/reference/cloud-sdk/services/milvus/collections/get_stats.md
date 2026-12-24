@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return collection row-count and storage statistics. | Cloud"
+description: "Retrieve row-count and storage statistics for a collection. | Cloud"
 sidebar_position: 323
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_stats()
 
-Return collection row-count and storage statistics.
+Retrieve row-count and storage statistics for a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ get_stats(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the target collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

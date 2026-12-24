@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Reassign an existing alias to another collection. | Cloud"
+description: "Point an existing alias at a different collection. | Cloud"
 sidebar_position: 311
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # alter()
 
-Reassign an existing alias to another collection.
+Point an existing alias at a different collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ alter(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection that the alias will point to.
 - **alias_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the alias.
+    Name of the alias that will be reassigned.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

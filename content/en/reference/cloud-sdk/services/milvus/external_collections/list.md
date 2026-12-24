@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List external collection refresh jobs. | Cloud"
+description: "List refresh jobs for external collections, optionally filtered by collection name. | Cloud"
 sidebar_position: 336
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List external collection refresh jobs.
+List refresh jobs for external collections, optionally filtered by collection name.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,10 +32,10 @@ list(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    Optional collection name used to filter the refresh jobs returned.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

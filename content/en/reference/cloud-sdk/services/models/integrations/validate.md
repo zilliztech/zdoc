@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Validate model provider credentials without saving an integration. | Cloud"
+description: "Verify model provider credentials without persisting an integration. | Cloud"
 sidebar_position: 430
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate()
 
-Validate model provider credentials without saving an integration.
+Verify model provider credentials without persisting an integration.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,10 +32,10 @@ validate(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

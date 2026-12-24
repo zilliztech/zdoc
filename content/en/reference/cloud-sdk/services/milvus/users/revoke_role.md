@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Revoke a role from a database user. | Cloud"
+description: "Remove the specified role from a database user. | Cloud"
 sidebar_position: 373
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # revoke_role()
 
-Revoke a role from a database user.
+Remove the specified role from a database user.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ revoke_role(
 
     **[REQUIRED]**
 
-    Database user name.
+    The name of the database user from whom the role is revoked.
 - **role_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the role.
+    The name of the role to revoke.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

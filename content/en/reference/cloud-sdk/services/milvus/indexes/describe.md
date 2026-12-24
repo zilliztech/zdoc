@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe index build progress and parameters. | Cloud"
+description: "Return index build progress and parameter details. | Cloud"
 sidebar_position: 340
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-Describe index build progress and parameters.
+Return index build progress and parameter details.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ describe(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection associated with the index.
 - **index_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the index.
+    Name of the index whose build progress and parameters are described.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

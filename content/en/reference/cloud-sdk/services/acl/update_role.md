@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update a custom ACL role (PUT /v2/roles/\\{roleId\\}). | Cloud"
+description: "Update a custom ACL role's name, description, and policies through `PUT /v2/roles/{roleId}`. | Cloud"
 sidebar_position: 38
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_role()
 
-Update a custom ACL role (PUT /v2/roles/\{roleId\}).
+Update a custom ACL role's name, description, and policies through `PUT /v2/roles/{roleId}`.
 
 ## Request syntax\{#request-syntax}
 

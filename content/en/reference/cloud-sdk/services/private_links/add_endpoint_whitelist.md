@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Add PrivateLink Endpoint Whitelist (POST /v2/projects/\\{projectId\\}/privateEndpointWhitelist). | Cloud"
+description: "Adds an external cloud account to the PrivateLink endpoint whitelist for a project and region via `POST /v2/projects/{projectId}/privateEndpointWhitelist`. | Cloud"
 sidebar_position: 127
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_endpoint_whitelist()
 
-Add PrivateLink Endpoint Whitelist (POST /v2/projects/\{projectId\}/privateEndpointWhitelist).
+Adds an external cloud account to the PrivateLink endpoint whitelist for a project and region via `POST /v2/projects/{projectId}/privateEndpointWhitelist`.
 
 ## Request syntax\{#request-syntax}
 

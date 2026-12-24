@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Drop an index from a collection. | Cloud"
+description: "Remove an index from the specified collection. | Cloud"
 sidebar_position: 341
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-Drop an index from a collection.
+Remove an index from the specified collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ drop(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection containing the index to drop.
 - **index_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the index.
+    Name of the index to remove from the collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a Notebook and reclaim its schedules, executions, sandboxes and runtime keys (DELETE /v2/notebooks/\\{notebookId\\}). | Cloud"
+description: "Removes a Notebook and reclaims its schedules, executions, sandboxes and runtime keys (`DELETE /v2/notebooks/{notebookId}`). | Cloud"
 sidebar_position: 184
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook()
 
-Delete a Notebook and reclaim its schedules, executions, sandboxes and runtime keys (DELETE /v2/notebooks/\{notebookId\}).
+Removes a Notebook and reclaims its schedules, executions, sandboxes and runtime keys (`DELETE /v2/notebooks/{notebookId}`).
 
 ## Request syntax\{#request-syntax}
 
@@ -44,7 +44,7 @@ delete_notebook(
     Identifier of the Notebook to remove.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
     Cloud region identifier (for example, `aws-us-west-2`).

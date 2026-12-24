@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete an unreferenced project-scoped model credential in a region (DELETE /v2/models/credentials/\\{credentialId\\}). | Cloud"
+description: "Remove an unreferenced project-scoped model credential in a region (DELETE /v2/models/credentials/\\{credentialId\\}). | Cloud"
 sidebar_position: 406
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_model_credential()
 
-Delete an unreferenced project-scoped model credential in a region (DELETE /v2/models/credentials/\{credentialId\}).
+Remove an unreferenced project-scoped model credential in a region (DELETE /v2/models/credentials/\{credentialId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ delete_model_credential(
 
     **[REQUIRED]**
 
-    Model credential ID.
+    Identifier of the model credential to remove.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the target Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

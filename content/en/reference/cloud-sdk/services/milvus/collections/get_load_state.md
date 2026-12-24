@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return the current load state of a collection. | Cloud"
+description: "Retrieve the current load state for a collection. | Cloud"
 sidebar_position: 322
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_load_state()
 
-Return the current load state of a collection.
+Retrieve the current load state for a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ get_load_state(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the target collection.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Generated global control-plane operations for storage_integrations. | Cloud"
+description: "Storage integration operations on the global control plane, exposed through GeneratedStorageIntegrationsClient. | Cloud"
 sidebar_position: 163
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # storage_integrations
 
-Generated global control-plane operations for storage_integrations.
+Storage integration operations on the global control plane, exposed through GeneratedStorageIntegrationsClient.
+
+This service groups the generated global control-plane operations for storage integrations. The operations are exposed through GeneratedStorageIntegrationsClient in the zilliz_sdk.control._generated.global_plane.storage_integrations module.
 
 ## Client\{#client}
 

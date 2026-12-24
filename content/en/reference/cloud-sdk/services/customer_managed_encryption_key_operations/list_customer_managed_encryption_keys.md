@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Customer Managed Encryption Keys (GET /v2/customerManagedEncryptionKeys). | Cloud"
+description: "Returns a paginated list of customer-managed encryption keys via `GET /v2/customerManagedEncryptionKeys`. | Cloud"
 sidebar_position: 99
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_customer_managed_encryption_keys()
 
-List Customer Managed Encryption Keys (GET /v2/customerManagedEncryptionKeys).
+Returns a paginated list of customer-managed encryption keys via `GET /v2/customerManagedEncryptionKeys`.
 
 ## Request syntax\{#request-syntax}
 

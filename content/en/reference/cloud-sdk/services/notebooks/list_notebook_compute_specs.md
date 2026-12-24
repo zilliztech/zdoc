@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List active compute specs available for Notebooks and Pipelines in a region (GET /v2/notebooks/specs). | Cloud"
+description: "List the active compute specs available for Notebooks and Pipelines in a region (GET /v2/notebooks/specs). | Cloud"
 sidebar_position: 230
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_compute_specs()
 
-List active compute specs available for Notebooks and Pipelines in a region (GET /v2/notebooks/specs).
+List the active compute specs available for Notebooks and Pipelines in a region (GET /v2/notebooks/specs).
 
 ## Request syntax\{#request-syntax}
 

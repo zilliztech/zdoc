@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Trigger manual compaction on a collection. | Cloud"
+description: "Run manual compaction for a collection. | Cloud"
 sidebar_position: 317
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # compact()
 
-Trigger manual compaction on a collection.
+Run manual compaction for a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ compact(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection to compact.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

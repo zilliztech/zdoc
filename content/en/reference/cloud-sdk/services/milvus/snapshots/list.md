@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List snapshots for a collection. | Cloud"
+description: "Retrieve the snapshots associated with a collection. | Cloud"
 sidebar_position: 363
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List snapshots for a collection.
+Retrieve the snapshots associated with a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ list(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    The name of the collection whose snapshots you want to list.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

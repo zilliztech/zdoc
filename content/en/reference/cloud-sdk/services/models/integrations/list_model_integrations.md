@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List Model Integrations (GET /v2/model-integrations). | Cloud"
+description: "Retrieve model integrations via `GET /v2/model-integrations`. | Cloud"
 sidebar_position: 427
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_model_integrations()
 
-List Model Integrations (GET /v2/model-integrations).
+Retrieve model integrations via `GET /v2/model-integrations`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,20 +42,20 @@ list_model_integrations(
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **current_page** (*int*) -
 
     **[REQUIRED]**
 
-    1-based page number to return.
+    Page number to return, indexed from 1.
 - **page_size** (*int*) -
 
     **[REQUIRED]**
 
-    Number of items to return per page.
+    Number of items included in each returned page.
 - **provider** (*str | None*) -
 
-    Model provider identifier.
+    Identifier for a model provider.
 
 **TRANSPORT PARAMETERS:**
 

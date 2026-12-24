@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read aggregated execution metrics, latency percentiles, and CU usage for a Pipeline (GET /v2/pipelines/\\{pipelineId\\}/metrics). | Cloud"
+description: "Retrieve a Pipeline's aggregated execution metrics, latency percentiles, and CU usage with GET `/v2/pipelines/{pipelineId}/metrics`. | Cloud"
 sidebar_position: 279
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_metrics()
 
-Read aggregated execution metrics, latency percentiles, and CU usage for a Pipeline (GET /v2/pipelines/\{pipelineId\}/metrics).
+Retrieve a Pipeline's aggregated execution metrics, latency percentiles, and CU usage with GET `/v2/pipelines/{pipelineId}/metrics`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,16 +42,16 @@ get_pipeline_metrics(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline used for the metrics request.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier used for the request.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **window_hours** (*int | None*) -
 
-    Rolling lookback window in hours.
+    Number of hours in the rolling lookback window.
 
 **TRANSPORT PARAMETERS:**
 

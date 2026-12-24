@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List snapshot restore jobs in a database (optionally filtered by collection_name). | Cloud"
+description: "Retrieve snapshot restore jobs in a database, optionally narrowing the results by `collection_name`. | Cloud"
 sidebar_position: 364
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_restore_jobs()
 
-List snapshot restore jobs in a database (optionally filtered by collection_name).
+Retrieve snapshot restore jobs in a database, optionally narrowing the results by `collection_name`.
 
 ## Request syntax\{#request-syntax}
 
@@ -32,10 +32,10 @@ list_restore_jobs(
 
 - **collection_name** (*str | None*) -
 
-    Name of the collection.
+    The name of the collection used to filter restore jobs when provided.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

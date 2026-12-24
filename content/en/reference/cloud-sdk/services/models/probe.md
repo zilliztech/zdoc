@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Probe connectivity and capability for an upstream model credential or endpoint (`POST /v2/models/probe`). | Cloud"
+description: "Check connectivity and capability for an upstream model credential or endpoint with `POST /v2/models/probe`. | Cloud"
 sidebar_position: 388
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # probe()
 
-Probe connectivity and capability for an upstream model credential or endpoint (`POST /v2/models/probe`).
+Check connectivity and capability for an upstream model credential or endpoint with `POST /v2/models/probe`.
 
 ## Request syntax\{#request-syntax}
 
@@ -46,50 +46,50 @@ probe(
 
     **[REQUIRED]**
 
-    Model capability: `EMBEDDING`, `RERANK`, or `LLM`.
+    Capability of the model, one of `EMBEDDING`, `RERANK`, or `LLM`.
 - **provider** (*str*) -
 
     **[REQUIRED]**
 
-    Model provider identifier.
+    Identifier of the model provider.
 - **upstream_model** (*str*) -
 
     **[REQUIRED]**
 
-    Upstream model identifier.
+    Identifier of the upstream model.
 - **mode** (*str | None*) -
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Endpoint mode for the model, one of `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier for the model credential.
 - **auth_type** (*str | None*) -
 
-    Authentication type for the provider credential.
+    Type of authentication applied to the provider credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the provider.
 - **api_key** (*str | None*) -
 
     Provider API key used for authentication.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    URL of the upstream provider endpoint.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Region of the provider, such as `us-east-1`.
 - **dimension** (*int | None*) -
 
-    Vector dimension.
+    Dimension of the vector.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

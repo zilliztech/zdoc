@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus collection partition operations (/v2/vectordb/partitions/*). | Cloud"
+description: "Operations on Milvus collection partitions, served under /v2/vectordb/partitions/*. | Cloud"
 sidebar_position: 343
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # partitions
 
-Milvus collection partition operations (/v2/vectordb/partitions/*).
+Operations on Milvus collection partitions, served under /v2/vectordb/partitions/*.
 
 ## Client\{#client}
 

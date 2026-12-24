@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Describe the state of a snapshot restore job. | Cloud"
+description: "Return the status of a snapshot restore job. | Cloud"
 sidebar_position: 362
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_restore_job()
 
-Describe the state of a snapshot restore job.
+Return the status of a snapshot restore job.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ get_restore_job(
 
     **[REQUIRED]**
 
-    Identifier of the job.
+    Identifier of the restore job to inspect.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

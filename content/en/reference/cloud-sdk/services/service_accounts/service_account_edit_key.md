@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update Service Account API Key (PATCH /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys/\\{apiKeyId\\}). | Cloud"
+description: "Updates an API key belonging to a service account via `PATCH /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}`. | Cloud"
 sidebar_position: 155
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_edit_key()
 
-Update Service Account API Key (PATCH /v2/serviceAccounts/\{serviceAccountId\}/apiKeys/\{apiKeyId\}).
+Updates an API key belonging to a service account via `PATCH /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}`.
 
 ## Request syntax\{#request-syntax}
 

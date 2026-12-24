@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Suspend Cluster (POST /v2/clusters/\\{CLUSTER_ID\\}/suspend). | Cloud"
+description: "Suspend a cluster by calling `POST /v2/clusters/{CLUSTER_ID}/suspend`. | Cloud"
 sidebar_position: 90
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # suspend_cluster()
 
-Suspend Cluster (POST /v2/clusters/\{CLUSTER_ID\}/suspend).
+Suspend a cluster by calling `POST /v2/clusters/{CLUSTER_ID}/suspend`.
 
 ## Request syntax\{#request-syntax}
 

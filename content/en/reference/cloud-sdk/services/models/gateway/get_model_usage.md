@@ -41,19 +41,19 @@ get_model_usage(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    ID of the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **range** (*str | None*) -
 
-    Relative usage time range (`24h`, `7d`, or `30d`).
+    Relative time window for usage aggregation: `24h`, `7d`, or `30d`.
 - **start_time** (*str | None*) -
 
-    Start timestamp in ISO 8601 UTC format.
+    Start of the time window as an ISO 8601 UTC timestamp.
 - **end_time** (*str | None*) -
 
-    End timestamp in ISO 8601 UTC format.
+    End of the time window as an ISO 8601 UTC timestamp.
 
 **TRANSPORT PARAMETERS:**
 

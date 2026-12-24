@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Move a Notebook to another folder or project root within the same project and region (POST /v2/notebooks/\\{notebookId\\}/move). | Cloud"
+description: "Move a Notebook to another folder or to the project root within the same project and region (POST /v2/notebooks/\\{notebookId\\}/move). | Cloud"
 sidebar_position: 248
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # move_notebook()
 
-Move a Notebook to another folder or project root within the same project and region (POST /v2/notebooks/\{notebookId\}/move).
+Move a Notebook to another folder or to the project root within the same project and region (POST /v2/notebooks/\{notebookId\}/move).
 
 ## Request syntax\{#request-syntax}
 

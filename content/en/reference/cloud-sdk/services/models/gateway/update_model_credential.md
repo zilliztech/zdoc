@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update or rotate a project-scoped model credential in a region (PATCH /v2/models/credentials/\\{credentialId\\}). | Cloud"
+description: "Modify or rotate a model credential scoped to a project and region (PATCH /v2/models/credentials/\\{credentialId\\}). | Cloud"
 sidebar_position: 415
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_model_credential()
 
-Update or rotate a project-scoped model credential in a region (PATCH /v2/models/credentials/\{credentialId\}).
+Modify or rotate a model credential scoped to a project and region (PATCH /v2/models/credentials/\{credentialId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -45,22 +45,22 @@ update_model_credential(
 
     **[REQUIRED]**
 
-    Model credential ID.
+    Identifier of the model credential.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    New credential display name.
+    Display name to assign to the updated credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the provider.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key used to authenticate with the model provider.
 
 **TRANSPORT PARAMETERS:**
 

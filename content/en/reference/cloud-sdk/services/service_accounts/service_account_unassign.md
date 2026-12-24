@@ -40,12 +40,12 @@ service_account_unassign(
 
     **[REQUIRED]**
 
-    Identifier of the service account.
+    Identifier of the service account to unassign from the project.
 - **project_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project from which the service account is unassigned.
 
 **TRANSPORT PARAMETERS:**
 

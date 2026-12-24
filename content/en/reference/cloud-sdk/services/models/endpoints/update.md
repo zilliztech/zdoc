@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update a project-scoped model endpoint (`PATCH /v2/models/endpoints/{endpointId}`). | Cloud"
+description: "Modify a model endpoint scoped to a project via `PATCH /v2/models/endpoints/{endpointId}`. | Cloud"
 sidebar_position: 402
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update()
 
-Update a project-scoped model endpoint (`PATCH /v2/models/endpoints/{endpointId}`).
+Modify a model endpoint scoped to a project via `PATCH /v2/models/endpoints/{endpointId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -44,40 +44,40 @@ update(
 
     **[REQUIRED]**
 
-    Identifier of the model endpoint.
+    Model endpoint identifier.
 - **upstream_model** (*str | None*) -
 
-    Upstream model identifier.
+    Identifier of the upstream model.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier of the model credential.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    URL of the upstream provider endpoint.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Provider-side region, such as `us-east-1`.
 - **exposure** (*str | None*) -
 
-    Endpoint exposure mode.
+    Exposure mode to apply to the model endpoint.
 - **status** (*str | None*) -
 
-    Model endpoint status.
+    Status to set on the model endpoint.
 - **rpm_limit** (*int | None*) -
 
-    Requests-per-minute limit for the model endpoint.
+    Maximum number of requests per minute for the model endpoint.
 - **tpm_limit** (*int | None*) -
 
-    Tokens-per-minute limit for the model endpoint.
+    Maximum number of tokens per minute for the model endpoint.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

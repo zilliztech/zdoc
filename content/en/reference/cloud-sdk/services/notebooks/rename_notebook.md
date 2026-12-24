@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Rename a Notebook (PATCH /v2/notebooks/\\{notebookId\\}/name). | Cloud"
+description: "Update the name of a Notebook (PATCH /v2/notebooks/\\{notebookId\\}/name). | Cloud"
 sidebar_position: 251
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rename_notebook()
 
-Rename a Notebook (PATCH /v2/notebooks/\{notebookId\}/name).
+Update the name of a Notebook (PATCH /v2/notebooks/\{notebookId\}/name).
 
 ## Request syntax\{#request-syntax}
 

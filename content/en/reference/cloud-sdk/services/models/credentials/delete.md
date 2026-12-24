@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete an unreferenced project-scoped model credential (`DELETE /v2/models/credentials/{credentialId}`). | Cloud"
+description: "Remove an unreferenced, project-scoped model credential (`DELETE /v2/models/credentials/{credentialId}`). | Cloud"
 sidebar_position: 394
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete()
 
-Delete an unreferenced project-scoped model credential (`DELETE /v2/models/credentials/{credentialId}`).
+Remove an unreferenced, project-scoped model credential (`DELETE /v2/models/credentials/{credentialId}`).
 
 ## Request syntax\{#request-syntax}
 
@@ -36,16 +36,16 @@ delete(
 
     **[REQUIRED]**
 
-    Model credential ID.
+    Identifier of the model credential.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the request, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Additional keyword arguments passed to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

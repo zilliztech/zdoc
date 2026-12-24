@@ -37,7 +37,7 @@ delete(
 
     **[REQUIRED]**
 
-    Identifier of the integration.
+    Identifier of the model integration to delete.
 
 **TRANSPORT PARAMETERS:**
 

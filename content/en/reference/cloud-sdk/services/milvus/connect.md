@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a native pymilvus.MilvusClient for an online cluster, in07 query cluster, or project Kite. | Cloud"
+description: "Construct a native pymilvus.MilvusClient for an online cluster, an in07 query cluster, or project Kite. | Cloud"
 sidebar_position: 306
 sidebar_custom_props:
   channel: next
@@ -17,10 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # connect()
 
-Create a native pymilvus.MilvusClient for an online cluster, in07 query cluster, or project Kite.
+Construct a native pymilvus.MilvusClient for an online cluster, an in07 query cluster, or project Kite.
 
-When ``token`` is omitted, installs a per-RPC gRPC ``ClientInterceptor`` that refreshes the active
-API key on every outbound RPC (preventing 30-minute sandbox credential expiration).
+When ``token`` is omitted, a per-RPC gRPC ``ClientInterceptor`` is installed to refresh the active API key on every outbound RPC. This prevents 30-minute sandbox credential expiration.
 
 ## Request syntax\{#request-syntax}
 
@@ -39,19 +38,19 @@ connect(
 
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Identifier of the cluster to connect to.
 - **db_name** (*str*) -
 
-    Name of the database.
+    Name of the database used by the connection.
 - **token** (*str | None*) -
 
-    Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key.
+    Optional Milvus authentication token or `user:password` credential. When omitted, the SDK injects the active API key and refreshes it on every outbound RPC.
 - **on_demand** (*bool | None*) -
 
-    Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs.
+    Selects an On-Demand Kite query cluster; the SDK infers this for cluster IDs with an `in07-` prefix.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

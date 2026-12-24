@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Load a collection into memory for vector search and query operations. | Cloud"
+description: "Bring a collection into memory so it can serve vector search and query operations. | Cloud"
 sidebar_position: 326
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # load()
 
-Load a collection into memory for vector search and query operations.
+Bring a collection into memory so it can serve vector search and query operations.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ load(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    The name of the collection to load into memory.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Additional keyword arguments passed to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

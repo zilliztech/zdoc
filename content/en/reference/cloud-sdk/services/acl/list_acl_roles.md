@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List ACL Roles (GET /v2/roles). | Cloud"
+description: "List ACL roles, scoped by `role_type` to `org` or `project`, via `GET /v2/roles`. | Cloud"
 sidebar_position: 28
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_acl_roles()
 
-List ACL Roles (GET /v2/roles).
+List ACL roles, scoped by `role_type` to `org` or `project`, via `GET /v2/roles`.
 
 ## Request syntax\{#request-syntax}
 

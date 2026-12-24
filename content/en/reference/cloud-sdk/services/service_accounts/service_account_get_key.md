@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Get Service Account API Key (GET /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys/\\{apiKeyId\\}). | Cloud"
+description: "Retrieves an API key belonging to a service account via `GET /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}`. | Cloud"
 sidebar_position: 157
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_get_key()
 
-Get Service Account API Key (GET /v2/serviceAccounts/\{serviceAccountId\}/apiKeys/\{apiKeyId\}).
+Retrieves an API key belonging to a service account via `GET /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}`.
 
 ## Request syntax\{#request-syntax}
 

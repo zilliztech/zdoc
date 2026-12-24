@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete Service Account API Key (DELETE /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys/\\{apiKeyId\\}). | Cloud"
+description: "Deletes an API key belonging to a service account via `DELETE /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}`. | Cloud"
 sidebar_position: 153
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_delete_key()
 
-Delete Service Account API Key (DELETE /v2/serviceAccounts/\{serviceAccountId\}/apiKeys/\{apiKeyId\}).
+Deletes an API key belonging to a service account via `DELETE /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}`.
 
 ## Request syntax\{#request-syntax}
 

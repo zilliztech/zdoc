@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List PrivateLink Endpoints (GET /v2/projects/\\{projectId\\}/privateEndpoints). | Cloud"
+description: "Returns a paginated list of PrivateLink endpoints for a project via `GET /v2/projects/{projectId}/privateEndpoints`. | Cloud"
 sidebar_position: 133
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_endpoints()
 
-List PrivateLink Endpoints (GET /v2/projects/\{projectId\}/privateEndpoints).
+Returns a paginated list of PrivateLink endpoints for a project via `GET /v2/projects/{projectId}/privateEndpoints`.
 
 ## Request syntax\{#request-syntax}
 

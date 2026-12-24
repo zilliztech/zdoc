@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List project-scoped model credentials in a region (`GET /v2/models/credentials`). | Cloud"
+description: "Retrieve the model credentials scoped to a project within a region (`GET /v2/models/credentials`). | Cloud"
 sidebar_position: 395
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List project-scoped model credentials in a region (`GET /v2/models/credentials`).
+Retrieve the model credentials scoped to a project within a region (`GET /v2/models/credentials`).
 
 ## Request syntax\{#request-syntax}
 
@@ -33,13 +33,13 @@ list(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project whose credentials are listed.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`, in which to list credentials.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed to the underlying client operation.
 
 **TRANSPORT PARAMETERS:**
 

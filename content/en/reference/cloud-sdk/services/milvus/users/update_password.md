@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Update a database user password. | Cloud"
+description: "Change a database user's password. | Cloud"
 sidebar_position: 374
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_password()
 
-Update a database user password.
+Change a database user's password.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,20 +36,20 @@ update_password(
 
     **[REQUIRED]**
 
-    Database user name.
+    Name of the database user whose password is being updated.
 - **password** (*str*) -
 
     **[REQUIRED]**
 
-    Database user password.
+    The password associated with the database user.
 - **new_password** (*str*) -
 
     **[REQUIRED]**
 
-    New database user password.
+    The new password to assign to the database user.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -53,7 +53,7 @@ create_pipeline(
     Identifier of the Zilliz Cloud project where the Pipeline is created.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier (for example, `aws-us-west-2`).
 - **notebook_id** (*str | None*) -
 
     Identifier of the Notebook associated with the Pipeline.
@@ -68,7 +68,7 @@ create_pipeline(
     Optional description to attach to the Pipeline.
 - **run_as_principal_id** (*str | None*) -
 
-    Principal ID that Pipeline runs execute as.
+    Principal ID under which Pipeline runs are executed.
 - **general_spec_id** (*str | None*) -
 
     Identifier of the general compute spec used by the Pipeline.
@@ -80,13 +80,13 @@ create_pipeline(
     Maximum number of Pipeline runs that can execute concurrently.
 - **queue_enabled** (*bool | None*) -
 
-    Whether Pipeline runs queue when the concurrency limit is reached.
+    Determines whether Pipeline runs are queued when the concurrency limit is reached.
 - **max_queue_size** (*int | None*) -
 
     Maximum number of Pipeline runs that can wait in the queue.
 - **run_timeout_minutes** (*int | None*) -
 
-    Execution time limit in minutes for Pipeline runs (1 to 1440).
+    Maximum execution time, in minutes, for Pipeline runs (1 to 1440).
 
 **TRANSPORT PARAMETERS:**
 

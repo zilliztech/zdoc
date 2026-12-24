@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List model provider integrations in a project. | Cloud"
+description: "Retrieve the model provider integrations for a project. | Cloud"
 sidebar_position: 426
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List model provider integrations in a project.
+Retrieve the model provider integrations for a project.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,16 +34,16 @@ list(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier for the request.
 - **current_page** (*int*) -
 
-    1-based page number to return.
+    Page number to return, indexed from 1.
 - **page_size** (*int*) -
 
-    Number of items to return per page.
+    Number of items included in each returned page.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

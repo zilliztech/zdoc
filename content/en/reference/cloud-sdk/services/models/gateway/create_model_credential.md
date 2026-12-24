@@ -44,25 +44,25 @@ create_model_credential(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project that scopes the model credential.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`, in which the credential is created.
 - **name** (*str | None*) -
 
-    Credential display name.
+    Display name for the model credential.
 - **provider** (*str | None*) -
 
-    Model provider identifier.
+    Identifier of the model provider for the credential.
 - **auth_type** (*str | None*) -
 
-    Authentication type for the provider credential.
+    Type of authentication used for the model provider credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings that are specific to the model provider.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key for the model provider that is used to authenticate the credential.
 
 **TRANSPORT PARAMETERS:**
 

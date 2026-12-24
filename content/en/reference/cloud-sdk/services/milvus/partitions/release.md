@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Release one or more partitions from memory. | Cloud"
+description: "Releases one or more specified partitions from memory. | Cloud"
 sidebar_position: 350
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # release()
 
-Release one or more partitions from memory.
+Releases one or more specified partitions from memory.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ release(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Identifies the collection that contains the partitions being released.
 - **partition_names** (*Sequence[str]*) -
 
     **[REQUIRED]**
 
-    Partition names.
+    Names of the partitions to release from memory.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

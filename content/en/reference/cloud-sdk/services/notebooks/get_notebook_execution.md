@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read execution state and bounded cell results (GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}). | Cloud"
+description: "Returns execution state and bounded cell results for a Notebook execution (`GET /v2/notebooks/{notebookId}/executions/{executionId}`). | Cloud"
 sidebar_position: 197
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_execution()
 
-Read execution state and bounded cell results (GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}).
+Returns execution state and bounded cell results for a Notebook execution (`GET /v2/notebooks/{notebookId}/executions/{executionId}`).
 
 ## Request syntax\{#request-syntax}
 

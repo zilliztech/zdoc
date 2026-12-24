@@ -47,34 +47,34 @@ discover_model_endpoints(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **mode** (*str | None*) -
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Endpoint mode to use, one of `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 - **provider** (*str | None*) -
 
-    Model provider identifier.
+    Identifier of the model provider.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier of the model credential.
 - **auth_type** (*str | None*) -
 
-    Authentication type for the provider credential.
+    Type of authentication used by the provider credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the provider.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key for the provider, used for authentication.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    URL of the upstream provider endpoint.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Region of the upstream provider, for example `us-east-1`.
 
 **TRANSPORT PARAMETERS:**
 

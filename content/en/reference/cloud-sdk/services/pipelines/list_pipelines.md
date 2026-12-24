@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List published Pipelines in a project and region, newest first (GET /v2/pipelines). | Cloud"
+description: "Retrieve published Pipelines for a project and region, ordered newest first (GET /v2/pipelines). | Cloud"
 sidebar_position: 293
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_pipelines()
 
-List published Pipelines in a project and region, newest first (GET /v2/pipelines).
+Retrieve published Pipelines for a project and region, ordered newest first (GET /v2/pipelines).
 
 ## Request syntax\{#request-syntax}
 
@@ -43,25 +43,25 @@ list_pipelines(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 - **notebook_id** (*str | None*) -
 
-    Identifier of the Notebook.
+    Identifier of the Notebook referenced by this listing request.
 - **search** (*str | None*) -
 
-    Case-insensitive keyword search filter.
+    Case-insensitive filter that matches on keywords.
 - **after_id** (*str | None*) -
 
-    Opaque cursor from the previous page (`nextAfterId`); cannot be combined with `page`.
+    Cursor returned as `nextAfterId` for fetching the next page; mutually exclusive with `page`.
 - **page** (*int | None*) -
 
-    1-based page number (1 to 10000).
+    1-based page number, ranging from 1 to 10000.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Upper bound on how many items the response returns.
 
 **TRANSPORT PARAMETERS:**
 

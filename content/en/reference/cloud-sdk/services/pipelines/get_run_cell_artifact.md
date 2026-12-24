@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download a binary output artifact for one cell in a Pipeline run. | Cloud"
+description: "Download the binary output artifact for a single cell in a Pipeline run. | Cloud"
 sidebar_position: 286
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_run_cell_artifact()
 
-Download a binary output artifact for one cell in a Pipeline run.
+Download the binary output artifact for a single cell in a Pipeline run.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,28 +43,28 @@ get_run_cell_artifact(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Pipeline identifier.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Pipeline run identifier.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell.
 - **artifact_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cell artifact ID.
+    Identifier of the cell artifact to download.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier for the Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

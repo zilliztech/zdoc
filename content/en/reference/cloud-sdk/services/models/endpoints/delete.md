@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a project-scoped model endpoint (`DELETE /v2/models/endpoints/{endpointId}`). | Cloud"
+description: "Remove a project-scoped model endpoint by sending `DELETE /v2/models/endpoints/{endpointId}`. | Cloud"
 sidebar_position: 399
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete()
 
-Delete a project-scoped model endpoint (`DELETE /v2/models/endpoints/{endpointId}`).
+Remove a project-scoped model endpoint by sending `DELETE /v2/models/endpoints/{endpointId}`.
 
 ## Request syntax\{#request-syntax}
 
@@ -36,16 +36,16 @@ delete(
 
     **[REQUIRED]**
 
-    Identifier of the model endpoint.
+    Model endpoint to delete, identified by its `endpoint_id`.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Optional Zilliz Cloud project identifier used to scope the model endpoint.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Optional cloud region identifier, such as `aws-us-west-2`.
 - **kwargs** -
 
-    Additional keyword arguments forwarded to the underlying client or operation.
+    Extra keyword arguments passed through to the underlying client or operation.
 
 **TRANSPORT PARAMETERS:**
 

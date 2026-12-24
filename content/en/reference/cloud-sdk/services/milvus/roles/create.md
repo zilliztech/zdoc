@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create a new access-control role. | Cloud"
+description: "Create a new role for access control. | Cloud"
 sidebar_position: 352
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create a new access-control role.
+Create a new role for access control.
 
 ## Request syntax\{#request-syntax}
 
@@ -34,10 +34,10 @@ create(
 
     **[REQUIRED]**
 
-    Name of the role.
+    The name of the role to create.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments that are forwarded to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

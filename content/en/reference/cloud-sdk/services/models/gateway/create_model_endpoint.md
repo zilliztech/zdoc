@@ -51,46 +51,46 @@ create_model_endpoint(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project that owns the endpoint.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier for the new endpoint, such as `aws-us-west-2`.
 - **model_name** (*str | None*) -
 
-    Model endpoint name.
+    Name assigned to the model endpoint.
 - **mode** (*str | None*) -
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Creation mode for the model endpoint: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 - **capability** (*str | None*) -
 
-    Model capability: `EMBEDDING`, `RERANK`, or `LLM`.
+    Capability of the model endpoint: `EMBEDDING`, `RERANK`, or `LLM`.
 - **provider** (*str | None*) -
 
-    Model provider identifier.
+    Identifier of the provider serving the model.
 - **upstream_model** (*str | None*) -
 
-    Upstream model identifier.
+    Identifier of the model on the provider side.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier of the model credential associated with the endpoint.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    URL of the upstream provider endpoint.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Provider-side region, such as `us-east-1`.
 - **exposure** (*str | None*) -
 
-    Endpoint exposure mode.
+    Exposure mode configured for the model endpoint.
 - **rpm_limit** (*int | None*) -
 
-    Requests-per-minute limit for the model endpoint.
+    Request-rate limit, in requests per minute, for the model endpoint.
 - **tpm_limit** (*int | None*) -
 
-    Tokens-per-minute limit for the model endpoint.
+    Token-rate limit, in tokens per minute, for the model endpoint.
 - **tags** (*list[str] | None*) -
 
-    Endpoint tags.
+    Tags to associate with the model endpoint.
 
 **TRANSPORT PARAMETERS:**
 

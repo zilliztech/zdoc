@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Validate Model Integration (POST /v2/model-integrations/validate). | Cloud"
+description: "Validate a model integration via `POST /v2/model-integrations/validate`. | Cloud"
 sidebar_position: 431
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate_model_integration()
 
-Validate Model Integration (POST /v2/model-integrations/validate).
+Validate a model integration via `POST /v2/model-integrations/validate`.
 
 ## Request syntax\{#request-syntax}
 
@@ -47,12 +47,12 @@ validate_model_integration(
 
     **[REQUIRED]**
 
-    Model provider identifier.
+    Identifier specifying the model provider.
 - **config** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Provider-specific credentials and settings.
+    Credentials and settings specific to the model provider.
 
 **TRANSPORT PARAMETERS:**
 

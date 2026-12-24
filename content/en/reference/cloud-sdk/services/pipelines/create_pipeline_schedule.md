@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Attach a Cron schedule to a Pipeline (POST /v2/pipelines/\\{pipelineId\\}/schedules). | Cloud"
+description: "Create a Cron schedule for a Pipeline (POST /v2/pipelines/\\{pipelineId\\}/schedules). | Cloud"
 sidebar_position: 274
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_pipeline_schedule()
 
-Attach a Cron schedule to a Pipeline (POST /v2/pipelines/\{pipelineId\}/schedules).
+Create a Cron schedule for a Pipeline (POST /v2/pipelines/\{pipelineId\}/schedules).
 
 ## Request syntax\{#request-syntax}
 
@@ -47,28 +47,28 @@ create_pipeline_schedule(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline that the schedule targets.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the target Zilliz Cloud project.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region, such as `aws-us-west-2`.
 - **name** (*str | None*) -
 
-    Name of the schedule.
+    Name assigned to the Pipeline schedule.
 - **quartz_cron_expression** (*str | None*) -
 
-    Quartz cron expression for the Pipeline schedule.
+    Quartz cron expression defining when the Pipeline schedule runs.
 - **timezone_id** (*str | None*) -
 
-    IANA timezone ID for the Pipeline schedule.
+    IANA timezone identifier used by the Pipeline schedule.
 - **paused** (*bool | None*) -
 
-    Whether the Pipeline schedule is paused.
+    Controls whether the Pipeline schedule is paused.
 - **params** (*Mapping[str, Any] | None*) -
 
-    Runtime parameters passed to the execution (string keys and values).
+    Runtime parameters supplied to each scheduled execution (string keys and values).
 
 **TRANSPORT PARAMETERS:**
 

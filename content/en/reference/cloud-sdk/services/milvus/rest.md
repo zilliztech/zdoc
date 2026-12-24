@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return a zero-pymilvus Milvus v2 REST client bound to a cluster, endpoint, or project Kite. | Cloud"
+description: "Return a pymilvus-free Milvus v2 REST client bound to a cluster, endpoint, or project Kite. | Cloud"
 sidebar_position: 307
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rest()
 
-Return a zero-pymilvus Milvus v2 REST client bound to a cluster, endpoint, or project Kite.
+Return a pymilvus-free Milvus v2 REST client bound to a cluster, endpoint, or project Kite.
 
 ## Request syntax\{#request-syntax}
 
@@ -37,22 +37,22 @@ rest(
 
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    Identifier of the cluster that the REST client binds to.
 - **endpoint** (*str | None*) -
 
-    Milvus endpoint URL.
+    Milvus endpoint URL used by the client.
 - **db_name** (*str*) -
 
-    Name of the database.
+    Name of the database used by the REST client.
 - **token** (*str | None*) -
 
-    Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key.
+    Authentication token or `user:password` credential for Milvus; when omitted, the SDK injects the current API key.
 - **on_demand** (*bool | None*) -
 
-    Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs.
+    Targets an On-Demand Kite query cluster; the value is inferred for cluster IDs with an `in07-` prefix.
 - **allow_custom_endpoint** (*bool*) -
 
-    Allow an explicit endpoint outside the standard Zilliz Cloud domains.
+    Permits using an explicitly provided endpoint that is outside the standard Zilliz Cloud domains.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Regional project-scoped model credentials client (`client.models.credentials`). | Cloud"
+description: "Regional, project-scoped client for model credentials (`client.models.credentials`). | Cloud"
 sidebar_position: 392
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,9 @@ displayed_sidebar: cloudSdkSidebar
 
 # credentials
 
-Regional project-scoped model credentials client (`client.models.credentials`).
+Regional, project-scoped client for model credentials (`client.models.credentials`).
+
+Use `client.models.credentials` to work with model credentials that are scoped to a single region and project. This service is implemented by `ModelCredentialsClient` in the `zilliz_sdk.data.models` module.
 
 ## Client\{#client}
 

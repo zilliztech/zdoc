@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create an alias pointing to a collection. | Cloud"
+description: "Create an alias that refers to a collection. | Cloud"
 sidebar_position: 312
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-Create an alias pointing to a collection.
+Create an alias that refers to a collection.
 
 ## Request syntax\{#request-syntax}
 
@@ -35,15 +35,15 @@ create(
 
     **[REQUIRED]**
 
-    Name of the collection.
+    Name of the collection that the alias will point to.
 - **alias_name** (*str*) -
 
     **[REQUIRED]**
 
-    Name of the alias.
+    Name of the alias being created.
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Extra keyword arguments passed through to the underlying Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

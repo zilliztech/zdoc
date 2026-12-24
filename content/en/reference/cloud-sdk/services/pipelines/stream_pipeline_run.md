@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Stream live cell output deltas and state transitions of a Pipeline run over Server-Sent Events (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/stream). | Cloud"
+description: "Stream live cell output deltas and state transitions for a Pipeline run using Server-Sent Events (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/stream). | Cloud"
 sidebar_position: 300
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_pipeline_run()
 
-Stream live cell output deltas and state transitions of a Pipeline run over Server-Sent Events (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/stream).
+Stream live cell output deltas and state transitions for a Pipeline run using Server-Sent Events (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/stream).
 
 ## Request syntax\{#request-syntax}
 
@@ -44,24 +44,24 @@ stream_pipeline_run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Pipeline identifier associated with the run being streamed.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run whose live cell output is streamed.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project used for this stream.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **after_seq** (*int | None*) -
 
-    Resume an SSE stream after this sequence number.
+    Sequence number after which to resume the SSE stream.
 - **last_event_id** (*str | None*) -
 
-    Resume an SSE stream after this event ID.
+    Event ID after which to resume the SSE stream.
 
 **TRANSPORT PARAMETERS:**
 

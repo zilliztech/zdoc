@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read captured output logs for a Pipeline run (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs). | Cloud"
+description: "Retrieve the captured output logs for a specific Pipeline run (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs). | Cloud"
 sidebar_position: 296
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # logs()
 
-Read captured output logs for a Pipeline run (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs).
+Retrieve the captured output logs for a specific Pipeline run (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs).
 
 ## Request syntax\{#request-syntax}
 
@@ -42,24 +42,24 @@ logs(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    The Pipeline identifier.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    The Pipeline run identifier.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 - **keyword** (*str | None*) -
 
-    Optional substring filter applied to log lines.
+    Optional filter that returns only log lines containing the specified substring.
 - **limit** (*int | None*) -
 
-    Maximum number of items to return.
+    Caps the number of items returned.
 
 **TRANSPORT PARAMETERS:**
 

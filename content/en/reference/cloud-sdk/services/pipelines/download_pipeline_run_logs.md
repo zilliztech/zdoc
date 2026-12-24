@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Download captured plain-text logs for a Pipeline run (GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs/download). | Cloud"
+description: "Retrieve the captured plain-text log output for a Pipeline run via GET `/v2/pipelines/{pipelineId}/runs/{runId}/logs/download`. | Cloud"
 sidebar_position: 277
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download_pipeline_run_logs()
 
-Download captured plain-text logs for a Pipeline run (GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs/download).
+Retrieve the captured plain-text log output for a Pipeline run via GET `/v2/pipelines/{pipelineId}/runs/{runId}/logs/download`.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,18 +42,18 @@ download_pipeline_run_logs(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline for which run logs are downloaded.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run whose logs are downloaded.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    The Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    The cloud region identifier (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 

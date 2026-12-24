@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Delete a Pipeline, its schedules, and cancel unfinished runs (DELETE /v2/pipelines/\\{pipelineId\\}). | Cloud"
+description: "Delete a Pipeline and its schedules, and cancel any unfinished runs (DELETE /v2/pipelines/\\{pipelineId\\}). | Cloud"
 sidebar_position: 275
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_pipeline()
 
-Delete a Pipeline, its schedules, and cancel unfinished runs (DELETE /v2/pipelines/\{pipelineId\}).
+Delete a Pipeline and its schedules, and cancel any unfinished runs (DELETE /v2/pipelines/\{pipelineId\}).
 
 ## Request syntax\{#request-syntax}
 
@@ -41,13 +41,13 @@ delete_pipeline(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline to delete.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

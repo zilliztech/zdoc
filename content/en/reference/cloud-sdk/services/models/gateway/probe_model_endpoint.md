@@ -50,43 +50,43 @@ probe_model_endpoint(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for the probe.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region to probe (for example, `aws-us-west-2`).
 - **mode** (*str | None*) -
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Mode of the model endpoint being probed: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 - **capability** (*str | None*) -
 
-    Model capability: `EMBEDDING`, `RERANK`, or `LLM`.
+    Model capability to probe: `EMBEDDING`, `RERANK`, or `LLM`.
 - **provider** (*str | None*) -
 
-    Model provider identifier.
+    Identifier of the model provider to probe.
 - **upstream_model** (*str | None*) -
 
-    Upstream model identifier.
+    Model identifier as defined by the upstream provider.
 - **credential_id** (*str | None*) -
 
-    Model credential ID.
+    Identifier of the model credential to probe.
 - **auth_type** (*str | None*) -
 
-    Authentication type for the provider credential.
+    Type of authentication used by the provider credential.
 - **auth_config** (*Mapping[str, Any] | None*) -
 
-    Provider-specific authentication configuration.
+    Authentication settings specific to the provider.
 - **api_key** (*str | None*) -
 
-    Provider API key used for authentication.
+    API key for authenticating with the provider.
 - **endpoint_url** (*str | None*) -
 
-    Upstream provider endpoint URL.
+    URL of the upstream provider endpoint to probe.
 - **vendor_region** (*str | None*) -
 
-    Provider region (for example, `us-east-1`).
+    Cloud region associated with the upstream provider, such as `us-east-1`.
 - **dimension** (*int | None*) -
 
-    Vector dimension.
+    Vector dimension of the model being probed.
 
 **TRANSPORT PARAMETERS:**
 

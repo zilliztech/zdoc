@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "List all database users. | Cloud"
+description: "Retrieve the full list of database users. | Cloud"
 sidebar_position: 372
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-List all database users.
+Retrieve the full list of database users.
 
 ## Request syntax\{#request-syntax}
 
@@ -31,7 +31,7 @@ list(
 
 - **options** -
 
-    Additional keyword arguments forwarded to the Milvus REST operation.
+    Optional keyword arguments passed through to the Milvus REST operation.
 
 **TRANSPORT PARAMETERS:**
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Stream live Pipeline run state and cell output deltas over SSE. | Cloud"
+description: "Stream live state and cell output deltas for a Pipeline run over SSE. | Cloud"
 sidebar_position: 301
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_run()
 
-Stream live Pipeline run state and cell output deltas over SSE.
+Stream live state and cell output deltas for a Pipeline run over SSE.
 
 ## Request syntax\{#request-syntax}
 
@@ -42,21 +42,21 @@ stream_run(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Identifier of the Pipeline containing the run to stream.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Identifier of the Pipeline run whose live output is streamed.
 - **after_seq** (*int | None*) -
 
-    Resume an SSE stream after this sequence number.
+    Sequence number after which to resume the SSE stream.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Identifier of the Zilliz Cloud project for this stream.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Identifier of the cloud region hosting the stream, for example, `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

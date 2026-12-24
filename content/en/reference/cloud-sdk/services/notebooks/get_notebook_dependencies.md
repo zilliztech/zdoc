@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read saved Notebook draft dependencies and resolved package lock (GET /v2/notebooks/\\{notebookId\\}/dependencies). | Cloud"
+description: "Returns the saved Notebook draft dependencies and the resolved package lock (`GET /v2/notebooks/{notebookId}/dependencies`). | Cloud"
 sidebar_position: 196
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_dependencies()
 
-Read saved Notebook draft dependencies and resolved package lock (GET /v2/notebooks/\{notebookId\}/dependencies).
+Returns the saved Notebook draft dependencies and the resolved package lock (`GET /v2/notebooks/{notebookId}/dependencies`).
 
 ## Request syntax\{#request-syntax}
 

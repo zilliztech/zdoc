@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read the full structured output manifest of one cell in a Pipeline run. | Cloud"
+description: "Retrieve the complete structured output manifest for a single cell in a Pipeline run. | Cloud"
 sidebar_position: 287
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_run_cell_output()
 
-Read the full structured output manifest of one cell in a Pipeline run.
+Retrieve the complete structured output manifest for a single cell in a Pipeline run.
 
 ## Request syntax\{#request-syntax}
 
@@ -43,23 +43,23 @@ get_run_cell_output(
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline.
+    Pipeline identifier.
 - **run_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Pipeline run.
+    Pipeline run identifier.
 - **cell_id** (*str*) -
 
     **[REQUIRED]**
 
-    Identifier of the Notebook cell as a UUID string.
+    UUID string identifying the Notebook cell.
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, such as `aws-us-west-2`.
 
 **TRANSPORT PARAMETERS:**
 

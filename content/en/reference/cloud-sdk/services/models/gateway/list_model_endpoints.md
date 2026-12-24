@@ -40,16 +40,16 @@ list_model_endpoints(
 
 - **project_id** (*str | None*) -
 
-    Identifier of the Zilliz Cloud project.
+    Zilliz Cloud project identifier.
 - **region_id** (*str | None*) -
 
-    Identifier of the cloud region (for example, `aws-us-west-2`).
+    Cloud region identifier, for example `aws-us-west-2`.
 - **capability** (*str | None*) -
 
-    Model capability: `EMBEDDING`, `RERANK`, or `LLM`.
+    Model capability to match: `EMBEDDING`, `RERANK`, or `LLM`.
 - **mode** (*str | None*) -
 
-    Model endpoint mode: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
+    Endpoint mode to match: `OWN_KEY`, `ZILLIZ_PROXY`, `OWN_MODEL`, or `ZILLIZ_HOSTED`.
 
 **TRANSPORT PARAMETERS:**
 
