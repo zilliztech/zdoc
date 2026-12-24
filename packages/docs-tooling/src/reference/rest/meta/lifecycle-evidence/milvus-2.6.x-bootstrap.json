@@ -65154,7 +65154,7 @@
   "reproducibility": {
     "capturedAt": "2026-08-15",
     "bridgeCommit": "cc5fc33c64a42714a341103f0d29f598fbe6e032",
-    "fragmentInventorySha256": "4e55b2b9d55fa3097b5e382e8a49afc6eab8d8ed71bd188ec575a971ecf41971",
+    "fragmentInventorySha256": "97fcc3dc4702cfe03941c39ccb6d7b26af03e57da7e19326d93065e14784ec2f",
     "generatorInputs": [
       {
         "path": ".claude/skills/api-reference-sync/scripts/fix-openapi-spec.js",
