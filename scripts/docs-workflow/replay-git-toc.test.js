@@ -1938,7 +1938,7 @@ test('[TOC-WP3b-3] shared-guides batch discovery, published dependencies, select
     get: async route => {
       if (route === 'repos/zilliztech/zdoc/branches/dev') return { name: 'dev', commit: { sha: publishedDevSha } }
       if (route.includes('/actions/workflows/fetch-docs.yml/runs')) return { total_count: 1, workflow_runs: [runObj] }
-      if (route.includes('/actions/workflows/fetch-guides-requested.yml/runs')) return { total_count: 0, workflow_runs: [] }
+      if (route.includes('/actions/runs?event=workflow_dispatch&created=')) return { total_count: 0, workflow_runs: [] }
       if (route.includes('/actions/workflows/sync-master-tooling-to-dev.yml/runs')) return { total_count: 0, workflow_runs: [] }
       throw new Error(`Unexpected mockApi.get: ${route}`)
     },
