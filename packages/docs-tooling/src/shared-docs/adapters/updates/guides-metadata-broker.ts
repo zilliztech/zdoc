@@ -6,13 +6,13 @@ import { retainedMetadata, type ReadonlyGitHub } from './github'
 import { coordinatorBodyReader, LifecycleHttpError, metadataLimit } from './guides-lifecycle-transport'
 import { gitCandidate, gitPublicationWindow } from './git-publication-binding'
 import { isGitRun, latestGuidesRun, guidesScanWindow, successfulJob } from './guides-run-metadata'
+import { BATCH_METADATA_READ_LIMIT } from './batch-collection-contract'
 
-const maximumRequests = 100 // repo, run, jobs/artifacts, three histories, non-Guides run checks, dev
 const requestBytes = 33
 const replyHeaderBytes = 5
 
 function requestFrame(sequence: number, path: string) {
-  if (sequence > maximumRequests) throw new Error('Guides metadata request limit exceeded')
+  if (sequence > BATCH_METADATA_READ_LIMIT) throw new Error('Guides metadata request limit exceeded')
   return Buffer.concat([Buffer.from([sequence]), createHash('sha256').update(path).digest()])
 }
 
@@ -125,9 +125,9 @@ async function serveFixedMetadata(requests: Readable, replies: Writable, runId: 
 export interface ReplayMetadataRow {path: string; bytes: number; sha256: string; base64: string}
 /** Closed raw replay data, never observations or callbacks. The caller's fixed
  * algorithm still derives every endpoint and checks the parsed response. */
-export function replayMetadataReader(input: readonly ReplayMetadataRow[]) {
+export function replayMetadataReader(input: readonly ReplayMetadataRow[], mode: 'single' | 'final' = 'single') {
+  if (input.length > (mode === 'final' ? 2 : 1) * BATCH_METADATA_READ_LIMIT) throw Error('BATCH_REPLAY_METADATA_INVALID')
   const rows = structuredClone(input)
-  if (rows.length > maximumRequests) throw Error('BATCH_REPLAY_METADATA_INVALID')
   let offset = 0
   return {
     async read(path: string, maximum = metadataLimit) {

@@ -11,6 +11,7 @@ import {getHistoricalRenderView, isHistoricalRenderPoint, loadHistoricalRenderRu
 
 export const BATCH_BLOB_LIMIT = 64 * 1024 * 1024
 export const BATCH_WIRE_LIMIT = 128 * 1024 * 1024
+export const BATCH_METADATA_READ_LIMIT = 100
 export const batchTags = Object.freeze(['discovery', 'material', 'materials', 'closure', 'scope', 'qualifier', 'index', 'control', 'candidate-binding'] as const)
 export function batchDigest(tag: typeof batchTags[number], value: unknown): string {
   if (!batchTags.includes(tag)) throw Error('BATCH_DIGEST_TAG_INVALID')
@@ -193,7 +194,9 @@ const replayBody = z.strictObject({path: text.min(1), bytes: BatchCountSchema.po
 const replayFile = z.strictObject({path: RepoPathSchema, bytes: BatchCountSchema.positive().max(256 * 1024 * 1024), sha256: DigestSchema})
 const replayArchive = replayFile.extend({id: BatchCountSchema.positive()})
 export const BatchReplayFixtureSchema = z.strictObject({kind: z.literal('guides-batch-replay-fixture-v1'), root: localPath,
-  discovery: z.array(replayBody).max(63).optional(), finalPass: z.array(replayBody).max(63).optional(), acquisition: z.array(replayBody).max(63), qualification: z.array(replayBody).max(63), pins: z.array(replayBody).max(5),
+  discovery: z.array(replayBody).max(63).optional(), finalPass: z.array(replayBody).max(2 * BATCH_METADATA_READ_LIMIT).optional(),
+  acquisition: z.array(replayBody).max(BATCH_METADATA_READ_LIMIT), qualification: z.array(replayBody).max(BATCH_METADATA_READ_LIMIT),
+  pins: z.array(replayBody).max(5),
   archives: z.strictObject({source: replayArchive, publication: replayArchive, skipped: z.array(replayArchive).max(20).optional(), selection: replayArchive.optional()}),
   images: z.array(replayFile.extend({url: text.min(1)})).refine(v => ordered(v, i => i.url))})
 export type BatchReplayFixture = z.infer<typeof BatchReplayFixtureSchema>

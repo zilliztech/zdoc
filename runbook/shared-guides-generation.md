@@ -294,6 +294,10 @@ and source job status independently of this check.
   or a mismatch between the retired workflow ID and path stops qualification.
   An API error never means there were no runs. Earlier sealed replays retain
   their original query sequence.
+- The final check selects the English publication, then independently checks
+  the history and branch tips again. Each pass can make up to 100 reads.
+  Both passes share a 64 MiB limit and the original deadline. If either limit
+  is exceeded, qualification stops without issuing a handoff.
 
 ## Qualify a production batch on demand
 

@@ -8,7 +8,7 @@ import { request as httpsRequest } from 'node:https'
 import type { AddressInfo } from 'node:net'
 import { PassThrough, Readable, type Writable } from 'node:stream'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { serveGuidesMetadata, serveReplayGuidesMetadata } from '../../adapters/updates/guides-metadata-broker'
+import { replayMetadataReader, serveGuidesMetadata, serveReplayGuidesMetadata } from '../../adapters/updates/guides-metadata-broker'
 
 vi.mock('node:https', async original => ({...await original<typeof import('node:https')>(), request: vi.fn()}))
 // Every case here drives a real child node process that compiles production adapters
@@ -124,6 +124,14 @@ it('serves the scoped dev compare endpoint when expectedDev differs from the liv
   } finally {
     paths.pop(); responses.pop(); responses[devIndex] = savedDev
   }
+})
+
+it('reserves two bounded passes only for final revalidation', () => {
+  const row = {path: repository, bytes: 2, sha256: createHash('sha256').update('{}').digest('hex'), base64: 'e30='}
+  expect(() => replayMetadataReader(Array(100).fill(row))).not.toThrow()
+  expect(() => replayMetadataReader(Array(101).fill(row))).toThrow('BATCH_REPLAY_METADATA_INVALID')
+  expect(() => replayMetadataReader(Array(200).fill(row), 'final')).not.toThrow()
+  expect(() => replayMetadataReader(Array(201).fill(row), 'final')).toThrow('BATCH_REPLAY_METADATA_INVALID')
 })
 
 it('replays exact raw bodies through the real worker FD4/5 reader and rejects manifest order and digests', async () => {

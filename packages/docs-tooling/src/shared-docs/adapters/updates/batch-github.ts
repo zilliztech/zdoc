@@ -288,7 +288,7 @@ export function createBatchGitHub(budget: BatchBudget, seam: BatchGitHubTestSeam
 
 import {retainedMetadata, boundArtifact, object, type ReadonlyGitHub} from './github'
 import {isDeepStrictEqual} from 'node:util'
-import type {SkippedPublication} from './batch-collection-contract'
+import {BATCH_METADATA_READ_LIMIT, type SkippedPublication} from './batch-collection-contract'
 import {gitCandidate, gitPublicationWindow} from './git-publication-binding'
 import {latestBatchFetchRunPath, isGitRun, batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, guidesScanWindow, successfulJob} from './guides-run-metadata'
 import {coordinatorBodyReader, LifecycleHttpError} from './guides-lifecycle-transport'
@@ -454,12 +454,12 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   sourceArtifact: {id: number; bytes: number; sha256: string}; publicationArtifact: {id: number; bytes: number; sha256: string};
   skipped?: SkippedPublication[]; gitPublication?: {masterSha: string; headSha: string}; selectionArtifact?: {id: number; bytes: number; sha256: string};
   pins: {master: string; dev: string; source: string}}, now: number, replay?: readonly ReplayMetadataRow[], signal?: AbortSignal) {
-  const raw = replay === undefined ? undefined : replayMetadataReader(replay)
+  const raw = replay === undefined ? undefined : replayMetadataReader(replay, 'final')
   const read = coordinatorBodyReader(process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? '', signal, {includeMilvusPins: true})
   let count = 0, total = 0
   const api: ReadonlyGitHub = {async get(path) {
     signal?.throwIfAborted()
-    if (++count > 100) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    if (++count > BATCH_METADATA_READ_LIMIT) throw Error('BATCH_FINAL_METADATA_LIMIT')
     const bytes = raw ? await raw.read(path) : await read(path, 16 * 1024 * 1024, 30_000)
     total += bytes.length
     if (total > 64 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
@@ -497,6 +497,9 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   const scan = git?.scan ?? guidesScanWindow(sourceJob)
   if (!scan || scan.start !== expected.scanStartMs || sourceJob?.id !== expected.sourceJobId) throw Error('BATCH_FINAL_SCAN_CHANGED')
   if (!scan || !Number.isSafeInteger(now) || now - scan.start > 36 * 3600_000 || scan.start - now > 5 * 60_000) throw Error('BATCH_FRESHNESS_EXPIRED')
+  // The independent history scan re-reads jobs already seen during selection.
+  // Bound each pass separately and keep the same cumulative byte limit and deadline.
+  count = 0
   if (!await latestGuidesRun(api, run, scan.start) || seen.size !== pending.size) throw Error('BATCH_FINAL_HISTORY_CHANGED')
   await checkBatchPinsForwardFreshness(api, expected.pins, replay)
   raw?.finish(); signal?.throwIfAborted()

@@ -10,6 +10,7 @@ import {computeTocTreeSha256FromGit} from '../../../toc/adapters/control-plane'
 import {tocBaseAppToken, tocRecordId, tocTableId} from '../../adapters/toc-guides'
 import {authenticateGuidesPublication} from '../../adapters/updates/selected-lifecycle'
 import {verifyBatchFinalFreshness} from '../../adapters/updates/batch-github'
+import {BatchReplayFixtureSchema} from '../../adapters/updates/batch-collection-contract'
 import {acquireBatchRunLease, publicGuidesReads} from '../../adapters/updates/guides-lifecycle-transport'
 import {initializeEvidence} from '../../adapters/updates/evidence'
 import {gitSnapshot, verifyGitPublication, verifyNonEnglishPublication} from '../../adapters/updates/git-publication'
@@ -168,7 +169,7 @@ it('holds on wrong ancestry, a forged actor, an expired scan and a changed dev t
   await expect(authenticateGuidesPublication(f.api, f.repo, f.dev)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
 }, 30000)
 
-it('stages one Git ZIP and independently rechecks both heads, the latest scan and the artifact at batch handoff', async () => {
+async function handoffFixture() {
   const f = fixture(true)
   const evidence = await initializeEvidence({root: join(f.repo, 'evidence'), owner: 'test', repositories: [], maxBytes: 1024 * 1024})
   const bytes = f.pack(f.doc)
@@ -208,12 +209,50 @@ it('stages one Git ZIP and independently rechecks both heads, the latest scan an
     ref(root, 'master', f.master), ref(root, 'dev', f.dev), ref(upstream, 'v3.0.x', pin)]
   const expected = {run: lease.run, sourceArtifact: lease.source, publicationArtifact: lease.publication, scanStartMs,
     sourceJobId: 202, gitPublication: {masterSha: f.master, headSha: f.head}, pins: {master: f.master, dev: f.dev, source: pin}}
+  return {f, expected, final, scanStartMs, lease, acquisition, row, root, workflows, file, recent, query}
+}
+
+it('stages one Git ZIP and independently rechecks both heads, the latest scan and the artifact at batch handoff', async () => {
+  const {f, expected, final, scanStartMs, lease} = await handoffFixture()
   await expect(verifyBatchFinalFreshness(expected, Date.now(), final)).resolves.toBeUndefined()
   await expect(verifyBatchFinalFreshness({...expected, gitPublication: {masterSha: f.master, headSha: f.master}},
     Date.now(), final)).rejects.toThrow('BATCH_FINAL_RUN_CHANGED')
   await expect(verifyBatchFinalFreshness({...expected, publicationArtifact: {...lease.publication, id: 322}},
     Date.now(), final)).rejects.toThrow('BATCH_FINAL_ARTIFACT_CHANGED')
   await expect(verifyBatchFinalFreshness(expected, scanStartMs + 37 * 3600_000, final)).rejects.toThrow('BATCH_FRESHNESS_EXPIRED')
+}, 30000)
+
+it('bounds final selection and history independently after a burst of no-write syncs', async () => {
+  const {f, expected, final, acquisition, row, root, workflows, file, recent, query} = await handoffFixture()
+  const sync = workflows + 'sync-master-tooling-to-dev.yml/runs'
+  const history = final.findIndex(r => r.path === sync + query(35))
+  function burst(count: number) {
+    const runs = [...Array.from({length: count}, (_, i) => ({...f.run, id: 1000 + i})), f.run]
+    const jobs = runs.slice(0, -1).map(({id}) => row(root + '/actions/runs/' + id + '/attempts/1/jobs?per_page=100&page=1',
+      {total_count: 1, jobs: [{...f.job, id: id + 1000, run_id: id, steps: f.job.steps.map(s => ({...s, conclusion: 'skipped'}))}]}))
+    const pages = [acquisition[0]]
+    for (let offset = 0; offset < runs.length; offset += 20) {
+      const path = sync + recent + (offset ? '&page=' + (1 + offset / 20) : '')
+      pages.push(row(path, {total_count: runs.length, workflow_runs: runs.slice(offset, offset + 20)}),
+        ...jobs.slice(offset, offset + 20))
+    }
+    // Selection and history must each authenticate the no-write jobs.
+    return [...pages, ...final.slice(2, history), row(sync + query(35), {total_count: runs.length, workflow_runs: runs}),
+      ...jobs, ...final.slice(history + 1)]
+  }
+  const complete = burst(82) // 93 selection reads and exactly 100 history and pin reads
+  expect(complete).toHaveLength(193)
+  await expect(verifyBatchFinalFreshness(expected, Date.now(), complete)).resolves.toBeUndefined()
+  await expect(verifyBatchFinalFreshness(expected, Date.now(), burst(83))).rejects.toThrow('BATCH_FINAL_METADATA_LIMIT')
+  await expect(verifyBatchFinalFreshness(expected, Date.now(), burst(90).slice(0, 101))).rejects.toThrow('BATCH_FINAL_METADATA_LIMIT')
+  const drift = complete.slice()
+  drift[drift.length - 6] = row(drift[drift.length - 6].path, {total_count: 0, jobs: []})
+  await expect(verifyBatchFinalFreshness(expected, Date.now(), drift)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
+  const replay = {kind: 'guides-batch-replay-fixture-v1', root: f.repo, acquisition: complete.slice(0, 93),
+    qualification: complete.slice(93), finalPass: complete, pins: [], archives: {source: file, publication: file}, images: []}
+  expect(BatchReplayFixtureSchema.safeParse(replay).success).toBe(true)
+  for (const [key, n] of [['acquisition', 101], ['qualification', 101], ['finalPass', 201]] as const)
+    expect(BatchReplayFixtureSchema.safeParse({...replay, [key]: Array(n).fill(complete[0])}).success).toBe(false)
 }, 30000)
 
 // Start with an authenticated English publication and the next synchronized
