@@ -529,6 +529,7 @@ allow:
   # Preserve the upstream phrase-match intro engine-version clause that ships
   # with the lock bump to milvus-docs 2aedb5834 (CD-66): TEXT fields also
   # support phrase match on 3.0.x; the version names the engine, not the
-  # product. Given in the generated link form: links.yaml maps text.md to the
-  # use-text-field page ID, and relative .md links rewrite to ./<page-id>.
-  - "In Milvus 3.0.x, [`TEXT`](./use-text-field) fields also support phrase match when Storage V3 is enabled."
+  # product. The scan drops any allow occurrence that overlaps excluded
+  # syntax, and link destinations are excluded syntax, so the entry must stop
+  # before the [`TEXT`](./use-text-field) link that follows this fragment.
+  - "In Milvus 3.0.x, "
