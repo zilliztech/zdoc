@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-24T03:55:22.661Z",
+  "generated_at": "2026-12-24T04:34:10.819Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -229,7 +229,7 @@
       "shared_page": {
         "group": "guides",
         "page": "hybrid-search",
-        "inputs_sha256": "f581b182c0f7ff0bcaf29d6579f43df9d68804d1af5ad3daa16ba34447a6cbd3",
+        "inputs_sha256": "82396ca2fca57c09bf8fbe507f53658830343f989b0b987ad70d15c82aa334b4",
         "record": "generated/en/manifests/shared-pages/guides/hybrid-search.json"
       },
       "source_file": null,
@@ -27851,7 +27851,7 @@
       "shared_page": {
         "group": "guides",
         "page": "hybrid-search",
-        "inputs_sha256": "f581b182c0f7ff0bcaf29d6579f43df9d68804d1af5ad3daa16ba34447a6cbd3",
+        "inputs_sha256": "82396ca2fca57c09bf8fbe507f53658830343f989b0b987ad70d15c82aa334b4",
         "record": "generated/en/manifests/shared-pages/guides/hybrid-search.json"
       }
     },
@@ -35425,7 +35425,7 @@
     "toctbl50f53683be512111f9": "f37e222d88e5c4900bd23378ec51a7f9cba4b2762a8bdaf1a8305aaeb751f9a4",
     "toctbl779fffec6e9b107942": "834a136974b3531f42a83d4905a73360463d6e5de9c6d9ea541feb63c4245462",
     "toctbl7e5a75dc5815e160a3": "fd701b55436b188edc78a27992479857a50144db0d58f7cc9212ebeff7764a4c",
-    "toctblb6524bed8b6d3d994e": "d1951408014b6b29bc0d89f5bb1f7b977806be4b266462636cde85192a27c386",
+    "toctblb6524bed8b6d3d994e": "af2aced3dc39644bc4e6461a0a095424e0b42af64be10ab5af64da51bad54799",
     "toctblbeafc990c780167d83": "7e90d02b5b2d304b0dc720a66d1f9d479c49abd5e892dc8f016b2a8cade8c3b9",
     "toctblbed7849ab09bc3ebdf": "9653bf6967ede7ba15cf7aea0913b2f9a8f3d74a9ccca6e057ee0a9688b9234d",
     "toctbld24284967097ff5d48": "fdad7d71253474cce001445a2ddfa263f7d9cb45133905b84fc382340e6aa259"
