@@ -106,6 +106,7 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
                 writtenPaths: [writtenPath(overlayPath, root), writtenPath(provenancePath, root)],
                 overlay: run.overlay,
                 provenance: run.provenance,
+                cache: run.result?.stage?.cache ?? null,
             }
         }
         return {
@@ -154,6 +155,7 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
                 pending: pendingLabelsFromArtifact(state, error.pending),
                 pendingEntries,
                 writtenPaths: [],
+                cache: error.stage?.cache ?? null,
             }
         }
         throw error

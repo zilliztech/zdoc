@@ -6,6 +6,7 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
+const {createTranslationCache} = require('../../packages/docs-tooling/src/reference/common/upstream/translation-stage')
 const {main, parseOverlayArgs, runOverlayTranslation} = require('./translate-overlay')
 
 function tempDir() {
@@ -226,6 +227,7 @@ test('parseOverlayArgs applies the documented defaults', () => {
         maxItems: 600,
         metaRoot: null,
         outDir: 'tmp/report',
+        cacheFile: null,
         help: false,
     })
 })
@@ -255,4 +257,73 @@ test('main exits 0 for a reported run, 1 for incomplete and 2 for usage errors',
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'apply', '--out-dir', outDir], deps), 1)
     assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report'], deps), 2)
     assert.equal(await main(['--help'], deps), 0)
+})
+
+test('loads a translation cache file, passes it through and persists the post-run cache', async () => {
+    const outDir = tempDir()
+    const cacheFile = path.join(outDir, 'translation-cache.json')
+    const preRun = {entries: {'ja-JP': {k1: {text: '已译', sourceHash: 'a'.repeat(64), provenance: 'translated'}}}}
+    fs.writeFileSync(cacheFile, JSON.stringify(preRun))
+    const calls = []
+    const postRun = {entries: {'ja-JP': {k1: {text: '已译', sourceHash: 'a'.repeat(64), provenance: 'translated'}, k2: {text: '新译', sourceHash: 'b'.repeat(64), provenance: 'translated'}}}}
+    const stub = {
+        async runLaneOverlay({translation}) {
+            calls.push({translation})
+            return {lane: 'terraform', locale: 'ja-JP', mode: 'apply', status: 'complete', pendingCount: 0, pending: [], writtenPaths: ['p'], cache: postRun}
+        },
+    }
+    await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'apply',
+        outDir,
+        createClient: throwingClient(),
+        adapters: {terraform: stub},
+    })
+    assert.deepEqual(calls[0].translation.cache, createTranslationCache(preRun))
+    assert.deepEqual(JSON.parse(fs.readFileSync(cacheFile, 'utf8')), JSON.parse(require('../../packages/docs-tooling/src/reference/common/upstream/translation-stage').serializeTranslationCache(postRun)))
+})
+
+test('an incomplete run still persists the retained cache so accepted keys survive to the next run', async () => {
+    const outDir = tempDir()
+    const cacheFile = path.join(outDir, 'translation-cache.json')
+    const retained = {entries: {'ja-JP': {k1: {text: '已译', sourceHash: 'a'.repeat(64), provenance: 'translated'}}}}
+    const stub = {
+        async runLaneOverlay({translation}) {
+            assert.deepEqual(translation.cache, {schemaVersion: '1.0', entries: {}})
+            return {lane: 'terraform', locale: 'ja-JP', mode: 'apply', status: 'incomplete', pendingCount: 6, pending: ['x'], writtenPaths: [], cache: retained}
+        },
+    }
+    const result = await runOverlayTranslation({
+        lane: 'terraform',
+        locale: 'ja-JP',
+        mode: 'apply',
+        outDir,
+        createClient: throwingClient(),
+        adapters: {terraform: stub},
+    })
+    assert.equal(result.status, 'incomplete')
+    assert.deepEqual(JSON.parse(fs.readFileSync(cacheFile, 'utf8')), JSON.parse(require('../../packages/docs-tooling/src/reference/common/upstream/translation-stage').serializeTranslationCache(retained)))
+})
+
+test('a missing cache file starts empty and is created by persistence; --cache-file overrides the default path', async () => {
+    const outDir = tempDir()
+    const customFile = path.join(tempDir(), 'custom-cache.json')
+    const calls = []
+    const stub = {
+        async runLaneOverlay({translation}) {
+            calls.push({translation})
+            return {lane: 'terraform', locale: 'ja-JP', mode: 'report', status: 'reported', pendingCount: 0, pending: [], writtenPaths: [], cache: {schemaVersion: '1.0', entries: {}}}
+        },
+    }
+    const args = ['--lane', 'terraform', '--locale', 'ja-JP', '--out-dir', outDir, '--cache-file', customFile]
+    assert.equal(await main(args, {adapters: {terraform: stub}, env: {}, createClient: throwingClient()}), 0)
+    assert.deepEqual(calls[0].translation.cache, {schemaVersion: '1.0', entries: {}})
+    // the default path lives inside the evidence out-dir
+    const defaultFile = path.join(tempDir(), 'default-out')
+    assert.equal(await main(['--lane', 'terraform', '--locale', 'ja-JP', '--mode', 'report', '--out-dir', defaultFile], {adapters: {terraform: stub}, env: {}, createClient: throwingClient()}), 0)
+    assert.deepEqual(calls[1].translation.cache, {schemaVersion: '1.0', entries: {}})
+    assert.ok(fs.existsSync(path.join(defaultFile, 'translation-cache.json')))
+    assert.equal(parseOverlayArgs(args).cacheFile, customFile)
+    assert.equal(parseOverlayArgs(['--lane', 'terraform', '--locale', 'ja-JP', '--out-dir', outDir]).cacheFile, null)
 })

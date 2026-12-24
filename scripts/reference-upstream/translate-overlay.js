@@ -30,6 +30,8 @@ const path = require('node:path')
 const {
     SUPPORTED_LOCALES,
     assertCloudOnlyLane,
+    readTranslationCacheFile,
+    serializeTranslationCache,
 } = require(path.join(__dirname, '..', '..', 'packages', 'docs-tooling', 'src', 'reference', 'common', 'upstream', 'translation-stage'))
 
 const RUNNER_MODES = Object.freeze(['report', 'apply'])
@@ -74,6 +76,7 @@ function parseOverlayArgs(argv) {
         maxItems: DEFAULT_MAX_ITEMS,
         metaRoot: null,
         outDir: null,
+        cacheFile: null,
         help: false,
     }
     for (let index = 0; index < argv.length; index += 1) {
@@ -99,6 +102,9 @@ function parseOverlayArgs(argv) {
                 break
             case '--meta-root':
                 args.metaRoot = argv[++index] ?? null
+                break
+            case '--cache-file':
+                args.cacheFile = argv[++index] ?? null
                 break
             case '--out-dir':
                 args.outDir = argv[++index] ?? null
@@ -175,6 +181,7 @@ async function runOverlayTranslation({
     estimateUsdPerItem = DEFAULT_ESTIMATE_USD_PER_ITEM,
     metaRoot = null,
     outDir,
+    cacheFile = null,
     env = process.env,
     createClient = null,
     now = new Date(),
@@ -191,15 +198,31 @@ async function runOverlayTranslation({
         throw fail('OVERLAY_OUT_DIR_REQUIRED', 'pass an evidence --out-dir')
     }
     const adapter = resolveAdapter(lane, adapters)
+    // Cross-run persistence: reload the retained translation cache (accepted
+    // keys are reused without model calls) and persist the post-run cache —
+    // including after an incomplete run, so convergence never loses work.
+    const effectiveCacheFile = cacheFile ?? path.join(outDir, 'translation-cache.json')
+    let cache = {schemaVersion: '1.0', entries: {}}
+    try {
+        cache = readTranslationCacheFile(effectiveCacheFile)
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+    }
     const translation = {
         env,
         createClient,
         totalBudgetUsd: budgetUsd,
         limits: {maxItems},
         estimateCostUsd: ({batch}) => (Array.isArray(batch) ? batch.length : 0) * estimateUsdPerItem,
+        cache,
     }
     const run = await adapter.runLaneOverlay({locale, mode, metaRoot, translation})
-    const report = {        schemaVersion: '1.0',
+    if (run.cache) {
+        fs.mkdirSync(path.dirname(path.resolve(effectiveCacheFile)), {recursive: true})
+        fs.writeFileSync(effectiveCacheFile, serializeTranslationCache(run.cache))
+    }
+    const report = {
+        schemaVersion: '1.0',
         lane,
         locale,
         mode,
@@ -227,7 +250,7 @@ async function runOverlayTranslation({
 }
 
 function usage() {
-    return `Usage: translate-overlay.js --lane <rest|cli|terraform|cloud-sdk> --locale <zh-CN|ja-JP> [--mode report|apply] [--budget-usd N] [--max-items N] [--meta-root DIR] --out-dir DIR
+    return `Usage: translate-overlay.js --lane <rest|cli|terraform|cloud-sdk> --locale <zh-CN|ja-JP> [--mode report|apply] [--budget-usd N] [--max-items N] [--meta-root DIR] [--cache-file PATH] --out-dir DIR
 
 Modes: report lists the exact pending keys without model calls or repo writes;
 apply runs the paid translation and writes the lane overlay, failing closed

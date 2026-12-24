@@ -329,3 +329,21 @@ test('the adapter defaults its meta root to the committed terraform meta tree', 
     })
     assert.equal(ja.status, 'reported')
 })
+
+test('the adapter retains the shared-stage cache for the runner to persist', async () => {
+    const metaRoot = tempDir('tf-overlay-')
+    await writeMeta(metaRoot, makeSchema())
+    const complete = await runLaneOverlay({
+        locale: 'ja-JP',
+        mode: 'apply',
+        metaRoot,
+        translation: translationWiring(makeClient()),
+    })
+    assert.equal(complete.status, 'complete')
+    const cache = complete.cache
+    assert.ok(cache && cache.entries && cache.entries['ja-JP'], 'the stage cache must come back for cross-run persistence')
+    for (const entry of Object.values(cache.entries['ja-JP'])) {
+        assert.match(entry.sourceHash, /^[0-9a-f]{64}$/)
+        assert.equal(entry.provenance, 'translated')
+    }
+})
