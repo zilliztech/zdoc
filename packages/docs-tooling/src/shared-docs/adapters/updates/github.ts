@@ -3,10 +3,25 @@ import { promisify } from 'node:util'
 const exec = promisify(execFile)
 export interface ReadonlyGitHub { nonEnglish?(run: Record<string, any>): Promise<boolean>; get(path: string): Promise<unknown>; zip(artifact: number, maximum?: number): Promise<Uint8Array> }
 const root = 'repos/zilliztech/zdoc'
+
+// The retired requested Fetch accepted only manual dispatches. Limit its
+// repository-level replacement to the exact UTC window and paging forms.
+export function isGuidesHistoryResource(resource: string) {
+  if (/^\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D\d{4}-\d\d-\d\d&per_page=100&page=(?:[1-9]|10)$/.test(resource)) return true
+  const match = /^\/actions\/runs\?event=workflow_dispatch&created=(%3E%3D)?(\d{4}-\d\d-\d\d)(?:\.\.(\d{4}-\d\d-\d\d))?&per_page=100&page=(?:[1-9]|10)&exclude_pull_requests=true$/.exec(resource)
+  if (!match) return false
+  const [, open, first, last] = match
+  const start = Date.parse(first)
+  if (!Number.isFinite(start) || new Date(start).toISOString().slice(0, 10) !== first) return false
+  return open ? !last : new Date(start + 6 * 86400_000).toISOString().slice(0, 10) === last
+}
+
 export class GitHubReads implements ReadonlyGitHub {
   async get(path: string): Promise<unknown> {
-    const history = /^repos\/zilliztech\/zdoc\/actions\/workflows\/(?:fetch-docs|fetch-guides-requested|sync-master-tooling-to-dev)\.yml\/runs\?created=%3E%3D\d{4}-\d{2}-\d{2}&per_page=100&page=(?:[1-9]|10)$/.test(path)
-    if ((!history && path !== `${root}/branches/dev` && path !== `${root}/branches/master` && !/^repos\/zilliztech\/zdoc(?:\/(?:actions|contents)[\w./?=&-]*)?$/.test(path)) || path.includes('..')) throw new Error('Unsupported read endpoint')
+    const history = path.startsWith(root) && isGuidesHistoryResource(path.slice(root.length))
+    if (!history && (path.includes('..') || path.startsWith(root + '/actions/runs?') ||
+      (path !== root + '/branches/dev' && path !== root + '/branches/master' &&
+        !/^repos\/zilliztech\/zdoc(?:\/(?:actions|contents)[\w./?=&-]*)?$/.test(path)))) throw new Error('Unsupported read endpoint')
     let stdout: string
     try {
       const result = await exec('gh', ['api', '--hostname', 'github.com', '--method', 'GET', path], { timeout: 30_000, maxBuffer: 16 * 1024 * 1024 })
