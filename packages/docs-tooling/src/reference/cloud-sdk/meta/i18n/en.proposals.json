@@ -278,10 +278,50 @@
         "sourceHash": "9135c98baafff573cbd9c0395d5fcadb3817489b8e02d2e54f4f881294a34450",
         "text": "Cancel an active Spark batch job using its job ID."
       },
+      "/cloud-sdk/services/spark/jobs/cancel_spark_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "7773cea648980d8863549dedf8ed444ae84f94cebc29c63bb245aaa408cfa035",
+        "text": "Cancel a Spark job with `POST /v2/projects/{projectId}/jobs/{jobId}/cancel`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_exact_search_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ebee43f78d4dbf5ff2e0f719a2261ad73666fb792c0807cceab9b22916c1d790",
+        "text": "Create an exact search job with `POST /v2/projects/{projectId}/jobs/exactSearch`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ba6bbe16a6ea676c6ad7600ea7bc465ea67a9ee25fbd89b39ffdfea716aeb0cd",
+        "text": "Create a Spark anomaly detection job with `POST /v2/projects/{projectId}/jobs/anomaly-detection`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_backfill_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "21eea1e90b91fecf62cd1bb6734f4e07ac1807d4ab4b014c09a6c3867338a6f4",
+        "text": "Create a Spark backfill job with `POST /v2/projects/{projectId}/jobs/backfill`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_backfill_precheck_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "1a5485fcf0cef740529ffc9aca56dfcd9c87dce3623109585d3ccbcabdad262e",
+        "text": "Create a precheck job for a Spark backfill with `POST /v2/projects/{projectId}/jobs/backfill/precheck`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_jar_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "520272914afc42bc7b01cbdd0a4bf16fd04b9de67215e65c5f4bd17042ec4a49",
+        "text": "Create a Spark JAR job with `POST /v2/projects/{projectId}/jobs/jar`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_kmeans_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "a8445b15061d72ca4726242f120efc1f08acecf8ec04fd04b3ffad1ac97c04a4",
+        "text": "Create a Spark KMeans job with `POST /v2/projects/{projectId}/jobs/kmeans`."
+      },
       "/cloud-sdk/services/spark/jobs/create_spark_pk_deduplicate_job": {
         "provenance": "agent_proposed",
         "sourceHash": "a9e126f3452e115b8370f8cd8c384e29a500e8d9e3692e5547d2f4c493a2e085",
         "text": "Create a Spark PK deduplication job with a POST request to `/v2/projects/{projectId}/jobs/dedup/pk`."
+      },
+      "/cloud-sdk/services/spark/jobs/create_spark_py_spark_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "a002cf90e4ae206c5ecb88df5047bf47494cd573f1d14ee61f9954f729d5089b",
+        "text": "Create a PySpark job with `POST /v2/projects/{projectId}/jobs/pyspark`."
       },
       "/cloud-sdk/services/spark/jobs/create_spark_vector_deduplicate_job": {
         "provenance": "agent_proposed",
@@ -400,6 +440,21 @@
       }
     },
     "docstrings": {
+      "milvus.external_collections": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "e561d733754c2d46c9054882fab4b2cf954fcc1db8fc7de4bbf91db399786f9a",
+        "text": "Use `MilvusExternalCollectionsClient` to manage jobs for external collections in Milvus."
+      },
+      "milvus.partitions": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "cf01bdd4600948914c3f76dcafc3bb8a157d094495fe00b5a2182dfa622e7bc9",
+        "text": "Use `MilvusPartitionsClient` to manage partitions in a Milvus collection."
+      },
+      "models.gateway": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "05a23083270ee1e784dd767ecfd354551f97c9d6afe7d9e2c9fdbb1562f3240e",
+        "text": "Use `GeneratedModelGatewayClient` to access model gateway operations in the regional control plane."
+      },
       "ray": {
         "provenance": "agent_proposed",
         "sourceDocstringSha256": "aba08147c0fa12d1ca470289414f44b99a69091261e22ceef4fbff1ba3669007",
@@ -424,6 +479,11 @@
         "provenance": "agent_proposed",
         "sourceDocstringSha256": "101f912f1f5b18c69559baa0c5d573a11d38662c28f12927243b50677a7fc934",
         "text": "Defined in `zilliz_sdk.data.spark`, `SparkDataClient` provides data-plane access to Spark Connect sessions created on demand through Compute Gateway."
+      },
+      "spark.jobs": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "46b3197dc453c71754c92c83611bee1ad2b035815cf37f9e4c2e3f0ea6d5bce7",
+        "text": "Use `client.spark.jobs` to manage global Spark batch jobs."
       },
       "spark#cluster": {
         "provenance": "agent_proposed",
@@ -457,6 +517,13 @@
           "provenance": "agent_proposed",
           "sourceHash": "7bf2af8ba316641821e37fcad51adf4c2ffe086a7bb0f8006e4f1ba5f8c28556",
           "text": "Accepts additional keyword arguments that are forwarded to the Milvus REST operation."
+        }
+      },
+      "models.integrations#validate_model_integration": {
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The ID of the Zilliz Cloud project in which to validate the model integration."
         }
       },
       "models#probe": {
@@ -933,6 +1000,11 @@
           "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
           "text": "Reference to the job's input data resource."
         },
+        "job_parameters": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ca14d80c42fe0e14178eb751c7d6ddc40dd0e81507848708d4c2312532706c4a",
+          "text": "A mapping of template names to the values substituted into the JAR job arguments."
+        },
         "main_class": {
           "provenance": "agent_proposed",
           "sourceHash": "c698251f47d57bbd8b889d83f7f1572902632992b8a8343bb11a045b356adbbc",
@@ -1108,6 +1180,11 @@
           "provenance": "agent_proposed",
           "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
           "text": "Mapping that references the input data resource for the job."
+        },
+        "job_parameters": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ca14d80c42fe0e14178eb751c7d6ddc40dd0e81507848708d4c2312532706c4a",
+          "text": "A mapping of template names to the values substituted into the PySpark job arguments."
         },
         "output": {
           "provenance": "agent_proposed",
@@ -1456,6 +1533,11 @@
           "provenance": "agent_proposed",
           "sourceHash": "d4c0cbf125a5a24aab9c51b2b38232a734e6b285dd470ca173968dcbf89bd4cf",
           "text": "Spark job artifact, given as a `volume://` URI or a mapping that specifies the artifact location."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Additional keyword arguments to pass to the underlying client when submitting the JAR."
         },
         "main_class": {
           "provenance": "agent_proposed",
