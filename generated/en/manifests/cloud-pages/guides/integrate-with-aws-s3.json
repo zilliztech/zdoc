@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "page_id": "integrate-with-aws-s3",
-  "master_sha": "ed6cf51b5f592727d2391aa3ab62c87375c93a9e",
-  "dev_commit": "5a785b5fa5504c1aafec4e804284abf94ac5cfc9",
+  "master_sha": "1bc7c4a694b5507097f4558020ecaeb6ded7fba9",
+  "dev_commit": "d81916f4b46729e4ada57b6cb33d96130dcb49f0",
   "channel": null,
   "source_sha256": "d78477ee7fce8604bfaff66e5f9ea050545a6ef608b54294745fc42872c86dde",
-  "shared_config_sha256": "1069767a23c85f042e08526c256f43bac18673d2daa8fadb803e6cbc20f79b1d",
+  "shared_config_sha256": "9c54e938f899eb9c1a0f72f187eeb57b5a8e62d3e17d256d9ca8e6353012a38d",
   "outputs": [
     {
       "manual": "guides",

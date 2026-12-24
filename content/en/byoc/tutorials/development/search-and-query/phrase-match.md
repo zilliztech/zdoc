@@ -50,11 +50,11 @@ Powered by the [Tantivy](https://github.com/quickwit-oss/tantivy) search engine 
 
 ## Enable phrase match\{#enable-phrase-match}
 
-Phrase match works with the `VARCHAR` field type, the string data type in Zilliz Cloud. To enable phrase matching, configure your collection schema by setting both `enable_analyzer` and `enable_match` parameters to `True`, similar to [text match](./text-match).
+Phrase match works with `VARCHAR` fields and, on clusters compatible with Milvus v3.0.x, with `TEXT` fields.
 
 ### Set `enable_analyzer` and `enable_match`\{#set-enableanalyzer-and-enablematch}
 
-To enable phrase match for a specific `VARCHAR` field, set both `enable_analyzer` and `enable_match` parameters to `True` when defining the field schema. This configuration instructs Zilliz Cloud to tokenize the text and create an inverted index with positional information required for efficient phrase matching.
+To enable phrase match for a specific `VARCHAR` or `TEXT` field, set both `enable_analyzer` and `enable_match` parameters to `True` when defining the field schema. This configuration instructs Zilliz Cloud to tokenize the text and create an inverted index with positional information required for efficient phrase matching.
 
 Here's an example schema definition to enable phrase match:
 
@@ -1178,7 +1178,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/load" \
 
 ## Use phrase match\{#use-phrase-match}
 
-Once you've enabled match for a `VARCHAR` field in your collection schema, you can perform phrase matches using the `PHRASE_MATCH` expression.
+Once you've enabled match for a `VARCHAR` or `TEXT` field in your collection schema, you can perform phrase matches using the `PHRASE_MATCH` expression.
 
 <Admonition type="info" icon="📘" title="Notes">
 
@@ -1259,7 +1259,7 @@ export filter="PHRASE_MATCH(field_name, phrase, slop)"
 </Tabs>
 
 
-- `field_name`**:** The name of the `VARCHAR` field on which you perform phrase matches.
+- `field_name`**:** The name of the match-enabled `VARCHAR` or `TEXT` field on which you perform phrase matches.
 
 - `phrase`**:** The exact phrase to search for.
 
