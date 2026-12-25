@@ -372,11 +372,31 @@ the same accepted run ID and check the writer's result and the open PR list.
 
 ## Review an upstream batch
 
-Check the **Shared Guides upstream update** summary and the retained
-`shared-guides-batch-decision-<run>-1` artifact. A successful job with
-`held` has no candidate. Investigate the reason codes before repeating it.
-`no-group` means no group qualified. `unchanged` means the checked pages
-have no changes. For `prepared`, inspect the writer job separately.
+Open **Shared Guides upstream update** and check the preparation summary.
+A successful job can still report `held`. The first table counts each group
+once. A group can pass its own checks and still wait because a batch-wide
+check stopped selection. Start with the batch blockers, then inspect the
+affected pages. Fix a target rendering issue in the page or its adaptation.
+For historical errors, inspect the indicated upstream revision before
+changing today's content. For unverified paths, compare the upstream PR
+with the intervening commits and the merge.
+
+- `held` means preparation produced no handoff. A group selected earlier
+  in the run can still fail qualification. Review the final reasons.
+- `no-group` means no group qualified. `unchanged` means the verified
+  group requires no changes. Neither result requests a Draft.
+- `prepared` means the handoff is ready. A read-only run stops here.
+  For a scheduled run, check the writer summary for the confirmed Draft
+  or an overlapping PR. If the writer stops after requesting a change,
+  reconcile the journal with GitHub before retrying.
+
+Download `shared-guides-batch-decision-<run>-1` and open `summary.json`
+for details beyond the summary. The optional `diagnostics` section records
+closure-time pins, batch blockers, group membership, page dispositions,
+dependencies and representative findings. A page can have several findings.
+Missing details in older runs, early stops or unavailable diagnostics mean
+the breakdown is unknown. Use the final status, reason codes, measurements
+and last progress when available. Diagnostics cannot authorize a write.
 
 In Git TOC mode the tool reads the navigation snapshot in each page receipt.
 Only validated Guides receipt paths get the separate 256 MiB Git read allowance.
