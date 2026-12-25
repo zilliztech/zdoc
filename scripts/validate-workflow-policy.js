@@ -602,9 +602,14 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must remain strictly read-only without secrets, tokens, or writers')
   }
 
-  if (jobs.validate?.name !== "${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}" ||
-      jobs.validate?.if !== "github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))" ||
-      jobs.validate?.['timeout-minutes'] !== 30) {
+  const reviewScope = "github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))"
+  const preview = "github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-')"
+  const checkName = `\${{ !(${reviewScope}) && 'unrelated-review' || (${preview}) && 'localized-docs-preview' || 'localized-docs-validate' }}`
+  if (jobs.validate?.name !== checkName || jobs.validate?.if !== reviewScope ||
+      step('validate', 'Extract PR body metadata')?.env?.PREVIEW !== `\${{ ${preview} }}`) {
+    fail('must separate translation previews from the required review check')
+  }
+  if (jobs.validate?.['timeout-minutes'] !== 30) {
     fail('must define a single stable validate job with a 30-minute timeout')
   }
 
@@ -681,6 +686,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     SOURCE_SHA: '${{ steps.identity.outputs.source_sha }}',
     GH_API_URL: '${{ github.api_url }}',
     GH_PR_READ_TOKEN: '${{ github.token }}',
+    PREVIEW: `\${{ ${preview} }}`,
   }
   if (prBodyStep?.id !== 'pr_body' ||
       prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
@@ -700,6 +706,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   if (!prBodyRun.includes("pr.head.ref.startsWith('translate/zh-guides-')") ||
       !prBodyRun.includes('pr.head?.sha !== process.env.SOURCE_SHA') ||
       !prBodyRun.includes('/reviews?per_page=100&page=') ||
+      !prBodyRun.includes("if (process.env.PREVIEW === 'true')") ||
       !prBodyRun.includes('review.commit_id !== pr.head.sha') ||
       !prBodyRun.includes("if (review.state === 'APPROVED') approval = 'approved'") ||
       approval?.env?.APPROVAL !== '${{ steps.pr_body.outputs.approval }}' ||

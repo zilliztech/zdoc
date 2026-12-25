@@ -39,9 +39,14 @@ jobs:
       cancel-in-progress: true
     outputs:
       approval: ${{ steps.pr_body.outputs.approval }}
-    # A skipped review on an unrelated PR must never satisfy the required check.
+    # GitHub can require both runs when a PR job and a review job share a name.
+    # Reserve the protected name for reviews on translation branches. Skipped
+    # reviews must also have a distinct name, since GitHub treats skips as success.
     if: github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))
-    name: ${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}
+    name: >-
+      ${{ !(github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))) && 'unrelated-review' ||
+      (github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-')) && 'localized-docs-preview' ||
+      'localized-docs-validate' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -121,6 +126,7 @@ jobs:
           SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
           GH_API_URL: ${{ github.api_url }}
           GH_PR_READ_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') }}
         run: |
           set -euo pipefail
           node <<'NODE'
@@ -156,7 +162,9 @@ jobs:
             // Reviews are chronological. Comments do not replace an opinion.
             // An edited description, checkbox or event payload cannot grant approval.
             let approval = 'not-required';
-            if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-')) {
+            if (process.env.PREVIEW === 'true') {
+              approval = 'preview';
+            } else if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-')) {
               const latest = new Map();
               for (let page = 1; ; page++) {
                 const reviews = await get(`pulls/${prNumber}/reviews?per_page=100&page=${page}`);
@@ -246,6 +254,9 @@ jobs:
         run: |
           set -euo pipefail
           case "$APPROVAL" in
+            preview)
+              echo '译文预检已通过。合并仍需当前提交的人工审批和 localized-docs-validate 检查。' >> "$GITHUB_STEP_SUMMARY"
+              exit 0 ;;
             approved|not-required) exit 0 ;;
             pending) echo '::error::等待审校。当前提交需要一名有写入权限的审校人批准。请在 Files changed → Review changes 中选择 Approve 并提交，校验会自动重跑。' ;;
             changes-requested) echo '::error::审校人已要求修改。请处理反馈后重新提交审校。' ;;
