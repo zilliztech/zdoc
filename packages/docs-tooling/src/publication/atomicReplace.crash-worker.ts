@@ -1,12 +1,13 @@
 import {atomicReplace} from './atomicReplace.ts';
 
-const [root, stagedDirectory, stagedFile, baselineCommit, crashAfterInput] = process.argv.slice(2);
+const [root, stagedDirectory, stagedFile, baselineCommit, crashAfterInput, retention] = process.argv.slice(2);
 const crashAfter = ['committed', 'preparing'].includes(crashAfterInput) ? null : Number(crashAfterInput);
 let renameCount = 0;
 
 await atomicReplace({
   publicationRoot: root,
   baselineCommit,
+  keepIdenticalFiles: retention === 'retain',
   replacements: [
     {source: stagedDirectory, target: 'content/manual'},
     {source: stagedFile, target: 'generated/sidebar.js'},

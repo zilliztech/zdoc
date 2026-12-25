@@ -3755,6 +3755,18 @@ test('translation approval runs both remaining required checks and the full read
   assert.ok(Object.hasOwn(workflow('site-validation').on, 'workflow_call'))
 })
 
+test('translation preflight cannot publish or block the required review check (#2784 and #2786)', () => {
+  const {jobs} = yaml.load(fs.readFileSync('.github/workflows/localized-docs-validate.yml', 'utf8'))
+  const preview = "github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-')"
+  const steps = jobs.validate.steps
+  const metadata = steps.find(s => s.id === 'pr_body')
+  assert.equal(metadata.env.PREVIEW, `\${{ ${preview} }}`)
+  assert.equal(jobs.validate.name, `\${{ !(${jobs.validate.if}) && 'unrelated-review' || (${preview}) && 'localized-docs-preview' || 'localized-docs-validate' }}`)
+  // Both event orders must leave content validation intact, including body edits.
+  assert.equal(steps.find(s => s.name === 'Validate localized Chinese Guides candidate').if, "steps.changes.outputs.changed == 'true'")
+  assert.equal(jobs.review_site.needs, 'validate')
+})
+
 test('translation PRs require one live approval of this head, independent of the body', t => {
   const workflow = yaml.load(fs.readFileSync('.github/workflows/localized-docs-validate.yml', 'utf8'))
   const steps = workflow.jobs.validate.steps
@@ -3782,18 +3794,23 @@ test('translation PRs require one live approval of this head, independent of the
       return {ok: !!data, status: data ? 200 : 403, json: async () => data}
     }
   `)
-  function run(reviews, {pull = pr, permission = 'write'} = {}) {
+  function run(reviews, {pull = pr, permission = 'write', preview = false} = {}) {
     const output = path.join(dir, 'out')
     fs.writeFileSync(output, '')
-    const env = {PATH: process.env.PATH, NODE_OPTIONS: '--require=' + mock, RUNNER_TEMP: dir,
-      GITHUB_OUTPUT: output, GITHUB_REPOSITORY: 'org/docs', PR_NUMBER: '123', SOURCE_SHA: head,
+    const env = {PATH: process.env.PATH, NODE_OPTIONS: '--require=' + mock, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: path.join(dir, 'summary'),
+      GITHUB_OUTPUT: output, GITHUB_REPOSITORY: 'org/docs', PR_NUMBER: '123', SOURCE_SHA: head, PREVIEW: String(preview),
       GH_API_URL: 'https://api.github.com', GH_PR_READ_TOKEN: 'test', FIXTURE: JSON.stringify({pull, reviews, permission})}
     const result = spawnSync('bash', ['-c', extract], {env, encoding: 'utf8'})
     if (result.status !== 0) return 'error'
     const approval = /^approval=(.+)$/m.exec(fs.readFileSync(output, 'utf8'))?.[1]
     const checked = spawnSync('bash', ['-c', gate.run], {env: {...env, APPROVAL: approval}})
-    return checked.status === 0 ? 'pass' : 'blocked'
+    if (checked.status !== 0) return 'blocked'
+    return approval === 'preview' ? 'preview' : 'pass'
   }
+  // A preview needs no review API, even when it finishes after an approval.
+  assert.equal(run(null, {preview: true}), 'preview')
+  assert.equal(run([approve], {preview: true}), 'preview')
+  assert.equal(run([], {preview: true, pull: {...pr, head: {...pr.head, sha: 'b'.repeat(40)}}}), 'error')
   assert.equal(run([]), 'blocked')
   assert.equal(run([approve], {pull: {...pr, body: null}}), 'pass')
   assert.equal(run([approve], {permission: 'read'}), 'blocked')
@@ -3838,6 +3855,8 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [objectMutation(w => { w.jobs.validate.concurrency.group = 'docs-production-dev' }), 'job-level concurrency must not acquire docs-production-dev'],
     [objectMutation(w => { w.jobs.validate.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
     [objectMutation(w => { w.jobs.validate.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.validate.name = 'localized-docs-validate' }), 'separate translation previews'],
+    [objectMutation(w => { step(w, 'validate', 'Extract PR body metadata').env.PREVIEW = 'true' }), 'separate translation previews'],
     [objectMutation(w => { w.jobs.review_site.secrets = 'inherit' }), 'only after live translation approval'],
     [objectMutation(w => { w.jobs.review_site.if = 'always()' }), 'only after live translation approval'],
     [objectMutation(w => { w.jobs.validate.outputs.approval = 'approved' }), 'only after live translation approval'],

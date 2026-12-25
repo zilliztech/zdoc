@@ -145,6 +145,18 @@ test('sharedDocsGate rules and the test:shared-docs matrix selection stay bidire
   }
 })
 
+test('atomic replacement and its crash workers require transaction and group-level safety checks', () => {
+  for (const name of ['atomicReplace', 'atomicReplace.test', 'atomicReplace.crash-worker', 'atomicReplace.reentrant-worker']) {
+    const file = `packages/docs-tooling/src/publication/${name}.ts`
+    const { commands } = selectTests([file])
+    assert.equal(branchPolicy(file).targetBranch, 'master')
+    assert.ok(commands.includes('pnpm exec vitest run packages/docs-tooling/src/publication/atomicReplace.test.ts packages/docs-tooling/src/publication/buildFence.integration.test.ts packages/docs-tooling/src/workflows/run.test.ts --pool=forks --isolate --maxWorkers=1'))
+    for (const command of ['pnpm test:replay:all', 'pnpm test:workflow-policy', 'pnpm typecheck']) {
+      assert.ok(commands.includes(command), `${file}: ${command}`)
+    }
+  }
+})
+
 test('publication stage control maps product, contracts and concurrent worker to the complete safety union', () => {
   const paths = ['packages/docs-tooling/src/publication/stageControl.ts', 'packages/docs-tooling/src/publication/stageControl.test.ts', 'packages/docs-tooling/src/publication/stageControl.bootstrap-worker.ts']
   for (const input of paths) {
