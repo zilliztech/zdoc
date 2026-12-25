@@ -2791,3 +2791,266 @@ test('Guides feature file transport bounds reads and never follows a downloaded 
   fs.symlinkSync(path.join(other, 'payload.json'), path.join(dir, 'payload.json'))
   assert.throws(() => readArtifact(dir, 100), { code: 'ELOOP' })
 })
+
+// Exercise the private Git repositories and failure paths in the PR replay.
+// The post-merge writer only needs the existing controller tests and workflow contract.
+test.describe('Chinese Guides candidate rendering', () => {
+  const {fixture, steps, watermark} = require('./master-tooling-sync-guides-fixture')
+
+  // Use separate merge parents, as GitHub does even when both trees are equal.
+  function renderFixture(t) {
+    const {git, cwd, env} = fixture(t)
+    const files = {
+      state: watermark,
+      snapshot: 'packages/docs-tooling/src/lark/meta/snapshots/guides-zh-CN-uat-last-success.json',
+      publication: 'generated/zh-CN/manifests/localized-pages/guides/_publication.json',
+      receipt: 'generated/zh-CN/manifests/localized-pages/guides/demo.json',
+      body: 'content/zh-CN/guides/tutorials/demo.md',
+    }
+    const commit = (tree, ...parents) => git('commit-tree', tree, ...parents.flatMap(p => ['-p', p]), '-m', 'test')
+    const tree = git('rev-parse', 'HEAD^{tree}')
+    const master = env.TOOLING_SHA
+    const original = env.DEV_SHA
+    const candidate = commit(tree, original, master)
+    const merged = commit(tree, original, candidate)
+    function tip(base, change = () => {}) {
+      const date = new Date(base === candidate ? 10 : 20).toISOString()
+      const snapshot = {schema_version: 3, generated_at: date, records: [{text: 'demo'}]}
+      const data = {
+        state: {
+          schema_version: 1, last_published_master_sha: master, dev_baseline_sha: base, updated_at: date,
+          sites: {en: {affected: false}, 'zh-CN': {
+            affected: true, published: true, rebuild_all: false, toc_changed: false, localized_pages: ['demo'],
+          }},
+        },
+        snapshot,
+        publication: {schema_version: 1, effective_sha256: hashSnapshot(snapshot)},
+        receipt: {schema_version: 1, page: 'demo', inputs: {master_commit: master, dev_commit: base}, outputs: ['demo']},
+        body: 'same',
+      }
+      change(data)
+      for (const [name, file] of Object.entries(files)) {
+        const target = path.join(cwd, file)
+        fs.mkdirSync(path.dirname(target), {recursive: true})
+        fs.writeFileSync(target, JSON.stringify(data[name]))
+      }
+      git('add', '.')
+      return commit(git('write-tree'), base)
+    }
+    const early = tip(candidate)
+    return {cwd, git, env, master, original, candidate, merged, early, tip, files}
+  }
+
+  test('early rendering requires the original parents, merge tree, and exact publication except for verified bindings', t => {
+    const {assertEquivalent} = require('./master-tooling-sync-guides-prebuild')
+    const {cwd, git, master, original, candidate, merged, early, tip, files} = renderFixture(t)
+    const final = tip(merged)
+    const proof = {master, original, candidate, merged, early, final}
+    assert.doesNotThrow(() => assertEquivalent(cwd, proof))
+    for (const change of [
+      d => { d.body = 'drift' },
+      d => { d.state.updated_at = 'invalid' },
+      d => { d.state.last_published_master_sha = original },
+      d => { d.state.dev_baseline_sha = candidate },
+      d => { d.state.sites['zh-CN'].localized_pages = ['other'] },
+      d => { d.receipt.inputs.dev_commit = candidate },
+      d => { d.receipt.outputs = ['changed'] },
+      d => { d.publication.effective_sha256 = 'a'.repeat(64) },
+      d => { d.snapshot.records = [] },
+    ]) assert.throws(() => assertEquivalent(cwd, {...proof, final: tip(merged, change)}), String(change))
+    assert.throws(() => assertEquivalent(cwd, {...proof, original: master}))
+    assert.throws(() => assertEquivalent(cwd, {...proof, early: final}))
+    const other = git('commit-tree', git('rev-parse', final + '^{tree}'), '-p', original, '-p', candidate, '-m', 'other')
+    assert.throws(() => assertEquivalent(cwd, {...proof, merged: other, final: tip(other)}))
+    tip(merged)
+    git('update-index', '--chmod=+x', files.receipt)
+    const mode = git('commit-tree', git('write-tree'), '-p', merged, '-m', 'changed mode')
+    assert.throws(() => assertEquivalent(cwd, {...proof, final: mode}))
+  })
+
+  test('early rendering uses local Git, is bound to this run and is consumed once by a clean final commit', async t => {
+    const {makeSandbox, seal, restore} = require('./master-tooling-sync-guides-prebuild')
+    const {cwd, git, env, candidate, merged, early, tip, files} = renderFixture(t)
+    const final = tip(merged)
+    git('switch', '--detach', final)
+    git('update-ref', 'refs/remotes/origin/dev', merged)
+    Object.assign(env, {CANDIDATE_SHA: candidate, VALIDATION_RUN_ID: '12345'})
+    env.RUNNER_TEMP = fs.realpathSync(env.RUNNER_TEMP)
+    const cache = path.join(env.RUNNER_TEMP, 'guides-prebuild')
+    fs.mkdirSync(cache)
+    const repo = makeSandbox(cwd, cache, candidate)
+    const local = (...args) => execFileSync('git', args, {cwd: repo, encoding: 'utf8', env}).trim()
+    assert.equal(local('remote'), 'offline')
+    assert.equal(local('remote', 'get-url', '--push', 'offline'), 'disabled://prebuild')
+    assert.equal(local('ls-remote', 'offline', 'refs/heads/dev'), candidate + '\trefs/heads/dev')
+    assert.equal(git('rev-parse', 'origin/dev'), merged)
+    const render = path.join(cache, 'render')
+    fs.mkdirSync(render)
+    fs.writeFileSync(path.join(render, 'index.html'), 'demo')
+    fs.writeFileSync(path.join(render, 'build-provenance.json'), JSON.stringify({site: 'zh-CN', workingTree: 'clean', commit: early}))
+    fs.writeFileSync(path.join(cache, 'render.log'), 'original link report\n')
+    const digest = seal(cache, env, early)
+    const output = path.join(cwd, 'build', 'zh-CN')
+    let log = ''
+    const reuse = (changes = {}) => restore({root: fs.realpathSync(cwd), cache, env: {...env, GUIDES_RENDER_DIGEST: digest, ...changes}, log: text => {log += text}})
+    for (const change of [
+      {GUIDES_RENDER_DIGEST: ''}, {GUIDES_RENDER_DIGEST: 'f'.repeat(64)}, {GITHUB_RUN_ID: '34'},
+      {GUIDES_PUBLISH_MODE: 'shadow'}, {GITHUB_EVENT_NAME: 'workflow_dispatch'}, {GITHUB_RUN_ATTEMPT: '2'},
+      {GITHUB_REF_PROTECTED: 'false'}, {VALIDATION_RUN_ID: '54321'}, {TOOLING_SHA: merged}, {DEV_SHA: merged},
+      {CANDIDATE_SHA: merged}, {ZH_CN_IMAGE_BED_URL: 'https://changed.example.org'}, {INKEEP_API_KEY: 'different'},
+    ]) assert.equal(reuse(change), false, JSON.stringify(change))
+    git('update-ref', 'refs/remotes/origin/dev', candidate)
+    assert.equal(reuse(), false)
+    git('update-ref', 'refs/remotes/origin/dev', merged)
+    fs.appendFileSync(path.join(cwd, files.body), 'dirty')
+    assert.equal(reuse(), false)
+    fs.writeFileSync(path.join(cwd, files.body), JSON.stringify('same'))
+    for (const name of ['.env', 'untracked.md']) {
+      const localInput = path.join(cwd, name)
+      fs.writeFileSync(localInput, 'untracked')
+      assert.equal(reuse(), false)
+      fs.unlinkSync(localInput)
+    }
+    for (const file of ['render.log', 'render/index.html', 'proof.json']) {
+      const target = path.join(cache, file)
+      const original = fs.readFileSync(target)
+      fs.appendFileSync(target, 'drift')
+      assert.equal(reuse(), false, file)
+      fs.writeFileSync(target, original)
+    }
+    const extra = path.join(render, 'extra')
+    fs.symlinkSync(path.join(render, 'index.html'), extra)
+    assert.equal(reuse(), false)
+    fs.unlinkSync(extra)
+    assert.equal(fs.existsSync(output), false)
+    assert.equal(log, '')
+    const {runBuildWithPublicationReadFence} = await import('../build/run-with-publication-read-fence.mjs')
+    const build = {
+      root: fs.realpathSync(cwd), cwd: path.join(fs.realpathSync(cwd), 'apps/docs'), site: 'zh-CN',
+      command: 'docusaurus', args: ['build', '--out-dir', '../../build/zh-CN'],
+      env: {...env, GUIDES_RENDER_DIGEST: digest},
+      spawnProcess() { throw new Error('normal build started') },
+    }
+    await assert.rejects(runBuildWithPublicationReadFence({...build, site: 'en'}), /normal build started/)
+    await assert.rejects(runBuildWithPublicationReadFence({...build, args: ['start']}), /normal build started/)
+    await assert.rejects(runBuildWithPublicationReadFence({...build, env}), /normal build started/)
+    await runBuildWithPublicationReadFence(build)
+    assert.match(fs.readFileSync(env.GITHUB_STEP_SUMMARY, 'utf8'), /Chinese Guides.*reused.*same run/)
+    assert.equal(fs.readFileSync(path.join(output, 'index.html'), 'utf8'), 'demo')
+    assert.equal(fs.existsSync(path.join(output, 'build-provenance.json')), false)
+    assert.equal(reuse(), false)
+    assert.equal(git('rev-parse', 'HEAD'), final)
+  })
+
+  test('early rendering never requests an English, manual, shadow or unpinned publication', async t => {
+    const {prebuild} = require('./master-tooling-sync-guides-prebuild')
+    const {git, cwd, env} = fixture(t)
+    const run = async (overrides = {}, publish = () => assert.fail('unexpected dry run')) =>
+      prebuild({...env, ...overrides}, cwd, publish)
+    env.VALIDATION_RUN_ID = '98'
+    const commit = name => {
+      git('add', '.')
+      git('commit', '-m', name)
+      return git('rev-parse', 'HEAD')
+    }
+    fs.mkdirSync(path.join(cwd, 'generated'))
+    fs.writeFileSync(path.join(cwd, watermark), JSON.stringify({last_published_master_sha: env.GITHUB_SHA}))
+    env.CANDIDATE_SHA = commit('candidate')
+    git('switch', '--detach', env.CANDIDATE_SHA)
+    for (const overrides of [{GUIDES_PUBLISH_MODE: 'shadow'}, {GITHUB_EVENT_NAME: 'workflow_dispatch'},
+      {CANDIDATE_SHA: env.TOOLING_SHA}, {DEV_SHA: '0'.repeat(40)}, {VALIDATION_RUN_ID: ''}]) {
+      await assert.rejects(run(overrides))
+    }
+    assert.equal(await run(), false)
+    const page = path.join(cwd, 'localized-docs/zh-CN/guides/pages/demo')
+    fs.mkdirSync(page, {recursive: true})
+    fs.writeFileSync(path.join(page, 'source.md'), 'demo')
+    env.TOOLING_SHA = commit('localized source')
+    git('commit', '--allow-empty', '-m', 'exact candidate')
+    env.CANDIDATE_SHA = git('rev-parse', 'HEAD')
+    let invoked = false
+    assert.equal(await run({}, options => {
+      invoked = true
+      assert.equal(options.dryRun, true)
+      assert.equal(options.production, true)
+      assert.equal(options.expectedDevSha, env.CANDIDATE_SHA)
+      assert.equal(options.remote, 'offline')
+      assert.notEqual(options.runnerTemp, env.RUNNER_TEMP)
+      assert.equal(options.environment.RUNNER_TEMP, options.runnerTemp)
+      assert.equal(options.environment.GITHUB_OUTPUT, undefined)
+      assert.equal(options.environment.DOCUSAURUS_NO_PERSISTENT_CACHE, '1')
+      assert.equal(options.imageUploadEnvironment, undefined)
+      assert.deepEqual(Object.keys(options.siteValidationCommands), ['zh-CN'])
+      assert.match(options.siteValidationCommands['zh-CN'].join(' '), /build:zh-CN.*check-broken-links.*render/)
+      return {status: 'publish_failed', failure: {code: 'VALIDATION_FAILED'}}
+    }), false)
+    assert.ok(invoked)
+    assert.equal(fs.existsSync(path.join(env.RUNNER_TEMP, 'guides-prebuild/proof.json')), false)
+    assert.equal(fs.existsSync(path.join(env.RUNNER_TEMP, 'publication.json')), false)
+  })
+
+  test('validation failure blocks a ready render and prebuild failure leaves the site gate usable', t => {
+    const {env, cwd} = fixture(t)
+    const step = steps.find(step => step.id === 'validation')
+    const bin = path.join(cwd, 'bin')
+    fs.mkdirSync(bin)
+    function shim(name, body) {
+      fs.writeFileSync(path.join(bin, name), '#!/bin/bash\nset -eu\n' + body, {mode: 0o755})
+    }
+    shim('gh', `case "$1 $2" in
+      "workflow run") exit 0 ;;
+      "run list") echo 1234 ;;
+      "run view")
+        if [[ -n "$WAIT_FOR" ]]; then
+          for _ in $(seq 1 100); do
+            [[ -f "$RUNNER_TEMP/$WAIT_FOR" ]] && break
+            /bin/sleep 0.05
+          done
+          [[ -f "$RUNNER_TEMP/$WAIT_FOR" ]] || { echo 'completed timed_out'; exit 0; }
+        fi
+        echo "completed $CONCLUSION" ;;
+      *) exit 1 ;;
+    esac`)
+    shim('timeout', 'shift 2; exec "$@"')
+    shim('sleep', '/bin/sleep 0.05')
+    shim('sha256sum', 'shasum -a 256 "$1"')
+    const script = path.join(cwd, 'scripts/docs-workflow/master-tooling-sync-guides-prebuild.js')
+    fs.mkdirSync(path.dirname(script), {recursive: true})
+    const run = (conclusion, success, enabled = 'true', slow = false) => {
+      const temp = fs.mkdtempSync(path.join(env.RUNNER_TEMP, 'dispatch-'))
+      const output = path.join(temp, 'output')
+      fs.writeFileSync(script, `
+        const fs = require('node:fs')
+        if (process.env.GH_TOKEN || process.env.AWS_SECRET_ACCESS_KEY || process.env.GITHUB_OUTPUT) process.exit(2)
+        if (!${success}) process.exit(1)
+        const cache = process.env.RUNNER_TEMP + '/guides-prebuild'
+        fs.mkdirSync(cache)
+        if (${slow}) {
+          process.on('SIGTERM', () => {
+            fs.writeFileSync(cache + '/stopped', '')
+            process.exit(1)
+          })
+          fs.writeFileSync(cache + '/started', '')
+          setInterval(() => {}, 1000)
+        } else {
+          fs.writeFileSync(cache + '/proof.json', 'proof')
+        }
+      `)
+      const result = spawnSync('bash', ['-c', step.run], {cwd, encoding: 'utf8', timeout: 12000, env: {
+        ...env, TMPDIR: temp, RUNNER_TEMP: temp, GITHUB_OUTPUT: output, PATH: bin + ':' + env.PATH,
+        GH_TOKEN: 'test', AWS_SECRET_ACCESS_KEY: 'test', CONCLUSION: conclusion, AUTO_GUIDES: enabled,
+        WAIT_FOR: slow ? 'guides-prebuild/started' : conclusion === 'failure' ? 'guides-prebuild/proof.json' : '',
+        CANDIDATE_SHA: 'a'.repeat(40), VALIDATION_WORKFLOW: 'site.yml', SYNC_BRANCH: 'test',
+      }})
+      assert.equal(result.status, conclusion === 'success' ? 0 : 1, result.stderr)
+      if (conclusion === 'failure') assert.ok(fs.existsSync(path.join(temp, 'guides-prebuild/proof.json')))
+      if (slow) assert.ok(fs.existsSync(path.join(temp, 'guides-prebuild/stopped')))
+      return fs.readFileSync(output, 'utf8')
+    }
+    assert.match(run('success', true), /^run_id=1234\nrender_digest=[a-f0-9]{64}\n$/)
+    assert.equal(run('success', false), 'run_id=1234\n')
+    assert.equal(run('success', true, 'false'), 'run_id=1234\n')
+    assert.equal(run('failure', true), 'run_id=1234\n')
+    assert.equal(run('success', true, 'true', true), 'run_id=1234\n')
+  })
+})
