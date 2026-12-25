@@ -19,11 +19,7 @@ const path = require('node:path');
 const GENERATED_LANE_IDS = Object.freeze(['rest', 'cli', 'terraform', 'cloud-sdk']);
 
 // en paths publish unconditionally; zh-CN/ja-JP groups activate only while the
-// lane declares the locale under `translation.publication_locales`. cloud-sdk
-// has no ja-JP group yet: its en-site ja generation is not wired into the sync
-// publication commands, and the cloud-sdk ja wiring PR adds the group together
-// with that work (adding the declaration alone fails closed — see
-// `activeDerivedPaths`).
+// lane declares the locale under `translation.publication_locales`.
 const LANE_PUBLICATION_PATH_GROUPS = Object.freeze({
   rest: Object.freeze({
     en: Object.freeze([
@@ -83,6 +79,10 @@ const LANE_PUBLICATION_PATH_GROUPS = Object.freeze({
       'content/zh-CN/reference/cloud-sdk',
       'generated/zh-CN/manifests/cloud-sdk-derivation.json',
       'generated/zh-CN/sidebars/cloud-sdk.sidebar.js',
+    ]),
+    'ja-JP': Object.freeze([
+      'generated/ja-JP/manifests/cloud-sdk-derivation.json',
+      'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk',
     ]),
   }),
 });
