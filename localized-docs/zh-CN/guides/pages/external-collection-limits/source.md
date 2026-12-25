@@ -95,7 +95,7 @@ description: "因为 Zilliz Cloud 不会为 External Collection 存储原始数�
      <td><p><strong>TTL</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
-     <td><p>❌</p></td>
+     <td><p>✅</p></td>
    </tr>
    <tr>
      <td><p><strong>Nullable/Default Value</strong></p></td>
