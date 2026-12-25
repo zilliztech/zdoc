@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "truncate-collection",
-  "master_sha": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
-  "dev_commit": "cf52d43a35cdae352704ffe6ed28a699cce8cb8c",
+  "master_sha": "d3e7d94531991bd5351324c12185c22c23a3b08c",
+  "dev_commit": "d3b025a21671ac20bd9d30881a27756323a31197",
   "channel": null,
   "source_sha256": "3798310b4ad39c4207c46d8ce6c7d7960bff10ce6458268c56d6f25229679e53",
   "shared_config_sha256": "7e3850909345098a290f980c6c67be531bd2be417d1a86371ed05fa0cb6d5f74",
