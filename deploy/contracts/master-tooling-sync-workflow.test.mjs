@@ -45,6 +45,22 @@ test('merge candidate receives the reviewed sync branch prefix', async () => {
   assert.equal(compose.env.SYNC_BRANCH_PREFIX, '${{ steps.bootstrap.outputs.sync_branch_prefix }}');
 });
 
+test('queued Guides edits pin the selected master before generation through validation, merge and publication', async () => {
+  const source = await readFile(path.join(repositoryRoot, '.github/workflows/sync-master-tooling-to-dev.yml'), 'utf8');
+  const steps = yaml.load(source).jobs.sync.steps;
+  const candidate = steps.find(step => step.id === 'candidate');
+  assert.equal(candidate.env.TOOLING_SHA, '${{ steps.refs.outputs.tooling_sha }}');
+  assert.match(candidate.run, /pnpm install --frozen-lockfile[\s\S]*GITHUB_EVENT_NAME" == push && "\$GUIDES_PUBLISH_MODE" == git[\s\S]*master-tooling-sync-batch\.js[\s\S]*compose_sync_candidate[\s\S]*cmp [^\n]+[\s\S]*regenerate-sync-candidate\.js[\s\S]*tooling_sha=%s/);
+  const exact = '${{ steps.candidate.outputs.tooling_sha }}';
+  for (const id of ['pr', 'validation']) assert.equal(steps.find(step => step.id === id).env.TOOLING_SHA, exact);
+  assert.ok(steps.find(step => step.name.startsWith('Recheck dev')).run.includes('Tooling SHA: ' + exact));
+  const pin = steps.find(step => step.name.startsWith('Pin post-sync'));
+  const guides = steps.find(step => step.id === 'guides');
+  for (const step of [pin, guides]) {
+    assert.equal(step.env.TOOLING_SHA, '${{ steps.candidate.outputs.tooling_sha || steps.refs.outputs.tooling_sha }}');
+  }
+});
+
 test('master tooling sync validates exact ownership, both sites, and dev identity before merge', async () => {
   const source = await readFile(path.join(repositoryRoot, '.github/workflows/sync-master-tooling-to-dev.yml'), 'utf8');
   const workflow = yaml.load(source);
@@ -56,7 +72,15 @@ test('master tooling sync validates exact ownership, both sites, and dev identit
   const push = steps.find(step => step.name === 'Push immutable candidate and create PR');
   const dispatch = steps.find(step => step.name === 'Dispatch exact-candidate site validation');
   const merge = steps.find(step => step.name === 'Recheck dev identity and merge the validated PR');
-  assert.match(source, /git merge --no-ff --no-commit "\$TOOLING_SHA"/);
+  const composer = await readFile(path.join(repositoryRoot, 'scripts/docs-workflow/master-tooling-sync-compose.sh'), 'utf8');
+  for (const step of [compose, derived]) {
+    assert.match(step.run, /source scripts\/docs-workflow\/master-tooling-sync-compose\.sh\s+compose_sync_candidate/);
+    assert.equal(step.env.SYNC_BRANCH_PREFIX, '${{ steps.bootstrap.outputs.sync_branch_prefix }}');
+  }
+  assert.match(composer, /git switch --detach "\$DEV_SHA"[\s\S]*git switch -c "\$SYNC_BRANCH"[\s\S]*git merge --no-ff --no-commit "\$TOOLING_SHA"/);
+  assert.match(composer, /masterAuthoritativePaths[\s\S]*git --literal-pathspecs checkout "\$TOOLING_SHA" --pathspec-from-file="\$paths_file" --pathspec-file-nul/);
+  assert.match(composer, /Tooling-SHA: \$\{TOOLING_SHA\}[\s\S]*Dev-Baseline-SHA: \$\{DEV_SHA\}/);
+  assert.doesNotMatch(composer, /git (?:push|reset|rebase|clean)/);
   assert.ok(indexOf('Compose exact merge candidate') < indexOf('Install candidate tooling'));
   assert.ok(indexOf('Set up Node.js') < indexOf('Generate and verify candidate-derived files'));
   assert.ok(indexOf('Generate and verify candidate-derived files') < indexOf('Run focused candidate validation'));
