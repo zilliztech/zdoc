@@ -1,4 +1,4 @@
-import {existsSync, linkSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {chmodSync, existsSync, linkSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import {describe, expect, it, vi} from 'vitest';
 
 import {publicationStagePaths, type CliDependencies, type CommandContext} from '../cli.ts';
 import {resolveManualPublication} from '../manuals/registry.ts';
-import {ownedTreeCommit} from '../publication/atomicReplace.ts';
+import {atomicReplace, ownedTreeCommit} from '../publication/atomicReplace.ts';
 import {
   capturePublicationDiagnostics,
   writePublicationAnchor,
@@ -636,6 +636,52 @@ describe('Chinese Guides source publication', () => {
     expect(existsSync(path.join(root, 'tmp/docs-tooling/zh-CN/groups/guides/baseline-restore'))).toBe(false);
   });
 
+  it.each(['identical', 'bytes', 'mode', 'manifest', 'missing', 'journal'] as const)('only skips a fully matching baseline restore (%s)', async difference => {
+    const root = temporaryRoot();
+    const baseline = temporaryRoot();
+    const page = 'content/zh-CN/guides/tutorials/stable.md';
+    const manifest = 'generated/zh-CN/manifests/guides-source-publication.json';
+    const files = [
+      'content/zh-CN/guides/tutorials/home.md', page, 'content/zh-CN/byoc/stable.md', 'content/zh-CN/guides/tutorials/tools/stable.md',
+      'generated/zh-CN/sidebars/guides.sidebar.js', 'generated/zh-CN/sidebars/guides-byoc.sidebar.js',
+      'generated/zh-CN/sidebars/tools.sidebar.js',
+    ];
+    for (const dir of [root, baseline]) {
+      for (const file of files) write(dir, file, file.endsWith('.js') ? 'module.exports = []\n' : 'kept\n');
+      write(dir, manifest, serializeSourcePublicationManifest(files, {repositoryRoot: dir}));
+    }
+    if (difference === 'bytes') write(root, page, 'drift\n');
+    if (difference === 'mode') chmodSync(path.join(root, page), 0o755);
+    if (difference === 'manifest') write(root, manifest, unsafeManifest([...files].sort((a, b) => a.localeCompare(b, 'en'))));
+    if (difference === 'missing') {
+      for (const dir of [root, baseline]) rmSync(path.join(dir, page));
+    }
+    if (difference === 'journal') {
+      const sorted = [...files, manifest].sort((a, b) => a.localeCompare(b, 'en'));
+      const key = createHash('sha256').update(sorted.join('\0')).digest('hex').slice(0, 24);
+      write(root, `.atomic-publication-${key}.journal.json`, '{}');
+    }
+    const replace = vi.fn(atomicReplace);
+    const restore = executePublicationGroup({site: 'zh-CN', group: 'guides', stage: 'fetch'}, {
+      repositoryRoot: root, atomicReplace: replace,
+      environment: {DOCS_TOOLING_GUIDES_STAGE: 'baseline', DOCS_TOOLING_BASELINE_ROOT: baseline},
+    });
+    if (difference === 'missing') {
+      await expect(restore).rejects.toThrow(/regular file|missing/i);
+      expect(replace).not.toHaveBeenCalled();
+      return;
+    }
+    if (difference === 'journal') {
+      await expect(restore).rejects.toThrow(/journal|checksum/i);
+      expect(replace).toHaveBeenCalledOnce();
+      return;
+    }
+    await restore;
+    expect(replace).toHaveBeenCalledTimes(difference === 'identical' ? 0 : 1);
+    expect(ownedTreeCommit(root, [...files, manifest])).toBe(ownedTreeCommit(baseline, [...files, manifest]));
+    expect(readFileSync(path.join(root, 'tmp/docs-tooling/zh-CN/guides', page), 'utf8')).toBe('kept\n');
+  });
+
   it('prepares a drifted live baseline including source-owned Tools content', async () => {
     const root = temporaryRoot();
     const baselineRoot = temporaryRoot();
@@ -664,6 +710,8 @@ describe('Chinese Guides source publication', () => {
     write(root, 'generated/zh-CN/manifests/guides-source-publication.json', serializeSourcePublicationManifest(currentFiles, {repositoryRoot: root}));
     write(baselineRoot, 'generated/zh-CN/manifests/guides-source-publication.json', serializeSourcePublicationManifest(baselineFiles, {repositoryRoot: baselineRoot}));
 
+    const stable = path.join(root, 'generated/zh-CN/sidebars/guides.sidebar.js');
+    const inode = statSync(stable).ino;
     await executePublicationGroup(
       {site: 'zh-CN', group: 'guides', stage: 'fetch'},
       {
@@ -675,6 +723,7 @@ describe('Chinese Guides source publication', () => {
       },
     );
 
+    expect(statSync(stable).ino).toBe(inode);
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/baseline.md'), 'utf8')).toContain('baseline');
     expect(() => readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/current.md'), 'utf8')).toThrow();
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/tools/baseline.md'), 'utf8')).toContain('baseline');
@@ -708,6 +757,9 @@ describe('Chinese Guides source publication', () => {
     write(root, 'tmp/docs-tooling/zh-CN/guides/generated/zh-CN/sidebars/tools.sidebar.js', 'new tools sidebar\n');
     write(root, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/new.md', 'new\n');
     write(root, 'tmp/docs-tooling/zh-CN/guides-byoc/generated/zh-CN/sidebars/guides-byoc.sidebar.js', 'new byoc sidebar\n');
+    const stable = path.join(root, 'generated/zh-CN/sidebars/guides.sidebar.js');
+    writeFileSync(stable, 'new sidebar\n');
+    const inode = statSync(stable).ino;
     const nextFiles = [
       'content/zh-CN/guides/tutorials/new.md',
       'content/zh-CN/guides/tutorials/tools/new.md',
@@ -737,6 +789,7 @@ describe('Chinese Guides source publication', () => {
       {repositoryRoot: root},
     );
 
+    expect(statSync(stable).ino).toBe(inode);
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/new.md'), 'utf8')).toBe('new\n');
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/home.md'), 'utf8')).toBe('translated home stays\n');
     expect(readFileSync(path.join(root, 'content/zh-CN/byoc/tutorials/new.md'), 'utf8')).toBe('new\n');
