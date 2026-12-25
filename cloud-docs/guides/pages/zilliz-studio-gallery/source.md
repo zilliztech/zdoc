@@ -7,6 +7,8 @@ description: "Find a Zilliz Studio example, inspect its requirements and code, a
 
 The Gallery is a catalog of runnable notebook examples for ingestion, curation, auditing, and retrieval workflows. Each example shows the components it uses and the code you need, so you can test a pattern before adapting it to your own data.
 
+![The Gallery page with runnable notebook examples grouped by category](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/9ac1d0f989f20d8ce2105c9fc76242ddc052b71714ba26bbe555694d7e932689.png "Gallery")
+
 Start in the Gallery when you want a working starting point for a task such as ingesting files, cleaning text, auditing vectors, or calling a model. If you already know how to write the code, create a blank notebook instead. To understand where the Gallery fits in Studio, see [What Is Zilliz Studio?](./what-is-zilliz-studio).
 
 ## Before you start
@@ -20,7 +22,7 @@ You need:
 
 <Admonition type="info" title="Check cost and side effects before you run">
 
-The Gallery helps you choose an example, but it does not remove the need to review the code. Some examples download public data, create resources, write to a Volume, or call metered services. Read the prerequisites and walkthrough, and run the example in a test project when the code creates or changes data.
+The Gallery helps you choose an example, but you still need to review the code. Some examples download public data, create resources, write to a Volume, or call metered services. Read the prerequisites and walkthrough, and run the example in a test project before you use it on data you care about.
 
 </Admonition>
 
@@ -29,6 +31,8 @@ The Gallery helps you choose an example, but it does not remove the need to revi
 <Procedures>
 
 1. Open **Gallery** in Zilliz Studio.
+
+1. Use the category tabs at the top of **Gallery** to narrow the examples to **Ingestion & Updates**, **Data Curation**, **Auditing & Evaluation**, or **Models & Serving**.
 
 1. Search for a workflow, task, or component, or filter by **workload** and **component**. The workload filters describe whether the example is interactive, offline analytics, an online API, or a scheduled batch job. The component filters show whether it uses a database cluster, Spark, Ray, Models, Volumes, or Pipelines.
 
@@ -72,6 +76,8 @@ After you inspect the example, choose one of these actions:
 </Procedures>
 
 When you insert cells, they are added at the end of the notebook and are not run automatically. Review the inserted code and change names, paths, or parameters to match your project before you run it.
+
+The Gallery is a curated catalog of Zilliz-provided examples. You can't add your own notebook to it as a template. To reuse your own workflow, save the notebook as a Version and publish it as a Pipeline, or copy its cells into another notebook.
 
 ## Run and adapt the example
 
