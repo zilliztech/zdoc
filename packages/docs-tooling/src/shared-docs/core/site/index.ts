@@ -129,7 +129,8 @@ export function adaptPage(input: AdaptPageInput): AdaptResult {
     used.add(id)
     const atx = /^(.*?#{1,6})(?:[ \t]+|$)/.exec(lines[start])
     const prefix = atx ? atx[0].trimEnd() : `${/^\s*/.exec(lines[start])![0]}${'#'.repeat(Number(token.tag.slice(1)))}`
-    replacements.set(start, { end: end - 1, lines: [{ text: `${prefix} ${content}{#${id}}`, source: start + 1 }] })
+    const text = input.headingText?.(content) ?? content
+    replacements.set(start, { end: end - 1, lines: [{ text: `${prefix} ${text}{#${id}}`, source: start + 1 }] })
   }
   if (errors.length) return { errors }
   const required: Component[] = componentOrder.filter(component => components.has(component))

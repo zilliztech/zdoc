@@ -15,6 +15,8 @@ export interface AdaptPageInput {
   tabsRules: TabsRules
   betaValues: readonly string[]
   headingAnchor: (headingMarkdown: string) => string
+  /** Optional transform of the emitted heading's visible text; the {#id} still derives from headingAnchor. */
+  headingText?: (text: string) => string
   navigation?: { sidebar_label?: string; sidebar_position?: number }
   context: DiagnosticContext
 }

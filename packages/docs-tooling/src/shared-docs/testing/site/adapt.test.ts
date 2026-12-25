@@ -6,6 +6,7 @@ import { load } from 'js-yaml'
 import { expect, it, vi } from 'vitest'
 import * as mdxRuntime from '../../../mdx/index'
 import { createHistoricalMdxFinalizer, toMdx } from '../../adapters/mdx'
+import { CLOUD_HEADING_VISIBILITY_SUFFIX, cloudAnchor, headingText } from '../../core/links'
 import { parseTabsRules } from '../../core/site'
 import { adapt, adapted, context, group, page, rules, rulesText } from './helpers'
 
@@ -271,6 +272,31 @@ it('uses the injected heading function, skips H1/code, and numbers only anchored
   const mdx = await toMdx(result, context)
   expect(mdx).toHaveProperty('mdx')
   if ('mdx' in mdx) expect(mdx.mdx).toContain('## **One**\\{#same}')
+})
+
+it('strips engine-version suffixes from the emitted heading text while ids keep the clean cloud slug', () => {
+  const anchor = vi.fn((text: string) => cloudAnchor(headingText(text)))
+  const strip = (text: string) => text.replace(CLOUD_HEADING_VISIBILITY_SUFFIX, '')
+  const result = adapted(page([
+    '## Use a StructArray field in an external collection | Milvus 3.0.6',
+    '',
+    '## Bitwise operators | Milvus 2.6.17+',
+    '',
+    '## Plain heading',
+  ].join('\n')), { headingAnchor: anchor, headingText: strip })
+  expect(result.markdown).toContain('## Use a StructArray field in an external collection{#use-a-structarray-field-in-an-external-collection}')
+  expect(result.markdown).toContain('## Bitwise operators{#bitwise-operators}')
+  expect(result.markdown).toContain('## Plain heading{#plain-heading}')
+  expect(result.markdown).not.toContain('| Milvus')
+  // The anchor still derives from the raw inline text, so ids are unchanged.
+  expect(anchor.mock.calls.map(call => call[0])).toContain('Use a StructArray field in an external collection | Milvus 3.0.6')
+  // Provenance stays one-to-one: the emitted heading maps to its original suffixed source line.
+  const headingSource = result.provenance.inputLines.indexOf('## Use a StructArray field in an external collection | Milvus 3.0.6') + 1
+  const emittedAt = result.provenance.outputLines.indexOf(headingSource)
+  expect(result.markdown.split('\n')[emittedAt]).toBe('## Use a StructArray field in an external collection{#use-a-structarray-field-in-an-external-collection}')
+  // A suffix-free page is byte-identical with and without the transform.
+  const plain = page('## Plain heading')
+  expect(adapted(plain, { headingAnchor: anchor, headingText: strip })).toEqual(adapted(plain, { headingAnchor: anchor }))
 })
 
 it('[ADAPT_MDX_INVALID] maps compiler errors through reordered Tabs and generated front matter', async () => {
