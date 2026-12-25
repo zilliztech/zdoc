@@ -745,6 +745,7 @@ async function prepareManifestOwnedBaseline(
     await replace({
       publicationRoot: repositoryRoot,
       baselineCommit: ownedTreeCommit(repositoryRoot, ownedTargets),
+      keepIdenticalFiles: group.site === 'zh-CN' && groupName === 'guides',
       replacements,
       removals,
       validatePublication(snapshot) {
@@ -862,6 +863,7 @@ async function publishManifestOwnedGroup(
   await replace({
     publicationRoot: repositoryRoot,
     baselineCommit: ownedTreeCommit(repositoryRoot, ownedTargets),
+    keepIdenticalFiles: group.site === 'zh-CN' && groupName === 'guides',
     replacements,
     removals,
     validatePublication(snapshot) {

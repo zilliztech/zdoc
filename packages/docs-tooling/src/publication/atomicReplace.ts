@@ -61,6 +61,8 @@ export type AtomicReplaceOptions = Readonly<{
   baselineCommit: string;
   replacements: readonly AtomicReplacement[];
   removals?: readonly string[];
+  /** Leave byte- and mode-identical regular files in place under the full transaction fence. */
+  keepIdenticalFiles?: boolean;
   validatePublication?: (snapshot: AtomicValidationSnapshot) => void | Promise<void>;
   testing?: Readonly<{
     beforeFilesystemOperation?: (event: AtomicFilesystemEvent) => void | Promise<void>;
@@ -1134,11 +1136,28 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       ...operation,
       liveVersion: ownedPathVersion(root, operation.target),
     }));
+    // Keep every path in the transaction key, journal, validation snapshot and
+    // baseline CAS. Recovery already handles a target with no backup and an
+    // uninstalled temporary. Only the rename intents and renames can be omitted.
+    const retained = new Map<number, readonly BoundPath[]>();
+    if (options.keepIdenticalFiles === true) {
+      for (const [index, op] of versionedJournalOperations.entries()) {
+        if (op.originalIdentity?.kind !== 'file' || op.preparedIdentity?.kind !== 'file'
+          || op.originalIdentity.mode !== op.preparedIdentity.mode || op.liveVersion !== op.preparedVersion) continue;
+        const target = resolveTarget(root, op.target);
+        const bound = bindExistingAncestors(root, target, 'Retained publication target');
+        const current = identityOf(target, 'Retained publication target');
+        if (!sameIdentity(current, op.originalIdentity) || current.mode !== op.originalIdentity.mode) {
+          throw new Error(`Retained publication target changed before backup: ${op.target}`);
+        }
+        retained.set(index, bound);
+      }
+    }
     writeJournal(root, journalRecord(lock, options.baselineCommit, stateIdentity, 'preparing', null, versionedJournalOperations), options.testing);
     await options.testing?.afterJournal?.({transactionId, phase: 'preparing', operationIndex: null});
 
     for (const [index, operation] of operations.entries()) {
-      if (!operation.hadTarget) continue;
+      if (!operation.hadTarget || retained.has(index)) continue;
       const paths = operationPaths(root, lock, operation, index);
       const expectedLiveVersion = versionedJournalOperations[index].liveVersion;
       if (!expectedLiveVersion || ownedPathVersion(root, operation.target) !== expectedLiveVersion) {
@@ -1156,7 +1175,7 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       throw new Error('Prepared publication snapshot changed before install');
     }
     for (const [index, operation] of operations.entries()) {
-      if (!operation.replacement) continue;
+      if (!operation.replacement || retained.has(index)) continue;
       const paths = operationPaths(root, lock, operation, index);
       const preparedVersion = versionedJournalOperations[index].preparedVersion;
       if (!preparedVersion || ownedPathVersion(validationRoot, operation.target) !== preparedVersion) {
@@ -1177,13 +1196,23 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       });
     }
     for (const [index, operation] of operations.entries()) {
-      if (!operation.replacement) continue;
+      if (!operation.replacement || retained.has(index)) continue;
       const installed = operationPaths(root, lock, operation, index).target;
       const preparedIdentity = versionedJournalOperations[index].preparedIdentity;
       if (!preparedIdentity || !pathEntryExists(installed) || !sameIdentity(identityOf(installed, 'Installed publication target'), preparedIdentity)) {
         throw new Error(`Installed publication target identity changed before committed marker: ${operation.target}`);
       }
       revalidateBoundPaths(bindExistingAncestors(root, installed, 'Installed publication target'), 'Installed publication target ancestors');
+    }
+    // A retained file must still match the validated snapshot after the other
+    // installs. A mismatch rolls those installs back without touching this file.
+    for (const [index, bound] of retained) {
+      const op = versionedJournalOperations[index];
+      revalidateBoundPaths(bound, 'Retained publication target');
+      if (identityOf(resolveTarget(root, op.target), 'Retained publication target').mode !== op.preparedIdentity?.mode
+        || ownedPathVersion(root, op.target) !== op.preparedVersion) {
+        throw new Error(`Retained publication target changed before committed marker: ${op.target}`);
+      }
     }
     writeJournal(root, journalRecord(lock, options.baselineCommit, stateIdentity, 'committed', null, versionedJournalOperations), options.testing);
     await options.testing?.afterJournal?.({transactionId, phase: 'committed', operationIndex: null});

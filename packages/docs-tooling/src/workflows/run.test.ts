@@ -1,4 +1,4 @@
-import {existsSync, linkSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {existsSync, linkSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -664,6 +664,8 @@ describe('Chinese Guides source publication', () => {
     write(root, 'generated/zh-CN/manifests/guides-source-publication.json', serializeSourcePublicationManifest(currentFiles, {repositoryRoot: root}));
     write(baselineRoot, 'generated/zh-CN/manifests/guides-source-publication.json', serializeSourcePublicationManifest(baselineFiles, {repositoryRoot: baselineRoot}));
 
+    const stable = path.join(root, 'generated/zh-CN/sidebars/guides.sidebar.js');
+    const inode = statSync(stable).ino;
     await executePublicationGroup(
       {site: 'zh-CN', group: 'guides', stage: 'fetch'},
       {
@@ -675,6 +677,7 @@ describe('Chinese Guides source publication', () => {
       },
     );
 
+    expect(statSync(stable).ino).toBe(inode);
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/baseline.md'), 'utf8')).toContain('baseline');
     expect(() => readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/current.md'), 'utf8')).toThrow();
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/tools/baseline.md'), 'utf8')).toContain('baseline');
@@ -708,6 +711,9 @@ describe('Chinese Guides source publication', () => {
     write(root, 'tmp/docs-tooling/zh-CN/guides/generated/zh-CN/sidebars/tools.sidebar.js', 'new tools sidebar\n');
     write(root, 'tmp/docs-tooling/zh-CN/guides-byoc/content/zh-CN/byoc/tutorials/new.md', 'new\n');
     write(root, 'tmp/docs-tooling/zh-CN/guides-byoc/generated/zh-CN/sidebars/guides-byoc.sidebar.js', 'new byoc sidebar\n');
+    const stable = path.join(root, 'generated/zh-CN/sidebars/guides.sidebar.js');
+    writeFileSync(stable, 'new sidebar\n');
+    const inode = statSync(stable).ino;
     const nextFiles = [
       'content/zh-CN/guides/tutorials/new.md',
       'content/zh-CN/guides/tutorials/tools/new.md',
@@ -737,6 +743,7 @@ describe('Chinese Guides source publication', () => {
       {repositoryRoot: root},
     );
 
+    expect(statSync(stable).ino).toBe(inode);
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/new.md'), 'utf8')).toBe('new\n');
     expect(readFileSync(path.join(root, 'content/zh-CN/guides/tutorials/home.md'), 'utf8')).toBe('translated home stays\n');
     expect(readFileSync(path.join(root, 'content/zh-CN/byoc/tutorials/new.md'), 'utf8')).toBe('new\n');

@@ -1,6 +1,7 @@
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {
+  chmodSync,
   existsSync,
   linkSync,
   lstatSync,
@@ -50,6 +51,111 @@ function writeTree(root: string, relative: string, contents: string): string {
 }
 
 describe('atomic publication replacement', () => {
+  it('keeps identical files in the validated snapshot and ownership set without backup or install intents', async () => {
+    const root = temporaryRoot();
+    const same = writeTree(root, 'manual/stable.md', 'stable');
+    const inode = statSync(same).ino;
+    writeTree(root, 'manual/edit.md', 'old');
+    writeTree(root, 'manual/removed.md', 'obsolete');
+    const files = ['manual/stable.md', 'manual/edit.md', 'manual/new.md'];
+    const owned = [...files, 'manual/removed.md'];
+    const intents: string[] = [];
+    const validatePublication = vi.fn(({publicationRoot, ownedPaths}: atomicPublication.AtomicValidationSnapshot) => {
+      expect([...ownedPaths].sort()).toEqual([...owned].sort());
+      const copy = path.join(publicationRoot, files[0]);
+      expect(statSync(copy).ino).not.toBe(inode);
+      expect(readFileSync(copy, 'utf8')).toBe('stable');
+      expect(existsSync(path.join(publicationRoot, 'manual/removed.md'))).toBe(false);
+    });
+    await atomicReplace({
+      publicationRoot: root, baselineCommit: ownedTreeCommit(root, owned), keepIdenticalFiles: true,
+      replacements: files.map((target, i) => ({target, source: writeTree(root, `stage/${target}`, ['stable', 'changed', 'added'][i])})),
+      removals: ['manual/removed.md'], validatePublication,
+      testing: {afterJournal({phase, operationIndex}) {
+        if (operationIndex !== null) intents.push(`${phase}:${operationIndex}`);
+      }},
+    });
+    expect(validatePublication).toHaveBeenCalledOnce();
+    expect(intents).toEqual(['backup:1', 'backup:3', 'install:1', 'install:2']);
+    expect(statSync(same).ino).toBe(inode);
+    expect(readFileSync(path.join(root, 'manual/edit.md'), 'utf8')).toBe('changed');
+    expect(readFileSync(path.join(root, 'manual/new.md'), 'utf8')).toBe('added');
+    expect(existsSync(path.join(root, 'manual/removed.md'))).toBe(false);
+    expect(readdirSync(root).filter(name => name.includes('atomic-publication'))).toEqual([]);
+  });
+
+  it.each(['edit', 'replace', 'mode', 'missing'] as const)('aborts when a retained file changes during another install (%s)', async change => {
+    const root = temporaryRoot();
+    const live = writeTree(root, 'stable', 'same');
+    const other = writeTree(root, 'other', 'old');
+    const replacement = writeTree(root, 'staged/replacement', 'same');
+    const mutate = () => {
+      if (change === 'edit') writeFileSync(live, 'external edit');
+      if (change === 'replace') renameSync(replacement, live);
+      if (change === 'mode') chmodSync(live, 0o755);
+      if (change === 'missing') unlinkSync(live);
+    };
+    await expect(atomicReplace({
+      publicationRoot: root, baselineCommit: ownedTreeCommit(root, ['stable', 'other']), keepIdenticalFiles: true,
+      replacements: [
+        {source: writeTree(root, 'stage/stable', 'same'), target: 'stable'},
+        {source: writeTree(root, 'stage/other', 'new'), target: 'other'},
+      ],
+      testing: {afterRename: ({to}) => { if (to && path.basename(to) === 'other') mutate(); }},
+    })).rejects.toThrow(/retained publication/i);
+    expect(readFileSync(other, 'utf8')).toBe('old');
+    if (change === 'missing') expect(existsSync(live)).toBe(false);
+    else expect(readFileSync(live, 'utf8')).toBe(change === 'edit' ? 'external edit' : 'same');
+    expect(readdirSync(root).filter(name => name.includes('atomic-publication'))).toEqual([]);
+  });
+
+  it('keeps the full baseline check for an all-identical publication and rejects stale input', async () => {
+    const root = temporaryRoot();
+    const file = writeTree(root, 'stable', 'old');
+    const baselineCommit = ownedTreeCommit(root, ['stable']);
+    writeFileSync(file, 'new');
+    const replacement = {source: writeTree(root, 'stage/stable', 'new'), target: 'stable'};
+    const publish = (commit: string) => atomicReplace({
+      publicationRoot: root, baselineCommit: commit, keepIdenticalFiles: true, replacements: [replacement],
+    });
+    await expect(publish(baselineCommit)).rejects.toThrow(/stale publication baseline/i);
+    const inode = statSync(file).ino;
+    await publish(ownedTreeCommit(root, ['stable']));
+    expect(statSync(file).ino).toBe(inode);
+  });
+
+  it.each([true, false])('replaces a mode-only change and keeps the original default behavior (opt in %s)', async optIn => {
+    const root = temporaryRoot();
+    const target = writeTree(root, 'target', 'same');
+    const source = writeTree(root, 'stage/target', 'same');
+    if (optIn) chmodSync(target, 0o755);
+    const inode = statSync(target).ino;
+    await atomicReplace({
+      publicationRoot: root, baselineCommit: ownedTreeCommit(root, ['target']),
+      ...(optIn ? {keepIdenticalFiles: true} : {}), replacements: [{source, target: 'target'}],
+    });
+    expect(statSync(target).ino).not.toBe(inode);
+    expect(statSync(target).mode).toBe(statSync(source).mode);
+  });
+
+  it.each(['1', '2', 'committed'])('recovers changed targets and leaves a retained file intact after SIGKILL at %s', crash => {
+    const root = temporaryRoot();
+    const manual = writeTree(root, 'content/manual/version.txt', 'old');
+    const stable = writeTree(root, 'generated/sidebar.js', 'same');
+    const inode = statSync(stable).ino;
+    const paths = ['content/manual', 'generated/sidebar.js'];
+    const result = spawnSync(process.execPath, [
+      '--experimental-strip-types', path.join(import.meta.dirname, 'atomicReplace.crash-worker.ts'), root,
+      path.dirname(writeTree(root, 'stage/content/manual/version.txt', 'new')),
+      writeTree(root, 'stage/generated/sidebar.js', 'same'), ownedTreeCommit(root, paths), crash, 'retain',
+    ], {encoding: 'utf8'});
+    expect(result.signal).toBe('SIGKILL');
+    expect(ownedTreeCommit(root, paths)).toMatch(/^sha256:/);
+    expect(readFileSync(manual, 'utf8')).toBe(crash === 'committed' ? 'new' : 'old');
+    expect(statSync(stable).ino).toBe(inode);
+    expect(readdirSync(root).filter(name => name.includes('atomic-publication'))).toEqual([]);
+  });
+
   it('rejects immediate same-process publication group fence reentry', async () => {
     vi.useFakeTimers();
     const root = temporaryRoot();
