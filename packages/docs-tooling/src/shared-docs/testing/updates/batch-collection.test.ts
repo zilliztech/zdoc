@@ -226,11 +226,13 @@ async function simpleFixture(source = '## Source\nBody.\n', target = '## Target\
   return {...f, baseline}
 }
 async function observeClosure(f: Awaited<ReturnType<typeof simpleFixture>>) {
+  // A sampler test resets modules. Load the reader and its error class from the same module graph.
+  const {collectBatchPageMaterial} = await import('../../adapters/updates/guides-provider')
   const discovery = readBatchDiscoveryCapture(await replayBatchDiscovery({zdocRepository: f.root, sourceRepository: f.repo, tools: (await f.request()).pins.trustedTools},
     {fixtureBytes: Buffer.from('semantic-closure-real-inputs'), replayClockMs: 0}, {transport: f.transport}))
   const pages = []
   for (const id of f.ids) {
-    const request = await f.request(id), wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+    const request = await f.request(id), wire = await collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
     pages.push(batch.projectBatchMaterialFixture(wire, request))
   }
   return {discovery, pages, result: batch.analyzeBatchClosure({report: discovery.report, ledger: discovery.ledger, history: discovery.introductionOrder, pages})}
@@ -1332,6 +1334,7 @@ print(json.dumps({'pre': sorted(pre), 'col': sorted(col_hist)}))
 }, 120000)
 
 it('distinguishes recovered historical MDX from incomplete inputs and independent target errors', async () => {
+  const {collectBatchPageMaterial} = await import('../../adapters/updates/guides-provider')
   const f = await simpleFixture(), path = 'site/en/build-pipeline.md'
   const original = await (await import('node:fs/promises')).readFile(join(f.repo, path), 'utf8')
   const broken = original + '\n[Target](public-target.md#Target)\n\nexport const broken = ;\n'
@@ -1340,7 +1343,7 @@ it('distinguishes recovered historical MDX from incomplete inputs and independen
   const capture = async () => {
     const request = await f.request()
     request.pins.trustedTools = request.pins.master
-    const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+    const wire = await collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
     return {request, wire, page: batch.projectBatchMaterialFixture(wire, request)}
   }
   const {request, wire, page} = await capture()
@@ -1382,6 +1385,7 @@ it('distinguishes recovered historical MDX from incomplete inputs and independen
 }, 120000)
 
 it('proves a missing source predates onboarding and keeps its merge and side edges under review', async () => {
+  const {collectBatchPageMaterial} = await import('../../adapters/updates/guides-provider')
   const f = await simpleFixture(), path = 'site/en/build-pipeline.md'
   const original = await (await import('node:fs/promises')).readFile(join(f.repo, path), 'utf8')
   await git(f.repo, 'rm', path)
@@ -1400,7 +1404,7 @@ it('proves a missing source predates onboarding and keeps its merge and side edg
   expect(result.selected?.memberIds).toEqual(['build-pipeline'])
   const request = await f.request()
   request.pins.trustedTools = request.pins.master
-  const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const wire = await collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
   const check = await pythonMaterialVerifier()
   await check(wire, 'accepted', wire.material.base, discovery.ledger)
   const joins = pages[0].absenceJoins!
