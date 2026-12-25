@@ -157,6 +157,11 @@ test('site validation resolves HEAD^1 as comparison base for pull_request synthe
       `base_sha=${newMasterSha}`,
     );
 
+    assert.equal(
+      runComparison({GITHUB_EVENT_NAME: 'pull_request_review', BASE_SHA: oldMasterSha, PR_HEAD_SHA: prHeadSha}),
+      `base_sha=${newMasterSha}`,
+    );
+
     // Diffing newMasterSha..mergeSha yields only README.md (not master's shared-docs change).
     const changed = git('diff', '--name-only', newMasterSha, mergeSha).split('\n').filter(Boolean);
     assert.deepEqual(changed, ['README.md']);
@@ -242,6 +247,9 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
 
     assert.equal(runScope({GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/master'}), 'skip_content=true');
     assert.equal(runScope({GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/dev'}), 'skip_content=false');
+    // GITHUB_BASE_REF is unavailable on pull_request_review.
+    assert.equal(scopeStep.env.PR_BASE_REF, '${{ github.event.pull_request.base.ref }}');
+    assert.equal(runScope({GITHUB_EVENT_NAME: 'pull_request_review', PR_BASE_REF: 'master', BASE_SHA: devBaseSha}), 'skip_content=true');
     assert.equal(runScope({GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'master', BASE_SHA: masterBaseSha}), 'skip_content=true');
     assert.equal(
       runScope({GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'feat/parent', BASE_SHA: masterBaseSha}),
@@ -295,7 +303,7 @@ test('pull requests run the post-sync Guides checks before merge', async () => {
   assert.ok(command.includes('fetch-guides-publish-mode.test.js'));
   const step = site.tooling_checks.steps.find(step => step.run === command);
   assert.ok(step, 'Run the same Guides tests in PR validation and after the tooling sync');
-  assert.equal(step.if, "github.event_name == 'pull_request'");
+  assert.equal(step.if, "github.event_name == 'pull_request' || github.event_name == 'pull_request_review'");
   assert.equal(step['continue-on-error'], undefined);
   assert.ok(site.site_validation.needs.includes('tooling_checks'));
   assert.equal(site.site_validation.env.TOOLING_RESULT, '${{ needs.tooling_checks.result }}');
@@ -671,7 +679,7 @@ test('the sync candidate rehearsal blocks merges on the exact composition the sy
   // Pull-request-only: master pushes are rehearsed by the sync itself and
   // dispatched candidate validation checks an already-composed tree.
   assert.match(job, /name: Sync candidate rehearsal \(blocking\)/);
-  assert.match(job, /if: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+  assert.equal(yaml.load(workflow).jobs.sync_candidate_rehearsal.if, "${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_review' }}");
   assert.match(job, /timeout-minutes: 40/);
   // The event preview supplies the immutable head, including for forks.
   const rehearsalCheckout = job.match(/- uses: actions\/checkout@v5\n        with:\n(?:          .*\n)*?          fetch-depth: 0\n          filter: blob:none/);

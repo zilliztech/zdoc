@@ -318,7 +318,7 @@ test('the lane documentation contract test is integrated into package scripts, t
 
 test('generated lanes declare translation.publication_locales; shared-docs lanes load unchanged', () => {
   const configs = loadAllLaneConfigs()
-  const declared = {rest: ['zh-CN', 'ja-JP'], cli: ['zh-CN', 'ja-JP'], terraform: ['zh-CN', 'ja-JP'], 'cloud-sdk': ['zh-CN']}
+  const declared = {rest: ['zh-CN', 'ja-JP'], cli: ['zh-CN', 'ja-JP'], terraform: ['zh-CN', 'ja-JP'], 'cloud-sdk': ['zh-CN', 'ja-JP']}
   for (const laneId of GENERATED_REFERENCE_LANE_IDS) {
     assert.deepEqual(configs[laneId].translation.publication_locales, declared[laneId], laneId)
   }

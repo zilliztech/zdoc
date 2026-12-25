@@ -165,6 +165,12 @@ TEXT 字段支持空值。要启用此功能，请将 nullable 设置为 True。
 - 使用 `TEXT` 字段作为输入的 BM25 或 MinHash Function 必须在创建 Collection 时定义。之后无法通过 `add_function_field` 或 `AlterCollectionSchema` 添加，即使现有 Collection 为空，因为 Zilliz Cloud 无法根据已存储的 `TEXT` 值回填 Function 的输出。要向现有 Collection 添加此类 Function，请使用 `VARCHAR` 输入字段，或在 Schema 中包含该 Function 重新创建 Collection。有关添加 Function 及其生成的向量字段的详细信息，请参阅[修改 Collection Schema](./add-fields-to-an-existing-collection#add-a-function-and-its-generated-vector-field)。
 - 文本 Embedding Function 也必须在创建 Collection 时定义。不支持在运行时添加。
 
+<Admonition type="info" title="说明">
+
+在兼容 Milvus v3.0.x 的集群上，当 `enable_analyzer` 和 `enable_match` 均设置为 `True` 时，`TEXT` 字段支持 `TEXT_MATCH` 和 `PHRASE_MATCH`。详情请参见 [短语匹配](./phrase-match)。
+
+</Admonition>
+
 ## 选择 TEXT 还是 VARCHAR\{#choose-text-or-varchar}
 
 `TEXT` 和 `VARCHAR` 都用于存储字符串值，但适用于不同的应用需求。对于用于标识、分类或过滤 Entity 的短小且长度有界的元数据，请使用 `VARCHAR`。对于可为 LLM 或 Agent 提供足够上下文以读取、引用、总结或构建 Prompt 的较长源内容，请使用 `TEXT`。
