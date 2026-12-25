@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 针对 Milvus 集合分区的操作，通过 /v2/vectordb/partitions/* 提供。
 
+使用 `MilvusPartitionsClient` 管理 Milvus collection 中的分区。
+
 ## 客户端\{#client}
 
 ```python

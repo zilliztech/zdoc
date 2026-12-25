@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 按区域划分的 Pipeline 客户端，新增 Notebook 版本发布、运行触发与轮询以及日志便捷辅助功能。
 
+限定在某个区域范围内的 Pipeline 客户端。它提供便捷的辅助功能，用于发布 Notebook 版本、触发和轮询 Pipeline 运行以及处理日志。
+
 ## 客户端\{#client}
 
 ```python

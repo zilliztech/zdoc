@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 用于处理 `/v2/vectordb/databases/*` 下 Milvus 逻辑数据库操作的服务。
 
+使用 `MilvusDatabasesClient` 处理 Milvus 中的逻辑数据库。路由分组在 `/v2/vectordb/databases/*` 下。
+
+客户端实现由 `zilliz_sdk.data.milvus_rest` 提供。
+
 ## 客户端\{#client}
 
 ```python

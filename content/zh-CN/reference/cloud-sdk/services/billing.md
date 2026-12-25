@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 控制平面计费命名空间，提供 `client.billing.usage` 和 `client.billing.invoices`。
 
+全局计费命名空间由 `zilliz_sdk.control.billing` 模块中的 `BillingClient` 类实现。它暴露子命名空间 `client.billing.usage` 和 `client.billing.invoices`。
+
 ## 客户端\{#client}
 
 ```python

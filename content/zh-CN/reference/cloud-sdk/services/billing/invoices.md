@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局发票客户端，新增了对 PDF 数据进行经过校验的 Base64 解码并转换为字节的功能。
 
+`zilliz_sdk.control.invoices` 中的 `InvoicesClient` 类表示全局发票命名空间，并增加了将 Base64 PDF 数据经校验解码为字节的功能。
+
 ## 客户端\{#client}
 
 ```python

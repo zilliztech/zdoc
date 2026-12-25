@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 `/v2/vectordb/users/*` 暴露的 Milvus 数据库用户管理操作，仅在 Dedicated 上可用。
 
+`MilvusUsersClient` 提供用于管理 Milvus 数据库用户的操作。其方法面向 `/v2/vectordb/users/*` 端点，仅适用于 Dedicated。
+
 ## 客户端\{#client}
 
 ```python

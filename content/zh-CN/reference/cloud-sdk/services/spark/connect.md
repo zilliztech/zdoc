@@ -19,11 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 ComputeProxy/Prepare 准备集群，并返回连接到该集群的 SparkSession。
 
-To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.
-driver_cu defaults to executor_cu. Omit all three to use the service default.
-Exiting a ``with client.spark.connect() as spark:`` block only closes the local Spark
-session (preserving the warm remote cluster); use ``client.spark.cluster()`` to stop
-the remote companion cluster automatically on exit.
+若要在固定集群大小上运行，请传入 `executor_cu`（1、2、4 或 8）以及 `executor_count`。省略 `driver_cu` 时，其默认值为 `executor_cu`；省略这三个参数则使用服务默认值。退出 ``with client.spark.connect() as spark:`` 块只会关闭本地 Spark 会话，并保持热状态的远程集群继续运行。若要在退出时自动停止远程配套集群，请使用 ``client.spark.cluster()``。
 
 ## 请求语法\{#request-syntax}
 
@@ -59,98 +55,98 @@ connect(
 
 - **driver_cu** (*int | None*) -
 
-    Driver compute units.
+    分配给 Spark 驱动器的计算单元。
 - **executor_cu** (*int | None*) -
 
-    Executor compute units.
+    执行器计算单元（1、2、4 或 8），与 `executor_count` 一起用于选择固定集群大小。
 - **executor_count** (*int | None*) -
 
-    Number of Spark executors.
+    选择固定集群大小时使用的 Spark 执行器数量。
 - **rpc_timeout** (*float*) -
 
-    Timeout in seconds for gRPC calls.
+    gRPC 调用的时间限制（秒）。
 - **max_transient_unavailable** (*int*) -
 
-    Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster.
+    等待集群时，对瞬时 `UNAVAILABLE` 错误的重试次数上限。
 - **on_stage** (*Callable[[PrepareStatus], None] | None*) -
 
-    Optional callback invoked with each `PrepareStatus` update.
+    接收每次 `PrepareStatus` 更新的回调（如果提供）。
 - **collect_row_limit** (*int | None*) -
 
-    Maximum number of rows a Spark DataFrame action may collect.
+    Spark DataFrame 操作可收集的行数上限。
 - **enable_row_cap** (*bool*) -
 
-    Enforce the client-side collect row limit.
+    启用后，对从 Spark DataFrame 收集的行数强制执行客户端限制。
 - **enable_progress** (*bool*) -
 
-    Show Spark progress output.
+    控制是否显示 Spark 进度输出。
 - **enable_cell_tags** (*bool*) -
 
-    Attach cell-correlation tags to Spark requests.
+    控制是否将单元格关联标签附加到 Spark 请求。
 - **session_tags** (*Sequence[str]*) -
 
-    Additional Spark session tags.
+    要附加到 Spark 会话的额外标签。
 - **max_retries** (*int | None*) -
 
-    Maximum number of retries.
+    重试尝试次数的上限。
 - **force_rebuild** (*bool*) -
 
-    Force the compute cluster to rebuild.
+    为 true 时，强制重新构建计算集群。
 - **target** (*str | None*) -
 
-    Explicit gRPC target endpoint.
+    显式指定的 gRPC 目标端点。
 - **insecure** (*bool | None*) -
 
-    Use an insecure (plaintext) gRPC channel.
+    是否使用不安全的明文 gRPC 通道。
 - **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    Additional gRPC channel options as `(name, value)` pairs.
+    额外的 gRPC 通道选项，以 `(name, value)` 对的形式提供。
 - **root_certificates** (*bytes | None*) -
 
-    PEM-encoded root certificates for TLS verification.
+    用于验证 TLS 的 PEM 编码根证书。
 - **user_id** (*str | None*) -
 
-    Organization member user ID.
+    组织成员的用户 ID。
 - **session_id** (*str | None*) -
 
-    Spark Connect session ID.
+    Spark Connect 会话的会话标识符。
 - **params** (*Mapping[str, str] | None*) -
 
-    Additional Spark Connect channel parameters.
+    应用于 Spark Connect 通道的额外参数。
 - **frame_output** (*Callable[[Any], dict[str, Any]] | None*) -
 
-    Optional callback converting a Spark DataFrame result to a dict.
+    将 Spark DataFrame 结果转换为 dict 的可选回调。
 
 **传输层参数:**
 
-Transport keyword arguments are omitted from the parameter list above; the method signature shows which ones the method accepts.
+传输关键字参数未在上方参数列表中列出；方法签名显示了该方法接受哪些参数。
 
 - **extra_query** (*Mapping[str, Any] | None*) -
 
-    Additional query-string parameters merged into the request query. For region-plane operations, values that conflict with the client's `project_id` or `region_id` raise `ContextMismatchError`.
+    合并到请求查询中的额外查询字符串参数。对于区域平面操作，与客户端的 `project_id` 或 `region_id` 冲突的值会引发 `ContextMismatchError`。
 - **extra_body** (*Mapping[str, Any] | None*) -
 
-    Additional JSON body fields merged into the request body on operations that send a body.
+    在发送请求体的操作中，合并到请求体中的额外 JSON 体字段。
 - **extra_headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers merged into the request headers.
+    合并到请求头中的额外 HTTP 头。
 - **return_raw** (*bool*) -
 
-    Return the full response envelope (`code` and `data`) instead of the unwrapped `data` payload. Not accepted by `iter_*` helpers.
+    返回完整响应信封（`code` 和 `data`），而不是解包后的 `data` 负载。`iter_*` 辅助方法不接受此参数。
 - **timeout** (*float | tuple[float, float] | None*) -
 
-    Request timeout in seconds (`(connect, read)` tuple or a single value); on connect helpers it is passed to the underlying client. `None` uses the client default (`(10.0, 60.0)` for HTTP; SSE requests default to `(10.0, 310.0)`). On polling helpers that also accept `poll_interval`, `timeout` bounds the overall wait and `request_timeout` bounds each HTTP request.
+    请求超时时间（秒）（`(connect, read)` 元组或单个值）；在连接辅助方法上，它会传递给底层客户端。`None` 使用客户端默认值（HTTP 为 `(10.0, 60.0)`；SSE 请求默认为 `(10.0, 310.0)`）。在同样接受 `poll_interval` 的轮询辅助方法上，`timeout` 限制总等待时间，而 `request_timeout` 限制每个 HTTP 请求。
 - **max_pages** (*int*) -
 
-    Maximum number of pages walked by `iter_*` helpers.
+    `iter_*` 辅助方法遍历的最大页数。
 - **poll_interval** (*float*) -
 
-    Delay in seconds between status polls on helpers that wait for a terminal state.
+    在等待终止状态的辅助方法上，状态轮询之间的延迟秒数。
 - **stream** (*bool*) -
 
-    Request a streaming response on streaming methods.
+    在流式方法上请求流式响应。
 
-HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s`, `1.0s`) on timeouts, connection errors, and HTTP `500`/`502`/`503`/`504`; other methods are not retried automatically.
+HTTP `GET` 请求在超时、连接错误以及 HTTP `500`/`502`/`503`/`504` 时最多重试 3 次，采用指数退避（`0.5s`、`1.0s`）；其他方法不会自动重试。
 
 **返回类型:**
 

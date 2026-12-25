@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 处理 /v2/vectordb/roles/* 下用于角色的 Milvus 访问控制操作，仅适用于 Dedicated。
 
+此服务涵盖 Milvus 访问控制角色操作。其请求使用 `/v2/vectordb/roles/*` 路径，且仅在 Dedicated 上受支持。
+
 ## 客户端\{#client}
 
 ```python

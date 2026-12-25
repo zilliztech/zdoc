@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 整合按需计算操作的全局集群控制平面客户端。
 
+`ClustersClient` 为集群提供全局控制平面操作，并整合按需计算操作。该客户端定义在 `zilliz_sdk.control.clusters` 中。
+
 ## 客户端\{#client}
 
 ```python

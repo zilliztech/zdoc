@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 `GeneratedUsageClient` 暴露的全局控制平面用量操作。
 
+为用量服务提供全局控制平面操作。
+
+这些操作通过 `GeneratedUsageClient` 提供，该类来自 `zilliz_sdk.control._generated.global_plane.usage` 模块。
+
 ## 客户端\{#client}
 
 ```python

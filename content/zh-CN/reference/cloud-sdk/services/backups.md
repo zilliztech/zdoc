@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局平面中备份的控制平面操作。
 
+通过 `zilliz_sdk.control._generated.global_plane.backups` 模块中的 `GeneratedBackupsClient` 暴露全局控制平面备份操作。
+
 ## 客户端\{#client}
 
 ```python

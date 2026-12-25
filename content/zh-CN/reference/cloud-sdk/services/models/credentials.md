@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 用于模型凭证的区域级、项目范围客户端（`client.models.credentials`）。
 
+使用 `client.models.credentials` 处理作用域限定为单个区域和项目的模型凭据。此服务由 `zilliz_sdk.data.models` 模块中的 `ModelCredentialsClient` 实现。
+
 ## 客户端\{#client}
 
 ```python

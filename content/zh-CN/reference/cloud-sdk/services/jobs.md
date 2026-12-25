@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局控制平面上的任务操作。
 
+`jobs` 服务对全局控制平面上的作业客户端操作进行分组。其客户端类为 `GeneratedJobsClient`。
+
 ## 客户端\{#client}
 
 ```python

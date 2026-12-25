@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 用于按需 Ray 集群的数据面客户端，通过 Compute Gateway 连接。
 
+`zilliz_sdk.data.ray` 中的 `RayDataClient` 是通过 Compute Gateway 处理按需 Ray 集群的数据平面入口点。
+
 ## 客户端\{#client}
 
 ```python

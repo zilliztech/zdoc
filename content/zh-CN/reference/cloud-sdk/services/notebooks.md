@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 区域范围的 Notebook 客户端，提供单元格编辑、版本管理和执行辅助功能。
 
+NotebooksClient 提供区域范围的 Notebook 工作流，包括单元格编辑、版本管理和执行辅助功能。
+
 ## 客户端\{#client}
 
 ```python

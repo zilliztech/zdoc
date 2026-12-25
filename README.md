@@ -216,9 +216,9 @@ Logical content ownership above is distinct from Git branch ownership. [`deploy/
 
 #### Locale activation lockstep
 
-Each generated-reference lane declares which localized derivation sets the sync candidate regenerates in its `lane.yaml` under `translation.publication_locales` (`rest`/`cli` are live for zh-CN + ja-JP; `terraform` and `cloud-sdk` are zh-CN-only today). `scripts/docs-workflow/sync-derived-paths.js` derives the regeneration phases and the contract universe from those declarations, and `pnpm check:sync-policy` fails any master PR — and re-verifies at sync time — when the declarations and `deploy/contracts/master-tooling-sync.json` `candidateDerivedPaths` disagree in either direction.
+Each generated-reference lane declares which localized derivation sets the sync candidate regenerates in its `lane.yaml` under `translation.publication_locales` (all four lanes declare zh-CN and ja-JP). `scripts/docs-workflow/sync-derived-paths.js` derives the regeneration phases and the contract universe from those declarations, and `pnpm check:sync-policy` fails any master PR — and re-verifies at sync time — when the declarations and `deploy/contracts/master-tooling-sync.json` `candidateDerivedPaths` disagree in either direction.
 
-To activate a lane locale (for example the terraform or cloud-sdk ja-JP flip), land **one** reviewed PR that updates these two declarations together:
+To activate a lane locale, land **one** reviewed PR that updates these two declarations together:
 
 1. the locale in that lane's `translation.publication_locales`, and
 2. the locale's derived paths under `candidateDerivedPaths` in `deploy/contracts/master-tooling-sync.json`.

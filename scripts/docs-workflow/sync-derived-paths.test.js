@@ -46,9 +46,13 @@ test('activating terraform ja pulls exactly its two paths into the active set', 
   ]);
 });
 
-test('cloud-sdk has no ja group until its wiring PR adds one', () => {
-  assert.equal('ja-JP' in LANE_PUBLICATION_PATH_GROUPS['cloud-sdk'], false);
-  assert.ok(GENERATED_LANE_IDS.includes('cloud-sdk'));
+test('cloud-sdk Japanese publication adds only the manifest and localized pages', () => {
+  const dormant = activeDerivedPaths({publicationLocales: {...COMMITTED_DECLARATIONS, 'cloud-sdk': ['zh-CN']}});
+  const active = activeDerivedPaths({publicationLocales: COMMITTED_DECLARATIONS});
+  assert.deepEqual(active.filter(p => !dormant.includes(p)).sort(), [
+    'generated/ja-JP/manifests/cloud-sdk-derivation.json',
+    'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk',
+  ]);
 });
 
 test('every group path is unique inside a lane and across the reconcile set', () => {

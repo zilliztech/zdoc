@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Milvus 实体与向量的操作，包括 search、query、get、insert、upsert 和 delete。
 
+此服务公开对实体和向量的 Milvus 操作，包括 search、query、get、insert、upsert 和 delete。可通过 `MilvusVectorsClient` 访问，该类定义在 `zilliz_sdk.data.milvus_rest` 中。
+
 ## 客户端\{#client}
 
 ```python

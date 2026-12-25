@@ -19,12 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 将本地文件或目录上传到托管卷，支持分片传输和重试。
 
-Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:
-uploading a single file to a non-empty target without a trailing ``/`` (for example
-``"volume://vol/dir/file.parquet"`` or ``remote_path="dir/file.parquet"``) writes directly to that
-exact object key, whereas an empty target, a trailing ``/`` (``"dir/"``), or a directory source
-treats ``remote_path`` as a target directory prefix. Pass ``exact_path=True`` or ``exact_path=False``
-explicitly to override this inference.
+省略 ``exact_path`` 时，上传行为遵循 ``zilliz volume cp`` 和 ``s3 cp`` 的尾斜杠约定。如果将单个文件上传到非空且不以 ``/`` 结尾的目标（例如 ``"volume://vol/dir/file.parquet"`` 或 ``remote_path="dir/file.parquet"``），该文件会被直接写入该确切对象键。相反，空目标、以 ``/`` 结尾的目标（``"dir/"``）或目录源会将 ``remote_path`` 视为目录前缀。设置 ``exact_path=True`` 或 ``exact_path=False`` 可覆盖推断出的行为。
 
 ## 请求语法\{#request-syntax}
 
@@ -52,73 +47,73 @@ upload(
 
     **[REQUIRED]**
 
-    Name of the volume.
+    接收上传内容的目标卷名称。
 - **source** (*str | os.PathLike[str]*) -
 
     **[REQUIRED]**
 
-    Local file or directory to upload.
+    要上传的本地文件或目录的路径。
 - **remote_path** (*str*) -
 
-    Remote volume path.
+    本地文件或目录上传到目标卷中的路径。
 - **exact_path** (*bool | None*) -
 
-    Force exact object-key (`True`) or directory-prefix (`False`) upload semantics.
+    设置后，为上传选择精确对象键语义（`True`）或目录前缀语义（`False`）。
 - **concurrency** (*int*) -
 
-    Maximum number of concurrent upload parts.
+    并发处理的上传分片的最大数量。
 - **part_size** (*int*) -
 
-    Multipart upload part size in bytes (0 uses the default).
+    每个多部分上传分片的大小（字节）；值为 0 时使用默认值。
 - **policy** (*str*) -
 
-    Upload conflict policy (for example, `skip-if-same-size` or `overwrite`).
+    上传的冲突处理策略，例如 `skip-if-same-size` 或 `overwrite`。
 - **max_retries** (*int*) -
 
-    Maximum number of retries.
+    限制上传操作的重试次数。
 - **retry_interval** (*float*) -
 
-    Delay in seconds between upload retries.
+    每次重试失败的上传尝试前的延迟（秒）。
 - **on_bytes** (*Callable[[int], None] | None*) -
 
-    Optional progress callback invoked with the number of bytes uploaded.
+    可选回调，调用时传入已上传的字节数，用于报告进度。
 - **options** (*UploadOptions | None*) -
 
-    Upload options bundle (`UploadOptions`); overrides the individual upload tuning parameters when provided.
+    可选的 `UploadOptions` 配置包；提供后将优先于各个上传调优参数。
 - **storage_endpoint_override** (*str | None*) -
 
-    Optional storage endpoint override.
+    可选的存储端点，用于覆盖此次上传的默认端点。
 
 **传输层参数:**
 
-Transport keyword arguments are omitted from the parameter list above; the method signature shows which ones the method accepts.
+传输关键字参数未在上方参数列表中列出；方法签名显示了该方法接受哪些参数。
 
 - **extra_query** (*Mapping[str, Any] | None*) -
 
-    Additional query-string parameters merged into the request query. For region-plane operations, values that conflict with the client's `project_id` or `region_id` raise `ContextMismatchError`.
+    合并到请求查询中的额外查询字符串参数。对于区域平面操作，与客户端的 `project_id` 或 `region_id` 冲突的值会引发 `ContextMismatchError`。
 - **extra_body** (*Mapping[str, Any] | None*) -
 
-    Additional JSON body fields merged into the request body on operations that send a body.
+    在发送请求体的操作中，合并到请求体中的额外 JSON 体字段。
 - **extra_headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers merged into the request headers.
+    合并到请求头中的额外 HTTP 头。
 - **return_raw** (*bool*) -
 
-    Return the full response envelope (`code` and `data`) instead of the unwrapped `data` payload. Not accepted by `iter_*` helpers.
+    返回完整响应信封（`code` 和 `data`），而不是解包后的 `data` 负载。`iter_*` 辅助方法不接受此参数。
 - **timeout** (*float | tuple[float, float] | None*) -
 
-    Request timeout in seconds (`(connect, read)` tuple or a single value); on connect helpers it is passed to the underlying client. `None` uses the client default (`(10.0, 60.0)` for HTTP; SSE requests default to `(10.0, 310.0)`). On polling helpers that also accept `poll_interval`, `timeout` bounds the overall wait and `request_timeout` bounds each HTTP request.
+    请求超时时间（秒）（`(connect, read)` 元组或单个值）；在连接辅助方法上，它会传递给底层客户端。`None` 使用客户端默认值（HTTP 为 `(10.0, 60.0)`；SSE 请求默认为 `(10.0, 310.0)`）。在同样接受 `poll_interval` 的轮询辅助方法上，`timeout` 限制总等待时间，而 `request_timeout` 限制每个 HTTP 请求。
 - **max_pages** (*int*) -
 
-    Maximum number of pages walked by `iter_*` helpers.
+    `iter_*` 辅助方法遍历的最大页数。
 - **poll_interval** (*float*) -
 
-    Delay in seconds between status polls on helpers that wait for a terminal state.
+    在等待终止状态的辅助方法上，状态轮询之间的延迟秒数。
 - **stream** (*bool*) -
 
-    Request a streaming response on streaming methods.
+    在流式方法上请求流式响应。
 
-HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s`, `1.0s`) on timeouts, connection errors, and HTTP `500`/`502`/`503`/`504`; other methods are not retried automatically.
+HTTP `GET` 请求在超时、连接错误以及 HTTP `500`/`502`/`503`/`504` 时最多重试 3 次，采用指数退避（`0.5s`、`1.0s`）；其他方法不会自动重试。
 
 **返回类型:**
 

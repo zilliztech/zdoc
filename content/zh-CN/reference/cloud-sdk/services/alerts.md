@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 用于与告警相关的全局控制面操作的生成客户端。
 
+`zilliz_sdk.control._generated.global_plane.alerts` 模块中的 `GeneratedAlertsClient` 类暴露 alerts 服务生成的全局控制平面操作。
+
 ## 客户端\{#client}
 
 ```python

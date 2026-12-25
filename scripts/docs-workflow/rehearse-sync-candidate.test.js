@@ -14,7 +14,7 @@ const LIVE_DECLARATIONS = Object.freeze({
   rest: ['zh-CN', 'ja-JP'],
   cli: ['zh-CN', 'ja-JP'],
   terraform: ['zh-CN', 'ja-JP'],
-  'cloud-sdk': ['zh-CN'],
+  'cloud-sdk': ['zh-CN', 'ja-JP'],
 });
 const repositoryRoot = path.resolve(__dirname, '../..');
 const contract = loadContract({cwd: repositoryRoot});

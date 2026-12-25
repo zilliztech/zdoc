@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 统一模型网关数据面（`/v2/model`）和区域控制面（`/v2/models`）的客户端。
 
+此客户端涵盖 Unified Model Gateway 数据平面（`/v2/model`）和区域控制平面（`/v2/models`）。
+
 ## 客户端\{#client}
 
 ```python

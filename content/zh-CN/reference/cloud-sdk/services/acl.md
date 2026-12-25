@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 AclClient 提供全局 ACL（RBAC）控制面接口，以简洁的资源名称暴露生成的 V2 操作。
 
+AclClient 位于 zilliz_sdk.control.acl，提供全局 ACL（RBAC）控制平面接口。它以简洁的资源名称对外暴露生成的 V2 操作。
+
 ## 客户端\{#client}
 
 ```python

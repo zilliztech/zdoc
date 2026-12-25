@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局控制平面中针对 `on_demand_compute` 的控制平面操作。
 
+此服务公开全局平面中 `on_demand_compute` 的控制平面操作。这些操作可通过 `GeneratedOnDemandComputeClient` 使用，该类定义在 `zilliz_sdk.control._generated.global_plane.on_demand_compute` 模块中。
+
 ## 客户端\{#client}
 
 ```python

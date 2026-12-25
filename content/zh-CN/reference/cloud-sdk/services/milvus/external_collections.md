@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 `/v2/vectordb/jobs/external_collection/*` 下的 Milvus 外部集合作业操作。
 
+使用 `MilvusExternalCollectionsClient` 管理 Milvus 中外部 collection 的任务。
+
 ## 客户端\{#client}
 
 ```python

@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 用于管理 /v2/vectordb/collections/* 下 Milvus 集合的操作。
 
+提供管理 Milvus collection 的操作，暴露在 /v2/vectordb/collections/* 路径下。
+
+`zilliz_sdk.data.milvus_rest` 中的 `MilvusCollectionsClient` 提供对这些操作的访问。
+
 ## 客户端\{#client}
 
 ```python

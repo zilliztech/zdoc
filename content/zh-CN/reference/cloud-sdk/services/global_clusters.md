@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 global_clusters 服务的全局控制平面操作，由 GeneratedGlobalClustersClient 提供。
 
+封装 global_clusters 的控制平面操作。针对此服务发出请求时，请使用 GeneratedGlobalClustersClient。
+
 ## 客户端\{#client}
 
 ```python

@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Milvus 的集合别名操作，涵盖 /v2/vectordb/aliases/* 端点。
 
+此服务通过 `/v2/vectordb/aliases/*` 端点管理 Milvus 中的 collection 别名。它实现在 `zilliz_sdk.data.milvus_rest` 模块中。
+
 ## 客户端\{#client}
 
 ```python

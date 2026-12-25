@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 公开计算规格和 Ray 运行时信息的区域元数据。
 
+`EnvironmentsClient` 类提供区域元数据，包括计算规格和 Ray 运行时信息。它定义在 `zilliz_sdk.control.environments` 模块中。
+
 ## 客户端\{#client}
 
 ```python

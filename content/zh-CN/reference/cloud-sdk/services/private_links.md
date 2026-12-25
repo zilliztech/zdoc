@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 私有链接相关的全局控制平面操作。
 
+`GeneratedPrivateLinksClient` 为全局平面中的私有链接提供控制平面操作。
+
+其实现位于 `zilliz_sdk.control._generated.global_plane.private_links` 模块中。
+
 ## 客户端\{#client}
 
 ```python

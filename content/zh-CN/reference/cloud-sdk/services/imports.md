@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局控制平面上与导入相关的操作。
 
+`imports` 挂载点公开 `GeneratedImportsClient` 类（定义在 `zilliz_sdk.control._generated.global_plane.imports` 中），用于管理全局控制平面上的导入操作。
+
 ## 客户端\{#client}
 
 ```python
