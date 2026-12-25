@@ -1438,7 +1438,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/phrase-match.md",
-      "sha256": "32bbc178277a2bdd73ff2f7c84f458c75b2b9fad9db5fe55ff0f9514d3192ddf",
+      "sha256": "14fb4818867a7d52902cdf9c2ec613bc9bdeded4d0618e65415584d8671f6191",
       "docToken": "zh-phrase-match",
       "revisionId": null
     },
@@ -3172,7 +3172,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/phrase-match.md",
-      "sha256": "145af26f372b7b7261320a34ad14b4549f1aa7d0bf4000e10dd9ea5f8304bf6f",
+      "sha256": "4a649cb77ad92a8aa959c98309837dac7b5b4152e1b705fdf324b7dfca317c30",
       "docToken": "zh-phrase-match",
       "revisionId": null
     },

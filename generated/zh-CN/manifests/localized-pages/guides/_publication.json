@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "399368c51fa150d3bc0555b55bd5b9ced723fc551008992c5dd7be44ee0358a5",
+  "effective_sha256": "9ddda8d13b4d9133141dd8ead3e209adc5f456c0e6c69259c4c63e27ff82edba",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1299,7 +1299,7 @@
       "page": "phrase-match",
       "page_url": "tutorials/development/search-and-query/phrase-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json",
-      "output_sha256": "145af26f372b7b7261320a34ad14b4549f1aa7d0bf4000e10dd9ea5f8304bf6f"
+      "output_sha256": "4a649cb77ad92a8aa959c98309837dac7b5b4152e1b705fdf324b7dfca317c30"
     },
     {
       "page": "pinyin-filter",

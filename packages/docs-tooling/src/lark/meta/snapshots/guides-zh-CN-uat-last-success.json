@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-25T04:15:00.784Z",
+  "generated_at": "2026-12-25T08:03:18.775Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -5400,7 +5400,7 @@
         "group": "guides",
         "page": "phrase-match",
         "page_url": "tutorials/development/search-and-query/phrase-match",
-        "inputs_sha256": "e2baad99492911d50d2bf7b215fe280c0bd8fbdf44e8b5291843e0803ef7f57c",
+        "inputs_sha256": "2808678defbb9136c8e20923956105c4c649ccc8b1ec79d6224f12b276e23a7f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json"
       }
     },
@@ -6946,7 +6946,7 @@
         "group": "guides",
         "page": "use-geometry-field",
         "page_url": "tutorials/development/schema/use-geometry-field",
-        "inputs_sha256": "c87153a3b1be32408920d9b371129a6588cd4076eef157ad21da6bca5b0c70b3",
+        "inputs_sha256": "d62b83c4ac05fac8609bd507296e029c0205ea4fe7c3dbede689db7d9a641b86",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json"
       }
     },
@@ -22867,7 +22867,7 @@
         "group": "guides",
         "page": "use-geometry-field",
         "page_url": "tutorials/development/schema/use-geometry-field",
-        "inputs_sha256": "c87153a3b1be32408920d9b371129a6588cd4076eef157ad21da6bca5b0c70b3",
+        "inputs_sha256": "d62b83c4ac05fac8609bd507296e029c0205ea4fe7c3dbede689db7d9a641b86",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json"
       }
     },
@@ -23114,7 +23114,7 @@
         "group": "guides",
         "page": "phrase-match",
         "page_url": "tutorials/development/search-and-query/phrase-match",
-        "inputs_sha256": "e2baad99492911d50d2bf7b215fe280c0bd8fbdf44e8b5291843e0803ef7f57c",
+        "inputs_sha256": "2808678defbb9136c8e20923956105c4c649ccc8b1ec79d6224f12b276e23a7f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/phrase-match.json"
       }
     },

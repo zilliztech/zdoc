@@ -52,11 +52,9 @@ import TabItem from '@theme/TabItem';
 
 短语匹配适用于 `VARCHAR` 字段；在兼容 Milvus v3.0.x 的集群上，也适用于 `TEXT` 字段。
 
-要启用短语匹配，请通过将 `enable_analyzer` 和 `enable_match` 参数都设置为 `True` 来配置 Collection Schema。此配置会对文本进行分词，并基于位置信息构建倒排索引，从而实现高效的短语匹配查询。
-
 ### 定义字段类型\{#define-schema-fields}
 
-若要为特定的 `VARCHAR` 或 `TEXT` 字段启用短语匹配，请在定义字段 Schema 时将 `enable_analyzer` 和 `enable_match` 参数都设置为 `True`。
+若要为特定的 `VARCHAR` 或 `TEXT` 字段启用短语匹配，请在定义字段 Schema 时将 `enable_analyzer` 和 `enable_match` 参数都设置为 `True`。启用后，Zilliz Cloud 会对文本进行分词，并构建包含词元位置信息的倒排索引，从而高效地执行短语匹配查询。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -1164,7 +1162,7 @@ zilliz collection query --collection-name tech_articles --filter "PHRASE_MATCH(t
 </TabItem>
 </Tabs>
 
-- `field_name`：您执行短语匹配的`VARCHAR`或`TEXT`字段的名称。
+- `field_name`：已启用匹配功能的 `VARCHAR` 或 `TEXT` 字段的名称。
 
 - `phrase`：要搜索的确切短语。
 

@@ -5,8 +5,8 @@
   "page": "use-geometry-field",
   "page_url": "tutorials/development/schema/use-geometry-field",
   "inputs": {
-    "master_commit": "b6f19b8599cd6085ad39e49fe4d1b4cb5aa74c1e",
-    "dev_commit": "bb3c11d9985e889d772fa68a7c24a9e3bb748302",
+    "master_commit": "b2cef94bf84fc571e29352cdcdc97dc28318a8e3",
+    "dev_commit": "b98262db02c2ea1eaa19e947df945065003d78cc",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-geometry-field/.baseline.json",
-        "sha256": "e4274db17d336c236d881d10bcd479d469ef3c5437f65be2b0a98f12e3b24e03"
+        "sha256": "4014eb845ee2ec9d8703dcb89ab621731fdccf34da21da1d0da47af98bc21ccf"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-geometry-field/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51748411200",
+  "fetch_run_id": "51750053247",
   "reference_record_id": "toc64d856db28ea77e5ef73e4cb"
 }
