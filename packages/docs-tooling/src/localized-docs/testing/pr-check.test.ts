@@ -211,6 +211,72 @@ describe('localized-docs pr-check CLI & command', () => {
     }
   })
 
+  it('binds confirmations to the reviewed commit, keeps fixes blocking and retires merged confirmations', async () => {
+    const dir = tempDir()
+    try {
+      const root = createSampleGroup(dir)
+      const file = path.join(root, 'pages/delete-entities/.baseline.json')
+      const original = JSON.parse(readFileSync(file, 'utf8'))
+      const git = initSourceRepo(dir)
+      const commit = (label: string) => {
+        git('add', '.')
+        git('commit', '--quiet', '-m', label)
+        return git('rev-parse', 'HEAD')
+      }
+      const base = commit('base')
+      const item = {
+        id: '123456789abc', section: '__h1__', reason: '原文有两段，需确认。', verdict: 'uncertain',
+        observed_en: { commit: '1'.repeat(40), sha256: 'a'.repeat(64) }, zh_section_sha256: null,
+        origin: 'rule', check: { rule: 'prose-loss', scope: 'changed' }, confirm_via: 'github-review',
+      }
+      const save = (items: unknown[]) => writeFileSync(file, JSON.stringify({ ...original, review_state: {
+        last_synced_en: { commit: '2'.repeat(40), sha256: 'b'.repeat(64) }, items,
+      } }))
+      save([item])
+      const head = commit('draft')
+      const check = async (from: string, review?: object) => {
+        let text = ''
+        const options = { root, repositoryRoot: dir, base: from, head: git('rev-parse', 'HEAD'), json: true }
+        const exit = await runPrCheck({ ...options, translationReview: review && JSON.stringify(review) },
+          s => { text += s }, s => { text += s })
+        if (exit && text.startsWith('PR check failed:')) throw new Error(text)
+        return JSON.parse(text)
+      }
+      const preview = { head, pr: 17, state: 'preview' }
+      const approval = { ...preview, state: 'approved', reviewerId: 12, reviewId: 42 }
+      expect((await check(base)).errors[0].code).toBe('REVIEW_CONFIRMATION_REQUIRED')
+      const preflight = await check(base, preview)
+      expect(preflight.ok).toBe(true)
+      expect(preflight.pages[0].review.confirmations).toBe(1)
+      expect(preflight.pages[0].githubConfirmation).toBeUndefined()
+      const approved = await check(base, approval)
+      expect(approved.ok).toBe(true)
+      expect(approved.pages[0]).toMatchObject({
+        review: { required: 0, pending: 0, resolved: 1 },
+        githubConfirmation: { ...approval, items: [item.id] },
+      })
+      expect(git('status', '--porcelain')).toBe('')
+      writeFileSync(path.join(dir, 'other'), 'next')
+      commit('unrelated edit')
+      await expect(check(base, approval)).rejects.toThrow('does not match the same-repository PR head')
+      expect((await check(base)).ok).toBe(false)
+      expect((await check(head)).ok).toBe(true)
+      writeFileSync(file, JSON.stringify(original))
+      commit('next snapshot')
+      expect((await check(head)).ok).toBe(true)
+      expect((await check(base, { ...approval, head: git('rev-parse', 'HEAD') })).errors[0].code).toBe('REVIEW_ITEM_LOST')
+      const fix = { ...item, confirm_via: undefined, id: '223456789abc', verdict: 'partial',
+        check: { rule: 'button-effect', scope: 'changed' } }
+      save([item, fix])
+      const mixed = commit('mixed')
+      expect((await check(base, { ...approval, head: mixed })).errors.map((e: { code: string }) => e.code))
+        .toEqual(['REVIEW_FIX_REQUIRED'])
+      expect((await check(base, { ...preview, head: mixed })).ok).toBe(false)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
   it('rejects losing a deferred finding when a later PR rewrites its baseline', async () => {
     const dir = tempDir()
     try {
@@ -294,6 +360,16 @@ describe('localized-docs pr-check CLI & command', () => {
       write([{ ...fix, decision: { action: 'defer', note: '稍后处理' } }, hint])
       expect((await check()).errors[0].code).toBe('REVIEW_FIX_REQUIRED')
       write([hint])
+      expect((await check()).errors).toEqual([])
+
+      const loss = { ...item, origin: 'rule', verdict: 'uncertain', reason: '中文有两段，拟替换为一段。',
+        check: { rule: 'prose-loss', scope: 'changed' } }
+      write([loss])
+      expect((await check()).errors[0].code).toBe('REVIEW_CONFIRMATION_REQUIRED')
+      await expect(decide(loss.id, 'defer')).rejects.toThrow('必须确认')
+      await expect(decide(loss.id, 'fixed')).rejects.toThrow('未通过复查')
+      await resolveReview(['--root', root, '--page', 'delete-entities', '--id', loss.id, '--action', 'verified',
+        '--note', '已逐段核对，第二段仍适用于中国站，保留原文。'], dir)
       expect((await check()).errors).toEqual([])
     } finally {
       rmSync(dir, { recursive: true, force: true })

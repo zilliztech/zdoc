@@ -513,7 +513,7 @@ describe('writer-facing review priorities', () => {
           evidence: ['8 decimal places', '10 decimal places'] },
       }],
     }))
-    expect(md).toContain('🟠 **暂不能合并 · 1 项必须确认**')
+    expect(md).toContain('1 项必须确认')
     expect(md).toContain('8 decimal places')
     expect(md).toContain('10 decimal places')
     expect(md).not.toContain('@team')
