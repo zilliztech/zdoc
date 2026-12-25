@@ -24,8 +24,8 @@ The **Notebooks** page contains the controls you use to manage notebooks:
 - **[Search by name](#find-and-open-a-notebook)** filters the list.
 - **[All members](#find-and-open-a-notebook)** filters the list by creator.
 - **[New Folder](#organize-notebooks-with-folders)** creates a folder.
-- **Spark and Ray Access** opens service access settings.
-- **Variables & Secrets** opens notebook variables and secrets.
+- **[Spark and Ray Access](#spark-and-ray-access)** opens service access settings.
+- **[Variables & Secrets](#variables-and-secrets)** opens notebook variables and secrets.
 
 ## Create a notebook
 
@@ -69,6 +69,32 @@ You can delete an empty folder, or a non-empty folder when none of its notebooks
 On the **Notebooks** page, use the search box to find a notebook by name, or filter by creator, last run, and last modified time. Select a notebook to open it in the editor.
 
 If the page shows notebooks across all regions, select a region to browse and organize folders.
+
+## Spark and Ray access
+
+Notebooks can run cells on Spark and Ray. To use these services, your organization needs Spark and Ray access. Select **Spark and Ray Access** to open the access dialog.
+
+- If your organization has access, the dialog confirms it.
+- If not, the dialog shows what blocks access and what to do next, such as adding a payment method, completing enterprise verification, or submitting an access request.
+
+An access request covers Spark and Ray for all projects in your organization. Project permissions still apply. While the request is under review, the dialog shows its status. If self-service is unavailable for your organization, contact support.
+
+## Variables and secrets
+
+Select **Variables & Secrets** to manage project-scoped variables and encrypted secrets for the selected region. Notebooks read them at runtime.
+
+| Item | What it does |
+| --- | --- |
+| **Variables** | Stored in plaintext and injected into `os.environ` for every notebook in the project and region. Use them for non-sensitive settings, such as host URLs or default table names. |
+| **Secrets** | Encrypted at rest and can't be viewed after saving. Bind a secret to a notebook and read it with `zilliz.secrets.get("NAME")`. Values are automatically redacted from outputs. |
+
+Variable names use letters, digits, and underscores, and can't start with `ZILLIZ_`, `PYTHON`, `AWS_`, or system names like `PATH`. Creating, rotating, or deleting secrets requires Secret permissions in your project role.
+
+<Admonition type="warning" title="Keep credentials out of Variables">
+
+Variables are stored in plaintext. Never store passwords or API keys in Variables. Store sensitive credentials in Secrets so that they are encrypted and redacted from outputs.
+
+</Admonition>
 
 ## Rename, clone, or delete a notebook
 
