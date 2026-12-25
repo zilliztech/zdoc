@@ -95,7 +95,9 @@ function tokenGroups(text) {
     code.push(`fence:${match}`)
     return ' '
   })
-  remainder = remainder.replace(/`[^`\n]+`/gu, match => {
+  // Match double delimiters first so that the prose between two SDK
+  // literals is never captured as a single-backtick code span.
+  remainder = remainder.replace(/``(?:[^`\n]|`(?!`))+``|`[^`\n]+`/gu, match => {
     code.push(`code:${match}`)
     return ' '
   })
