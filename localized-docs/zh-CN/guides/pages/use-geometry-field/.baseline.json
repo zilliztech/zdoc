@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-geometry-field",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
     "en_path": "content/en/guides/tutorials/development/schema/use-geometry-field.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-geometry-field.json",
-    "file_sha256": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9",
+    "file_sha256": "224314ef6c74a5f75be7a9e4f5833a244613c602790a48615e0c4f6af68c82f3",
     "channels": {
       "current_sha256": "96f3660d3272e261a71dc580e2be479abc49b1107e5406210698a0cf9839ff7e",
-      "next_sha256": "96f3660d3272e261a71dc580e2be479abc49b1107e5406210698a0cf9839ff7e"
+      "next_sha256": "5e86a73a6872d92cef0cda0b0bea0c8ab29bad40680abeb1d576ce9aeae244d5"
     }
   },
   "zh_reviewed": {
     "source_sha256": "3d0d3409164325079996c3ec770435c4542597082e372bc610c60c431f6ff7b0",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:07.112Z"
+    "updated_at": "2026-12-25T00:10:55.142Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -340,21 +340,41 @@
     },
     {
       "anchor": "If-Ive-enabled-the-dynamic-field-feature-for-my-collection-can-I-insert-geometric-data-into-a-dynamic-field-key",
-      "en_sha256": "4d62089eb24d7496478a85e38ea39801c57abca20200599a7962033605adaaa1",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "c0ee0e85f560d0fb375b46e2a66ecb634a9f9afcb5ea17a2d3613d3ecd986e62",
       "code_blocks": []
     },
     {
       "anchor": "Does-the-GEOMETRY-field-support-the-mmap-feature",
-      "en_sha256": "1ddf01cf990083fc6c0805f16a89594f07865d38f7861c5e794770191c6f6702",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "2f4f6941375cdafa136bce08140ac5e7a77b7dc4f2538af966b08e81b929fb91",
       "code_blocks": []
     },
     {
       "anchor": "Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value",
-      "en_sha256": "e4f1bf96344621d1ed0cb3a2bc95c335942d5813d03f4efa1ab2b60664987a7f",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "4ea54cc42ea942c10d3eae538d5af81a2096e5176146def17c55124f82f01992",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+      "sha256": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9"
+    },
+    "items": [
+      {
+        "id": "53ac631d1f4f",
+        "section": "does-the-geometry-field-support-the-mmap-feature",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+          "sha256": "224314ef6c74a5f75be7a9e4f5833a244613c602790a48615e0c4f6af68c82f3"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }
