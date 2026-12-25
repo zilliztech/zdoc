@@ -1840,10 +1840,10 @@ def _batch_old_absence(parents, old, roots, absent):
             continue
         if commit in absent:
             if not ps or not all(p in absent for p in ps):
-                return False
+                return set()
         elif absent.intersection(ps):
             if len(ps) != 2 or ps[1] not in absent or not roots.get(commit) or roots[commit] != roots.get(ps[0]):
-                return False
+                return set()
             joins.add(commit)
     return joins if roots.get(old) else set()
 
@@ -2121,10 +2121,11 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
         return False
 
     missing = {o['commit'] for o, _ in interval_raws if o.get('inputProof', {}).get('kind') == 'absent-root-v1'}
+    joins = set()
     if missing:
         roots = {c: dict(entries).get(config['sourceFile']) for c, entries in raw_by_commit.items()}
         joins = _batch_old_absence(parents, commits[1], roots, missing)
-        require(joins and source_ledger is not None, 'BATCH_HISTORY_INPUT_INVALID')
+        require((joins or collateral_history is not None) and source_ledger is not None, 'BATCH_HISTORY_INPUT_INVALID')
         for edge in source_ledger:
             if edge['commit'] not in joins or header['pageId'] not in edge['rangeIds']:
                 continue
@@ -2177,7 +2178,7 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
                 require(path.startswith('site/en/') and listing(path) == entry['oid'] == reader.blob(entry['ref'])[1],
                         'BATCH_HISTORY_INPUT_INVALID')
             if absent:
-                require(not proof['reads'] and not raw['entries'] and not observation['dependencies'] and pre_old_next_commit
+                require(not proof['reads'] and not raw['entries'] and not observation['dependencies'] and (pre_old_next_commit or collateral_history is not None)
                         and config['sourceFile'] in inventories[observation['inventoryRef']['sha256']][1]
                         and (collateral_history is not None or pre_old_next_history is not None), 'BATCH_HISTORY_INPUT_INVALID')
             else:
@@ -2210,7 +2211,7 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
             if recovered:
                 # Endpoint diagnostics are checked independently below.
                 pass
-            elif pre_old_next_commit:
+            elif pre_old_next_commit or observation['commit'] in missing:
                 if collateral_history is not None:
                     collateral_history.add(observation['commit'])
                 else:
@@ -2238,9 +2239,15 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
     diagnostics = reader.object(header['diagnosticsRef'], 'errors rawErrors reasons')
     projection = reader.object(header['projectionRef'], 'pageId observations promotionAnchors sourceAnchors')
     require(projection['pageId'] == header['pageId'] and len(projection['observations']) == 3, 'BATCH_PROJECTION_INVALID')
+    target_missing = (exact_history and not trees[2]['entries'] and endpoint_lookups[2](config['sourceFile']) is None
+                      and config['sourceFile'] in inventories[header['inventoryRefs'][2]['ref']['sha256']][1]
+                      and projection['observations'][2]['outputStatus'] == 'error'
+                      and any(e['code'] == 'CONFIG_SOURCE_NOT_FOUND' for e in diagnostics['errors']))
+    def endpoint_error(error):
+        return error['code'] in _COLLATERAL_RENDER_ERRORS or target_missing and error['code'] == 'CONFIG_SOURCE_NOT_FOUND'
     collateral_endpoint = (collateral_errors is not None and not local_transform_uses_fragment
                            and not diagnostics['rawErrors'] and not diagnostics['reasons'] and bool(diagnostics['errors'])
-                           and all(e['code'] in _COLLATERAL_RENDER_ERRORS for e in diagnostics['errors']))
+                           and all(endpoint_error(e) for e in diagnostics['errors']))
     endpoint_has_image_fetch_failed = collateral_endpoint and any(e['code'] == 'IMAGE_FETCH_FAILED' for e in diagnostics['errors'])
     if collateral_endpoint:
         collateral_errors.extend(e['code'] for e in diagnostics['errors'])
@@ -2253,7 +2260,7 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
         require(observation['role'] == role_name and observation['commit'] == commits[index]
                 and observation['consumed'] == trees[index]['entries'], 'BATCH_PROJECTION_INVALID')
         if collateral_endpoint:
-            require(any(entry['path'] == config['sourceFile'] for entry in trees[index]['entries'])
+            require((index == 2 and target_missing or any(entry['path'] == config['sourceFile'] for entry in trees[index]['entries']))
                     and all(d['state'] == 'resolved' for d in observation['dependencies'])
                     and (observation['outputStatus'] == observation['imageStatus'] == 'observed'
                          or observation['outputStatus'] == 'error' and observation['imageStatus'] == 'unavailable'
@@ -2285,10 +2292,14 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
         require(detail['configPaths'] and all(p in files for p in detail['configPaths']), 'BATCH_MATERIAL_DETAIL_INVALID')
         for i, endpoint in enumerate(detail['observations']):
             batch_exact(endpoint, 'role commit buildLock engine localInputs blocks diagnosticsRef')
-            engine = batch_exact(endpoint['engine'], 'name version')
+            missing_root = i == 2 and target_missing and collateral_endpoint
+            if missing_root:
+                require(endpoint['engine'] is None and not endpoint['blocks'], 'BATCH_MATERIAL_DETAIL_INVALID')
+            else:
+                engine = batch_exact(endpoint['engine'], 'name version')
+                require(all(isinstance(v, str) and v for v in engine.values()), 'BATCH_MATERIAL_DETAIL_INVALID')
             require(endpoint['role'] == projection['observations'][i]['role'] and endpoint['commit'] == commits[i]
-                    and endpoint['buildLock'] == {'current': commits[0], 'next': commits[1 if i == 1 else 2]}
-                    and all(isinstance(v, str) and v for v in engine.values()), 'BATCH_MATERIAL_DETAIL_INVALID')
+                    and endpoint['buildLock'] == {'current': commits[0], 'next': commits[1 if i == 1 else 2]}, 'BATCH_MATERIAL_DETAIL_INVALID')
             batch_sorted(endpoint['localInputs'], lambda f: f['file'])
             inputs = {batch_exact(f, 'file sha256')['file']: f['sha256'] for f in endpoint['localInputs']}
             require(set(detail['configPaths']) <= set(inputs) and all(files.get(p) == v for p, v in inputs.items()), 'BATCH_MATERIAL_DETAIL_INVALID')
@@ -2300,14 +2311,14 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
             endpoint_diagnostics = reader.object(endpoint['diagnosticsRef'], 'errors rawErrors reasons')
             if collateral_endpoint:
                 require(not endpoint_diagnostics['rawErrors'] and not endpoint_diagnostics['reasons']
-                        and all(e['code'] in _COLLATERAL_RENDER_ERRORS for e in endpoint_diagnostics['errors']),
+                        and all(endpoint_error(e) for e in endpoint_diagnostics['errors']),
                         'BATCH_MATERIAL_DIAGNOSTICS')
             else:
                 require(endpoint_diagnostics == {'errors': [], 'rawErrors': [], 'reasons': []}, 'BATCH_MATERIAL_DIAGNOSTICS')
     return header, [p['pageId'] for p in config['registry']]
 
 
-def _batch_verify_source_edge_proofs(reader, report, ledger, history):
+def _batch_verify_source_edge_proofs(reader, report, ledger, history, *, rewrites=None):
     """Validate narrow merged feature exceptions from retained raw evidence."""
     pairs, copies, at_locks = {}, [], []
     fields = 'commit parent oldPath newPath oldOid newOid oldMode newMode rangeIds associationResult introductionOid seedKey evidenceRefs evidence reasons'
@@ -2480,7 +2491,8 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
                 baseBranch='v3.0.x', base=direct['base']['sha'], head=head, mergeCommit=merge, merged=True))
         if not restored and number not in split_files:
             files = reply(proof['filesRef'], f'/pulls/{number}/files?per_page=100&page=1', owner['evidence'])
-            split_files[number] = {f['filename'] for f in files if f['status'] == 'modified'}
+            split_files[number] = (git, merge, base, head,
+                                   {f['filename']: f['sha'] for f in files if f['status'] == 'modified'})
         locks = {p['pageId']: p['oldNext'] for p in report['pages']}
         checked(len(locks) == len(report['pages']) and set(locks.values()) <= reachable)
         # Rebuild transitions from the entire side lineage, including the
@@ -2824,7 +2836,7 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             obligations[(page_id, label)] = edge
     # Removing a clue together with its certificate must not make a sibling
     # file disappear from a split PR. Recompute pending roots from raw edges.
-    for number, paths in split_files.items():
+    for number, (git, merge, base, head, paths) in split_files.items():
         key = f'pr:{number}'
         for page_id, page in pages.items():
             path = page['sourceFile']
@@ -2833,20 +2845,49 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             relevant = [e for e in ledger if e['seedKey'] == key and page_id in e['rangeIds']]
             touched = {e['commit'] for e in relevant if path in (e['oldPath'], e['newPath'])}
             if any(e['commit'] not in touched for e in relevant):
-                checked(any(clue['paths'] == [path] and clue['seedKeys'] == [key] and page_id in clue['pageIds']
-                            and 'PR_PATH_REQUIRES_COLLECTOR' in clue['reasons'] for clue in report['dependencies']))
+                clues = [c for c in report['dependencies'] if c['paths'] == [path] and c['seedKeys'] == [key]
+                         and c['pageIds'] == [page_id] and c['reasons'] == ['PR_PATH_REQUIRES_COLLECTOR']]
+                checked(len(clues) == 1)
+                if rewrites is None or clues[0]['evidence'] != [f'pr-file:{number}:modified:{paths[path]}']:
+                    continue
+                # Only a positively identified merge rewrite can be held locally.
+                # Losing a certificate for a clean merge must still stop the batch.
+                branch, merged = file(git, head, path), file(git, merge, path)
+                checked(branch[1] == paths[path] and merged[1] != branch[1] and not path.startswith('site/en/fragments/'))
+                edits = [e for e in ledger if e['seedKey'] == key and path in (e['oldPath'], e['newPath'])]
+                checked(any(e['commit'] == merge and e['parent'] == base for e in edits)
+                        and any(e['commit'] != merge and e['newOid'] == branch[1] for e in edits))
+                for edit in edits:
+                    child, parent = edit['commit'], edit['parent']
+                    checked(edit['associationResult'] == 'complete' and edit['introductionOid'] == merge
+                            and edit['evidenceRefs'] == [git] and edit['evidence'] and not edit['reasons']
+                            and edit['oldPath'] == edit['newPath'] == path and page_id in edit['rangeIds']
+                            and child in seeds[key]['commits'] and commit(git, child)[1][0] == parent
+                            and edit['oldMode'] == edit['newMode']
+                            and file(git, child, path) == (edit['newMode'].encode(), edit['newOid'])
+                            and file(git, parent, path) == (edit['oldMode'].encode(), edit['oldOid']))
+                rewrites.add((page_id, key, path, paths[path]))
     checked(not at_lock_clues)
     return obligations
 
 
-def _batch_require_pr_path_proofs(report, proved):
+def _batch_require_pr_path_proofs(report, proved, *, rewrites=None, members=(), selected_seeds=()):
     reason = 'PR_PATH_REQUIRES_COLLECTOR'
     pending = [clue for clue in report['dependencies'] if reason in clue['reasons']]
     require(reason not in report['reasons'] or pending, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
     certified = {edge['atLockRef']['sha256'] for edge in proved.values() if 'atLockRef' in edge}
+    remaining = set(rewrites or ())
     for clue in pending:
+        if remaining and all(len(clue[k]) == 1 for k in ('pageIds', 'seedKeys', 'paths', 'evidence')):
+            page, seed, path = (clue[k][0] for k in ('pageIds', 'seedKeys', 'paths'))
+            entry = (page, seed, path, clue['evidence'][0].split(':')[-1])
+            if entry in remaining:
+                require(members and page not in members and seed not in selected_seeds, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
+                remaining.remove(entry)
+                continue
         markers = [entry for entry in clue['evidence'] if entry.startswith(('at-lock:', 'pr-path:'))]
         require(len(markers) == 1 and markers[0].split(':', 1)[1] in certified, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
+    require(not remaining, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
 
 
 def _batch_verify_proved_edge_obligation(reader, obligation, header, edge, deferred=False):
@@ -2921,10 +2962,10 @@ def _batch_isolated_obligations(ledger, pages, traces, partial, members, selecte
                 status, why = 'irrelevant', 'COMPLETE_CONSUMPTION_ABSENCE'
             if status != 'irrelevant':
                 seed = edge['seedKey']
-                require(seed and edge['introductionOid'] and edge['evidence'] and edge['evidenceRefs'], reason)
+                require(seed and edge['evidence'] and edge['evidenceRefs'], reason)
                 connected.setdefault(seed, set()).add(page)
                 if page in members:
-                    require(status == 'consumed', reason)
+                    require(status == 'consumed' and edge['introductionOid'], reason)
                     member_seeds.add(seed)
             label = f"{index}:{parent or 'root'}:{commit}:{paths[1] or paths[0]}"
             expected[(page, label)] = (status, why, edge['seedKey'], consumed)
@@ -2943,8 +2984,10 @@ def _batch_verify_adoption_boundary(reader, headers, members):
     if unrendered_collateral:
         for member in members:
             for relation in projections[member]['promotionAnchors']:
-                require(relation['status'] == 'confirmed' and relation['kind'] == 'unchanged',
-                        'BATCH_COLLATERAL_ADOPTION_UNPROVEN')
+                if any(not headers[page].get('targets') or any(t['manual'] == relation['manual']
+                       for t in headers[page]['targets']) for page in unrendered_collateral):
+                    require(relation['status'] == 'confirmed' and relation['kind'] == 'unchanged',
+                            'BATCH_COLLATERAL_ADOPTION_UNPROVEN')
     for source, projection in projections.items():
         if source in unrendered_collateral:
             continue
@@ -3068,8 +3111,8 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
             and report['writeEligible'] is False, 'BATCH_DISCOVERY_INVALID')
     ledger = reader.blob(discovery['edgeLedgerRef'], parse=True)
     history = reader.blob(discovery['introductionOrderRef'], parse=True)
-    proved = _batch_verify_source_edge_proofs(reader, report, ledger, history)
-    _batch_require_pr_path_proofs(report, proved)
+    rewrites = set()
+    proved = _batch_verify_source_edge_proofs(reader, report, ledger, history, rewrites=rewrites)
     source_proof_refs = {(edge.get('restorationRef') or edge.get('copyRef') or edge['atLockRef'])['sha256'] for edge in proved.values()}
     source_proof_keys = set(proved)
     materials = reader.object(control['materialRoot'], 'base pages')
@@ -3105,8 +3148,9 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         interval = reader.object(ref, 'base pageId intervals historyRef')
         require(interval['base'] == base and interval['pageId'] in members, 'BATCH_CLOSURE_INVALID')
         require(interval['historyRef'] == headers[interval['pageId']]['historyRef'], 'BATCH_CLOSURE_INVALID')
+    _batch_require_pr_path_proofs(report, proved, rewrites=rewrites, members=members, selected_seeds=closure['seedKeys'])
     expected_edges = (_batch_isolated_obligations(ledger, report['pages'], traces, partial, set(members), set(closure['seedKeys']))
-                      if (partial or collateral_pages) else None)
+                      if (partial or collateral_pages or rewrites) else None)
     if len(members) < len(headers):
         _batch_verify_adoption_boundary(reader, headers, set(members))
     for ref in closure['obligationRefs']:

@@ -551,6 +551,20 @@ it.each(['split-clean', 'split-resolution', 'split-missing'])('checks each file 
   if (scenario !== 'split-clean') {
     expect(merge.some(e => e.newPath === f.sourcePath)).toBe(false)
     expect(analyzeBatchClosure(facts).reasons).toContain(reason)
+    if (scenario === 'split-resolution') {
+      await verifyRetainedCertificates(view, 'rewrite', 2)
+      const clue = view.report.dependencies.find(c => c.paths.includes(f.sourcePath) && c.reasons.includes(reason))!
+      const sourceSnapshots = [f.old, f.firstRestore, f.topic, f.t, ...view.introductionOrder.find(c => c.oid === f.t)!.parents]
+        .map(commit => ({commit, consumed: [{path: f.sourcePath, oid: f.source.git('rev-parse', commit + ':' + f.sourcePath)}]}))
+      const {localMergeRewrite} = await import('../../adapters/updates/batch-scope')
+      const page = {sourceFile: f.sourcePath, sourceSnapshots} as unknown as import('../../adapters/updates/batch-collection').BatchCompactPage
+      const verify = (keys: string[]) => localMergeRewrite(clue, view.report, new Map([[clue.pageIds[0], page]]),
+        view.ledger, new Set(keys), new Map(view.introductionOrder.map(c => [c.oid, c.parents])))
+      expect(verify(clue.seedKeys)).toBe(true)
+      expect(verify([])).toBe(false)
+      sourceSnapshots.find(s => s.commit === f.topic)!.consumed[0].oid = '0'.repeat(40)
+      expect(verify(clue.seedKeys)).toBe(false)
+    }
     return
   }
   expect(merge).toHaveLength(2)
@@ -606,7 +620,7 @@ it.each(['pr-path-at-lock', 'pr-path-at-lock-post-merge', 'pr-path-at-lock-resto
 
 }, 20_000)
 
-async function verifyRetainedCertificates(view: ReturnType<typeof readBatchDiscoveryCapture>, kind: 'copied' | 'restored' | 'at-lock', obligations = 2) {
+async function verifyRetainedCertificates(view: ReturnType<typeof readBatchDiscoveryCapture>, kind: 'copied' | 'restored' | 'at-lock' | 'rewrite', obligations = 2) {
   const dir = await mkdtemp(join(tmpdir(), 'batch-retained-restore-'))
   roots.push(dir)
   await mkdir(join(dir, 'blobs'))
@@ -620,10 +634,22 @@ root = sys.argv[1]
 data = json.load(open(sys.argv[2]))
 kind = sys.argv[3]
 fd, blobs = (os.open(path, os.O_RDONLY) for path in (root, os.path.join(root,'blobs')))
-def verify(ledger, report=data['report']):
+def verify(ledger, report=data['report'], rewrites=None):
     reader = p._BatchReader(fd, blobs, {'rootIdentity': p._BatchReader.identity(fd), 'blobsIdentity': p._BatchReader.identity(blobs)})
-    return p._batch_verify_source_edge_proofs(reader, report, ledger, data['history'])
+    return p._batch_verify_source_edge_proofs(reader, report, ledger, data['history'], rewrites=rewrites)
 assert len(verify(data['ledger'])) == int(sys.argv[4])
+if kind == 'rewrite':
+    rewrites = set()
+    proved = verify(data['ledger'], rewrites=rewrites)
+    (page, seed, path, head), = rewrites
+    def check(members, seeds):
+        p._batch_require_pr_path_proofs(data['report'], proved, rewrites=rewrites, members=members, selected_seeds=seeds)
+    check(['outside'], ['other'])
+    for members, seeds in (([page], ['other']), (['outside'], [seed])):
+        try: check(members, seeds)
+        except p.Hold as e: assert str(e) == 'BATCH_SOURCE_EDGE_PROOF_INVALID'
+        else: raise AssertionError('selected a merge rewrite or its sibling')
+    sys.exit(0)
 if kind == 'at-lock': p._batch_require_pr_path_proofs(data['report'], verify(data['ledger']))
 for mutation in ('drop-peer', 'wrong-mode', 'rename', 'wrong-range', 'wrong-parent'):
     ledger = copy.deepcopy(data['ledger'])
