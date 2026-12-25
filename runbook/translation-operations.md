@@ -100,7 +100,7 @@ Adjust `User`, `Group`, `WorkingDirectory`, `ReadWritePaths`, and the env file p
 
 ## Review Chinese Guides translation PRs
 
-For `translate/zh-guides-*` PRs into `master`, start with the summary and follow the section link to the Chinese text. Expand a finding to compare the old English, new English, and existing Chinese. Check the latest `localized-docs-validate` result after any edits. The generated PR description describes the bot draft and may predate a human correction.
+For `translate/zh-guides-*` PRs into `master`, start with the summary and follow the section link to the Chinese text. Expand a finding to compare the old English, new English, and existing Chinese. Check `localized-docs-preview` after edits and `localized-docs-validate` after review. The generated PR description describes the bot draft and may predate a human correction.
 
 | PR heading | What to do | Merge requirement |
 | --- | --- | --- |
@@ -119,7 +119,9 @@ When a PR edits both a Chinese page and its configured English source directory,
 
 ### Chinese Guides CI
 
-Submit **Approve** on the current commit after reviewing the Chinese page. On a same-repository `github-actions[bot]` translation PR targeting `master`, the review starts `localized-docs-validate`, `write-review-approval`, `shared-docs-validate` and `cloud-docs-validate`. The localized check verifies the live review and any required findings. A failure at **Check translation approval** before review means the page still needs a decision.
+Opening, updating or editing a translation PR and running the scheduler’s validation dispatch use `localized-docs-preview`. This check validates the candidate and any required findings and uploads the preview. A successful preview leaves the required `localized-docs-validate` check outstanding until review. You can submit your review while the preview is running.
+
+Submit **Approve** on the current commit after reviewing the Chinese page. On a same-repository `github-actions[bot]` translation PR targeting `master`, the review starts `localized-docs-validate`, `write-review-approval`, `shared-docs-validate` and `cloud-docs-validate`. The required localized check repeats the candidate validation and verifies the live review for that commit. If **Check translation approval** fails, check the reviewer’s write access, the reviewed commit and any outstanding change requests.
 
 Wait for all four checks and the **Site validation gate** under the localized review workflow. Site validation starts after the localized check verifies approval. It rehearses the reviewed head against master and dev. New commits require fresh review. Dismissing a review or requesting changes rechecks the approval gate.
 
