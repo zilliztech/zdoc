@@ -1,3 +1,4 @@
+import * as z from 'zod'
 import { execFile } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { lstat, mkdir, mkdtemp, readdir, readFile, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
@@ -20,7 +21,7 @@ import { assembleLocalizedPage } from '../core/assemble.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
 import { allowedActions, priorityLabel, reviewPriority } from '../core/review-policy.ts'
 import {
-  isOutstanding, needsDecision, pendingItems, reviewCounts, sameFinding, unsubstantiatedFixes, type ReviewItem,
+  viaGitHub, withConfirmedItems, isOutstanding, needsDecision, pendingItems, reviewCounts, sameFinding, unsubstantiatedFixes, type ReviewItem,
 } from '../core/review-state.ts'
 import { validatePageId } from '../core/config.ts'
 import { localizedPublishManuals } from '../core/publish.ts'
@@ -35,7 +36,15 @@ export const LEGACY_ZH_CN_IMAGE_ORIGINS: readonly string[] = [
   'https://zdoc-images.oss-cn-hangzhou.aliyuncs.com',
 ]
 
+const identity = { head: z.string().regex(/^[a-f0-9]{40}$/), pr: z.number().int().positive() }
+const translationReviewSchema = z.discriminatedUnion('state', [
+  z.strictObject({ ...identity, state: z.literal('preview') }),
+  z.strictObject({ ...identity, state: z.literal('approved'), reviewerId: z.number().int().positive(), reviewId: z.number().int().positive() }),
+])
+type TranslationReview = z.infer<typeof translationReviewSchema>
+
 export interface PrCheckOptions {
+  translationReview?: string
   root: string
   base?: string
   head?: string
@@ -59,6 +68,7 @@ export interface PrCheckPageSummary {
   components?: string[]
   uiTagCount?: number
   review?: ReturnType<typeof reviewCounts>
+  githubConfirmation?: Extract<TranslationReview, { state: 'approved' }> & { items: string[] }
   sourcePair?: { commit: string; enDirectory: string; zhSha256: string }
   currentHeadingCount?: number
   nextHeadingCount?: number
@@ -217,6 +227,7 @@ export function parsePrCheckArgs(argv: string[]): PrCheckOptions {
 
   return {
     root,
+    ...(process.env.ZDOC_TRANSLATION_REVIEW && { translationReview: process.env.ZDOC_TRANSLATION_REVIEW }),
     ...(base !== undefined ? { base } : {}),
     ...(head !== undefined ? { head } : {}),
     ...(sharedConfig !== undefined ? { sharedConfig } : {}),
@@ -325,6 +336,8 @@ async function lostBranchFindings(repoRoot: string, base: string, head: string, 
     if (!prior || !('baseline' in prior)) continue
     const snapshot = prior.baseline
     for (const item of pendingItems(snapshot)) {
+      // Only the protected comparison base has already passed its approval gate.
+      if (ref === base && viaGitHub(item)) continue
       if (ref !== base && !(item.origin === 'rule' && needsDecision(item))) continue
       if (!lost.has(item.id) && !sameFinding(item, latest.get(item.id))) lost.set(item.id, item)
     }
@@ -500,6 +513,10 @@ function buildSummaryMarkdown(report: PrCheckReport): string {
   }
 
   for (const page of report.pages) {
+    if (page.githubConfirmation) {
+      const { pr, head, reviewId, items } = page.githubConfirmation
+      lines.push(`- GitHub PR #${pr} · review ${reviewId} · ${head} · 已确认 ${items.join('、')}`)
+    }
     if (page.sourcePair) {
       const pair = page.sourcePair
       lines.push(`- \`${page.pageId}\` · 双语源文件同改 · \`${pair.enDirectory}@${pair.commit.slice(0, 12)}\` · 中文 SHA-256 \`${pair.zhSha256}\` · 英文发布后再核对`)
@@ -823,6 +840,10 @@ export async function runPrCheck(
     })
 
     const changes = comparisonBase && options.head ? await changedSources(repoRoot, comparisonBase, options.head) : undefined
+    const review = options.translationReview ? translationReviewSchema.parse(JSON.parse(options.translationReview)) : undefined
+    if (review && (isFork || !changes || review.head !== changes.commit)) {
+      throw new Error('Translation review does not match the same-repository PR head')
+    }
     const pageSummaries: PrCheckPageSummary[] = []
     const previewPages: PreviewPageOutput[] = []
     // Findings require disposition, but valid MDX previews must remain available for that decision.
@@ -863,13 +884,40 @@ export async function runPrCheck(
       }
 
       const pageErrors: LocalizedDocsError[] = []
+      const relSourceMd = relative(repoRoot, join(group.realRoot, 'pages', page.pageId, 'source.md')).replace(/\\/g, '/')
+      const baselinePath = relSourceMd.replace(/source\.md$/, '.baseline.json')
+      let effective = page.baseline
+      let githubConfirmation: PrCheckPageSummary['githubConfirmation']
+      const routed = pendingItems(page.baseline).filter(viaGitHub)
+      if (page.baseline && routed.length && comparisonBase && changes) {
+        const raw = await readGitFileAtRef(repoRoot, comparisonBase, baselinePath)
+        const prior = raw ? parseBaselineJson(raw) : undefined
+        const merged = prior && 'baseline' in prior ? pendingItems(prior.baseline).filter(viaGitHub) : []
+        const inherited = new Set(routed.filter(item => merged.some(old => sameFinding(item, old))).map(i => i.id))
+        const fresh = routed.filter(i => !inherited.has(i.id))
+        if (fresh.length && review) {
+          if (!changes.files.has(baselinePath) ||
+              await readGitFileAtRef(repoRoot, changes.commit, baselinePath) !== page.baselineJsonText ||
+              await readGitFileAtRef(repoRoot, changes.commit, relSourceMd) !== page.sourceMdText) {
+            throw new Error('Translation review requires the exact committed Chinese source and baseline')
+          }
+          if (review.state === 'approved') {
+            githubConfirmation = { ...review, items: fresh.map(i => i.id) }
+            for (const id of githubConfirmation.items) inherited.add(id)
+          }
+        }
+        effective = withConfirmedItems(page.baseline, inherited)
+      }
       if (page.baseline) {
-        for (const item of pendingItems(page.baseline).filter(needsDecision)) {
+        for (const item of pendingItems(effective).filter(needsDecision)) {
+          if (viaGitHub(item) && review?.state === 'preview') continue
           const priority = reviewPriority(item)
           const code = priority === 'fix' ? 'REVIEW_FIX_REQUIRED' : 'REVIEW_CONFIRMATION_REQUIRED'
           decisionErrors.push(localizedError(
             item.origin ? code : 'REVIEW_DECISION_REQUIRED',
-            `${priorityLabel[priority]} · ${item.id}（${item.section}）。${item.reason} 请运行 localized-docs resolve-review，使用 ${allowedActions(item).join('、')} 登记依据。`,
+            viaGitHub(item)
+              ? `必须确认 · ${item.id}（${item.section}）。${item.reason} 核实后请在翻译 PR 的最新提交上选择 Approve。`
+              : `${priorityLabel[priority]} · ${item.id}（${item.section}）。${item.reason} 请运行 localized-docs resolve-review，使用 ${allowedActions(item).join('、')} 登记依据。`,
             { file: `pages/${page.pageId}/.baseline.json`, page: page.pageId }, 1,
           ))
         }
@@ -894,8 +942,6 @@ export async function runPrCheck(
       })
       pageErrors.push(...rawImageCheck.errors)
 
-      const relSourceMd = relative(repoRoot, join(group.realRoot, 'pages', page.pageId, 'source.md')).replace(/\\/g, '/')
-      const baselinePath = relSourceMd.replace(/source\.md$/, '.baseline.json')
       if (comparisonBase && page.baseline && changes && (changes.files.has(baselinePath) || changes.files.has(relSourceMd))) {
         for (const item of await lostBranchFindings(repoRoot, comparisonBase, changes.commit, baselinePath, page.baseline)) {
           decisionErrors.push(localizedError(
@@ -1020,7 +1066,8 @@ export async function runPrCheck(
         pageId: page.pageId,
         status: pageStatus,
         ...(sourcePair ? { sourcePair } : {}),
-        ...(page.baseline?.review_state ? { review: reviewCounts(page.baseline.review_state.items) } : {}),
+        ...(effective?.review_state ? { review: reviewCounts(effective.review_state.items) } : {}),
+        ...(githubConfirmation && { githubConfirmation }),
         components: primaryAssembled.components,
         uiTagCount: primaryAssembled.uiTags.length,
         currentHeadingCount: primaryProjection.current.headings.length,
@@ -1105,6 +1152,12 @@ export async function runPrCheck(
       return 1
     }
 
+    for (const page of pageSummaries) {
+      const receipt = page.githubConfirmation
+      if (receipt) {
+        write(`GitHub PR #${receipt.pr} review ${receipt.reviewId} @ ${receipt.head} · ${page.pageId} 已确认 ${receipt.items.join('、')}\n`)
+      }
+    }
     write(`Localized docs pr-check passed for ${selectedPages.length} page(s).\n`)
     return 0
   } catch (error) {

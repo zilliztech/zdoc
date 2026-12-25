@@ -3778,8 +3778,8 @@ test('translation PRs require one live approval of this head, independent of the
   const head = 'a'.repeat(40)
   const author = {id: 1, type: 'User', login: 'author'}
   const user = {id: 2, type: 'User', login: 'writer'}
-  const approve = {user, state: 'APPROVED', commit_id: head}
-  const pr = {number: 123, user: author, base: {ref: 'master'}, head: {ref: 'translate/zh-guides-demo', sha: head},
+  const approve = {id: 234, user, state: 'APPROVED', commit_id: head}
+  const pr = {number: 123, user: author, base: {ref: 'master'}, head: {ref: 'translate/zh-guides-demo', sha: head, repo: {full_name: 'org/docs'}},
     body: '- [x] Approved'}
   const mock = path.join(dir, 'mock.cjs')
   fs.writeFileSync(mock, `
@@ -3794,7 +3794,9 @@ test('translation PRs require one live approval of this head, independent of the
       return {ok: !!data, status: data ? 200 : 403, json: async () => data}
     }
   `)
+  let receipt
   function run(reviews, {pull = pr, permission = 'write', preview = false} = {}) {
+    receipt = undefined
     const output = path.join(dir, 'out')
     fs.writeFileSync(output, '')
     const env = {PATH: process.env.PATH, NODE_OPTIONS: '--require=' + mock, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: path.join(dir, 'summary'),
@@ -3802,17 +3804,24 @@ test('translation PRs require one live approval of this head, independent of the
       GH_API_URL: 'https://api.github.com', GH_PR_READ_TOKEN: 'test', FIXTURE: JSON.stringify({pull, reviews, permission})}
     const result = spawnSync('bash', ['-c', extract], {env, encoding: 'utf8'})
     if (result.status !== 0) return 'error'
-    const approval = /^approval=(.+)$/m.exec(fs.readFileSync(output, 'utf8'))?.[1]
+    const metadata = fs.readFileSync(output, 'utf8')
+    const approval = /^approval=(.+)$/m.exec(metadata)?.[1]
+    const record = /^translation_review=(.+)$/m.exec(metadata)?.[1]
+    if (record) receipt = JSON.parse(record)
     const checked = spawnSync('bash', ['-c', gate.run], {env: {...env, APPROVAL: approval}})
     if (checked.status !== 0) return 'blocked'
     return approval === 'preview' ? 'preview' : 'pass'
   }
   // A preview needs no review API, even when it finishes after an approval.
   assert.equal(run(null, {preview: true}), 'preview')
+  assert.deepEqual(receipt, {state: 'preview', head, pr: 123})
   assert.equal(run([approve], {preview: true}), 'preview')
   assert.equal(run([], {preview: true, pull: {...pr, head: {...pr.head, sha: 'b'.repeat(40)}}}), 'error')
   assert.equal(run([]), 'blocked')
   assert.equal(run([approve], {pull: {...pr, body: null}}), 'pass')
+  assert.deepEqual(receipt, {state: 'approved', head, pr: 123, reviewId: 234, reviewerId: 2})
+  assert.equal(run([approve], {pull: {...pr, head: {...pr.head, repo: {full_name: 'other/fork'}}}}), 'pass')
+  assert.equal(receipt, undefined)
   assert.equal(run([approve], {permission: 'read'}), 'blocked')
   assert.equal(run([{...approve, user: author}]), 'blocked')
   assert.equal(run([{...approve, user: {...user, type: 'Bot'}}]), 'blocked')
@@ -3820,6 +3829,8 @@ test('translation PRs require one live approval of this head, independent of the
   assert.equal(run([{...approve, state: 'DISMISSED'}]), 'blocked')
   assert.equal(run([approve, {...approve, state: 'CHANGES_REQUESTED'}]), 'blocked')
   const editor = {id: 3, type: 'User', login: 'editor'}
+  assert.equal(run([approve, {...approve, user: editor, state: 'CHANGES_REQUESTED'}]), 'blocked')
+  assert.equal(receipt, undefined)
   assert.equal(run([{...approve, user: editor, state: 'CHANGES_REQUESTED'}, approve]), 'blocked')
   assert.equal(run([approve, {...approve, state: 'COMMENTED'}]), 'pass')
   assert.equal(run([{...approve, state: 'CHANGES_REQUESTED'}, approve]), 'pass')
@@ -3863,6 +3874,8 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
     [objectMutation(w => { w.on.pull_request.types = ['opened', 'synchronize', 'reopened', 'ready_for_review'] }), 'edited in pull_request types'],
     [objectMutation(w => { w.on.pull_request_review.types = ['submitted'] }), 'submitted/dismissed reviews'],
+    [objectMutation(w => { step(w, 'validate', 'Validate localized Chinese Guides candidate').env.ZDOC_TRANSLATION_REVIEW = 'approved' }), 'live approval for the current translation head'],
+    [s => s.replace('pr.head.repo?.full_name === repo', 'true'), 'live approval for the current translation head'],
     [s => s.replace('review.commit_id !== pr.head.sha', 'false'), 'live approval for the current translation head'],
     [objectMutation(w => { step(w, 'validate', 'Check translation approval')['continue-on-error'] = true }), 'live approval for the current translation head'],
     [objectMutation(w => { step(w, 'validate', 'Check translation approval').env.APPROVAL = 'approved' }), 'live approval for the current translation head'],

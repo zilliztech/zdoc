@@ -2,7 +2,7 @@ import { extractFirstH1, validateSourceShell } from './assemble.ts'
 import type { ReviewTodo, ReviewTodoKind } from './diff.ts'
 import type { DraftPageResult } from './draft.ts'
 import { allowedActions, priorityLabel, reviewPriority, type Assessment } from './review-policy.ts'
-import { pendingItems, type ReviewItem } from './review-state.ts'
+import { pendingItems, viaGitHub, type ReviewItem } from './review-state.ts'
 import { projectChannelText } from './sections.ts'
 
 export type { ReviewTodo, ReviewTodoKind }
@@ -67,6 +67,7 @@ export interface PrBodyInput {
   draftedUnits?: number
   previousFindings?: ReviewItem[]
   sourceChanged?: boolean
+  githubConfirmationIds?: string[]
   reviewTodos: ReviewTodo[]
   localeContractWarnings?: string[]
   /**
@@ -488,17 +489,24 @@ function reviewLocation(todo: ReviewTodo, input: PrBodyInput): string {
   return section?.line && url ? `[${label}](${url}?plain=1#L${section.line})` : label
 }
 
-function decisionStep(lines: string[], page: string, id: string, review: Assessment): void {
+function decisionStep(lines: string[], page: string, id: string, review: Assessment, viaApproval: boolean): void {
   const priority = reviewPriority(review)
   if (priority === 'notice' || priority === 'aligned') return
+  if (viaApproval) {
+    const instruction = review.verdict === 'source-conflict'
+      ? '请先向英文作者或产品负责人核实口径，必要时修订原文和译文。'
+      : review.check?.rule === 'prose-loss'
+        ? '请核对保留的中文和相邻小节。如需迁移或删除，请先修改译文。'
+        : '请确认这项说明适用于中国站。'
+    lines.push('', instruction + '核实后在 GitHub 提交 **Approve** 即可。', '')
+    return
+  }
   const actions = allowedActions(review)
-  const help = review.check?.rule === 'prose-loss'
-    ? '请先核对保留的中文和相邻小节。如需迁移或删除，请手动修改后登记处理依据。'
-    : priority === 'fix'
-      ? '请先修改对应的中文，再登记修正。检查会复核原问题。'
-      : review.verdict === 'source-conflict'
-        ? '请向英文作者或产品负责人核实口径，必要时同步修订中英文，并记录确认依据。'
-        : '请核实中国站是否适用，并记录处理依据。'
+  const help = priority === 'fix'
+    ? '请先修改对应的中文，再登记修正。检查会复核原问题。'
+    : review.verdict === 'source-conflict'
+      ? '请向英文作者或产品负责人核实口径，必要时同步修订中英文，并记录确认依据。'
+      : '请核实中国站是否适用，并记录处理依据。'
   lines.push('', help)
   if (actions.length > 1) lines.push(`可用操作为 ${actions.join('、')}。`)
   lines.push('', '将 `REVIEW_NOTE` 设为实际修改或核实依据后，在此 PR 的分支上运行', '',
@@ -589,19 +597,22 @@ export function renderPrBody(input: PrBodyInput): string {
     return { priority, items, previous, count: items.length + previous.length }
   })
   const [fixes, confirmations, notices] = groups.map(g => g.count)
-  const required = fixes + confirmations
+  const viaApproval = new Set(input.githubConfirmationIds)
+  const manual = fixes + confirmations - viaApproval.size
   const heading = input.pageTitle ? `## 中文翻译审校 · ${reviewProse(input.pageTitle)}`
     : `## 中文 Guides 翻译审校：\`${sanitizeInline(input.pageId)}\``
   const summary = [englishSummary(input.englishDiff), scope]
   if (aligned.length) summary.push(`${aligned.length} 处初判已同步。`)
   const lines = [
     heading, '',
-    mergeSummary(fixes, confirmations, notices), '',
+    viaApproval.size && !manual
+      ? `🟠 **${confirmations} 项必须确认 · 核实后提交一次 Approve 即可**`
+      : mergeSummary(fixes, confirmations, notices), '',
     summary.join(''), '',
     [reviewEntryLine, enSourceUrl ? `[查看英文原文](${enSourceUrl})` : ''].filter(Boolean).join(' · '), '',
     REVIEW_TODOS_START_MARKER, '',
   ]
-  if (required || notices) lines.push('### 审校重点', '')
+  if (fixes || confirmations || notices) lines.push('### 审校重点', '')
   else if (!aligned.length) lines.push('本次没有额外的审校重点。', '')
   const covered = aligned.filter(t => t.kind === 'already-covered')
   if (covered.length) {
@@ -617,7 +628,7 @@ export function renderPrBody(input: PrBodyInput): string {
       lines.push(`**上次审校 · ${formatSectionLabel(item.section)}**　${reviewProse(item.reason)}${note}`, '',
         '<details>', '<summary>查看上次审校记录</summary>', '',
         `\`${item.id}\` · dev@${shortCommit(item.observed_en.commit)}`, '')
-      decisionStep(lines, input.pageId, item.id, item)
+      decisionStep(lines, input.pageId, item.id, item, viaApproval.has(item.id))
       lines.push('</details>', '')
     }
     for (const todo of items) {
@@ -640,7 +651,7 @@ export function renderPrBody(input: PrBodyInput): string {
       }
       const anchorTag = todo.sectionAnchor ? ` · ${formatSectionLabel(todo.sectionAnchor)}` : ''
       const context = review && !checkHeading ? writerContext(todo) : ''
-      const summary = priority === 'notice' ? '查看对照和检查依据' : '查看证据和处理命令'
+      const summary = priority === 'notice' || viaApproval.has(todo.reviewId ?? '') ? '查看对照和检查依据' : '查看证据和处理命令'
       lines.push('<details>', `<summary>${summary}</summary>`, '')
       if (context) lines.push(context, '')
       const trace = `（\`${todo.kind}\`${anchorTag}${id}）`
@@ -678,13 +689,16 @@ export function renderPrBody(input: PrBodyInput): string {
       } else if (hasZhCurrent && todo.kind !== 'ui-term') {
         lines.push('  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
       }
-      if (review && todo.reviewId) decisionStep(lines, input.pageId, todo.reviewId, review)
+      if (review && todo.reviewId) decisionStep(lines, input.pageId, todo.reviewId, review, viaApproval.has(todo.reviewId))
       lines.push('', '</details>', '')
     }
   }
   lines.push(REVIEW_TODOS_END_MARKER, '')
-  if (required) {
-    lines.push('请先处理阻塞项，将审校记录（`.baseline.json`）和正文改动一起提交。这里展示的是机器人初稿，处理进度见最新的 `localized-docs-validate`。', '')
+  if (viaApproval.size) {
+    lines.push('批准当前提交会一并确认上述需要 GitHub 审批的项目，无需为这些项目单独修改 `.baseline.json`。', '')
+  }
+  if (manual) {
+    lines.push('请先处理需要手动登记的项目，将审校记录（`.baseline.json`）和正文改动一起提交。这里展示的是机器人初稿，处理进度见最新的 `localized-docs-validate`。', '')
   }
   lines.push(
     '确认无误后，请在 **Files changed → Review changes → Approve → Submit review** 批准最新提交。有新提交时需要重新审校。', '',
@@ -872,6 +886,7 @@ export function buildPrBodyInputFromDraftResult(
       mdxAndChannelPassed: result.gateChecks.channelBoundariesVerified && result.gateChecks.sourceShellVerified,
       linksAndImagesChecked: false,
     },
+    githubConfirmationIds: pendingItems(result.updatedBaseline).filter(viaGitHub).map(item => item.id),
     previousFindings: pendingItems(result.updatedBaseline).filter(item => !result.todos.some(t => t.reviewId === item.id)),
     draftedUnits: result.providerUsed.unitCount,
     reviewTodos: result.todos,

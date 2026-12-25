@@ -112,7 +112,11 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     expect(item.check?.rule).toBe('prose-loss')
     expect(body).toContain('1 项必须确认')
     expect(body).toContain('带位置信息的倒排索引')
-    expect(body).toContain('--id ' + item.id)
+    expect(item.confirm_via).toBe('github-review')
+    expect(item.decision).toBeUndefined()
+    expect(body).toContain('Approve')
+    expect(body).not.toContain('resolve-review')
+    expect(body).not.toContain('暂不能合并')
   })
 
 

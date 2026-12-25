@@ -708,7 +708,12 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
       !prBodyRun.includes('/reviews?per_page=100&page=') ||
       !prBodyRun.includes("if (process.env.PREVIEW === 'true')") ||
       !prBodyRun.includes('review.commit_id !== pr.head.sha') ||
-      !prBodyRun.includes("if (review.state === 'APPROVED') approval = 'approved'") ||
+      !prBodyRun.includes("if (review.state === 'APPROVED') {") ||
+      !prBodyRun.includes("pr.head.repo?.full_name === repo && (approval === 'approved' || approval === 'preview')") ||
+      !prBodyRun.includes('record.reviewId = approvingReview.id') ||
+      !prBodyRun.includes('record.reviewerId = approvingReview.user.id') ||
+      !prBodyRun.includes('state: approval, head: pr.head.sha, pr: pr.number') ||
+      checkStep?.env?.ZDOC_TRANSLATION_REVIEW !== '${{ steps.pr_body.outputs.translation_review }}' ||
       approval?.env?.APPROVAL !== '${{ steps.pr_body.outputs.approval }}' ||
       approval?.if !== "steps.changes.outputs.changed == 'true'" ||
       approval?.['continue-on-error'] === true ||
