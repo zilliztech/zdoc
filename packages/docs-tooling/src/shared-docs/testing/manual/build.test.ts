@@ -746,6 +746,20 @@ it('accepts lowercase cloud-slug anchors and rewrites them to the heading id', a
   expect(built).toContain('## Types\\{#types}')
 })
 
+it('strips engine-version suffixes from emitted manual headings while keeping the clean anchor id', async () => {
+  const demo = await createManualDemo(await temp('manual-suffix-'), {
+    upstream: { 'Collections/versioned.md': '# versioned()\n\nSee [Types](#types) below.\n\n## Types | Milvus 3.0.6\n\n- **a** (*string*) -\n' } })
+  await write(demo.sharedDocs, 'lock.yaml', `schema_version: 1\ncurrent: ${demo.commit}\nnext: ${demo.commit}\n`)
+  let output = ''
+  const code = await runBuild({ sharedDocs: demo.sharedDocs, repo: demo.repo, dev: join(demo.root, 'dev'), out: demo.out },
+    text => { output += text }, { toolingCommit: TOOLING })
+  expect(code, output).toBe(0)
+  const built = await readFile(join(demo.out, 'node/Collections/Collections-versioned.md'), 'utf8')
+  expect(built).toContain('](#types)')
+  expect(built).toContain('## Types\\{#types}')
+  expect(built).not.toContain('| Milvus')
+})
+
 it('skips markup wrapper lines when deriving the page description', () => {
   const derived = deriveHeadingMetadata('# addCollectionFunction()\n\n<div class="alert warning">\n\n**Deprecated.**\n\nUse the replacement.\n\n</div>\n\nBody prose.\n')
   expect(derived.title).toBe('addCollectionFunction()')

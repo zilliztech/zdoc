@@ -3,7 +3,7 @@ import { deserialize, serialize } from 'node:v8'
 import { groupFile } from './group-context'
 import { addLegacyCloudAnchors, aliasChannelHeadings } from './channel-heading-aliases'
 import { parsePageConfig, parseSourceConfig } from '../core/config'
-import { cloudAnchor, collectReferences, headingText, rewriteLinksAndImages, imageDigest } from '../core/links'
+import { CLOUD_HEADING_VISIBILITY_SUFFIX, cloudAnchor, collectReferences, headingText, rewriteLinksAndImages, imageDigest } from '../core/links'
 import type { ImageRecord, LinkMap, Notice, PreparedLinkInputs } from '../core/links'
 import { adaptPage } from '../core/site'
 import type { AdaptedPage, AdaptPageInput, AdaptResult, TabsRules } from '../core/site'
@@ -322,11 +322,11 @@ export interface BuildPageInput {
   /** Detached actual adaptation evidence. Observer exceptions cannot change generation. */
   observe?: (observation: BuildPageObservation) => void
 }
-type ChannelInput = Omit<AdaptPageInput, 'headingAnchor'>
+type ChannelInput = Omit<AdaptPageInput, 'headingAnchor' | 'headingText'>
 type ChannelAdapter = (input: ChannelInput, targetPath: string) => AdaptResult
 
 function adaptBuildChannel(input: ChannelInput): AdaptResult {
-  const result = adaptPage({ ...input, headingAnchor: text => cloudAnchor(headingText(text)) })
+  const result = adaptPage({ ...input, headingAnchor: text => cloudAnchor(headingText(text)), headingText: text => text.replace(CLOUD_HEADING_VISIBILITY_SUFFIX, '') })
   return 'errors' in result ? result : addLegacyCloudAnchors(result)
 }
 

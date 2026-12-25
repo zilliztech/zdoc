@@ -103,7 +103,7 @@ export function milvusAnchor(text: string): string {
 // which produced anchors such as
 // `add-a-function-and-its-generated-vector-field-or-public` and
 // `bitwise-operators-or-public` for headings that read as plain prose.
-const CLOUD_HEADING_VISIBILITY_SUFFIX =
+export const CLOUD_HEADING_VISIBILITY_SUFFIX =
   /\s*\|\s*(?:(?:PUBLIC|PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)|Milvus\s+\d+(?:\.\d+)*[^|]*?)\s*$/i
 
 export function cloudAnchor(text: string): string {
