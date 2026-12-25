@@ -13,8 +13,8 @@ import { detectGuidesControlPlaneSource, GUIDES_TOC_INDEX_PATH, loadTocGuidesCon
 import { BATCH_ASSOCIATION_WINDOW, createBatchGitHub, type BatchGitHubReply, type BatchGitHubTestSeam, type BatchPullFile } from './batch-github'
 import { guidesNextOutputPaths, guidesVariantNames, validateGuidesPage, validateGuidesSource, type AuthenticatedRegistryPage } from './guides-batch-registry'
 import { BatchGitStore, batchDiscoveryBudget, safeReason, stop, type BatchBudget, type BatchHistory, type RawChange } from './batch-source'
-import {BatchAtLockProofSchema, BatchCopyProofSchema, BatchRestoreProofSchema, batchRef, batchSha256, parseBatchCanonical, type BatchEdge, type BatchOrigin, type BatchBlobRef, type BatchRestoreProof} from './batch-collection-contract'
-import { makeRestoreProof, mergedRestoreFacts, restoreEdgeMatches } from './batch-restore-proof'
+import {BatchAtLockProofSchema, BatchCopyProofSchema, BatchRestoreProofSchema, batchRef, batchSha256, type BatchEdge, type BatchOrigin, type BatchBlobRef, type BatchLinearPath} from './batch-collection-contract'
+import { linearPathFacts, stepMatches } from './batch-restore-proof'
 import { importedCopyFacts } from './batch-import-proof'
 import {immutable} from '../../core/updates/types'
 
@@ -355,7 +355,9 @@ async function observeSource(store: BatchGitStore, input: BatchDiscoveryInput, a
   }
 
   const changes = new Map<string, BatchPathChange>(), seeds = new Map<string, BatchSeedObservation>()
-  const restorations = new Map<string, {proof: BatchRestoreProof; ref: BatchBlobRef}>()
+  type Association = Awaited<ReturnType<API['association']>>
+  const observed = new Map<string, Association>()
+  const omitted = new Map<string, {pull: NonNullable<Association['pull']>; path: string}>()
   const potentialCopies: {row: BatchEdge; pull: NonNullable<Awaited<ReturnType<API['association']>>['pull']>;
     observation: NonNullable<Awaited<ReturnType<API['association']>>['singlePage']>; lockRanges?: PageRange[]}[] = []
   const intervalTouches: {range: PageRange; commit: string; path: string; row?: BatchEdge}[] = []
@@ -517,6 +519,7 @@ async function observeSource(store: BatchGitStore, input: BatchDiscoveryInput, a
       if (!association) stop('METADATA_READ_FAILED')
       if (association.status === 'rejected') throw association.reason
       const { pull, evidence, singlePage } = association.value
+      if (retain && pull && singlePage) observed.set(oid, association.value)
       const intro = pull?.identity.mergeCommit
       if (pull && (!intro || !history.introduces(oid, intro, pull.identity.base, pull.identity.head, pull.commits))) stop('PR_INTRODUCTION_UNVERIFIED')
       key = pull ? 'pr:' + pull.identity.number : 'commit:' + oid
@@ -554,7 +557,7 @@ async function observeSource(store: BatchGitStore, input: BatchDiscoveryInput, a
         const metadata = pull.singlePageProof
         const parents = history.parents(oid)
         if (retain && metadata && singlePage && file.status === 'modified' && oid === intro && parents.length === 2 &&
-            parents[0] === pull.identity.base && parents[1] === pull.identity.head) {
+            history.isAncestor(pull.identity.base, parents[0]) && parents[1] === pull.identity.head) {
           const row = ledgerRows.find(row => row.oldPath === file.path && row.newPath === file.path && row.oldOid !== file.sha && row.newOid === file.sha)
           if (row) mergePaths.set(key + ':' + file.path, {row, detail: metadata.detail, files: metadata.files, association: singlePage})
         }
@@ -572,29 +575,7 @@ async function observeSource(store: BatchGitStore, input: BatchDiscoveryInput, a
           const ledgerRow = ledgerRows.find(row => row.newPath === delta.path && row.oldPath === delta.path)
           const metadata = pull?.singlePageProof
           if (retain && ledgerRow && pull && metadata && singlePage) {
-            const restoreKey = pull.identity.number + ':' + delta.path
-            let matching = restorations.get(restoreKey)
-            if (!matching) {
-              const facts = await mergedRestoreFacts(store, history, pull.identity, delta.path, oid, ranges)
-              if (facts) {
-                const peer = await api.association(oid === facts.first ? facts.head : facts.first)
-                if (peer.pull?.identity.mergeCommit === facts.merge && peer.pull.identity.number === facts.number &&
-                    peer.pull.singlePageProof?.files.digest === metadata.files.digest &&
-                    peer.pull.singlePageProof.detail.digest === metadata.detail.digest && peer.singlePage) {
-                  const refs = {detailRef: retain(metadata.detail.body), filesRef: retain(metadata.files.body),
-                    firstAssociationRef: retain((oid === facts.first ? singlePage : peer.singlePage).body),
-                    headAssociationRef: retain((oid === facts.head ? singlePage : peer.singlePage).body)}
-                  const bytes = makeRestoreProof(facts, refs)
-                  matching = {proof: parseBatchCanonical(bytes, BatchRestoreProofSchema), ref: retain(bytes)}
-                  restorations.set(restoreKey, matching)
-                }
-              }
-            }
-            if (matching && restoreEdgeMatches(matching.proof, ledgerRow) &&
-                batchSha256(singlePage.body) === (oid === matching.proof.first ? matching.proof.firstAssociationRef : matching.proof.headAssociationRef).sha256) {
-              ledgerRow.associationResult = 'restored'; ledgerRow.restorationRef = matching.ref
-              continue
-            }
+            omitted.set(pull.identity.number + ':' + delta.path, {pull, path: delta.path})
             if (importedParents.length === 1 && delta.beforeMode === delta.afterMode) {
               potentialCopies.push({row: ledgerRow, pull, observation: singlePage})
             }
@@ -632,6 +613,47 @@ async function observeSource(store: BatchGitStore, input: BatchDiscoveryInput, a
       clue([...touched].map(r => r.page.pageId), key ? [key] : [], raw.map(d => d.path), [gitRef(oid)], [])
     }
   }
+  // A pull's file list describes its net result. Wait for all ordinary
+  // edges before certifying either a restored path or a split edit.
+  async function proveLinear(pull: NonNullable<Association['pull']>, path: string, expected?: string) {
+    const metadata = pull.singlePageProof
+    if (!ledger || !retain || !metadata) return
+    const facts = await linearPathFacts(store, history, pull.identity, path, ranges, expected)
+    if (!facts) return
+    const rows: BatchEdge[] = [], steps: BatchLinearPath['steps'] = [], earlier: string[] = []
+    for (const step of facts.steps) {
+      let observation = observed.get(step.commit)
+      if (!step.rangeIds.length && !observation) {
+        // An edit already incorporated by every lock has no ledger row.
+        // Still require the same unique PR association before using it.
+        observation = await api.association(step.commit)
+        observed.set(step.commit, observation)
+      }
+      if (observation?.pull?.identity.number !== pull.identity.number || !observation.singlePage ||
+          observation.pull.singlePageProof?.detail.digest !== metadata.detail.digest ||
+          observation.pull.singlePageProof.files.digest !== metadata.files.digest) return
+      steps.push({...step, associationRef: retain(observation.singlePage.body)})
+      if (!step.rangeIds.length) { earlier.push(observation.singlePage.digest); continue }
+      const matching = ledger.filter(row => row.commit === step.commit && row.parent === step.parent &&
+        (row.newPath === path || row.oldPath === path))
+      if (matching.length !== 1) return
+      const [row] = matching
+      if (expected ? row.associationResult !== 'complete' : row.reasons.join() !== 'PR_CHANGED_PATH_UNVERIFIED') return
+      rows.push(row)
+    }
+    const proof = {...facts, steps, detailRef: retain(metadata.detail.body), filesRef: retain(metadata.files.body)}
+    if (!rows.length || !rows.every(row => stepMatches(proof, row))) return
+    return {proof, rows, earlier}
+  }
+  if (ledger && retain) for (const {pull, path} of omitted.values()) {
+    const result = await proveLinear(pull, path)
+    if (!result) continue
+    const ref = retain(canonicalBytes(BatchRestoreProofSchema.parse({...result.proof, kind: 'guides-merged-restore-v2'})))
+    for (const row of result.rows) {
+      row.associationResult = 'restored'; row.restorationRef = ref; row.reasons = []
+      row.evidence = unique([...row.evidence, ...result.earlier]).sort(compareUtf8)
+    }
+  }
   if (ledger && retain) for (const {row, pull, observation, lockRanges} of potentialCopies) {
     const expectedReason = lockRanges ? 'LOCK_SIDE_MERGE_REQUIRES_COLLECTOR' : 'PR_CHANGED_PATH_UNVERIFIED'
     if (row.associationResult !== 'unknown' || row.reasons.join() !== expectedReason || !pull.singlePageProof) continue
@@ -646,6 +668,7 @@ async function observeSource(store: BatchGitStore, input: BatchDiscoveryInput, a
     const merge = mergePaths.get(key + ':' + file.path), {page} = range
     let certificate: BatchBlobRef | undefined
     if (merge && retain && ledger && registryStore && file.path === page.sourceFile &&
+        observed.get(merge.row.commit)?.pull?.identity.base === merge.row.parent &&
         file.sha === merge.row.newOid && !merge.row.atLockRef && merge.row.associationResult === 'complete' &&
         merge.row.seedKey === key && merge.row.rangeIds.includes(page.pageId) && range.members.has(merge.row.commit) &&
         range.members.has(history.parents(merge.row.commit)[1]) &&
@@ -666,7 +689,20 @@ next: ${page.oldNext}
         merge.row.atLockRef = certificate
       }
     }
-    clue([page.pageId], [key], [file.path], certificate ? [ref, 'at-lock:' + certificate.sha256] : [ref],
+    let marker = 'at-lock:'
+    if (!certificate && merge && retain && registryStore && file.path === page.sourceFile && !merge.row.atLockRef &&
+        merge.row.associationResult === 'complete' && merge.row.seedKey === key && merge.row.rangeIds.includes(page.pageId) &&
+        history.isAncestor(page.oldNext, merge.row.parent!)) {
+      const pull = observed.get(merge.row.commit)?.pull
+      const result = pull && await proveLinear(pull, file.path, file.sha)
+      if (result && result.proof.steps.every(step => step.rangeIds.includes(page.pageId))) {
+        marker = 'pr-path:'
+        certificate = retain(canonicalBytes(BatchAtLockProofSchema.parse({...result.proof, kind: 'guides-pr-path-v1',
+          pageId: page.pageId, associationRef: retain(merge.association.body)})))
+        merge.row.atLockRef = certificate
+      }
+    }
+    clue([page.pageId], [key], [file.path], certificate ? [ref, marker + certificate.sha256] : [ref],
       ['PR_PATH_REQUIRES_COLLECTOR'])
   }
   const survivingTouches = new Map<PageRange, Set<string>>()
@@ -684,8 +720,11 @@ next: ${page.oldNext}
     if (change.kind === 'source' && !change.pageIds?.length) change.kind = 'other'
   }
   for (const {range, key, oid, paths, rows} of uncertainties) {
-    const unproven = paths.filter(path => !rows.some(row => row.associationResult === 'copied' && row.newPath === path && row.oldPath === path))
-    if (!unproven.length) continue
+    const unproven = paths.filter(path => !rows.some(row => (row.associationResult === 'copied' || row.associationResult === 'restored') && row.newPath === path && row.oldPath === path))
+    if (!unproven.length) {
+      if (rows.some(row => row.associationResult === 'restored' && row.newPath === range.page.sourceFile)) add(range.page.seedKeys, key)
+      continue
+    }
     range.interval.association = 'unknown'; add(range.page.reasons, 'PR_CHANGED_PATH_UNVERIFIED')
     clue([range.page.pageId], [key], unproven, [gitRef(oid)], ['PR_CHANGED_PATH_UNVERIFIED'])
   }
@@ -699,10 +738,6 @@ next: ${page.oldNext}
   for (const r of ranges) if (r.page.active === false && r.interval.commits.length) {
     r.page.intervals.push(r.interval)
     if ([...r.members].some(oid => !activeCommits.has(oid))) r.interval.association = 'unknown'
-  }
-  for (const {proof, ref} of restorations.values()) {
-    const rows = ledger?.filter(row => row.restorationRef?.sha256 === ref.sha256) ?? []
-    if (rows.length !== 2 || new Set(rows.map(row => row.commit)).size !== 2 || rows.some(row => !restoreEdgeMatches(proof, row))) stop('RESTORE_LEDGER_INCOMPLETE')
   }
   return history.records()
 }

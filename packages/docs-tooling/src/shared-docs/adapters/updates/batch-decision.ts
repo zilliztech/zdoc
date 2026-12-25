@@ -50,13 +50,22 @@ export async function recordBatchDecision(store: Pick<EvidenceStore, 'writeJourn
       pages: group.dispositions.map(({pageId, disposition, reasons}) => ({pageId, disposition, reasons})),
       dependencies: group.adoption.map(({from, to}) => ({from: from.pageId, to: to.pageId, manual: from.manual})),
     }))
-    const locations = pages.flatMap(page => (page.problemLocations ?? []).map(location => ({
+    const warnings = new Map<string, {pageId: string; code: string; evidence: string; commits: string[]}>()
+    for (const {pageId, code, evidence, commit} of analysis.warnings) {
+      const key = pageId + '/' + code
+      const row = warnings.get(key) ?? {pageId, code, evidence, commits: []}
+      row.commits.push(commit)
+      warnings.set(key, row)
+    }
+    const locations = pages.flatMap(page => (page.problemLocations ?? []).filter(location =>
+      !location.commit || !warnings.get(page.header.pageId + '/' + location.code)?.commits.includes(location.commit)).map(location => ({
       ...location, pageId: page.header.pageId, scope: page.reasons.includes(location.code) ? 'batch' : 'page',
     })))
     const paths = analysis.unresolvedPaths.map(({pageIds, seedKeys, paths, evidence, reasons}: BatchDependencyClue) =>
-      ({pageIds, seeds: seedKeys, paths, commits: evidence.filter(e => e.startsWith('git:')).map(e => e.slice(4)), reasons}))
+      ({pageIds, seeds: seedKeys, paths, scope: analysis.isolatedPaths.some(c => c.pageIds[0] === pageIds[0] &&
+        c.seedKeys[0] === seedKeys[0] && c.paths[0] === paths[0]) ? 'group' : 'batch', commits: evidence.filter(e => e.startsWith('git:')).map(e => e.slice(4)), reasons}))
     const bytes = Buffer.from(JSON.stringify({kind: 'guides-batch-decision-v1', base, checkedPages: pages.length,
-      globalReasons: analysis.globalReasons, groups, locations, paths}))
+      globalReasons: analysis.globalReasons, groups, locations, paths, warnings: [...warnings.values()]}))
     if (bytes.length <= 1024 * 1024) await store.writeJournal('decision.json', bytes)
   } catch {
     // Reporting is optional. The owner still verifies the store and enforces

@@ -508,3 +508,20 @@ test('bounds the displayed issues and keeps the complete roster in the artifact'
   assert.match(formatPreparation(report, false), /13 more page\/reason pairs/)
   assert.doesNotMatch(formatPreparation(report, false), /page-12/)
 })
+
+test('history warnings and unresolved group paths stay separate from a verified selection', t => {
+  const {paths, raw, plan, save} = decisionFixture(t)
+  const decision = {status: 'prepared', pageCount: 1, changeCount: 1}
+  raw.globalReasons = []
+  raw.groups[0].selected = true
+  raw.paths[0].scope = 'group'
+  raw.warnings = [{pageId:'page-1',code:'ADAPT_MDX_INVALID',evidence:'a'.repeat(64),commits:[master,producer]}]
+  save(raw)
+  const report = batchDecisionSummary(decision, paths, ctx, plan)
+  assert.equal(report.diagnostics.warnings.length, 1)
+  assert.equal(report.diagnostics.pathFindings[0].scope, 'group')
+  assert.match(formatPreparation(report, false), /2 historical warnings/)
+  raw.warnings[0].commits.push('::error::injected')
+  save(raw)
+  assert.deepEqual(batchDecisionSummary(decision, paths, ctx, plan), {...decision, diagnosticsStatus:'unavailable'})
+})

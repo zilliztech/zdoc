@@ -352,13 +352,17 @@ ancestry when importing overlapping histories into the scratch repository
 and checks the combined objects again. If a Git command still exceeds the
 256 MiB output limit, investigate the size of the remaining history.
 
-The selector keeps pages linked by the same upstream change or a proven
-dependency in one group. It first looks for a complete group with at least
-two advancing locks, then a multi-page group with one advancing lock. A group
-with a known historical rendering failure can wait while a
-separate group advances, provided the evidence accounts for their shared
-inputs and references. An unresolved dependency between the groups pauses
-selection. Each Draft contains the pages from one accepted group.
+The batch selector groups pages that consume the same upstream change or
+adopt a renamed anchor in the same manual. These links are transitive.
+For example, if two pages share a changed fragment and one links to a third
+page’s new BYOC anchor, a failure on the third page holds all three pages.
+If the collector cannot identify every possible consumer, it stops the batch.
+
+Each run selects at most one group. Groups with two or more lock changes
+come first, followed by multi-page groups with one change, then single pages.
+Within each class the earliest verified upstream introduction takes priority.
+Unchanged peers stay in the group for validation. If all remaining groups
+are unchanged and any group is blocked, the result is `held`.
 
 To create the Draft, open the completed read-only run of **Shared Guides
 upstream update**. Check that **Confirm read-only batch acceptance** succeeded.
@@ -369,6 +373,31 @@ plan. Keep the run ID shown in the URL. Dispatch the same workflow on
 first attempt and rechecks the live inputs before using that candidate.
 A changed input requires a new read-only run. To check repeat delivery, use
 the same accepted run ID and check the writer's result and the open PR list.
+
+## Check historical evidence for a batch
+
+If the batch reports a historical error, compare the affected commit with
+the page’s locked revisions and target. A failed intermediate MDX render can
+be a warning when the collector verifies the source, fragments, variables
+and link reads and rules out unobserved resources. A product name or invalid
+anchor at the target still requires a fix. Missing input on an older branch
+requires Git ancestry and evidence that neither the branch nor its merge
+changed a possible input. A deletion followed by a restore still counts.
+
+For a disputed path, check both the upstream PR file list and the changes
+between each commit and its parent. A PR can edit different files in separate
+commits or restore a file before the last commit. The collector checks the
+complete linear branch and merge result against each page’s lock. An
+unexplained merge edit, rename or mode change prevents this proof. Keep the
+original evidence for investigation. Run a fresh collection if the retained
+material lacks the required proof.
+
+A path marked `group` can still block every page tied to that upstream PR.
+For example, a merge may rewrite one source file while another file matches
+the verified PR history. Inspect the differing file at the PR head and the
+merge. Missing or inconsistent evidence about the affected set stops the
+batch. Historical warnings identify the page and revisions to inspect and
+do not clear a failure at the target.
 
 ## Review an upstream batch
 
@@ -387,13 +416,15 @@ with the intervening commits and the merge.
   group requires no changes. Neither result requests a Draft.
 - `prepared` means the handoff is ready. A read-only run stops here.
   For a scheduled run, check the writer summary for the confirmed Draft
-  or an overlapping PR. If the writer stops after requesting a change,
+  or an overlapping PR. Follow the existing PR if it overlaps. The writer
+  does not pick another group during that run.
+  If the writer stops after requesting a change,
   reconcile the journal with GitHub before retrying.
 
 Download `shared-guides-batch-decision-<run>-1` and open `summary.json`
 for details beyond the summary. The optional `diagnostics` section records
 closure-time pins, batch blockers, group membership, page dispositions,
-dependencies and representative findings. A page can have several findings.
+dependencies, historical warnings and representative findings. A page can have several findings.
 Missing details in older runs, early stops or unavailable diagnostics mean
 the breakdown is unknown. Use the final status, reason codes, measurements
 and last progress when available. Diagnostics cannot authorize a write.
