@@ -1530,7 +1530,7 @@ NULL は StructArray フィールド全体に適用されます。個々の Stru
 </Admonition>
 
 
-## 外部コレクションで StructArray フィールドを使用する | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+## 外部コレクションで StructArray フィールドを使用する\{#use-a-structarray-field-in-an-external-collection}
 
 外部コレクションには、外部データソースの Struct 列または Struct のリスト列から要素を読み取る StructArray フィールドを含めることができます。管理対象コレクションとは異なり、外部 StructArray フィールドは `external_field` を介してソース列にマップされ、次のルールが適用されます。
 
@@ -1651,7 +1651,7 @@ curl --request POST \
 
 `milvus-table` の外部コレクションでは、StructArray の親定義がソーススナップショットのスキーマと一致している必要がありますが、選択したサブフィールドはソースの子フィールドのサブセットにできます。詳細については、[Expose snapshot data as an external コレクション](https://milvus.io/docs/snapshot-use-cases.md) を参照してください。
 
-コレクションを作成した後、[Create an External コレクション](./create-external-collection) の説明に従ってインデックスを作成し、リフレッシュします。後でソースフィールドを追加で公開するには、[Alter External コレクション Schema](./alter-external-collection-schema) を参照してください。
+コレクションを作成した後、[外部コレクションの作成](./create-external-collection) の手順に従ってインデックスを作成し、コレクションをリフレッシュします。後でソースフィールドを追加で公開する場合は、[外部コレクション スキーマの変更](./alter-external-collection-schema) を参照してください。
 
 
 ## 既存のコレクションに StructArray フィールドを追加する\{#add-a-structarray-field-to-an-existing-collection}
