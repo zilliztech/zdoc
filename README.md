@@ -321,6 +321,14 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    the normal planner active so it can recover pending changes. Missing state
    triggers an initial two-site build. A moved tip, invalid state or divergent
    history stops the run. Never edit the watermark manually.
+
+   While the candidate's site checks run, automatic Git sync can render a Chinese
+   Guides update in a private local repository. This dry run cannot publish.
+   After merge the writer regenerates the content and receipts on the actual dev
+   baseline. Only a matching single-site render from the same run can replace
+   the Docusaurus rendering step. The build still checks the merged inputs,
+   writes fresh provenance and checks links. Missing or inconsistent evidence
+   falls back to a full build. No operator action is required.
 4. Inspect the summary for the exact master, dev baseline, route and result. Each
    affected site must pass candidate inventory, sidebar and site checks. English
    includes the Japanese build and the real snapshot replay canary. An English
@@ -641,12 +649,22 @@ with `dry_run=false` reads the current deployment again and can open one PR.
 Review the actual PR against the preview before merging. Guides publication,
 deployment and production approval remain separate steps.
 
-### Manual updates for json-field-overview
+### Manual updates for a single Shared Guides page
 
 To use the single-page pilot, dispatch the workflow on `master` with
 `scope=pilot` (the default) and `create_draft=false` (the default). Set
-`create_draft=true` to open a Draft PR that updates the pilot page’s `next`
-entry when the inputs qualify. A moved input, unverified producer, or
+`page` to the Guides page ID (defaults to `json-field-overview`) and optionally
+pin `source_sha` to a full commit SHA on the tracking branch. Set
+`create_draft=true` to open a Draft PR that updates the selected page’s `next`
+entry when the inputs qualify.
+
+Dispatch once per page. Manual and scheduled runs share one serial queue with
+up to 100 pending runs. Check the page name in the run title and the discovery
+summary for each request. A run cancelled before any job starts needs a fresh
+dispatch. The history check verifies both the empty job list and the cancelled
+GitHub Actions check suite before continuing to earlier writers.
+
+A moved input, unverified producer, or
 incomplete publication evidence requires fresh evidence. With the Fetch publisher,
 review a superseded Fetch against the next successful scheduled Fetch from a
 registered producer tree. The producer fingerprint covers the full repository

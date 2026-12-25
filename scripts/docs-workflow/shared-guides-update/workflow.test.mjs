@@ -40,17 +40,24 @@ test('schedule uses the protected batch route and only opted-in dispatches can w
     `(needs.history_checkpoint.result == 'success' && github.ref_protected && ( ` +
     `(needs.preview_batch.result == 'success' && needs.preview_batch.outputs.history_verified == 'true' && needs.preview_batch.outputs.has_retired_prs == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch' && inputs.create_draft))) || ` +
     `(needs.discover.result == 'success' && needs.discover.outputs.history_verified == 'true' && needs.discover.outputs.has_retired_prs == 'true' && ${pilotDispatch} && inputs.create_draft) )) )`)
+  assert.equal(config.concurrency.queue, 'max')
   assert.equal(config.concurrency['cancel-in-progress'], false)
   assert.equal(config.concurrency.group, "shared-guides-update-${{ github.event.pull_request.number || 'json-field-overview' }}")
 })
 
+test('run titles distinguish PR tests, batches and the requested or default single page', () => {
+  assert.equal(expression(config['run-name']), "${{ github.event_name == 'pull_request' && format('Shared Guides tests for PR #{0}', github.event.number) || " +
+    "(github.event_name == 'schedule' || inputs.scope == 'batch') && 'Shared Guides batch upstream update' || " +
+    "format('{0} upstream update', inputs.page || 'json-field-overview') }}")
+})
+
 test('only the writer can mutate and batch creation consumes a prior accepted read-only run', () => {
-  assert.deepEqual(discover.permissions, { contents: 'read', 'pull-requests': 'read', actions: 'read' })
+  assert.deepEqual(discover.permissions, { checks: 'read', contents: 'read', 'pull-requests': 'read', actions: 'read' })
   assert.deepEqual(prepare.permissions, { contents: 'read', actions: 'read' })
-  assert.deepEqual(preview.permissions, { contents: 'read', actions: 'read', 'pull-requests': 'read' })
+  assert.deepEqual(preview.permissions, { checks: 'read', contents: 'read', actions: 'read', 'pull-requests': 'read' })
   assert.deepEqual(shard.permissions, { contents: 'read' })
   assert.deepEqual(batch.permissions, { contents: 'read', actions: 'read', 'pull-requests': 'read' })
-  assert.deepEqual(write.permissions, { contents: 'write', 'pull-requests': 'write', actions: 'read' })
+  assert.deepEqual(write.permissions, { checks: 'read', contents: 'write', 'pull-requests': 'write', actions: 'read' })
   assert.equal(shard['runs-on'], 'macos-15')
   assert.equal(shard['timeout-minutes'], 90)
   assert.equal(expression(shard.if),
@@ -217,7 +224,7 @@ test('manual-only target Check registration pins approved identities and origina
       producer,
       414826845,
       '.github/workflows/shared-guides-update.yml',
-      'd50a4b8fecad79601af8825d695e253666b9de6c630d235fa51140d63fb2966b'
+      '0acb1b6a33d3ce860fef24a6a5b3e228e56e3a76543d375c17194c83206f719b'
     ],
     [
       validator,
