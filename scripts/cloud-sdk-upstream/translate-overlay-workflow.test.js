@@ -120,11 +120,21 @@ test('the Draft PR delivery uses the built-in token, never merges and dispatches
 
 test('the cross-run cache is restored before the stages and keyed for prefix reuse', () => {
     const job = overlay.jobs['translate-overlay']
-    const restore = job.steps.find(step => step.uses === 'actions/cache@v5')
+    const restore = job.steps.find(step => step.uses === 'actions/cache/restore@v5')
     assert.ok(restore, 'the cache restore step must exist')
     assert.equal(restore.with.path, 'tmp/cloud-sdk-translate-overlay/translation-cache.json')
     assert.match(restore.with.key, /cloud-sdk-translate-overlay-cache-\$\{\{ github\.run_id \}\}/)
     assert.match(restore.with['restore-keys'], /^cloud-sdk-translate-overlay-cache-/)
+    const save = job.steps.find(step => step.uses === 'actions/cache/save@v5')
+    assert.deepEqual(save.with.path, restore.with.path)
+    assert.equal(save.with.key, restore.with.key)
+    assert.match(save.if, /!cancelled.*overlay_run_zh.conclusion == 'failure'/)
+    const retained = stepNamed(job, 'Restore a retained overlay cache')
+    assert.match(restore.if, /!inputs.resume_run_id/)
+    assert.match(retained.run, /cloud-sdk-translate-overlay.yml/)
+    assert.match(retained.run, /head_branch == "master"/)
+    assert.match(retained.run, /gh run download/)
+    assert.ok(job.steps.indexOf(retained) < job.steps.findIndex(step => step.id === 'overlay_run_zh'))
     // Both locale stages must share the same cache file.
     for (const name of ['Run the zh-CN overlay translation stage', 'Run the ja-JP overlay translation stage']) {
         assert.match((stepNamed(job, name).run || ''), /--cache-file tmp\/cloud-sdk-translate-overlay\/translation-cache\.json/, name)
