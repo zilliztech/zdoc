@@ -97,6 +97,149 @@ function commit(root, branch, relative, contents, message) {
   return git(root, 'rev-parse', 'HEAD');
 }
 
+const batchPush = {
+  GITHUB_EVENT_NAME: 'push', GITHUB_REF: 'refs/heads/master', GITHUB_REF_PROTECTED: 'true',
+  GITHUB_RUN_ATTEMPT: '1', GUIDES_PUBLISH_MODE: 'git', GUIDES_TOC_SOURCE: 'git',
+};
+
+function queuedDocs(t) {
+  const {root} = fixture();
+  t.after(() => fs.rmSync(root, {recursive: true, force: true}));
+  const zh = 'localized-docs/zh-CN/guides/pages/example/';
+  const en = 'cloud-docs/guides/pages/example/';
+  for (const file of [zh + '.baseline.json', zh + 'source.md', en + 'source.md']) write(root, file, 'v0\n');
+  git(root, 'add', '.');
+  git(root, 'commit', '-qm', 'published inputs');
+  const devSha = git(root, 'rev-parse', 'HEAD');
+  const change = (file, text) => commit(root, 'master', file, text + '\n', text);
+  const toolingSha = change(zh + '.baseline.json', 'v1');
+  return {cwd: root, zh, en, devSha, toolingSha, change, environment: {...batchPush, GITHUB_SHA: toolingSha}};
+}
+
+test('queued Guides edits get one bounded refresh with the same dev and no waiting for a single edit', async t => {
+  const {selectBatch} = require('./master-tooling-sync-batch');
+  const options = queuedDocs(t);
+  const {devSha, toolingSha, change, zh} = options;
+  let tip = toolingSha;
+  const reads = [], waits = [];
+  const readRefs = () => { reads.push(tip); return {master: tip, dev: devSha}; };
+  const pause = ms => { waits.push(ms); tip = change(zh + '.baseline.json', 'v3'); };
+  assert.equal(await selectBatch({...options, readRefs, pause}), toolingSha);
+  const second = tip = change(zh + 'source.md', 'v2');
+  assert.equal(await selectBatch({...options, readRefs, pause}), tip);
+  assert.deepEqual(waits, [10000]);
+  assert.deepEqual(reads, [toolingSha, second, tip]);
+  assert.equal(await selectBatch({...options, toolingSha: second, environment: {...batchPush, GITHUB_SHA: second},
+    readRefs, pause() { tip = change('scripts/tool.js', 'ineligible'); }}), second);
+});
+
+test('queued Guides edits reject unsafe ranges, manual changes and a moved dev tip', async t => {
+  const {selectBatch} = require('./master-tooling-sync-batch');
+  const options = queuedDocs(t);
+  const {devSha, toolingSha, change, en, zh, environment} = options;
+  const unexpected = () => assert.fail('unexpected queue read or wait');
+  for (const overrides of [
+    {GITHUB_EVENT_NAME: 'schedule'}, {GITHUB_EVENT_NAME: 'workflow_dispatch'}, {GUIDES_PUBLISH_MODE: 'shadow'},
+    {GUIDES_PUBLISH_MODE: 'fetch'}, {GITHUB_REF_PROTECTED: 'false'}, {GITHUB_RUN_ATTEMPT: '2'},
+    {GUIDES_TOC_SOURCE: 'feishu'}, {GITHUB_REF: 'refs/heads/other'},
+  ]) {
+    assert.equal(await selectBatch({...options, environment: {...environment, ...overrides},
+      readRefs: unexpected, pause: unexpected}), toolingSha);
+  }
+  const next = change(zh + 'source.md', 'next');
+  const check = (master, dev = devSha) => selectBatch({...options, readRefs: () => ({master, dev}), pause: unexpected});
+  await assert.rejects(check(next, toolingSha), /dev/i);
+  await assert.rejects(check(devSha), /master/i);
+  await assert.rejects(selectBatch({...options, readRefs: () => ({master: next, dev: devSha}),
+    pause() { throw new Error('stop'); }}), /stop/);
+  let count = 0;
+  await assert.rejects(selectBatch({...options, readRefs: () => ({master: next, dev: ++count === 1 ? devSha : toolingSha}),
+    pause() {}}), /dev/i);
+  assert.equal(await check(change(en + 'source.md', 'mixed languages')), toolingSha);
+  assert.equal(await check(change(en + 'source.md', 'v0')), toolingSha);
+  assert.equal(await selectBatch({...options, toolingSha: git(options.cwd, 'rev-parse', 'HEAD'),
+    readRefs: unexpected, pause: unexpected}), git(options.cwd, 'rev-parse', 'HEAD'));
+});
+
+test('queued Guides edits require existing regular sources and inspect intermediate commits', async t => {
+  const {selectBatch} = require('./master-tooling-sync-batch');
+  for (const file of ['scripts/tool.js', 'toc/en/guides/intro.yaml', '.github/workflows/sync-master-tooling-to-dev.yml',
+    'localized-docs/zh-CN/guides/pages/new/source.md', 'content/zh-CN/guides/page.md']) {
+    const options = queuedDocs(t);
+    const {devSha, toolingSha, change} = options;
+    const tip = change(file, 'unsupported');
+    const readRefs = () => ({master: tip, dev: devSha});
+    assert.equal(await selectBatch({...options, readRefs, pause: assert.fail}), toolingSha, file);
+  }
+  const options = queuedDocs(t);
+  const {devSha, toolingSha, change, zh} = options;
+  change('scripts/tool.js', 'temporarily changed');
+  change('scripts/tool.js', 'base');
+  const tip = change(zh + 'source.md', 'next');
+  assert.equal(await selectBatch({...options, readRefs: () => ({master: tip, dev: devSha}), pause: assert.fail}), toolingSha);
+});
+
+test('queued Guides edits allow an English body merge but never a mode change or oversized batch', async t => {
+  const {selectBatch} = require('./master-tooling-sync-batch');
+  const options = queuedDocs(t);
+  const {cwd, en, change} = options;
+  const file = en + 'source.md';
+  const devSha = options.toolingSha;
+  const toolingSha = change(file, 'en first');
+  git(cwd, 'switch', '-qc', 'review');
+  commit(cwd, 'review', file, 'en second\n', 'reviewed');
+  git(cwd, 'switch', '-q', 'master');
+  git(cwd, 'merge', '-q', '--no-ff', 'review', '-m', 'merge English guide');
+  const merged = git(cwd, 'rev-parse', 'HEAD');
+  const select = (master, pause = assert.fail) => selectBatch({
+    ...options, environment: {...batchPush, GITHUB_SHA: toolingSha},
+    devSha, toolingSha, readRefs: () => ({master, dev: devSha}), pause,
+  });
+  assert.equal(await select(merged, () => {}), merged);
+  for (let i = 0; i < 14; i++) change(file, 'edit ' + i);
+  assert.equal(await select(git(cwd, 'rev-parse', 'HEAD')), toolingSha);
+  git(cwd, 'switch', '-qc', 'mode', toolingSha);
+  git(cwd, 'update-index', '--chmod=+x', '--', file);
+  git(cwd, 'commit', '-qm', 'mode change');
+  assert.equal(await select(git(cwd, 'rev-parse', 'HEAD')), toolingSha);
+});
+
+test('queued Guides edits recompose from the same dev with the final master as second parent', t => {
+  const {cwd, devSha, toolingSha, change, zh} = queuedDocs(t);
+  const latest = change(zh + 'source.md', 'new body');
+  const authoritative = 'config/reference-retirements.json';
+  const config = 'deploy/contracts/master-tooling-sync.json';
+  const fixtureContract = {...contract, masterAuthoritativePaths: [authoritative]};
+  const prepare = (branch, from) => {
+    git(cwd, 'switch', '-qc', branch, from);
+    write(cwd, config, JSON.stringify(fixtureContract));
+    git(cwd, 'add', config);
+    git(cwd, 'commit', '-qm', 'narrow fixture ownership');
+    return git(cwd, 'rev-parse', 'HEAD');
+  };
+  prepare('production', devSha);
+  const baseline = commit(cwd, 'production', authoritative, 'dev only', 'older dev authority');
+  const first = prepare('first', toolingSha);
+  const final = prepare('final', latest);
+  const compose = sha => {
+    execFileSync('bash', ['-c', 'set -euo pipefail; source "$1"; compose_sync_candidate',
+      'compose', path.join(__dirname, 'master-tooling-sync-compose.sh')], {
+      cwd, stdio: 'pipe', env: {...process.env, DEV_SHA: baseline, TOOLING_SHA: sha, RUNNER_TEMP: cwd,
+        SYNC_BRANCH_PREFIX: 'test/sync', GITHUB_RUN_ID: '17', GITHUB_RUN_ATTEMPT: '1',
+        GITHUB_SERVER_URL: 'https://example.invalid', GITHUB_REPOSITORY: 'test/repo'},
+    });
+    assert.equal(git(cwd, 'show', '-s', '--format=%P', 'HEAD'), baseline + ' ' + sha);
+    assert.equal(git(cwd, 'branch', '--show-current'), 'test/sync/' + sha.slice(0, 12) + '-17-1');
+    assert.equal(git(cwd, 'show', 'HEAD:' + authoritative), git(cwd, 'show', sha + ':' + authoritative));
+    return git(cwd, 'rev-parse', 'HEAD');
+  };
+  const initial = compose(first);
+  const refreshed = compose(final);
+  const diff = (a, b) => git(cwd, 'diff', '--raw', '-z', '--no-renames', '--no-abbrev', a, b);
+  assert.equal(diff(initial, refreshed), diff(first, final));
+  verifySyncCandidate({cwd, devSha: baseline, toolingSha: final, candidateSha: refreshed, contract: fixtureContract});
+});
+
 test('matches repository roots without matching sibling prefixes', () => {
   assert.equal(pathMatches('content/en/page.md', 'content'), true);
   assert.equal(pathMatches('content-other/page.md', 'content'), false);
