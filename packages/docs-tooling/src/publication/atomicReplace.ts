@@ -61,6 +61,8 @@ export type AtomicReplaceOptions = Readonly<{
   baselineCommit: string;
   replacements: readonly AtomicReplacement[];
   removals?: readonly string[];
+  /** Leave byte- and mode-identical regular files in place under the full transaction fence. */
+  keepIdenticalFiles?: boolean;
   validatePublication?: (snapshot: AtomicValidationSnapshot) => void | Promise<void>;
   testing?: Readonly<{
     beforeFilesystemOperation?: (event: AtomicFilesystemEvent) => void | Promise<void>;
@@ -904,6 +906,29 @@ export async function withAtomicPublicationGroupFence<T>(
   }
 }
 
+// A baseline restore is optional only when there is no writer recovery to do.
+// Unlike an ordinary reader, the restore would reconcile even a journal left
+// without a lock. Defer to that writer if a journal remains under the read fence.
+export async function matchesOwnedFileBaseline(
+  publicationRoot: string, baselineRoot: string, ownedPaths: readonly string[],
+): Promise<boolean> {
+  const key = transactionKey(ownedPaths);
+  const masked = 0o7000 | process.umask();
+  const inspect = (root: string): string | null => {
+    if (pathEntryExists(journalPath(root, key))) return null;
+    for (const relative of ownedPaths) {
+      const file = resolveTarget(root, relative);
+      bindExistingAncestors(root, file, 'Publication baseline file');
+      if (!pathEntryExists(file)) return null;
+      const identity = identityOf(file, 'Publication baseline file');
+      if (identity.kind !== 'file' || (identity.mode & masked) !== 0) return null;
+    }
+    return ownedTreeCommitUnfenced(root, ownedPaths);
+  };
+  const expected = await withAtomicPublicationRead(baselineRoot, ownedPaths, inspect);
+  return expected !== null && expected === await withAtomicPublicationRead(publicationRoot, ownedPaths, inspect);
+}
+
 export function ownedTreeCommit(publicationRoot: string, ownedPaths: readonly string[]): string {
   const root = canonicalRoot(publicationRoot);
   const normalized = normalizedOwnedPaths(ownedPaths);
@@ -1134,11 +1159,28 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       ...operation,
       liveVersion: ownedPathVersion(root, operation.target),
     }));
+    // Keep every path in the transaction key, journal, validation snapshot and
+    // baseline CAS. Recovery already handles a target with no backup and an
+    // uninstalled temporary. Only the rename intents and renames can be omitted.
+    const retained = new Map<number, readonly BoundPath[]>();
+    if (options.keepIdenticalFiles === true) {
+      for (const [index, op] of versionedJournalOperations.entries()) {
+        if (op.originalIdentity?.kind !== 'file' || op.preparedIdentity?.kind !== 'file'
+          || op.originalIdentity.mode !== op.preparedIdentity.mode || op.liveVersion !== op.preparedVersion) continue;
+        const target = resolveTarget(root, op.target);
+        const bound = bindExistingAncestors(root, target, 'Retained publication target');
+        const current = identityOf(target, 'Retained publication target');
+        if (!sameIdentity(current, op.originalIdentity) || current.mode !== op.originalIdentity.mode) {
+          throw new Error(`Retained publication target changed before backup: ${op.target}`);
+        }
+        retained.set(index, bound);
+      }
+    }
     writeJournal(root, journalRecord(lock, options.baselineCommit, stateIdentity, 'preparing', null, versionedJournalOperations), options.testing);
     await options.testing?.afterJournal?.({transactionId, phase: 'preparing', operationIndex: null});
 
     for (const [index, operation] of operations.entries()) {
-      if (!operation.hadTarget) continue;
+      if (!operation.hadTarget || retained.has(index)) continue;
       const paths = operationPaths(root, lock, operation, index);
       const expectedLiveVersion = versionedJournalOperations[index].liveVersion;
       if (!expectedLiveVersion || ownedPathVersion(root, operation.target) !== expectedLiveVersion) {
@@ -1162,6 +1204,7 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       if (!preparedVersion || ownedPathVersion(validationRoot, operation.target) !== preparedVersion) {
         throw new Error(`Prepared publication snapshot content changed before install intent: ${operation.target}`);
       }
+      if (retained.has(index)) continue;
       if (pathEntryExists(paths.target)) {
         throw new Error(`Concurrent publication target appeared before install intent: ${operation.target}`);
       }
@@ -1177,13 +1220,23 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       });
     }
     for (const [index, operation] of operations.entries()) {
-      if (!operation.replacement) continue;
+      if (!operation.replacement || retained.has(index)) continue;
       const installed = operationPaths(root, lock, operation, index).target;
       const preparedIdentity = versionedJournalOperations[index].preparedIdentity;
       if (!preparedIdentity || !pathEntryExists(installed) || !sameIdentity(identityOf(installed, 'Installed publication target'), preparedIdentity)) {
         throw new Error(`Installed publication target identity changed before committed marker: ${operation.target}`);
       }
       revalidateBoundPaths(bindExistingAncestors(root, installed, 'Installed publication target'), 'Installed publication target ancestors');
+    }
+    // A retained file must still match the validated snapshot after the other
+    // installs. A mismatch rolls those installs back without touching this file.
+    for (const [index, bound] of retained) {
+      const op = versionedJournalOperations[index];
+      revalidateBoundPaths(bound, 'Retained publication target');
+      if (identityOf(resolveTarget(root, op.target), 'Retained publication target').mode !== op.preparedIdentity?.mode
+        || ownedPathVersion(root, op.target) !== op.preparedVersion) {
+        throw new Error(`Retained publication target changed before committed marker: ${op.target}`);
+      }
     }
     writeJournal(root, journalRecord(lock, options.baselineCommit, stateIdentity, 'committed', null, versionedJournalOperations), options.testing);
     await options.testing?.afterJournal?.({transactionId, phase: 'committed', operationIndex: null});
