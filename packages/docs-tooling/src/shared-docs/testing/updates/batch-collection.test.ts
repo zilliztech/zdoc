@@ -462,18 +462,19 @@ sys.path.insert(0, 'scripts/docs-workflow/shared-guides-update')
 import prepare as p
 root = os.open(sys.argv[1], os.O_RDONLY | os.O_DIRECTORY)
 blobs = os.open('blobs', os.O_RDONLY | os.O_DIRECTORY, dir_fd=root)
-retained, base = json.load(sys.stdin)
+retained, base, ledger = json.load(sys.stdin)
 reader = p._BatchReader(root, blobs, {'rootIdentity': p._BatchReader.identity(root), 'blobsIdentity': p._BatchReader.identity(blobs)})
 try:
     p._batch_base(base)
-    p._batch_material(reader, retained, base)
+    p._batch_material(reader, retained, base, source_ledger=ledger,
+                      pre_old_next_history=set() if ledger is not None else None)
 except p.Hold as error:
     print(error)
 else:
     print('accepted')
 `
   const written = new Set<string>()
-  return async function checkPython(changed: import('../../adapters/updates/batch-collection-contract').BatchMaterialWire, result: string, base = changed.material.base) {
+  return async function checkPython(changed: import('../../adapters/updates/batch-collection-contract').BatchMaterialWire, result: string, base = changed.material.base, ledger?: unknown) {
     for (const blob of changed.blobs) if (!written.has(blob.ref.sha256)) {
       await writeFile(join(directory, blob.ref.sha256), Buffer.from(blob.base64, 'base64'), {flag: 'wx'})
       written.add(blob.ref.sha256)
@@ -486,7 +487,7 @@ else:
     const retained = {pageId: changed.material.pageId, requestSha256: 'a'.repeat(64), requestBytes: 1,
       responseSha256: 'b'.repeat(64), responseBytes: 1, materialRef, materialDigest: batchDigest('material', changed.material)}
     expect(execFileSync('python3', ['-B', '-c', runner, root], {encoding: 'utf8',
-      input: JSON.stringify([retained, base])}).trim()).toBe(result)
+      input: JSON.stringify([retained, base, ledger])}).trim()).toBe(result)
   }
 }
 it('binds compact inventory to exact Git and discovery evidence and rejects altered absences', async () => {
@@ -1327,5 +1328,89 @@ print(json.dumps({'pre': sorted(pre), 'col': sorted(col_hist)}))
     expect(pyOut.col).toContain(sideCommit)
   } finally {
     await rm(pyDir, {recursive: true, force: true})
+  }
+}, 120000)
+
+it('distinguishes recovered historical MDX from incomplete inputs and independent target errors', async () => {
+  const f = await simpleFixture(), path = 'site/en/build-pipeline.md'
+  const original = await (await import('node:fs/promises')).readFile(join(f.repo, path), 'utf8')
+  const broken = original + '\n[Target](public-target.md#Target)\n\nexport const broken = ;\n'
+  const commit = await f.sourceChange(path, broken)
+  await f.sourceChange(path, original + '\nFixed.\n')
+  const capture = async () => {
+    const request = await f.request()
+    request.pins.trustedTools = request.pins.master
+    const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+    return {request, wire, page: batch.projectBatchMaterialFixture(wire, request)}
+  }
+  const {request, wire, page} = await capture()
+  expect(page.historyWarnings).toEqual([{commit, code: 'ADAPT_MDX_INVALID'}])
+  expect(page.reasons).toEqual([])
+  const check = await pythonMaterialVerifier()
+  await check(wire, 'accepted')
+  for (const mutation of ['drop', 'wrong-link', 'legacy']) {
+    const legacy = mutation === 'legacy'
+    const altered = structuredClone(wire)
+    const blob = altered.blobs.find(b => b.ref.sha256 === wire.material.historyRef.sha256)!
+    const history = JSON.parse(Buffer.from(blob.base64, 'base64').toString())
+    if (legacy) {
+      const link = history.interval[0].inputProof.reads[1]
+      altered.blobs = altered.blobs.filter(b => b.ref.sha256 !== link.ref.sha256)
+      delete history.interval[0].inputProof
+    } else if (mutation === 'wrong-link') {
+      const reads = history.interval[0].inputProof.reads
+      expect(reads.map((r: {path: string}) => r.path)).toEqual([path, 'site/en/source-target.md'])
+      reads[1].oid = reads[0].oid
+    } else history.interval[0].inputProof.reads.shift()
+    const bytes = canonicalBytes(history)
+    blob.base64 = Buffer.from(bytes).toString('base64')
+    altered.material.historyRef = blob.ref = batchRef(bytes)
+    altered.blobs.sort((a, b) => a.ref.sha256.localeCompare(b.ref.sha256))
+    if (legacy) expect(batch.projectBatchMaterialFixture(altered, request).reasons).toContain('ADAPT_MDX_INVALID')
+    else expect(() => batch.projectBatchMaterialFixture(altered, request)).toThrow('BATCH_HISTORY_INPUT_INVALID')
+    await check(altered, legacy ? 'BATCH_INTERVAL_OBSERVATION_INVALID' : 'BATCH_HISTORY_INPUT_INVALID')
+  }
+  await f.sourceChange(path, original + '\nMilvus is mentioned.\n')
+  const target = await capture()
+  expect(target.page.historyWarnings).toEqual(page.historyWarnings)
+  expect(target.page.collateralReasons).toContain('PRODUCT_NAME_FOUND')
+  await f.sourceChange(path, broken + '\n![unmeasured](images/missing.png)\n')
+  await f.sourceChange(path, original)
+  const interrupted = await capture()
+  expect(interrupted.page.reasons).toContain('INTERMEDIATE_OBSERVATION_INCOMPLETE')
+  expect(interrupted.page.historyWarnings).toEqual(page.historyWarnings)
+}, 120000)
+
+it('proves a missing source predates onboarding and keeps its merge and side edges under review', async () => {
+  const f = await simpleFixture(), path = 'site/en/build-pipeline.md'
+  const original = await (await import('node:fs/promises')).readFile(join(f.repo, path), 'utf8')
+  await git(f.repo, 'rm', path)
+  await git(f.repo, 'commit', '-qm', 'before onboarding')
+  const fork = await git(f.repo, 'rev-parse', 'HEAD')
+  const lock = await f.sourceChange(path, original)
+  for (const id of f.ids) await write(f.sharedDocs, `pages/${id}/lock.yaml`, JSON.stringify({schema_version: 1, current: lock, next: lock}))
+  await f.configChange()
+  await git(f.repo, 'checkout', '-qb', 'older', fork)
+  const side = await f.sourceChange('site/en/other.md', 'Unrelated change')
+  await git(f.repo, 'checkout', '-q', 'v3.0.x')
+  await git(f.repo, 'merge', '--no-ff', '-qm', 'join side', 'older')
+  await f.append(path, '\nPost merge.\n')
+  const {pages, discovery, result} = await observeClosure(f)
+  expect(pages[0].deferredHistory.filter(x => x.preOldNext).map(x => x.commit).sort()).toEqual([fork, side].sort())
+  expect(result.selected?.memberIds).toEqual(['build-pipeline'])
+  const request = await f.request()
+  request.pins.trustedTools = request.pins.master
+  const wire = await provider.collectBatchPageMaterial(request, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const check = await pythonMaterialVerifier()
+  await check(wire, 'accepted', wire.material.base, discovery.ledger)
+  const joins = pages[0].absenceJoins!
+  expect(joins).toHaveLength(1)
+  const changed = discovery.ledger.map(e => joins.includes(e.commit) ? {...e, newPath: 'assets/diagram.png'} : e)
+  expect(batch.analyzeBatchClosure({report: discovery.report, ledger: changed, history: discovery.introductionOrder, pages}).reasons)
+    .toContain('OLD_BRANCH_MERGE_INPUT_UNPROVEN')
+  await check(wire, 'OLD_BRANCH_MERGE_INPUT_UNPROVEN', wire.material.base, changed)
+  for (const name of ['site/en/fragments/possible.md', 'assets/diagram.png']) {
+    const ledger = discovery.ledger.map(e => e.commit === side ? {...e, newPath: name} : e)
+    expect(batch.analyzeBatchClosure({report: discovery.report, ledger, history: discovery.introductionOrder, pages}).selected).toBeNull()
   }
 }, 120000)

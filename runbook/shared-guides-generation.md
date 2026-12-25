@@ -370,6 +370,24 @@ first attempt and rechecks the live inputs before using that candidate.
 A changed input requires a new read-only run. To check repeat delivery, use
 the same accepted run ID and check the writer's result and the open PR list.
 
+## Check historical evidence for a batch
+
+If the batch reports a historical error, compare the affected commit with
+the page’s locked revisions and target. A failed intermediate MDX render can
+be a warning when the collector verifies the source, fragments, variables
+and link reads and rules out unobserved resources. A product name or invalid
+anchor at the target still requires a fix. Missing input on an older branch
+requires Git ancestry and evidence that neither the branch nor its merge
+changed a possible input. A deletion followed by a restore still counts.
+
+For a disputed path, check both the upstream PR file list and the changes
+between each commit and its parent. A PR can edit different files in separate
+commits or restore a file before the last commit. The collector checks the
+complete linear branch and merge result against each page’s lock. An
+unexplained merge edit, rename or mode change prevents this proof. Keep the
+original evidence for investigation. Run a fresh collection if the retained
+material lacks the required proof.
+
 ## Review an upstream batch
 
 Check the **Shared Guides upstream update** summary and the retained
