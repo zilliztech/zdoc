@@ -353,7 +353,7 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     expect(githubAdapter.pushCalls).toHaveLength(0)
   })
 
-  it('keeps the material finding in the digest after the bot PR merges, without a second write or review charge', async () => {
+  it('requires approval on an open bot PR and retires the confirmation on protected master without a second write', async () => {
     const work = await makeTempDir()
     const root = join(work, 'localized-docs/zh-CN/guides')
     const page = 'delete-entities'
@@ -395,10 +395,12 @@ describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake
     for (const [file, text] of Object.entries(githubAdapter.pushCalls[0].files)) await writeFile(join(work, file), text)
     githubAdapter.prsByBranch.clear()
     const merged = await run('merged')
-    expect(merged.pending_review?.[0].items[0].observed_en.commit).toBe(COMMIT_2)
-    expect(merged.should_notify).toBe(true)
+    expect(merged.pending_review).toEqual([])
+    expect(merged.should_notify).toBe(false)
     expect(merged.blocked).toHaveLength(0)
-    expect(merged.skipped_pages).toHaveLength(0)
+    expect(merged.skipped_pages).toHaveLength(1)
+    expect(JSON.parse(await readFile(join(dir, '.baseline.json'), 'utf8')).review_state.items[0])
+      .toMatchObject({ confirm_via: 'github-review' })
     expect(githubAdapter.pushCalls).toHaveLength(1)
     expect(githubAdapter.createCalls).toHaveLength(1)
     expect(githubAdapter.dispatchCalls).toHaveLength(3)

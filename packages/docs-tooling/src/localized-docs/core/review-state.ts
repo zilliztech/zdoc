@@ -25,8 +25,11 @@ const itemSchema = z.strictObject({
   check: checkSchema.optional(),
   observed_en: version,
   zh_section_sha256: hash.nullable(),
+  // A route, never an assertion that someone has already approved.
+  confirm_via: z.literal('github-review').optional(),
   decision: decisionSchema.optional(),
 }).refine(item => !item.check || item.origin === 'rule')
+  .refine(item => !item.confirm_via || (item.origin === 'rule' && reviewPriority(item) === 'confirm'))
 
 const stateSchema = z.strictObject({
   last_synced_en: version.nullable(),
@@ -52,13 +55,30 @@ export function pendingItems(baseline?: BaselineJson | null): ReviewItem[] {
 // until a decision about this exact finding is committed.
 export function sameFinding(item: ReviewItem, saved?: ReviewItem): boolean {
   return !!saved && saved.id === item.id && saved.section === item.section && saved.verdict === item.verdict &&
-    saved.origin === item.origin && saved.check?.rule === item.check?.rule && saved.check?.scope === item.check?.scope &&
+    saved.confirm_via === item.confirm_via && saved.origin === item.origin && saved.check?.rule === item.check?.rule && saved.check?.scope === item.check?.scope &&
     saved.reason === item.reason && saved.zh_section_sha256 === item.zh_section_sha256 &&
     saved.observed_en.commit === item.observed_en.commit && saved.observed_en.sha256 === item.observed_en.sha256
 }
 
 export function needsDecision(item: ReviewItem): boolean {
   return isOutstanding(item) && reviewPriority(item) !== 'notice'
+}
+
+export function viaGitHub(item: ReviewItem): boolean {
+  return item.confirm_via === 'github-review' && !item.decision && reviewPriority(item) === 'confirm'
+}
+
+// Only project an authenticated head or an already admitted master snapshot.
+// Never persist a synthetic reviewer, or push changes to the approved branch.
+export function withConfirmedItems(baseline: BaselineJson, ids: Set<string>): BaselineJson {
+  const state = baseline.review_state
+  if (!state || !ids.size) return baseline
+  const items = state.items.map(item => ids.has(item.id) && viaGitHub(item)
+    ? { ...item, decision: { action: 'verified' as const, note: '已通过 GitHub PR 审批确认。' } }
+    : item)
+  return { ...baseline, review_state: {
+    items, last_synced_en: items.some(isOutstanding) ? state.last_synced_en : enVersion(baseline.en_baseline),
+  } }
 }
 
 export function reviewCounts(items: ReviewItem[]) {
@@ -80,7 +100,9 @@ export function unsubstantiatedFixes(baseline: BaselineJson, source: string, che
   return fixed.filter(item => {
     const sections = parsed.doc.sections.filter(s => s.anchor === item.section)
     if (sections.length > 1 || (sections[0]?.sha256 ?? null) === item.zh_section_sha256) return true
-    if (!item.check) return false
+    // A reviewer may intentionally remove the whole section after checking
+    // its contents. The section fingerprint above still rejects no-op fixes.
+    if (!item.check || item.check.rule === 'prose-loss') return false
     if (item.check.rule === 'python-syntax' && python && python.has(item.section)) return true
     return !sections.length || stillFails(item.check, sections[0], prose(sections[0]))
   })
@@ -118,6 +140,7 @@ export function trackReviews(
     todo.reviewId = id
     items.push({
       id, section, verdict: review.verdict, reason: review.reason, observed_en: observed,
+      ...(review.origin === 'rule' && reviewPriority(review) === 'confirm' && { confirm_via: 'github-review' as const }),
       origin: review.origin, ...(review.check && { check: review.check }),
       zh_section_sha256: baseline.sections.find(s => s.anchor === section)?.zh_sha256 ?? null,
     })

@@ -7,7 +7,7 @@ export const checkSchema = z.strictObject({
   rule: z.enum([
     'role-scope', 'privilege-example', 'index-target', 'precision', 'release-status', 'limit', 'capacity',
     'button-effect', 'discount', 'placeholder', 'cluster-options', 'backup-scope', 'product-scope', 'python-syntax',
-    'console-button', 'python-fragment',
+    'console-button', 'python-fragment', 'prose-loss',
   ]),
   scope: z.enum(['changed', 'related', 'historical']),
 })
@@ -35,7 +35,7 @@ const policy: Record<ContentCheck['rule'], { affected: Action; historical: Actio
   precision: verify, 'release-status': verify, limit: verify, capacity: verify,
   'button-effect': correction, discount: correction, placeholder: correction, 'cluster-options': correction,
   'backup-scope': correction, 'product-scope': correction, 'python-syntax': correction,
-  'console-button': reminder, 'python-fragment': reminder,
+  'prose-loss': verify, 'console-button': reminder, 'python-fragment': reminder,
 }
 
 export function reviewPriority(review?: Assessment): ReviewPriority {
@@ -43,8 +43,8 @@ export function reviewPriority(review?: Assessment): ReviewPriority {
   if (review.verdict === 'aligned') return 'aligned'
   if (review.origin === 'model' || review.origin === 'fallback') return 'notice'
   if (review.verdict === 'source-conflict') return 'confirm'
-  if (review.verdict !== 'partial' && review.verdict !== 'missing') return 'notice'
   const check = review.check
+  if (review.verdict !== 'partial' && review.verdict !== 'missing' && check?.rule !== 'prose-loss') return 'notice'
   // Older baselines did not distinguish model and rule evidence.
   if (!check) return 'confirm'
   return policy[check.rule][check.scope === 'historical' ? 'historical' : 'affected']

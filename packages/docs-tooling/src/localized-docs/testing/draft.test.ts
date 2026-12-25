@@ -81,6 +81,100 @@ const incrementalConfig: PageConfig = {
 }
 
 describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
+  async function draftChange(before: string, after: string, sourceMdText: string) {
+    const baseEn = makeEnSnapshot(before)
+    const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
+    const units: string[] = []
+    const result = await executeDraftEngine({
+      pageId: 'delete-entities', pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
+      baseEn, newEn: makeEnSnapshot(after, 'delete-entities', '2'.repeat(40)),
+      llmProvider: new FakeDraftLlmProvider({ responder: unit => {
+        units.push(unit.sectionAnchor)
+        return unit.maskedEnText
+      } }),
+      contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+    })
+    if (result.status !== 'drafted') throw new Error(JSON.stringify(result))
+    return { result, units, body: renderPrBody(buildPrBodyInputFromDraftResult(result)) }
+  }
+
+  it('requires confirmation before replacing two Chinese paragraphs with a single revised English block', async () => {
+    const before = '# Match\n\n## Enable\\{#enable}\n\nSupports strings. Set both parameters.\n\n### Set flags\\{#set-flags}\n\nUse a string.\n'
+    const after = before.replace('strings. Set both parameters.', 'strings and text.').replace('a string.', 'either type.')
+    const zh = '# 匹配\n\n## 开启\\{#enable}\n\n支持字符串和文本。\n\n分词后构建带位置信息的倒排索引。\n\n### 设置\\{#fields}\n\n两种类型均可。\n'
+    const { result, units, body } = await draftChange(before, after, zh)
+    expect(units).toEqual([])
+    expect(result.candidateSourceMd).toBe(zh)
+    const state = result.updatedBaseline.review_state!
+    expect(state.last_synced_en?.commit).toBe('1'.repeat(40))
+    const item = state.items.find(i => i.section === 'enable')!
+    expect(item.check?.rule).toBe('prose-loss')
+    expect(body).toContain('1 项必须确认')
+    expect(body).toContain('带位置信息的倒排索引')
+    expect(item.confirm_via).toBe('github-review')
+    expect(item.decision).toBeUndefined()
+    expect(body).toContain('Approve')
+    expect(body).not.toContain('resolve-review')
+    expect(body).not.toContain('暂不能合并')
+  })
+
+
+  it('keeps a removed section until its deletion is explicitly confirmed', async () => {
+    const before = '# Match\n\n## Index\\{#index}\n\nStores positions.\n'
+    const zh = '# 匹配\n\n## 索引\\{#index}\n\n保存词元位置。\n'
+    const { result, body } = await draftChange(before, '# Match\n', zh)
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(body).toContain('1 项必须确认')
+    expect(result.updatedBaseline.review_state?.items[0].section).toBe('index')
+  })
+
+
+  it('reuses an already translated alternative and advances the baseline without drafting', async () => {
+    const before = '# Match\n\nUse a `VARCHAR` field.\n'
+    const after = before.replace('`VARCHAR`', '`VARCHAR` or `TEXT`')
+    const zh = '# 匹配\n\n使用 `VARCHAR` 或 `TEXT` 字段。\n'
+    const { result, units, body } = await draftChange(before, after, zh)
+    expect(units).toEqual([])
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.updatedBaseline.en_baseline.dev_commit).toBe('2'.repeat(40))
+    expect(result.updatedBaseline.review_state).toBeUndefined()
+    expect(body).toContain('1 处初判已同步')
+    expect(body).toContain('中文已列出英文新增的选项')
+    for (const [source, local] of [
+      [after.replace('Use a', 'Use a match-enabled'), zh],
+      [after, zh.replace(' 或 ', ' 字段，不支持 ')],
+      [after, zh.replace('使用', '不支持')],
+    ]) {
+      expect((await draftChange(before, source, local)).units).toEqual(['__h1__'])
+    }
+  })
+
+
+  it('uses identifiers and example code to locate a unique legacy heading without granting write access', async () => {
+    const example = '\n\n```python\nschema.add_field(enable_match=True)\n```\n'
+    const before = '# Match\n\n## Set `enable_match` and `enable_analyzer`\\{#set-flags}\n\nUse both settings.' + example
+    const after = before.replace('both settings', 'both settings on text fields')
+    const section = '使用 `enable_match` 和 `enable_analyzer`。'
+    const zh = '# 匹配\n\n## 字段\\{#fields}\n\n' + section + example + '\n## 集合\\{#collection}\n\n' + section
+    for (const tied of [false, true]) {
+      const source = zh + (tied ? example : '\n')
+      const { result, units, body } = await draftChange(before, after, source)
+      expect(result.candidateSourceMd).toBe(source)
+      expect(units).toEqual([])
+      expect(result.updatedBaseline.review_state?.items[0]).toMatchObject({
+        section: 'set-flags', verdict: 'uncertain', zh_section_sha256: null,
+      })
+      if (tied) expect(body).not.toContain('可能对应')
+      else {
+        expect(body).toContain('可能对应 · 字段')
+        expect(body).toContain(section)
+        expect(body).not.toContain('schema.add_field')
+      }
+    }
+  })
+
+
   it('loads zh-CN-guides locale contract + style guide Ch 0-1 and detects terminology warnings', () => {
     const support = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
     expect(support.contractId).toMatch(/^zh-CN-guides/)
@@ -1614,7 +1708,7 @@ publish:
     }
   })
 
-  it('auto-drafts clean 2->1 merge behind an unchanged table and hydrates todo.zhCandidate', async () => {
+  it('keeps both paragraphs behind a table and requires a decision before merging them', async () => {
     const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
     const baseEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Vector NULL\\{#vector-null}\n\nLead-in paragraph.\n\n| Expr | Hits |\n| --- | --- |\n| a | 1 |\n\nFirst trailing paragraph.\n\nSecond trailing paragraph.\n`
     const newEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Vector NULL\\{#vector-null}\n\nLead-in paragraph.\n\n| Expr | Hits |\n| --- | --- |\n| a | 1 |\n\nMerged single trailing paragraph.\n`
@@ -1655,20 +1749,15 @@ publish:
 
     expect(res.status).toBe('drafted')
     if (res.status !== 'drafted') return
-    expect(seenUnits).toHaveLength(1)
-    expect(seenUnits[0].baseEnText).toContain('First trailing paragraph.')
-    expect(seenUnits[0].baseEnText).toContain('Second trailing paragraph.')
-    expect(seenUnits[0].curZhText).toContain('第一段结尾说明。')
-    expect(seenUnits[0].curZhText).toContain('第二段结尾说明。')
-    expect(res.candidateSourceMd).toContain('| 表达式 | 命中 |')
-    expect(res.candidateSourceMd).toContain('合并后的精简结尾说明。')
-    expect(res.candidateSourceMd).not.toContain('第一段结尾说明。')
+    expect(seenUnits).toHaveLength(0)
+    expect(res.candidateSourceMd).toBe(curZhRaw)
     const todo = res.todos.find(t => t.sectionAnchor === 'vector-null')!
     expect(todo.kind).toBe('ambiguous-merge')
-    expect(todo.zhCandidate).toBe('合并后的精简结尾说明。')
+    expect(todo.review?.check?.rule).toBe('prose-loss')
+    expect(todo.zhCandidate).toBeUndefined()
   })
 
-  it('auto-deletes removed EN paragraph from candidateSourceMd when !zhEdited with zero LLM calls', async () => {
+  it('protects the translation of an explicitly deleted paragraph with zero LLM calls', async () => {
     const contractSupport = loadLocalizedContractSupport({ repositoryRoot: repoRoot })
     const baseEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Range\\{#range}\n\nUse range operators.\n\nThis is useful when you want to check for membership in a list of values.\n`
     const newEnRaw = `---\ntitle: "Filtering"\n---\n\n# Filtering\n\n## Range\\{#range}\n\nUse range operators.\n`
@@ -1711,7 +1800,8 @@ publish:
     if (res.status !== 'drafted') return
     expect(llmCalls).toBe(0)
     expect(res.candidateSourceMd).toContain('使用范围操作符。')
-    expect(res.candidateSourceMd).not.toContain('这种方法非常有用')
+    expect(res.candidateSourceMd).toContain('这种方法非常有用')
+    expect(renderPrBody(buildPrBodyInputFromDraftResult(res))).toContain('1 项必须确认')
     const todo = res.todos.find(t => t.sectionAnchor === 'range')!
     expect(todo.kind).toBe('en-deleted')
     expect(todo.enAfter).toBe('')
