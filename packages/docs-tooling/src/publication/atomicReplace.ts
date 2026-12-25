@@ -906,6 +906,29 @@ export async function withAtomicPublicationGroupFence<T>(
   }
 }
 
+// A baseline restore is optional only when there is no writer recovery to do.
+// Unlike an ordinary reader, the restore would reconcile even a journal left
+// without a lock. Defer to that writer if a journal remains under the read fence.
+export async function matchesOwnedFileBaseline(
+  publicationRoot: string, baselineRoot: string, ownedPaths: readonly string[],
+): Promise<boolean> {
+  const key = transactionKey(ownedPaths);
+  const masked = 0o7000 | process.umask();
+  const inspect = (root: string): string | null => {
+    if (pathEntryExists(journalPath(root, key))) return null;
+    for (const relative of ownedPaths) {
+      const file = resolveTarget(root, relative);
+      bindExistingAncestors(root, file, 'Publication baseline file');
+      if (!pathEntryExists(file)) return null;
+      const identity = identityOf(file, 'Publication baseline file');
+      if (identity.kind !== 'file' || (identity.mode & masked) !== 0) return null;
+    }
+    return ownedTreeCommitUnfenced(root, ownedPaths);
+  };
+  const expected = await withAtomicPublicationRead(baselineRoot, ownedPaths, inspect);
+  return expected !== null && expected === await withAtomicPublicationRead(publicationRoot, ownedPaths, inspect);
+}
+
 export function ownedTreeCommit(publicationRoot: string, ownedPaths: readonly string[]): string {
   const root = canonicalRoot(publicationRoot);
   const normalized = normalizedOwnedPaths(ownedPaths);

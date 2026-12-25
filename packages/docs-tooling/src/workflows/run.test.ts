@@ -636,7 +636,7 @@ describe('Chinese Guides source publication', () => {
     expect(existsSync(path.join(root, 'tmp/docs-tooling/zh-CN/groups/guides/baseline-restore'))).toBe(false);
   });
 
-  it.each(['identical', 'bytes', 'mode', 'manifest', 'missing'] as const)('only skips a fully matching baseline restore (%s)', async difference => {
+  it.each(['identical', 'bytes', 'mode', 'manifest', 'missing', 'journal'] as const)('only skips a fully matching baseline restore (%s)', async difference => {
     const root = temporaryRoot();
     const baseline = temporaryRoot();
     const page = 'content/zh-CN/guides/tutorials/stable.md';
@@ -656,6 +656,11 @@ describe('Chinese Guides source publication', () => {
     if (difference === 'missing') {
       for (const dir of [root, baseline]) rmSync(path.join(dir, page));
     }
+    if (difference === 'journal') {
+      const sorted = [...files, manifest].sort((a, b) => a.localeCompare(b, 'en'));
+      const key = createHash('sha256').update(sorted.join('\0')).digest('hex').slice(0, 24);
+      write(root, `.atomic-publication-${key}.journal.json`, '{}');
+    }
     const replace = vi.fn(atomicReplace);
     const restore = executePublicationGroup({site: 'zh-CN', group: 'guides', stage: 'fetch'}, {
       repositoryRoot: root, atomicReplace: replace,
@@ -664,6 +669,11 @@ describe('Chinese Guides source publication', () => {
     if (difference === 'missing') {
       await expect(restore).rejects.toThrow(/regular file|missing/i);
       expect(replace).not.toHaveBeenCalled();
+      return;
+    }
+    if (difference === 'journal') {
+      await expect(restore).rejects.toThrow(/journal|checksum/i);
+      expect(replace).toHaveBeenCalledOnce();
       return;
     }
     await restore;

@@ -11,7 +11,7 @@ import {
 } from '../cli.ts';
 import {publicationPreservedPaths, resolveManualPublication} from '../manuals/registry.ts';
 import type {SiteId} from '../manuals/schema.ts';
-import {atomicReplace, ownedTreeCommit, type AtomicReplaceOptions} from '../publication/atomicReplace.ts';
+import {atomicReplace, matchesOwnedFileBaseline, ownedTreeCommit, type AtomicReplaceOptions} from '../publication/atomicReplace.ts';
 import {optionalGuidesSidebarTargets, publicationOwnedTargets} from '../publication/diagnostics.ts';
 import {assertNotRetiredPublicationEvidence} from '../publication/retiredManifests.ts';
 import {
@@ -730,13 +730,7 @@ async function prepareManifestOwnedBaseline(
     // owned file (including the raw manifest) matches before omitting the restore.
     // The group inventory and per-manual staging checks still run afterwards.
     const targets = [...baseline.files, group.publicationManifest];
-    const masked = 0o7000 | process.umask();
-    const regular = targets.every(file => [baselineRoot, repositoryRoot].every(root => {
-      const target = resolveSecureRepositoryPath(root, file, 'Guides baseline file', {allowMissing: true});
-      const stat = lstatSync(target, {throwIfNoEntry: false});
-      return stat?.isFile() && (stat.mode & masked) === 0;
-    }));
-    if (regular && ownedTreeCommit(baselineRoot, targets) === ownedTreeCommit(repositoryRoot, targets)) return;
+    if (await matchesOwnedFileBaseline(repositoryRoot, baselineRoot, targets)) return;
   }
   try {
     const restoreStage = ensureSecureDirectory(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
