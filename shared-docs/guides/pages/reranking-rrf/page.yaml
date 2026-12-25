@@ -10,3 +10,12 @@ transforms:
   - operation: remove
     target:
       block: rrf-function-api-version-note
+  # The upstream note pins Weighted RRF to engine fix versions (Milvus 3.0.1 /
+  # 2.6.23) that the Cloud console never exposes; cloud pages anchor the
+  # requirement at major.minor.x. The block only exists on the next source pin.
+  - operation: replace
+    channel: next
+    target:
+      block: rrf-weights-version-note
+    content:
+      file: cloud-rrf-weights-version-note.md
