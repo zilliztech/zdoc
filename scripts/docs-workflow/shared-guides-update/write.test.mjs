@@ -333,6 +333,20 @@ test('batch writer sends one signed Draft with two changed locks and one unchang
   assert.equal(result.status,'created')
   assert.equal(result.groupSha256,manifest.groupSha256)
   assert.deepEqual(fixture.calls,['tree','candidate','stage','sign','target','draft'])
+  // A repeat run sees the previous Draft before its first mutation. A
+  // conflict that appears after staging must still stop the final POST.
+  const duplicate = scenario({batch:true,expectedOverlays:overlays})
+  await assert.rejects(run({...duplicate.hooks, fresh:async () => {throw Error('OPEN_UPDATE_PR_8')}}), /OPEN_UPDATE_PR_8/)
+  assert.deepEqual(duplicate.calls, [])
+  for (const stopAt of [1,6]) {
+    const late = scenario({batch:true,expectedOverlays:overlays})
+    let checks = 0
+    await assert.rejects(run({...late.hooks, fresh:async () => {
+      if (++checks === stopAt) throw Error('OPEN_UPDATE_PR_2776')
+    }}), /OPEN_UPDATE_PR_2776/)
+    assert.equal(late.calls.length, stopAt - 1)
+    assert.equal(late.calls.includes('draft'), false)
+  }
   const scheduledMaterial = batchDraftMaterial(contract,{...ctx,acceptedRun:ctx.run},witness)
   const scheduledFixture = scenario({batch:true,expectedOverlays:overlays})
   const scheduledResult = await createBatchDraft({...scheduledFixture.hooks,candidate:{...scheduledMaterial,stage,targetRef}})

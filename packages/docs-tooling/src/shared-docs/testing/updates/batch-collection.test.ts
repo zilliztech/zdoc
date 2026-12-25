@@ -263,7 +263,21 @@ it('holds when a new side commit temporarily lacks the configured source root', 
   const snapshot = page.sourceSnapshots.find(item => item.commit === missing)
   expect(snapshot).toBeDefined()
   expect(snapshot!.consumed).not.toContainEqual(expect.objectContaining({path: source}))
-  expect(page.reasons).toContain('INTERMEDIATE_OBSERVATION_INCOMPLETE')
+  expect(page.deferredHistory).toContainEqual(expect.objectContaining({commit: missing, preOldNext: false}))
+  await f.append('site/en/source-target.md', '\nSeparate update.\n')
+  const {result, discovery} = await observeClosure(f)
+  const req = await f.request()
+  req.pins.trustedTools = req.pins.master
+  const retained = await provider.collectBatchPageMaterial(req, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const check = await pythonMaterialVerifier()
+  await check(retained, 'accepted', retained.material.base, discovery.ledger, true)
+  await check(retained, 'BATCH_HISTORY_INPUT_INVALID', retained.material.base, discovery.ledger)
+  expect(result.globalReasons).toEqual([])
+  expect(result.selected?.memberIds).toEqual(['shared-target'])
+  expect(result.groups.find(g => g.memberIds.includes('build-pipeline'))?.dispositions[0].reasons).toContain('CONFIG_SOURCE_NOT_FOUND')
+  expect(result.warnings.some(w => w.commit === missing)).toBe(false)
+  const changes = result.obligations.filter(o => o.pageId === 'build-pipeline' && o.edge.includes(missing))
+  expect(changes.map(o => o.status)).toEqual(['held', 'held'])
 }, 120000)
 it('reuses fixed Dev across historical builds without changing either manual or source evidence', async () => {
   const f = await simpleFixture('## Source\n{{fragments/transient.md}}')
@@ -464,19 +478,20 @@ sys.path.insert(0, 'scripts/docs-workflow/shared-guides-update')
 import prepare as p
 root = os.open(sys.argv[1], os.O_RDONLY | os.O_DIRECTORY)
 blobs = os.open('blobs', os.O_RDONLY | os.O_DIRECTORY, dir_fd=root)
-retained, base, ledger = json.load(sys.stdin)
+retained, base, ledger, collateral = json.load(sys.stdin)
 reader = p._BatchReader(root, blobs, {'rootIdentity': p._BatchReader.identity(root), 'blobsIdentity': p._BatchReader.identity(blobs)})
 try:
     p._batch_base(base)
     p._batch_material(reader, retained, base, source_ledger=ledger,
-                      pre_old_next_history=set() if ledger is not None else None)
+                      pre_old_next_history=set() if ledger is not None and not collateral else None,
+                      collateral_errors=[] if collateral else None, collateral_history=set() if collateral else None)
 except p.Hold as error:
     print(error)
 else:
     print('accepted')
 `
   const written = new Set<string>()
-  return async function checkPython(changed: import('../../adapters/updates/batch-collection-contract').BatchMaterialWire, result: string, base = changed.material.base, ledger?: unknown) {
+  return async function checkPython(changed: import('../../adapters/updates/batch-collection-contract').BatchMaterialWire, result: string, base = changed.material.base, ledger?: unknown, collateral = false) {
     for (const blob of changed.blobs) if (!written.has(blob.ref.sha256)) {
       await writeFile(join(directory, blob.ref.sha256), Buffer.from(blob.base64, 'base64'), {flag: 'wx'})
       written.add(blob.ref.sha256)
@@ -489,7 +504,7 @@ else:
     const retained = {pageId: changed.material.pageId, requestSha256: 'a'.repeat(64), requestBytes: 1,
       responseSha256: 'b'.repeat(64), responseBytes: 1, materialRef, materialDigest: batchDigest('material', changed.material)}
     expect(execFileSync('python3', ['-B', '-c', runner, root], {encoding: 'utf8',
-      input: JSON.stringify([retained, base, ledger])}).trim()).toBe(result)
+      input: JSON.stringify([retained, base, ledger, collateral])}).trim()).toBe(result)
   }
 }
 it('binds compact inventory to exact Git and discovery evidence and rejects altered absences', async () => {
@@ -1436,3 +1451,93 @@ it('proves a missing source predates onboarding and keeps its merge and side edg
     expect(batch.analyzeBatchClosure({report: discovery.report, ledger, history: discovery.introductionOrder, pages}).selected).toBeNull()
   }
 }, 120000)
+
+it('only isolates a deleted target when the Git inventory proves absence', async () => {
+  const {collectBatchPageMaterial} = await import('../../adapters/updates/guides-provider')
+  const f = await simpleFixture()
+  await f.append('site/en/source-target.md', '\nSeparate update.\n')
+  await git(f.repo, 'rm', 'site/en/build-pipeline.md')
+  await git(f.repo, 'commit', '-qm', 'remove source')
+  const {discovery, pages, result} = await observeClosure(f)
+  expect(result.globalReasons).toEqual([])
+  expect(result.selected?.memberIds).toEqual(['shared-target'])
+  const missing = result.groups.find(g => g.memberIds.includes('build-pipeline'))
+  expect(missing?.dispositions[0].reasons).toContain('SOURCE_ROOT_ABSENT')
+  const report = structuredClone(discovery.report)
+  report.pages.find(p => p.pageId === 'build-pipeline')!.intervals[0].evidence = []
+  expect(batch.analyzeBatchClosure({report, pages, ledger: discovery.ledger, history: discovery.introductionOrder})
+    .globalReasons).toContain('SOURCE_ROOT_ABSENT')
+  const req = await f.request()
+  req.pins.trustedTools = req.pins.master
+  const wire = await collectBatchPageMaterial(req, {repositoryRoot: f.root, fetcher: f.fetcher})
+  const check = await pythonMaterialVerifier()
+  await check(wire, 'accepted', wire.material.base, discovery.ledger, true)
+  await check(wire, 'BATCH_MATERIAL_DIAGNOSTICS', wire.material.base, discovery.ledger)
+}, 120000)
+
+it('keeps a restored group from masking another group’s hold and only orders eligible edits', async () => {
+  const f = await simpleFixture()
+  const path = 'site/en/build-pipeline.md'
+  const original = await (await import('node:fs/promises')).readFile(join(f.repo, path), 'utf8')
+  await f.append(path, '\nTemporary edit.\n')
+  await f.sourceChange(path, original)
+  await f.append('site/en/source-target.md', '\nMilvus product mention.\n')
+  const {result, discovery, pages} = await observeClosure(f)
+  expect(result.globalReasons).toEqual([])
+  expect(result.selected).toBeNull()
+  expect(result.reasons).toContain('PRODUCT_NAME_FOUND')
+  expect(result.groups.some(g => g.dispositions.every(d => d.disposition === 'noop'))).toBe(true)
+  await f.append(path, '\nReal change.\n')
+  const updated = await observeClosure(f)
+  const analyze = (path: string) => batch.analyzeBatchClosure({report: updated.discovery.report,
+    pages: [...updated.pages].reverse(), history: updated.discovery.introductionOrder,
+    ledger: updated.discovery.ledger.map(e => e.newPath === path ? {...e, introductionOid: null} : e)})
+  expect(analyze('site/en/source-target.md').selected?.memberIds).toEqual(['build-pipeline'])
+  expect(analyze(path).selected).toBeNull()
+  const broken = structuredClone(pages)
+  broken[1].header.base.pins.dev = '0'.repeat(40)
+  expect(batch.analyzeBatchClosure({report: discovery.report, pages: broken, history: discovery.introductionOrder,
+    ledger: discovery.ledger}).globalReasons).toContain('BATCH_REGISTRY_BINDING_INVALID')
+}, 120000)
+
+it('joins shared inputs to BYOC anchor dependencies transitively before ordering independent edits', () => {
+  const ids = ['a', 'b', 'c', 'd', 'e']
+  const commits = ['old', 'shared', 'first', 'last']
+  const pins = {master: 'm', dev: 'd', source: 'last'}
+  const paths = ['site/en/fragments/shared.md', 'site/en/d.md', 'site/en/e.md']
+  const configured = ids.map(pageId => ({pageId, sourceFile: 'site/en/' + pageId + '.md', active: true,
+    published: true, oldNext: 'old', target: 'last', reasons: [],
+    intervals: [{from: 'old', to: 'last', association: 'complete', evidence: ['git']}]}))
+  const analyze = (adopt: boolean, reverse = false) => {
+    const pages = configured.map(({pageId, sourceFile}) => {
+      const path = ['a', 'b'].includes(pageId) ? paths[0] : sourceFile
+      const targets = ['guides', 'guides-byoc'].map(manual => ({manual, path: 'tutorials/' + pageId}))
+      const sourceSnapshots = commits.map((commit, i) => ({commit, consumed: [{path,
+        oid: paths.includes(path) && i > paths.indexOf(path) ? 'changed' : 'original'}]}))
+      const byocLink = pageId === 'c' ? '#missing' : pageId === 'b' || adopt && pageId === 'd' ? './c#new' : ''
+      return {header: {pageId, base: {pins}, targets}, registryIds: ids, sourceFile, sourceSnapshots,
+        rawTrees: [0, 0, 3].map(i => ({entries: sourceSnapshots[i].consumed})),
+        observations: ['oldNext', 'target'].map(role => ({role, manuals: targets.map(t => ({...t,
+          headings: [{anchor: 'new'}], references: t.manual === 'guides-byoc' && byocLink
+            ? collectReferences('[section](' + byocLink + ')').links : []}))})),
+        promotionAnchors: pageId === 'c' ? [{...targets[1], axis: 'current-to-candidate-next',
+          before: {anchor: 'old'}, after: {anchor: 'new'}, kind: 'renamed', status: 'confirmed'}] : [],
+        existing: [], reasons: [], ownershipReasons: [], deferredHistory: []}
+    })
+    const ledger = paths.map((path, i) => ({parent: commits[i], commit: commits[i+1], oldPath: path, newPath: path,
+      oldOid: 'original', newOid: 'changed', seedKey: commits[i+1], introductionOid: commits[i+1], rangeIds: ids,
+      associationResult: 'complete', evidence: ['git'], evidenceRefs: [{sha256: 'proof'}]}))
+    return batch.analyzeBatchClosure({pages: reverse ? pages.reverse() : pages, ledger,
+      report: {pages: configured, pins, groups: [], dependencies: [], reasons: [], seeds: []},
+      history: commits.map((oid, i) => ({oid, parents: i ? [commits[i-1]] : []}))} as unknown as Parameters<typeof batch.analyzeBatchClosure>[0])
+  }
+  const result = analyze(false)
+  expect(result.globalReasons).toEqual([])
+  expect(result.groups.find(g => g.memberIds.includes('a'))).toMatchObject({memberIds: ['a', 'b', 'c'],
+    dispositions: expect.arrayContaining([expect.objectContaining({reasons: ['EFFECTIVE_ANCHOR_UNRESOLVED']})])})
+  expect(result.selected?.memberIds).toEqual(['d'])
+  expect(analyze(false, true).selected).toEqual(result.selected)
+  const connected = analyze(true)
+  expect(connected.groups.find(g => g.memberIds.includes('a'))?.memberIds).toEqual(['a', 'b', 'c', 'd'])
+  expect(connected.selected?.memberIds).toEqual(['e'])
+})
