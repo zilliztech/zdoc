@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为成员授予角色（PUT /v2/members/\\{user_id\\}/roles/\\{roleId\\}）。 | Cloud"
+description: "通过调用 `PUT /v2/members/{user_id}/roles/{roleId}` 为组织成员授予角色。 | Cloud"
 sidebar_position: 4
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_member_acl_role()
 
-为成员授予角色（PUT /v2/members/\{user_id\}/roles/\{roleId\}）。
+通过调用 `PUT /v2/members/{user_id}/roles/{roleId}` 为组织成员授予角色。
 
 ## 请求语法\{#request-syntax}
 

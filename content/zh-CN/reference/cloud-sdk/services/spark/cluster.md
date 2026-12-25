@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "连接 SparkSession 并在退出时调用 stop() 的上下文管理器。 | Cloud"
+description: "上下文管理器，提供已连接的 SparkSession，并在离开代码块时调用 stop()。 | Cloud"
 sidebar_position: 443
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cluster()
 
-连接 SparkSession 并在退出时调用 stop() 的上下文管理器。
+上下文管理器，提供已连接的 SparkSession，并在离开代码块时调用 stop()。
 
 Use this when an entire Spark phase should terminate the remote companion cluster
 immediately upon leaving the ``with`` block (stopping billing). For interactive

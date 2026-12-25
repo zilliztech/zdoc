@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "流式传输 Notebook 执行单元格产生的二进制产物（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellId\\}/artifacts/\\{artifactId\\}）。 | Cloud"
+description: "通过 `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellId}/artifacts/{artifactId}` 流式传输 Notebook 执行单元格生成的二进制产物。 | Cloud"
 sidebar_position: 194
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_cell_artifact()
 
-流式传输 Notebook 执行单元格产生的二进制产物（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellId\}/artifacts/\{artifactId\}）。
+通过 `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellId}/artifacts/{artifactId}` 流式传输 Notebook 执行单元格生成的二进制产物。
 
 ## 请求语法\{#request-syntax}
 

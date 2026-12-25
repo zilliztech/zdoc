@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "撤销角色的权限或权限组。 | Cloud"
+description: "从角色中移除某个权限或权限组。 | Cloud"
 sidebar_position: 357
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # revoke_privilege()
 
-撤销角色的权限或权限组。
+从角色中移除某个权限或权限组。
 
 ## 请求语法\{#request-syntax}
 

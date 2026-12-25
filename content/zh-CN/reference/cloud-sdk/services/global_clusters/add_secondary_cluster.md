@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "添加从集群（POST /v2/globalClusters/\\{globalClusterId\\}/secondaryClusters）。 | Cloud"
+description: "通过向 `/v2/globalClusters/{globalClusterId}/secondaryClusters` 发送 `POST` 请求，向全局集群添加辅助集群。 | Cloud"
 sidebar_position: 103
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_secondary_cluster()
 
-添加从集群（POST /v2/globalClusters/\{globalClusterId\}/secondaryClusters）。
+通过向 `/v2/globalClusters/{globalClusterId}/secondaryClusters` 发送 `POST` 请求，向全局集群添加辅助集群。
 
 ## 请求语法\{#request-syntax}
 

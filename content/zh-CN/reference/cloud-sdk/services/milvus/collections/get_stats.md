@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "返回集合行数和存储统计信息。 | Cloud"
+description: "获取集合的行数和存储统计信息。 | Cloud"
 sidebar_position: 323
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_stats()
 
-返回集合行数和存储统计信息。
+获取集合的行数和存储统计信息。
 
 ## 请求语法\{#request-syntax}
 

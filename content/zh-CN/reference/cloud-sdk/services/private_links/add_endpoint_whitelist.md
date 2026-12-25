@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "添加 PrivateLink 端点白名单（POST /v2/projects/\\{projectId\\}/privateEndpointWhitelist）。 | Cloud"
+description: "通过 `POST /v2/projects/{projectId}/privateEndpointWhitelist` 将外部云账户添加到项目及区域的 PrivateLink 端点白名单中。 | Cloud"
 sidebar_position: 127
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_endpoint_whitelist()
 
-添加 PrivateLink 端点白名单（POST /v2/projects/\{projectId\}/privateEndpointWhitelist）。
+通过 `POST /v2/projects/{projectId}/privateEndpointWhitelist` 将外部云账户添加到项目及区域的 PrivateLink 端点白名单中。
 
 ## 请求语法\{#request-syntax}
 

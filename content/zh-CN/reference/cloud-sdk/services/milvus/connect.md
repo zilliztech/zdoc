@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为在线集群、in07 查询集群或项目 Kite 创建原生 pymilvus.MilvusClient。 | Cloud"
+description: "为在线集群、in07 查询集群或项目 Kite 构造原生 pymilvus.MilvusClient。 | Cloud"
 sidebar_position: 306
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # connect()
 
-为在线集群、in07 查询集群或项目 Kite 创建原生 pymilvus.MilvusClient。
+为在线集群、in07 查询集群或项目 Kite 构造原生 pymilvus.MilvusClient。
 
 When ``token`` is omitted, installs a per-RPC gRPC ``ClientInterceptor`` that refreshes the active
 API key on every outbound RPC (preventing 30-minute sandbox credential expiration).

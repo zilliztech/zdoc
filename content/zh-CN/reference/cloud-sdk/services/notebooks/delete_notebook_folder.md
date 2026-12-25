@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "软删除 Notebook 文件夹（除非 recursive=true，否则拒绝非空文件夹）（DELETE /v2/notebooks/folders/\\{folderId\\}）。 | Cloud"
+description: "使用 `DELETE /v2/notebooks/folders/{folderId}` 软删除 Notebook 文件夹；除非 `recursive=true`，否则非空文件夹会被拒绝。 | Cloud"
 sidebar_position: 185
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook_folder()
 
-软删除 Notebook 文件夹（除非 recursive=true，否则拒绝非空文件夹）（DELETE /v2/notebooks/folders/\{folderId\}）。
+使用 `DELETE /v2/notebooks/folders/{folderId}` 软删除 Notebook 文件夹；除非 `recursive=true`，否则非空文件夹会被拒绝。
 
 ## 请求语法\{#request-syntax}
 

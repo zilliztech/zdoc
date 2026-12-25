@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 数据库用户操作（/v2/vectordb/users/*，仅限 Dedicated）。 | Cloud"
+description: "通过 `/v2/vectordb/users/*` 暴露的 Milvus 数据库用户管理操作，仅在 Dedicated 上可用。 | Cloud"
 sidebar_position: 367
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # users
 
-Milvus 数据库用户操作（/v2/vectordb/users/*，仅限 Dedicated）。
+通过 `/v2/vectordb/users/*` 暴露的 Milvus 数据库用户管理操作，仅在 Dedicated 上可用。
 
 ## 客户端\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Spark 主键去重作业（POST /v2/projects/\\{projectId\\}/jobs/dedup/pk）。 | Cloud"
+description: "通过向 `/v2/projects/{projectId}/jobs/dedup/pk` 发送 POST 请求来创建 Spark PK 去重任务。 | Cloud"
 sidebar_position: 456
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_pk_deduplicate_job()
 
-创建 Spark 主键去重作业（POST /v2/projects/\{projectId\}/jobs/dedup/pk）。
+通过向 `/v2/projects/{projectId}/jobs/dedup/pk` 发送 POST 请求来创建 Spark PK 去重任务。
 
 ## 请求语法\{#request-syntax}
 

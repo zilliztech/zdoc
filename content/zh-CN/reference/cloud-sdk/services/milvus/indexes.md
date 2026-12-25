@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 索引管理操作（/v2/vectordb/indexes/*）。 | Cloud"
+description: "通过 `/v2/vectordb/indexes/*` REST 操作管理 Milvus 索引。 | Cloud"
 sidebar_position: 338
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # indexes
 
-Milvus 索引管理操作（/v2/vectordb/indexes/*）。
+通过 `/v2/vectordb/indexes/*` REST 操作管理 Milvus 索引。
 
 ## 客户端\{#client}
 

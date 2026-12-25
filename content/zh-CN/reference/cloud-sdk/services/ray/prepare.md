@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "调用 ComputeProxy/Prepare(ENGINE_RAY)，进行版本预检并轮询直至 READY。 | Cloud"
+description: "执行带版本预检的 ComputeProxy/Prepare(ENGINE_RAY)，并轮询直到 READY。 | Cloud"
 sidebar_position: 436
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # prepare()
 
-调用 ComputeProxy/Prepare(ENGINE_RAY)，进行版本预检并轮询直至 READY。
+执行带版本预检的 ComputeProxy/Prepare(ENGINE_RAY)，并轮询直到 READY。
 
 ## 请求语法\{#request-syntax}
 

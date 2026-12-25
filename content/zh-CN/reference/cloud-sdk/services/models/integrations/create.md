@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建项目级模型提供商集成。 | Cloud"
+description: "创建限定于某个项目的模型提供商集成。 | Cloud"
 sidebar_position: 418
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-创建项目级模型提供商集成。
+创建限定于某个项目的模型提供商集成。
 
 ## 请求语法\{#request-syntax}
 

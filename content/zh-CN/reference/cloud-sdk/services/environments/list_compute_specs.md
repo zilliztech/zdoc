@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出区域中活动的计算规格（GET /v2/environments/specs）。 | Cloud"
+description: "检索区域中的活动计算规格（GET /v2/environments/specs）。 | Cloud"
 sidebar_position: 173
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_compute_specs()
 
-列出区域中活动的计算规格（GET /v2/environments/specs）。
+检索区域中的活动计算规格（GET /v2/environments/specs）。
 
 ## 请求语法\{#request-syntax}
 

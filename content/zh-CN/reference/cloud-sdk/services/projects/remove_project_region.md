@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "移除项目区域（DELETE /v2/projects/\\{projectId\\}/regions/\\{regionId\\}）。 | Cloud"
+description: "通过发送 `DELETE /v2/projects/{projectId}/regions/{regionId}`，从 Zilliz Cloud 项目中删除指定的区域。 | Cloud"
 sidebar_position: 141
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_project_region()
 
-移除项目区域（DELETE /v2/projects/\{projectId\}/regions/\{regionId\}）。
+通过发送 `DELETE /v2/projects/{projectId}/regions/{regionId}`，从 Zilliz Cloud 项目中删除指定的区域。
 
 ## 请求语法\{#request-syntax}
 

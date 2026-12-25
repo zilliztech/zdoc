@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取导入任务进度（POST /v2/vectordb/jobs/import/describe）。 | Cloud"
+description: "检索导入任务的进度（POST /v2/vectordb/jobs/import/describe）。 | Cloud"
 sidebar_position: 118
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_import_job_progress()
 
-获取导入任务进度（POST /v2/vectordb/jobs/import/describe）。
+检索导入任务的进度（POST /v2/vectordb/jobs/import/describe）。
 
 ## 请求语法\{#request-syntax}
 

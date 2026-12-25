@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "验证模型提供商凭证而不保存集成。 | Cloud"
+description: "验证模型提供商凭据，但不保存集成。 | Cloud"
 sidebar_position: 430
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate()
 
-验证模型提供商凭证而不保存集成。
+验证模型提供商凭据，但不保存集成。
 
 ## 请求语法\{#request-syntax}
 

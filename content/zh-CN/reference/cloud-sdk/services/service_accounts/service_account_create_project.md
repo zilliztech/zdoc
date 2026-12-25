@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建项目服务账号（POST /v2/project/\\{projectId\\}/serviceAccounts）。 | Cloud"
+description: "通过向 `/v2/project/{projectId}/serviceAccounts` 发送 `POST` 请求，在项目中创建服务账号。 | Cloud"
 sidebar_position: 151
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_create_project()
 
-创建项目服务账号（POST /v2/project/\{projectId\}/serviceAccounts）。
+通过向 `/v2/project/{projectId}/serviceAccounts` 发送 `POST` 请求，在项目中创建服务账号。
 
 ## 请求语法\{#request-syntax}
 

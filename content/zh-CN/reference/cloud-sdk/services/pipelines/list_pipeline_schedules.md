@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 Pipeline 的所有 Cron 调度（GET /v2/pipelines/\\{pipelineId\\}/schedules）。 | Cloud"
+description: "获取为某个 Pipeline 配置的所有 Cron 定时任务（GET /v2/pipelines/\\{pipelineId\\}/schedules）。 | Cloud"
 sidebar_position: 292
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_pipeline_schedules()
 
-列出 Pipeline 的所有 Cron 调度（GET /v2/pipelines/\{pipelineId\}/schedules）。
+获取为某个 Pipeline 配置的所有 Cron 定时任务（GET /v2/pipelines/\{pipelineId\}/schedules）。
 
 ## 请求语法\{#request-syntax}
 

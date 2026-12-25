@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取已保存的 Notebook 草稿依赖和解析后的包锁定信息（GET /v2/notebooks/\\{notebookId\\}/dependencies）。 | Cloud"
+description: "返回已保存的 Notebook 草稿依赖以及已解析的包锁定信息（`GET /v2/notebooks/{notebookId}/dependencies`）。 | Cloud"
 sidebar_position: 196
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_dependencies()
 
-读取已保存的 Notebook 草稿依赖和解析后的包锁定信息（GET /v2/notebooks/\{notebookId\}/dependencies）。
+返回已保存的 Notebook 草稿依赖以及已解析的包锁定信息（`GET /v2/notebooks/{notebookId}/dependencies`）。
 
 ## 请求语法\{#request-syntax}
 

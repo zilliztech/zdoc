@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交托管 Spark 向量去重作业。 | Cloud"
+description: "提交一个用于向量去重的托管 Spark 作业。 | Cloud"
 sidebar_position: 469
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_dedup_vector()
 
-提交托管 Spark 向量去重作业。
+提交一个用于向量去重的托管 Spark 作业。
 
 ## 请求语法\{#request-syntax}
 

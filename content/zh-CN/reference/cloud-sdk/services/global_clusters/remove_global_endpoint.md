@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "移除全局端点（POST /v2/globalClusters/\\{globalClusterId\\}/removeGlobalEndpoint）。 | Cloud"
+description: "通过 `POST /v2/globalClusters/{globalClusterId}/removeGlobalEndpoint` 移除全局集群的全局端点。 | Cloud"
 sidebar_position: 114
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_global_endpoint()
 
-移除全局端点（POST /v2/globalClusters/\{globalClusterId\}/removeGlobalEndpoint）。
+通过 `POST /v2/globalClusters/{globalClusterId}/removeGlobalEndpoint` 移除全局集群的全局端点。
 
 ## 请求语法\{#request-syntax}
 

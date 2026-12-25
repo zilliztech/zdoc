@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Compute Gateway 操作按需 Ray 集群的数据面客户端。 | Cloud"
+description: "用于按需 Ray 集群的数据面客户端，通过 Compute Gateway 连接。 | Cloud"
 sidebar_position: 432
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # ray
 
-通过 Compute Gateway 操作按需 Ray 集群的数据面客户端。
+用于按需 Ray 集群的数据面客户端，通过 Compute Gateway 连接。
 
 ## 客户端\{#client}
 

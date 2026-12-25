@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Compute Gateway 操作按需 Spark Connect 会话的数据面客户端。 | Cloud"
+description: "用于 Spark 数据平面的客户端，支持通过 Compute Gateway 按需创建 Spark Connect 会话。 | Cloud"
 sidebar_position: 440
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # spark
 
-通过 Compute Gateway 操作按需 Spark Connect 会话的数据面客户端。
+用于 Spark 数据平面的客户端，支持通过 Compute Gateway 按需创建 Spark Connect 会话。
 
 ## 客户端\{#client}
 

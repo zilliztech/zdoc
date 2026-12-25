@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "统一的 Model Gateway 数据面（`/v2/model`）和区域控制面（`/v2/models`）客户端。 | Cloud"
+description: "统一模型网关数据面（`/v2/model`）和区域控制面（`/v2/models`）的客户端。 | Cloud"
 sidebar_position: 383
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # models
 
-统一的 Model Gateway 数据面（`/v2/model`）和区域控制面（`/v2/models`）客户端。
+统一模型网关数据面（`/v2/model`）和区域控制面（`/v2/models`）的客户端。
 
 ## 客户端\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "替换集群标签（PUT /v2/clusters/\\{CLUSTER_ID\\}/labels）。 | Cloud"
+description: "通过发送 `PUT /v2/clusters/{CLUSTER_ID}/labels` 替换集群上的标签。 | Cloud"
 sidebar_position: 88
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # replace_cluster_labels()
 
-替换集群标签（PUT /v2/clusters/\{CLUSTER_ID\}/labels）。
+通过发送 `PUT /v2/clusters/{CLUSTER_ID}/labels` 替换集群上的标签。
 
 ## 请求语法\{#request-syntax}
 

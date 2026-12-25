@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除 Pipeline 及其调度，并取消未完成的运行（DELETE /v2/pipelines/\\{pipelineId\\}）。 | Cloud"
+description: "删除 Pipeline 及其调度，并取消任何未完成的运行（DELETE /v2/pipelines/\\{pipelineId\\}）。 | Cloud"
 sidebar_position: 275
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_pipeline()
 
-删除 Pipeline 及其调度，并取消未完成的运行（DELETE /v2/pipelines/\{pipelineId\}）。
+删除 Pipeline 及其调度，并取消任何未完成的运行（DELETE /v2/pipelines/\{pipelineId\}）。
 
 ## 请求语法\{#request-syntax}
 

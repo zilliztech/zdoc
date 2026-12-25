@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出目标数据库中的所有集合名称。 | Cloud"
+description: "获取目标数据库中所有集合的名称。 | Cloud"
 sidebar_position: 325
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出目标数据库中的所有集合名称。
+获取目标数据库中所有集合的名称。
 
 ## 请求语法\{#request-syntax}
 

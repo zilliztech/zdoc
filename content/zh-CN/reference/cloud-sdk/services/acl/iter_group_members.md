@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_group_members 返回的所有成员。 | Cloud"
+description: "逐页遍历完整结果集，产出 `list_group_members` 返回的每个成员。 | Cloud"
 sidebar_position: 21
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_group_members()
 
-跨页迭代 list_group_members 返回的所有成员。
+逐页遍历完整结果集，产出 `list_group_members` 返回的每个成员。
 
 ## 请求语法\{#request-syntax}
 

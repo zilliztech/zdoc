@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新服务账号（PATCH /v2/serviceAccounts/\\{serviceAccountId\\}）。 | Cloud"
+description: "通过 `PATCH /v2/serviceAccounts/{serviceAccountId}` 更新服务账号。 | Cloud"
 sidebar_position: 154
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_edit()
 
-更新服务账号（PATCH /v2/serviceAccounts/\{serviceAccountId\}）。
+通过 `PATCH /v2/serviceAccounts/{serviceAccountId}` 更新服务账号。
 
 ## 请求语法\{#request-syntax}
 

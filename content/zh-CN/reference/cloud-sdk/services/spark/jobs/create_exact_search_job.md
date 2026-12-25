@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建精确搜索作业（POST /v2/projects/\\{projectId\\}/jobs/exactSearch）。 | Cloud"
+description: "使用 `POST /v2/projects/{projectId}/jobs/exactSearch` 创建精确搜索任务。 | Cloud"
 sidebar_position: 450
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_exact_search_job()
 
-创建精确搜索作业（POST /v2/projects/\{projectId\}/jobs/exactSearch）。
+使用 `POST /v2/projects/{projectId}/jobs/exactSearch` 创建精确搜索任务。
 
 ## 请求语法\{#request-syntax}
 

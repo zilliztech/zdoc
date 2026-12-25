@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "返回绑定到集群、端点或项目 Kite 的零 pymilvus Milvus v2 REST 客户端。 | Cloud"
+description: "返回一个不依赖 pymilvus 的 Milvus v2 REST 客户端，绑定到集群、端点或项目 Kite。 | Cloud"
 sidebar_position: 307
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rest()
 
-返回绑定到集群、端点或项目 Kite 的零 pymilvus Milvus v2 REST 客户端。
+返回一个不依赖 pymilvus 的 Milvus v2 REST 客户端，绑定到集群、端点或项目 Kite。
 
 ## 请求语法\{#request-syntax}
 

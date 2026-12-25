@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建项目（POST /v2/projects）。 | Cloud"
+description: "通过调用 `POST /v2/projects` 创建具有指定订阅计划的项目。 | Cloud"
 sidebar_position: 136
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_project()
 
-创建项目（POST /v2/projects）。
+通过调用 `POST /v2/projects` 创建具有指定订阅计划的项目。
 
 ## 请求语法\{#request-syntax}
 

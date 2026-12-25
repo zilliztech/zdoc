@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_backups 返回的所有条目。 | Cloud"
+description: "逐页遍历 list_backups 返回的所有项。 | Cloud"
 sidebar_position: 52
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_backups()
 
-跨页迭代 list_backups 返回的所有条目。
+逐页遍历 list_backups 返回的所有项。
 
 ## 请求语法\{#request-syntax}
 

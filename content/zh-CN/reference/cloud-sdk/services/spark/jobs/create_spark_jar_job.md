@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Spark JAR 作业（POST /v2/projects/\\{projectId\\}/jobs/jar）。 | Cloud"
+description: "使用 `POST /v2/projects/{projectId}/jobs/jar` 创建 Spark JAR 任务。 | Cloud"
 sidebar_position: 454
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_jar_job()
 
-创建 Spark JAR 作业（POST /v2/projects/\{projectId\}/jobs/jar）。
+使用 `POST /v2/projects/{projectId}/jobs/jar` 创建 Spark JAR 任务。
 
 ## 请求语法\{#request-syntax}
 

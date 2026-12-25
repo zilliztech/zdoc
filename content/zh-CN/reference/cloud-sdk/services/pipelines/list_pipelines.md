@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中已发布的 Pipeline，最新在前（GET /v2/pipelines）。 | Cloud"
+description: "获取某个项目与区域中已发布的 Pipeline，按最新优先排序（GET /v2/pipelines）。 | Cloud"
 sidebar_position: 293
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_pipelines()
 
-列出项目和区域中已发布的 Pipeline，最新在前（GET /v2/pipelines）。
+获取某个项目与区域中已发布的 Pipeline，按最新优先排序（GET /v2/pipelines）。
 
 ## 请求语法\{#request-syntax}
 

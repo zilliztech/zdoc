@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "返回分区的统计信息。 | Cloud"
+description: "检索分区的统计信息。 | Cloud"
 sidebar_position: 346
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_stats()
 
-返回分区的统计信息。
+检索分区的统计信息。
 
 ## 请求语法\{#request-syntax}
 

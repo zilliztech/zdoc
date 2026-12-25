@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述外部集合刷新任务的状态。 | Cloud"
+description: "检索外部集合的刷新作业状态。 | Cloud"
 sidebar_position: 335
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述外部集合刷新任务的状态。
+检索外部集合的刷新作业状态。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Pipeline 运行中单个单元格的完整结构化输出清单。 | Cloud"
+description: "获取 Pipeline 运行中单个单元的完整结构化输出清单。 | Cloud"
 sidebar_position: 287
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_run_cell_output()
 
-读取 Pipeline 运行中单个单元格的完整结构化输出清单。
+获取 Pipeline 运行中单个单元的完整结构化输出清单。
 
 ## 请求语法\{#request-syntax}
 

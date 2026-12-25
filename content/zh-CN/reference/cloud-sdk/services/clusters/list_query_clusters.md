@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出按需集群（GET /v2/clusters/onDemandClusters）。 | Cloud"
+description: "通过 `GET /v2/clusters/onDemandClusters` 获取按需集群，需使用必填参数 `project_id` 和 `region_id`。 | Cloud"
 sidebar_position: 81
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_query_clusters()
 
-列出按需集群（GET /v2/clusters/onDemandClusters）。
+通过 `GET /v2/clusters/onDemandClusters` 获取按需集群，需使用必填参数 `project_id` 和 `region_id`。
 
 ## 请求语法\{#request-syntax}
 

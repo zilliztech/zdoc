@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "查询每日用量（POST /v2/usage/query）。 | Cloud"
+description: "通过向 `POST /v2/usage/query` 发送请求来查询每日用量。 | Cloud"
 sidebar_position: 65
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # query_usage()
 
-查询每日用量（POST /v2/usage/query）。
+通过向 `POST /v2/usage/query` 发送请求来查询每日用量。
 
 ## 请求语法\{#request-syntax}
 

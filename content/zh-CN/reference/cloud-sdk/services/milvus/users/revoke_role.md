@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "撤销数据库用户的角色。 | Cloud"
+description: "从数据库用户移除指定角色。 | Cloud"
 sidebar_position: 373
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # revoke_role()
 
-撤销数据库用户的角色。
+从数据库用户移除指定角色。
 
 ## 请求语法\{#request-syntax}
 

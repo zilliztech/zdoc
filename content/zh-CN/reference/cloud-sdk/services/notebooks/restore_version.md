@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从保存的不可变 HISTORY 版本恢复当前 Notebook 草稿。 | Cloud"
+description: "从已保存的不可变 HISTORY 版本恢复 Notebook 的当前草稿。 | Cloud"
 sidebar_position: 255
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_version()
 
-从保存的不可变 HISTORY 版本恢复当前 Notebook 草稿。
+从已保存的不可变 HISTORY 版本恢复 Notebook 的当前草稿。
 
 ## 请求语法\{#request-syntax}
 

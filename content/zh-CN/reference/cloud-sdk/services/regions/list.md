@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出云区域（GET /v2/regions）。 | Cloud"
+description: "从 GET /v2/regions 返回云区域，可附带可选的 cloud_id 参数。 | Cloud"
 sidebar_position: 144
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出云区域（GET /v2/regions）。
+从 GET /v2/regions 返回云区域，可附带可选的 cloud_id 参数。
 
 ## 请求语法\{#request-syntax}
 

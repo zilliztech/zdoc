@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建备份（POST /v2/clusters/\\{CLUSTER_ID\\}/backups/create）。 | Cloud"
+description: "通过向 `/v2/clusters/{CLUSTER_ID}/backups/create` 发送 `POST` 请求创建备份。 | Cloud"
 sidebar_position: 47
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_backup()
 
-创建备份（POST /v2/clusters/\{CLUSTER_ID\}/backups/create）。
+通过向 `/v2/clusters/{CLUSTER_ID}/backups/create` 发送 `POST` 请求创建备份。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "修改集群（POST /v2/clusters/\\{CLUSTER_ID\\}/modify）。 | Cloud"
+description: "通过 `POST /v2/clusters/{CLUSTER_ID}/modify` 修改集群，可使用可选的 `cu_size`、`replica` 和 `autoscaling` 值。 | Cloud"
 sidebar_position: 82
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify()
 
-修改集群（POST /v2/clusters/\{CLUSTER_ID\}/modify）。
+通过 `POST /v2/clusters/{CLUSTER_ID}/modify` 修改集群，可使用可选的 `cu_size`、`replica` 和 `autoscaling` 值。
 
 ## 请求语法\{#request-syntax}
 

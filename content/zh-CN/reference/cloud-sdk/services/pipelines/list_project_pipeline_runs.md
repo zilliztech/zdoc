@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中的 Pipeline 运行，最新在前（GET /v2/pipelines/runs）。 | Cloud"
+description: "获取某个项目与区域中的 Pipeline 运行记录，最新优先（GET /v2/pipelines/runs）。 | Cloud"
 sidebar_position: 294
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_project_pipeline_runs()
 
-列出项目和区域中的 Pipeline 运行，最新在前（GET /v2/pipelines/runs）。
+获取某个项目与区域中的 Pipeline 运行记录，最新优先（GET /v2/pipelines/runs）。
 
 ## 请求语法\{#request-syntax}
 

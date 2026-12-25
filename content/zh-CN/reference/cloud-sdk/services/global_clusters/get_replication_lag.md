@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取全局集群复制延迟（GET /v2/globalClusters/\\{globalClusterId\\}/replicationLag）。 | Cloud"
+description: "获取全局集群的复制延迟 (GET /v2/globalClusters/\\{globalClusterId\\}/replicationLag)。 | Cloud"
 sidebar_position: 109
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_replication_lag()
 
-获取全局集群复制延迟（GET /v2/globalClusters/\{globalClusterId\}/replicationLag）。
+获取全局集群的复制延迟 (GET /v2/globalClusters/\{globalClusterId\}/replicationLag)。
 
 ## 请求语法\{#request-syntax}
 

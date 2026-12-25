@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Notebook 的实时沙箱计算资源和运行时状态（GET /v2/notebooks/\\{notebookId\\}/resources）。 | Cloud"
+description: "获取 Notebook 的实时沙箱计算资源和运行时状态（GET /v2/notebooks/\\{notebookId\\}/resources）。 | Cloud"
 sidebar_position: 199
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_resources()
 
-读取 Notebook 的实时沙箱计算资源和运行时状态（GET /v2/notebooks/\{notebookId\}/resources）。
+获取 Notebook 的实时沙箱计算资源和运行时状态（GET /v2/notebooks/\{notebookId\}/resources）。
 
 ## 请求语法\{#request-syntax}
 

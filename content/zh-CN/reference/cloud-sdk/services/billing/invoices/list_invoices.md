@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出发票（GET /v2/invoices）。 | Cloud"
+description: "通过发起 `GET /v2/invoices` 请求列出发票。 | Cloud"
 sidebar_position: 63
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_invoices()
 
-列出发票（GET /v2/invoices）。
+通过发起 `GET /v2/invoices` 请求列出发票。
 
 ## 请求语法\{#request-syntax}
 

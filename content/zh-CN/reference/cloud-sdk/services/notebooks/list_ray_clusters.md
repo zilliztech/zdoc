@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中调用方可见的 Ray 集群（GET /v2/ray/clusters）。 | Cloud"
+description: "检索项目和区域内调用方可见的 Ray 集群（GET /v2/ray/clusters）。 | Cloud"
 sidebar_position: 242
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_clusters()
 
-列出项目和区域中调用方可见的 Ray 集群（GET /v2/ray/clusters）。
+检索项目和区域内调用方可见的 Ray 集群（GET /v2/ray/clusters）。
 
 ## 请求语法\{#request-syntax}
 

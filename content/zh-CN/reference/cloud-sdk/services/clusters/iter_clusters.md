@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_clusters 返回的所有条目。 | Cloud"
+description: "通过对 `list_clusters` 的结果进行分页来遍历所有集群。 | Cloud"
 sidebar_position: 78
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_clusters()
 
-跨页迭代 list_clusters 返回的所有条目。
+通过对 `list_clusters` 的结果进行分页来遍历所有集群。
 
 ## 请求语法\{#request-syntax}
 

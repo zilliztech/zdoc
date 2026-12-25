@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除备份（DELETE /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}）。 | Cloud"
+description: "通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}` 发送 `DELETE` 请求删除备份。 | Cloud"
 sidebar_position: 48
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_backup()
 
-删除备份（DELETE /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}）。
+通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}` 发送 `DELETE` 请求删除备份。
 
 ## 请求语法\{#request-syntax}
 

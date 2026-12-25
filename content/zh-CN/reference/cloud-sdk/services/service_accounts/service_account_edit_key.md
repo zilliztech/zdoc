@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新服务账号 API 密钥（PATCH /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys/\\{apiKeyId\\}）。 | Cloud"
+description: "通过 `PATCH /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}` 更新属于某个服务账号的 API 密钥。 | Cloud"
 sidebar_position: 155
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_edit_key()
 
-更新服务账号 API 密钥（PATCH /v2/serviceAccounts/\{serviceAccountId\}/apiKeys/\{apiKeyId\}）。
+通过 `PATCH /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}` 更新属于某个服务账号的 API 密钥。
 
 ## 请求语法\{#request-syntax}
 

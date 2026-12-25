@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "区域项目级模型凭证客户端（`client.models.credentials`）。 | Cloud"
+description: "用于模型凭证的区域级、项目范围客户端（`client.models.credentials`）。 | Cloud"
 sidebar_position: 392
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # credentials
 
-区域项目级模型凭证客户端（`client.models.credentials`）。
+用于模型凭证的区域级、项目范围客户端（`client.models.credentials`）。
 
 ## 客户端\{#client}
 

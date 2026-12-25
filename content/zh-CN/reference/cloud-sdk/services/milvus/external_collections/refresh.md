@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为外部集合触发刷新任务。 | Cloud"
+description: "启动外部集合的刷新作业，可选择提供外部数据源 URI 和源规范。 | Cloud"
 sidebar_position: 337
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # refresh()
 
-为外部集合触发刷新任务。
+启动外部集合的刷新作业，可选择提供外部数据源 URI 和源规范。
 
 ## 请求语法\{#request-syntax}
 

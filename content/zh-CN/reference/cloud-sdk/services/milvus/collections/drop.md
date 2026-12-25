@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除集合及其所有存储数据。 | Cloud"
+description: "删除集合及其存储的所有数据。 | Cloud"
 sidebar_position: 320
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-删除集合及其所有存储数据。
+删除集合及其存储的所有数据。
 
 ## 请求语法\{#request-syntax}
 

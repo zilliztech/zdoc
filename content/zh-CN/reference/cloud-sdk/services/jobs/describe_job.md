@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述任务（GET /v2/jobs/\\{JOB_ID\\}）。 | Cloud"
+description: "根据标识符检索任务（GET /v2/jobs/\\{JOB_ID\\}）。 | Cloud"
 sidebar_position: 122
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_job()
 
-描述任务（GET /v2/jobs/\{JOB_ID\}）。
+根据标识符检索任务（GET /v2/jobs/\{JOB_ID\}）。
 
 ## 请求语法\{#request-syntax}
 

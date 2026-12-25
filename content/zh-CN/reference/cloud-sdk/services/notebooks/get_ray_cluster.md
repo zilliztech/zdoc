@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取 Ray 集群的摘要元数据、作业视图、完整性和诊断信息（GET /v2/ray/clusters/\\{rayJobId\\}）。 | Cloud"
+description: "检索 Ray 集群的摘要元数据、作业视图、完整性详情和诊断信息（GET /v2/ray/clusters/\\{rayJobId\\}）。 | Cloud"
 sidebar_position: 201
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster()
 
-获取 Ray 集群的摘要元数据、作业视图、完整性和诊断信息（GET /v2/ray/clusters/\{rayJobId\}）。
+检索 Ray 集群的摘要元数据、作业视图、完整性详情和诊断信息（GET /v2/ray/clusters/\{rayJobId\}）。
 
 ## 请求语法\{#request-syntax}
 

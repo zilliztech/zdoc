@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除匹配过滤表达式的实体。 | Cloud"
+description: "移除满足过滤表达式的实体。 | Cloud"
 sidebar_position: 376
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete()
 
-删除匹配过滤表达式的实体。
+移除满足过滤表达式的实体。
 
 ## 请求语法\{#request-syntax}
 

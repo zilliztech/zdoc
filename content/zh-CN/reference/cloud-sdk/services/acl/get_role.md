@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述 ACL 角色（GET /v2/roles/\\{roleId\\}）。 | Cloud"
+description: "使用 `GET /v2/roles/{roleId}` 检索 ACL 角色的详细信息。 | Cloud"
 sidebar_position: 16
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_role()
 
-描述 ACL 角色（GET /v2/roles/\{roleId\}）。
+使用 `GET /v2/roles/{roleId}` 检索 ACL 角色的详细信息。
 
 ## 请求语法\{#request-syntax}
 

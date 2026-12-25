@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "取消服务账号与项目的分配（DELETE /v2/serviceAccounts/\\{serviceAccountId\\}/projectAssignments/\\{projectId\\}）。 | Cloud"
+description: "通过发送 `DELETE /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}` 从 Zilliz Cloud 项目中移除服务账号。 | Cloud"
 sidebar_position: 161
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_unassign()
 
-取消服务账号与项目的分配（DELETE /v2/serviceAccounts/\{serviceAccountId\}/projectAssignments/\{projectId\}）。
+通过发送 `DELETE /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}` 从 Zilliz Cloud 项目中移除服务账号。
 
 ## 请求语法\{#request-syntax}
 

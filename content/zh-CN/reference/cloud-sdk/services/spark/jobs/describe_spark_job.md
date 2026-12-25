@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述 Spark 作业（GET /v2/projects/\\{projectId\\}/jobs/\\{jobId\\}）。 | Cloud"
+description: "通过 `GET /v2/projects/{projectId}/jobs/{jobId}` 检索 Spark 任务的详细信息。 | Cloud"
 sidebar_position: 459
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_spark_job()
 
-描述 Spark 作业（GET /v2/projects/\{projectId\}/jobs/\{jobId\}）。
+通过 `GET /v2/projects/{projectId}/jobs/{jobId}` 检索 Spark 任务的详细信息。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出区域中可用于 Notebook 和 Pipeline 的活动计算规格（GET /v2/notebooks/specs）。 | Cloud"
+description: "列出区域内 Notebooks 和 Pipelines 可用的活动计算规格（GET /v2/notebooks/specs）。 | Cloud"
 sidebar_position: 230
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_compute_specs()
 
-列出区域中可用于 Notebook 和 Pipeline 的活动计算规格（GET /v2/notebooks/specs）。
+列出区域内 Notebooks 和 Pipelines 可用的活动计算规格（GET /v2/notebooks/specs）。
 
 ## 请求语法\{#request-syntax}
 

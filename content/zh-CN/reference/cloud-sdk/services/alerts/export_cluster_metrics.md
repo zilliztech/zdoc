@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "导出集群指标（GET /v2/clusters/\\{CLUSTER_ID\\}/metrics/export）。 | Cloud"
+description: "导出集群的指标（`GET /v2/clusters/{CLUSTER_ID}/metrics/export`）。 | Cloud"
 sidebar_position: 42
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # export_cluster_metrics()
 
-导出集群指标（GET /v2/clusters/\{CLUSTER_ID\}/metrics/export）。
+导出集群的指标（`GET /v2/clusters/{CLUSTER_ID}/metrics/export`）。
 
 ## 请求语法\{#request-syntax}
 

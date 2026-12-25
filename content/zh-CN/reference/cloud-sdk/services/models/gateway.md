@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 model_gateway 生成的区域控制面操作。 | Cloud"
+description: "区域控制平面上 model_gateway 的操作。 | Cloud"
 sidebar_position: 403
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # gateway
 
-为 model_gateway 生成的区域控制面操作。
+区域控制平面上 model_gateway 的操作。
 
 ## 客户端\{#client}
 

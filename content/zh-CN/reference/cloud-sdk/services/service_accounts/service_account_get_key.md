@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取服务账号 API 密钥（GET /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys/\\{apiKeyId\\}）。 | Cloud"
+description: "通过 `GET /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}` 获取属于某个服务账号的 API 密钥。 | Cloud"
 sidebar_position: 157
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_get_key()
 
-获取服务账号 API 密钥（GET /v2/serviceAccounts/\{serviceAccountId\}/apiKeys/\{apiKeyId\}）。
+通过 `GET /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}` 获取属于某个服务账号的 API 密钥。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将现有别名重新分配给另一个集合。 | Cloud"
+description: "将现有别名指向另一个集合。 | Cloud"
 sidebar_position: 311
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # alter()
 
-将现有别名重新分配给另一个集合。
+将现有别名指向另一个集合。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出区域中的 Spark 批处理作业（`GET /v2/jobs?type=SPARK`）。 | Cloud"
+description: "使用 `GET /v2/jobs?type=SPARK` 获取某个区域的 Spark 批处理作业。 | Cloud"
 sidebar_position: 463
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出区域中的 Spark 批处理作业（`GET /v2/jobs?type=SPARK`）。
+使用 `GET /v2/jobs?type=SPARK` 获取某个区域的 Spark 批处理作业。
 
 ## 请求语法\{#request-syntax}
 

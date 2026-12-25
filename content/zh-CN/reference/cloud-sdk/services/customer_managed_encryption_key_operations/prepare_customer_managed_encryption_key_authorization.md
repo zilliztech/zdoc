@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "准备客户托管加密密钥授权材料（POST /v2/customerManagedEncryptionKeys/authorizationMaterials）。 | Cloud"
+description: "通过向 `/v2/customerManagedEncryptionKeys/authorizationMaterials` 发送 `POST` 请求，为客户管理加密密钥准备授权材料。 | Cloud"
 sidebar_position: 100
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # prepare_customer_managed_encryption_key_authorization()
 
-准备客户托管加密密钥授权材料（POST /v2/customerManagedEncryptionKeys/authorizationMaterials）。
+通过向 `/v2/customerManagedEncryptionKeys/authorizationMaterials` 发送 `POST` 请求，为客户管理加密密钥准备授权材料。
 
 ## 请求语法\{#request-syntax}
 

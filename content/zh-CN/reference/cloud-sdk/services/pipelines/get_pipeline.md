@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取单个已发布的 Pipeline（GET /v2/pipelines/\\{pipelineId\\}）。 | Cloud"
+description: "使用 GET `/v2/pipelines/{pipelineId}` 获取单个已发布的 Pipeline。 | Cloud"
 sidebar_position: 278
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline()
 
-读取单个已发布的 Pipeline（GET /v2/pipelines/\{pipelineId\}）。
+使用 GET `/v2/pipelines/{pipelineId}` 获取单个已发布的 Pipeline。
 
 ## 请求语法\{#request-syntax}
 

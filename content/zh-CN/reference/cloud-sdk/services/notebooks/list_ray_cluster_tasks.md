@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出分页的 Ray 任务，包含 parent_task_id 层级和日志字节范围（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/tasks）。 | Cloud"
+description: "检索某个集群的分页 Ray 任务列表，包括 parent_task_id 层级信息和日志字节范围（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/tasks）。 | Cloud"
 sidebar_position: 240
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_tasks()
 
-列出分页的 Ray 任务，包含 parent_task_id 层级和日志字节范围（GET /v2/ray/clusters/\{rayJobId\}/ray-history/tasks）。
+检索某个集群的分页 Ray 任务列表，包括 parent_task_id 层级信息和日志字节范围（GET /v2/ray/clusters/\{rayJobId\}/ray-history/tasks）。
 
 ## 请求语法\{#request-syntax}
 

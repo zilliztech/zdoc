@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在项目和区域中创建共享 Notebook 文件夹（POST /v2/notebooks/folders）。 | Cloud"
+description: "通过向 `/v2/notebooks/folders` 发送 `POST` 请求，为项目和区域创建共享 Notebook 文件夹。 | Cloud"
 sidebar_position: 180
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook_folder()
 
-在项目和区域中创建共享 Notebook 文件夹（POST /v2/notebooks/folders）。
+通过向 `/v2/notebooks/folders` 发送 `POST` 请求，为项目和区域创建共享 Notebook 文件夹。
 
 ## 请求语法\{#request-syntax}
 

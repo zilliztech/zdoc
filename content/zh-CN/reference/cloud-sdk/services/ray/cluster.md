@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "连接到 Ray 并在退出时调用 stop() 的上下文管理器。 | Cloud"
+description: "连接到 Ray 并在上下文退出时调用 stop() 的上下文管理器。 | Cloud"
 sidebar_position: 434
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cluster()
 
-连接到 Ray 并在退出时调用 stop() 的上下文管理器。
+连接到 Ray 并在上下文退出时调用 stop() 的上下文管理器。
 
 Use this when an entire Ray phase should terminate the remote companion cluster
 immediately upon leaving the ``with`` block (stopping billing). For interactive

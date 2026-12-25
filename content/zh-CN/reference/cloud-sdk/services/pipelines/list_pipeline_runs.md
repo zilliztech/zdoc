@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 Pipeline 的运行，最新在前（GET /v2/pipelines/\\{pipelineId\\}/runs）。 | Cloud"
+description: "获取某个 Pipeline 的运行记录，按最新优先排序（GET /v2/pipelines/\\{pipelineId\\}/runs）。 | Cloud"
 sidebar_position: 291
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_pipeline_runs()
 
-列出 Pipeline 的运行，最新在前（GET /v2/pipelines/\{pipelineId\}/runs）。
+获取某个 Pipeline 的运行记录，按最新优先排序（GET /v2/pipelines/\{pipelineId\}/runs）。
 
 ## 请求语法\{#request-syntax}
 

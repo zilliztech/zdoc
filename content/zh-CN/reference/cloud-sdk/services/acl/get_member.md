@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 email 或 user_id 解析组织成员（GET /v2/members）。 | Cloud"
+description: "通过 `GET /v2/members` 按电子邮件地址或用户 ID 查找组织成员。 | Cloud"
 sidebar_position: 13
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_member()
 
-通过 email 或 user_id 解析组织成员（GET /v2/members）。
+通过 `GET /v2/members` 按电子邮件地址或用户 ID 查找组织成员。
 
 ## 请求语法\{#request-syntax}
 

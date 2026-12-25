@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_pipelines 返回的所有条目。 | Cloud"
+description: "通过遍历分页逐项产出 list_pipelines 的每一项。 | Cloud"
 sidebar_position: 289
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_pipelines()
 
-跨页迭代 list_pipelines 返回的所有条目。
+通过遍历分页逐项产出 list_pipelines 的每一项。
 
 ## 请求语法\{#request-syntax}
 

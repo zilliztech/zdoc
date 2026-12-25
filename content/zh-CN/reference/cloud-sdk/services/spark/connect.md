@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 ComputeProxy/Prepare 准备集群并返回已连接的 SparkSession。 | Cloud"
+description: "通过 ComputeProxy/Prepare 准备集群，并返回连接到该集群的 SparkSession。 | Cloud"
 sidebar_position: 444
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # connect()
 
-通过 ComputeProxy/Prepare 准备集群并返回已连接的 SparkSession。
+通过 ComputeProxy/Prepare 准备集群，并返回连接到该集群的 SparkSession。
 
 To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.
 driver_cu defaults to executor_cu. Omit all three to use the service default.

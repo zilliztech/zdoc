@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "取消活动或排队中的 Pipeline 运行（POST /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/cancel）。 | Cloud"
+description: "通过调用 `POST /v2/pipelines/{pipelineId}/runs/{runId}/cancel` 取消处于活动或排队状态的 Pipeline 运行。 | Cloud"
 sidebar_position: 271
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel_pipeline_run()
 
-取消活动或排队中的 Pipeline 运行（POST /v2/pipelines/\{pipelineId\}/runs/\{runId\}/cancel）。
+通过调用 `POST /v2/pipelines/{pipelineId}/runs/{runId}/cancel` 取消处于活动或排队状态的 Pipeline 运行。
 
 ## 请求语法\{#request-syntax}
 

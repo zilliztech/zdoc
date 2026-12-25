@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将单个 volume 文件或递归目录前缀下载到本地磁盘。 | Cloud"
+description: "将单个文件或目录前缀从 Volume 递归下载到本地磁盘。 | Cloud"
 sidebar_position: 483
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download()
 
-将单个 volume 文件或递归目录前缀下载到本地磁盘。
+将单个文件或目录前缀从 Volume 递归下载到本地磁盘。
 
 Accepts either ``download(volume_name, remote_path, dest)`` or
 ``download("volume://<volume_name>/<path>", dest)``.

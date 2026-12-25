@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在托管 volume 内同步删除文件或目录前缀。 | Cloud"
+description: "从托管卷中删除文件或目录前缀，并等待删除完成。 | Cloud"
 sidebar_position: 479
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_files()
 
-在托管 volume 内同步删除文件或目录前缀。
+从托管卷中删除文件或目录前缀，并等待删除完成。
 
 Accepts explicit args or a ``volume://<volume_name>/<path>`` URI. For very large directories
 where the server hits its per-request time budget and returns ``truncated=True``, repeats the

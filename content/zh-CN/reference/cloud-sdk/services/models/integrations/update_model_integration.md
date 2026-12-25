@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新模型集成（PUT /v2/model-integrations/\\{integrationId\\}）。 | Cloud"
+description: "使用 `PUT /v2/model-integrations/{integrationId}` 对模型集成应用更新。 | Cloud"
 sidebar_position: 429
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_model_integration()
 
-更新模型集成（PUT /v2/model-integrations/\{integrationId\}）。
+使用 `PUT /v2/model-integrations/{integrationId}` 对模型集成应用更新。
 
 ## 请求语法\{#request-syntax}
 

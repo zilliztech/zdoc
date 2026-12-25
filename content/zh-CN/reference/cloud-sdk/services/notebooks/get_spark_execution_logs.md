@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用当前 Notebook 查看权限读取 Spark Driver 和 Executor 日志（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/logs）。 | Cloud"
+description: "获取 Notebook 执行的 Spark Driver 和 Executor 日志，需要当前 Notebook 查看权限（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/logs）。 | Cloud"
 sidebar_position: 213
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_execution_logs()
 
-使用当前 Notebook 查看权限读取 Spark Driver 和 Executor 日志（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/logs）。
+获取 Notebook 执行的 Spark Driver 和 Executor 日志，需要当前 Notebook 查看权限（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/logs）。
 
 ## 请求语法\{#request-syntax}
 

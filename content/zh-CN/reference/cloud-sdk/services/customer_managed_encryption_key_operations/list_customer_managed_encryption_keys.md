@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出客户托管加密密钥（GET /v2/customerManagedEncryptionKeys）。 | Cloud"
+description: "通过 `GET /v2/customerManagedEncryptionKeys` 返回客户管理加密密钥的分页列表。 | Cloud"
 sidebar_position: 99
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_customer_managed_encryption_keys()
 
-列出客户托管加密密钥（GET /v2/customerManagedEncryptionKeys）。
+通过 `GET /v2/customerManagedEncryptionKeys` 返回客户管理加密密钥的分页列表。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "触发 Pipeline 的按需离线运行（POST /v2/pipelines/\\{pipelineId\\}/runs）。 | Cloud"
+description: "通过 `POST /v2/pipelines/{pipelineId}/runs` 启动按需离线 Pipeline 运行。 | Cloud"
 sidebar_position: 302
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # trigger_pipeline_run()
 
-触发 Pipeline 的按需离线运行（POST /v2/pipelines/\{pipelineId\}/runs）。
+通过 `POST /v2/pipelines/{pipelineId}/runs` 启动按需离线 Pipeline 运行。
 
 ## 请求语法\{#request-syntax}
 

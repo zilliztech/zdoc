@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出端点服务（GET /v2/privateEndpointServices）。 | Cloud"
+description: "通过 `GET /v2/privateEndpointServices` 检索端点服务。 | Cloud"
 sidebar_position: 132
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_endpoint_services()
 
-列出端点服务（GET /v2/privateEndpointServices）。
+通过 `GET /v2/privateEndpointServices` 检索端点服务。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在集合中 upsert（插入或覆盖）实体。 | Cloud"
+description: "向集合插入新实体或覆盖现有实体。 | Cloud"
 sidebar_position: 382
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # upsert()
 
-在集合中 upsert（插入或覆盖）实体。
+向集合插入新实体或覆盖现有实体。
 
 ## 请求语法\{#request-syntax}
 

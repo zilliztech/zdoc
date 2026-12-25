@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出导入任务（POST /v2/vectordb/jobs/import/list）。 | Cloud"
+description: "使用 `POST /v2/vectordb/jobs/import/list` 检索导入任务。 | Cloud"
 sidebar_position: 120
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_imports()
 
-列出导入任务（POST /v2/vectordb/jobs/import/list）。
+使用 `POST /v2/vectordb/jobs/import/list` 检索导入任务。
 
 ## 请求语法\{#request-syntax}
 

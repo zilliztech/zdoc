@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "恢复集合备份（POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/restoreCollection）。 | Cloud"
+description: "从备份恢复集合（POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/restoreCollection）。 | Cloud"
 sidebar_position: 55
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_collection_backup()
 
-恢复集合备份（POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/restoreCollection）。
+从备份恢复集合（POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/restoreCollection）。
 
 ## 请求语法\{#request-syntax}
 

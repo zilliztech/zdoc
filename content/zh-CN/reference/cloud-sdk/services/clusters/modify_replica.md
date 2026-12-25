@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "修改集群副本（POST /v2/clusters/\\{CLUSTER_ID\\}/modifyReplica）。 | Cloud"
+description: "更改集群的副本设置（POST /v2/clusters/\\{CLUSTER_ID\\}/modifyReplica）。 | Cloud"
 sidebar_position: 85
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_replica()
 
-修改集群副本（POST /v2/clusters/\{CLUSTER_ID\}/modifyReplica）。
+更改集群的副本设置（POST /v2/clusters/\{CLUSTER_ID\}/modifyReplica）。
 
 ## 请求语法\{#request-syntax}
 

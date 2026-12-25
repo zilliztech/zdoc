@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "区域 Notebook 客户端，增加单元格编辑、版本管理和执行辅助功能。 | Cloud"
+description: "区域范围的 Notebook 客户端，提供单元格编辑、版本管理和执行辅助功能。 | Cloud"
 sidebar_position: 174
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # notebooks
 
-区域 Notebook 客户端，增加单元格编辑、版本管理和执行辅助功能。
+区域范围的 Notebook 客户端，提供单元格编辑、版本管理和执行辅助功能。
 
 ## 客户端\{#client}
 

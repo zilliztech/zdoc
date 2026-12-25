@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中调用方可见的 Spark 应用（GET /v2/spark/applications）。 | Cloud"
+description: "列出项目和区域内调用方可见的 Spark 应用（GET /v2/spark/applications）。 | Cloud"
 sidebar_position: 244
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_spark_applications()
 
-列出项目和区域中调用方可见的 Spark 应用（GET /v2/spark/applications）。
+列出项目和区域内调用方可见的 Spark 应用（GET /v2/spark/applications）。
 
 ## 请求语法\{#request-syntax}
 

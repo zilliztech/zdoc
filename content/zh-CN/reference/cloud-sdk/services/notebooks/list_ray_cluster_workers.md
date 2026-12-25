@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出属于 Ray 集群的分页 Ray 工作进程（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/workers）。 | Cloud"
+description: "返回属于某个 Ray 集群的 Ray 工作进程分页集合（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/workers）。 | Cloud"
 sidebar_position: 241
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_workers()
 
-列出属于 Ray 集群的分页 Ray 工作进程（GET /v2/ray/clusters/\{rayJobId\}/ray-history/workers）。
+返回属于某个 Ray 集群的 Ray 工作进程分页集合（GET /v2/ray/clusters/\{rayJobId\}/ray-history/workers）。
 
 ## 请求语法\{#request-syntax}
 

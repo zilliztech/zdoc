@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用原始 Notebook 当前的结果查看权限读取 Spark 单元格历史（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history）。 | Cloud"
+description: "检索 Spark 单元格历史记录，由原始 Notebook 当前的结果查看权限授权（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history）。 | Cloud"
 sidebar_position: 245
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_spark_history()
 
-使用原始 Notebook 当前的结果查看权限读取 Spark 单元格历史（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history）。
+检索 Spark 单元格历史记录，由原始 Notebook 当前的结果查看权限授权（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history）。
 
 ## 请求语法\{#request-syntax}
 

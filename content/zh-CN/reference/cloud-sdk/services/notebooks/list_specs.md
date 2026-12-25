@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出可用于 Notebook 的活动计算规格（当 ``job_only=True`` 时为仅付费的 Job 规格）。 | Cloud"
+description: "返回 Notebooks 可用的活动计算规格；当 ``job_only=True`` 时，返回仅限付费的 Job 规格。 | Cloud"
 sidebar_position: 246
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_specs()
 
-列出可用于 Notebook 的活动计算规格（当 ``job_only=True`` 时为仅付费的 Job 规格）。
+返回 Notebooks 可用的活动计算规格；当 ``job_only=True`` 时，返回仅限付费的 Job 规格。
 
 ## 请求语法\{#request-syntax}
 

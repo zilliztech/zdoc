@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Pipeline 运行捕获的输出日志（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs）。 | Cloud"
+description: "获取 Pipeline 运行期间捕获的输出日志（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs）。 | Cloud"
 sidebar_position: 283
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_run_logs()
 
-读取 Pipeline 运行捕获的输出日志（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs）。
+获取 Pipeline 运行期间捕获的输出日志（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs）。
 
 ## 请求语法\{#request-syntax}
 

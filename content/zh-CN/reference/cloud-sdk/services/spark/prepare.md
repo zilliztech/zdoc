@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "调用 ComputeProxy/Prepare(ENGINE_SPARK) 并轮询直至 READY 或失败。 | Cloud"
+description: "调用 ComputeProxy/Prepare(ENGINE_SPARK)，持续轮询直到 READY 或请求失败。 | Cloud"
 sidebar_position: 445
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # prepare()
 
-调用 ComputeProxy/Prepare(ENGINE_SPARK) 并轮询直至 READY 或失败。
+调用 ComputeProxy/Prepare(ENGINE_SPARK)，持续轮询直到 READY 或请求失败。
 
 ## 请求语法\{#request-syntax}
 

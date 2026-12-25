@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用当前 Notebook 查看权限读取每个 Pod 的 Spark CPU 核数或工作集内存字节数（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/metrics）。 | Cloud"
+description: "使用当前 Notebook 查看权限获取每个 Pod 的 Spark CPU 核心数或工作集内存字节数指标（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/metrics）。 | Cloud"
 sidebar_position: 214
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_execution_metrics()
 
-使用当前 Notebook 查看权限读取每个 Pod 的 Spark CPU 核数或工作集内存字节数（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/metrics）。
+使用当前 Notebook 查看权限获取每个 Pod 的 Spark CPU 核心数或工作集内存字节数指标（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/metrics）。
 
 ## 请求语法\{#request-syntax}
 

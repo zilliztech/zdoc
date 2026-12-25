@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除 PrivateLink 端点（DELETE /v2/projects/\\{projectId\\}/privateEndpoints/\\{endpointId\\}）。 | Cloud"
+description: "通过调用 `DELETE /v2/projects/{projectId}/privateEndpoints/{endpointId}` 删除 PrivateLink 端点。 | Cloud"
 sidebar_position: 129
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_endpoint()
 
-删除 PrivateLink 端点（DELETE /v2/projects/\{projectId\}/privateEndpoints/\{endpointId\}）。
+通过调用 `DELETE /v2/projects/{projectId}/privateEndpoints/{endpointId}` 删除 PrivateLink 端点。
 
 ## 请求语法\{#request-syntax}
 

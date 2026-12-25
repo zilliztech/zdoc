@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建项目级明文 Variable（POST /v2/notebooks/variables）。 | Cloud"
+description: "在 `POST /v2/notebooks/variables` 创建项目作用域的明文 Variable。 | Cloud"
 sidebar_position: 182
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook_variable()
 
-创建项目级明文 Variable（POST /v2/notebooks/variables）。
+在 `POST /v2/notebooks/variables` 创建项目作用域的明文 Variable。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将现有 Notebook 的单元格、计算规格和默认环境克隆到新的 Notebook。 | Cloud"
+description: "通过复制现有 Notebook 的单元格、计算规格和默认环境来创建新 Notebook。 | Cloud"
 sidebar_position: 177
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # clone()
 
-将现有 Notebook 的单元格、计算规格和默认环境克隆到新的 Notebook。
+通过复制现有 Notebook 的单元格、计算规格和默认环境来创建新 Notebook。
 
 Omit ``folder_id`` (and leave ``to_root=False``) to keep the source Notebook's folder.
 Pass ``to_root=True`` (or ``folder_id=""``) to clone into the project root.

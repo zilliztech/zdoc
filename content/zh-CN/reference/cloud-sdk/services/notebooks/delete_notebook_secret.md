@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除加密 Secret、清除其密文并移除所有 Notebook 绑定（DELETE /v2/notebooks/secrets/\\{secretId\\}）。 | Cloud"
+description: "使用 `DELETE /v2/notebooks/secrets/{secretId}` 删除加密 Secret，清除其密文，并移除所有 Notebook 绑定。 | Cloud"
 sidebar_position: 186
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook_secret()
 
-删除加密 Secret、清除其密文并移除所有 Notebook 绑定（DELETE /v2/notebooks/secrets/\{secretId\}）。
+使用 `DELETE /v2/notebooks/secrets/{secretId}` 删除加密 Secret，清除其密文，并移除所有 Notebook 绑定。
 
 ## 请求语法\{#request-syntax}
 

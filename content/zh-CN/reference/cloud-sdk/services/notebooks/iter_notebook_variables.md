@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_notebook_variables 返回的所有条目。 | Cloud"
+description: "遍历 list_notebook_variables 返回的所有项，逐页获取后续页面。 | Cloud"
 sidebar_position: 220
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebook_variables()
 
-跨页迭代 list_notebook_variables 返回的所有条目。
+遍历 list_notebook_variables 返回的所有项，逐页获取后续页面。
 
 ## 请求语法\{#request-syntax}
 

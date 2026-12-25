@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_acl_role_principals 返回的所有条目。 | Cloud"
+description: "遍历 list_acl_role_principals 结果的所有页面，并逐项产出。 | Cloud"
 sidebar_position: 19
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_acl_role_principals()
 
-跨页迭代 list_acl_role_principals 返回的所有条目。
+遍历 list_acl_role_principals 结果的所有页面，并逐项产出。
 
 ## 请求语法\{#request-syntax}
 

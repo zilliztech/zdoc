@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 SCIM 组的成员（GET /v2/groups/\\{groupId\\}/members）。 | Cloud"
+description: "通过 `GET /v2/groups/{groupId}/members` 检索某个 SCIM 组的成员。 | Cloud"
 sidebar_position: 29
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_group_members()
 
-列出 SCIM 组的成员（GET /v2/groups/\{groupId\}/members）。
+通过 `GET /v2/groups/{groupId}/members` 检索某个 SCIM 组的成员。
 
 ## 请求语法\{#request-syntax}
 

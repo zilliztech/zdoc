@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "替换绑定到 Notebook 的显式 Secret 允许列表（PUT /v2/notebooks/\\{notebookId\\}/secrets）。 | Cloud"
+description: "通过发送 `PUT /v2/notebooks/{notebookId}/secrets`，替换绑定到 Notebook 的 Secret 显式允许列表。 | Cloud"
 sidebar_position: 253
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # replace_notebook_secret_bindings()
 
-替换绑定到 Notebook 的显式 Secret 允许列表（PUT /v2/notebooks/\{notebookId\}/secrets）。
+通过发送 `PUT /v2/notebooks/{notebookId}/secrets`，替换绑定到 Notebook 的 Secret 显式允许列表。
 
 ## 请求语法\{#request-syntax}
 

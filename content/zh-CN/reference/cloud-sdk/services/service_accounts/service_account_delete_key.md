@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除服务账号 API 密钥（DELETE /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys/\\{apiKeyId\\}）。 | Cloud"
+description: "通过 `DELETE /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}` 删除属于某个服务账号的 API 密钥。 | Cloud"
 sidebar_position: 153
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_delete_key()
 
-删除服务账号 API 密钥（DELETE /v2/serviceAccounts/\{serviceAccountId\}/apiKeys/\{apiKeyId\}）。
+通过 `DELETE /v2/serviceAccounts/{serviceAccountId}/apiKeys/{apiKeyId}` 删除属于某个服务账号的 API 密钥。
 
 ## 请求语法\{#request-syntax}
 

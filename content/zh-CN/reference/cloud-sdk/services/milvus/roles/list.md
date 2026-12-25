@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出所有访问控制角色。 | Cloud"
+description: "获取为访问控制定义的所有角色。 | Cloud"
 sidebar_position: 356
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出所有访问控制角色。
+获取为访问控制定义的所有角色。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "关闭本地 Ray Client 会话并立即停止远程配套 Ray 集群。 | Cloud"
+description: "立即停止远程配套 Ray 集群并关闭本地 Ray Client 会话。 | Cloud"
 sidebar_position: 439
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stop()
 
-关闭本地 Ray Client 会话并立即停止远程配套 Ray 集群。
+立即停止远程配套 Ray 集群并关闭本地 Ray Client 会话。
 
 Idempotent: returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``
 when no active Ray companion cluster is running. Calling ``connect()`` afterwards

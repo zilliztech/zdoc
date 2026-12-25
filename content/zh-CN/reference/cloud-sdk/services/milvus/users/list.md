@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出所有数据库用户。 | Cloud"
+description: "检索数据库用户的完整列表。 | Cloud"
 sidebar_position: 372
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出所有数据库用户。
+检索数据库用户的完整列表。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建服务账号 API 密钥（POST /v2/serviceAccounts/\\{serviceAccountId\\}/apiKeys）。 | Cloud"
+description: "通过 `POST /v2/serviceAccounts/{serviceAccountId}/apiKeys` 为服务账号创建 API 密钥。 | Cloud"
 sidebar_position: 150
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_create_key()
 
-创建服务账号 API 密钥（POST /v2/serviceAccounts/\{serviceAccountId\}/apiKeys）。
+通过 `POST /v2/serviceAccounts/{serviceAccountId}/apiKeys` 为服务账号创建 API 密钥。
 
 ## 请求语法\{#request-syntax}
 

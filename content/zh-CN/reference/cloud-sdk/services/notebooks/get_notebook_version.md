@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取保存的 HISTORY 版本及其单元格、锁定环境和发现的参数（GET /v2/notebooks/\\{notebookId\\}/versions/\\{versionId\\}）。 | Cloud"
+description: "检索已保存的 HISTORY 版本，包括其单元格、锁定环境和已发现的参数（GET /v2/notebooks/\\{notebookId\\}/versions/\\{versionId\\}）。 | Cloud"
 sidebar_position: 200
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_version()
 
-读取保存的 HISTORY 版本及其单元格、锁定环境和发现的参数（GET /v2/notebooks/\{notebookId\}/versions/\{versionId\}）。
+检索已保存的 HISTORY 版本，包括其单元格、锁定环境和已发现的参数（GET /v2/notebooks/\{notebookId\}/versions/\{versionId\}）。
 
 ## 请求语法\{#request-syntax}
 

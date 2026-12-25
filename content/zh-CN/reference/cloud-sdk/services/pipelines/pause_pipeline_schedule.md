@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "暂停 Pipeline 的 Cron 调度（POST /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/pause）。 | Cloud"
+description: "暂停某个 Pipeline 的 Cron 定时任务（POST /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/pause）。 | Cloud"
 sidebar_position: 297
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # pause_pipeline_schedule()
 
-暂停 Pipeline 的 Cron 调度（POST /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/pause）。
+暂停某个 Pipeline 的 Cron 定时任务（POST /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/pause）。
 
 ## 请求语法\{#request-syntax}
 

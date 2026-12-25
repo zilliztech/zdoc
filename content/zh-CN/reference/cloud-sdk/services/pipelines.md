@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "区域 Pipeline 客户端，增加 Notebook 版本发布、运行触发/轮询和日志便捷辅助功能。 | Cloud"
+description: "按区域划分的 Pipeline 客户端，新增 Notebook 版本发布、运行触发与轮询以及日志便捷辅助功能。 | Cloud"
 sidebar_position: 270
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # pipelines
 
-区域 Pipeline 客户端，增加 Notebook 版本发布、运行触发/轮询和日志便捷辅助功能。
+按区域划分的 Pipeline 客户端，新增 Notebook 版本发布、运行触发与轮询以及日志便捷辅助功能。
 
 ## 客户端\{#client}
 

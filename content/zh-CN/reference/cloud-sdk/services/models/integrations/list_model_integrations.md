@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出模型集成（GET /v2/model-integrations）。 | Cloud"
+description: "通过 `GET /v2/model-integrations` 检索模型集成。 | Cloud"
 sidebar_position: 427
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_model_integrations()
 
-列出模型集成（GET /v2/model-integrations）。
+通过 `GET /v2/model-integrations` 检索模型集成。
 
 ## 请求语法\{#request-syntax}
 

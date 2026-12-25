@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新服务账号的项目角色（PATCH /v2/serviceAccounts/\\{serviceAccountId\\}/projectAssignments/\\{projectId\\}）。 | Cloud"
+description: "通过发送 `PATCH /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}` 更新 Zilliz Cloud 项目中分配给服务账号的项目角色 ID。 | Cloud"
 sidebar_position: 162
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_update_project_roles()
 
-更新服务账号的项目角色（PATCH /v2/serviceAccounts/\{serviceAccountId\}/projectAssignments/\{projectId\}）。
+通过发送 `PATCH /v2/serviceAccounts/{serviceAccountId}/projectAssignments/{projectId}` 更新 Zilliz Cloud 项目中分配给服务账号的项目角色 ID。
 
 ## 请求语法\{#request-syntax}
 

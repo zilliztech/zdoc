@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交托管 Spark 异常检测作业。 | Cloud"
+description: "启动一个用于异常检测的托管 Spark 作业。 | Cloud"
 sidebar_position: 465
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_anomaly_detection()
 
-提交托管 Spark 异常检测作业。
+启动一个用于异常检测的托管 Spark 作业。
 
 ## 请求语法\{#request-syntax}
 

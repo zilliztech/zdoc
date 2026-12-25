@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建专用集群（POST /v2/clusters/createDedicated）。 | Cloud"
+description: "通过 `POST /v2/clusters/createDedicated` 创建专用集群。 | Cloud"
 sidebar_position: 69
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_dedicated()
 
-创建专用集群（POST /v2/clusters/createDedicated）。
+通过 `POST /v2/clusters/createDedicated` 创建专用集群。
 
 ## 请求语法\{#request-syntax}
 

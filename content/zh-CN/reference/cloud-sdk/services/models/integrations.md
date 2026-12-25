@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "用于 Milvus Collection Functions 的全局 Model Integrations 控制面客户端（`client.models.integrations`）。 | Cloud"
+description: "用于 Milvus Collection Functions 的全局 Model Integrations 控制平面客户端（`client.models.integrations`）。 | Cloud"
 sidebar_position: 417
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # integrations
 
-用于 Milvus Collection Functions 的全局 Model Integrations 控制面客户端（`client.models.integrations`）。
+用于 Milvus Collection Functions 的全局 Model Integrations 控制平面客户端（`client.models.integrations`）。
 
 ## 客户端\{#client}
 

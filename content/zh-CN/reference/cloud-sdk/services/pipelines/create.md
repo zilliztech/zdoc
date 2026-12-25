@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建固定到活动 Notebook 和已保存不可变 HISTORY 版本的 Pipeline。 | Cloud"
+description: "创建与在线 Notebook 以及已保存且不可变的 HISTORY 版本关联的 Pipeline。 | Cloud"
 sidebar_position: 272
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-创建固定到活动 Notebook 和已保存不可变 HISTORY 版本的 Pipeline。
+创建与在线 Notebook 以及已保存且不可变的 HISTORY 版本关联的 Pipeline。
 
 Each run uses the timeout in effect when submitted (1 to 1440 minutes, default 60).
 Queue time is excluded.

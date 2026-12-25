@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 逻辑数据库操作（/v2/vectordb/databases/*）。 | Cloud"
+description: "用于处理 `/v2/vectordb/databases/*` 下 Milvus 逻辑数据库操作的服务。 | Cloud"
 sidebar_position: 329
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # databases
 
-Milvus 逻辑数据库操作（/v2/vectordb/databases/*）。
+用于处理 `/v2/vectordb/databases/*` 下 Milvus 逻辑数据库操作的服务。
 
 ## 客户端\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中的加密 Secret 元数据（从不返回值）（GET /v2/notebooks/secrets）。 | Cloud"
+description: "列出项目和区域内加密 Secrets 的元数据；绝不会返回 Secret 值（GET /v2/notebooks/secrets）。 | Cloud"
 sidebar_position: 233
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_secrets()
 
-列出项目和区域中的加密 Secret 元数据（从不返回值）（GET /v2/notebooks/secrets）。
+列出项目和区域内加密 Secrets 的元数据；绝不会返回 Secret 值（GET /v2/notebooks/secrets）。
 
 ## 请求语法\{#request-syntax}
 

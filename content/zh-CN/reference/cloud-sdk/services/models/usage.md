@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取聚合的 Model Gateway token 和请求用量（`GET /v2/models/usage`）。 | Cloud"
+description: "通过 `GET /v2/models/usage` 获取 Model Gateway 的令牌和请求聚合用量。 | Cloud"
 sidebar_position: 391
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # usage()
 
-读取聚合的 Model Gateway token 和请求用量（`GET /v2/models/usage`）。
+通过 `GET /v2/models/usage` 获取 Model Gateway 的令牌和请求聚合用量。
 
 ## 请求语法\{#request-syntax}
 

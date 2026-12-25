@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "构建接入 CoreClient 动态凭证的 Spark Connect ChannelBuilder。 | Cloud"
+description: "创建一个使用来自 CoreClient 的动态凭证的 Spark Connect ChannelBuilder。 | Cloud"
 sidebar_position: 441
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # channel_builder()
 
-构建接入 CoreClient 动态凭证的 Spark Connect ChannelBuilder。
+创建一个使用来自 CoreClient 的动态凭证的 Spark Connect ChannelBuilder。
 
 ## 请求语法\{#request-syntax}
 

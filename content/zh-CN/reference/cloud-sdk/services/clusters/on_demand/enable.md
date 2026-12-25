@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "启用按需计算（POST /v2/on-demand-compute/enable）。 | Cloud"
+description: "通过 `POST /v2/on-demand-compute/enable` 为项目和区域启用按需计算。 | Cloud"
 sidebar_position: 93
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # enable()
 
-启用按需计算（POST /v2/on-demand-compute/enable）。
+通过 `POST /v2/on-demand-compute/enable` 为项目和区域启用按需计算。
 
 ## 请求语法\{#request-syntax}
 

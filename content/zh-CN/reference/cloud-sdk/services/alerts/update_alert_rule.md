@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新告警规则（PUT /v2/alertRules/\\{ALERT_RULE_ID\\}）。 | Cloud"
+description: "通过向 `/v2/alertRules/{ALERT_RULE_ID}` 发送 `PUT` 请求更新告警规则。 | Cloud"
 sidebar_position: 45
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_alert_rule()
 
-更新告警规则（PUT /v2/alertRules/\{ALERT_RULE_ID\}）。
+通过向 `/v2/alertRules/{ALERT_RULE_ID}` 发送 `PUT` 请求更新告警规则。
 
 ## 请求语法\{#request-syntax}
 

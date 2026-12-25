@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建全局集群（POST /v2/globalClusters/create）。 | Cloud"
+description: "通过向 `/v2/globalClusters/create` 发送 `POST` 请求，创建全局集群。 | Cloud"
 sidebar_position: 105
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_global_cluster()
 
-创建全局集群（POST /v2/globalClusters/create）。
+通过向 `/v2/globalClusters/create` 发送 `POST` 请求，创建全局集群。
 
 ## 请求语法\{#request-syntax}
 

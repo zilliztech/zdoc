@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Server-Sent Events 流式传输实时单元格输出增量和状态转换（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/stream）。 | Cloud"
+description: "打开 Server-Sent Events 流，为一次执行实时发出单元格输出增量变化和状态转换（`GET /v2/notebooks/{notebookId}/executions/{executionId}/stream`）。 | Cloud"
 sidebar_position: 262
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_notebook_execution()
 
-通过 Server-Sent Events 流式传输实时单元格输出增量和状态转换（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/stream）。
+打开 Server-Sent Events 流，为一次执行实时发出单元格输出增量变化和状态转换（`GET /v2/notebooks/{notebookId}/executions/{executionId}/stream`）。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建新的数据库用户。 | Cloud"
+description: "在数据库中创建新用户。 | Cloud"
 sidebar_position: 368
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-创建新的数据库用户。
+在数据库中创建新用户。
 
 ## 请求语法\{#request-syntax}
 

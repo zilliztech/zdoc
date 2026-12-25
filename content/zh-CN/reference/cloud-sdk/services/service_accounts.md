@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 service_accounts 生成的全局控制面操作。 | Cloud"
+description: "全局控制平面上的服务账号操作。 | Cloud"
 sidebar_position: 145
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_accounts
 
-为 service_accounts 生成的全局控制面操作。
+全局控制平面上的服务账号操作。
 
 ## 客户端\{#client}
 

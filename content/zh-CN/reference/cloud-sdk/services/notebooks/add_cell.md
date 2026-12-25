@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 PATCH 向 Notebook 插入单个单元格，并返回创建的 cellId（从 1 开始的位置）。 | Cloud"
+description: "通过 PATCH 向 Notebook 插入一个单元格，并返回创建的 cellId（从 1 开始的位置）。 | Cloud"
 sidebar_position: 175
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_cell()
 
-通过 PATCH 向 Notebook 插入单个单元格，并返回创建的 cellId（从 1 开始的位置）。
+通过 PATCH 向 Notebook 插入一个单元格，并返回创建的 cellId（从 1 开始的位置）。
 
 ## 请求语法\{#request-syntax}
 

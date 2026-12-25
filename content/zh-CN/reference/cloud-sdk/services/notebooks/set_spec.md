@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "绑定或切换 Notebook 的计算规格（传入 ``None`` 可重置为免费默认层级）。 | Cloud"
+description: "附加或更改 Notebook 的计算规格；传入 ``None`` 可恢复免费默认层级。 | Cloud"
 sidebar_position: 260
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # set_spec()
 
-绑定或切换 Notebook 的计算规格（传入 ``None`` 可重置为免费默认层级）。
+附加或更改 Notebook 的计算规格；传入 ``None`` 可恢复免费默认层级。
 
 ## 请求语法\{#request-syntax}
 

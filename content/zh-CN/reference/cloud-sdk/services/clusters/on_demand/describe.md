@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述按需计算（GET /v2/on-demand-compute）。 | Cloud"
+description: "通过 `GET /v2/on-demand-compute` 获取项目和区域的按需计算详情。 | Cloud"
 sidebar_position: 92
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述按需计算（GET /v2/on-demand-compute）。
+通过 `GET /v2/on-demand-compute` 获取项目和区域的按需计算详情。
 
 ## 请求语法\{#request-syntax}
 

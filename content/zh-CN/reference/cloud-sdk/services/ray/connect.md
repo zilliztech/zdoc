@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 ComputeProxy/Prepare 准备 Ray 集群（带 50ms 版本预检）并通过 ray.init() 连接。 | Cloud"
+description: "使用 50ms 版本预检通过 ComputeProxy/Prepare 准备 Ray 集群，然后通过 ray.init() 建立连接。 | Cloud"
 sidebar_position: 435
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # connect()
 
-通过 ComputeProxy/Prepare 准备 Ray 集群（带 50ms 版本预检）并通过 ray.init() 连接。
+使用 50ms 版本预检通过 ComputeProxy/Prepare 准备 Ray 集群，然后通过 ray.init() 建立连接。
 
 To select a fixed cluster size, supply worker_cu (1, 2, 4, or 8) and worker_count.
 head_cu defaults to worker_cu. Omit all three to use the service default.

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "修改全局集群 CU（POST /v2/globalClusters/\\{globalClusterId\\}/modifyCU）。 | Cloud"
+description: "通过 `POST /v2/globalClusters/{globalClusterId}/modifyCU` 更新全局集群的计算单元（CU）设置。 | Cloud"
 sidebar_position: 113
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_global_cluster_cu()
 
-修改全局集群 CU（POST /v2/globalClusters/\{globalClusterId\}/modifyCU）。
+通过 `POST /v2/globalClusters/{globalClusterId}/modifyCU` 更新全局集群的计算单元（CU）设置。
 
 ## 请求语法\{#request-syntax}
 

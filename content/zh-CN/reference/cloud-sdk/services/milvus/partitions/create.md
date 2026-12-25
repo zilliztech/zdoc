@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在集合中创建分区。 | Cloud"
+description: "为集合创建分区。 | Cloud"
 sidebar_position: 344
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-在集合中创建分区。
+为集合创建分区。
 
 ## 请求语法\{#request-syntax}
 

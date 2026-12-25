@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将外部快照（例如来自 ray-milvus）恢复到新集合中，并可选等待。 | Cloud"
+description: "将外部快照（例如来自 ray-milvus 的快照）恢复到新集合中，可选择等待操作达到最终状态。 | Cloud"
 sidebar_position: 308
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_external_snapshot()
 
-将外部快照（例如来自 ray-milvus）恢复到新集合中，并可选等待。
+将外部快照（例如来自 ray-milvus 的快照）恢复到新集合中，可选择等待操作达到最终状态。
 
 ## 请求语法\{#request-syntax}
 

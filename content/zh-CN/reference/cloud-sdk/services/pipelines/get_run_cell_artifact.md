@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "下载 Pipeline 运行中单个单元格的二进制输出产物。 | Cloud"
+description: "下载 Pipeline 运行中单个单元的二进制输出产物。 | Cloud"
 sidebar_position: 286
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_run_cell_artifact()
 
-下载 Pipeline 运行中单个单元格的二进制输出产物。
+下载 Pipeline 运行中单个单元的二进制输出产物。
 
 ## 请求语法\{#request-syntax}
 

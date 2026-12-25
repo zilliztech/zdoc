@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "撤销成员的角色（DELETE /v2/members/\\{user_id\\}/roles/\\{roleId\\}）。 | Cloud"
+description: "通过调用 `DELETE /v2/members/{user_id}/roles/{roleId}` 撤销组织成员的指定角色。 | Cloud"
 sidebar_position: 36
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_member_role()
 
-撤销成员的角色（DELETE /v2/members/\{user_id\}/roles/\{roleId\}）。
+通过调用 `DELETE /v2/members/{user_id}/roles/{roleId}` 撤销组织成员的指定角色。
 
 ## 请求语法\{#request-syntax}
 

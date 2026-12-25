@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建自定义的项目级 ACL 角色（POST /v2/roles）。 | Cloud"
+description: "通过向 /v2/roles 发送 POST 请求创建限定到项目的自定义 ACL 角色，包含角色名称、策略和可选描述。 | Cloud"
 sidebar_position: 7
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_role()
 
-创建自定义的项目级 ACL 角色（POST /v2/roles）。
+通过向 /v2/roles 发送 POST 请求创建限定到项目的自定义 ACL 角色，包含角色名称、策略和可选描述。
 
 ## 请求语法\{#request-syntax}
 

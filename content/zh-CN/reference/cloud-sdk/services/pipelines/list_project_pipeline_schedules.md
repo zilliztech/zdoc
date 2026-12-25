@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中的 Pipeline 调度，最新在前（GET /v2/pipelines/schedules）。 | Cloud"
+description: "获取某个项目与区域中的 Pipeline 定时任务，按最新优先排序（GET /v2/pipelines/schedules）。 | Cloud"
 sidebar_position: 295
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_project_pipeline_schedules()
 
-列出项目和区域中的 Pipeline 调度，最新在前（GET /v2/pipelines/schedules）。
+获取某个项目与区域中的 Pipeline 定时任务，按最新优先排序（GET /v2/pipelines/schedules）。
 
 ## 请求语法\{#request-syntax}
 

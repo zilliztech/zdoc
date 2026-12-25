@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 集合快照操作（/v2/vectordb/snapshots/* 和 /v2/vectordb/jobs/snapshot/*）。 | Cloud"
+description: "管理 `/v2/vectordb/snapshots/*` 和 `/v2/vectordb/jobs/snapshot/*` 路径下的 Milvus 集合快照操作。 | Cloud"
 sidebar_position: 358
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # snapshots
 
-Milvus 集合快照操作（/v2/vectordb/snapshots/* 和 /v2/vectordb/jobs/snapshot/*）。
+管理 `/v2/vectordb/snapshots/*` 和 `/v2/vectordb/jobs/snapshot/*` 路径下的 Milvus 集合快照操作。
 
 ## 客户端\{#client}
 

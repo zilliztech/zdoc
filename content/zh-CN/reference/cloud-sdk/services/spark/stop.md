@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "关闭本地 SparkSession 并立即停止远程配套 Spark 集群。 | Cloud"
+description: "立即停止远程配套 Spark 集群并关闭本地 SparkSession。 | Cloud"
 sidebar_position: 446
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stop()
 
-关闭本地 SparkSession 并立即停止远程配套 Spark 集群。
+立即停止远程配套 Spark 集群并关闭本地 SparkSession。
 
 Idempotent: returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``
 when no active Spark companion cluster is running. Calling ``connect()`` afterwards

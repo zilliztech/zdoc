@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "向集合插入实体。 | Cloud"
+description: "向 Collection 中添加一个或多个实体。 | Cloud"
 sidebar_position: 379
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # insert()
 
-向集合插入实体。
+向 Collection 中添加一个或多个实体。
 
 ## 请求语法\{#request-syntax}
 

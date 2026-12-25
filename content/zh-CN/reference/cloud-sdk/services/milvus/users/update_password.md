@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新数据库用户密码。 | Cloud"
+description: "修改数据库用户的密码。 | Cloud"
 sidebar_position: 374
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_password()
 
-更新数据库用户密码。
+修改数据库用户的密码。
 
 ## 请求语法\{#request-syntax}
 

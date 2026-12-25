@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交 Notebook 执行，可带运行时参数，并可选择轮询至完成。 | Cloud"
+description: "执行选定的 Notebook 单元格，可附带运行时参数，并可选择等待操作达到终态。 | Cloud"
 sidebar_position: 257
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # run_cells()
 
-提交 Notebook 执行，可带运行时参数，并可选择轮询至完成。
+执行选定的 Notebook 单元格，可附带运行时参数，并可选择等待操作达到终态。
 
 ## 请求语法\{#request-syntax}
 

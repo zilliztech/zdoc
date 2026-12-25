@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新项目级明文 Variable（PATCH /v2/notebooks/variables/\\{variableId\\}）。 | Cloud"
+description: "通过 `PATCH /v2/notebooks/variables/{variableId}` 修改项目作用域的明文变量。 | Cloud"
 sidebar_position: 266
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_notebook_variable()
 
-更新项目级明文 Variable（PATCH /v2/notebooks/variables/\{variableId\}）。
+通过 `PATCH /v2/notebooks/variables/{variableId}` 修改项目作用域的明文变量。
 
 ## 请求语法\{#request-syntax}
 

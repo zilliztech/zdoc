@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_storage_integrations 返回的所有条目。 | Cloud"
+description: "遍历各页时，从 list_storage_integrations 中产出存储集成项。 | Cloud"
 sidebar_position: 168
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_storage_integrations()
 
-跨页迭代 list_storage_integrations 返回的所有条目。
+遍历各页时，从 list_storage_integrations 中产出存储集成项。
 
 ## 请求语法\{#request-syntax}
 

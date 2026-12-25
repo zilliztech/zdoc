@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出任务（GET /v2/jobs）。 | Cloud"
+description: "检索云区域中的任务列表（GET /v2/jobs）。 | Cloud"
 sidebar_position: 123
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_jobs()
 
-列出任务（GET /v2/jobs）。
+检索云区域中的任务列表（GET /v2/jobs）。
 
 ## 请求语法\{#request-syntax}
 

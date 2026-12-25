@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "返回 Notebook 声明的 Python 依赖及其锁定版本。 | Cloud"
+description: "获取 Notebook 声明的 Python 依赖及其锁定版本。 | Cloud"
 sidebar_position: 192
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_draft_dependencies()
 
-返回 Notebook 声明的 Python 依赖及其锁定版本。
+获取 Notebook 声明的 Python 依赖及其锁定版本。
 
 ## 请求语法\{#request-syntax}
 

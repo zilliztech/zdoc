@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 SSE 流式传输实时执行状态和单元格输出增量。 | Cloud"
+description: "打开 SSE 流，实时传输执行状态和单元格输出的增量变化。 | Cloud"
 sidebar_position: 261
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_execution()
 
-通过 SSE 流式传输实时执行状态和单元格输出增量。
+打开 SSE 流，实时传输执行状态和单元格输出的增量变化。
 
 ## 请求语法\{#request-syntax}
 

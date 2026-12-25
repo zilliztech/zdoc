@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_volumes 返回的所有条目。 | Cloud"
+description: "分页遍历 list_volumes 返回的所有 Volume。 | Cloud"
 sidebar_position: 486
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_volumes()
 
-跨页迭代 list_volumes 返回的所有条目。
+分页遍历 list_volumes 返回的所有 Volume。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从集合中删除分区。 | Cloud"
+description: "从集合中移除分区。 | Cloud"
 sidebar_position: 345
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-从集合中删除分区。
+从集合中移除分区。
 
 ## 请求语法\{#request-syntax}
 

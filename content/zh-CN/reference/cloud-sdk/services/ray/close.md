@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "关闭本地 Ray Client 会话，但不停止远程配套 Ray 集群。 | Cloud"
+description: "终止本地 Ray Client 会话，同时保持远程配套 Ray 集群继续运行。 | Cloud"
 sidebar_position: 433
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # close()
 
-关闭本地 Ray Client 会话，但不停止远程配套 Ray 集群。
+终止本地 Ray Client 会话，同时保持远程配套 Ray 集群继续运行。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新已发布的 Pipeline（PATCH /v2/pipelines/\\{pipelineId\\}）。 | Cloud"
+description: "通过 `PATCH /v2/pipelines/{pipelineId}` 修改已发布的 Pipeline。 | Cloud"
 sidebar_position: 303
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_pipeline()
 
-更新已发布的 Pipeline（PATCH /v2/pipelines/\{pipelineId\}）。
+通过 `PATCH /v2/pipelines/{pipelineId}` 修改已发布的 Pipeline。
 
 ## 请求语法\{#request-syntax}
 

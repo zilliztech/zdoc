@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从 ``volume://<volume>/<path>.jar`` URI 或产物映射提交 Spark JAR 批处理作业。 | Cloud"
+description: "使用 ``volume://<volume>/<path>.jar`` URI 或制品映射提交 Spark JAR 批处理作业。 | Cloud"
 sidebar_position: 471
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_jar()
 
-从 ``volume://<volume>/<path>.jar`` URI 或产物映射提交 Spark JAR 批处理作业。
+使用 ``volume://<volume>/<path>.jar`` URI 或制品映射提交 Spark JAR 批处理作业。
 
 ## 请求语法\{#request-syntax}
 

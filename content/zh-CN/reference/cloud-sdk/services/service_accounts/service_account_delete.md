@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除服务账号（DELETE /v2/serviceAccounts/\\{serviceAccountId\\}）。 | Cloud"
+description: "通过 `DELETE /v2/serviceAccounts/{serviceAccountId}` 删除由 `service_account_id` 标识的服务账号。 | Cloud"
 sidebar_position: 152
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_delete()
 
-删除服务账号（DELETE /v2/serviceAccounts/\{serviceAccountId\}）。
+通过 `DELETE /v2/serviceAccounts/{serviceAccountId}` 删除由 `service_account_id` 标识的服务账号。
 
 ## 请求语法\{#request-syntax}
 

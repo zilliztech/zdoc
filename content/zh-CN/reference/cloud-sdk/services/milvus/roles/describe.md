@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述角色及其授予的权限。 | Cloud"
+description: "获取角色的详细信息及其被授予的权限。 | Cloud"
 sidebar_position: 353
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述角色及其授予的权限。
+获取角色的详细信息及其被授予的权限。
 
 ## 请求语法\{#request-syntax}
 

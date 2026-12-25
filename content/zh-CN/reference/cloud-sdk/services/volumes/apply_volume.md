@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "申请 Volume 上传凭证（POST /v2/volumes/apply）。 | Cloud"
+description: "提交 [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) 请求以获取卷上传凭证。 | Cloud"
 sidebar_position: 476
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # apply_volume()
 
-申请 Volume 上传凭证（POST /v2/volumes/apply）。
+提交 [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) 请求以获取卷上传凭证。
 
 ## 请求语法\{#request-syntax}
 

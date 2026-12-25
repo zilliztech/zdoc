@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建新数据库。 | Cloud"
+description: "创建数据库，可选择设置其名称和属性。 | Cloud"
 sidebar_position: 330
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-创建新数据库。
+创建数据库，可选择设置其名称和属性。
 
 ## 请求语法\{#request-syntax}
 

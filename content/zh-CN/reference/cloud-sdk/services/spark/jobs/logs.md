@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Spark 批处理作业有界的 driver/executor 日志。 | Cloud"
+description: "获取 Spark 批处理作业中限定范围内的 Driver 和 Executor 日志。 | Cloud"
 sidebar_position: 464
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # logs()
 
-读取 Spark 批处理作业有界的 driver/executor 日志。
+获取 Spark 批处理作业中限定范围内的 Driver 和 Executor 日志。
 
 ## 请求语法\{#request-syntax}
 

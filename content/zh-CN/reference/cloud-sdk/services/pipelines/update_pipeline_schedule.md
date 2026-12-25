@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新 Pipeline 的 Cron 调度（PATCH /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}）。 | Cloud"
+description: "通过 `PATCH /v2/pipelines/{pipelineId}/schedules/{scheduleId}` 修改 Pipeline 的 Cron 调度。 | Cloud"
 sidebar_position: 304
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_pipeline_schedule()
 
-更新 Pipeline 的 Cron 调度（PATCH /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}）。
+通过 `PATCH /v2/pipelines/{pipelineId}/schedules/{scheduleId}` 修改 Pipeline 的 Cron 调度。
 
 ## 请求语法\{#request-syntax}
 

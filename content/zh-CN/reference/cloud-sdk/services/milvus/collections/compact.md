@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在集合上触发手动压缩。 | Cloud"
+description: "对集合执行手动压缩。 | Cloud"
 sidebar_position: 317
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # compact()
 
-在集合上触发手动压缩。
+对集合执行手动压缩。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "修改集群属性（POST /v2/clusters/\\{CLUSTER_ID\\}/modifyProperties）。 | Cloud"
+description: "通过 `POST /v2/clusters/{CLUSTER_ID}/modifyProperties` 修改集群的属性。 | Cloud"
 sidebar_position: 83
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_cluster_properties()
 
-修改集群属性（POST /v2/clusters/\{CLUSTER_ID\}/modifyProperties）。
+通过 `POST /v2/clusters/{CLUSTER_ID}/modifyProperties` 修改集群的属性。
 
 ## 请求语法\{#request-syntax}
 

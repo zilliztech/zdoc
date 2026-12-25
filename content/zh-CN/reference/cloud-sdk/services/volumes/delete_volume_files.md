@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除 Volume 文件（DELETE /v2/volumes/\\{VOLUME_NAME\\}/files）。 | Cloud"
+description: "使用 [`DELETE /v2/volumes/{VOLUME_NAME}/files`](/reference/restful/delete-volume-files-v2) 从指定 Volume 中删除文件或目录前缀。 | Cloud"
 sidebar_position: 481
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_volume_files()
 
-删除 Volume 文件（DELETE /v2/volumes/\{VOLUME_NAME\}/files）。
+使用 [`DELETE /v2/volumes/{VOLUME_NAME}/files`](/reference/restful/delete-volume-files-v2) 从指定 Volume 中删除文件或目录前缀。
 
 ## 请求语法\{#request-syntax}
 

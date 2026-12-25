@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出集合的快照。 | Cloud"
+description: "检索与集合关联的快照。 | Cloud"
 sidebar_position: 363
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出集合的快照。
+检索与集合关联的快照。
 
 ## 请求语法\{#request-syntax}
 

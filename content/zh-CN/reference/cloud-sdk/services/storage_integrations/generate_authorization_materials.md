@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "生成存储集成授权材料（POST /v2/storageIntegrations/authorizationMaterials）。 | Cloud"
+description: "通过 `POST /v2/storageIntegrations/authorizationMaterials` 为存储集成生成授权材料。 | Cloud"
 sidebar_position: 167
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # generate_authorization_materials()
 
-生成存储集成授权材料（POST /v2/storageIntegrations/authorizationMaterials）。
+通过 `POST /v2/storageIntegrations/authorizationMaterials` 为存储集成生成授权材料。
 
 ## 请求语法\{#request-syntax}
 

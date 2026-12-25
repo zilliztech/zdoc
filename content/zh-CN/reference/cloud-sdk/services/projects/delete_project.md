@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除项目（DELETE /v2/projects/\\{projectId\\}）。 | Cloud"
+description: "通过调用 `DELETE /v2/projects/{projectId}` 移除项目。 | Cloud"
 sidebar_position: 137
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_project()
 
-删除项目（DELETE /v2/projects/\{projectId\}）。
+通过调用 `DELETE /v2/projects/{projectId}` 移除项目。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取 Spark 应用的摘要元数据和诊断信息（GET /v2/spark/applications/\\{applicationId\\}）。 | Cloud"
+description: "检索 Spark 应用程序的摘要元数据和诊断信息（GET /v2/spark/applications/\\{applicationId\\}）。 | Cloud"
 sidebar_position: 206
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application()
 
-获取 Spark 应用的摘要元数据和诊断信息（GET /v2/spark/applications/\{applicationId\}）。
+检索 Spark 应用程序的摘要元数据和诊断信息（GET /v2/spark/applications/\{applicationId\}）。
 
 ## 请求语法\{#request-syntax}
 

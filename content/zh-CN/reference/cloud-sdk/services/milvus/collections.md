@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 集合管理操作（/v2/vectordb/collections/*）。 | Cloud"
+description: "用于管理 /v2/vectordb/collections/* 下 Milvus 集合的操作。 | Cloud"
 sidebar_position: 316
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # collections
 
-Milvus 集合管理操作（/v2/vectordb/collections/*）。
+用于管理 /v2/vectordb/collections/* 下 Milvus 集合的操作。
 
 ## 客户端\{#client}
 

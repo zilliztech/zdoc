@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "下载 Pipeline 运行捕获的纯文本日志（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/logs/download）。 | Cloud"
+description: "通过 GET `/v2/pipelines/{pipelineId}/runs/{runId}/logs/download` 获取 Pipeline 运行所捕获的纯文本日志输出。 | Cloud"
 sidebar_position: 277
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download_pipeline_run_logs()
 
-下载 Pipeline 运行捕获的纯文本日志（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/logs/download）。
+通过 GET `/v2/pipelines/{pipelineId}/runs/{runId}/logs/download` 获取 Pipeline 运行所捕获的纯文本日志输出。
 
 ## 请求语法\{#request-syntax}
 

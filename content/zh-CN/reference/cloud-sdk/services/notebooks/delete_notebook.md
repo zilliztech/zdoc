@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除 Notebook 并回收其调度、执行、沙箱和运行时密钥（DELETE /v2/notebooks/\\{notebookId\\}）。 | Cloud"
+description: "移除 Notebook，并回收其调度、执行、沙箱和运行时密钥（`DELETE /v2/notebooks/{notebookId}`）。 | Cloud"
 sidebar_position: 184
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook()
 
-删除 Notebook 并回收其调度、执行、沙箱和运行时密钥（DELETE /v2/notebooks/\{notebookId\}）。
+移除 Notebook，并回收其调度、执行、沙箱和运行时密钥（`DELETE /v2/notebooks/{notebookId}`）。
 
 ## 请求语法\{#request-syntax}
 

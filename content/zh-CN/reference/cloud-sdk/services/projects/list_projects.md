@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目（GET /v2/projects）。 | Cloud"
+description: "通过调用 `GET /v2/projects` 检索项目。 | Cloud"
 sidebar_position: 139
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_projects()
 
-列出项目（GET /v2/projects）。
+通过调用 `GET /v2/projects` 检索项目。
 
 ## 请求语法\{#request-syntax}
 

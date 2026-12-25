@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述索引构建进度和参数。 | Cloud"
+description: "返回索引构建进度和参数详情。 | Cloud"
 sidebar_position: 340
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述索引构建进度和参数。
+返回索引构建进度和参数详情。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将现有 Notebook（单元格、计算规格和默认环境）克隆到新的 Notebook（POST /v2/notebooks/\\{notebookId\\}/clone）。 | Cloud"
+description: "通过克隆现有 Notebook 的单元格、计算规格和默认环境来创建新 Notebook（POST /v2/notebooks/\\{notebookId\\}/clone）。 | Cloud"
 sidebar_position: 178
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # clone_notebook()
 
-将现有 Notebook（单元格、计算规格和默认环境）克隆到新的 Notebook（POST /v2/notebooks/\{notebookId\}/clone）。
+通过克隆现有 Notebook 的单元格、计算规格和默认环境来创建新 Notebook（POST /v2/notebooks/\{notebookId\}/clone）。
 
 ## 请求语法\{#request-syntax}
 

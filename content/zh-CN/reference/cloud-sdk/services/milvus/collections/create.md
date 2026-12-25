@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用快速模式（dimension/metric_type）或完整 schema 请求体创建集合。 | Cloud"
+description: "使用 dimension 和 metric_type 以快速模式创建集合，或通过完整 schema 请求体创建集合。 | Cloud"
 sidebar_position: 318
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-使用快速模式（dimension/metric_type）或完整 schema 请求体创建集合。
+使用 dimension 和 metric_type 以快速模式创建集合，或通过完整 schema 请求体创建集合。
 
 ## 请求语法\{#request-syntax}
 

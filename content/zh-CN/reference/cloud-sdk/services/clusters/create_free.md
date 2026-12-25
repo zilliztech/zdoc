@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建免费集群（POST /v2/clusters/createFree）。 | Cloud"
+description: "通过 `POST /v2/clusters/createFree` 创建免费集群。 | Cloud"
 sidebar_position: 70
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_free()
 
-创建免费集群（POST /v2/clusters/createFree）。
+通过 `POST /v2/clusters/createFree` 创建免费集群。
 
 ## 请求语法\{#request-syntax}
 

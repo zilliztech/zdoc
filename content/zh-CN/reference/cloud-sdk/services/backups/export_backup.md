@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "导出备份文件（POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/export）。 | Cloud"
+description: "通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export` 发送 `POST` 请求来导出备份文件。 | Cloud"
 sidebar_position: 50
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # export_backup()
 
-导出备份文件（POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/export）。
+通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/export` 发送 `POST` 请求来导出备份文件。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除全局成员集群（DELETE /v2/globalClusters/\\{globalClusterId\\}/clusters/\\{clusterId\\}）。 | Cloud"
+description: "通过向 `/v2/globalClusters/{globalClusterId}/clusters/{clusterId}` 发送 `DELETE` 请求，从全局集群中删除成员集群。 | Cloud"
 sidebar_position: 106
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_cluster()
 
-删除全局成员集群（DELETE /v2/globalClusters/\{globalClusterId\}/clusters/\{clusterId\}）。
+通过向 `/v2/globalClusters/{globalClusterId}/clusters/{clusterId}` 发送 `DELETE` 请求，从全局集群中删除成员集群。
 
 ## 请求语法\{#request-syntax}
 

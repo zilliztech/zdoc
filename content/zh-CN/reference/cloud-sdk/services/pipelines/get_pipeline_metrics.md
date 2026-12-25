@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Pipeline 的聚合执行指标、延迟百分位数和 CU 用量（GET /v2/pipelines/\\{pipelineId\\}/metrics）。 | Cloud"
+description: "使用 GET `/v2/pipelines/{pipelineId}/metrics` 获取 Pipeline 的聚合执行指标、延迟百分位数和 CU 使用量。 | Cloud"
 sidebar_position: 279
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_metrics()
 
-读取 Pipeline 的聚合执行指标、延迟百分位数和 CU 用量（GET /v2/pipelines/\{pipelineId\}/metrics）。
+使用 GET `/v2/pipelines/{pipelineId}/metrics` 获取 Pipeline 的聚合执行指标、延迟百分位数和 CU 使用量。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_groups 返回的所有 SCIM 组。 | Cloud"
+description: "通过遍历 list_groups 返回的各页，产出所有 SCIM 组。 | Cloud"
 sidebar_position: 22
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_groups()
 
-跨页迭代 list_groups 返回的所有 SCIM 组。
+通过遍历 list_groups 返回的各页，产出所有 SCIM 组。
 
 ## 请求语法\{#request-syntax}
 

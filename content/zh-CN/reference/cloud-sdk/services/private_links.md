@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 private_links 生成的全局控制面操作。 | Cloud"
+description: "私有链接相关的全局控制平面操作。 | Cloud"
 sidebar_position: 126
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # private_links
 
-为 private_links 生成的全局控制面操作。
+私有链接相关的全局控制平面操作。
 
 ## 客户端\{#client}
 

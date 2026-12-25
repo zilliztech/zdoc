@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取区域中项目聚合的模型网关 token 和请求用量（GET /v2/models/usage）。 | Cloud"
+description: "使用 `GET /v2/models/usage` 获取某个项目和区域的模型网关聚合 token 及请求用量。 | Cloud"
 sidebar_position: 411
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_model_usage()
 
-读取区域中项目聚合的模型网关 token 和请求用量（GET /v2/models/usage）。
+使用 `GET /v2/models/usage` 获取某个项目和区域的模型网关聚合 token 及请求用量。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出属于 Ray 集群的 Ray 节点（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/nodes）。 | Cloud"
+description: "检索属于 Ray 集群的 Ray 节点（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/nodes）。 | Cloud"
 sidebar_position: 238
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_nodes()
 
-列出属于 Ray 集群的 Ray 节点（GET /v2/ray/clusters/\{rayJobId\}/ray-history/nodes）。
+检索属于 Ray 集群的 Ray 节点（GET /v2/ray/clusters/\{rayJobId\}/ray-history/nodes）。
 
 ## 请求语法\{#request-syntax}
 

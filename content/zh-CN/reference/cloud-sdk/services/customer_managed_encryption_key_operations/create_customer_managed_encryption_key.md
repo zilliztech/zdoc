@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建客户托管加密密钥配置（POST /v2/customerManagedEncryptionKeys）。 | Cloud"
+description: "通过 `POST /v2/customerManagedEncryptionKeys` 为项目和区域创建客户管理加密密钥配置。 | Cloud"
 sidebar_position: 95
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_customer_managed_encryption_key()
 
-创建客户托管加密密钥配置（POST /v2/customerManagedEncryptionKeys）。
+通过 `POST /v2/customerManagedEncryptionKeys` 为项目和区域创建客户管理加密密钥配置。
 
 ## 请求语法\{#request-syntax}
 

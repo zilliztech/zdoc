@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "开始将快照恢复到目标集合。 | Cloud"
+description: "启动将快照恢复到目标集合的操作。 | Cloud"
 sidebar_position: 365
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore()
 
-开始将快照恢复到目标集合。
+启动将快照恢复到目标集合的操作。
 
 ## 请求语法\{#request-syntax}
 

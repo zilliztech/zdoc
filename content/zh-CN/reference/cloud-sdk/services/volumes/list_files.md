@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出一个 volume 中一页的文件和目录（接受显式参数或 ``volume://`` URI）。 | Cloud"
+description: "列出 Volume 中一页的文件和目录，接受显式参数或 `volume://` URI。 | Cloud"
 sidebar_position: 487
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_files()
 
-列出一个 volume 中一页的文件和目录（接受显式参数或 ``volume://`` URI）。
+列出 Volume 中一页的文件和目录，接受显式参数或 `volume://` URI。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新按需集群（PATCH /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}）。 | Cloud"
+description: "更新按需集群的属性（PATCH /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}）。 | Cloud"
 sidebar_position: 87
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # patch_query_cluster()
 
-更新按需集群（PATCH /v2/clusters/onDemandClusters/\{CLUSTER_ID\}）。
+更新按需集群的属性（PATCH /v2/clusters/onDemandClusters/\{CLUSTER_ID\}）。
 
 ## 请求语法\{#request-syntax}
 

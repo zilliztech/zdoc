@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出全局集群（GET /v2/globalClusters）。 | Cloud"
+description: "返回分页的全局集群集合（GET /v2/globalClusters）。 | Cloud"
 sidebar_position: 112
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_global_clusters()
 
-列出全局集群（GET /v2/globalClusters）。
+返回分页的全局集群集合（GET /v2/globalClusters）。
 
 ## 请求语法\{#request-syntax}
 

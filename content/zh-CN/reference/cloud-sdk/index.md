@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "zilliz-sdk Python 包的 ZillizCloudClient 参考：安装包、构造客户端，并查找全局控制面、区域控制面和数据面中的每个服务客户端。 | Cloud"
+description: "zilliz-sdk Python 包中 ZillizCloudClient 的参考文档，涵盖安装、客户端构建，以及在全局控制面、区域控制面和数据面中定位服务客户端。 | Cloud"
 sidebar_position: 0
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # Zilliz SDK (Python)
 
-zilliz-sdk Python 包的 ZillizCloudClient 参考：安装包、构造客户端，并查找全局控制面、区域控制面和数据面中的每个服务客户端。
+zilliz-sdk Python 包中 ZillizCloudClient 的参考文档，涵盖安装、客户端构建，以及在全局控制面、区域控制面和数据面中定位服务客户端。
 
 ## 安装\{#installation}
 

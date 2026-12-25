@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从保存的 HISTORY Notebook 版本发布离线 Pipeline（POST /v2/pipelines）。 | Cloud"
+description: "从已保存的 Notebook HISTORY 版本发布离线 Pipeline（POST /v2/pipelines）。 | Cloud"
 sidebar_position: 273
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_pipeline()
 
-从保存的 HISTORY Notebook 版本发布离线 Pipeline（POST /v2/pipelines）。
+从已保存的 Notebook HISTORY 版本发布离线 Pipeline（POST /v2/pipelines）。
 
 ## 请求语法\{#request-syntax}
 

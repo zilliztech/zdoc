@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出组织 SCIM 组（GET /v2/groups）。 | Cloud"
+description: "返回组织的 SCIM 组（GET /v2/groups）。 | Cloud"
 sidebar_position: 30
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_groups()
 
-列出组织 SCIM 组（GET /v2/groups）。
+返回组织的 SCIM 组（GET /v2/groups）。
 
 ## 请求语法\{#request-syntax}
 

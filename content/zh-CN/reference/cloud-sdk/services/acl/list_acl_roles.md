@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 ACL 角色（GET /v2/roles）。 | Cloud"
+description: "通过 `GET /v2/roles` 列出 ACL 角色，其作用域由 `role_type` 限定为 `org` 或 `project`。 | Cloud"
 sidebar_position: 28
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_acl_roles()
 
-列出 ACL 角色（GET /v2/roles）。
+通过 `GET /v2/roles` 列出 ACL 角色，其作用域由 `role_type` 限定为 `org` 或 `project`。
 
 ## 请求语法\{#request-syntax}
 

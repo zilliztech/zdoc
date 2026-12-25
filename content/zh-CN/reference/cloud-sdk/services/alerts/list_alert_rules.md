@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出告警规则（GET /v2/alertRules）。 | Cloud"
+description: "通过向 `/v2/alertRules` 发送 `GET` 请求列出告警规则。 | Cloud"
 sidebar_position: 44
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_alert_rules()
 
-列出告警规则（GET /v2/alertRules）。
+通过向 `/v2/alertRules` 发送 `GET` 请求列出告警规则。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述客户托管加密密钥（GET /v2/customerManagedEncryptionKeys/\\{integrationId\\}）。 | Cloud"
+description: "通过 `GET /v2/customerManagedEncryptionKeys/{integrationId}` 根据集成 ID 检索客户管理加密密钥的详情。 | Cloud"
 sidebar_position: 97
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_customer_managed_encryption_key()
 
-描述客户托管加密密钥（GET /v2/customerManagedEncryptionKeys/\{integrationId\}）。
+通过 `GET /v2/customerManagedEncryptionKeys/{integrationId}` 根据集成 ID 检索客户管理加密密钥的详情。
 
 ## 请求语法\{#request-syntax}
 

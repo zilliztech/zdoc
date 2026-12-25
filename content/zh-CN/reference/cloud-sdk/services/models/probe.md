@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "探测上游模型凭证或端点的连通性和能力（`POST /v2/models/probe`）。 | Cloud"
+description: "使用 `POST /v2/models/probe` 检查上游模型凭据或端点的连通性和能力。 | Cloud"
 sidebar_position: 388
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # probe()
 
-探测上游模型凭证或端点的连通性和能力（`POST /v2/models/probe`）。
+使用 `POST /v2/models/probe` 检查上游模型凭据或端点的连通性和能力。
 
 ## 请求语法\{#request-syntax}
 
