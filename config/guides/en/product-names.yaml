@@ -538,89 +538,21 @@ allow:
   # engine, not the product. The phrase contains no links, so no excluded
   # span overlaps it.
   - "on clusters compatible with Milvus v3.0.x, with `TEXT` fields."
-  # embeddings-reranking/reranking/rrf-ranker.md:372
-  # insert-and-delete/upsert-entities.md:808
-  # insert-and-delete/upsert-entities.md:810
-  - 'Conditional upserts: milvus-io/milvus#55589 (shipped in Milvus v3.0.7, commit 8cc69fe18).'
   # insert-and-delete/upsert-entities.md:859
   - '"title": "What Is Milvus",'
   # insert-and-delete/upsert-entities.md:896
   - '[0.1, 0.2, 0.3, 0.4, 0.5], "title": "What Is Milvus", "issue": "vol.15", "version": 4},'
   # insert-and-delete/upsert-entities.md:925
-  - 'Every serving Milvus proxy must support conditional upserts before you send them: a proxy older than Milvus 3.0.7 silently ignores the write condition and'
-  # schema/alter-external-collection-schema.md:19
-  - 'is supported only in collections that use the `milvus-table` format, starting in Milvus 3.0.7. The field does not need to exist in the'
-  # schema/alter-external-collection-schema.md:20
-  - '- Starting in Milvus 3.0.8, external collections that use the `parquet'
-  # schema/alter-external-collection-schema.md:20
-  - 'a subfield to an existing StructArray field (`milvus-table` has supported this since Milvus 3.0.7). Adding a subfield follows the same rules'
-  # schema/alter-external-collection-schema.md:378
-  - '`external_field`. This is supported only in `milvus-table` external collections, starting in Milvus 3.0.7.'
-  # schema/alter-external-collection-schema.md:379
-  - 'the same name and must be nullable. Starting in Milvus 3.0.8, this is supported in external collections'
-  # schema/alter-external-collection-schema.md:379
-  - ', or `iceberg-table` format, in addition to `milvus-table`.'
-  # schema/alter-external-collection-schema.md:383
-  - 'In a `milvus-table` external collection, you can add a whole StructArray field after creation, starting in Milvus 3.0.7, by mapping it to a StructArray field in'
-  # schema/alter-external-collection-schema.md:413
-  - 'Starting in Milvus 3.0.8, external collections backed by Parquet'
-  # schema/alter-external-collection-schema.md:413
-  - 'already exists in the collection schema. The `milvus-table` format has supported this since Milvus 3.0.7.'
-  # schema/analyzer/tokenizer/icu-tokenizer.md:73
-  - 'Starting with Milvus 3.0.8, the `icu` tokenizer accepts optional parameters'
-  # schema/analyzer/tokenizer/jieba-tokenizer.md:331
-  - '<td><p>Available from Milvus 3.0.8. How token positions are counted, which'
-  # schema/analyzer/tokenizer/standard-tokenizer.md:40
-  - 'Starting with Milvus 3.0.8, the `standard` tokenizer accepts a `uax29'
-  # schema/analyzer/tokenizer/thai-tokenizer.md:80
-  - 'Starting with Milvus 3.0.8, the `thai` tokenizer accepts an optional'
-  # schema/array_data_type.md:1342
-  - 'Additionally, Milvus supports advanced Array filtering operators like'
-  # schema/array_data_type.md:1346
-  - 'Starting in Milvus v3.0.8, a single-level scalar `ARRAY` field can'
-  # schema/array_data_type.md:1346
   - 'element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)'
-  # schema/array_data_type.md:1374
-  - 'client = MilvusClient(uri="http://localhost:19530")'
-  # schema/array_data_type.md:33
-  - 'element_nullable` cannot be changed afterward. Requires Milvus v3.0.8 or later.'
-  # schema/array_data_type.md:34
-  - '`ARRAY` fields with `element_nullable=True`; Milvus does not support them. Filters on these fields'
-  # schema/array_data_type.md:35
-  - '`ARRAY` fields with `element_nullable=True`. Milvus rejects such requests. Use `PATH_REPLACE` or'
-  # schema/create-structarray-field.md:931
-  - 'Enable text matching on a VARCHAR subfield | Milvus 3.0.8'
-  # schema/create-structarray-field.md:933
-  - 'In Milvus v3.0.8 and later, `TEXT_MATCH`, `PHRASE_MATCH'
   # schema/enable-dynamic-field.md:57
   - 'available only when the collection uses the `milvus-table` format. In this case, the hidden `$meta` column'
   # schema/enable-dynamic-field.md:57
   - 'while the source snapshot also enables it, and Milvus maps the dynamic column automatically. Do not'
-  # schema/json-indexing.md:15
-  - 'Milvus versions before 3.0.8 could build a single flat'
-  # schema/json-indexing.md:15
-  - 'with no `json_path` (or with a subtree path). Milvus 3.0.8 no longer builds physical indexes of this'
-  # schema/nullable-and-default.md:1062
-  - 'Starting in Milvus v3.0.8, in addition to row-level `nullable`,'
-  # schema/nullable-and-default.md:1062
   - 'element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)'
   # schema/structarray-limits.md:202
   - '- In Milvus 3.0.8 and later, `TEXT_MATCH`, `PHRASE_MATCH'
-  # search-query-get/boolean/basic-operators.md:979
-  - 'Example: Find entities with missing vectors | Milvus 3.0.3'
-  # search-query-get/boolean/struct-array-operators.md:390
-  - '## Text matching on VARCHAR subfields | Milvus 3.0.8'
-  # search-query-get/boolean/struct-array-operators.md:392
-  - 'In Milvus v3.0.8 and later, a scalar `VARCHAR` subfield'
-  # search-query-get/boolean/struct-array-operators.md:427
-  - 'collections**: `VARCHAR` subfields created in Milvus versions prior to StructArray text-match support'
-  # search-query-get/get-and-scalar-query.md:1538
-  - 'Available in Milvus v3.0.7 and later.'
-  # search-query-get/get-and-scalar-query.md:1547
-  - 'If you omit the header or leave it empty, Milvus returns numeric arrays. Milvus rejects unsupported values and repeated headers'
-  # load-release-collections: restart auto-reload statement — verified live on
-  # milvusdb/milvus:v3.0.8 standalone (pod restart, no load call: get_load_state
-  # returns LoadStateLoaded and query hits; a released collection stays
-  # LoadStateNotLoad). Runtime evidence: 2026-12-24 dpv-restart-1224 verification.
+  # struct-array-limits backup/restore pointer: "Milvus Backup" is the OSS backup tool's name (no fix version); the link maps to milvus.io.
+  - 'For the backup and restore procedure, see [Milvus Backup]'
   - 'Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x.'
-  - 'After a restart, Milvus Standalone and Milvus Cluster automatically reload previously loaded collections if the metadata and underlying data remain intact. You can skip calling `load_collection()` again for those collections. Collections released before the restart remain unloaded until you explicitly load them.'
+  # get-and-scalar-query base64-array-availability: cloud-authored availability line.
+  - 'Available on clusters compatible with Milvus v3.0.x.'
