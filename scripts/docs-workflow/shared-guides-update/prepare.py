@@ -1826,7 +1826,80 @@ def _batch_non_consumable_repo_path(path):
                         'replace-paths.sh', 'version.json'))
 
 
-def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_next_history=None, collateral_errors=None, source_traces=None, historical_rules=None, namespace_sources=None):
+def _batch_old_absence(parents, old, roots, absent):
+    earlier, todo = set(), [old]
+    while todo:
+        commit = todo.pop()
+        if commit not in earlier:
+            earlier.add(commit)
+            require(commit in parents, 'BATCH_HISTORY_INPUT_INVALID')
+            todo.extend(parents[commit])
+    joins = set()
+    for commit, ps in parents.items():
+        if commit in earlier:
+            continue
+        if commit in absent:
+            if not ps or not all(p in absent for p in ps):
+                return False
+        elif absent.intersection(ps):
+            if len(ps) != 2 or ps[1] not in absent or not roots.get(commit) or roots[commit] != roots.get(ps[0]):
+                return False
+            joins.add(commit)
+    return joins if roots.get(old) else set()
+
+
+def _batch_closed_mdx_inputs(reader, config, raw, dependencies):
+    reason = 'BATCH_HISTORY_INPUT_INVALID'
+    entries = {e['path']: e for e in raw['entries']}
+    prefix = 'shared-docs/guides/pages/' + config['pageId'] + '/'
+    files = {f['path']: f['ref'] for f in config['files']}
+    variables = [files[k] for k in ('config/guides/en/Variables.json', 'shared-docs/guides/Variables.json') if k in files]
+    require(len(variables) == 1, reason)
+    values = batch_parse(reader.blob(variables[0], raw_bytes=True), canonical=False)
+    require(type(values) is dict, reason)
+    token = re.compile(r'\{\{(fragments/[a-zA-Z0-9_./-]+\.md|var\.[a-zA-Z0-9_]+)\}\}')
+
+    def text(ref):
+        source = reader.blob(ref, raw_bytes=True).decode('utf-8', errors='replace')
+        rust = False
+        for line in re.split(r'\r?\n', source):
+            if re.fullmatch(r'```rust[ \t]*', line):
+                rust = True
+            if re.fullmatch(r'```[ \t]*', line):
+                rust = False
+            stripped = re.sub(r'\bvec!\[(?![^\]\n]*\]\s*[(\[])', '', line, flags=re.ASCII) if rust else line
+            require(not re.search(r'!\[|<\s*(?:img|image|picture|source)\b', stripped, re.IGNORECASE | re.ASCII), reason)
+        return source
+
+    def unsupported(source):
+        return re.search(r'\{\{\s*(?:var\.|fragments)', source, re.IGNORECASE | re.ASCII)
+
+    require(not any(unsupported(text(ref)) for path, ref in files.items() if path.startswith(prefix)), reason)
+    root = config['sourceFile']
+    seen, pending, expected = set(), [root], {}
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        require(path in entries, reason)
+        source = text(entries[path]['ref'])
+        require(source.strip(_JS_TRIM) and '\ufffd' not in source and not unsupported(token.sub('', source)), reason)
+        for name in token.findall(source):
+            if name.startswith('fragments/'):
+                key = 'site/en/' + name
+                require(key in entries and key != root, reason)
+                expected['fragment:' + key] = dict(kind='fragment', identity=key, state='resolved', sha256=entries[key]['ref']['sha256'])
+                pending.append(key)
+            else:
+                key = name[4:].lower()
+                matches = [v for k, v in values.items() if k.lower() == key]
+                require(len(matches) == 1 and isinstance(matches[0], str) and re.fullmatch(r'[a-zA-Z0-9_. -]{1,256}', matches[0]), reason)
+                expected['variable:' + key] = dict(kind='variable', identity=key, state='resolved', sha256=sha256(json.dumps(matches[0]).encode()))
+    require(seen == set(entries) and dependencies == [expected[k] for k in sorted(expected)], reason)
+
+
+def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_next_history=None, collateral_errors=None, source_traces=None, historical_rules=None, namespace_sources=None, source_ledger=None):
     batch_exact(retained, 'pageId requestSha256 requestBytes responseSha256 responseBytes materialRef materialDigest')
     header = reader.blob(retained['materialRef'], parse=True)
     fields = 'kind base pageId configRef lockRef targets current oldNext rawMaterialRefs inventoryRefs historyRef renderedManualRefs imagesRef projectionRef diagnosticsRef'
@@ -2025,6 +2098,8 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
     interval_raws = []
     for observation in history['interval']:
         fields = 'commit sourceFile rawRef inventoryRef manuals imagesRef diagnosticsRef dependencies outputStatus imageStatus'
+        if 'inputProof' in observation:
+            fields += ' inputProof'
         if 'equivalentTo' in observation:
             fields += ' equivalentTo'
         batch_exact(observation, fields + (' historicalView' if 'historicalView' in observation else ''))
@@ -2045,6 +2120,20 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
             pending.extend(parents[current])
         return False
 
+    missing = {o['commit'] for o, _ in interval_raws if o.get('inputProof', {}).get('kind') == 'absent-root-v1'}
+    if missing:
+        roots = {c: dict(entries).get(config['sourceFile']) for c, entries in raw_by_commit.items()}
+        joins = _batch_old_absence(parents, commits[1], roots, missing)
+        require(joins and source_ledger is not None, 'BATCH_HISTORY_INPUT_INVALID')
+        for edge in source_ledger:
+            if edge['commit'] not in joins or header['pageId'] not in edge['rangeIds']:
+                continue
+            for path in (edge['oldPath'], edge['newPath']):
+                if path is None:
+                    continue
+                require(path != config['sourceFile'] and not path.startswith('site/en/fragments/')
+                        and (path.startswith('site/en/') and path.endswith(('.md', '.mdx')) or _batch_non_consumable_repo_path(path)),
+                        'OLD_BRANCH_MERGE_INPUT_UNPROVEN')
     for observation, raw in interval_raws:
         listing = inventory(observation['inventoryRef'], observation['commit'])
         if git_inventory:
@@ -2070,6 +2159,33 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
                                and all(d['state'] == 'resolved' for d in observation['dependencies'])
                                and (observation['outputStatus'] == 'error' and observation['imageStatus'] == 'unavailable'
                                     or has_image_fetch_failed and observation['outputStatus'] == 'observed' and observation['imageStatus'] == 'unavailable'))
+        recovered = False
+        if 'inputProof' in observation:
+            proof = batch_exact(observation['inputProof'], 'kind reads')
+            absent = proof['kind'] == 'absent-root-v1'
+            expected = 'CONFIG_SOURCE_NOT_FOUND' if absent else 'ADAPT_MDX_INVALID'
+            require(exact_history and proof['kind'] in ('absent-root-v1', 'mdx-inputs-v1')
+                    and not historical_view and 'equivalentTo' not in observation and observation['sourceFile'] == config['sourceFile']
+                    and observation['outputStatus'] == 'error' and observation['imageStatus'] == 'unavailable'
+                    and not diagnostics['rawErrors'] and not diagnostics['reasons'] and diagnostics['errors']
+                    and all(e['code'] == expected for e in diagnostics['errors'])
+                    and all(entry in proof['reads'] for entry in raw['entries']), 'BATCH_HISTORY_INPUT_INVALID')
+            batch_sorted(proof['reads'], lambda f: f['path'])
+            for entry in proof['reads']:
+                batch_exact(entry, 'path oid ref')
+                path = batch_path(entry['path'])
+                require(path.startswith('site/en/') and listing(path) == entry['oid'] == reader.blob(entry['ref'])[1],
+                        'BATCH_HISTORY_INPUT_INVALID')
+            if absent:
+                require(not proof['reads'] and not raw['entries'] and not observation['dependencies'] and pre_old_next_commit
+                        and config['sourceFile'] in inventories[observation['inventoryRef']['sha256']][1]
+                        and (collateral_history is not None or pre_old_next_history is not None), 'BATCH_HISTORY_INPUT_INVALID')
+            else:
+                _batch_closed_mdx_inputs(reader, config, raw, observation['dependencies'])
+                require(all(any(entry['path'] == config['sourceFile'] for entry in tree['entries']) for tree in trees),
+                        'BATCH_HISTORY_INPUT_INVALID')
+                recovered = True
+            collateral_interval = True
         if collateral_interval:
             if observation['outputStatus'] == 'error':
                 require(sorted((row['manual'], row['path']) for row in observation['manuals']) ==
@@ -2091,7 +2207,10 @@ def _batch_material(reader, retained, base, *, collateral_history=None, pre_old_
             same_raw_as_first_parent = (not local_transform_uses_fragment and first_parent is not None
                                         and first_parent in raw_by_commit
                                         and raw_by_commit[first_parent] == raw_by_commit[observation['commit']])
-            if pre_old_next_commit:
+            if recovered:
+                # Endpoint diagnostics are checked independently below.
+                pass
+            elif pre_old_next_commit:
                 if collateral_history is not None:
                     collateral_history.add(observation['commit'])
                 else:
@@ -2207,7 +2326,7 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             pairs.setdefault(proof_ref['sha256'], []).append((index, edge))
         if copied:
             copies.append((index, edge))
-    at_lock_clues = [clue for clue in report['dependencies'] if any(e.startswith('at-lock:') for e in clue['evidence'])]
+    at_lock_clues = [clue for clue in report['dependencies'] if any(e.startswith(('at-lock:', 'pr-path:')) for e in clue['evidence'])]
     if not pairs and not copies and not at_locks and not at_lock_clues:
         return {}
 
@@ -2329,12 +2448,93 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
         eligible = [p for p in found if p['base']['ref'] == 'v3.0.x' and p['state'] == 'closed' and p['merged_at']]
         checked(len(eligible) == 1 and related(eligible[0], direct['number'], head) and eligible[0]['base']['sha'] == direct['base']['sha'])
 
+    split_files, linear_registries = {}, {}
+    def verify_linear(proof, git, owner, restored):
+        fields = 'kind path mode fork base head merge number steps detailRef filesRef'
+        batch_exact(proof, fields if restored else fields + ' pageId associationRef')
+        checked(proof['kind'] == ('guides-merged-restore-v2' if restored else 'guides-pr-path-v1'))
+        path, number = batch_path(proof['path']), proof['number']
+        checked(path.startswith('site/en/') and path.endswith(('.md', '.mdx')) and positive(number)
+                and proof['mode'] in ('100644', '100755') and type(proof['steps']) is list and 0 < len(proof['steps']) <= 128)
+        fork, base, head, merge = (proof[k] for k in ('fork', 'base', 'head', 'merge'))
+        checked(all(oid(v) for v in (fork, base, head, merge)) and commit(git, merge)[1] == [base, head])
+        reachable = ancestors(git, report['pins']['source'])
+        earlier = ancestors(git, base)
+        linear_registries[git['sha256']] = git
+        checked(merge in reachable and head not in earlier)
+        point, chain = head, []
+        while point not in earlier:
+            ps = commit(git, point)[1]
+            checked(len(ps) == 1 and len(chain) < 128)
+            chain.append(point)
+            point = ps[0]
+        checked(point == fork)
+        mode = proof['mode'].encode()
+        original = file(git, fork, path)
+        final = file(git, head, path)
+        checked(original[0] == mode and file(git, base, path) == original and file(git, merge, path) == final
+                and (original == final) == restored)
+        direct = pull_observation(proof, path, merge, head, earlier, owner, None if restored else final[1])
+        seed = next((s for s in report['seeds'] if s['key'] == f'pr:{number}'), None)
+        checked(seed is not None and seed['kind'] == 'pr' and seed['pr'] == dict(number=number, repository='milvus-io/milvus-docs',
+                baseBranch='v3.0.x', base=direct['base']['sha'], head=head, mergeCommit=merge, merged=True))
+        if not restored and number not in split_files:
+            files = reply(proof['filesRef'], f'/pulls/{number}/files?per_page=100&page=1', owner['evidence'])
+            split_files[number] = {f['filename'] for f in files if f['status'] == 'modified'}
+        locks = {p['pageId']: p['oldNext'] for p in report['pages']}
+        checked(len(locks) == len(report['pages']) and set(locks.values()) <= reachable)
+        # Rebuild transitions from the entire side lineage, including the
+        # unmodified suffix. Never infer order or coverage from the certificate.
+        before, cursor, covered = original, 0, set()
+        for child in reversed(chain):
+            after = file(git, child, path)
+            checked(after[0] == mode)
+            if after != before:
+                checked(cursor < len(proof['steps']))
+                step = batch_exact(proof['steps'][cursor], 'commit parent before after rangeIds associationRef')
+                cursor += 1
+                ids = sorted(k for k, lock in locks.items() if child not in ancestors(git, lock))
+                checked(step == dict(commit=child, parent=point, before=before[1], after=after[1],
+                                     rangeIds=ids, associationRef=step['associationRef']))
+                matches = [(i, e) for i, e in enumerate(ledger) if e['commit'] == child and path in (e['oldPath'], e['newPath'])]
+                checked(len(matches) == int(bool(ids)))
+                if ids:
+                    index, row = matches[0]
+                    checked(row['parent'] == point and row['oldPath'] == row['newPath'] == path and row['rangeIds'] == ids
+                            and row['oldMode'] == row['newMode'] == proof['mode'] and row['oldOid'] == before[1] and row['newOid'] == after[1]
+                            and row['evidenceRefs'] == [git] and row['seedKey'] == seed['key'] and row['introductionOid'] == merge
+                            and not row['reasons'] and child in seed['commits'])
+                    if restored:
+                        checked(row['associationResult'] == 'restored' and row['restorationRef'] == owner['restorationRef'])
+                    else:
+                        checked(row['associationResult'] == 'complete' and proof['pageId'] in ids)
+                    reply(proof['detailRef'], f'/pulls/{number}', row['evidence'])
+                    reply(proof['filesRef'], f'/pulls/{number}/files?per_page=100&page=1', row['evidence'])
+                    covered.add(index)
+                else:
+                    checked(restored)
+                    row = dict(commit=child, evidence=owner['evidence'])
+                check_association(step['associationRef'], row, direct, head)
+            before, point = after, child
+        checked(covered and cursor == len(proof['steps']))
+        return covered
+
     obligations = {}
     for rows in pairs.values():
-        checked(len(rows) == 2)
         _, one = rows[0]
         ref = one['restorationRef']
-        proof = reader.object(ref, 'kind path mode original changed first prefix head base merge number rangeIds detailRef filesRef firstAssociationRef headAssociationRef')
+        proof = reader.blob(ref, parse=True)
+        if proof.get('kind') == 'guides-merged-restore-v2':
+            checked(len(one['evidenceRefs']) == 1)
+            covered = verify_linear(proof, one['evidenceRefs'][0], one, True)
+            checked(covered == {index for index, _ in rows})
+            for index, row in rows:
+                label = f"{index}:{row['parent']}:{row['commit']}:{proof['path']}"
+                for page_id in row['rangeIds']:
+                    obligations[(page_id, label)] = row
+            continue
+        checked(len(rows) == 2)
+        batch_exact(proof, 'kind path mode original changed first prefix head base merge number rangeIds detailRef filesRef firstAssociationRef headAssociationRef')
         checked(proof['kind'] == 'guides-merged-restore-v1' and all(oid(proof[k]) for k in ('first', 'prefix', 'head', 'base', 'merge', 'original', 'changed')))
         path = batch_path(proof['path'])
         checked(path.startswith('site/en/') and path.endswith(('.md', '.mdx')) and proof['mode'] in ('100644', '100755') and proof['original'] != proof['changed'])
@@ -2541,6 +2741,8 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
 
     pages = {page['pageId']: page for page in report['pages']}
     checked(len(pages) == len(report['pages']) and len(at_lock_clues) == len(at_locks))
+    for git in linear_registries.values():
+        verify_registry(git)
     verified_copies = {}
     for (page_id, _), edge in obligations.items():
         if edge['associationResult'] == 'copied':
@@ -2548,7 +2750,10 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             verified_copies.setdefault(key, []).append(edge)
     for index, edge in at_locks:
         ref = batch_ref(edge['atLockRef'])
-        proof = reader.object(ref, 'pageId detailRef filesRef associationRef')
+        proof = reader.blob(ref, parse=True)
+        split = 'kind' in proof
+        if not split:
+            batch_exact(proof, 'pageId detailRef filesRef associationRef')
         page = pages.get(proof['pageId'])
         checked(page is not None and proof['pageId'] in edge['rangeIds'] and len(edge['evidenceRefs']) == 1 and not edge['reasons'])
         path = batch_path(edge['newPath'])
@@ -2571,31 +2776,42 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
         old = page['oldNext']
         old_ancestors = ancestors(git, old)
         members = reachable - old_ancestors
-        pre_merge = ancestors(git, merge) - old_ancestors
-        checked(old in reachable and merge in members and head in members
-                and 0 < len(pre_merge) <= 128
-                and old in ancestors(git, head) and old not in ancestors(git, base))
-        carried = edge['newMode'].encode(), edge['newOid']
-        values = {}
-        def value(c):
-            if c not in values:
-                values[c] = file(git, c, path)
-            return values[c]
-        checked(all(value(c) == carried for c in (old, head, merge))
-                and value(base) == (edge['oldMode'].encode(), edge['oldOid']))
-        direct = pull_observation({**proof, 'number': number}, path, merge, head, {base}, edge, carried[1])
-        check_association(proof['associationRef'], edge, direct, head)
-        for child in pre_merge:
-            parents = commit(git, child)[1]
-            checked(parents)
-            for parent in parents:
-                before, after = value(parent), value(child)
-                if before == after or (child, parent) == (merge, base):
-                    continue
-                matches = verified_copies.get((proof['pageId'], child, parent, path), [])
-                checked(len(matches) == 1 and before == (matches[0]['oldMode'].encode(), matches[0]['oldOid'])
-                        and after == (matches[0]['newMode'].encode(), matches[0]['newOid']))
-        evidence = sorted([f'at-lock:{ref["sha256"]}', f'pr-file:{number}:modified:{carried[1]}'])
+        if split:
+            checked(proof['path'] == path and proof['base'] == base and proof['merge'] == merge and proof['head'] == head
+                    and proof['number'] == number and old in ancestors(git, base) and merge in members)
+            verify_linear(proof, git, edge, False)
+            carried = file(git, merge, path)
+            checked((edge['oldMode'].encode(), edge['oldOid']) == file(git, base, path)
+                    and (edge['newMode'].encode(), edge['newOid']) == carried)
+            direct = pull_observation(proof, path, merge, head, ancestors(git, base), edge, carried[1])
+            check_association(proof['associationRef'], edge, direct, head)
+        else:
+            pre_merge = ancestors(git, merge) - old_ancestors
+            checked(old in reachable and merge in members and head in members
+                    and 0 < len(pre_merge) <= 128
+                    and old in ancestors(git, head) and old not in ancestors(git, base))
+            carried = edge['newMode'].encode(), edge['newOid']
+            values = {}
+            def value(c):
+                if c not in values:
+                    values[c] = file(git, c, path)
+                return values[c]
+            checked(all(value(c) == carried for c in (old, head, merge))
+                    and value(base) == (edge['oldMode'].encode(), edge['oldOid']))
+            direct = pull_observation({**proof, 'number': number}, path, merge, head, {base}, edge, carried[1])
+            check_association(proof['associationRef'], edge, direct, head)
+            for child in pre_merge:
+                parents = commit(git, child)[1]
+                checked(parents)
+                for parent in parents:
+                    before, after = value(parent), value(child)
+                    if before == after or (child, parent) == (merge, base):
+                        continue
+                    matches = verified_copies.get((proof['pageId'], child, parent, path), [])
+                    checked(len(matches) == 1 and before == (matches[0]['oldMode'].encode(), matches[0]['oldOid'])
+                            and after == (matches[0]['newMode'].encode(), matches[0]['newOid']))
+        marker = 'pr-path:' if split else 'at-lock:'
+        evidence = sorted([marker + ref['sha256'], f'pr-file:{number}:modified:{carried[1]}'])
         matching = [clue for clue in at_lock_clues if clue == {'pageIds': [proof['pageId']], 'seedKeys': [edge['seedKey']],
                     'paths': [path], 'evidence': evidence, 'reasons': ['PR_PATH_REQUIRES_COLLECTOR']}]
         checked(len(matching) == 1)
@@ -2606,6 +2822,19 @@ def _batch_verify_source_edge_proofs(reader, report, ledger, history):
             label = f'{index}:{base}:{merge}:{path}'
             checked((page_id, label) not in obligations)
             obligations[(page_id, label)] = edge
+    # Removing a clue together with its certificate must not make a sibling
+    # file disappear from a split PR. Recompute pending roots from raw edges.
+    for number, paths in split_files.items():
+        key = f'pr:{number}'
+        for page_id, page in pages.items():
+            path = page['sourceFile']
+            if path not in paths:
+                continue
+            relevant = [e for e in ledger if e['seedKey'] == key and page_id in e['rangeIds']]
+            touched = {e['commit'] for e in relevant if path in (e['oldPath'], e['newPath'])}
+            if any(e['commit'] not in touched for e in relevant):
+                checked(any(clue['paths'] == [path] and clue['seedKeys'] == [key] and page_id in clue['pageIds']
+                            and 'PR_PATH_REQUIRES_COLLECTOR' in clue['reasons'] for clue in report['dependencies']))
     checked(not at_lock_clues)
     return obligations
 
@@ -2614,10 +2843,10 @@ def _batch_require_pr_path_proofs(report, proved):
     reason = 'PR_PATH_REQUIRES_COLLECTOR'
     pending = [clue for clue in report['dependencies'] if reason in clue['reasons']]
     require(reason not in report['reasons'] or pending, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
-    certified = {f"at-lock:{edge['atLockRef']['sha256']}" for edge in proved.values() if 'atLockRef' in edge}
+    certified = {edge['atLockRef']['sha256'] for edge in proved.values() if 'atLockRef' in edge}
     for clue in pending:
-        markers = [entry for entry in clue['evidence'] if entry.startswith('at-lock:')]
-        require(len(markers) == 1 and markers[0] in certified, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
+        markers = [entry for entry in clue['evidence'] if entry.startswith(('at-lock:', 'pr-path:'))]
+        require(len(markers) == 1 and markers[0].split(':', 1)[1] in certified, 'BATCH_SOURCE_EDGE_PROOF_INVALID')
 
 
 def _batch_verify_proved_edge_obligation(reader, obligation, header, edge, deferred=False):
@@ -2860,7 +3089,7 @@ def verify_batch_collection(root_fd, blobs_fd, control, retained_reader=None):
         header, registry = _batch_material(reader, retained, base, collateral_history=deferred,
                                            pre_old_next_history=pre_old_next,
                                            collateral_errors=collateral, source_traces=traces[page_id],
-                                           historical_rules=historical_rules, namespace_sources=namespace_sources)
+                                           historical_rules=historical_rules, namespace_sources=namespace_sources, source_ledger=ledger)
         if deferred:
             partial[page_id] = deferred
         elif pre_old_next:

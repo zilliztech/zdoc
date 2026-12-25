@@ -13,7 +13,8 @@ import {captureTrustedToolset, describeTrustedToolset, prepareTrustedLauncher, t
   type TrustedToolsetCapture} from './toolset'
 import {observeBatchDiscovery, observeBatchDiscoveryAtPins, listBatchRegistryPages, replayBatchDiscovery, readBatchDiscoveryCapture, type BatchDiscoveryCapture} from './batch-discovery'
 import {BATCH_DEPENDENCY_PAGE_BYTES, buildBatchDependencyIndex} from './batch-dependency-index'
-import {restoreEdgeMatches} from './batch-restore-proof'
+import {closedMdxInputs, oldBranchAbsence} from './batch-history-evidence'
+import {restoreEdgeMatches, stepMatches} from './batch-restore-proof'
 import {copyEdgeMatches} from './batch-import-proof'
 import type {BatchGitHubTestSeam} from './batch-github'
 import {tocBaseAppToken} from '../toc-guides'
@@ -239,6 +240,8 @@ export interface BatchCompactPage {
   targetRendered?: boolean;
   existing: {manual: string; path: string; route: string | null; ref: BatchBlobRef; headings: string[]; references: ReferenceObservation[]}[];
   sourceSnapshots: {commit: string; consumed: {path: string; oid: string; ref: BatchBlobRef}[]}[];
+  absenceJoins?: string[]
+  historyWarnings?: {commit: string; code: string}[]
   deferredHistory: {commit: string; reasons: string[]; preOldNext?: boolean}[]
   registryIds: string[]
 }
@@ -417,6 +420,13 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
   })
   const allTrees = [...trees], allInventories = [...inventories]
   const deferredHistory: BatchCompactPage['deferredHistory'] = []
+  const diagnosticsForEndpoints = diagnostics
+  const historyWarnings: NonNullable<BatchCompactPage['historyWarnings']> = []
+  const missing = new Set(intervalEntries.filter(({o}) => o.inputProof?.kind === 'absent-root-v1').map(({o}) => o.commit))
+  const oldBranch = missing.size > 0 && oldBranchAbsence(commits, header.oldNext,
+    new Map([...rawByCommit].map(([commit, entries]) => [commit, entries.find(e => e.path === config.sourceFile)?.oid])), missing)
+  const absenceJoins = oldBranch ? history.filter(c => c.parents.some(p => missing.has(p)) &&
+    !missing.has(c.oid) && !ancestor(c.oid, header.oldNext)).map(c => c.oid) : []
   for (const {o, tree} of intervalEntries) {
     const inventory = inventoriesByRef.get(o.inventoryRef.sha256)!, diagnostics = body(o.diagnosticsRef, BatchDiagnosticsSchema)
     allTrees.push(tree); allInventories.push(inventory); sourceSnapshots.push({commit: o.commit, consumed: tree.entries})
@@ -430,6 +440,38 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
     })
     const intervalImages = body(o.imagesRef, BatchImagesSchema)
     const emptyImages = intervalImages.every(group => !group.images.length)
+    if (o.inputProof) {
+      const absent = o.inputProof.kind === 'absent-root-v1'
+      const code = absent ? 'CONFIG_SOURCE_NOT_FOUND' : 'ADAPT_MDX_INVALID'
+      if (!historyBody.commitProofRef || !historyBody.inventoryProofRef || o.historicalView || o.equivalentTo ||
+          !nativePlaceholder || !emptyImages || o.sourceFile !== config.sourceFile ||
+          diagnostics.rawErrors.length || diagnostics.reasons.length || !diagnostics.errors.length ||
+          diagnostics.errors.some(e => e.code !== code) || (absent && o.inputProof.reads.length) ||
+          !tree.entries.every(e => o.inputProof!.reads.some(r => same(e, r))))
+        throw Error('BATCH_HISTORY_INPUT_INVALID')
+      if (absent) {
+        if (tree.entries.length || o.dependencies.length || !inventory.absentPaths.includes(config.sourceFile) ||
+            inventory.oidOf(config.sourceFile)) throw Error('BATCH_HISTORY_INPUT_INVALID')
+        if (oldBranch) {
+          // Still uncertain until all incident edges and the merge pass the ledger checks.
+          deferredHistory.push({commit: o.commit, reasons: [code, 'INTERMEDIATE_OBSERVATION_INCOMPLETE'], preOldNext: true})
+          continue
+        }
+      } else {
+        const variables = configBytes.get('config/guides/en/Variables.json') ?? configBytes.get('shared-docs/guides/Variables.json')
+        if (!closedMdxInputs(config.sourceFile, tree.entries, o.dependencies,
+            path => utf8(read(tree.entries.find(e => e.path === path)!.ref)), variables,
+            [...configBytes].filter(([path]) => path.startsWith(pagePrefix)).map(([, data]) => utf8(data))))
+          throw Error('BATCH_HISTORY_INPUT_INVALID')
+        if (trees.every(t => t.entries.some(e => e.path === config.sourceFile)) &&
+            !diagnosticsForEndpoints.errors.some(e => e.code === code) &&
+            !diagnosticsForEndpoints.rawErrors.length && !diagnosticsForEndpoints.reasons.length &&
+            projection.observations.every(endpoint => endpoint.dependencies.every(d => d.state === 'resolved'))) {
+          historyWarnings.push({commit: o.commit, code})
+          continue
+        }
+      }
+    }
     const hasImageFetchFailed = diagnostics.errors.some(e => e.code === 'IMAGE_FETCH_FAILED')
     const collateralImagesValid = emptyImages || hasImageFetchFailed && intervalImages.every(group => group.images.every(image =>
       image.origin.kind === 'external' && !image.ref && !image.observed ||
@@ -472,7 +514,7 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
   const fullUnion = sorted(allTrees.flatMap(t => t.entries.map(e => e.path)))
   for (const inventory of allInventories) for (const path of fullUnion) if (!inventory.oidOf(path) && !inventory.absentPaths.includes(path)) add('SOURCE_ABSENCE_UNPROVEN')
   if (header.oldNext === header.base.pins.source && !same(rawTrees[1].entries, rawTrees[2].entries)) add('SOURCE_SAME_SHA_BYTES_MISMATCH')
-  return immutable({header, materialDigest: batchDigest('material', header), sourceFile: config.sourceFile, consumedPaths: fullUnion, sourceSnapshots,
+  return immutable({header, materialDigest: batchDigest('material', header), sourceFile: config.sourceFile, consumedPaths: fullUnion, sourceSnapshots, historyWarnings, absenceJoins,
     rawTrees, observations, ownershipReasons: sorted(ownershipReasons), promotionAnchors: projection.promotionAnchors, history, reasons: sorted(reasons),
     problemLocations: [...samples.values()], collateralReasons: sorted(collateralReasons), targetRendered: projection.observations[2].outputStatus === 'observed', existing, deferredHistory,
     registryIds: config.registry.map(p => p.pageId)})
@@ -509,9 +551,20 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
   const parent = new Map(registry.map(id => [id, id])), root = (id: string): string => parent.get(id) === id ? id : root(parent.get(id)!)
   const union = (a: string, b: string) => {if (!parent.has(a) || !parent.has(b)) {add('UNKNOWN_CLOSURE_PAGE'); return}; const [x, y] = [root(a), root(b)].sort(compareUtf8); parent.set(y, x)}
   const membership = new Map<string, Set<string>>(registry.map(id => [id, new Set<string>()]))
+  const verifiedRestores = new Set<string>()
+  for (const edge of ledger) {
+    const ref = edge.restorationRef, proof = ref && input.restorations?.get(ref.sha256)
+    if (!ref || !proof || verifiedRestores.has(ref.sha256)) continue
+    const bytes = canonicalBytes(proof)
+    const rows = ledger.filter(r => r.restorationRef?.sha256 === ref.sha256)
+    const count = proof.kind === 'guides-merged-restore-v2' ? proof.steps.filter(s => s.rangeIds.length).length : 2
+    if (bytes.length === ref.bytes && batchSha256(bytes) === ref.sha256 && rows.length === count &&
+        new Set(rows.map(row => row.commit)).size === count && rows.every(row => restoreEdgeMatches(proof, row)))
+      verifiedRestores.add(ref.sha256)
+  }
   const verifiedRestoration = (edge: BatchEdge) => {
     const proof = edge.restorationRef && input.restorations?.get(edge.restorationRef.sha256)
-    return edge.associationResult === 'restored' && proof !== undefined && restoreEdgeMatches(proof, edge)
+    return edge.associationResult === 'restored' && proof !== undefined && verifiedRestores.has(edge.restorationRef!.sha256) && restoreEdgeMatches(proof, edge)
   }
   const prPathReason = 'PR_PATH_REQUIRES_COLLECTOR'
   const prPaths = report.dependencies.filter(clue => clue.reasons.includes(prPathReason))
@@ -523,7 +576,12 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
         !edge.rangeIds.includes(proof.pageId) || report.pages.find(p => p.pageId === proof.pageId)?.sourceFile !== edge.newPath) continue
     const certificate = canonicalBytes(proof)
     if (certificate.length !== ref.bytes || batchSha256(certificate) !== ref.sha256) continue
-    const evidence = sorted(['at-lock:' + ref.sha256, 'pr-file:' + edge.seedKey.slice(3) + ':modified:' + edge.newOid])
+    const split = 'kind' in proof
+    if (split && (proof.merge !== edge.commit || proof.base !== edge.parent || proof.path !== edge.newPath ||
+        proof.steps[0].before !== edge.oldOid || proof.steps.at(-1)?.after !== edge.newOid ||
+        proof.steps.some(step => !step.rangeIds.includes(proof.pageId) ||
+          ledger.filter(r => r.commit === step.commit && r.associationResult === 'complete' && stepMatches(proof, r)).length !== 1))) continue
+    const evidence = sorted([(split ? 'pr-path:' : 'at-lock:') + ref.sha256, 'pr-file:' + edge.seedKey.slice(3) + ':modified:' + edge.newOid])
     const matches = prPaths.filter(clue => same(clue.pageIds, [proof.pageId]) && same(clue.seedKeys, [edge.seedKey]) &&
       same(clue.paths, [edge.newPath]) && same(clue.evidence, evidence))
     if (matches.length === 1) provedClues.add(matches[0])
@@ -545,6 +603,15 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
   for (const [index, edge] of ledger.entries()) {
     const sourcePath = edge.newPath ?? edge.oldPath!
     const pathsToCheck = [edge.oldPath, edge.newPath].filter((p): p is string => p !== null)
+    // The first-parent merge delta is not incident on the missing
+    // second parent. Check it too, including possible non-document inputs.
+    for (const id of edge.rangeIds) {
+      const page = byPage.get(id)
+      if (page?.absenceJoins?.includes(edge.commit) && pathsToCheck.some(path =>
+          path === page.sourceFile || path.startsWith('site/en/fragments/') ||
+          !(path.startsWith('site/en/') && /\.mdx?$/.test(path)) && !nonConsumableRepoPath(path)))
+        add('OLD_BRANCH_MERGE_INPUT_UNPROVEN')
+    }
     const documentPath = (path: string) => path.startsWith('site/en/') &&
       (/\.mdx?$/.test(path) || path.startsWith('site/en/fragments/') || report.pages.some(p => p.sourceFile === path))
     // The source gate's doc/fragment model does not authenticate arbitrary

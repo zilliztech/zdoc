@@ -1,4 +1,5 @@
 import { mkdtemp, rm, mkdir, writeFile } from 'node:fs/promises'
+import {closedMdxInputs} from './batch-history-evidence'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, relative } from 'node:path'
@@ -1093,6 +1094,36 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
             }
           }
           const material = await retainHistoricalObservation(point.commit, point.sourceEntries, observed, point.view)
+          // Only the native reader can attest to the absence of other reads.
+          // Failed observations never use the successful-render alias path.
+          if (!point.view && !point.externalReads && !point.readBytesCount && !point.nonSiteEnReads &&
+              !observed.images.length && !observed.rawErrors.length &&
+              observed.outputStatus === 'error' && observed.imageStatus === 'unavailable' && observed.errors.length) {
+            const {row, entries} = material
+            const missing = !point.paths.has(configured.sourceFile)
+            if (missing && !point.wantedLinks.size && !entries.length && !row.dependencies.length &&
+                point.readFiles.size === 1 && point.readFiles.get(configured.sourceFile) === null &&
+                observed.errors.every(e => e.code === 'CONFIG_SOURCE_NOT_FOUND')) {
+              row.inputProof = {kind: 'absent-root-v1', reads: []}
+            } else if (!missing && observed.errors.every(e => e.code === 'ADAPT_MDX_INVALID') &&
+                [...point.readFiles].every(([path, oid]) => oid && point.paths.get(path) === oid) &&
+                [...point.wantedLinks.keys()].every(id => point.firstMatch(id)) &&
+                closedMdxInputs(configured.sourceFile, entries, row.dependencies, path => {
+                  const entry = entries.find(e => e.path === path)!
+                  return Buffer.from(payloads.get(entry.ref.sha256)!.base64, 'base64').toString('utf8')
+                }, variables, configFiles.filter(f => f.path.startsWith(`shared-docs/guides/pages/${request.pageId}/`))
+                  .map(f => configBlobs.get(f.oid)!.toString('utf8')))) {
+              // Include link and anchor lookups even when no rendered manual survived.
+              const paths = sorted([...entries.map(e => e.path), ...point.readFiles.keys(),
+                ...[...point.wantedLinks.keys()].map(id => point.firstMatch(id)!.path)])
+              const reads = []
+              for (const path of paths) {
+                const oid = point.paths.get(path)!
+                reads.push({path, oid, ref: retain(await sourceProof.read(oid, 'blob'))})
+              }
+              row.inputProof = {kind: 'mdx-inputs-v1', reads}
+            }
+          }
           const equivalentEligible = Boolean(
             eligibleConfig && variables && !point.view && !point.externalReads && !observed.hasChannelRules &&
             observed.outputStatus === 'observed' && observed.imageStatus === 'observed' &&
@@ -1114,7 +1145,7 @@ export async function collectBatchPageMaterial(data: unknown, replay?: {reposito
             const presenceOnlyPaths = new Set<string>()
             for (const [id, hasAnchor] of point.wantedLinks) {
               const actual = point.firstMatch(id)
-              if (hasAnchor || hasUnresolvedLink) {
+              if (material.row.inputProof || hasAnchor || hasUnresolvedLink) {
                 firstMatchOids.set(id, actual ? `${actual.path}\0${actual.oid}` : null)
               } else {
                 firstMatchPaths.set(id, actual ? actual.path : null)

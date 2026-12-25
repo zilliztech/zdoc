@@ -271,6 +271,8 @@ const historicalView = z.strictObject({rulesSha256: DigestSchema, pageId: BatchP
 export type BatchHistoricalView = z.infer<typeof historicalView>
 export const BatchIntervalObservationSchema = z.strictObject({commit: GitShaSchema, sourceFile: RepoPathSchema, historicalView: historicalView.optional(),
   equivalentTo: GitShaSchema.optional(),
+  inputProof: z.strictObject({kind: z.enum(['mdx-inputs-v1', 'absent-root-v1']),
+    reads: z.array(fileRef).refine(v => ordered(v, r => r.path))}).optional(),
   rawRef: BatchBlobRefSchema, inventoryRef: BatchBlobRefSchema, manuals: z.array(z.strictObject({manual: z.enum(['guides', 'guides-byoc']), path: RepoPathSchema, ref: BatchBlobRefSchema})).refine(v => ordered(v, m => `${m.manual}:${m.path}`)),
   imagesRef: BatchBlobRefSchema, diagnosticsRef: BatchBlobRefSchema,
   dependencies,
@@ -577,6 +579,12 @@ export function validateBatchMaterial(
       const content = bytes(entry.ref)
       if (inventory.oidOf(entry.path) !== entry.oid || createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex') !== entry.oid) throw Error('BATCH_INTERVAL_OBSERVATION_INVALID')
     }
+    for (const entry of observation.inputProof?.reads ?? []) {
+      const content = bytes(entry.ref)
+      if (!entry.path.startsWith('site/en/') || inventory.oidOf(entry.path) !== entry.oid ||
+          createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex') !== entry.oid)
+        throw Error('BATCH_HISTORY_INPUT_INVALID')
+    }
     const witness = observation.historicalView
     const required = !endpoints.has(observation.commit) && isHistoricalRenderPoint(rules, header.pageId, observation.commit)
     if (Boolean(witness) !== required) throw Error('BATCH_HISTORICAL_RENDER_UNPROVEN')
@@ -725,12 +733,22 @@ export function validateBatchMaterialDetail(detail: BatchMaterialDetail, header:
   }
 }
 
-export const BatchRestoreProofSchema = z.strictObject({kind: z.literal('guides-merged-restore-v1'),
+const linearPath = z.strictObject({
+  path: RepoPathSchema, mode: z.enum(['100644', '100755']), fork: GitShaSchema,
+  base: GitShaSchema, head: GitShaSchema, merge: GitShaSchema, number: BatchCountSchema.min(1),
+  steps: z.array(z.strictObject({commit: GitShaSchema, parent: GitShaSchema, before: GitShaSchema, after: GitShaSchema,
+    rangeIds: strings(BatchPageIdSchema), associationRef: BatchBlobRefSchema})).min(1).max(128),
+  detailRef: BatchBlobRefSchema, filesRef: BatchBlobRefSchema,
+})
+export type BatchLinearPath = z.infer<typeof linearPath>
+const adjacentRestore = z.strictObject({kind: z.literal('guides-merged-restore-v1'),
   path: RepoPathSchema, mode: z.enum(['100644', '100755']), original: GitShaSchema, changed: GitShaSchema,
   first: GitShaSchema, prefix: GitShaSchema, head: GitShaSchema, base: GitShaSchema, merge: GitShaSchema,
   number: BatchCountSchema.min(1), rangeIds: strings(BatchPageIdSchema),
   detailRef: BatchBlobRefSchema, filesRef: BatchBlobRefSchema, firstAssociationRef: BatchBlobRefSchema, headAssociationRef: BatchBlobRefSchema,
 })
+export const BatchRestoreProofSchema = z.discriminatedUnion('kind', [adjacentRestore,
+  linearPath.extend({kind: z.literal('guides-merged-restore-v2')})])
 export type BatchRestoreProof = z.infer<typeof BatchRestoreProofSchema>
 
 export const BatchCopyProofSchema = z.strictObject({kind: z.enum(['guides-pr-internal-copy-v1', 'guides-pr-lock-side-copy-v1']),
@@ -744,10 +762,13 @@ export const BatchCopyProofSchema = z.strictObject({kind: z.enum(['guides-pr-int
 })
 export type BatchCopyProof = z.infer<typeof BatchCopyProofSchema>
 
-export const BatchAtLockProofSchema = z.strictObject({pageId: BatchPageIdSchema,
+const atLock = z.strictObject({pageId: BatchPageIdSchema,
   detailRef: BatchBlobRefSchema, filesRef: BatchBlobRefSchema, associationRef: BatchBlobRefSchema,
 })
 
+// Both variants qualify one PR-file clue on the first-parent merge edge.
+export const BatchAtLockProofSchema = z.union([atLock, linearPath.extend({kind: z.literal('guides-pr-path-v1'),
+  pageId: BatchPageIdSchema, associationRef: BatchBlobRefSchema})])
 export type BatchAtLockProof = z.infer<typeof BatchAtLockProofSchema>
 
 export const BatchEdgeSchema = z.strictObject({commit: GitShaSchema, parent: GitShaSchema.nullable(), oldPath: RepoPathSchema.nullable(), newPath: RepoPathSchema.nullable(),
