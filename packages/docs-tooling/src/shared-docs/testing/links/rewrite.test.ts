@@ -84,6 +84,14 @@ it('resolves cross-page fragments with the Cloud anchor fallback in manual layou
   expect(rewriteLinksAndImages(input('[x](QueryIterator.md#queryiteratorcursor)', overrides)))
     .toMatchObject({ errors: [{ code: 'ANCHOR_NOT_FOUND' }] })
 })
+it('rewrites a version-suffixed fragment to the clean projected heading id', () => {
+  // Upstream body text keeps version-scoped fragments after the Cloud projection
+  // replaces the heading with suffix-free text; stripping the scope lets the link
+  // reach the clean emitted id instead of failing the page.
+  const markdown = '# Add fields\n\n## Add a Function and its generated vector field\n\nSee [Add a Function](#Add-a-Function-and-its-generated-vector-field--Milvus-30x).'
+  expect(rewriteLinksAndImages(input(markdown)))
+    .toHaveProperty('markdown', markdown.replace('(#Add-a-Function-and-its-generated-vector-field--Milvus-30x)', '(#add-a-function-and-its-generated-vector-field)'))
+})
 it('[5-7] suggests equal and similar titles without adopting a differently named page', () => {
   const cloudPages = [{ slug: 'vector-embedding', title: 'Embedding Function Overview' }, { slug: 'functions', title: 'Embedding Functions' }]
   const result = rewriteLinksAndImages(input('[x](embedding-function-overview.md)', { cloudPages,
