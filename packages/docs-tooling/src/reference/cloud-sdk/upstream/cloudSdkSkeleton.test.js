@@ -9,6 +9,8 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
+const {spawnSync} = require('node:child_process')
+
 const {
     basicAuthHeader,
     checkoutUrl,
@@ -22,6 +24,8 @@ const {
     runExtractor,
     verifySkeleton,
 } = require('./cloudSdkSkeleton')
+
+const EXTRACTOR = path.join(__dirname, '..', 'python', 'extract_sdk_skeleton.py')
 
 const SOURCE = Object.freeze({
     id: 'zilliz-sdk',
@@ -280,4 +284,97 @@ test('renderVerifyMarkdown states the pin equality and the stale reason', () => 
     })
     assert.match(stale, /STALE/)
     assert.match(stale, /services\[0\]\.mount/)
+})
+
+function writeSdkModule(root, relative, source) {
+    const file = path.join(root, relative)
+    fs.mkdirSync(path.dirname(file), {recursive: true})
+    fs.writeFileSync(file, source)
+    return file
+}
+
+function extractHttp(moduleFile, className) {
+    const script = [
+        'import importlib.util, json, sys',
+        'from pathlib import Path',
+        `spec = importlib.util.spec_from_file_location("extract_sdk_skeleton", ${JSON.stringify(EXTRACTOR)})`,
+        'mod = importlib.util.module_from_spec(spec)',
+        'spec.loader.exec_module(mod)',
+        `endpoints = mod.http_endpoints_of(Path(${JSON.stringify(moduleFile)}), ${JSON.stringify(className)})`,
+        'print(json.dumps(endpoints, sort_keys=True))',
+    ].join('\n')
+    return spawnSync('python3', ['-c', script], {encoding: 'utf8'})
+}
+
+test('the extractor resolves imported and local string constants in _call triples', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-extract-constants-'))
+    try {
+        writeSdkModule(root, 'zilliz_sdk/_core/studio.py', [
+            'ACCESS_PATH = "/v2/projects/{projectId}/studio/access"',
+            'REQUEST_PATH: str = "/v2/projects/{projectId}/studio/compute-access-requests"',
+            '',
+        ].join('\n'))
+        const studio = writeSdkModule(root, 'zilliz_sdk/control/studio.py', [
+            'from zilliz_sdk._core.studio import ACCESS_PATH, REQUEST_PATH as REQUEST',
+            '',
+            'class StudioClient:',
+            '    def access(self):',
+            '        return self._call("global", "GET", ACCESS_PATH)',
+            '    def request_access(self):',
+            '        return self._call("global", "POST", REQUEST)',
+            '',
+        ].join('\n'))
+        const local = writeSdkModule(root, 'zilliz_sdk/control/local.py', [
+            'PLANE = "region"',
+            'PATH = "/v2/local"',
+            '',
+            'class LocalClient:',
+            '    def ping(self):',
+            '        return self._call(PLANE, "GET", PATH)',
+            '    def raw(self):',
+            '        return self._call_region_raw("GET", PATH)',
+            '',
+        ].join('\n'))
+        const imported = extractHttp(studio, 'StudioClient')
+        assert.equal(imported.status, 0, imported.stderr)
+        assert.deepEqual(JSON.parse(imported.stdout), {
+            access: {plane: 'global', method: 'GET', path: '/v2/projects/{projectId}/studio/access'},
+            request_access: {plane: 'global', method: 'POST', path: '/v2/projects/{projectId}/studio/compute-access-requests'},
+        })
+        const locals = extractHttp(local, 'LocalClient')
+        assert.equal(locals.status, 0, locals.stderr)
+        assert.deepEqual(JSON.parse(locals.stdout), {
+            ping: {plane: 'region', method: 'GET', path: '/v2/local'},
+            raw: {plane: 'region', method: 'GET', path: '/v2/local'},
+        })
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
+})
+
+test('the extractor still fails closed on runtime or formatted _call arguments', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cloud-sdk-extract-nonconst-'))
+    try {
+        const runtime = writeSdkModule(root, 'zilliz_sdk/control/runtime.py', [
+            'class RuntimeClient:',
+            '    def access(self, path):',
+            '        return self._call("global", "GET", path)',
+            '',
+        ].join('\n'))
+        const formatted = writeSdkModule(root, 'zilliz_sdk/control/formatted.py', [
+            'PREFIX = "/v2"',
+            'class FormattedClient:',
+            '    def access(self):',
+            '        return self._call("global", "GET", f"{PREFIX}/studio")',
+            '',
+        ].join('\n'))
+        const runtimeResult = extractHttp(runtime, 'RuntimeClient')
+        assert.notEqual(runtimeResult.status, 0)
+        assert.match(runtimeResult.stderr, /RuntimeClient.access calls _call\(\.\.\.\) with non-constant/)
+        const formattedResult = extractHttp(formatted, 'FormattedClient')
+        assert.notEqual(formattedResult.status, 0)
+        assert.match(formattedResult.stderr, /FormattedClient.access calls _call\(\.\.\.\) with non-constant/)
+    } finally {
+        fs.rmSync(root, {recursive: true, force: true})
+    }
 })

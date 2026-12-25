@@ -4,10 +4,12 @@
 cloud-sdk lane extractor, design/13 §5.3 + design/15 §5.1. The combination
 mirrors the upstream generator (vdc/zilliz-cloud-sdk/tools/generate_docs.py):
 reflection reads signatures / docstrings / defaults / pagination metadata, an
-AST pass reads the constant HTTP triples inside `_call(...)` /
-`_call_region_raw(...)`. The package under extraction is never installed; it is
-imported from the pinned source tree with only `requests` on sys.path (extras
-are lazy upstream, proven by the clean-venv import invariant).
+AST pass reads the HTTP triples inside `_call(...)` / `_call_region_raw(...)`.
+Plane/method/path may be string literals or statically resolvable string
+constants (module-level assignments and imported names). The package under
+extraction is never installed; it is imported from the pinned source tree with
+only `requests` on sys.path (extras are lazy upstream, proven by the clean-venv
+import invariant).
 
 The output is the committed skeleton baseline: description-free, deterministic
 (no wall-clock), sorted by (plane, mount). Hand-edits are forbidden — a stale
@@ -160,11 +162,174 @@ def pagination_of(fn: Any) -> dict[str, Any] | None:
     return fields
 
 
+def _is_within(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _sdk_src_root(module_file: Path) -> Path | None:
+    for parent in (module_file.parent, *module_file.parents):
+        if parent.name == "zilliz_sdk":
+            return parent.parent
+    return None
+
+
+def _module_file_for(src_root: Path, dotted: str) -> Path | None:
+    candidate = src_root.joinpath(*dotted.split("."))
+    module_py = candidate.with_suffix(".py")
+    init_py = candidate / "__init__.py"
+    if module_py.is_file() and _is_within(module_py, src_root):
+        return module_py
+    if init_py.is_file() and _is_within(init_py, src_root):
+        return init_py
+    return None
+
+
+class _StringConstantResolver:
+    """Resolve plane/method/path arguments that are literals or imported constants."""
+
+    def __init__(self, module_file: Path, tree: ast.AST):
+        self.module_file = module_file
+        self.tree = tree
+        self.src_root = _sdk_src_root(module_file)
+        self._trees: dict[Path, ast.AST] = {module_file.resolve(): tree}
+
+    def parse(self, module_file: Path) -> ast.AST:
+        key = module_file.resolve()
+        cached = self._trees.get(key)
+        if cached is not None:
+            return cached
+        tree = ast.parse(module_file.read_text(encoding="utf-8"), filename=str(module_file))
+        self._trees[key] = tree
+        return tree
+
+    def resolve_arg(self, arg: ast.AST) -> str | None:
+        if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+            return arg.value
+        if isinstance(arg, ast.Name):
+            return self.resolve_name(self.module_file, self.tree, arg.id, seen=set())
+        if (
+            isinstance(arg, ast.Attribute)
+            and isinstance(arg.value, ast.Name)
+            and isinstance(arg.attr, str)
+        ):
+            imported = self.imported_module_file(self.module_file, self.tree, arg.value.id)
+            if imported is None:
+                return None
+            return self.resolve_name(imported, self.parse(imported), arg.attr, seen=set())
+        return None
+
+    def resolve_name(
+        self,
+        module_file: Path,
+        tree: ast.AST,
+        name: str,
+        *,
+        seen: set[tuple[str, str]],
+    ) -> str | None:
+        key = (str(module_file.resolve()), name)
+        if key in seen:
+            return None
+        seen.add(key)
+        assigned = self.module_assignment(tree, name)
+        if assigned is not None:
+            if isinstance(assigned, ast.Constant) and isinstance(assigned.value, str):
+                return assigned.value
+            if isinstance(assigned, ast.Name):
+                return self.resolve_name(module_file, tree, assigned.id, seen=seen)
+            return None
+        imported = self.imported_name(module_file, tree, name)
+        if imported is None:
+            return None
+        target_file, original = imported
+        return self.resolve_name(target_file, self.parse(target_file), original, seen=seen)
+
+    def module_assignment(self, tree: ast.AST, name: str) -> ast.AST | None:
+        found: ast.AST | None = None
+        for node in tree.body:
+            value: ast.AST | None = None
+            targets: list[ast.AST] = []
+            if isinstance(node, ast.Assign):
+                targets = list(node.targets)
+                value = node.value
+            elif isinstance(node, ast.AnnAssign) and node.value is not None:
+                targets = [node.target]
+                value = node.value
+            if value is None:
+                continue
+            for target in targets:
+                if isinstance(target, ast.Name) and target.id == name:
+                    found = value
+        return found
+
+    def imported_name(self, module_file: Path, tree: ast.AST, local_name: str) -> tuple[Path, str] | None:
+        for node in tree.body:
+            if not isinstance(node, ast.ImportFrom):
+                continue
+            for alias in node.names:
+                bound = alias.asname or alias.name
+                if bound != local_name or alias.name == "*":
+                    continue
+                target = self.import_from_file(module_file, node)
+                if target is None:
+                    return None
+                return target, alias.name
+        return None
+
+    def imported_module_file(self, module_file: Path, tree: ast.AST, local_name: str) -> Path | None:
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    bound = alias.asname or alias.name.split(".", 1)[0]
+                    if bound == local_name and self.src_root is not None:
+                        return _module_file_for(self.src_root, alias.name)
+            if isinstance(node, ast.ImportFrom):
+                for alias in node.names:
+                    bound = alias.asname or alias.name
+                    if bound != local_name:
+                        continue
+                    parent = self.import_from_file(module_file, node)
+                    if parent is None or parent.name != "__init__.py":
+                        return None
+                    package_dir = parent.parent
+                    nested_py = package_dir / f"{alias.name}.py"
+                    nested_init = package_dir / alias.name / "__init__.py"
+                    if nested_py.is_file():
+                        return nested_py
+                    if nested_init.is_file():
+                        return nested_init
+        return None
+
+    def import_from_file(self, module_file: Path, node: ast.ImportFrom) -> Path | None:
+        if node.level:
+            package_dir = module_file.parent
+            for _ in range(node.level - 1):
+                package_dir = package_dir.parent
+            if node.module:
+                candidate = package_dir.joinpath(*node.module.split("."))
+            else:
+                candidate = package_dir
+            module_py = candidate.with_suffix(".py")
+            init_py = candidate / "__init__.py"
+            if module_py.is_file():
+                return module_py
+            if init_py.is_file():
+                return init_py
+            return None
+        if not node.module or self.src_root is None:
+            return None
+        return _module_file_for(self.src_root, node.module)
+
+
 def http_endpoints_of(module_file: Path | None, class_name: str) -> dict[str, dict[str, str]]:
     """AST pass: `_call(plane, METHOD, PATH, ...)` and `_call_region_raw(METHOD, PATH, ...)`."""
     if module_file is None or not module_file.is_file():
         return {}
     tree = ast.parse(module_file.read_text(encoding="utf-8"), filename=str(module_file))
+    resolver = _StringConstantResolver(module_file, tree)
     endpoints: dict[str, dict[str, str]] = {}
     for node in tree.body:
         if not (isinstance(node, ast.ClassDef) and node.name == class_name):
@@ -183,18 +348,16 @@ def http_endpoints_of(module_file: Path | None, class_name: str) -> dict[str, di
                 else:
                     continue
                 constants = sub.args[:arity]
-                # Fail closed: a call whose plane/method/path is not a string
-                # constant cannot be read statically, and silently skipping it
-                # would drop the operation's HTTP triple from the skeleton.
-                if len(constants) < arity or not all(
-                    isinstance(arg, ast.Constant) and isinstance(arg.value, str) for arg in constants
-                ):
+                # Fail closed: a call whose plane/method/path cannot be resolved
+                # to a string constant cannot be read statically, and silently
+                # skipping it would drop the operation's HTTP triple.
+                values = [resolver.resolve_arg(arg) for arg in constants]
+                if len(constants) < arity or any(value is None for value in values):
                     fail(
                         f"{class_name}.{item.name} calls {sub.func.attr}(...) with non-constant "
                         "plane/method/path arguments; the upstream call convention changed — "
                         "fix the extractor before producing a skeleton"
                     )
-                values = [arg.value for arg in constants]
                 found.add(("region", values[0], values[1]) if region_raw else (values[0], values[1], values[2]))
             if len(found) > 1:
                 # ast.walk is breadth-first, so "first match wins" would be an
