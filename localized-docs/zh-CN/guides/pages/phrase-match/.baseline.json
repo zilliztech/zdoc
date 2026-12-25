@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "de9feca4547c2ab26a15c6fee8cfeef91c32efa1c9d0f7f7de88a466551a0c50",
+    "source_sha256": "a7eaefa1a1404040b7801ac343649b1f98377dd5c08ccfef867a3198a66ca80f",
     "reviewed_pr": 1,
     "updated_at": "2026-12-25T00:10:55.142Z"
   },
@@ -474,8 +474,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
-      "sha256": "317969495784e687f6302f7125a779fa478cd4c1830e25b1f769087a52bf967b"
+      "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+      "sha256": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda"
     },
     "items": [
       {
@@ -488,7 +488,11 @@
           "sha256": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "已对照英文核实「定义字段类型」中的 VARCHAR 和 TEXT 及两个启用参数，并将分词和带位置信息的倒排索引说明保留在该节。"
+        }
       },
       {
         "id": "a5a79627cb6f",
@@ -500,7 +504,11 @@
           "sha256": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "已对照英文核实「PHRASE_MATCH 表达式语法」中的 field_name，补明 VARCHAR 或 TEXT 字段须已启用匹配功能。"
+        }
       }
     ]
   }
