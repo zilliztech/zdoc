@@ -15,7 +15,7 @@ import { MilvusDocsReaderError } from './reader-errors'
 import type { Md2md } from './types'
 import { toMdx } from './mdx'
 import { adaptPage } from '../core/site'
-import { cloudAnchor, headingText, rewriteLinksAndImages } from '../core/links'
+import { CLOUD_HEADING_VISIBILITY_SUFFIX, cloudAnchor, headingText, rewriteLinksAndImages } from '../core/links'
 import { mergeMarkdown } from '../core/merge'
 import { checkProductNames } from '../core/product-names'
 import { groupFile } from './group-context'
@@ -466,7 +466,7 @@ export async function buildManualPage(input: ManualPageInput): Promise<BuildPage
     const adapted = adaptPage({ markdown: rewritten.markdown, pageId, manual: target.manual,
       ...(input.presentation ? { presentation: input.presentation } : {}),
       metadata: adaptationMetadata(page.config, content), tabsRules: MANUAL_TABS_RULES, betaValues: shared.context.betaValues,
-      headingAnchor: text => cloudAnchor(headingText(text)), navigation: page.config.metadata?.sidebar_position === undefined ? {} : { sidebar_position: page.config.metadata.sidebar_position },
+      headingAnchor: text => cloudAnchor(headingText(text)), headingText: text => text.replace(CLOUD_HEADING_VISIBILITY_SUFFIX, ''), navigation: page.config.metadata?.sidebar_position === undefined ? {} : { sidebar_position: page.config.metadata.sidebar_position },
       ...(page.channel ? { releaseChannel: page.channel } : {}), context: location })
     if ('errors' in adapted) { errors.push(...adapted.errors); continue }
     versions.set(channel, { adapted, images: rewritten.images, notices: rewritten.notices, prepared: images })
