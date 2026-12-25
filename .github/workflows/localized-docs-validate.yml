@@ -31,8 +31,9 @@ permissions:
   pull-requests: read
 
 concurrency:
-  # An approval or dismissal supersedes an in-flight translation check on the same head.
-  group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}
+  # A delayed PR run must not cancel a newer review check. Reviews on the same
+  # translation head still supersede one another, including dismissals.
+  group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || 'current' }}
   cancel-in-progress: true
 
 jobs:

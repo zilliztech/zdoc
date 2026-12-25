@@ -117,6 +117,20 @@ The Python check uses `python3` to parse fenced examples without running them. D
 
 When a PR edits both a Chinese page and its configured English source directory, the preview artifact records the source commit, English directory and Chinese file hash in `report.json` under `sourcePair`. The record identifies the files under review. The scheduler still compares the Chinese with the verified published English after publication. A source edit alone never advances the published baseline.
 
+### Chinese Guides CI
+
+Submit **Approve** on the current commit after reviewing the Chinese page. GitHub runs `localized-docs-validate` and `write-review-approval` on review submission or dismissal. The first check enforces translation approval. A failure at **Check translation approval** before review means the page still needs a decision. Check the validation log for any other errors.
+
+With the default `GITHUB_TOKEN`, the scheduler dispatches three validations directly and GitHub can hold the regular PR workflows. If **Approve workflows to run** appears, check the commit and authorize those workflows too. Wait for the PR checks and the review checks before merging manually. They run independently, so releasing held workflows cannot cancel a review on the same commit.
+
+If an older PR still shows a failed summary with green checks, expand **Checks** and inspect both event types. For a cancelled `pull_request_review` run, confirm that the cancellation message names the same PR and commit, the approval still applies and no newer review supersedes it. Re-run only that cancelled review workflow after the PR workflows finish. A new commit needs a new review.
+
+#### Enable automatic PR checks
+
+Install a dedicated GitHub App on this repository with **Contents** and **Pull requests** write permissions. Set the repository secret `ZH_GUIDES_APP_PRIVATE_KEY` first, then set the Actions variable `ZH_GUIDES_APP_CLIENT_ID` to its client ID. The [token action](https://github.com/actions/create-github-app-token) requests a short-lived token for this repository only on live `master` runs. Dry runs do not exercise this path.
+
+The App creates or updates the PR, so [GitHub starts the PR workflows automatically](https://docs.github.com/en/actions/concepts/security/github_token). The scheduler skips its three duplicate dispatches. Verify the next new PR and rolling update both start checks without a workflow approval prompt. Review approval and manual merge still apply. Clear the client ID to restore the previous credential and dispatch behavior for future runs. Existing held runs still need authorization.
+
 ### Record a finding
 
 The validation report and both channel previews remain available when only review decisions are pending. Work on the PR branch. Expand the finding and use its page, ID and suggested command. Set `REVIEW_NOTE` to a specific explanation of the correction or the verified source of the decision. For example, after correcting a button description, run the command with the ID from your PR.

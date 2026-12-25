@@ -555,11 +555,11 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   const run = (job, name) => String(step(job, name)?.run || '')
   const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
 
-  if (workflow.concurrency?.group !== "localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}" ||
+  if (workflow.concurrency?.group !== "localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || 'current' }}" ||
       workflow.concurrency?.['cancel-in-progress'] !== true ||
       workflow.concurrency?.queue !== undefined ||
       Object.values(jobs).some(job => job.concurrency !== undefined)) {
-    fail('must use isolated per-PR and per-event concurrency, sharing one check per translation head')
+    fail('must use isolated per-PR and per-event concurrency, pinning translation checks to their head')
   }
 
   const nonPrBodySteps = allSteps.filter(item => item.name !== 'Extract PR body metadata')
@@ -800,6 +800,24 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
 
   const scanStep = step('schedule', 'Scan localized zh-CN Guides and maintain rolling PRs')
   const scanRun = run('schedule', 'Scan localized zh-CN Guides and maintain rolling PRs')
+  const app = step('schedule', 'Mint translation PR token')
+  const appInputs = {
+    'client-id': '${{ vars.ZH_GUIDES_APP_CLIENT_ID }}',
+    'private-key': '${{ secrets.ZH_GUIDES_APP_PRIVATE_KEY }}',
+    'permission-contents': 'write',
+    'permission-pull-requests': 'write',
+  }
+  if (app?.id !== 'translation_app' ||
+      app.uses !== 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e' ||
+      app.if !== "github.ref == 'refs/heads/master' && steps.dispatch_inputs.outputs.dry_run == 'false' && vars.ZH_GUIDES_APP_CLIENT_ID != ''" ||
+      app['continue-on-error'] !== undefined ||
+      !permsEqual(app.with, appInputs) ||
+      stepsOf('schedule').indexOf(app) >= stepsOf('schedule').indexOf(scanStep) ||
+      (source.match(/ZH_GUIDES_APP_PRIVATE_KEY/g) || []).length !== 1 ||
+      scanStep?.env?.GH_TOKEN !== '${{ steps.translation_app.outputs.token || secrets.ZH_GUIDES_TRANSLATE_APP_TOKEN || github.token }}' ||
+      scanStep?.env?.APP_DELIVERY !== "${{ steps.translation_app.outputs.token != '' }}") {
+    fail('must scope the translation App token to live master delivery in this repository and isolate the private key')
+  }
   if (!scanStep ||
       scanStep.id !== 'scan' ||
       scanStep['continue-on-error'] === true ||
@@ -817,8 +835,9 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
       !scanRun.includes('--base-branch master') ||
       !scanRun.includes('--manual-state-file "$manual_state_file"') ||
       !scanRun.includes('--validation-workflow localized-docs-validate.yml') ||
-      scanRun.includes('--no-dispatch-validate')) {
-    fail('must invoke localized-docs schedule targeting master with credential fallbacks, Aliyun OSS mirroring env, manual dedup state, and localized-docs-validate.yml dispatch enabled')
+      !scanRun.includes('if [[ "$APP_DELIVERY" == true ]]; then\n  args+=(--no-dispatch-validate)\nfi') ||
+      (scanRun.match(/--no-dispatch-validate/g) || []).length !== 1) {
+    fail('must invoke localized-docs schedule targeting master with credential fallbacks, Aliyun OSS mirroring env, manual dedup state, and localized-docs-validate.yml dispatch enabled outside App delivery')
   }
 
   const digestSerialized = JSON.stringify(jobs.daily_digest || {})
@@ -4119,11 +4138,11 @@ function validateWriteReviewApprovalWorkflow(workflow, source, file, errors) {
   if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true)) {
     fail('dispatch must expose the immutable pr/head/base identities')
   }
-  if (workflow.concurrency?.group !== 'write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}' ||
+  if (workflow.concurrency?.group !== 'write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.source_sha }}' ||
       workflow.concurrency?.['cancel-in-progress'] !== true ||
       workflow.concurrency?.queue !== undefined ||
       Object.values(jobs).some(entry => entry.concurrency !== undefined)) {
-    fail('must supersede in-flight verdicts per pull request and head without the production queue')
+    fail('must supersede in-flight verdicts per pull request, event and head without the production queue')
   }
   if (job?.if !== "github.event_name != 'pull_request_review' || github.event.pull_request.base.ref == 'master'" ||
       job?.['timeout-minutes'] !== 10) {
