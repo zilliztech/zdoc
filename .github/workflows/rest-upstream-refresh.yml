@@ -428,11 +428,20 @@ jobs:
       # rest-upstream-apply, which never trusts the assembled output alone.
       - name: Assemble the change set deterministically
         if: ${{ steps.policy.outputs.mode != 'report' }}
+        env:
+          DECIDE_BATCHES: ${{ steps.policy.outputs.decide_batches }}
+          BRANCH_PLAN: ${{ steps.policy.outputs.branch_plan }}
         run: |
+          args=()
+          if test "$DECIDE_BATCHES" = 'true'; then
+            args+=(--decisions "$RUNNER_TEMP/$STAGING/decisions.jsonl")
+          fi
+          if test "$BRANCH_PLAN" = 'true'; then
+            args+=(--branch-plan "$RUNNER_TEMP/$STAGING/branch-plan.json")
+          fi
           node packages/docs-tooling/src/reference/rest/index.js rest-upstream-assemble \
             --diff "$RUNNER_TEMP/$STAGING/diff/diff.json" \
-            --decisions "$RUNNER_TEMP/$STAGING/decisions.jsonl" \
-            --branch-plan "$RUNNER_TEMP/$STAGING/branch-plan.json" \
+            "${args[@]}" \
             --reports "$RUNNER_TEMP/$STAGING/assemble-reports.json" \
             --fragments "$RUNNER_TEMP/$STAGING/fragments" \
             --adjudications "$RUNNER_TEMP/$STAGING/meta/adjudications.json" \
@@ -486,11 +495,16 @@ jobs:
           REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
           MODE: ${{ inputs.mode }}
           SOURCE: ${{ inputs.source }}
+          DESCRIBE_ADDITIONS: ${{ steps.policy.outputs.describe_additions }}
         run: |
+          change_set="$RUNNER_TEMP/$STAGING/change-set.json"
+          if test "$DESCRIBE_ADDITIONS" = 'true'; then
+            change_set="$RUNNER_TEMP/$STAGING/change-set-described.json"
+          fi
           node scripts/rest-upstream/translate-additions.js \
             --mode "$MODE" \
             --source "$SOURCE" \
-            --change-set "$RUNNER_TEMP/$STAGING/change-set-described.json" \
+            --change-set "$change_set" \
             --out "$RUNNER_TEMP/$STAGING/change-set-translated.json" \
             --report "$RUNNER_TEMP/$STAGING/translate-report.json" \
             --pending "$RUNNER_TEMP/$STAGING/translation-pending.json" \
@@ -667,7 +681,8 @@ jobs:
           // only transports the records into this apply-mode commit.
           const restDecisionsFile = path.join(process.env.RUNNER_TEMP, process.env.STAGING, 'rest-decisions.jsonl')
           if (fs.existsSync(restDecisionsFile)) {
-            const {parseDecisionStoreText, recordRestDecisions} = require('./packages/docs-tooling/src/reference/rest/upstreamDiff/restDecisions')
+            const {parseDecisionStoreText} = require('./packages/docs-tooling/src/reference/common/upstream/decision-store')
+            const {recordRestDecisions} = require('./packages/docs-tooling/src/reference/rest/upstreamDiff/restDecisions')
             const records = parseDecisionStoreText(fs.readFileSync(restDecisionsFile, 'utf8'), {label: restDecisionsFile})
             if (records.length > 0) {
               const recorded = recordRestDecisions({
