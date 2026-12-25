@@ -5,8 +5,8 @@
   "page": "hybrid-search",
   "page_url": "tutorials/development/search-and-query/hybrid-search",
   "inputs": {
-    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
-    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
+    "master_commit": "25b3fa3e42eb8cac16a70bb9db5771ccafa302f1",
+    "dev_commit": "c3e74375462edaf9a5fd7bbff30f41efc7d23dfd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/hybrid-search/.baseline.json",
-        "sha256": "b4ba9555607591268923b92b5ace92eb9cbcbc4685f5949a193680cb3df34935"
+        "sha256": "7aa01accec576b25d6e5290d33b25414a6e830e0456b8094728544ac0e1e0ead"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/hybrid-search/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "51541282410",
+  "fetch_run_id": "51715019411",
   "reference_record_id": "toc1b5154dcd837855fff62917f"
 }

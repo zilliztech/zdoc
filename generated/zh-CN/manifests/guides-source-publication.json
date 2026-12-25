@@ -1318,7 +1318,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-text-field.md",
-      "sha256": "41821bb114a135517783abd212b38a6fd5140ee5ad69005c52cda5663f4220f5",
+      "sha256": "5a4c9b85038ecf9e9a55c20801a32a695e2c7334f75e4ef692d9ee4ba849cc35",
       "docToken": "zh-use-text-field",
       "revisionId": null
     },
@@ -2002,7 +2002,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "42bd3c7ad9c37d6f5a7d587417bdbfd09b4adecdfb29e64f08b2570e540b99b4",
+      "sha256": "4046de7acb77979179d86b0c0c3f51439e4cf28a415c88b967dea9a5996cedf2",
       "docToken": "zh-analyze-cost",
       "revisionId": null
     },
@@ -3052,7 +3052,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
-      "sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a",
+      "sha256": "de24dd8dec4fcf1bf69cd8d4124ab8140c45653fdf95e5d44e5c6010268fbaec",
       "docToken": "zh-use-text-field",
       "revisionId": null
     },
@@ -3472,7 +3472,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/release-notes-2100.md",
-      "sha256": "62cd2a438333b2eadc684b0afe0e2188e419a421d202106766a3c08161f84fa6",
+      "sha256": "55223e243693abf680c0ebde9e07bc3f8f0c52c0e45649661d2eb361170243ba",
       "docToken": "zh-release-notes-2100",
       "revisionId": null
     },
@@ -4018,7 +4018,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "859ec40343371b3f1f7079d9822d79247fa455be790af2f36491c36a48044c32",
+      "sha256": "49382f7ed156e85f81451031fd5260fcb7e3c1bc5c4da4aff36a96e1bd94db2f",
       "docToken": "zh-analyze-cost",
       "revisionId": null
     },

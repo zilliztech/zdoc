@@ -5,8 +5,8 @@
   "page": "use-text-field",
   "page_url": "tutorials/development/schema/use-text-field",
   "inputs": {
-    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
-    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
+    "master_commit": "25b3fa3e42eb8cac16a70bb9db5771ccafa302f1",
+    "dev_commit": "c3e74375462edaf9a5fd7bbff30f41efc7d23dfd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-text-field/.baseline.json",
-        "sha256": "1cfe94f03db899d034082cff5852586a788026e55760680da462a2a47b06a103"
+        "sha256": "c8eceb985c9f159c9d6cee47f312e0d603bdddb5bbf4c87da08c7843403443f8"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-text-field/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-text-field/source.md",
-        "sha256": "5e493024ddc1614f1d4c1220be7353c78b739d5ea70435dc700a89a02f5a6c64"
+        "sha256": "7dbb8b0a79e609aa6c798cbc93aecd18b0638bc77c298ddea1e68c74ea387493"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
-    "sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a"
+    "sha256": "de24dd8dec4fcf1bf69cd8d4124ab8140c45653fdf95e5d44e5c6010268fbaec"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/use-text-field.md",
-      "sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a"
+      "sha256": "de24dd8dec4fcf1bf69cd8d4124ab8140c45653fdf95e5d44e5c6010268fbaec"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-text-field.md",
-      "sha256": "41821bb114a135517783abd212b38a6fd5140ee5ad69005c52cda5663f4220f5"
+      "sha256": "5a4c9b85038ecf9e9a55c20801a32a695e2c7334f75e4ef692d9ee4ba849cc35"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51541282410",
+  "fetch_run_id": "51715019411",
   "reference_record_id": "toc722c9f43a472808274bd8128"
 }

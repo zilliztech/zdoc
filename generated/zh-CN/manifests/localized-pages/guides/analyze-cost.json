@@ -5,8 +5,8 @@
   "page": "analyze-cost",
   "page_url": "tutorials/management/cost-management/analyze-cost",
   "inputs": {
-    "master_commit": "859fa3c97d6d54eab5111df07078d66a9430188f",
-    "dev_commit": "1399ae102fdfc41f718b9c540dffdde982884a0c",
+    "master_commit": "25b3fa3e42eb8cac16a70bb9db5771ccafa302f1",
+    "dev_commit": "c3e74375462edaf9a5fd7bbff30f41efc7d23dfd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/analyze-cost/.baseline.json",
-        "sha256": "7f1a28a78a209519a942a36c8b18cd27204c5be461af7e86ea4ca50de777b5cf"
+        "sha256": "ba03b80d8e39d1348f4433e504110039962b1fd86fab24356c9082bd7ab0a9dc"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/analyze-cost/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/analyze-cost/source.md",
-        "sha256": "12877e757edcf711bb8adfccc5a6ee190b4d6fe77c555846e0592b35ec2bef03"
+        "sha256": "bbe22a528a4c38febf0d689518cf1bae27327dff38721bfe939a5ab97d3d1418"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
-    "sha256": "859ec40343371b3f1f7079d9822d79247fa455be790af2f36491c36a48044c32"
+    "sha256": "49382f7ed156e85f81451031fd5260fcb7e3c1bc5c4da4aff36a96e1bd94db2f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "859ec40343371b3f1f7079d9822d79247fa455be790af2f36491c36a48044c32"
+      "sha256": "49382f7ed156e85f81451031fd5260fcb7e3c1bc5c4da4aff36a96e1bd94db2f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/management/cost-management/analyze-cost.md",
-      "sha256": "42bd3c7ad9c37d6f5a7d587417bdbfd09b4adecdfb29e64f08b2570e540b99b4"
+      "sha256": "4046de7acb77979179d86b0c0c3f51439e4cf28a415c88b967dea9a5996cedf2"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51541282410",
+  "fetch_run_id": "51715019411",
   "reference_record_id": "toc441bc0977c06de08da591d9e"
 }

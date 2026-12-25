@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-24T10:05:20.187Z",
+  "generated_at": "2026-12-25T04:15:00.784Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -612,7 +612,7 @@
         "group": "guides",
         "page": "release-notes-2100",
         "page_url": "tutorials/get-started/release-notes/release-notes-2100",
-        "inputs_sha256": "32f4d444a68066c5c62a234b17ea427dae3d98282c04c1a3878930c0916305f6",
+        "inputs_sha256": "bc1b8845972521c0ff5d9f8f1c86f24dc97804a8647997e3835973ab93acee39",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2100.json",
         "publish": [
           {
@@ -2195,7 +2195,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "8de59983fa20d01b869c7b718a0ab6e182e8b9f992b63ade6dbbd1b5aa9877c8",
+        "inputs_sha256": "dfede807d30625a27c6fd865d438eb41ad39cf4827ecc4509d85e55c287de5f8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
@@ -4382,7 +4382,7 @@
         "group": "guides",
         "page": "analyze-cost",
         "page_url": "tutorials/management/cost-management/analyze-cost",
-        "inputs_sha256": "a28b60d2aeb1582f373c12ca877f86b5c71bb33dad3e553007abfe0962b48427",
+        "inputs_sha256": "8f6fab4925feba3def2fb2d10b29add884ec0d67d1eb29f0692c18a4a10cefcb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
         "publish": [
           {
@@ -7968,7 +7968,7 @@
         "group": "guides",
         "page": "use-text-field",
         "page_url": "tutorials/development/schema/use-text-field",
-        "inputs_sha256": "c813633017fb5a79f0cdbd740d12e9d2f236723374a31d73d5d532cb5474c15c",
+        "inputs_sha256": "08c4279a14ec08e870f32807e7e464f00d3e0979f2404b7f90f72ce58ce25bf0",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       }
     },
@@ -22232,7 +22232,7 @@
         "group": "guides",
         "page": "use-text-field",
         "page_url": "tutorials/development/schema/use-text-field",
-        "inputs_sha256": "c813633017fb5a79f0cdbd740d12e9d2f236723374a31d73d5d532cb5474c15c",
+        "inputs_sha256": "08c4279a14ec08e870f32807e7e464f00d3e0979f2404b7f90f72ce58ce25bf0",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json"
       }
     },
@@ -22449,7 +22449,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "8de59983fa20d01b869c7b718a0ab6e182e8b9f992b63ade6dbbd1b5aa9877c8",
+        "inputs_sha256": "dfede807d30625a27c6fd865d438eb41ad39cf4827ecc4509d85e55c287de5f8",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
@@ -25081,7 +25081,7 @@
         "group": "guides",
         "page": "analyze-cost",
         "page_url": "tutorials/management/cost-management/analyze-cost",
-        "inputs_sha256": "a28b60d2aeb1582f373c12ca877f86b5c71bb33dad3e553007abfe0962b48427",
+        "inputs_sha256": "8f6fab4925feba3def2fb2d10b29add884ec0d67d1eb29f0692c18a4a10cefcb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
         "publish": [
           {
@@ -28740,7 +28740,7 @@
         "group": "guides",
         "page": "release-notes-2100",
         "page_url": "tutorials/get-started/release-notes/release-notes-2100",
-        "inputs_sha256": "32f4d444a68066c5c62a234b17ea427dae3d98282c04c1a3878930c0916305f6",
+        "inputs_sha256": "bc1b8845972521c0ff5d9f8f1c86f24dc97804a8647997e3835973ab93acee39",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2100.json",
         "publish": [
           {

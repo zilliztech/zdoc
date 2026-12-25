@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "96725fc4e4820514f98536bf81c0e16b3fe2d8ba75be030b2c95e0675e23386e",
+  "effective_sha256": "399368c51fa150d3bc0555b55bd5b9ced723fc551008992c5dd7be44ee0358a5",
   "pages": [
     {
       "page": "access-control-overview",
@@ -81,7 +81,7 @@
       "page": "analyze-cost",
       "page_url": "tutorials/management/cost-management/analyze-cost",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
-      "output_sha256": "859ec40343371b3f1f7079d9822d79247fa455be790af2f36491c36a48044c32"
+      "output_sha256": "49382f7ed156e85f81451031fd5260fcb7e3c1bc5c4da4aff36a96e1bd94db2f"
     },
     {
       "page": "analyzer-overview",
@@ -1413,7 +1413,7 @@
       "page": "release-notes-2100",
       "page_url": "tutorials/get-started/release-notes/release-notes-2100",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2100.json",
-      "output_sha256": "62cd2a438333b2eadc684b0afe0e2188e419a421d202106766a3c08161f84fa6"
+      "output_sha256": "55223e243693abf680c0ebde9e07bc3f8f0c52c0e45649661d2eb361170243ba"
     },
     {
       "page": "release-notes-2110",
@@ -2025,7 +2025,7 @@
       "page": "use-text-field",
       "page_url": "tutorials/development/schema/use-text-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-text-field.json",
-      "output_sha256": "35c36e0ca9ff0fdd681080331b5730c2c9f3d0f0f4e9c2e225eeff949228542a"
+      "output_sha256": "de24dd8dec4fcf1bf69cd8d4124ab8140c45653fdf95e5d44e5c6010268fbaec"
     },
     {
       "page": "use-timestamptz-field",
