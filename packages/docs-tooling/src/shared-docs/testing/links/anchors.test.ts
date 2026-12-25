@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { cloudAnchor, collectHeadings, headingText, milvusAnchor, rewriteLinksAndImages } from '../../core/links'
+import { cloudAnchor, collectHeadings, createAnchorResolver, headingText, milvusAnchor, rewriteLinksAndImages } from '../../core/links'
 import { input } from './helpers'
 
 const require = createRequire(import.meta.url)
@@ -114,4 +114,43 @@ it('ignores headings in comments and HTML code while reading headings inside wra
 })
 it('cleans reference-style link labels using the target document definitions', () => {
   expect(collectHeadings('# [Heading][label]\n\n[label]: foo.md')[0].text).toBe('Heading')
+})
+it('[5-1] resolves a version-suffixed fragment to the clean projected heading', () => {
+  // Upstream headings carry version scopes ("## X | Milvus 3.0.6+") whose anchor
+  // scheme yields fragments such as `X--Milvus-306` (spaces become dashes and the
+  // stripped pipe leaves both), while the Cloud projection stores suffix-free
+  // heading text, so the suffixed fragment must resolve through the bare base.
+  const markdown = '# Page\n\n## Upsert ARRAY fields in merge mode\n\n## Add a sub-field to an existing StructArray field\n'
+  expect(createAnchorResolver(markdown)('Upsert-ARRAY-fields-in-merge-mode--Milvus-2617'))
+    .toEqual({ id: 'upsert-array-fields-in-merge-mode' })
+  expect(createAnchorResolver(markdown)('Add-a-sub-field-to-an-existing-StructArray-field--Milvus-306'))
+    .toEqual({ id: 'add-a-sub-field-to-an-existing-structarray-field' })
+})
+it('[5-1] reports ambiguity when several headings match the stripped version-suffix base', () => {
+  const markdown = '## ARRAY_APPEND\n\n## ARRAY_APPEND\n'
+  expect(createAnchorResolver(markdown)('ARRAY_APPEND--Milvus-2617')).toEqual({ ambiguous: true })
+})
+it('[ANCHOR_NOT_FOUND] keeps a version-suffixed fragment unresolved without a base-matching heading', () => {
+  const resolve = createAnchorResolver('## Unrelated heading\n')
+  expect(resolve('ARRAY_APPEND--Milvus-2617')).toEqual({})
+  // The scope only strips at the very end; a mid-fragment scope stays unresolved.
+  expect(resolve('Some--Milvus-306-heading')).toEqual({})
+})
+it('prefers explicit IDs and exact Milvus anchors over the version-suffix fallback', () => {
+  // The explicit ID wins over the clean heading slug the fallback would emit.
+  const resolve = createAnchorResolver('# Page\n\n<a id="X--Milvus-306"></a>\n\n## X\n')
+  expect(resolve('X--Milvus-306')).toEqual({ id: 'X--Milvus-306' })
+  // A raw upstream heading keeps its suffixed anchor as an exact milvus match; the
+  // stripped-base lookup alone would pick the later deduped heading (x-1) instead.
+  const raw = createAnchorResolver('## X | Milvus 3.0.6\n\n## X\n')
+  expect(raw('X--Milvus-306')).toEqual({ id: 'x' })
+})
+it('strips x-suffixed and v-prefixed scopes and normalizes underscored bases', () => {
+  const markdown = '## Set entity-level TTL\n\n## Add user-defined scalar fields\n\n## ARRAY_APPEND\n'
+  const resolve = createAnchorResolver(markdown)
+  expect(resolve('Set-entity-level-TTL--Milvus-30x')).toEqual({ id: 'set-entity-level-ttl' })
+  expect(resolve('Add-user-defined-scalar-fields--Milvus-26x')).toEqual({ id: 'add-user-defined-scalar-fields' })
+  // The underscored base only matches after milvusAnchor strips the underscore.
+  expect(resolve('ARRAY_APPEND--Milvus-2617')).toEqual({ id: 'arrayappend' })
+  expect(resolve('ARRAY_APPEND--Milvus-v262')).toEqual({ id: 'arrayappend' })
 })
