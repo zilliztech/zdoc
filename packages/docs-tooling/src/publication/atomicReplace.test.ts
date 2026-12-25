@@ -109,6 +109,35 @@ describe('atomic publication replacement', () => {
     expect(readdirSync(root).filter(name => name.includes('atomic-publication'))).toEqual([]);
   });
 
+  it('rejects a retained snapshot edited between version capture and validation and restores other files', async () => {
+    const root = temporaryRoot();
+    const stable = writeTree(root, 'stable', 'same');
+    const other = writeTree(root, 'other', 'old');
+    let copy: string | undefined;
+    let corrupted = false;
+    await expect(atomicReplace({
+      publicationRoot: root, baselineCommit: ownedTreeCommit(root, ['stable', 'other']), keepIdenticalFiles: true,
+      replacements: [
+        {target: 'other', source: writeTree(root, 'stage/other', 'new')},
+        {target: 'stable', source: writeTree(root, 'stage/stable', 'same')},
+      ],
+      testing: {
+        beforeFilesystemOperation({kind, to}) {
+          if (kind === 'copy' && to?.endsWith('/stable')) copy = to;
+        },
+        afterJournal({phase}) {
+          if (phase === 'preparing' && copy && !corrupted) {
+            writeFileSync(copy, 'different snapshot');
+            corrupted = true;
+          }
+        },
+      },
+    })).rejects.toThrow(/prepared publication snapshot/i);
+    expect(corrupted).toBe(true);
+    expect(readFileSync(stable, 'utf8')).toBe('same');
+    expect(readFileSync(other, 'utf8')).toBe('old');
+  });
+
   it('keeps the full baseline check for an all-identical publication and rejects stale input', async () => {
     const root = temporaryRoot();
     const file = writeTree(root, 'stable', 'old');

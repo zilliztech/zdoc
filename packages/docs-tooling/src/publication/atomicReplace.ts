@@ -1175,12 +1175,13 @@ export async function atomicReplace(options: AtomicReplaceOptions): Promise<void
       throw new Error('Prepared publication snapshot changed before install');
     }
     for (const [index, operation] of operations.entries()) {
-      if (!operation.replacement || retained.has(index)) continue;
+      if (!operation.replacement) continue;
       const paths = operationPaths(root, lock, operation, index);
       const preparedVersion = versionedJournalOperations[index].preparedVersion;
       if (!preparedVersion || ownedPathVersion(validationRoot, operation.target) !== preparedVersion) {
         throw new Error(`Prepared publication snapshot content changed before install intent: ${operation.target}`);
       }
+      if (retained.has(index)) continue;
       if (pathEntryExists(paths.target)) {
         throw new Error(`Concurrent publication target appeared before install intent: ${operation.target}`);
       }
