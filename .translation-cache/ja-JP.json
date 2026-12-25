@@ -581,9 +581,9 @@
       "translatedAt": "2026-11-13T11:48:21.672Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/upsert-entities.md": {
-      "sourceHash": "7a39ca74a28e669154fd6bacd36e8058953d1e3b5f0313cb278d6b8a17d877c9",
+      "sourceHash": "4be40833919a50f1cd32e41d9367f5dea54db8f5654cccc3f7160a5a06096e31",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/upsert-entities.md",
-      "translatedAt": "2026-12-11T14:51:37.674Z"
+      "translatedAt": "2026-12-25T13:57:44.646Z"
     },
     "content/en/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
       "sourceHash": "e72c01c4dff05539e265dee9fbf67bf7562758625221dbb97006e63aaaf95255",
@@ -656,9 +656,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/create-struct-array.md": {
-      "sourceHash": "7e16a4855cdc13cc84cc025d3a66efce692335dc04a8defb697019d9ae31676a",
+      "sourceHash": "6e47d26387f48ee7c6ad6a283fb6566bd871c8a54f47f2282e16db2019d05d56",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/struct-array/create-struct-array.md",
-      "translatedAt": "2026-12-21T10:10:15.167Z"
+      "translatedAt": "2026-12-25T13:57:44.646Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/index-struct-array.md": {
       "sourceHash": "8ba12c47142f4048d9646351c14f05342c8072f54688d3bfa9cc02a3de6c892f",
@@ -2166,9 +2166,9 @@
       "translatedAt": "2026-11-13T12:00:34.881Z"
     },
     "content/en/guides/tutorials/development/insert-and-delete/upsert-entities.md": {
-      "sourceHash": "259794a5a8829f96c17da1a5694f32f2ad87d23247353b2ed03f50f6df7d65de",
+      "sourceHash": "b6d706cd0853246d6cd824746f8b25c1ba01e667e17868c7a473663e6a2776d5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/insert-and-delete/upsert-entities.md",
-      "translatedAt": "2026-12-11T14:58:53.225Z"
+      "translatedAt": "2026-12-25T13:57:44.646Z"
     },
     "content/en/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
       "sourceHash": "127d8343dfdef5a875b48645386382c6bc1493d1e27c5e893bae3aa6455e5151",
@@ -2241,9 +2241,9 @@
       "translatedAt": "2026-12-07T16:25:58.775Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md": {
-      "sourceHash": "ca641ec6bd6597de9c9e460ebd7fe467012dda14334e4bcc61e10bcaf2201f4e",
+      "sourceHash": "57d275e766c7ca3e47b7182a15d4be5e156d69d858adb453b26e47be00ba0666",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/struct-array/create-struct-array.md",
-      "translatedAt": "2026-12-21T11:27:45.691Z"
+      "translatedAt": "2026-12-25T13:57:44.646Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/index-struct-array.md": {
       "sourceHash": "563ec4b6a207544b80c1517812d325a44258630d64ae7eb48a2ea79b803443e6",
@@ -2534,6 +2534,11 @@
       "sourceHash": "70aa2c1e5d4046fcaa7018bd7d7847e61e45e68b684aec09f6fe97345a541604",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cloud-providers-and-regions.md",
       "translatedAt": "2026-12-16T18:16:59.032Z"
+    },
+    "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md": {
+      "sourceHash": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/create-and-manage-notebooks.md",
+      "translatedAt": "2026-12-25T13:57:44.646Z"
     },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "9cc075665236536b80b471884c86fd47082ee11b5093271a5815c9d94fd6231d",
@@ -2864,6 +2869,11 @@
       "sourceHash": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/what-is-zilliz-studio.md",
       "translatedAt": "2026-12-23T16:21:16.498Z"
+    },
+    "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md": {
+      "sourceHash": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/zilliz-studio-gallery.md",
+      "translatedAt": "2026-12-25T13:57:44.646Z"
     },
     "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md": {
       "sourceHash": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",
