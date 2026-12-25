@@ -27,6 +27,19 @@ transforms:
     position: before
     content:
       file: cloud-loading-behaviors.md
+  # Cloud text for the verified post-restart auto-reload behavior (live-verified
+  # on milvusdb/milvus:v3.0.8, 2026-12-24 dpv-restart-1224): loaded collections
+  # reload automatically and released collections stay released. The upstream
+  # note names Milvus Standalone / Milvus Cluster deployment modes; the cloud
+  # note states the behavior without them. The block only exists on the next
+  # source pin, so the channel is scoped and the former cloud-loading-behaviors
+  # restart paragraph (round 1) is removed to keep the behavior stated once.
+  - operation: replace
+    channel: next
+    target:
+      block: load-restart-note
+    content:
+      file: cloud-load-restart-note.md
   # Cloud does not label partial loading as beta. Confirm product status before publishing.
   - operation: remove
     target:

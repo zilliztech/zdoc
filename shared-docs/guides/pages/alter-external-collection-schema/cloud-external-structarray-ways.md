@@ -1,0 +1,2 @@
+- **Add a whole StructArray field** by mapping it to a StructArray field in the source snapshot schema through `external_field`. This is supported only in `milvus-table` external collections.
+- **Add a subfield to an existing StructArray field** by using the `structArray[subfield]` path as the field name. The subfield maps to the source child with the same name and must be nullable. This is supported in external collections that use the `parquet`, `lance-table`, `vortex`, or `iceberg-table` format, in addition to `milvus-table`.
