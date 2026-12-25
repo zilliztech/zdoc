@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 区域控制平面上 model_gateway 的操作。
 
+使用 `GeneratedModelGatewayClient` 访问区域控制平面中的模型网关操作。
+
 ## 客户端\{#client}
 
 ```python

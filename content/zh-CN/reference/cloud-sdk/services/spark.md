@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 用于 Spark 数据平面的客户端，支持通过 Compute Gateway 按需创建 Spark Connect 会话。
 
+`SparkDataClient` 定义于 `zilliz_sdk.data.spark`，提供对通过 Compute Gateway 按需创建的 Spark Connect 会话的数据平面访问。
+
 ## 客户端\{#client}
 
 ```python

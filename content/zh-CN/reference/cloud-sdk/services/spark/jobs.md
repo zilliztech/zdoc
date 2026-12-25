@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 用于 Spark 批处理作业的客户端，通过 `client.spark.jobs` 访问。
 
+使用 `client.spark.jobs` 管理全局 Spark 批处理作业。
+
 ## 客户端\{#client}
 
 ```python

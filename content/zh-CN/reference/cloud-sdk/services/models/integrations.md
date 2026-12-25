@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 用于 Milvus Collection Functions 的全局 Model Integrations 控制平面客户端（`client.models.integrations`）。
 
+通过 `client.models.integrations` 处理用于 Milvus Collection Functions 的全局 Model Integrations。此客户端由 `zilliz_sdk.data.models` 模块中的 `ModelIntegrationsClient` 类提供支持。
+
 ## 客户端\{#client}
 
 ```python

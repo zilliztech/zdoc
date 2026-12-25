@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 区域模型端点的客户端，可通过 `client.models.endpoints` 访问。
 
+使用 `client.models.endpoints` 通过 `zilliz_sdk.data.models` 模块中的 `ModelEndpointsClient` 类访问区域模型端点。
+
 ## 客户端\{#client}
 
 ```python

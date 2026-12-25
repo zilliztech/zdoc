@@ -50,78 +50,78 @@ restore_snapshot(
 
     **[REQUIRED]**
 
-    Source collection name.
+    快照恢复的源集合名称。
 - **target_collection_name** (*str*) -
 
     **[REQUIRED]**
 
-    Target collection name.
+    恢复操作的目标集合名称。
 - **snapshot_name** (*str*) -
 
     **[REQUIRED]**
 
-    Snapshot name.
+    要恢复的快照名称。
 - **cluster_id** (*str | None*) -
 
-    Identifier of the cluster.
+    用于恢复操作的集群标识符。
 - **endpoint** (*str | None*) -
 
-    Milvus endpoint URL.
+    Milvus 端点的 URL。
 - **db_name** (*str*) -
 
-    Name of the database.
+    请求的数据库名称。
 - **source_db_name** (*str | None*) -
 
-    Source database name.
+    用于恢复的源数据库名称。
 - **target_db_name** (*str | None*) -
 
-    Target database name.
+    用于恢复的目标数据库名称。
 - **wait** (*bool*) -
 
-    Wait for the operation to reach a terminal state.
+    是否等待操作达到终态后再返回。
 - **token** (*str | None*) -
 
-    Optional Milvus authentication token or `user:password` credential; when omitted the SDK injects the current API key.
+    用于 Milvus 身份验证的 Token 或 `user:password` 凭据；未提供时，SDK 会自动插入当前 API key。
 - **on_demand** (*bool | None*) -
 
-    Target an On-Demand Kite query cluster; inferred for `in07-` cluster IDs.
+    是否以 On-Demand Kite 查询集群为目标；对于 `in07-` 集群 ID，该值会被自动推断。
 - **allow_custom_endpoint** (*bool*) -
 
-    Allow an explicit endpoint outside the standard Zilliz Cloud domains.
+    是否允许显式提供标准 Zilliz Cloud 域名之外的 endpoint。
 - **request_timeout** (*float | tuple[float, float] | None*) -
 
-    Per-request HTTP timeout in seconds; `None` uses the client default.
+    应用于此单个请求的 HTTP 超时时间（秒）；当为 `None` 时，使用客户端默认值。
 
 **传输层参数:**
 
-Transport keyword arguments are omitted from the parameter list above; the method signature shows which ones the method accepts.
+传输关键字参数未在上方参数列表中列出；方法签名显示了该方法接受哪些参数。
 
 - **extra_query** (*Mapping[str, Any] | None*) -
 
-    Additional query-string parameters merged into the request query. For region-plane operations, values that conflict with the client's `project_id` or `region_id` raise `ContextMismatchError`.
+    合并到请求查询中的额外查询字符串参数。对于区域平面操作，与客户端的 `project_id` 或 `region_id` 冲突的值会引发 `ContextMismatchError`。
 - **extra_body** (*Mapping[str, Any] | None*) -
 
-    Additional JSON body fields merged into the request body on operations that send a body.
+    在发送请求体的操作中，合并到请求体中的额外 JSON 体字段。
 - **extra_headers** (*Mapping[str, str] | None*) -
 
-    Additional HTTP headers merged into the request headers.
+    合并到请求头中的额外 HTTP 头。
 - **return_raw** (*bool*) -
 
-    Return the full response envelope (`code` and `data`) instead of the unwrapped `data` payload. Not accepted by `iter_*` helpers.
+    返回完整响应信封（`code` 和 `data`），而不是解包后的 `data` 负载。`iter_*` 辅助方法不接受此参数。
 - **timeout** (*float | tuple[float, float] | None*) -
 
-    Request timeout in seconds (`(connect, read)` tuple or a single value); on connect helpers it is passed to the underlying client. `None` uses the client default (`(10.0, 60.0)` for HTTP; SSE requests default to `(10.0, 310.0)`). On polling helpers that also accept `poll_interval`, `timeout` bounds the overall wait and `request_timeout` bounds each HTTP request.
+    请求超时时间（秒）（`(connect, read)` 元组或单个值）；在连接辅助方法上，它会传递给底层客户端。`None` 使用客户端默认值（HTTP 为 `(10.0, 60.0)`；SSE 请求默认为 `(10.0, 310.0)`）。在同样接受 `poll_interval` 的轮询辅助方法上，`timeout` 限制总等待时间，而 `request_timeout` 限制每个 HTTP 请求。
 - **max_pages** (*int*) -
 
-    Maximum number of pages walked by `iter_*` helpers.
+    `iter_*` 辅助方法遍历的最大页数。
 - **poll_interval** (*float*) -
 
-    Delay in seconds between status polls on helpers that wait for a terminal state.
+    在等待终止状态的辅助方法上，状态轮询之间的延迟秒数。
 - **stream** (*bool*) -
 
-    Request a streaming response on streaming methods.
+    在流式方法上请求流式响应。
 
-HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s`, `1.0s`) on timeouts, connection errors, and HTTP `500`/`502`/`503`/`504`; other methods are not retried automatically.
+HTTP `GET` 请求在超时、连接错误以及 HTTP `500`/`502`/`503`/`504` 时最多重试 3 次，采用指数退避（`0.5s`、`1.0s`）；其他方法不会自动重试。
 
 **返回类型:**
 

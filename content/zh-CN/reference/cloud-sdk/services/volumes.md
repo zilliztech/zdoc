@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 VolumesClient 提供跨控制平面和数据平面的卷操作，包括读取和上传。
 
+`VolumesClient` 定义于 `zilliz_sdk.data.volumes`，是卷操作的统一客户端。它将控制面操作与数据面读取和上传归组在一起。
+
 ## 客户端\{#client}
 
 ```python

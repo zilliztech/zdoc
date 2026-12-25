@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 `/v2/vectordb/indexes/*` REST 操作管理 Milvus 索引。
 
+`MilvusIndexesClient` 提供用于管理 Milvus 索引的客户端操作。其路由分组在 `/v2/vectordb/indexes/*` 下，客户端定义在 `zilliz_sdk.data.milvus_rest` 模块中。
+
 ## 客户端\{#client}
 
 ```python

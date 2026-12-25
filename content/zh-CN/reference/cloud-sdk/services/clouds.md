@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局控制平面上云的生成操作。
 
+使用 `GeneratedCloudsClient` 访问云的全局控制平面操作。该客户端定义在 `zilliz_sdk.control._generated.global_plane.clouds` 中。
+
 ## 客户端\{#client}
 
 ```python

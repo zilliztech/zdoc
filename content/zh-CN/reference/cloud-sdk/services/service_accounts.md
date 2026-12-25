@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局控制平面上的服务账号操作。
 
+`GeneratedServiceAccountsClient` 定义在 `zilliz_sdk.control._generated.global_plane.service_accounts` 中，提供针对服务账户的全局控制面操作。
+
 ## 客户端\{#client}
 
 ```python

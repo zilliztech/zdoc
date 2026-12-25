@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 客户管理加密密钥的全局控制平面操作。
 
+通过 `GeneratedCustomerManagedEncryptionKeyOperationsClient` 为客户管理的加密密钥提供全局控制平面操作。
+
+该客户端可从 `zilliz_sdk.control._generated.global_plane.customer_managed_encryption_key_operations` 获取。
+
 ## 客户端\{#client}
 
 ```python

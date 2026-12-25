@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 为可观测性生成的区域控制平面操作，通过 `GeneratedObservabilityClient` 暴露。
 
+此服务汇总了可用于可观测性的区域控制面操作。使用 `zilliz_sdk.control._generated.region_plane.observability` 模块中的 `GeneratedObservabilityClient` 即可访问这些操作。
+
 ## 客户端\{#client}
 
 ```python

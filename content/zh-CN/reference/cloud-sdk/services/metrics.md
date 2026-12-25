@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 指标相关的全局控制平面操作，通过 `GeneratedMetricsClient` 暴露。
 
+`GeneratedMetricsClient` 是全局控制平面中指标服务的客户端入口点。其生成的实现位于 `zilliz_sdk.control._generated.global_plane.metrics` 模块中。
+
 ## 客户端\{#client}
 
 ```python

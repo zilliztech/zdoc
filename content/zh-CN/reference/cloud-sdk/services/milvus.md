@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Milvus 数据平面入口，支持 REST 操作和原生 pymilvus 连接。
 
+此服务是通过 REST 处理 Milvus 数据平面操作并建立原生 pymilvus 连接的入口。
+
 ## 客户端\{#client}
 
 ```python

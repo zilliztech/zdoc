@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 `GeneratedProjectsClient` 执行项目的全局控制平面操作。
 
+此服务通过位于 `zilliz_sdk.control._generated.global_plane.projects` 模块中的 `GeneratedProjectsClient` 提供为项目生成的全局控制面操作。
+
 ## 客户端\{#client}
 
 ```python

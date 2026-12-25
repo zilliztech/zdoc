@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 管理 `/v2/vectordb/snapshots/*` 和 `/v2/vectordb/jobs/snapshot/*` 路径下的 Milvus 集合快照操作。
 
+`MilvusSnapshotsClient` 为 Milvus 提供 collection 快照操作，涵盖 `/v2/vectordb/snapshots/*` 和 `/v2/vectordb/jobs/snapshot/*` 路径。
+
+该客户端定义在 `zilliz_sdk.data.milvus_rest` 中，并分组了用于处理 collection 快照和快照任务的端点。
+
 ## 客户端\{#client}
 
 ```python

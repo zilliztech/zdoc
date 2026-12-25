@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 区域服务的全局控制平面操作。
 
+`GeneratedRegionsClient` 定义在 `zilliz_sdk.control._generated.global_plane.regions` 中，提供针对区域的全局控制面操作。
+
 ## 客户端\{#client}
 
 ```python

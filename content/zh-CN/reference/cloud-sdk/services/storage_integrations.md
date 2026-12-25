@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 全局控制平面上的存储集成操作，通过 GeneratedStorageIntegrationsClient 提供。
 
+此服务汇总了为存储集成生成的全局控制面操作。这些操作通过 zilliz_sdk.control._generated.global_plane.storage_integrations 模块中的 GeneratedStorageIntegrationsClient 提供。
+
 ## 客户端\{#client}
 
 ```python
