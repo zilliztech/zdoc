@@ -724,6 +724,20 @@ async function prepareManifestOwnedBaseline(
   const baseline = readManifestAt(baselineRoot, group.publicationManifest, group);
   const restoreStageRelative = `${publicationGroupStagePath(group.site, groupName)}/baseline-restore`;
   removeSecureStageTree(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
+  if (group.site === 'zh-CN' && groupName === 'guides'
+    && JSON.stringify(current.files) === JSON.stringify(baseline.files)) {
+    // A Git publication may have seeded the complete baseline already. Prove every
+    // owned file (including the raw manifest) matches before omitting the restore.
+    // The group inventory and per-manual staging checks still run afterwards.
+    const targets = [...baseline.files, group.publicationManifest];
+    const masked = 0o7000 | process.umask();
+    const regular = targets.every(file => [baselineRoot, repositoryRoot].every(root => {
+      const target = resolveSecureRepositoryPath(root, file, 'Guides baseline file', {allowMissing: true});
+      const stat = lstatSync(target, {throwIfNoEntry: false});
+      return stat?.isFile() && (stat.mode & masked) === 0;
+    }));
+    if (regular && ownedTreeCommit(baselineRoot, targets) === ownedTreeCommit(repositoryRoot, targets)) return;
+  }
   try {
     const restoreStage = ensureSecureDirectory(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
     for (const file of baseline.files) copyRegularPublicationFile(baselineRoot, restoreStage, file);

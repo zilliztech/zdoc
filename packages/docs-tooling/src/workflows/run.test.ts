@@ -1,4 +1,4 @@
-import {existsSync, linkSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync} from 'node:fs';
+import {chmodSync, existsSync, linkSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import {describe, expect, it, vi} from 'vitest';
 
 import {publicationStagePaths, type CliDependencies, type CommandContext} from '../cli.ts';
 import {resolveManualPublication} from '../manuals/registry.ts';
-import {ownedTreeCommit} from '../publication/atomicReplace.ts';
+import {atomicReplace, ownedTreeCommit} from '../publication/atomicReplace.ts';
 import {
   capturePublicationDiagnostics,
   writePublicationAnchor,
@@ -634,6 +634,42 @@ describe('Chinese Guides source publication', () => {
 
     expect(atomicReplace).not.toHaveBeenCalled();
     expect(existsSync(path.join(root, 'tmp/docs-tooling/zh-CN/groups/guides/baseline-restore'))).toBe(false);
+  });
+
+  it.each(['identical', 'bytes', 'mode', 'manifest', 'missing'] as const)('only skips a fully matching baseline restore (%s)', async difference => {
+    const root = temporaryRoot();
+    const baseline = temporaryRoot();
+    const page = 'content/zh-CN/guides/tutorials/stable.md';
+    const manifest = 'generated/zh-CN/manifests/guides-source-publication.json';
+    const files = [
+      'content/zh-CN/guides/tutorials/home.md', page, 'content/zh-CN/byoc/stable.md', 'content/zh-CN/guides/tutorials/tools/stable.md',
+      'generated/zh-CN/sidebars/guides.sidebar.js', 'generated/zh-CN/sidebars/guides-byoc.sidebar.js',
+      'generated/zh-CN/sidebars/tools.sidebar.js',
+    ];
+    for (const dir of [root, baseline]) {
+      for (const file of files) write(dir, file, file.endsWith('.js') ? 'module.exports = []\n' : 'kept\n');
+      write(dir, manifest, serializeSourcePublicationManifest(files, {repositoryRoot: dir}));
+    }
+    if (difference === 'bytes') write(root, page, 'drift\n');
+    if (difference === 'mode') chmodSync(path.join(root, page), 0o755);
+    if (difference === 'manifest') write(root, manifest, unsafeManifest([...files].sort((a, b) => a.localeCompare(b, 'en'))));
+    if (difference === 'missing') {
+      for (const dir of [root, baseline]) rmSync(path.join(dir, page));
+    }
+    const replace = vi.fn(atomicReplace);
+    const restore = executePublicationGroup({site: 'zh-CN', group: 'guides', stage: 'fetch'}, {
+      repositoryRoot: root, atomicReplace: replace,
+      environment: {DOCS_TOOLING_GUIDES_STAGE: 'baseline', DOCS_TOOLING_BASELINE_ROOT: baseline},
+    });
+    if (difference === 'missing') {
+      await expect(restore).rejects.toThrow(/regular file|missing/i);
+      expect(replace).not.toHaveBeenCalled();
+      return;
+    }
+    await restore;
+    expect(replace).toHaveBeenCalledTimes(difference === 'identical' ? 0 : 1);
+    expect(ownedTreeCommit(root, [...files, manifest])).toBe(ownedTreeCommit(baseline, [...files, manifest]));
+    expect(readFileSync(path.join(root, 'tmp/docs-tooling/zh-CN/guides', page), 'utf8')).toBe('kept\n');
   });
 
   it('prepares a drifted live baseline including source-owned Tools content', async () => {
