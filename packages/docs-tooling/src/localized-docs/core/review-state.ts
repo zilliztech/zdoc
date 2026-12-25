@@ -80,7 +80,9 @@ export function unsubstantiatedFixes(baseline: BaselineJson, source: string, che
   return fixed.filter(item => {
     const sections = parsed.doc.sections.filter(s => s.anchor === item.section)
     if (sections.length > 1 || (sections[0]?.sha256 ?? null) === item.zh_section_sha256) return true
-    if (!item.check) return false
+    // A reviewer may intentionally remove the whole section after checking
+    // its contents. The section fingerprint above still rejects no-op fixes.
+    if (!item.check || item.check.rule === 'prose-loss') return false
     if (item.check.rule === 'python-syntax' && python && python.has(item.section)) return true
     return !sections.length || stillFails(item.check, sections[0], prose(sections[0]))
   })

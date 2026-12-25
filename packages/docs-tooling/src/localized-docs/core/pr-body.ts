@@ -460,9 +460,11 @@ function writerContext(todo: ReviewTodo): string {
         : '中英文分段不同，保留了中文原有的段落安排。'
     case 'content-check': return ''
     case 'manual-zh-conflict': return '中文经过人工修订，保留原文。'
-    case 'heading-rename': return todo.zhCurrent || todo.zhLocation
-      ? '标题或链接锚点有变化，请核对小节标题和旧链接。'
-      : '找不到对应的中文小节，请先核对标题和旧链接。'
+    case 'heading-rename':
+      if (todo.possibleZhAnchor) return '中英文锚点不同。请对照英文核实此处译文，原有链接已保留。'
+      return todo.zhCurrent || todo.zhLocation
+        ? '标题或链接锚点有变化，请核对小节标题和旧链接。'
+        : '找不到对应的中文小节，请先核对标题和旧链接。'
     case 'code-conflict': return '核对中国站定制代码，确认是否需要同步本次英文修改。'
     case 'en-deleted': return todo.autoApplied === 'removed' ? '英文已删除，中文已同步删除。'
       : '英文已删除，请判断中文是否仍需保留。'
@@ -490,11 +492,13 @@ function decisionStep(lines: string[], page: string, id: string, review: Assessm
   const priority = reviewPriority(review)
   if (priority === 'notice' || priority === 'aligned') return
   const actions = allowedActions(review)
-  const help = priority === 'fix'
-    ? '请先修改对应的中文，再登记修正。检查会复核原问题。'
-    : review.verdict === 'source-conflict'
-      ? '请向英文作者或产品负责人核实口径，必要时同步修订中英文，并记录确认依据。'
-      : '请核实中国站是否适用，并记录处理依据。'
+  const help = review.check?.rule === 'prose-loss'
+    ? '请先核对保留的中文和相邻小节。如需迁移或删除，请手动修改后登记处理依据。'
+    : priority === 'fix'
+      ? '请先修改对应的中文，再登记修正。检查会复核原问题。'
+      : review.verdict === 'source-conflict'
+        ? '请向英文作者或产品负责人核实口径，必要时同步修订中英文，并记录确认依据。'
+        : '请核实中国站是否适用，并记录处理依据。'
   lines.push('', help)
   if (actions.length > 1) lines.push(`可用操作为 ${actions.join('、')}。`)
   lines.push('', '将 `REVIEW_NOTE` 设为实际修改或核实依据后，在此 PR 的分支上运行', '',
@@ -599,6 +603,11 @@ export function renderPrBody(input: PrBodyInput): string {
   ]
   if (required || notices) lines.push('### 审校重点', '')
   else if (!aligned.length) lines.push('本次没有额外的审校重点。', '')
+  const covered = aligned.filter(t => t.kind === 'already-covered')
+  if (covered.length) {
+    const locations = [...new Set(covered.map(t => reviewLocation(t, input)))]
+    lines.push(`中文已列出英文新增的选项，沿用原译文。${locations.join('、')}`, '')
+  }
   if (aligned.some(t => t.kind === 'code-conflict')) lines.push('中国站定制代码已保留，本次删除的预览说明在中文示例中已不存在。', '')
   for (const { priority, items, previous, count } of groups) {
     if (!count) continue
@@ -654,7 +663,7 @@ export function renderPrBody(input: PrBodyInput): string {
       const hasZhCurrent = todo.zhCurrent !== undefined && todo.zhCurrent.trim().length > 0
       const hasZhCandidate = todo.zhCandidate !== undefined && todo.zhCandidate.trim().length > 0
       if (hasZhCurrent) {
-        lines.push(formatIndentedEvidence('原中文', todo.zhCurrent!))
+        lines.push(formatIndentedEvidence(todo.possibleZhAnchor ? '可能对应的中文' : '原中文', todo.zhCurrent!))
       }
       if (todo.autoApplied === 'removed') {
         lines.push('  - 更新后中文：（已同步删除）')

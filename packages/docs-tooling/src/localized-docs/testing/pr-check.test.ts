@@ -295,6 +295,16 @@ describe('localized-docs pr-check CLI & command', () => {
       expect((await check()).errors[0].code).toBe('REVIEW_FIX_REQUIRED')
       write([hint])
       expect((await check()).errors).toEqual([])
+
+      const loss = { ...item, origin: 'rule', verdict: 'uncertain', reason: '中文有两段，拟替换为一段。',
+        check: { rule: 'prose-loss', scope: 'changed' } }
+      write([loss])
+      expect((await check()).errors[0].code).toBe('REVIEW_CONFIRMATION_REQUIRED')
+      await expect(decide(loss.id, 'defer')).rejects.toThrow('必须确认')
+      await expect(decide(loss.id, 'fixed')).rejects.toThrow('未通过复查')
+      await resolveReview(['--root', root, '--page', 'delete-entities', '--id', loss.id, '--action', 'verified',
+        '--note', '已逐段核对，第二段仍适用于中国站，保留原文。'], dir)
+      expect((await check()).errors).toEqual([])
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
