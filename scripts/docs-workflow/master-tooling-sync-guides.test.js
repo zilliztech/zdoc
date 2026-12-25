@@ -3,59 +3,17 @@
 const assert = require('node:assert/strict')
 const {execFileSync, spawnSync} = require('node:child_process')
 const fs = require('node:fs')
-const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
-const yaml = require('js-yaml')
 const {identity, main, prepareMilvusRepo, receipt, validation} = require('./master-tooling-sync-guides')
 
-const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
-const configuration = yaml.load(fs.readFileSync(path.resolve(__dirname, '../..', workflow), 'utf8'))
-const {steps} = configuration.jobs.sync
+const {workflow, configuration, steps, watermark, fixture} = require('./master-tooling-sync-guides-fixture')
 const refs = steps.find(step => step.id === 'refs').run
 const checkStep = steps.find(step => step.id === 'guides_current')
 const controller = 'scripts/docs-workflow/master-tooling-sync-guides.js'
 const contract = 'deploy/contracts/master-tooling-sync.json'
-const watermark = 'generated/guides-publish-state.json'
 const en = 'e'.repeat(40)
 const zh = 'a'.repeat(40)
-
-function fixture(t, sources = []) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'master-guides-'))
-  t.after(() => fs.rmSync(root, {recursive: true, force: true}))
-  const cwd = path.join(root, 'repo')
-  const bare = path.join(root, 'origin.git')
-  fs.mkdirSync(cwd)
-  const env = {
-    PATH: process.env.PATH, HOME: root, GIT_ALLOW_PROTOCOL: 'file', GIT_CONFIG_NOSYSTEM: '1',
-    RUNNER_TEMP: root, GITHUB_OUTPUT: path.join(root, 'output'), GITHUB_STEP_SUMMARY: path.join(root, 'summary'),
-    GITHUB_RUN_ID: '12', GITHUB_RUN_ATTEMPT: '1', GITHUB_REPOSITORY: 'zilliztech/zdoc',
-    GITHUB_REF: 'refs/heads/master', GITHUB_REF_PROTECTED: 'true', GITHUB_EVENT_NAME: 'push',
-    GITHUB_WORKFLOW_REF: `zilliztech/zdoc/${workflow}@refs/heads/master`,
-    GUIDES_TOC_SOURCE: 'git', GUIDES_PUBLISH_MODE: 'git',
-    IMAGE_BED_URL: 'https://images.example.com', ZH_CN_IMAGE_BED_URL: 'https://cn.example.com',
-  }
-  const git = (...args) => execFileSync('git', args, {cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim()
-  git('init', '--bare', bare)
-  git('init', '-b', 'master')
-  git('config', 'user.name', 'Test')
-  git('config', 'user.email', 'fixture@example.com')
-  git('remote', 'add', 'origin', bare)
-  for (const source of sources) {
-    const file = path.resolve(__dirname, '../..', source)
-    fs.mkdirSync(path.dirname(path.join(cwd, source)), {recursive: true})
-    fs.copyFileSync(file, path.join(cwd, source))
-  }
-  git('add', '.')
-  git('commit', '--allow-empty', '-m', 'event')
-  env.GITHUB_SHA = git('rev-parse', 'HEAD')
-  git('branch', 'dev')
-  git('commit', '--allow-empty', '-m', 'queued change')
-  env.TOOLING_SHA = git('rev-parse', 'HEAD')
-  git('push', 'origin', 'master', 'dev')
-  env.DEV_SHA = env.GITHUB_SHA
-  return {git, cwd, env, bare}
-}
 
 // Copy only the checked-in pre-install tooling into an isolated, dependency-free checkout.
 function currentFixture(t, {omitContract = false} = {}) {
@@ -477,4 +435,21 @@ test('only the trusted upstream and reviewed tracking branch may prepare a share
   assert.throws(() => prepareMilvusRepo(cwd, cwd, () => ({status: 'unavailable'})), /Missing shared/)
   fs.writeFileSync(source, 'repository: https://example.org/fake\ntrack: v3.0.x\n')
   assert.throws(() => prepareMilvusRepo(cwd, cwd, () => assert.fail()), /Invalid shared/)
+})
+
+test('early rendering is confined to Git mode during the dispatched validation, without writer credentials', () => {
+  const dispatch = steps.find(step => step.id === 'validation')
+  const post = steps.find(step => step.id === 'guides')
+  const body = dispatch.run
+  assert.match(body, /gh workflow run[\s\S]*-f publish=false[\s\S]*run_id=%s[\s\S]*env -i[\s\S]*master-tooling-sync-guides-prebuild\.js &[\s\S]*gh run view/)
+  assert.match(body, /"\$AUTO_GUIDES" == true && "\$GUIDES_PUBLISH_MODE" == git/)
+  assert.match(body, /trap stop_prebuild EXIT/)
+  assert.match(body, /success \]\]; then break; fi[\s\S]*wait "\$prebuild_pid"[\s\S]*render_digest=/)
+  const isolated = body.slice(body.indexOf('env -i'), body.indexOf('master-tooling-sync-guides-prebuild.js &'))
+  assert.doesNotMatch(isolated, /GH_TOKEN|GITHUB_TOKEN|GITHUB_ENV|GITHUB_OUTPUT|AWS_|secrets\.|APP_SECRET/)
+  assert.match(isolated, /GIT_ALLOW_PROTOCOL=file/)
+  assert.equal(dispatch.env.AUTO_GUIDES, '$' + '{{ steps.refs.outputs.guides }}')
+  assert.equal(post.env.GUIDES_RENDER_DIGEST, '$' + '{{ steps.validation.outputs.render_digest }}')
+  assert.equal(post.env.VALIDATION_RUN_ID, '$' + '{{ steps.validation.outputs.run_id }}')
+  assert.equal(spawnSync('bash', ['-n'], {input: body}).status, 0)
 })

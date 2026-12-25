@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type {Plugin} from '@docusaurus/types';
+import type {LoadContext, Plugin} from '@docusaurus/types';
 import {chineseUiModules, englishUiModules, sharedUiModules, type DocsUiModule} from './index';
 
 type Options = {modules: DocsUiModule[]};
@@ -35,7 +35,7 @@ function exactModuleAliases(prefix: string, root: string): Record<string, string
   return aliases;
 }
 
-export default function docsUiPlugin(_context: unknown, options: Options): Plugin {
+export default function docsUiPlugin(context: Partial<Pick<LoadContext, 'siteDir'>>, options: Options): Plugin {
   const modules = options?.modules ?? [];
   const invalid = modules.filter(module => !supportedModules.has(module));
   if (invalid.length > 0) throw new Error(`Unsupported docs UI modules: ${invalid.join(', ')}`);
@@ -52,10 +52,12 @@ export default function docsUiPlugin(_context: unknown, options: Options): Plugi
     throw new Error('Docs UI English and Chinese modules are mutually exclusive');
   }
 
-  const repositoryRoot = findRepositoryRoot(__dirname);
   const sharedRoot = path.join(__dirname, 'shared');
   const englishNavigationSelected = selectedEnglishModules.length === englishUiModules.length;
   const chineseHomeSelected = selectedChineseModules.length === chineseUiModules.length;
+  // The Chinese validation site can link docs-ui from a different checkout.
+  // Read its generated navigation from the tree being rendered in both passes.
+  const repositoryRoot = findRepositoryRoot(chineseHomeSelected && context.siteDir ? context.siteDir : __dirname);
   const guidesSidebar = englishNavigationSelected
     ? path.join(repositoryRoot, 'generated/en/sidebars/guides.sidebar.js')
     : chineseHomeSelected

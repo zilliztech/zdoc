@@ -304,8 +304,18 @@ function passedStep(jobs, name, step) {
     job.steps.filter(s => s.name === step && s.status === 'completed' && s.conclusion === 'success').length === 1
 }
 
-async function attemptJobs(read, run, attempt) {
+async function attemptJobs(read, run, attempt, trustedBranch) {
   const result = await read(zdoc, `/actions/runs/${run.id}/attempts/${attempt}/jobs?per_page=100`)
+  // A run cancelled in the concurrency queue has no write job to inspect.
+  // Corroborate the empty inventory with its GitHub Actions check suite.
+  if (trustedBranch && run.run_attempt === 1 && run.conclusion === 'cancelled' && positive(run.check_suite_id) &&
+      result?.total_count === 0 && Array.isArray(result.jobs) && result.jobs.length === 0) {
+    const suite = await read(zdoc, `/check-suites/${run.check_suite_id}`)
+    check(suite?.id === run.check_suite_id && suite.app?.id === 15368 && suite.repository?.id === zdocId &&
+      suite.head_branch === run.head_branch && suite.head_sha === run.head_sha && suite.status === 'completed' &&
+      suite.conclusion === 'cancelled' && suite.latest_check_runs_count === 0, 'INCOMPLETE_WRITER_ATTEMPT_JOBS')
+    return []
+  }
   check(positive(result?.total_count) && result.total_count <= 100 && Array.isArray(result.jobs) && result.jobs.length === result.total_count &&
     result.jobs.every(job => job.run_id === run.id && job.run_attempt === attempt && job.head_sha === run.head_sha),
     'INCOMPLETE_WRITER_ATTEMPT_JOBS')
@@ -339,8 +349,12 @@ async function writerHistory(read, runId, runNumber, master, event) {
       ids.add(run.id)
       check(ids.size <= maxRunsPerScan, 'WRITER_HISTORY_REVIEW_REQUIRED')
 
+      const trustedBranch = run.head_branch === 'master' && run.head_repository?.id === zdocId
       if (run.run_number > runNumber) {
-        if (run.event !== 'pull_request') newerProduction = run.id
+        // A first attempt still waiting behind us on this revision cannot have written.
+        const queued = trustedBranch && run.head_sha === master && run.run_attempt === 1 &&
+          run.conclusion === null && (run.status === 'pending' || run.status === 'queued')
+        if (run.event !== 'pull_request' && !queued) newerProduction = run.id
         continue
       }
       if (run.run_number === runNumber) {
@@ -356,9 +370,9 @@ async function writerHistory(read, runId, runNumber, master, event) {
       if (run.status !== 'completed') return [`UNSETTLED_PRODUCTION_RUN_${run.id}`]
       attempts += run.run_attempt
       check(attempts <= maxAttemptsPerScan, 'WRITER_HISTORY_REVIEW_REQUIRED')
-      const trustedBranch = run.head_branch === 'master' && run.head_repository?.id === zdocId
       for (let attempt = 1; attempt <= run.run_attempt; attempt++) {
-        const jobs = await attemptJobs(read, run, attempt)
+        const jobs = await attemptJobs(read, run, attempt, trustedBranch)
+        if (jobs.length === 0) continue
         const writers = jobs.filter(job => job.name === 'write')
         const writer = writers.length === 1 ? writers[0] : undefined
         let settled = writer?.status === 'completed' && (writer.conclusion === 'skipped' ||

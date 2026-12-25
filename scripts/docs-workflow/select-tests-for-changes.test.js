@@ -11,6 +11,14 @@ const {branchPolicy, changedFilesBetween, headTreeFiles, loadMatrix, loadOwnersh
 
 const repositoryRoot = path.resolve(__dirname, '../..')
 
+test('cached Guides renders stay inside the tested site read fence', () => {
+  const result = selectTests(['scripts/build/run-with-publication-read-fence.mjs'])
+  assert.ok(result.commands.some(command => command.includes('buildFence.integration.test.ts')))
+  assert.ok(result.commands.some(command => command.includes('master-tooling-sync-guides.test.js')))
+  assert.ok(result.commands.includes('pnpm test:replay:pure-git-publish'))
+  assert.ok(result.commands.includes('pnpm test:workflow-policy'))
+})
+
 function patternHasMatch(pattern) {
   if (pattern.endsWith('/**')) return fs.existsSync(path.join(repositoryRoot, pattern.slice(0, -3)))
   if (!pattern.endsWith('*')) return fs.existsSync(path.join(repositoryRoot, pattern))
