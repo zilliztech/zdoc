@@ -1813,12 +1813,25 @@ test('Cloud page index growth must preserve the old files and add only unique pu
   const existing = file('old')
   const added = file('new')
   const receipts = [{ inputs: { dev: { files: [existing] }, fetch: { active: {} } } }]
-  const owner = { source_kind: 'cloud-page', placement_type: 'canonical', output_paths: [added.path], slug: 'new' }
-  const check = (files, records = [owner]) => verifyCloudPageIndex(root, files, { records }, receipts)
+  const cloud_page = { page: 'new', page_url: 'chapter/new', inputs_sha256: 'c'.repeat(64), record: 'new.json' }
+  const owner = { source_kind: 'cloud-page', placement_type: 'canonical', output_paths: [added.path], slug: 'new', cloud_page }
+  const page = { ...cloud_page, status: 'published', outputs: [{ path: added.path, sha256: added.sha256 }] }
+  const shared = { cache_eligible: true, fallbacks: [] }
+  const check = (files, records = [owner], pages = [page], authority = shared) =>
+    verifyCloudPageIndex({
+      baselineRoot: root, devFiles: files, previousSnapshot: { records },
+      receiptsByRecordId: receipts, baselineAuthority: authority, cloudPages: pages,
+    })
   writeRel(root, existing.path, '---\nslug: old\n---\n')
   writeRel(root, added.path, '---\nslug: new\n---\n')
   assert.equal(await check([existing, added]), true)
   assert.equal(await check([existing, added], []), false)
+  assert.equal(await check([existing, added], [owner], []), false)
+  assert.equal(await check([existing, added], [owner], [{ ...page, outputs: [] }]), false)
+  assert.equal(await check([existing, added], [owner], [{ ...page, inputs_sha256: 'd'.repeat(64) }]), false)
+  assert.equal(await check([existing, added], [owner], [{ ...page, status: 'fallback' }]), false)
+  assert.equal(await check([existing, added], [owner], [page], { ...shared, cache_eligible: false }), false)
+  assert.equal(await check([existing, added], [owner], [page], { ...shared, fallbacks: [{}] }), false)
   assert.equal(await check([existing, added], [{ ...owner, slug: 'other' }]), false)
   assert.equal(await check([added]), false)
   assert.equal(await check([{ ...existing, sha256: 'b'.repeat(64) }, added]), false)

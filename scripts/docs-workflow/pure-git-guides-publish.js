@@ -841,26 +841,40 @@ function isCloudTocAppend(plan, previous, candidate) {
 // For an already successful render, a strict superset cannot change a link:
 // an absent slug would have failed resolution. Prove the old files are still
 // byte-identical, and use the renderer's own reader to reject slug collisions.
-async function verifyCloudPageIndex(baselineRoot, devFiles, previousSnapshot, receipts) {
+async function verifyCloudPageIndex({
+  baselineRoot, devFiles, previousSnapshot, receiptsByRecordId, baselineAuthority, cloudPages,
+}) {
+  if (baselineAuthority.cache_eligible !== true || baselineAuthority.fallbacks.length) return false
   const current = new Map(devFiles.map(file => [file.path, file.sha256]))
   const paths = renderIdentity.devMdPaths(devFiles)
   const added = new Set()
-  for (const { inputs } of receipts.values()) {
+  for (const { inputs } of receiptsByRecordId.values()) {
     if (!Object.hasOwn(inputs.fetch, 'active')) return false
     const previous = new Map(inputs.dev.files.map(file => [file.path, file.sha256]))
     const original = renderIdentity.devMdPaths(inputs.dev.files)
     if (!original.length || original.some(file => !previous.get(file) || previous.get(file) !== current.get(file))) return false
     for (const file of paths) if (!previous.has(file)) added.add(file)
   }
-  if (!added.size) return true
+  // The Cloud validator checks each listed receipt. Also require coverage of
+  // the old snapshot so an omitted page cannot supply an unverified path.
+  const published = new Map(cloudPages.map(page => [page.page_url, page]))
+  if (published.size !== cloudPages.length) return false
   const owners = new Map()
   for (const row of previousSnapshot.records) {
     if (row.source_kind !== 'cloud-page' || row.placement_type !== 'canonical') continue
-    for (const file of row.output_paths) {
-      if (owners.has(file)) return false
-      owners.set(file, row.slug)
+    const identity = row.cloud_page
+    const page = published.get(identity.page_url)
+    if (page?.status !== 'published' || page.page !== identity.page || page.record !== identity.record ||
+        !page.inputs_sha256 || page.inputs_sha256 !== identity.inputs_sha256 ||
+        !isDeepStrictEqual(page.outputs.map(out => out.path).sort(), [...row.output_paths].sort())) return false
+    published.delete(identity.page_url)
+    for (const output of page.outputs) {
+      if (owners.has(output.path) || current.get(output.path) !== output.sha256) return false
+      owners.set(output.path, row.slug)
     }
   }
+  if (published.size) return false
+  if (!added.size) return true
   const { sharedGroupConfig } = require('../../packages/docs-tooling/src/lark/sharedGroups')
   const { createZdocContentReader } = loadTypeScript(
     path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/adapters/zdoc-content.ts'),
@@ -891,9 +905,10 @@ async function checkSharedReuse(options, sitePlan, hasPreparationWork) {
       snapshotPath: path.join(options.baselineRoot, EN_SNAPSHOT_PATH),
     })
     if (!cloud.cache_eligible) return miss
-    if (await verifyCloudPageIndex(options.baselineRoot, options.preparation.dev_files, match.previousSnapshot, match.receiptsByRecordId)) {
-      return match
-    }
+    const publication = readJsonIfExists(path.join(options.baselineRoot, CLOUD_PUBLICATION_AUTHORITY_PATH))
+    if (await verifyCloudPageIndex({
+      ...match, baselineRoot: options.baselineRoot, devFiles: options.preparation.dev_files, cloudPages: publication.pages,
+    })) return match
   } catch {
     // This proof is optional. The ordinary generator owns errors and recovery.
   }
