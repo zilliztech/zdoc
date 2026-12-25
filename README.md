@@ -321,6 +321,14 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    the normal planner active so it can recover pending changes. Missing state
    triggers an initial two-site build. A moved tip, invalid state or divergent
    history stops the run. Never edit the watermark manually.
+
+   While the candidate's site checks run, automatic Git sync can render a Chinese
+   Guides update in a private local repository. This dry run cannot publish.
+   After merge the writer regenerates the content and receipts on the actual dev
+   baseline. Only a matching single-site render from the same run can replace
+   the Docusaurus rendering step. The build still checks the merged inputs,
+   writes fresh provenance and checks links. Missing or inconsistent evidence
+   falls back to a full build. No operator action is required.
 4. Inspect the summary for the exact master, dev baseline, route and result. Each
    affected site must pass candidate inventory, sidebar and site checks. English
    includes the Japanese build and the real snapshot replay canary. An English

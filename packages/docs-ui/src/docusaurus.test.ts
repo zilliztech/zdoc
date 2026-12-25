@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 import docsUiPlugin from './docusaurus';
@@ -214,6 +215,28 @@ describe('docs UI Docusaurus integration', () => {
       path.join(process.cwd(), 'packages/docs-ui/src/en/theme/DocSidebar'),
       '@zilliz/docs-ui/guides-sidebar',
     )).resolves.toBe(path.join(process.cwd(), 'generated/zh-CN/sidebars/guides.sidebar.js'));
+  });
+
+  it('resolves the Chinese Guides rail from the site under validation when docs-ui is linked', async () => {
+    const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'docs-ui-validation-')));
+    try {
+      const siteDir = path.join(root, 'apps/docs');
+      const sidebar = 'generated/zh-CN/sidebars/guides.sidebar.js';
+      fs.mkdirSync(siteDir, {recursive: true});
+      fs.mkdirSync(path.dirname(path.join(root, sidebar)), {recursive: true});
+      for (const file of ['pnpm-workspace.yaml', sidebar]) {
+        fs.copyFileSync(path.join(process.cwd(), file), path.join(root, file));
+      }
+      const plugin = docsUiPlugin({siteDir}, {
+        modules: ['shared-theme', 'shared-components', 'chinese-home'],
+      });
+      const config = applyDocusaurusWebpackConfig(plugin, {resolve: {alias: {'@site': siteDir}}});
+      const importer = path.join(process.cwd(), 'packages/docs-ui/src/en/theme/DocSidebar');
+      await expect(resolveWithWebpack(config, importer, '@zilliz/docs-ui/guides-sidebar'))
+        .resolves.toBe(path.join(root, sidebar));
+    } finally {
+      fs.rmSync(root, {recursive: true, force: true});
+    }
   });
 
   it('keeps the legacy RestSpecs MDX import as a thin docs-ui runtime wrapper', () => {
