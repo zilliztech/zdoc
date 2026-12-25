@@ -71,8 +71,6 @@ allow:
   - 'We are loving Milvus!'
   - 'who loves Milvus?'
 
-  # Preserve explicit engine versions in schema-evolution availability statements.
-  - "- Adding user-defined scalar fields is supported in Milvus 2.6.x and later. Adding user-defined vector fields is supported in Milvus 2.6.18 and later."
   # The heading converter inserts an explicit anchor; allow only this engine badge.
   # Preserve the literal sample string and its grams in the NGRAM explanation.
   - 'An n-gram is an overlapping sequence of characters. With `n=3`, `"Milvus"` produces `"Mil"`, `"ilv"`, `"lvu"`, and `"vus"`.'
@@ -556,3 +554,9 @@ allow:
   - 'Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x.'
   # get-and-scalar-query base64-array-availability: cloud-authored availability line.
   - 'Available on clusters compatible with Milvus v3.0.x.'
+  # add-fields user-defined-fields availability: transitional — the current view keeps the
+  # pre-existing 2.6.18 wording (block not adaptable at the current pin); the next view
+  # carries the authored 2.6.x wording. Both anchor at major.minor, no fix-version claims.
+  - 'Adding user-defined scalar fields is supported in Milvus 2.6.x and later.'
+  - 'Adding user-defined vector fields is supported in Milvus 2.6.18 and later.'
+  - 'Adding user-defined vector fields is supported in Milvus 2.6.x and later.'

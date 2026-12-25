@@ -1,0 +1,1 @@
+- Adding user-defined scalar fields is supported in Milvus 2.6.x and later. Adding user-defined vector fields is supported in Milvus 2.6.x and later.
