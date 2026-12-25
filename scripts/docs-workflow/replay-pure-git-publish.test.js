@@ -16,6 +16,8 @@ const {
   STATE_ONLY_COMMIT_SUBJECT,
   ZH_COMMIT_SUBJECT,
   canSkipSharedGeneration,
+  isCloudTocAppend,
+  verifyCloudPageIndex,
   publishPureGitGuides,
   refineInheritedPublishPlan,
   seedWorktreeFromBaseline,
@@ -1781,6 +1783,84 @@ test('[WP4a-7] P0-2: Adding a cloud-docs page + TOC update followed by cloud-doc
   assert.equal(tocSharedRes.status, 'published', `PR #4 TOC shared edit failed: ${JSON.stringify(tocSharedRes.failure)}`)
   assert.equal(tocSharedRes.plan.en.needsUpstreamMilvusRepo, true)
   assert.equal(tocSharedRes.sites.en.sharedSkipped, false)
+})
+
+test('Cloud TOC reuse rejects a move, a changed target, a duplicate record and a mixed shared edit', () => {
+  const plan = { tocChanged: true, rebuildAll: false, cloudPages: ['new'], sharedPages: [], reasons: ['toc-en-guides', 'cloud-page:new'] }
+  const cloud = slug => ({
+    record_id: 'record-' + slug, slug, placement_type: 'canonical', source_kind: 'cloud-page',
+    cloud_page: { page: slug, channel: 'current' }, targets: ['zilliz.saas'],
+  })
+  const current = { navigation_records: [cloud('current')] }
+  const check = (rows, overrides = {}) => isCloudTocAppend({ ...plan, ...overrides }, current, { navigation_records: rows })
+  const rows = [cloud('current'), cloud('new')]
+  assert.equal(check(rows), true)
+  assert.equal(check(rows, { rebuildAll: true }), false)
+  assert.equal(check(rows, { sharedPages: ['shared'] }), false)
+  assert.equal(check(rows, { reasons: [...plan.reasons, 'unknown'] }), false)
+  assert.equal(check([rows[1]]), false)
+  assert.equal(isCloudTocAppend(plan, { navigation_records: [rows[0], cloud('later')] },
+    { navigation_records: [cloud('later'), ...rows] }), false)
+  assert.equal(check([cloud('renamed'), rows[1]]), false)
+  assert.equal(check([{ ...rows[0], targets: ['zilliz.byoc'] }, rows[1]]), false)
+  assert.equal(check([rows[0], { ...rows[1], record_id: rows[0].record_id }]), false)
+  assert.equal(check([rows[0], { ...rows[1], source_kind: 'shared-page' }]), false)
+})
+
+test('Cloud page index growth must preserve the old files and add only unique published slugs', async t => {
+  const root = makeTempDir(t, 'cloud-index-')
+  const file = name => ({ path: `content/en/guides/${name}.md`, sha256: 'a'.repeat(64) })
+  const existing = file('old')
+  const added = file('new')
+  const receipts = [{ inputs: { dev: { files: [existing] }, fetch: { active: {} } } }]
+  const owner = { source_kind: 'cloud-page', placement_type: 'canonical', output_paths: [added.path], slug: 'new' }
+  const check = (files, records = [owner]) => verifyCloudPageIndex(root, files, { records }, receipts)
+  writeRel(root, existing.path, '---\nslug: old\n---\n')
+  writeRel(root, added.path, '---\nslug: new\n---\n')
+  assert.equal(await check([existing, added]), true)
+  assert.equal(await check([existing, added], []), false)
+  assert.equal(await check([existing, added], [{ ...owner, slug: 'other' }]), false)
+  assert.equal(await check([added]), false)
+  assert.equal(await check([{ ...existing, sha256: 'b'.repeat(64) }, added]), false)
+  writeRel(root, added.path, '---\nslug: old\n---\n')
+  await assert.rejects(check([existing, added]), /Duplicate Cloud slug/)
+})
+
+test('Consecutive Cloud additions keep authenticated shared outputs without fetching Milvus', { timeout }, async t => {
+  const { fx } = await cloneConvergedFixture(t)
+  // First activation also updates shared MDX. Publish the steady tree once
+  // more so the retained dev inputs include the activated files.
+  const stable = await publishPureGitGuides({
+    repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev', masterSha: fx.initialMasterSha,
+    milvusRepo: fx.upstream.workDir, runnerTemp: fx.runnerTemp, runId: '700', forceBootstrap: true,
+    environment: cleanLarkEnv(), dependencies: offlineDeps(),
+  })
+  assert.equal(stable.status, 'published', JSON.stringify(stable.failure))
+  const devTip = syncDevCheckout(fx)
+  const toc = 'toc/en/guides/get-started.yaml'
+  const shared = 'generated/en/manifests/shared-pages/guides/shared-intro.json'
+  const receipt = git(fx.devRoot, 'rev-parse', `${devTip}:${shared}`)
+  const add = async (page, runId) => {
+    const dir = `cloud-docs/guides/pages/${page}`
+    const masterSha = commitMasterChange(fx, {
+      [toc]: fs.readFileSync(path.join(fx.masterRoot, toc), 'utf8') + `  - ${page}\n`,
+      [`${dir}/page.yaml`]: `schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/get-started/${page}\n`,
+      [`${dir}/source.md`]: `---\ntitle: ${page}\nsummary: Additional Cloud guide.\n---\n\n# ${page}\n\nNew page.\n`,
+    }, `docs: add ${page} to Guides`)
+    const result = await publishPureGitGuides({
+      repositoryRoot: fx.masterRoot, remote: 'replay', targetBranch: 'dev', masterSha,
+      runnerTemp: fx.runnerTemp, runId, environment: cleanLarkEnv(), dependencies: offlineDeps(),
+    })
+    assert.equal(result.status, 'published', JSON.stringify(result.failure))
+    assert.equal(result.plan.en.needsUpstreamMilvusRepo, true)
+    assert.equal(result.sites.en.sharedSkipped, true)
+    const tip = syncDevCheckout(fx)
+    assert.equal(git(fx.devRoot, 'rev-parse', `${tip}:${shared}`), receipt)
+    assert.match(git(fx.devRoot, 'show', `${tip}:content/en/guides/tutorials/get-started/${page}.md`), /New page\./)
+    return result.sites.en.sharedSkipReason
+  }
+  assert.equal(await add('studio-gallery', '705'), 'baseline-verbatim-match')
+  assert.equal(await add('create-notebooks', '706'), 'baseline-match-dev-page-index-only-drift')
 })
 
 test('[WP4a-8] P0-3: Retiring the last shared-docs page rebinds retained _publication.json without deadlocking subsequent cloud-docs and TOC publishes', { timeout }, async t => {

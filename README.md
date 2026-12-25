@@ -331,8 +331,16 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    falls back to a full build. No operator action is required.
 4. Inspect the summary for the exact master, dev baseline, route and result. Each
    affected site must pass candidate inventory, sidebar and site checks. English
-   includes the Japanese build and the real snapshot replay canary. An English
-   `page.yaml` edit can move a Chinese page with a different ID. When this is
+   includes the Japanese build and the real snapshot replay canary.
+
+   Adding English Cloud pages to the TOC can reuse published Shared Guides
+   without fetching Milvus. The publisher verifies the existing navigation,
+   render inputs, receipts and output files. New paths in the published page
+   index must belong to verified Cloud pages with unique slugs in each manual.
+   Missing or inconsistent evidence keeps the normal generation path. Site
+   checks still run.
+
+   An English `page.yaml` edit can move a Chinese page with a different ID. When this is
    the only possible Chinese impact, the publisher compares the last published
    master and the selected master. It skips Chinese work only if all changed
    page configurations are valid, retain their publish targets and differ at
