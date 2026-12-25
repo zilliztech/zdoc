@@ -3724,7 +3724,8 @@ test('the GA4 404 remediation Git writer inventory rejects renamed or extra push
 
 test('releasing held PR workflows cannot cancel the same-head review checks (#2790 and #2788)', () => {
   for (const name of ['localized-docs-validate', 'write-review-approval']) {
-    const {concurrency} = yaml.load(fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8'))
+    const workflow = yaml.load(fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8'))
+    const concurrency = workflow.concurrency ?? workflow.jobs.validate.concurrency
     // A held pull_request can enter concurrency after a newer pull_request_review.
     // The event must be unconditional, even when the translation head SHA is present.
     assert.ok(concurrency.group.includes('-${{ github.event_name }}-'), name)
@@ -3732,21 +3733,26 @@ test('releasing held PR workflows cannot cancel the same-head review checks (#27
   }
 })
 
-test('Chinese Guides scheduler only skips manual dispatch for GitHub App delivery', () => {
-  const {jobs} = yaml.load(fs.readFileSync('.github/workflows/translate-zh-guides.yml', 'utf8'))
-  const scan = jobs.schedule.steps.find(s => s.id === 'scan')
-  const command = scan.run.slice(scan.run.indexOf('args=('), scan.run.indexOf('pnpm docs-tooling'))
-  for (const app of ['true', 'false']) {
-    const result = spawnSync('bash', ['-c', command + 'printf "%s\\n" "${args[@]}"'], {
-      env: {PATH: process.env.PATH, out_dir: 'out', manual_state_file: 'state', APP_DELIVERY: app, TARGET_PAGE: 'demo',
-        DEV_COMMIT: 'a'.repeat(40), GITHUB_REPOSITORY: 'org/docs', DRY_RUN: 'false', DRAFT_PROVIDER: 'fake'},
-      encoding: 'utf8',
-    })
-    assert.equal(result.status, 0, result.stderr)
-    const args = result.stdout.trim().split('\n')
-    assert.equal(args.includes('--no-dispatch-validate'), app === 'true')
-    assert.ok(args.includes('demo'))
+test('translation approval runs both remaining required checks and the full read-only site workflow', () => {
+  const workflow = name => yaml.load(fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8'))
+  for (const name of ['shared-docs-validate', 'cloud-docs-validate']) {
+    const w = workflow(name)
+    assert.deepEqual(w.on.pull_request_review, {types: ['submitted']})
+    const job = w.jobs.validate
+    // Only a job that actually runs can use the required check name.
+    assert.equal(job.name, `\${{ (${job.if}) && '${name}' || 'unrelated-${name}-review' }}`)
+    assert.match(job.if, /github.event.review.commit_id == github.event.pull_request.head.sha/)
+    assert.match(job.if, /github.event.review.state == 'approved'/)
+    assert.equal(job.steps.find(s => s.id === 'identity').env.SOURCE_SHA, '${{ github.event.pull_request.head.sha || inputs.source_sha }}')
+    assert.deepEqual(w.permissions, {contents: 'read'})
   }
+  const site = workflow('localized-docs-validate').jobs.review_site
+  assert.equal(site.needs, 'validate')
+  assert.equal(site.uses, './.github/workflows/site-validation.yml')
+  assert.match(site.if, /needs.validate.outputs.approval == 'approved'/)
+  assert.deepEqual(site.permissions, {contents: 'read'})
+  assert.equal(site.secrets, undefined)
+  assert.ok(Object.hasOwn(workflow('site-validation').on, 'workflow_call'))
 })
 
 test('translation PRs require one live approval of this head, independent of the body', t => {
@@ -3829,9 +3835,12 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: "${{ github['token'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), ALL_SECRETS: '${{ toJSON(secrets) }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_SECRET: "${{ secrets['DEPLOY_KEY'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
-    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
-    [objectMutation(w => { w.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
-    [objectMutation(w => { w.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.validate.concurrency.group = 'docs-production-dev' }), 'job-level concurrency must not acquire docs-production-dev'],
+    [objectMutation(w => { w.jobs.validate.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.validate.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.review_site.secrets = 'inherit' }), 'only after live translation approval'],
+    [objectMutation(w => { w.jobs.review_site.if = 'always()' }), 'only after live translation approval'],
+    [objectMutation(w => { w.jobs.validate.outputs.approval = 'approved' }), 'only after live translation approval'],
     [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
     [objectMutation(w => { w.on.pull_request.types = ['opened', 'synchronize', 'reopened', 'ready_for_review'] }), 'edited in pull_request types'],
     [objectMutation(w => { w.on.pull_request_review.types = ['submitted'] }), 'submitted/dismissed reviews'],
@@ -3903,12 +3912,6 @@ test('translate-zh-guides workflow policy rejects queue, permission, kill-switch
     [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\necho '\${{ inputs.page }}'` }), 'pass GitHub expressions through step env'],
     [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/master` }), 'must never push directly to master or dev'],
     [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/dev` }), 'must never push directly to master or dev'],
-    [objectMutation(w => { step(w, 'schedule', 'Mint translation PR token').if = 'always()' }), 'scope the translation App token'],
-    [objectMutation(w => { step(w, 'schedule', 'Mint translation PR token').with.owner = 'org' }), 'scope the translation App token'],
-    [objectMutation(w => { step(w, 'schedule', 'Mint translation PR token').with['permission-actions'] = 'write' }), 'scope the translation App token'],
-    [objectMutation(w => { step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.APP_DELIVERY = 'true' }), 'scope the translation App token'],
-    [objectMutation(w => { w.jobs.daily_digest.env = {KEY: '${{ secrets.ZH_GUIDES_APP_PRIVATE_KEY }}'} }), 'isolate the private key'],
-    [s => s.replace('if [[ "$APP_DELIVERY" == true ]]', 'if true'), 'dispatch enabled outside App delivery'],
     [s => s.replace('--validation-workflow localized-docs-validate.yml', '--no-dispatch-validate'), 'localized-docs-validate.yml dispatch enabled'],
     [objectMutation(w => { step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.ZDOC_DRAFT_LLM_API_KEY = "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || '' }}" }), 'credential fallbacks'],
     [objectMutation(w => { delete step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.OSS_ACCESS_KEY_ID }), 'Aliyun OSS mirroring env'],

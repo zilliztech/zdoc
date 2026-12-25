@@ -119,17 +119,11 @@ When a PR edits both a Chinese page and its configured English source directory,
 
 ### Chinese Guides CI
 
-Submit **Approve** on the current commit after reviewing the Chinese page. GitHub runs `localized-docs-validate` and `write-review-approval` on review submission or dismissal. The first check enforces translation approval. A failure at **Check translation approval** before review means the page still needs a decision. Check the validation log for any other errors.
+Submit **Approve** on the current commit after reviewing the Chinese page. On a same-repository `github-actions[bot]` translation PR targeting `master`, the review starts `localized-docs-validate`, `write-review-approval`, `shared-docs-validate` and `cloud-docs-validate`. The localized check verifies the live review and any required findings. A failure at **Check translation approval** before review means the page still needs a decision.
 
-With the default `GITHUB_TOKEN`, the scheduler dispatches three validations directly and GitHub can hold the regular PR workflows. If **Approve workflows to run** appears, check the commit and authorize those workflows too. Wait for the PR checks and the review checks before merging manually. They run independently, so releasing held workflows cannot cancel a review on the same commit.
+Wait for all four checks and the **Site validation gate** under the localized review workflow. Site validation starts after the localized check verifies approval. It rehearses the reviewed head against master and dev. New commits require fresh review. Dismissing a review or requesting changes rechecks the approval gate.
 
-If an older PR still shows a failed summary with green checks, expand **Checks** and inspect both event types. For a cancelled `pull_request_review` run, confirm that the cancellation message names the same PR and commit, the approval still applies and no newer review supersedes it. Re-run only that cancelled review workflow after the PR workflows finish. A new commit needs a new review.
-
-#### Enable automatic PR checks
-
-Install a dedicated GitHub App on this repository with **Contents** and **Pull requests** write permissions. Set the repository secret `ZH_GUIDES_APP_PRIVATE_KEY` first, then set the Actions variable `ZH_GUIDES_APP_CLIENT_ID` to its client ID. The [token action](https://github.com/actions/create-github-app-token) requests a short-lived token for this repository only on live `master` runs. Dry runs do not exercise this path.
-
-The App creates or updates the PR, so [GitHub starts the PR workflows automatically](https://docs.github.com/en/actions/concepts/security/github_token). The scheduler skips its three duplicate dispatches. Verify the next new PR and rolling update both start checks without a workflow approval prompt. Review approval and manual merge still apply. Clear the client ID to restore the previous credential and dispatch behavior for future runs. Existing held runs still need authorization.
+GitHub may also display **Approve workflows to run** for the original PR event. Check the current commit and merge status. If GitHub still blocks the merge on held checks, verify the changes and authorize those workflows. They run separately from review checks. Merge manually only after validation succeeds.
 
 ### Record a finding
 

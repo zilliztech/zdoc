@@ -13,6 +13,8 @@ on:
       - master
       - 'feat/**'
       - 'rest-upstream-refresh/**'
+  # The localized validation workflow calls this on a verified translation review.
+  workflow_call:
   push:
     branches:
       - dev
@@ -28,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: site-validation-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, inputs.site || 'auto') }}
+  group: site-validation-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, inputs.site || 'auto') }}${{ github.event_name == 'pull_request_review' && format('-review-{0}', github.event.pull_request.head.sha) || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -67,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           base_sha="$BASE_SHA"
-          if [[ "$GITHUB_EVENT_NAME" == 'pull_request' && -n "$PR_HEAD_SHA" ]]; then
+          if [[ ( "$GITHUB_EVENT_NAME" == 'pull_request' || "$GITHUB_EVENT_NAME" == 'pull_request_review' ) && -n "$PR_HEAD_SHA" ]]; then
             second_parent="$(git rev-parse --verify 'HEAD^2' 2>/dev/null || true)"
             if [[ "$second_parent" == "$PR_HEAD_SHA" ]]; then
               base_sha="$(git rev-parse --verify 'HEAD^1')"
@@ -83,13 +85,14 @@ jobs:
         id: scope
         env:
           BASE_SHA: ${{ steps.comparison.outputs.base_sha || inputs.base_sha || github.event.pull_request.base.sha || github.event.before || github.sha }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           INPUT_BASE_SHA: ${{ inputs.base_sha }}
           DISPATCH_SITE: ${{ inputs.site }}
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == 'push' && "$GITHUB_REF" == 'refs/heads/master' ]]; then
             echo 'skip_content=true' >> "$GITHUB_OUTPUT"
-          elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' && "$GITHUB_BASE_REF" == 'master' ]]; then
+          elif [[ ( "$GITHUB_EVENT_NAME" == 'pull_request' || "$GITHUB_EVENT_NAME" == 'pull_request_review' ) && "${PR_BASE_REF:-$GITHUB_BASE_REF}" == 'master' ]]; then
             echo 'skip_content=true' >> "$GITHUB_OUTPUT"
           elif [[ "$GITHUB_EVENT_NAME" == 'pull_request' || ( "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && "$DISPATCH_SITE" == 'auto' ) ]]; then
             if [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && -z "$INPUT_BASE_SHA" ]]; then
@@ -242,7 +245,7 @@ jobs:
       - run: pnpm check:reconciliation-policy
       - run: pnpm check:sync-policy
       - name: Check Guides sync and Fetch ownership before merge
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
         run: node --test scripts/docs-workflow/master-tooling-sync-guides.test.js scripts/docs-workflow/fetch-guides-publish-mode.test.js
       - run: pnpm test:translation
       - run: pnpm test:replay
@@ -785,7 +788,7 @@ jobs:
     # push-to-master runs are rehearsed by the sync itself and dispatched
     # candidate validation checks an already-composed tree, so only pull
     # requests rehearse here.
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_review' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     # The Chinese REST adapter validates the image origin even for pages

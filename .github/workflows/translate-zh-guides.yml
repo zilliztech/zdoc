@@ -117,23 +117,10 @@ jobs:
           restore-keys: |
             zh-guides-manual-notify-state-
 
-      # With a dedicated App, GitHub starts native PR checks on create and push.
-      # Keep the private key out of the scheduler, previews and non-master runs.
-      - name: Mint translation PR token
-        id: translation_app
-        if: github.ref == 'refs/heads/master' && steps.dispatch_inputs.outputs.dry_run == 'false' && vars.ZH_GUIDES_APP_CLIENT_ID != ''
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.ZH_GUIDES_APP_CLIENT_ID }}
-          private-key: ${{ secrets.ZH_GUIDES_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-
       - name: Scan localized zh-CN Guides and maintain rolling PRs
         id: scan
         env:
-          GH_TOKEN: ${{ steps.translation_app.outputs.token || secrets.ZH_GUIDES_TRANSLATE_APP_TOKEN || github.token }}
-          APP_DELIVERY: ${{ steps.translation_app.outputs.token != '' }}
+          GH_TOKEN: ${{ secrets.ZH_GUIDES_TRANSLATE_APP_TOKEN || github.token }}
           TARGET_PAGE: ${{ steps.dispatch_inputs.outputs.page }}
           DRY_RUN: ${{ steps.dispatch_inputs.outputs.dry_run }}
           DRAFT_PROVIDER: ${{ steps.dispatch_inputs.outputs.provider }}
@@ -166,9 +153,6 @@ jobs:
             --validation-workflow localized-docs-validate.yml
             --out "$out_dir"
           )
-          if [[ "$APP_DELIVERY" == true ]]; then
-            args+=(--no-dispatch-validate)
-          fi
           if [[ -n "$TARGET_PAGE" ]]; then
             args+=(--page "$TARGET_PAGE")
           fi
