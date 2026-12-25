@@ -11,7 +11,7 @@ import {
 } from '../cli.ts';
 import {publicationPreservedPaths, resolveManualPublication} from '../manuals/registry.ts';
 import type {SiteId} from '../manuals/schema.ts';
-import {atomicReplace, ownedTreeCommit, type AtomicReplaceOptions} from '../publication/atomicReplace.ts';
+import {atomicReplace, matchesOwnedFileBaseline, ownedTreeCommit, type AtomicReplaceOptions} from '../publication/atomicReplace.ts';
 import {optionalGuidesSidebarTargets, publicationOwnedTargets} from '../publication/diagnostics.ts';
 import {assertNotRetiredPublicationEvidence} from '../publication/retiredManifests.ts';
 import {
@@ -724,6 +724,14 @@ async function prepareManifestOwnedBaseline(
   const baseline = readManifestAt(baselineRoot, group.publicationManifest, group);
   const restoreStageRelative = `${publicationGroupStagePath(group.site, groupName)}/baseline-restore`;
   removeSecureStageTree(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
+  if (group.site === 'zh-CN' && groupName === 'guides'
+    && JSON.stringify(current.files) === JSON.stringify(baseline.files)) {
+    // A Git publication may have seeded the complete baseline already. Prove every
+    // owned file (including the raw manifest) matches before omitting the restore.
+    // The group inventory and per-manual staging checks still run afterwards.
+    const targets = [...baseline.files, group.publicationManifest];
+    if (await matchesOwnedFileBaseline(repositoryRoot, baselineRoot, targets)) return;
+  }
   try {
     const restoreStage = ensureSecureDirectory(repositoryRoot, restoreStageRelative, 'Immutable baseline restore stage');
     for (const file of baseline.files) copyRegularPublicationFile(baselineRoot, restoreStage, file);
@@ -745,6 +753,7 @@ async function prepareManifestOwnedBaseline(
     await replace({
       publicationRoot: repositoryRoot,
       baselineCommit: ownedTreeCommit(repositoryRoot, ownedTargets),
+      keepIdenticalFiles: group.site === 'zh-CN' && groupName === 'guides',
       replacements,
       removals,
       validatePublication(snapshot) {
@@ -862,6 +871,7 @@ async function publishManifestOwnedGroup(
   await replace({
     publicationRoot: repositoryRoot,
     baselineCommit: ownedTreeCommit(repositoryRoot, ownedTargets),
+    keepIdenticalFiles: group.site === 'zh-CN' && groupName === 'guides',
     replacements,
     removals,
     validatePublication(snapshot) {

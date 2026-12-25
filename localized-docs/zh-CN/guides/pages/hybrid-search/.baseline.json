@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "hybrid-search",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
     "en_path": "content/en/guides/tutorials/development/search-and-query/hybrid-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/hybrid-search.json",
-    "file_sha256": "ea65063449fd6808ad39e7806d6757eb85628b882b29aeb2b6e63ea0c8a5dd26",
+    "file_sha256": "de130cb8f3588dfc3013f6461cdb2770908869fdd77586252a8442c252a77b9a",
     "channels": {
-      "current_sha256": "4ad8aaac8e3ecd54fa83fd0d1fe6d5278b00762969d9fd78fb423bad8271db0e",
-      "next_sha256": "4ad8aaac8e3ecd54fa83fd0d1fe6d5278b00762969d9fd78fb423bad8271db0e"
+      "current_sha256": "b1dc23539d0d1c14c9a3d1c95c3c604734cda85bde1d1ccce2ec839cadda6c77",
+      "next_sha256": "b1dc23539d0d1c14c9a3d1c95c3c604734cda85bde1d1ccce2ec839cadda6c77"
     }
   },
   "zh_reviewed": {
     "source_sha256": "22df7564f3179132432ab3e8bad9e26b0cba8d7b00c028f1fd022dd6e9233c11",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:03.258Z"
+    "updated_at": "2026-12-25T00:10:55.142Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -254,7 +254,7 @@
     },
     {
       "anchor": "step-1-create-multiple-annsearchrequest",
-      "en_sha256": "d223c1cd20a01fb35c26f1f3c9504d2f42a9ee9737e45016d6ffcffd2e31627f",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "31ab189df1bd2f42c305afdbcc2fe021ba3fba38adb04efaca314fc9edc8dcbb",
       "code_blocks": [
         {
@@ -471,5 +471,25 @@
         }
       ]
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+      "sha256": "ea65063449fd6808ad39e7806d6757eb85628b882b29aeb2b6e63ea0c8a5dd26"
+    },
+    "items": [
+      {
+        "id": "25f65aaaaba2",
+        "section": "step-1-create-multiple-annsearchrequest-instances",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+          "sha256": "de130cb8f3588dfc3013f6461cdb2770908869fdd77586252a8442c252a77b9a"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }
