@@ -1490,6 +1490,15 @@ module.exports = [
         "customProps": {
           "channel": "next"
         }
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/get-started/create-and-manage-notebooks",
+        "label": "Create and Manage Notebooks",
+        "key": "doc:tutorials/get-started/create-and-manage-notebooks",
+        "customProps": {
+          "channel": "next"
+        }
       }
     ]
   },

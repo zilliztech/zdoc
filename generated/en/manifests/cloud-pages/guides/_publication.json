@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "1f6104a25a1cac78e4d99f4b063e94bf2bb1a337",
-  "dev_baseline_commit": "b81a85302929944efcf526075ce3027688840ee4",
+  "master_commit": "3a58d2a4e137282599777a6d8903464eb270c09b",
+  "dev_baseline_commit": "ec68befe78c4424a3e69c8d0d53b19ce2cb7fb19",
   "cache_eligible": true,
   "pages": [
     {
@@ -1231,6 +1231,20 @@
         }
       ],
       "inputs_sha256": "c2eaf77e236cc0a48c3ae74ee65fe1ff4b64913be7896335be99757a510955b8"
+    },
+    {
+      "page_url": "tutorials/get-started/create-and-manage-notebooks",
+      "page": "create-and-manage-notebooks",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/create-and-manage-notebooks.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md",
+          "sha256": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c"
+        }
+      ],
+      "inputs_sha256": "1514bb4e5faf809551efb46bc74c994e2a75049fbe2a557e6c8ba0c3afc5d9ad"
     },
     {
       "page_url": "tutorials/get-started/cu-types-explained",

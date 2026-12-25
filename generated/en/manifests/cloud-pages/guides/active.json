@@ -2858,6 +2858,40 @@
       ]
     },
     {
+      "page_url": "tutorials/get-started/create-and-manage-notebooks",
+      "page": "create-and-manage-notebooks",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Create and Manage Notebooks": "create-and-manage-notebooks",
+        "create-and-manage-notebooks": "create-and-manage-notebooks",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Create a notebook": "create-a-notebook",
+        "create-a-notebook": "create-a-notebook",
+        "Organize notebooks with folders": "organize-notebooks-with-folders",
+        "organize-notebooks-with-folders": "organize-notebooks-with-folders",
+        "Find and open a notebook": "find-and-open-a-notebook",
+        "find-and-open-a-notebook": "find-and-open-a-notebook",
+        "Spark and Ray access": "spark-and-ray-access",
+        "spark-and-ray-access": "spark-and-ray-access",
+        "Variables and secrets": "variables-and-secrets",
+        "variables-and-secrets": "variables-and-secrets",
+        "Rename, clone, or delete a notebook": "rename-clone-or-delete-a-notebook",
+        "rename-clone-or-delete-a-notebook": "rename-clone-or-delete-a-notebook",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "toc7cc6e32282d755212d39e65c",
+      "record": "generated/en/manifests/cloud-pages/guides/create-and-manage-notebooks.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/create-and-manage-notebooks"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/get-started/cu-types-explained",
       "page": "cu-types-explained",
       "feishu_doc_token": "UgqvwKh2QiKE1kkYNLJcaHt0nkg",
