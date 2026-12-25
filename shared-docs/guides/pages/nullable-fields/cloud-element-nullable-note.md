@@ -1,0 +1,1 @@
+In addition to row-level `nullable`, a top-level single-level scalar `ARRAY` field can set `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2) to allow individual elements inside a non-null array to be `NULL`.

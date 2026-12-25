@@ -1,0 +1,1 @@
+A scalar `VARCHAR` subfield configured with both `enable_analyzer=True` and `enable_match=True` supports `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` inside `element_filter` and all five `MATCH_*` quantifiers (`MATCH_ANY`, `MATCH_ALL`, `MATCH_LEAST`, `MATCH_MOST`, and `MATCH_EXACT`).

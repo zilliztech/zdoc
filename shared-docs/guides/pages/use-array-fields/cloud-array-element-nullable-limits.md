@@ -1,0 +1,5 @@
+- **Nullable Elements (`element_nullable`)**:
+  - `element_nullable` applies to single-level scalar `ARRAY` fields and is configured independently of field-level `nullable`. Once set at field creation time, `element_nullable` cannot be changed afterward.
+  - Do not create scalar indexes on `ARRAY` fields with `element_nullable=True`; scalar indexes on such fields are not supported. Filters on these fields are evaluated against raw data (subscript predicates such as `ratings[0]` never use a scalar index), and an index on such a field does not track null elements.
+  - The `ARRAY_APPEND` and `ARRAY_REMOVE` partial-update operators are not supported on `ARRAY` fields with `element_nullable=True`; such requests are rejected. Use `PATH_REPLACE` or full-field replacement instead.
+  - Element-nullable `ARRAY` fields require Storage V2 or V3 (not Storage V1), are not supported when growing-source flush (`common.storage.enableGrowingSourceFlush`) is enabled with Storage V3 (`common.storage.useLoonFFI`), and are not supported in external collections.
