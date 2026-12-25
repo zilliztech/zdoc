@@ -210,6 +210,15 @@ test('diff then candidates then decisions then assemble then apply round trip th
             '--fragments', fragmentsDir, '--out', changeSetFile])
         assert.equal(assemble.status, 0, assemble.stderr)
         assert.match(assemble.stdout, /assembled 1 entr\(ies\) from 0 decision\(s\) \(\)/)
+        const omitted = runCli(['rest-upstream-assemble', '--diff', path.join(outDir, 'diff.json'),
+            '--reports', path.join(dir, 'reports-omitted.json'),
+            '--fragments', fragmentsDir, '--out', path.join(dir, 'change-set-omitted.json')])
+        assert.equal(omitted.status, 0, omitted.stderr)
+        assert.match(omitted.stdout, /assembled 1 entr\(ies\) from 0 decision\(s\) \(\)/)
+        assert.deepEqual(
+            JSON.parse(fs.readFileSync(path.join(dir, 'change-set-omitted.json'), 'utf8')),
+            JSON.parse(fs.readFileSync(changeSetFile, 'utf8')),
+        )
         const changeSet = JSON.parse(fs.readFileSync(changeSetFile, 'utf8'))
         assert.equal(changeSet.schemaVersion, '1.0')
         const reports = JSON.parse(fs.readFileSync(path.join(dir, 'reports.json'), 'utf8'))

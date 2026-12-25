@@ -465,9 +465,9 @@ function registerCandidatesCommand(command) {
 
 function registerAssembleCommand(command) {
     command
-        .description('Assemble the deterministic change set from decision stances (JSONL), the branch plan (optional), plus the diff and fragment copies')
+        .description('Assemble the deterministic change set from decision stances (JSONL, optional when the decide stage is skipped), the branch plan (optional), plus the diff and fragment copies')
         .requiredOption('--diff <path>', 'diff.json the decisions cite')
-        .requiredOption('--decisions <file>', 'Decisions JSONL (one stance per line)')
+        .option('--decisions <file>', 'Decisions JSONL (one stance per line); omitted means no stances', null)
         .requiredOption('--out <file>', 'Change set JSON output path')
         .option('--branch-plan <file>', 'Branch-placement plan JSON from the branch-plan stage', null)
         .option('--reports <file>', 'Human-review lists output path (prose drift, retirements, unplaced fields, pending confirmations)', null)
@@ -476,7 +476,7 @@ function registerAssembleCommand(command) {
         .option('--adjudications <path>', 'Semantic adjudications backing the stance-citation gate (inert when the file is absent)', DEFAULTS.adjudications)
         .action(opts => {
             const diff = JSON.parse(fs.readFileSync(opts.diff, 'utf8'))
-            const decisions = loadDecisions(opts.decisions)
+            const decisions = opts.decisions == null ? [] : loadDecisions(opts.decisions)
             const branchPlan = opts.branchPlan ? parseBranchPlanFile(opts.branchPlan) : null
             const ledger = opts.ledger ? loadRestUpstreamLedger(opts.ledger) : null
             const adjudications = opts.adjudications ? loadRestUpstreamAdjudications(opts.adjudications) : null
