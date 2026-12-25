@@ -11,3 +11,13 @@ publish:
     path: tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer
   - manual: guides-byoc
     path: tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer
+
+# Tokenizer capability statements need no engine version anchor on Cloud; the
+# engine is managed (block exists on the next pin only).
+transforms:
+  - operation: replace
+    channel: next
+    target:
+      block: thai-position-mode-note
+    content:
+      file: cloud-thai-position-mode-note.md

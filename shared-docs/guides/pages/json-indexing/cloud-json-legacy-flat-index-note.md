@@ -1,0 +1,1 @@
+Building a single flat index over an entire JSON field by setting `json_cast_type` to `JSON` with no `json_path` (or with a subtree path) is legacy behavior. Zilliz Cloud no longer builds physical indexes of this kind, but it keeps old definitions working:

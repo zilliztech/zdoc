@@ -21,3 +21,29 @@ transforms:
       block: structarray-array-subfield-scope
     content:
       file: cloud-structarray-array-subfield-scope.md
+  # Element-nullable limits: drop the engine fix-version availability sentence
+  # and reword bare engine mentions; the Storage V2/V3 and external-collection
+  # facts carry verbatim (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: array-element-nullable-limits
+    content:
+      file: cloud-array-element-nullable-limits.md
+  # Advanced Array operators are engine capability, not a versioned release
+  # note; no anchor (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: array-operators-reference
+    content:
+      file: cloud-array-operators-reference.md
+  # The engine fix version is a managed-engine fact on Cloud; the client
+  # requirements (PyMilvus/Go/RESTful) stay because clients are versioned
+  # independently (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: array-nullable-elements-intro
+    content:
+      file: cloud-array-nullable-elements-intro.md
