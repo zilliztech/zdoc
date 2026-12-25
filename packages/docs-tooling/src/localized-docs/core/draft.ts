@@ -549,17 +549,8 @@ function isPurelyWhitespaceBetween(text: string, from: number, to: number): bool
 function possibleHeading(candidate: ParsedDocStructure, todo: ReviewTodo) {
   if (todo.kind !== 'heading-rename' || !todo.sectionAnchor) return
   const old = /^\s*#{1,6}[^\n]*?\\?\{#([^}\n]+)\}\s*$/m.exec(todo.zhCurrent ?? '')?.[1]
-  if (old) return candidate.sections.find(section => section.anchor === old)
-  const normalize = (slug: string) => slug.toLowerCase()
-    .replace(/-(?:public|private)-preview$|-(?:ga|generally-available)(?=-|$)/g, '')
-    .replace(/(^|-)v(?=\d)/g, '$1')
-  const target = normalize(todo.sectionAnchor)
-  const similar = candidate.sections.filter(section => {
-    const anchor = normalize(section.anchor)
-    return anchor === target || anchor + 's' === target || target + 's' === anchor ||
-      (target.includes('-') && anchor.endsWith('-' + target))
-  })
-  return similar.length === 1 ? similar[0] : undefined
+  const anchor = todo.possibleZhAnchor ?? old
+  if (anchor) return candidate.sections.find(section => section.anchor === anchor)
 }
 
 export async function executeDraftEngine(input: DraftEngineInput): Promise<DraftPageResult> {

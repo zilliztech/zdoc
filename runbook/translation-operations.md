@@ -105,9 +105,11 @@ For `translate/zh-guides-*` PRs into `master`, start with the summary and follow
 | PR heading | What to do | Merge requirement |
 | --- | --- | --- |
 | 必须修正 | Correct the Chinese section and record `fixed`. The validator checks the section edit and repeats the local check. | `REVIEW_FIX_REQUIRED` until corrected |
-| 必须确认 | For contradictory English, check with the owner, correct the sources as needed and record `verified` with the basis for the decision. For regional limits and benchmarks, follow the allowed actions in the finding. | `REVIEW_CONFIRMATION_REQUIRED` until recorded |
+| 必须确认 | Verify the retained text, regional limits and benchmarks. Resolve contradictory English with the owner first. Approve the current commit once you agree with all retained text. | One live **Approve** covers all `github-review` confirmations. Older findings without that route still need a recorded decision. |
 | 仅提醒 | Review potential regional differences, uncertain passages, section links, examples and historical issues. You can approve without recording each reminder. | Advisory |
 | 初判已同步 | This count summarizes matching passages. Check any drafted text in Files changed. | No separate decision |
+
+If drafting would reduce the number of Chinese paragraphs, the scheduler preserves them for confirmation. Check adjacent sections before moving or deleting an explanation. A link marked **可能对应** points to a likely older heading and leaves the original anchor intact. When the English change only adds an alternative already listed in Chinese, the draft can reuse that wording.
 
 The scheduler preserves protected Chinese text. It can ask the configured draft provider for a separate, read-only assessment of retained prose. Model-only concerns and an unavailable assessment are advisory. The draft count excludes review requests. Suggestions in the description have not been applied.
 
@@ -119,7 +121,7 @@ When a PR edits both a Chinese page and its configured English source directory,
 
 ### Chinese Guides CI
 
-Opening, updating or editing a translation PR and running the scheduler’s validation dispatch use `localized-docs-preview`. This check validates the candidate and any required findings and uploads the preview. A successful preview leaves the required `localized-docs-validate` check outstanding until review. You can submit your review while the preview is running.
+Opening, updating or editing a translation PR and running the scheduler’s validation dispatch use `localized-docs-preview`. This check validates the candidate, blocks unresolved fixes and uploads the preview. Pending GitHub confirmations appear in the report and can wait for review. A successful preview leaves the required `localized-docs-validate` check outstanding until review. You can submit your review while the preview is running.
 
 Submit **Approve** on the current commit after reviewing the Chinese page. On a same-repository `github-actions[bot]` translation PR targeting `master`, the review starts `localized-docs-validate`, `write-review-approval`, `shared-docs-validate` and `cloud-docs-validate`. The required localized check repeats the candidate validation and verifies the live review for that commit. If **Check translation approval** fails, check the reviewer’s write access, the reviewed commit and any outstanding change requests.
 
@@ -127,7 +129,11 @@ Wait for all four checks and the **Site validation gate** under the localized re
 
 GitHub may also display **Approve workflows to run** for the original PR event. Check the current commit and merge status. If GitHub still blocks the merge on held checks, verify the changes and authorize those workflows. They run separately from review checks. Merge manually only after validation succeeds.
 
+The translation workflow reads the latest effective opinions from GitHub. It accepts a non-author human reviewer with write access on the exact head of a same-repository translation PR. An active request for changes on that head blocks approval. The validation artifact’s `report.json` records `githubConfirmation` with the PR, head SHA, review and reviewer IDs and the confirmed finding IDs. The check never pushes another commit. A preview, an edited description and an approval of an earlier commit cannot confirm the draft.
+
 ### Record a finding
+
+For `必须确认` items marked `"confirm_via": "github-review"`, use **Approve** after verifying the text. No command is needed. Use the manual path below for required fixes, legacy findings, or to document a regional exception. A local `pr-check` without live review evidence still reports outstanding confirmations.
 
 The validation report and both channel previews remain available when only review decisions are pending. Work on the PR branch. Expand the finding and use its page, ID and suggested command. Set `REVIEW_NOTE` to a specific explanation of the correction or the verified source of the decision. For example, after correcting a button description, run the command with the ID from your PR.
 
@@ -137,7 +143,7 @@ pnpm docs-tooling localized-docs resolve-review --page release-notes-2130 \
 ```
 
 - `fixed` records a correction. An unrelated edit cannot clear a required fix. Keep the section anchor so that validation can find the corrected text.
-- `verified` records a conclusion and its basis. For conflicting English claims, identify which claim applies and how the owner confirmed it. This is the only accepted decision for that conflict.
+- `verified` records a conclusion and its basis. For conflicting English claims, identify which claim applies and how the owner confirmed it. This is the only manual decision accepted for that conflict.
 - `keep-local` records why the Chinese site deliberately differs when the finding allows a regional exception. The next English change to that section triggers another review while preserving the local wording.
 - `defer` leaves an advisory finding open with a reason. Neither required category accepts it. A `deferred` PR label also leaves these checks in force.
 
@@ -146,6 +152,8 @@ Commit the resulting `.baseline.json` with any `source.md` edits. The command ne
 ### Follow up on unresolved findings
 
 `en_baseline` identifies the latest English snapshot used for the diff. While work is pending, `review_state.last_synced_en` retains the previous synchronized version or `null` for a first draft. Entries refer to the exact English commit and file hash. Existing baselines without review state remain valid. Older unresolved records with limited evidence may still report `REVIEW_DECISION_REQUIRED`.
+
+`confirm_via` describes how to verify an item. The actual approval lives in the PR review history. The checked-in JSON remains the draft snapshot, so `last_synced_en` may still show the previous English version. The scheduler treats routed confirmations admitted to protected `master` as complete in memory. The next draft can retire them. Open branches remain pending until merge. Manual exceptions, required fixes and advisory reminders retain their own lifecycles.
 
 The daily digest and `schedule-summary.json` list remaining items under `pending_review` without creating duplicate PRs on unchanged English. An existing deferred PR keeps its reminder schedule. A later update to the disputed section pauses automatic writing until review. Changes to other sections can proceed and carry the finding forward. If validation reports `REVIEW_ITEM_LOST`, restore the original record from the base branch or the bot commit on the PR before recording a decision. Editing the severity or deleting a record cannot substitute for resolving it.
 

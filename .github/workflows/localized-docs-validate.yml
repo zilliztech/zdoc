@@ -162,6 +162,7 @@ jobs:
             // Reviews are chronological. Comments do not replace an opinion.
             // An edited description, checkbox or event payload cannot grant approval.
             let approval = 'not-required';
+            let approvingReview;
             if (process.env.PREVIEW === 'true') {
               approval = 'preview';
             } else if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-')) {
@@ -188,10 +189,24 @@ jobs:
                   approval = 'changes-requested';
                   break;
                 }
-                if (review.state === 'APPROVED') approval = 'approved';
+                if (review.state === 'APPROVED') {
+                  approval = 'approved';
+                  approvingReview = review;
+                }
               }
             }
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `approval=${approval}\n`);
+            // Pass only validated identifiers to pr-check, never credentials or review text.
+            // A later change request overrides any earlier positive opinion.
+            if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-') &&
+                pr.head.repo?.full_name === repo && (approval === 'approved' || approval === 'preview')) {
+              const record = {state: approval, head: pr.head.sha, pr: pr.number};
+              if (approval === 'approved') {
+                record.reviewId = approvingReview.id;
+                record.reviewerId = approvingReview.user.id;
+              }
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, `translation_review=${JSON.stringify(record)}\n`);
+            }
             const bodyFile = path.join(process.env.RUNNER_TEMP, 'localized-docs-pr-body.md');
             fs.writeFileSync(bodyFile, String(pr.body ?? ''), 'utf8');
             fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_file=true\n');
@@ -209,6 +224,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           HAS_PR_BODY_FILE: ${{ steps.pr_body.outputs.has_file }}
+          ZDOC_TRANSLATION_REVIEW: ${{ steps.pr_body.outputs.translation_review }}
           SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
           BASE_SHA: ${{ steps.identity.outputs.base_sha }}
           IS_FORK: ${{ github.event_name != 'workflow_dispatch' && github.event.pull_request.head.repo.full_name != github.repository }}
@@ -255,7 +271,7 @@ jobs:
           set -euo pipefail
           case "$APPROVAL" in
             preview)
-              echo '译文预检已通过。合并仍需当前提交的人工审批和 localized-docs-validate 检查。' >> "$GITHUB_STEP_SUMMARY"
+              echo '译文预检已通过。核实必须确认项后，请在当前提交上选择 Approve。合并仍需 localized-docs-validate 通过。' >> "$GITHUB_STEP_SUMMARY"
               exit 0 ;;
             approved|not-required) exit 0 ;;
             pending) echo '::error::等待审校。当前提交需要一名有写入权限的审校人批准。请在 Files changed → Review changes 中选择 Approve 并提交，校验会自动重跑。' ;;

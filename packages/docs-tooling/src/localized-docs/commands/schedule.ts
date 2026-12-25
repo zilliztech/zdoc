@@ -28,7 +28,7 @@ import { createLocalizedPreprocessAdapter } from '../adapters/md2md.ts'
 import { checkPythonSyntax } from '../adapters/python-syntax.ts'
 import { localizedMdxAdapter } from '../adapters/mdx.ts'
 import { assembleLocalizedPage } from '../core/assemble.ts'
-import { pendingItems, reviewCounts } from '../core/review-state.ts'
+import { pendingItems, reviewCounts, viaGitHub, withConfirmedItems } from '../core/review-state.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../core/baseline.ts'
 import { validatePageId } from '../core/config.ts'
 import {
@@ -942,11 +942,16 @@ export async function runSchedule(
         }
       }
 
+      // Only the pinned master snapshot has passed the required review.
+      // Never infer approval from an open rolling PR.
+      const merged = page.baseline && baseBranch === 'master' && page.config.mode === 'incremental'
+        ? withConfirmedItems(page.baseline, new Set(pendingItems(page.baseline).filter(viaGitHub).map(i => i.id)))
+        : page.baseline
       const decision = planPageSchedule({
         pageId: page.pageId,
         pageConfig: page.config,
         lifecycleState: page.lifecycleState,
-        baseline: page.baseline ?? null,
+        baseline: merged ?? null,
         hasBaselineErrors: baselineDiagnostics.length > 0,
         baselineDiagnostics,
         newEn,
@@ -1071,7 +1076,7 @@ export async function runSchedule(
                 sourceMdText: page.sourceMdText,
                 hasBaselineJson: page.hasBaselineJson,
                 baselineJsonText: page.baselineJsonText,
-                baseline: page.baseline,
+                baseline: merged,
                 lifecycleState: page.lifecycleState,
               },
           newEn: newEn!,

@@ -169,11 +169,14 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
   const page = /decimal places/i.test(enBody) && !/<NextChannel\b/i.test(enBody) ? maskCodeAndComments(enBody) : ''
   const candidates: { index: number; unit: ReviewUnit }[] = []
   const result = todos.map((todo, index) => {
-    if (todo.autoApplied) return todo
+    if (todo.autoApplied || todo.review?.origin === 'rule') return todo
     if (todo.kind === 'code-conflict') return { ...todo, review: reviewCustomCode(todo) }
     const enAfter = reviewText(todo.enAfter)
     const conflict = enAfter && sourceConcern(enAfter, page)
     if (conflict) return { ...todo, review: conflict }
+    if (todo.possibleZhAnchor) {
+      return { ...todo, review: uncertain('找到了可能对应的旧中文小节，请对照英文核实是否需要更新。') }
+    }
     if (todo.kind === 'heading-rename' && !todo.zhCurrent?.trim()) {
       return { ...todo, review: uncertain('找不到对应的中文小节，请核对标题、旧链接和遗漏内容。') }
     }

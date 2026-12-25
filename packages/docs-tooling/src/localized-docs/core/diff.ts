@@ -1,3 +1,4 @@
+import { alreadyListsAlternative, possibleLegacySection } from './translation-evidence.ts'
 import { applyTier2CodeRules } from './code-sync.ts'
 import {
   normalizeCodeFenceLang,
@@ -22,6 +23,7 @@ export type DiffUnitStatus =
   | 'manual-zh-conflict'
 
 export type ReviewTodoKind =
+  | 'already-covered'
   | 'ambiguous-merge'
   | 'ambiguous-split'
   | 'en-deleted'
@@ -37,6 +39,7 @@ export type ReviewTodoKind =
 export interface ReviewTodo {
   review?: SemanticReview
   reviewId?: string
+  possibleZhAnchor?: string
   zhLocation?: { label: string; line: number; approximate?: boolean }
   id: string
   kind: ReviewTodoKind
@@ -255,14 +258,16 @@ function hasProdVisibleBlocks(sec: SectionNode): boolean {
   return substantive.some(b => b.channel !== 'next')
 }
 
-function sectionHasSubstantiveBody(sec: SectionNode): boolean {
-  return sec.blocks.some(
-    b =>
-      b.kind !== 'heading' &&
-      b.kind !== 'channel-open' &&
-      b.kind !== 'channel-close' &&
-      b.kind !== 'html-comment',
-  )
+function proseCount(section: SectionNode): number {
+  return section.blocks.filter(b => ['paragraph', 'list', 'table', 'blockquote'].includes(b.kind)).length
+}
+
+function lossReview(current: number, replacement: number): SemanticReview | undefined {
+  if (current <= replacement) return
+  return {
+    origin: 'rule', verdict: 'uncertain', check: { rule: 'prose-loss', scope: 'changed' },
+    reason: `这里有 ${current} 段中文，更新后的英文${replacement ? `只有 ${replacement} 段` : '已删除对应内容'}。已保留原文，请核对相邻小节，再决定保留、迁移或删除。`,
+  }
 }
 
 function anchorKey(block: BlockUnit): string {
@@ -1258,7 +1263,17 @@ function alignSectionBlocks(options: {
               const nb = newBlocks[ni]
               const zb = zhBlocks[zi]
 
-              if (bb.sha256 === nb.sha256) {
+              const covered = !zhEdited && !hasGapChannelBoundary && bb.sha256 !== nb.sha256 &&
+                alreadyListsAlternative(bb, nb, zb)
+              if (covered) {
+                const reason = '英文只新增了一个并列选项，中文已在同一段列出这两个选项。'
+                todos.push({
+                  id: `already-covered:${anchor}:${bi}`, kind: 'already-covered', sectionAnchor: anchor,
+                  title: '已保留现有译文', details: reason, enBefore: bb.raw, enAfter: nb.raw, zhCurrent: zb.raw,
+                  review: { origin: 'rule', verdict: 'aligned', reason },
+                })
+              }
+              if (bb.sha256 === nb.sha256 || covered) {
                 pushEmitted({
                   id: nextBlockId(),
                   sectionAnchor: anchor,
@@ -1448,26 +1463,12 @@ function alignSectionBlocks(options: {
             const midNewMetadataOnly = midNewDraftableIndices.every(
               ni => newBlocks[ni].kind === 'html-comment',
             )
-            const curZhHasCodeOrFragment = zhBlocks.some(
-              b => b.kind === 'code' || b.kind === 'fragment-include',
-            )
-            const isWholeSectionEmptied =
-              !sectionHasSubstantiveBody(newEnSec) &&
-              !curZhHasCodeOrFragment &&
-              !gapHasExplicitZhOnly &&
-              midBaseProseIndices.length > 0 &&
-              midZhProseIndices.length > 0 &&
-              midNewProseIndices.length === 0 &&
-              midNewMetadataOnly
-
-            const isEnDeletion =
-              isWholeSectionEmptied ||
-              (!gapHasExplicitZhOnly &&
-                midBaseProseIndices.length > 0 &&
-                midNewProseIndices.length === 0 &&
-                midNewMetadataOnly)
-
+            const isEnDeletion = midBaseProseIndices.length > 0 && midNewProseIndices.length === 0 && midNewMetadataOnly
+            // The original Chinese may explain material from another section.
+            // Compare within this gap so additions elsewhere cannot hide a loss.
+            const loss = lossReview(midZhProseIndices.length, midNewProseIndices.length)
             const canAutoDraftRestructure =
+              !loss &&
               !zhEdited &&
               !gapHasExplicitZhOnly &&
               !isEnDeletion &&
@@ -1491,61 +1492,7 @@ function alignSectionBlocks(options: {
                   midZhProseIndices.every(zi => zhBlocks[zi].channel === newBlocks[ni].channel),
               )
 
-            const canAutoDeleteEnRemoved =
-              isEnDeletion &&
-              !zhEdited &&
-              !gapHasExplicitZhOnly &&
-              !zhHasUnanchoredTabs &&
-              midBaseProseIndices.length > 0 &&
-              midZhProseIndices.length > 0 &&
-              midZhProseIndices.every(
-                zi => zhBlocks[zi].channel === 'shared' || zhBlocks[zi].channel === 'current',
-              ) &&
-              (isWholeSectionEmptied ||
-                (midBaseProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS &&
-                  midZhProseIndices.length <= MAX_AUTO_RESTRUCTURE_BLOCKS))
-
-            if (canAutoDeleteEnRemoved) {
-              const firstBlockId = `sec:${anchor}:b${blockCounter}`
-              for (let idx = 0; idx < midZhProseIndices.length; idx += 1) {
-                const zi = midZhProseIndices[idx]
-                const bi = midBaseProseIndices[idx]
-                const zb = zhBlocks[zi]
-                pushEmitted({
-                  id: nextBlockId(),
-                  sectionAnchor: anchor,
-                  status: 'removed',
-                  kind: zb.kind,
-                  channel: zb.channel,
-                  baseEn: bi !== undefined ? baseBlocks[bi] : null,
-                  newEn: null,
-                  curZh: zb,
-                  leadingRaw: computeLeadingRaw(null),
-                })
-              }
-              for (const ni of midNewDraftableIndices) {
-                emitAddedNewBlock(newBlocks[ni])
-              }
-
-              const rawEnBefore = midBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n')
-              const rawZhCurrent = midZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n')
-              todos.push({
-                id: `en-deleted:${firstBlockId}`,
-                kind: 'en-deleted',
-                sectionAnchor: anchor,
-                blockId: firstBlockId,
-                autoApplied: 'removed',
-                title: isWholeSectionEmptied
-                  ? '英文已清空该小节正文，工具已同步删除原中文正文，请复核'
-                  : '英文已删除该段落，工具已同步删除中文，请复核',
-                details: isWholeSectionEmptied
-                  ? '该小节无人工修订冲突且英文仅保留锚点/注释，工具已同步删除原中文正文并保留锚点（详见 Files changed），请确认是否同意删除；如需保留可手动恢复。'
-                  : '该小节无人工修订冲突，工具已同步删除对应中文段落（详见 Files changed），请确认是否同意删除；如需保留可手动恢复。',
-                enBefore: isWholeSectionEmptied ? clipContext(rawEnBefore, 800) : rawEnBefore,
-                enAfter: '',
-                zhCurrent: isWholeSectionEmptied ? clipContext(rawZhCurrent, 800) : rawZhCurrent,
-              })
-            } else if (canAutoDraftRestructure) {
+            if (canAutoDraftRestructure) {
               const reasonKind: ReviewTodoKind =
                 midNewProseIndices.length < midBaseProseIndices.length
                   ? 'ambiguous-merge'
@@ -1637,6 +1584,15 @@ function alignSectionBlocks(options: {
                 })
               }
 
+              // Keep link targets promoted with an otherwise emptied section.
+              // Preserve any existing Chinese metadata without duplicating it.
+              if (loss && isEnDeletion && !zhEdited && !gapHasExplicitZhOnly && !zhHasUnanchoredTabs) {
+                for (const ni of midNewDraftableIndices) {
+                  const block = newBlocks[ni]
+                  if (!zhBlocks.some(zh => zh.sha256 === block.sha256)) emitAddedNewBlock(block)
+                }
+              }
+
               const filteredEnAfterBlocks = midNewAllIndices
                 .map(ni => newBlocks[ni])
                 .filter(nb => nb.kind !== 'code' && nb.kind !== 'html-comment' && !isTabsWrapperTag(nb))
@@ -1649,6 +1605,7 @@ function alignSectionBlocks(options: {
                 kind: reasonKind,
                 sectionAnchor: anchor,
                 blockId: firstBlockId,
+                ...(loss && { review: loss }),
                 title:
                   reasonKind === 'interstitial-zh'
                     ? '中英文分段不同，请核实中文是否完整'
@@ -2006,6 +1963,8 @@ export function computeThreeWayDiff(input: {
     const zhEdited = baselineSec ? zhSec.sha256 !== baselineSec.zh_sha256 : false
     if (zhEdited || localSections.has(anchor)) return false
     if (hasExplicitZhOnlyBlock(zhSec.blocks)) return false
+    const target = newEnByAnchor.get(anchor)
+    if (target && proseCount(zhSec) > proseCount(target)) return false
     return true
   }
 
@@ -2080,6 +2039,7 @@ export function computeThreeWayDiff(input: {
       movedAnchorsReported.add(zhSec.anchor)
       todos.push({
         id: `section-moved:${zhSec.anchor}`,
+        review: lossReview(proseCount(zhSec), newSec ? proseCount(newSec) : 0),
         kind: 'ambiguous-split',
         sectionAnchor: zhSec.anchor,
         title: `英文移动了小节 ${zhSec.anchor} 的位置（疑似通道晋升或结构重排）`,
@@ -2183,7 +2143,8 @@ export function computeThreeWayDiff(input: {
     const baselineSec = baselineByAnchor.get(baseSec.anchor)
     if (zhSec) emittedZhAnchors.add(zhSec.anchor)
     const zhEdited = zhSec && baselineSec ? zhSec.sha256 !== baselineSec.zh_sha256 : false
-    if (zhSec && (zhEdited || localSections.has(zhSec.anchor))) {
+    const loss = zhSec ? lossReview(proseCount(zhSec), 0) : undefined
+    if (zhSec && (loss || zhEdited || localSections.has(zhSec.anchor))) {
       emitZhOnlyPreservedBefore(zhSec.anchor)
       lockedSpans.push({
         sectionAnchor: zhSec.anchor,
@@ -2201,10 +2162,11 @@ export function computeThreeWayDiff(input: {
         blocks: [],
       })
       todos.push({
-        id: `manual-zh-conflict:${zhSec.anchor}`,
-        kind: 'manual-zh-conflict',
+        id: `section-deleted:${zhSec.anchor}`,
+        kind: 'en-deleted',
+        review: loss,
         sectionAnchor: zhSec.anchor,
-        title: `英文删除小节 ${zhSec.anchor}，但中文存在人工修订`,
+        title: `英文删除小节 ${zhSec.anchor}，请确认中文是否同步删除`,
         details: '已保留该小节中文原文，请主审确认是否删除或保留。',
         enBefore: summarizeSectionForTodo(baseSec.raw),
         enAfter: '',
@@ -2247,8 +2209,9 @@ export function computeThreeWayDiff(input: {
           }
           // 2) If EN modified this section AND curZh has unmapped legacy ZH sections, this is likely a
           // legacy ZH heading anchor mismatch (e.g. #create-collection vs #create-a-collection).
-          // Pause with a blocking ReviewTodo instead of silently inserting a duplicate chapter.
+          // Offer a navigation hint without inserting a duplicate chapter.
           if (unmappedZhSections.length > 0) {
+            const possible = possibleLegacySection(newSec, unmappedZhSections)
             const sampleUnmapped = unmappedZhSections
               .slice(0, 5)
               .map(s => `#${s.anchor}`)
@@ -2258,7 +2221,13 @@ export function computeThreeWayDiff(input: {
               kind: 'heading-rename',
               sectionAnchor: newSec.anchor,
               title: `英文小节 ${newSec.anchor} 在中文中无同名锚点，疑似历史锚点不一致`,
-              details: `该英文小节在旧基线中已存在且本次发生更新，但当前中文未找到同名锚点（同时存在 ${unmappedZhSections.length} 个未映射的旧中文小节：${sampleUnmapped}）。为避免整章新旧重复，工具已跳过自动新增，请先对齐中文小节锚点并手工合并本次英文更新。`,
+              ...(possible && {
+                possibleZhAnchor: possible.anchor,
+                zhCurrent: summarizeSectionForTodo(possible.raw),
+              }),
+              details: possible
+                ? `中文 #${possible.anchor} 可能对应这次英文修改。请核对下方原文和译文，保留已有链接，按需手动更新。`
+                : `该英文小节在旧基线中已存在且本次发生更新，但当前中文未找到同名锚点（同时存在 ${unmappedZhSections.length} 个未映射的旧中文小节：${sampleUnmapped}）。为避免整章新旧重复，工具已跳过自动新增，请先对齐中文小节锚点并手工合并本次英文更新。`,
               enBefore: summarizeSectionForTodo(baseSec.raw),
               enAfter: summarizeSectionForTodo(newSec.raw),
             })
