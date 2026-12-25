@@ -310,8 +310,20 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    previous-mode runs to finish before changing the writer.
 3. On push or schedule, [tooling sync](.github/workflows/sync-master-tooling-to-dev.yml)
    resolves master after acquiring the shared queue. A queued run can include later
-   reviewed commits. A controller change requires a fresh run. The validated sync PR
-   still carries authoring sources and tooling. The publisher checks the merge
+   reviewed commits. A controller change requires a fresh run.
+
+   On a protected push in Git publication mode, sync checks for more edits to
+   existing Guides sources after installing dependencies. If matching edits
+   have arrived, sync waits ten seconds once and checks again. A single edit
+   skips this pause. The batch must stay within one language and 16 commits
+   since the common base. Only English Cloud page bodies or Chinese page bodies
+   and translation baselines qualify. Other changes or a failed optional fetch
+   keep the original selection. Each optional fetch has a ten-second timeout.
+   A moved dev baseline stops the run. The summary records any updated selection.
+   Sync composes a fresh merge from the same dev, verifies that only the selected
+   edits were added and runs generation and validation on the final candidate.
+
+   The validated sync PR carries authoring sources and tooling. The publisher checks the merge
    parents or an already synchronized dev tip before planning against
    `generated/guides-publish-state.json` on dev. When tooling is already synchronized
    in `git` mode, the workflow fetches dev again before installing dependencies.
