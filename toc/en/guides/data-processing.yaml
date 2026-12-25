@@ -3,3 +3,4 @@ pages:
   - { page: quick-start-to-zilliz-studio, label: Quickstart, channel: next }
   - { page: zilliz-studio-key-concepts, channel: next }
   - { page: zilliz-studio-gallery, channel: next }
+  - { page: create-and-manage-notebooks, channel: next }
