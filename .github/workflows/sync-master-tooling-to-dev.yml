@@ -236,6 +236,10 @@ jobs:
           DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
           SYNC_BRANCH: ${{ steps.candidate.outputs.sync_branch }}
           VALIDATION_WORKFLOW: ${{ steps.bootstrap.outputs.validation_workflow }}
+          AUTO_GUIDES: ${{ steps.refs.outputs.guides }}
+          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
+          ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
         run: |
           set -euo pipefail
           gh workflow run "$VALIDATION_WORKFLOW" \
@@ -273,6 +277,30 @@ jobs:
           # 90 minutes matches the child lane's own slowest job budget, and still
           # leaves time for merge and any post-sync Guides validation.
           wait_deadline=$((SECONDS + 5400))
+          # Overlap a credential-free, local-only dry run with the required site gate.
+          # A miss, timeout or failed prebuild must leave the existing writer intact.
+          prebuild_pid=''
+          stop_prebuild() {
+            if [[ -n "$prebuild_pid" ]]; then
+              kill -TERM "$prebuild_pid" 2>/dev/null || true
+              wait "$prebuild_pid" 2>/dev/null || true
+              prebuild_pid=''
+            fi
+          }
+          trap stop_prebuild EXIT
+          if [[ "$AUTO_GUIDES" == true && "$GUIDES_PUBLISH_MODE" == git ]]; then
+            env -i PATH="$PATH" HOME="$HOME" CI=true LANG="${LANG:-}" TZ="${TZ:-}" \
+              RUNNER_TEMP="$RUNNER_TEMP" GIT_ALLOW_PROTOCOL=file GIT_NO_LAZY_FETCH=1 \
+              GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+              GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_REF="$GITHUB_REF" GITHUB_SHA="$GITHUB_SHA" \
+              GITHUB_REF_PROTECTED="$GITHUB_REF_PROTECTED" GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" \
+              GITHUB_WORKFLOW_REF="$GITHUB_WORKFLOW_REF" GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+              GUIDES_PUBLISH_MODE="$GUIDES_PUBLISH_MODE" GUIDES_TOC_SOURCE="$GUIDES_TOC_SOURCE" \
+              DEV_SHA="$DEV_SHA" CANDIDATE_SHA="$CANDIDATE_SHA" TOOLING_SHA="$TOOLING_SHA" \
+              VALIDATION_RUN_ID="$validation_run_id" IMAGE_BED_URL="$IMAGE_BED_URL" ZH_CN_IMAGE_BED_URL="$ZH_CN_IMAGE_BED_URL" \
+              timeout --kill-after=15s 10m node scripts/docs-workflow/master-tooling-sync-guides-prebuild.js &
+            prebuild_pid=$!
+          fi
           poll_error=$(mktemp)
           while :; do
             if state=$(gh run view "$validation_run_id" --json status,conclusion \
@@ -298,6 +326,20 @@ jobs:
             fi
             sleep 15
           done
+          if [[ -n "$prebuild_pid" ]]; then
+            # Never add an unbounded wait once site validation has succeeded.
+            for _ in $(seq 1 20); do
+              kill -0 "$prebuild_pid" 2>/dev/null || break
+              sleep 2
+            done
+            proof="$RUNNER_TEMP/guides-prebuild/proof.json"
+            if ! kill -0 "$prebuild_pid" 2>/dev/null && wait "$prebuild_pid" && [[ -s "$proof" ]]; then
+              printf 'render_digest=%s\n' "$(sha256sum "$proof" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+              prebuild_pid=''
+            else
+              stop_prebuild
+            fi
+          fi
 
       - name: Recheck dev identity and merge the validated PR
         if: steps.inspect.outputs.needs_sync == 'true'
@@ -345,6 +387,8 @@ jobs:
         if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && steps.guides_current.outputs.current != 'true'
         env:
           GH_TOKEN: ''
+          VALIDATION_RUN_ID: ${{ steps.validation.outputs.run_id }}
+          GUIDES_RENDER_DIGEST: ${{ steps.validation.outputs.render_digest }}
           TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
           DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
           CANDIDATE_SHA: ${{ steps.candidate.outputs.candidate_sha }}

@@ -27,7 +27,7 @@ export async function withSitePublicationReadFence(root, site, reader) {
 
 export async function runBuildWithPublicationReadFence({root = repositoryRoot, site, command, args = [], cwd = process.cwd(), env = process.env, spawnProcess = spawn, signalSource = process}) {
   if (typeof command !== 'string' || command.length === 0) throw new Error('A build command is required after --');
-  return await withSitePublicationReadFence(root, site, async () => await new Promise((resolve, reject) => {
+  const freshBuild = () => new Promise((resolve, reject) => {
     const child = spawnProcess(command, args, {
       cwd,
       env: {...env, ZDOC_SITE: site},
@@ -59,7 +59,16 @@ export async function runBuildWithPublicationReadFence({root = repositoryRoot, s
         else resolve();
       });
     });
-  }));
+  });
+  return await withSitePublicationReadFence(root, site, async () => {
+    if (site === 'zh-CN' && command === 'docusaurus' && env.GUIDES_RENDER_DIGEST && env.RUNNER_TEMP &&
+        cwd === path.join(root, 'apps/docs') && args.length === 3 && args[0] === 'build' &&
+        args[1] === '--out-dir' && args[2] === '../../build/zh-CN') {
+      const {restore} = await import('../docs-workflow/master-tooling-sync-guides-prebuild.js');
+      if (restore({root, env})) return;
+    }
+    return await freshBuild();
+  });
 }
 
 function parseArgs(argv) {
