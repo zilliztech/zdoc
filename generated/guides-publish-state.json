@@ -1,40 +1,29 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "3a58d2a4e137282599777a6d8903464eb270c09b",
-  "dev_baseline_sha": "ec68befe78c4424a3e69c8d0d53b19ce2cb7fb19",
-  "route": "guides-only",
+  "last_published_master_sha": "b6f19b8599cd6085ad39e49fe4d1b4cb5aa74c1e",
+  "dev_baseline_sha": "bb3c11d9985e889d772fa68a7c24a9e3bb748302",
+  "route": "mixed",
   "sites": {
     "en": {
-      "affected": true,
-      "published": true,
+      "affected": false,
+      "published": false,
       "rebuild_all": false,
-      "toc_changed": true,
-      "needs_upstream_milvus_repo": true,
+      "toc_changed": false,
+      "needs_upstream_milvus_repo": false,
       "shared_pages": [],
-      "cloud_pages": [
-        "create-and-manage-notebooks"
-      ],
-      "toc_tree_sha256": "f734498673754e47af0237f33fe10005886e7b80ace26ede31263bec117bbee1",
-      "shared_skipped": false,
-      "shared_outcomes": {
-        "success": 134
-      },
-      "cloud_outcomes": {
-        "reused": 299,
-        "success": 1
-      }
+      "cloud_pages": []
     },
     "zh-CN": {
       "affected": true,
-      "published": false,
-      "rebuild_all": false,
+      "published": true,
+      "rebuild_all": true,
       "toc_changed": false,
       "localized_pages": [],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 367
+        "success": 367
       }
     }
   },
-  "updated_at": "2026-12-25T06:18:07.040Z"
+  "updated_at": "2026-12-25T07:44:41.232Z"
 }
