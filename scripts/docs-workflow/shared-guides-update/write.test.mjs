@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { test } from 'node:test'
-import { authenticateBatchPrepare, authenticatePrepare, batchDraftMaterial, batchWriterContext, closeRetiredDrafts, context, createBatchDraft,
+import { batchWriterHoldSummary, authenticateBatchPrepare, authenticatePrepare, batchDraftMaterial, batchWriterContext, closeRetiredDrafts, context, createBatchDraft,
   createDraft, gitReader, inspectPreparedBatch, material, producerBundle, runWithJournal, stageSignedCandidate, verifySignature } from './write.mjs'
 
 const master = 'a'.repeat(40), dev = 'b'.repeat(40), k = 'c'.repeat(40), tree = 'd'.repeat(40), s = 'e'.repeat(40)
@@ -772,4 +772,13 @@ test('pilot context and createDraft support explicit non-default PILOT_PAGE and 
   assert.equal(customCtx.sourceSha, k)
   assert.throws(() => context({...env, PILOT_PAGE:'../bad'}), /Invalid pilot page/)
   assert.throws(() => context({...env, PILOT_SOURCE_SHA:'not-a-sha'}), /Invalid pilot source SHA/)
+})
+
+test('links only verified overlapping PR numbers and never interpolates exception text', () => {
+  const text = batchWriterHoldSummary(['OPEN_UPDATE_PR_2776', 'EXISTING_UPDATE_BRANCH',
+    'OPEN_UPDATE_PR_34\n::error::', 'OPEN_UPDATE_PR_0', 'raw [link](https://evil.invalid)'])
+  assert.match(text, /\[#2776\]\(https:\/\/github.com\/zilliztech\/zdoc\/pull\/2776\)/)
+  assert.match(text, /EXISTING_UPDATE_BRANCH/)
+  assert.doesNotMatch(text, /#34|::error::|#0|evil/)
+  assert.doesNotMatch(batchWriterHoldSummary([]), /existing updates/)
 })

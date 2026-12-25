@@ -1,6 +1,7 @@
 import {randomBytes} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {mkdtempSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
+import {recordBatchDecision, sampleProblems, type ProblemLocation} from './batch-decision'
 import {runBatchPagePipeline} from './batch-page-pipeline'
 import {fileURLToPath} from 'node:url'
 import {canonicalBytes} from '../../core/updates/canonical'
@@ -196,7 +197,7 @@ import {guidesNextOutputPaths, validateGuidesPage, validateGuidesSource, guidesV
 import {resolveManualPublication} from '../../../manuals/registry'
 import {BatchDiagnosticsSchema, BatchManualSchema, BatchRawTreeSchema, BatchImagesSchema, BatchPageMaterialHeaderSchema, BatchClosureSchema, BatchMaterialsSchema,
   BatchDiscoveryCommitmentSchema, BatchEdgeSchema, BatchAtLockProofSchema, BatchCopyProofSchema, BatchRestoreProofSchema, BatchAdoptionCommitmentSchema, BatchEffectiveNamespaceSchema, BatchDispositionsSchema, BatchObligationSchema, BatchIntervalsSchema, parseBatchCanonical, type BatchMaterialWire, type BatchPageMaterialHeader, type BatchProjection, type BatchEdge, type BatchAtLockProof, type BatchRestoreProof, type BatchCopyProof} from './batch-collection-contract'
-import type {BatchDiscoveryReport} from '../../core/updates/batch-discovery'
+import type {BatchDiscoveryReport, BatchDependencyClue} from '../../core/updates/batch-discovery'
 import type {AdoptionDependency, AnchorRelation, HeadingObservation, ReferenceObservation} from '../../core/updates/types'
 
 const sorted = (values: Iterable<string>) => [...new Set(values)].sort(compareUtf8)
@@ -233,6 +234,7 @@ export interface BatchCompactPage {
   rawTrees: {commit: string; entries: {path: string; sha256: string; bytes: number}[]}[];
   observations: {role: Role; commit: string; manuals: CompactManual[]}[];
   ownershipReasons: string[]; promotionAnchors: AnchorRelation[]; history: {oid: string; parents: string[]}[]; reasons: string[];
+  problemLocations?: ProblemLocation[]
   collateralReasons?: string[];
   targetRendered?: boolean;
   existing: {manual: string; path: string; route: string | null; ref: BatchBlobRef; headings: string[]; references: ReferenceObservation[]}[];
@@ -284,6 +286,8 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
   if ('errors' in lock || lock.lock.current !== header.current || lock.lock.next !== header.oldNext ||
       !same(header.lockRef, config.files.find(f => f.path === `shared-docs/guides/pages/${header.pageId}/lock.yaml`)?.ref)) invalid()
   const diagnostics = body(header.diagnosticsRef, BatchDiagnosticsSchema)
+  const samples = new Map<string, ProblemLocation>()
+  sampleProblems(samples, [...diagnostics.errors, ...diagnostics.rawErrors], header.diagnosticsRef, header.current, header.base.pins.source)
   const endpointCollateralRender = !localTransformUsesFragment && !diagnostics.rawErrors.length && !diagnostics.reasons.length &&
     diagnostics.errors.length > 0 && diagnostics.errors.every(error => COLLATERAL_RENDER_ERRORS.has(error.code)) &&
     projection.observations.every((o, i) => trees[i].entries.some(entry => entry.path === config.sourceFile) &&
@@ -435,8 +439,9 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
       diagnostics.errors.every(e => COLLATERAL_RENDER_ERRORS.has(e.code)) &&
       o.dependencies.every(d => d.state === 'resolved') &&
       (nativePlaceholder && emptyImages || hasImageFetchFailed && collateralImagesValid && (nativePlaceholder || o.outputStatus === 'observed'))
+    const preOldNext = collateralInterval && !ancestor(header.oldNext, o.commit)
+    if (!preOldNext && errors.length) sampleProblems(samples, errors, o.diagnosticsRef, header.current, header.base.pins.source, o.commit)
     if (collateralInterval) {
-      const preOldNext = !ancestor(header.oldNext, o.commit)
       const firstParent = commits.get(o.commit)?.[0]
       const sameRawAsFirstParent = !localTransformUsesFragment && !!firstParent && rawByCommit.has(firstParent) &&
         same(rawByCommit.get(firstParent), tree.entries.map(e => ({path: e.path, oid: e.oid})))
@@ -469,7 +474,7 @@ function compactMaterial(read: (ref: BatchBlobRef) => Buffer, checked: ReturnTyp
   if (header.oldNext === header.base.pins.source && !same(rawTrees[1].entries, rawTrees[2].entries)) add('SOURCE_SAME_SHA_BYTES_MISMATCH')
   return immutable({header, materialDigest: batchDigest('material', header), sourceFile: config.sourceFile, consumedPaths: fullUnion, sourceSnapshots,
     rawTrees, observations, ownershipReasons: sorted(ownershipReasons), promotionAnchors: projection.promotionAnchors, history, reasons: sorted(reasons),
-    collateralReasons: sorted(collateralReasons), targetRendered: projection.observations[2].outputStatus === 'observed', existing, deferredHistory,
+    problemLocations: [...samples.values()], collateralReasons: sorted(collateralReasons), targetRendered: projection.observations[2].outputStatus === 'observed', existing, deferredHistory,
     registryIds: config.registry.map(p => p.pageId)})
 }
 /** Explicitly non-authoritative projection for pure semantic fixture tests. */
@@ -483,7 +488,10 @@ export function projectBatchMaterialFixture(wire: BatchMaterialWire, request: Ba
 export interface BatchObligation {pageId: string; range: {from: string; to: string}; edge: string; seedKey: string | null;
   status: 'consumed' | 'irrelevant' | 'held'; consumedPaths: string[]; supportRefs: BatchBlobRef[]; reason: string}
 interface Disposition {pageId: string; disposition: 'advance' | 'noop' | 'held'; beforeSha256: string; targetSha256: string; reasons: string[]}
-export interface BatchClosureAnalysis {groups: {memberIds: string[]; seedKeys: string[]; componentIds: string[]; adoption: AdoptionDependency[]; dispositions: Disposition[]}[];
+export interface BatchClosureAnalysis {
+  globalReasons: string[]
+  unresolvedPaths: BatchDependencyClue[]
+  groups: {memberIds: string[]; seedKeys: string[]; componentIds: string[]; adoption: AdoptionDependency[]; dispositions: Disposition[]}[];
   selected: BatchClosureAnalysis['groups'][number] | null; obligations: BatchObligation[]; reasons: string[]; namespace: {pageId: string; manual: string; path: string; role: 'oldNext' | 'target' | 'existing'; ref: BatchBlobRef}[]}
 /** Pure semantics over compact, already observed projections; this function cannot issue execution authority. */
 export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger: readonly BatchEdge[]; history: readonly {oid: string; parents: string[]}[];
@@ -780,6 +788,9 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
   const ready = orderedGroups.filter(group => group.dispositions.every(d => d.disposition !== 'held'))
   const advances = ready.filter(g => g.dispositions.some(d => d.disposition === 'advance'))
   const multiEdit = advances.find(g => g.dispositions.filter(d => d.disposition === 'advance').length >= 2)
+  // After selection the public reasons also include collateral and group
+  // failures. Preserve the actual vetoes before that fallback aggregation.
+  const globalReasons = sorted(reasons)
   const selected = reasons.size ? null : multiEdit ?? advances.find(g => g.memberIds.length > 1) ?? advances[0] ?? ready[0] ?? null
   if (!selected) {
     for (const page of pages) {
@@ -792,7 +803,9 @@ export function analyzeBatchClosure(input: {report: BatchDiscoveryReport; ledger
     }
     for (const group of orderedGroups) for (const d of group.dispositions) for (const reason of d.reasons) add(reason)
   }
-  return immutable({groups: orderedGroups, selected, obligations, reasons: sorted(reasons),
+  const unresolvedPaths = report.dependencies.filter(clue => (clue.reasons.includes(prPathReason) && !provedClues.has(clue)) ||
+    clue.reasons.includes('PR_CHANGED_PATH_UNVERIFIED')).map(clue => structuredClone(clue))
+  return immutable({groups: orderedGroups, selected, obligations, globalReasons, unresolvedPaths, reasons: sorted(reasons),
     namespace: selected ? groupNamespaces.get(selected) ?? [] : [...groupNamespaces.values()].flat()})
 }
 
@@ -1396,6 +1409,9 @@ async function collectOperation(operation: Operation, dependencyExport?: Depende
             .map(d => ({pageId: d.pageId, reasons: d.reasons}))})),
         consideredMembers: sorted(operation.pages.keys()), unmappedChanges: discovery.report.changes.filter(c => !c.pageIds?.length),
         deletedPaths: sorted(discovery.ledger.filter(e => e.newPath === null).map(e => e.oldPath!)), reasons: analysis.reasons, writeEligible: false, operations: []})
+    }
+    if (currentBatchLifetime() && isIsolatedBatchCandidateOrigin(operation.base.origin)) {
+      await recordBatchDecision(operation.store, operation.base, analysis, compactPages)
     }
     if (analysis.reasons.length) return {status: 'held', reasons: analysis.reasons}
     const group = analysis.selected
