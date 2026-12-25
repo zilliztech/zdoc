@@ -100,7 +100,7 @@ Adjust `User`, `Group`, `WorkingDirectory`, `ReadWritePaths`, and the env file p
 
 ## Review Chinese Guides translation PRs
 
-For `translate/zh-guides-*` PRs into `master`, start with the summary and follow the section link to the Chinese text. Expand a finding to compare the old English, new English, and existing Chinese. Check the latest `localized-docs-validate` result after any edits. The generated PR description describes the bot draft and may predate a human correction.
+For `translate/zh-guides-*` PRs into `master`, start with the summary and follow the section link to the Chinese text. Expand a finding to compare the old English, new English, and existing Chinese. Check `localized-docs-preview` after edits and `localized-docs-validate` after review. The generated PR description describes the bot draft and may predate a human correction.
 
 | PR heading | What to do | Merge requirement |
 | --- | --- | --- |
@@ -116,6 +116,16 @@ Local checks inspect the final candidate, including automatic edits. They cover 
 The Python check uses `python3` to parse fenced examples without running them. Definite bracket errors and invalid punctuation in affected examples require a correction. Incomplete fragments or an unavailable parser trigger a reminder for affected examples. A previously flagged Python error needs a successful recheck. The checks cover a limited set of cases. Reviewers still verify facts, code behavior and applicability to the Chinese site.
 
 When a PR edits both a Chinese page and its configured English source directory, the preview artifact records the source commit, English directory and Chinese file hash in `report.json` under `sourcePair`. The record identifies the files under review. The scheduler still compares the Chinese with the verified published English after publication. A source edit alone never advances the published baseline.
+
+### Chinese Guides CI
+
+Opening, updating or editing a translation PR and running the scheduler’s validation dispatch use `localized-docs-preview`. This check validates the candidate and any required findings and uploads the preview. A successful preview leaves the required `localized-docs-validate` check outstanding until review. You can submit your review while the preview is running.
+
+Submit **Approve** on the current commit after reviewing the Chinese page. On a same-repository `github-actions[bot]` translation PR targeting `master`, the review starts `localized-docs-validate`, `write-review-approval`, `shared-docs-validate` and `cloud-docs-validate`. The required localized check repeats the candidate validation and verifies the live review for that commit. If **Check translation approval** fails, check the reviewer’s write access, the reviewed commit and any outstanding change requests.
+
+Wait for all four checks and the **Site validation gate** under the localized review workflow. Site validation starts after the localized check verifies approval. It rehearses the reviewed head against master and dev. New commits require fresh review. Dismissing a review or requesting changes rechecks the approval gate.
+
+GitHub may also display **Approve workflows to run** for the original PR event. Check the current commit and merge status. If GitHub still blocks the merge on held checks, verify the changes and authorize those workflows. They run separately from review checks. Merge manually only after validation succeeds.
 
 ### Record a finding
 

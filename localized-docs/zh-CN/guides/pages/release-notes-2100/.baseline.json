@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2100",
-    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
+    "dev_commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2100.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2100.json",
-    "file_sha256": "5990a72d02e107de6db487e6ff66c1228fec4d07f478034268891c9f744f9c4e",
+    "file_sha256": "1d1e3bf59419ad1a687ff4d561d7b305990e14437ae41a4f43ffafbd3a4db95d",
     "channels": {
-      "current_sha256": "2d8c00eeca35d9bc3e6746e20f5d567e9e61cd89a021b47554a03ea5f4e0f228",
-      "next_sha256": "2d8c00eeca35d9bc3e6746e20f5d567e9e61cd89a021b47554a03ea5f4e0f228"
+      "current_sha256": "61ef1ee7f6e2fd4167d0622763ea06d7a066d2d387e2508ddbf60ff66ea05ff6",
+      "next_sha256": "61ef1ee7f6e2fd4167d0622763ea06d7a066d2d387e2508ddbf60ff66ea05ff6"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "dc4cc62f8bbf1a5a681bb0a5d43148e8f7a457509bf60f6cbe103596945e8d62",
+    "source_sha256": "6a99daeb3f45b7bc3fddbd62e2270f0616cdc2e6493abd079c1fc72355c21759",
     "reviewed_pr": 2696,
-    "updated_at": "2026-12-24T02:06:53.228Z"
+    "updated_at": "2026-12-25T00:10:55.142Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "b2d0e7621e556d189fd93f18a38ecca12c561ed36a3790aae9f86053b468ea39",
-      "zh_sha256": "44be412d617437d5235205dc998f7e03c34d8017b85d133d180f06f59a9e89eb",
+      "en_sha256": "7fd9de74cfb3debfdc94d5487e98572fcae461337145969f6d0f1e377e029ad2",
+      "zh_sha256": "636f8a4c5754ba580847ea780468105ca96eed3bb9ef4e4017b8d9d98486574c",
       "code_blocks": []
     },
     {
@@ -40,8 +40,8 @@
     },
     {
       "anchor": "milvus-24x-new-features-ga-on-zilliz-cloud",
-      "en_sha256": "9ae8b316ff93e8391eda9494957aac0ec393dde9c678c81650f373c47d8b463a",
-      "zh_sha256": "0941f16ceb07dea88493580cb5ed5cb17cbb4aa42190e317549c2425b131503d",
+      "en_sha256": "23fe934f038de56a3238913ec2ff91a5860b9c8982ddbd4ca54ff4208c742f5e",
+      "zh_sha256": "dd4596afb8c417e7ade4762b2ec4fdb0bcf1ef52dccd8245097f8717fc95b1f3",
       "code_blocks": []
     },
     {

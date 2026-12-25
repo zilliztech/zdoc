@@ -3722,6 +3722,51 @@ test('the GA4 404 remediation Git writer inventory rejects renamed or extra push
   }
 })
 
+test('releasing held PR workflows cannot cancel the same-head review checks (#2790 and #2788)', () => {
+  for (const name of ['localized-docs-validate', 'write-review-approval']) {
+    const workflow = yaml.load(fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8'))
+    const concurrency = workflow.concurrency ?? workflow.jobs.validate.concurrency
+    // A held pull_request can enter concurrency after a newer pull_request_review.
+    // The event must be unconditional, even when the translation head SHA is present.
+    assert.ok(concurrency.group.includes('-${{ github.event_name }}-'), name)
+    assert.equal(concurrency['cancel-in-progress'], true)
+  }
+})
+
+test('translation approval runs both remaining required checks and the full read-only site workflow', () => {
+  const workflow = name => yaml.load(fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8'))
+  for (const name of ['shared-docs-validate', 'cloud-docs-validate']) {
+    const w = workflow(name)
+    assert.deepEqual(w.on.pull_request_review, {types: ['submitted']})
+    const job = w.jobs.validate
+    // Only a job that actually runs can use the required check name.
+    assert.equal(job.name, `\${{ (${job.if}) && '${name}' || 'unrelated-${name}-review' }}`)
+    assert.match(job.if, /github.event.review.commit_id == github.event.pull_request.head.sha/)
+    assert.match(job.if, /github.event.review.state == 'approved'/)
+    assert.equal(job.steps.find(s => s.id === 'identity').env.SOURCE_SHA, '${{ github.event.pull_request.head.sha || inputs.source_sha }}')
+    assert.deepEqual(w.permissions, {contents: 'read'})
+  }
+  const site = workflow('localized-docs-validate').jobs.review_site
+  assert.equal(site.needs, 'validate')
+  assert.equal(site.uses, './.github/workflows/site-validation.yml')
+  assert.match(site.if, /needs.validate.outputs.approval == 'approved'/)
+  assert.deepEqual(site.permissions, {contents: 'read'})
+  assert.equal(site.secrets, undefined)
+  assert.ok(Object.hasOwn(workflow('site-validation').on, 'workflow_call'))
+})
+
+test('translation preflight cannot publish or block the required review check (#2784 and #2786)', () => {
+  const {jobs} = yaml.load(fs.readFileSync('.github/workflows/localized-docs-validate.yml', 'utf8'))
+  const preview = "github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-')"
+  const steps = jobs.validate.steps
+  const metadata = steps.find(s => s.id === 'pr_body')
+  assert.equal(metadata.env.PREVIEW, `\${{ ${preview} }}`)
+  assert.equal(jobs.validate.name, `\${{ !(${jobs.validate.if}) && 'unrelated-review' || (${preview}) && 'localized-docs-preview' || 'localized-docs-validate' }}`)
+  // Both event orders must leave content validation intact, including body edits.
+  assert.equal(steps.find(s => s.name === 'Validate localized Chinese Guides candidate').if, "steps.changes.outputs.changed == 'true'")
+  assert.equal(jobs.review_site.needs, 'validate')
+})
+
 test('translation PRs require one live approval of this head, independent of the body', t => {
   const workflow = yaml.load(fs.readFileSync('.github/workflows/localized-docs-validate.yml', 'utf8'))
   const steps = workflow.jobs.validate.steps
@@ -3749,18 +3794,23 @@ test('translation PRs require one live approval of this head, independent of the
       return {ok: !!data, status: data ? 200 : 403, json: async () => data}
     }
   `)
-  function run(reviews, {pull = pr, permission = 'write'} = {}) {
+  function run(reviews, {pull = pr, permission = 'write', preview = false} = {}) {
     const output = path.join(dir, 'out')
     fs.writeFileSync(output, '')
-    const env = {PATH: process.env.PATH, NODE_OPTIONS: '--require=' + mock, RUNNER_TEMP: dir,
-      GITHUB_OUTPUT: output, GITHUB_REPOSITORY: 'org/docs', PR_NUMBER: '123', SOURCE_SHA: head,
+    const env = {PATH: process.env.PATH, NODE_OPTIONS: '--require=' + mock, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: path.join(dir, 'summary'),
+      GITHUB_OUTPUT: output, GITHUB_REPOSITORY: 'org/docs', PR_NUMBER: '123', SOURCE_SHA: head, PREVIEW: String(preview),
       GH_API_URL: 'https://api.github.com', GH_PR_READ_TOKEN: 'test', FIXTURE: JSON.stringify({pull, reviews, permission})}
     const result = spawnSync('bash', ['-c', extract], {env, encoding: 'utf8'})
     if (result.status !== 0) return 'error'
     const approval = /^approval=(.+)$/m.exec(fs.readFileSync(output, 'utf8'))?.[1]
     const checked = spawnSync('bash', ['-c', gate.run], {env: {...env, APPROVAL: approval}})
-    return checked.status === 0 ? 'pass' : 'blocked'
+    if (checked.status !== 0) return 'blocked'
+    return approval === 'preview' ? 'preview' : 'pass'
   }
+  // A preview needs no review API, even when it finishes after an approval.
+  assert.equal(run(null, {preview: true}), 'preview')
+  assert.equal(run([approve], {preview: true}), 'preview')
+  assert.equal(run([], {preview: true, pull: {...pr, head: {...pr.head, sha: 'b'.repeat(40)}}}), 'error')
   assert.equal(run([]), 'blocked')
   assert.equal(run([approve], {pull: {...pr, body: null}}), 'pass')
   assert.equal(run([approve], {permission: 'read'}), 'blocked')
@@ -3802,9 +3852,14 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_TOKEN: "${{ github['token'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), ALL_SECRETS: '${{ toJSON(secrets) }}' } }), 'must remain strictly read-only without secrets, tokens, or writers'],
     [objectMutation(w => { const target = step(w, 'validate', 'Validate localized Chinese Guides candidate'); target.env = { ...(target.env || {}), MY_SECRET: "${{ secrets['DEPLOY_KEY'] }}" } }), 'must remain strictly read-only without secrets, tokens, or writers'],
-    [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
-    [objectMutation(w => { w.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
-    [objectMutation(w => { w.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.validate.concurrency.group = 'docs-production-dev' }), 'job-level concurrency must not acquire docs-production-dev'],
+    [objectMutation(w => { w.jobs.validate.concurrency.queue = 'max' }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.validate.concurrency['cancel-in-progress'] = false }), 'isolated per-PR and per-event concurrency'],
+    [objectMutation(w => { w.jobs.validate.name = 'localized-docs-validate' }), 'separate translation previews'],
+    [objectMutation(w => { step(w, 'validate', 'Extract PR body metadata').env.PREVIEW = 'true' }), 'separate translation previews'],
+    [objectMutation(w => { w.jobs.review_site.secrets = 'inherit' }), 'only after live translation approval'],
+    [objectMutation(w => { w.jobs.review_site.if = 'always()' }), 'only after live translation approval'],
+    [objectMutation(w => { w.jobs.validate.outputs.approval = 'approved' }), 'only after live translation approval'],
     [objectMutation(w => { w.on.pull_request.branches = ['master', 'dev'] }), 'must target master'],
     [objectMutation(w => { w.on.pull_request.types = ['opened', 'synchronize', 'reopened', 'ready_for_review'] }), 'edited in pull_request types'],
     [objectMutation(w => { w.on.pull_request_review.types = ['submitted'] }), 'submitted/dismissed reviews'],
@@ -4760,9 +4815,9 @@ test('the exact-head write review approval workflow rejects gate-weakening mutat
     ['a repository secret', source => source.replace('          GH_API_URL: ${{ github.api_url }}\n          GH_TOKEN: ${{ github.token }}\n', '          GH_API_URL: ${{ github.api_url }}\n          GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}\n'),
       'must not receive repository secrets (the read-only github.token is the only credential)'],
     ['a serialized queue', source => source.replace(
-      '  group: write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}\n  cancel-in-progress: true\n',
+      '  group: write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.source_sha }}\n  cancel-in-progress: true\n',
       '  group: docs-production-dev\n  queue: max\n'),
-      'must supersede in-flight verdicts per pull request and head without the production queue'],
+      'must supersede in-flight verdicts per pull request, event and head without the production queue'],
     ['a persistent checkout', source => source.replace('          persist-credentials: false\n', ''),
       'must check out the pinned gate tooling without credential persistence'],
     ['a review-trigger removal', source => source.replace(

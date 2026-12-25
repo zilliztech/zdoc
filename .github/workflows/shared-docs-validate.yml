@@ -7,6 +7,8 @@ on:
   pull_request:
     branches: [master, 'feat/**', 'rest-upstream-refresh/**']
     types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted]
   workflow_dispatch:
     inputs:
       pr_number:
@@ -30,12 +32,30 @@ permissions:
   contents: read
 
 concurrency:
-  group: shared-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}
+  group: shared-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.review.id || github.event_name }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: shared-docs-validate
+    # A skipped review must never satisfy the required check on an unrelated PR.
+    if: >-
+      github.event_name != 'pull_request_review' || (
+      github.event.review.state == 'approved' &&
+      github.event.review.user.type == 'User' &&
+      github.event.review.commit_id == github.event.pull_request.head.sha &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))
+    name: >-
+      ${{ (github.event_name != 'pull_request_review' || (
+      github.event.review.state == 'approved' &&
+      github.event.review.user.type == 'User' &&
+      github.event.review.commit_id == github.event.pull_request.head.sha &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))) && 'shared-docs-validate' || 'unrelated-shared-docs-validate-review' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

@@ -30,16 +30,23 @@ permissions:
   contents: read
   pull-requests: read
 
-concurrency:
-  # An approval or dismissal supersedes an in-flight translation check on the same head.
-  group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}
-  cancel-in-progress: true
-
 jobs:
   validate:
-    # A skipped review on an unrelated PR must never satisfy the required check.
+    concurrency:
+      # A delayed PR run must not cancel a newer review check. Reviews on the same
+      # translation head still supersede one another, including dismissals.
+      group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || 'current' }}
+      cancel-in-progress: true
+    outputs:
+      approval: ${{ steps.pr_body.outputs.approval }}
+    # GitHub can require both runs when a PR job and a review job share a name.
+    # Reserve the protected name for reviews on translation branches. Skipped
+    # reviews must also have a distinct name, since GitHub treats skips as success.
     if: github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))
-    name: ${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}
+    name: >-
+      ${{ !(github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))) && 'unrelated-review' ||
+      (github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-')) && 'localized-docs-preview' ||
+      'localized-docs-validate' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -119,6 +126,7 @@ jobs:
           SOURCE_SHA: ${{ steps.identity.outputs.source_sha }}
           GH_API_URL: ${{ github.api_url }}
           GH_PR_READ_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') }}
         run: |
           set -euo pipefail
           node <<'NODE'
@@ -154,7 +162,9 @@ jobs:
             // Reviews are chronological. Comments do not replace an opinion.
             // An edited description, checkbox or event payload cannot grant approval.
             let approval = 'not-required';
-            if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-')) {
+            if (process.env.PREVIEW === 'true') {
+              approval = 'preview';
+            } else if (pr.base.ref === 'master' && pr.head.ref.startsWith('translate/zh-guides-')) {
               const latest = new Map();
               for (let page = 1; ; page++) {
                 const reviews = await get(`pulls/${prNumber}/reviews?per_page=100&page=${page}`);
@@ -244,9 +254,31 @@ jobs:
         run: |
           set -euo pipefail
           case "$APPROVAL" in
+            preview)
+              echo '译文预检已通过。合并仍需当前提交的人工审批和 localized-docs-validate 检查。' >> "$GITHUB_STEP_SUMMARY"
+              exit 0 ;;
             approved|not-required) exit 0 ;;
             pending) echo '::error::等待审校。当前提交需要一名有写入权限的审校人批准。请在 Files changed → Review changes 中选择 Approve 并提交，校验会自动重跑。' ;;
             changes-requested) echo '::error::审校人已要求修改。请处理反馈后重新提交审校。' ;;
             *) echo '::error::无法确认当前提交的审校状态。' ;;
           esac
           exit 1
+
+  # Scope cancellation to the validation job. A later review comment must not
+  # interrupt the site rehearsal already running for this approved head.
+  review_site:
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request_review' &&
+      github.event.action == 'submitted' &&
+      needs.validate.outputs.approval == 'approved' &&
+      github.event.review.state == 'approved' &&
+      github.event.review.user.type == 'User' &&
+      github.event.review.commit_id == github.event.pull_request.head.sha &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/site-validation.yml

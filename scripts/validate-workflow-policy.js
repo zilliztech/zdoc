@@ -387,6 +387,25 @@ function validateTranslationReadyProducer({workflow, source, file, errors}) {
   }
 }
 
+const TRANSLATION_APPROVAL = [
+  "github.event.review.state == 'approved'",
+  "github.event.review.user.type == 'User'",
+  'github.event.review.commit_id == github.event.pull_request.head.sha',
+  "github.event.pull_request.base.ref == 'master'",
+  'github.event.pull_request.head.repo.full_name == github.repository',
+  "github.event.pull_request.user.login == 'github-actions[bot]'",
+  "startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-')",
+].join(' && ')
+
+// A skipped job counts as passing on GitHub. Its display name must differ
+// from the protected context whenever this event does not run the validator.
+function reviewAwareValidator(workflow, name) {
+  const guard = `github.event_name != 'pull_request_review' || ( ${TRANSLATION_APPROVAL})`
+  const job = workflow.jobs?.validate
+  return JSON.stringify(workflow.on?.pull_request_review) === JSON.stringify({types: ['submitted']}) &&
+    job?.if === guard && job.name === `\${{ (${guard}) && '${name}' || 'unrelated-${name}-review' }}`
+}
+
 function validateSharedDocsWorkflow(workflow, source, file, errors) {
   const fail = message => errors.push(`${file}: shared-docs ${message}`)
   const lock = file === 'shared-docs-lock.yml'
@@ -399,7 +418,7 @@ function validateSharedDocsWorkflow(workflow, source, file, errors) {
   const primary = lock ? 'lock' : 'validate'
   const requiredConcurrency = lock
     ? 'shared-docs-lock-${{ github.event.pull_request.number }}'
-    : 'shared-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}'
+    : 'shared-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.review.id || github.event_name }}'
   if (workflow.concurrency?.group !== requiredConcurrency || workflow.concurrency?.['cancel-in-progress'] !== !lock ||
       workflow.concurrency?.queue !== undefined || Object.values(jobs).some(job => job.concurrency !== undefined)) {
     fail('must use its separate per-PR concurrency and cancellation rule, with validation isolated by event')
@@ -407,9 +426,9 @@ function validateSharedDocsWorkflow(workflow, source, file, errors) {
   if (jobs[primary]?.['timeout-minutes'] !== (lock ? 45 : 30)) {
     fail(lock ? 'lock timeout must remain 45 minutes to cover child validation and setup' : 'validation timeout must remain 30 minutes')
   }
-  if (Object.keys(workflow.on || {}).sort().join(',') !== (lock ? 'pull_request' : 'pull_request,workflow_dispatch') ||
+  if (Object.keys(workflow.on || {}).sort().join(',') !== (lock ? 'pull_request' : 'pull_request,pull_request_review,workflow_dispatch') ||
       JSON.stringify(workflow.on?.pull_request?.types) !== JSON.stringify(['opened', 'synchronize', 'reopened', 'ready_for_review'])) {
-    fail('must keep the explicit PR-only lock / PR-and-dispatch validation triggers')
+    fail('must keep the explicit PR-only lock / PR, review and dispatch validation triggers')
   }
   // Validation targets master plus the stacking bases (see site-validation.yml):
   // a follow-up PR whose base is another feature or refresh branch otherwise
@@ -465,8 +484,8 @@ function validateSharedDocsWorkflow(workflow, source, file, errors) {
   if (!lock) {
     if (JSON.stringify(workflow.permissions) !== JSON.stringify({contents: 'read'}) || Object.keys(jobs).join(',') !== 'validate' ||
         jobs.validate?.permissions !== undefined || /secrets\.|GH_TOKEN|git push|report-card/.test(source)) fail('validation must be read-only without secrets or writers')
-    if (workflow.on?.pull_request?.paths !== undefined || workflow.on?.pull_request?.['paths-ignore'] !== undefined || jobs.validate?.if !== undefined ||
-        jobs.validate?.name !== 'shared-docs-validate') fail('validation must always create the stable required PR check without a path filter')
+    if (workflow.on?.pull_request?.paths !== undefined || workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
+        !reviewAwareValidator(workflow, 'shared-docs-validate')) fail('validation must always create the stable required PR check without a path filter')
     const inputs = workflow.on?.workflow_dispatch?.inputs || {}
     if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true) ||
         inputs.request_id?.type !== 'string' || inputs.request_id?.required !== false ||
@@ -555,17 +574,26 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   const run = (job, name) => String(step(job, name)?.run || '')
   const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
 
-  if (workflow.concurrency?.group !== "localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}" ||
-      workflow.concurrency?.['cancel-in-progress'] !== true ||
-      workflow.concurrency?.queue !== undefined ||
-      Object.values(jobs).some(job => job.concurrency !== undefined)) {
-    fail('must use isolated per-PR and per-event concurrency, sharing one check per translation head')
+  if (jobs.validate?.concurrency?.group !== "localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || 'current' }}" ||
+      jobs.validate?.concurrency?.['cancel-in-progress'] !== true ||
+      jobs.validate?.concurrency?.queue !== undefined ||
+      workflow.concurrency !== undefined) {
+    fail('must use isolated per-PR and per-event concurrency, pinning translation checks to their head')
+  }
+
+  const site = jobs.review_site
+  if (jobs.validate?.outputs?.approval !== '${{ steps.pr_body.outputs.approval }}' ||
+      site?.needs !== 'validate' || site.uses !== './.github/workflows/site-validation.yml' ||
+      site.if !== `github.event_name == 'pull_request_review' && github.event.action == 'submitted' && needs.validate.outputs.approval == 'approved' && ${TRANSLATION_APPROVAL}` ||
+      JSON.stringify(site.permissions) !== JSON.stringify({contents: 'read'}) ||
+      Object.keys(site).sort().join(',') !== 'if,needs,permissions,uses') {
+    fail('must call read-only site validation only after live translation approval on the reviewed head')
   }
 
   const nonPrBodySteps = allSteps.filter(item => item.name !== 'Extract PR body metadata')
   const tokenExprPattern = /\bgithub\s*(?:\.\s*token|\[\s*['"]token['"]\s*\])|\bGH_TOKEN\b|\bGITHUB_TOKEN\b/i
   if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read', 'pull-requests': 'read' }) ||
-      Object.keys(jobs).join(',') !== 'validate' ||
+      Object.keys(jobs).join(',') !== 'validate,review_site' ||
       jobs.validate?.permissions !== undefined ||
       /\bsecrets\s*[.[\])]|\btoJSON\s*\(\s*secrets\b|\bGH_TOKEN\b|\bGITHUB_TOKEN\b|git push|report-card/i.test(source) ||
       tokenExprPattern.test(JSON.stringify(workflow.env || {})) ||
@@ -574,9 +602,14 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     fail('must remain strictly read-only without secrets, tokens, or writers')
   }
 
-  if (jobs.validate?.name !== "${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}" ||
-      jobs.validate?.if !== "github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))" ||
-      jobs.validate?.['timeout-minutes'] !== 30) {
+  const reviewScope = "github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))"
+  const preview = "github.event_name != 'pull_request_review' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-')"
+  const checkName = `\${{ !(${reviewScope}) && 'unrelated-review' || (${preview}) && 'localized-docs-preview' || 'localized-docs-validate' }}`
+  if (jobs.validate?.name !== checkName || jobs.validate?.if !== reviewScope ||
+      step('validate', 'Extract PR body metadata')?.env?.PREVIEW !== `\${{ ${preview} }}`) {
+    fail('must separate translation previews from the required review check')
+  }
+  if (jobs.validate?.['timeout-minutes'] !== 30) {
     fail('must define a single stable validate job with a 30-minute timeout')
   }
 
@@ -653,6 +686,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
     SOURCE_SHA: '${{ steps.identity.outputs.source_sha }}',
     GH_API_URL: '${{ github.api_url }}',
     GH_PR_READ_TOKEN: '${{ github.token }}',
+    PREVIEW: `\${{ ${preview} }}`,
   }
   if (prBodyStep?.id !== 'pr_body' ||
       prBodyStep?.if !== "steps.changes.outputs.changed == 'true'" ||
@@ -672,6 +706,7 @@ function validateLocalizedDocsWorkflow(workflow, source, file, errors) {
   if (!prBodyRun.includes("pr.head.ref.startsWith('translate/zh-guides-')") ||
       !prBodyRun.includes('pr.head?.sha !== process.env.SOURCE_SHA') ||
       !prBodyRun.includes('/reviews?per_page=100&page=') ||
+      !prBodyRun.includes("if (process.env.PREVIEW === 'true')") ||
       !prBodyRun.includes('review.commit_id !== pr.head.sha') ||
       !prBodyRun.includes("if (review.state === 'APPROVED') approval = 'approved'") ||
       approval?.env?.APPROVAL !== '${{ steps.pr_body.outputs.approval }}' ||
@@ -1395,7 +1430,7 @@ function validateCloudDocsValidateWorkflow(workflow, source, file, errors) {
   const run = (job, name) => String(step(job, name)?.run || '')
   const allSteps = Object.values(jobs).flatMap(job => job.steps || [])
 
-  if (workflow.concurrency?.group !== 'cloud-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}' ||
+  if (workflow.concurrency?.group !== 'cloud-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.review.id || github.event_name }}' ||
       workflow.concurrency?.['cancel-in-progress'] !== true ||
       workflow.concurrency?.queue !== undefined ||
       Object.values(jobs).some(job => job.concurrency !== undefined)) {
@@ -1409,14 +1444,13 @@ function validateCloudDocsValidateWorkflow(workflow, source, file, errors) {
     fail('must remain strictly read-only without secrets, tokens, or writers')
   }
 
-  if (jobs.validate?.name !== 'cloud-docs-validate' ||
-      jobs.validate?.if !== undefined ||
+  if (!reviewAwareValidator(workflow, 'cloud-docs-validate') ||
       jobs.validate?.['timeout-minutes'] !== 30) {
     fail('must define a single stable validate job with a 30-minute timeout')
   }
 
   const expectedTypes = ['opened', 'synchronize', 'reopened', 'ready_for_review']
-  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,workflow_dispatch' ||
+  if (Object.keys(workflow.on || {}).sort().join(',') !== 'pull_request,pull_request_review,workflow_dispatch' ||
       JSON.stringify(workflow.on?.pull_request?.branches) !== JSON.stringify(['master']) ||
       workflow.on?.pull_request?.paths !== undefined ||
       workflow.on?.pull_request?.['paths-ignore'] !== undefined ||
@@ -2171,6 +2205,11 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     }
 
     if (file === 'site-validation.yml') {
+      if (workflow.on?.workflow_call !== null ||
+          workflow.jobs?.sync_candidate_rehearsal?.if !== "${{ github.event_name == 'pull_request' || github.event_name == 'pull_request_review' }}" ||
+          !workflow.concurrency?.group?.includes("github.event_name == 'pull_request_review' && format('-review-{0}', github.event.pull_request.head.sha)")) {
+        errors.push(`${file}: approved translation reviews must isolate the site run and rehearse the merge preview`)
+      }
       const classifierCheckout = namedJobStep(workflow, 'classify', 'Check out candidate')
       const comparisonFetch = namedJobStep(workflow, 'classify', 'Fetch comparison base')
       const comparisonRun = String(comparisonFetch?.run || '')
@@ -2216,7 +2255,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
       const guidesTests = 'node --test scripts/docs-workflow/master-tooling-sync-guides.test.js scripts/docs-workflow/fetch-guides-publish-mode.test.js'
       if (toolingJob?.if !== undefined || toolingJob?.['continue-on-error'] !== undefined ||
           !toolingJob?.steps?.some(step => step.run === guidesTests &&
-            step.if === "github.event_name == 'pull_request'" && step['continue-on-error'] === undefined)) {
+            step.if === "github.event_name == 'pull_request' || github.event_name == 'pull_request_review'" && step['continue-on-error'] === undefined)) {
         errors.push(`${file}: tooling_checks must enforce the Guides sync and Fetch tests on pull requests`)
       }
       const referenceCommand = 'pnpm docs-tooling validate-reference --site zh-CN'
@@ -4119,11 +4158,11 @@ function validateWriteReviewApprovalWorkflow(workflow, source, file, errors) {
   if (['pr_number', 'source_sha', 'base_sha'].some(name => inputs[name]?.type !== 'string' || inputs[name]?.required !== true)) {
     fail('dispatch must expose the immutable pr/head/base identities')
   }
-  if (workflow.concurrency?.group !== 'write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}' ||
+  if (workflow.concurrency?.group !== 'write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.source_sha }}' ||
       workflow.concurrency?.['cancel-in-progress'] !== true ||
       workflow.concurrency?.queue !== undefined ||
       Object.values(jobs).some(entry => entry.concurrency !== undefined)) {
-    fail('must supersede in-flight verdicts per pull request and head without the production queue')
+    fail('must supersede in-flight verdicts per pull request, event and head without the production queue')
   }
   if (job?.if !== "github.event_name != 'pull_request_review' || github.event.pull_request.base.ref == 'master'" ||
       job?.['timeout-minutes'] !== 10) {
