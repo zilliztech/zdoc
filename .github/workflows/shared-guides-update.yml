@@ -1,5 +1,8 @@
 name: Shared Guides upstream update
-run-name: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'batch')) && 'Shared Guides batch upstream update' || 'json-field-overview upstream update' }}
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('Shared Guides tests for PR #{0}', github.event.number) ||
+      (github.event_name == 'schedule' || inputs.scope == 'batch') && 'Shared Guides batch upstream update' ||
+      format('{0} upstream update', inputs.page || 'json-field-overview') }}
 
 on:
   schedule:
@@ -9,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Select the original pilot or prepare one complete Guides batch
+        description: Select one Guides page (pilot) or the complete batch
         type: choice
         options: [pilot, batch]
         default: pilot
@@ -42,6 +45,7 @@ permissions:
 # Scheduled and manual writers share a lane. Pull requests only run offline tests.
 concurrency:
   group: shared-guides-update-${{ github.event.pull_request.number || 'json-field-overview' }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -73,6 +77,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      checks: read
       actions: read
     outputs:
       status: ${{ steps.discover.outputs.status }}
@@ -211,6 +216,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      checks: read
       actions: read
       pull-requests: read
     outputs:
@@ -463,6 +469,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
+      checks: read
       actions: read
       contents: write
       pull-requests: write

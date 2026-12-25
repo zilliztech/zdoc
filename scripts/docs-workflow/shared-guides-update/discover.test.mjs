@@ -86,6 +86,7 @@ function inventory() {
     }
     if (path === '/actions/workflows/shared-guides-update.yml') return workflow
     if (path === '/actions/workflows/shared-guides-update.yml/runs') return { total_count: fixture.runs.length, workflow_runs: batch([...fixture.runs].sort((a,b) => b.run_number - a.run_number)) }
+    if (path === '/check-suites/42') return fixture.suite
     if (path.startsWith('/actions/runs/')) {
       const jobs = fixture.jobs[path]
       assert.ok(jobs, 'expected attempt-specific jobs read')
@@ -333,6 +334,56 @@ test('checks every earlier write attempt even if a later attempt skips and no br
   }
   f.jobs[key(2)] = [writerJob(prior, 2, 'success')]
   assert.deepEqual((await discover(f)).reasons, ['UNRESOLVED_WRITER_RUN_1001_ATTEMPT_2'])
+})
+
+test('queued successors do not block the active pilot or batch, but possible writers still do', async () => {
+  const f = inventory()
+  const pending = run(2, {event: 'workflow_dispatch', status: 'pending', conclusion: null})
+  f.runs.push(pending, run(3, {status: 'queued', conclusion: null}))
+  assert.equal((await discover(f)).status, 'candidate')
+  assert.equal((await inspectBatchWriterHistory({...f, master, event: 'schedule'})).historyVerified, true)
+  for (const overrides of [{status:'in_progress'}, {status:'completed'}, {status:'waiting'}, {run_attempt:2},
+    {head_branch:'other'}, {head_repository:null}, {head_sha:dev}, {conclusion:'failure'}]) {
+    f.runs[1] = {...pending, ...overrides}
+    assert.deepEqual((await discover(f)).reasons, ['UNSETTLED_PRODUCTION_RUN_1002'])
+  }
+})
+
+test('a confirmed cancellation before any job skips only that attempt and never certifies older writers', async () => {
+  const f = inventory()
+  const prior = run(1)
+  const cancelled = run(2, {event:'workflow_dispatch', conclusion:'cancelled', check_suite_id:42, head_sha:current})
+  f.runId = 1003
+  f.runNumber = 3
+  f.runs = [run(3, {status:'in_progress'}), cancelled, prior]
+  const suite = {id:42, app:{id:15368}, repository, head_sha:current, head_branch:'master',
+    status:'completed', conclusion:'cancelled', latest_check_runs_count:0}
+  f.suite = suite
+  const path = '/actions/runs/1002/attempts/1/jobs'
+  f.jobs[path] = []
+  const writer = writerJob(prior, 1, 'skipped')
+  f.jobs['/actions/runs/1001/attempts/1/jobs'] = [writer]
+  const history = () => inspectBatchWriterHistory({...f, master, event:'schedule'})
+  assert.deepEqual(await history(), {historyVerified:true, reasons:[]})
+  assert.equal((await discover(f)).status, 'candidate')
+  writer.conclusion = 'failure'
+  assert.deepEqual((await history()).reasons, ['UNRESOLVED_WRITER_RUN_1001_ATTEMPT_1'])
+  for (const overrides of [{id:43}, {app:{id:1}}, {repository:null}, {head_sha:dev}, {head_branch:'other'},
+    {status:'in_progress'}, {conclusion:'success'}, {latest_check_runs_count:1}, {latest_check_runs_count:undefined}]) {
+    f.suite = {...suite, ...overrides}
+    await assert.rejects(history, /INCOMPLETE_WRITER_ATTEMPT_JOBS/)
+  }
+  f.suite = suite
+  for (const overrides of [{conclusion:'success'}, {conclusion:'failure'}, {run_attempt:2}, {head_repository:null},
+    {head_branch:'other'}, {check_suite_id:null}]) {
+    f.runs[1] = {...cancelled, ...overrides}
+    await assert.rejects(history, /INCOMPLETE_WRITER_ATTEMPT_JOBS/)
+  }
+  f.runs[1] = cancelled
+  for (const response of [{total_count:1, jobs:[]}, {total_count:0, jobs:[writer]}, {total_count:0}]) {
+    f.adjust = (_, route) => route.startsWith(path) ? response : undefined
+    await assert.rejects(history, /INCOMPLETE_WRITER_ATTEMPT_JOBS/)
+  }
 })
 
 test('requires continuous workflow provenance and holds if a prior run is unsettled', async () => {
