@@ -539,7 +539,6 @@ allow:
   # span overlaps it.
   - "on clusters compatible with Milvus v3.0.x, with `TEXT` fields."
   # embeddings-reranking/reranking/rrf-ranker.md:372
-  - 'Weighted RRF requires Milvus 3.0.1 or later, or Milvus 2.6.23 or later in the 2.6.x line. Earlier versions'
   # insert-and-delete/upsert-entities.md:808
   # insert-and-delete/upsert-entities.md:810
   - 'Conditional upserts: milvus-io/milvus#55589 (shipped in Milvus v3.0.7, commit 8cc69fe18).'
@@ -623,4 +622,5 @@ allow:
   # milvusdb/milvus:v3.0.8 standalone (pod restart, no load call: get_load_state
   # returns LoadStateLoaded and query hits; a released collection stays
   # LoadStateNotLoad). Runtime evidence: 2026-12-24 dpv-restart-1224 verification.
+  - 'Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x.'
   - 'After a restart, Milvus Standalone and Milvus Cluster automatically reload previously loaded collections if the metadata and underlying data remain intact. You can skip calling `load_collection()` again for those collections. Collections released before the restart remain unloaded until you explicitly load them.'
