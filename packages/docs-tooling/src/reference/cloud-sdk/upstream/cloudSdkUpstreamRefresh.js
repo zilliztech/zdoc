@@ -402,6 +402,7 @@ function mirrorNarrativeLayer({from, to, docstringChanged = {}}) {
     // smoke gate and the installed tree see the reviewed prose.
     copyMetaFragments(from, to)
     copyMetaI18n(from, to)
+    pruneStagedI18n(to)
     narrative.seededPages.sort()
     narrative.seededMethods.sort()
     narrative.orphanedParamDescriptions.sort()
@@ -428,6 +429,112 @@ function copyMetaFragments(from, to) {
 
 function copyMetaI18n(from, to) {
     return copyMetaDir(from, to, 'i18n')
+}
+
+function visibleParamNames(page) {
+    return new Set((page.params ?? []).filter(param => !param.plumbing).map(param => param.name))
+}
+
+// Overlay prune runs on the staged tree immediately after the narrative
+// mirror. That tree can temporarily omit a page gate the bootstrap stamped,
+// so index pages from fragment bytes instead of the schema-strict loader.
+function stagedOverlayIndex(metaDir) {
+    const pages = []
+    const landing = JSON.parse(fs.readFileSync(path.join(metaDir, 'landing.json'), 'utf8'))
+    pages.push(landing)
+    const servicesRoot = path.join(metaDir, 'services')
+    for (const relative of collectServiceFragments(servicesRoot)) {
+        pages.push(JSON.parse(fs.readFileSync(path.join(servicesRoot, relative), 'utf8')))
+    }
+    return {
+        bySlug: new Map(pages.filter(page => typeof page.slug === 'string').map(page => [page.slug, page])),
+        byIdentity: new Map(pages.filter(page => typeof page.mount === 'string').map(page => [pageIdentity(page), page])),
+    }
+}
+
+function pruneKeyedMap(map, keep) {
+    if (!map || typeof map !== 'object') return map
+    const next = {}
+    for (const [key, value] of Object.entries(map)) {
+        if (keep(key, value)) next[key] = value
+    }
+    return next
+}
+
+function pruneParamDescriptions(paramDescriptions, byIdentity) {
+    if (!paramDescriptions || typeof paramDescriptions !== 'object') return paramDescriptions
+    const next = {}
+    for (const [identity, params] of Object.entries(paramDescriptions)) {
+        const page = byIdentity.get(identity)
+        if (!page || page.kind !== 'method' || !params || typeof params !== 'object') continue
+        const visible = visibleParamNames(page)
+        const kept = {}
+        for (const [name, entry] of Object.entries(params)) {
+            if (visible.has(name)) kept[name] = entry
+        }
+        if (Object.keys(kept).length > 0) next[identity] = kept
+    }
+    return next
+}
+
+function pruneProvenanceEntries(entries, {bySlug, byIdentity}) {
+    if (!entries || typeof entries !== 'object') return entries
+    const next = {}
+    for (const [key, value] of Object.entries(entries)) {
+        if (key === 'transportParameters' || bySlug.has(key)) {
+            next[key] = value
+            continue
+        }
+        if (key.startsWith('summary:')) {
+            if (bySlug.has(key.slice('summary:'.length))) next[key] = value
+            continue
+        }
+        if (key.startsWith('docstring:')) {
+            const page = byIdentity.get(key.slice('docstring:'.length))
+            if (page && (page.kind === 'method' || page.kind === 'service')) next[key] = value
+            continue
+        }
+        if (key.startsWith('param:')) {
+            const body = key.slice('param:'.length)
+            const separator = body.lastIndexOf('#')
+            const identity = separator === -1 ? body : body.slice(0, separator)
+            const paramName = separator === -1 ? '' : body.slice(separator + 1)
+            const page = byIdentity.get(identity)
+            if (page?.kind === 'method' && visibleParamNames(page).has(paramName)) next[key] = value
+        }
+    }
+    return next
+}
+
+// A pin bump can add or remove pages. English overlay loaders and P3b
+// identity loaders fail closed on keys whose slug/method/parameter no longer
+// exists, so the staged i18n tree must drop those keys before translation,
+// parity or generation. Leftover translated summaries stay tolerated on read
+// and are left in place; surviving reviewed entries stay untouched; new pages
+// remain absent until curation/translation.
+function pruneStagedI18n(metaDir) {
+    const i18nDir = path.join(metaDir, 'i18n')
+    if (!fs.existsSync(i18nDir)) return
+    const {bySlug, byIdentity} = stagedOverlayIndex(metaDir)
+    for (const name of fs.readdirSync(i18nDir)) {
+        if (!name.endsWith('.json')) continue
+        const file = path.join(i18nDir, name)
+        const document = JSON.parse(fs.readFileSync(file, 'utf8'))
+        const before = JSON.stringify(document)
+        const pruneEnglishSummaries = name === 'en.json' || name === 'en.proposals.json' || document.locale === 'en'
+        if (document.summaries && pruneEnglishSummaries) {
+            document.summaries = pruneKeyedMap(document.summaries, slug => bySlug.has(slug))
+        }
+        if (document.docstrings) {
+            document.docstrings = pruneKeyedMap(document.docstrings, identity => {
+                const page = byIdentity.get(identity)
+                return Boolean(page && (page.kind === 'method' || page.kind === 'service'))
+            })
+        }
+        if (document.paramDescriptions) document.paramDescriptions = pruneParamDescriptions(document.paramDescriptions, byIdentity)
+        if (document.entries) document.entries = pruneProvenanceEntries(document.entries, {bySlug, byIdentity})
+        if (JSON.stringify(document) !== before) writeJsonAtomic(file, document)
+    }
 }
 
 // ---------------------------------------------------------------------------

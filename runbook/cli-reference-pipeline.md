@@ -82,7 +82,7 @@ needs an immediate bump:
 ```bash
 gh workflow run cli-upstream-refresh.yml \
   -f source=zilliz-cli \
-  -f release=2.0.6 \
+  -f release=2.0.5 \
   -f base_ref=master \
   -f draft_pr=true
 ```

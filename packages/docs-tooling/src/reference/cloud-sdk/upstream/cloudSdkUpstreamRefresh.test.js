@@ -538,6 +538,81 @@ test('runRefresh: --apply moves lock, skeleton, fragments and inventory together
     }
 })
 
+test('runRefresh: --apply prunes overlay and provenance keys for pages the release removed', async () => {
+    const fixture = setupFixture()
+    try {
+        const landing = readJson(path.join(fixture.metaDir, 'landing.json'))
+        const landingHash = crypto.createHash('sha256').update(landing.summary, 'utf8').digest('hex')
+        const removedSlug = '/cloud-sdk/services/models/credentials/create_credential'
+        const removedIdentity = 'models.credentials#create_credential'
+        const i18nDir = path.join(fixture.metaDir, 'i18n')
+        fs.writeFileSync(path.join(i18nDir, 'en.json'), `${JSON.stringify({
+            schemaVersion: '1.0',
+            locale: 'en',
+            summaries: {
+                '/cloud-sdk': {provenance: 'reviewed', sourceHash: landingHash, text: landing.summary},
+                [removedSlug]: {provenance: 'reviewed', sourceHash: 'a'.repeat(64), text: 'Removed credential method.'},
+            },
+            docstrings: {
+                [removedIdentity]: {
+                    provenance: 'reviewed',
+                    sourceDocstringSha256: 'b'.repeat(64),
+                    text: 'Removed credential docstring.',
+                },
+            },
+        }, null, 2)}\n`)
+        fs.writeFileSync(path.join(i18nDir, 'en.provenance.json'), `${JSON.stringify({
+            schemaVersion: '1.0',
+            locale: 'en',
+            entries: {
+                'summary:/cloud-sdk': {provenance: 'reviewed', sourceHash: landingHash},
+                [`summary:${removedSlug}`]: {provenance: 'reviewed', sourceHash: 'a'.repeat(64)},
+                [`docstring:${removedIdentity}`]: {provenance: 'reviewed', sourceHash: 'b'.repeat(64)},
+            },
+        }, null, 2)}\n`)
+        const zh = readJson(path.join(i18nDir, 'zh-CN.json'))
+        zh.docstrings = {
+            'acl#list_acl_groups': '列出 ACL 组。',
+            [removedIdentity]: '创建凭证。',
+        }
+        fs.writeFileSync(path.join(i18nDir, 'zh-CN.json'), `${JSON.stringify(zh, null, 2)}\n`)
+        fs.writeFileSync(path.join(i18nDir, 'zh-CN.provenance.json'), `${JSON.stringify({
+            schemaVersion: '1.0',
+            locale: 'zh-CN',
+            entries: {
+                'summary:/cloud-sdk': {provenance: 'translated', sourceHash: landingHash, sourceKind: 'reviewed_english', section: 'summaries', key: '/cloud-sdk'},
+                [`summary:${removedSlug}`]: {provenance: 'translated', sourceHash: 'a'.repeat(64), sourceKind: 'reviewed_english', section: 'summaries', key: removedSlug},
+                [`docstring:${removedIdentity}`]: {provenance: 'translated', sourceHash: 'b'.repeat(64), sourceKind: 'reviewed_english', section: 'docstrings', key: removedIdentity},
+            },
+        }, null, 2)}\n`)
+
+        const report = await runRefresh(runOptions(fixture, {apply: true}))
+        assert.equal(report.status, 'applied')
+
+        const english = readJson(path.join(fixture.metaDir, 'i18n', 'en.json'))
+        assert.equal(Object.hasOwn(english.summaries, '/cloud-sdk'), true)
+        assert.equal(Object.hasOwn(english.summaries, removedSlug), false)
+        assert.equal(Object.hasOwn(english.docstrings, removedIdentity), false)
+
+        const englishProvenance = readJson(path.join(fixture.metaDir, 'i18n', 'en.provenance.json'))
+        assert.equal(Object.hasOwn(englishProvenance.entries, 'summary:/cloud-sdk'), true)
+        assert.equal(Object.hasOwn(englishProvenance.entries, `summary:${removedSlug}`), false)
+        assert.equal(Object.hasOwn(englishProvenance.entries, `docstring:${removedIdentity}`), false)
+
+        const translated = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.json'))
+        // Stale translated summaries stay tolerated on read and are left in
+        // place; P3b identities for a removed method are not.
+        assert.equal(Object.hasOwn(translated.summaries, removedSlug), true)
+        assert.equal(Object.hasOwn(translated.docstrings ?? {}, removedIdentity), false)
+
+        const translatedProvenance = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.provenance.json'))
+        assert.equal(Object.hasOwn(translatedProvenance.entries, `summary:${removedSlug}`), false)
+        assert.equal(Object.hasOwn(translatedProvenance.entries, `docstring:${removedIdentity}`), false)
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
 test('installMetaTree installs fragments, then the shared files, then the skeleton, and the lock last', async () => {
     const fixture = setupFixture()
     try {

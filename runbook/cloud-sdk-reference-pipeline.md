@@ -80,7 +80,10 @@ upstream and about the curated layer:
 
 1. **Read the skeleton diff** (`+added / ~changed / -removed` for services,
    methods and REST anchors). It decides everything below. A removed service
-   or method must be an intended upstream removal.
+   or method must be an intended upstream removal. The refresh drops overlay
+   and provenance keys for those removed pages before translation; surviving
+   reviewed English stays in place, and new pages stay untranslated until
+   they have reviewed English.
 2. **Curate the seeded summaries, descriptions and examples.** A new client's
    hub page and its method pages, and a new method page on a surviving
    client, carry the first line of the upstream docstring; the bootstrap also
@@ -149,7 +152,7 @@ needs an immediate bump:
 ```bash
 gh workflow run cloud-sdk-upstream-refresh.yml \
   -f source=zilliz-sdk \
-  -f release=0.1.3 \
+  -f release=0.1.4 \
   -f base_ref=master \
   -f draft_pr=true
 ```
@@ -351,14 +354,16 @@ output. Generating pages from committed translations makes no model calls.
 
 ### P3b production enablement (PR-8)
 
-The enablement switch is **off unless explicitly configured**. Three layers,
-highest precedence first: the `--p3b-translation true` refresh flag, the
-`CLOUD_SDK_P3B_TRANSLATION_ENABLED` variable (workflow var or env), and the
-lane config `translation.p3b.enabled`. An enabled run activates the full
-scope, processes zh-CN + ja-JP in the same refresh (H.13/H.14), and fails
-closed on any pending key exactly like PR-7; an explicit
+The committed lane already uses `translation.overlay.scope: full`, so a
+refresh translates zh-CN + ja-JP for every full-scope field whose English
+source is reviewed. The P3b enablement switch remains **off unless explicitly
+configured**. Three layers, highest precedence first: the `--p3b-translation
+true` refresh flag, the `CLOUD_SDK_P3B_TRANSLATION_ENABLED` variable (workflow
+var or env), and the lane config `translation.p3b.enabled`. An enabled switch
+still requires an explicit per-run budget before paid translation; an explicit
 `--translation-scope summaries` together with the switch is a conflict error.
-With the switch off, the lane still uses its configured full scope.
+With the switch off, the lane still uses its configured full scope and still
+fails closed on `pending-english-review` or any missing translation key.
 
 Per-run controls (lane config `translation.p3b`, env vars
 `CLOUD_SDK_P3B_TRANSLATION_*`, or the matching CLI flags):
