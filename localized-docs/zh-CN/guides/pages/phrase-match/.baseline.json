@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "phrase-match",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
     "en_path": "content/en/guides/tutorials/development/search-and-query/phrase-match.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/phrase-match.json",
-    "file_sha256": "317969495784e687f6302f7125a779fa478cd4c1830e25b1f769087a52bf967b",
+    "file_sha256": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda",
     "channels": {
-      "current_sha256": "eaeccdea5c4f96c0ec4705b80131f7e255bd60b283a5c3bcfd3b63a52337417d",
-      "next_sha256": "eaeccdea5c4f96c0ec4705b80131f7e255bd60b283a5c3bcfd3b63a52337417d"
+      "current_sha256": "997b60d5baa9b9ced517698f8ad3bbab43da5e58a303dda7a4722ede78f4aead",
+      "next_sha256": "997b60d5baa9b9ced517698f8ad3bbab43da5e58a303dda7a4722ede78f4aead"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "d9bd0082c851400228c98a89020d72b1a59e3affe67c79c17c4588bdc68a208a",
+    "source_sha256": "de9feca4547c2ab26a15c6fee8cfeef91c32efa1c9d0f7f7de88a466551a0c50",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:01.231Z"
+    "updated_at": "2026-12-25T00:10:55.142Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,13 +34,13 @@
     },
     {
       "anchor": "enable-phrase-match",
-      "en_sha256": "72312b2398fd89b86f7a1af677158b4b89bdc3aa088eb616db6446340a6ec558",
-      "zh_sha256": "23c9791ef24060f218707cb7724bdbd597649c2450da75ec0bd65c5d14bf293b",
+      "en_sha256": "ee4eed23b16b9d825058bfafb8941dc59afef97f7b7e9b6f800b7210eb03acac",
+      "zh_sha256": "78b993cd1843ee1c7b74070305d51cb792e8e6804f54037e42b041b88a7cf392",
       "code_blocks": []
     },
     {
       "anchor": "define-schema-fields",
-      "en_sha256": "341c5906c90f61f4b6a23553735fb71da7009574029f5d171ca728de9f25d79e",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "6af54fb27344f5bd81e3cb81c2d704ff7eb50baf6f342f37469c2342c4cf26da",
       "code_blocks": [
         {
@@ -92,7 +92,7 @@
     },
     {
       "anchor": "create-collection",
-      "en_sha256": "e3c42c67cfa0098fa1d593af670b83c5f15d5be61f4cc7c1d612c64fa029439a",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "813abf7d084e9e05f6ae81854482580ae9a4f3a14ec722d752c8987357ccc415",
       "code_blocks": [
         {
@@ -189,13 +189,13 @@
     },
     {
       "anchor": "use-phrase-match",
-      "en_sha256": "8e281b56d7ca25ad521817e114f09bf0045027e7f31949e816a3fe6f7342533e",
+      "en_sha256": "ca9074b9f9222a866d16e051392c6a55bcb5fc16ed3673441ee0c107963840b6",
       "zh_sha256": "5b8dd73a0a63d94793076ad380f9996b2da77cc5db0050c7e05c41fdba230ded",
       "code_blocks": []
     },
     {
       "anchor": "phrase_match-expression-syntax",
-      "en_sha256": "c52ad3190bde37e18ea849208aab0b3b388d222fade88c3ff3686590107c2312",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "eae9853a02fa212633c0dbbdbf8e9d3138732c58ffb637a07d1a242d5a86459d",
       "code_blocks": [
         {
@@ -471,5 +471,37 @@
       "zh_sha256": "9a22390ee9efaca9bde4cb257cf40ded52838f7bfe59da2ba5923b1494d1002a",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+      "sha256": "317969495784e687f6302f7125a779fa478cd4c1830e25b1f769087a52bf967b"
+    },
+    "items": [
+      {
+        "id": "708e6f5487f8",
+        "section": "set-enableanalyzer-and-enablematch",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+          "sha256": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      },
+      {
+        "id": "a5a79627cb6f",
+        "section": "phrasematch-expression-syntax",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+          "sha256": "3f9fdb9cc49672130e21636c4edf87859ac06d7c66702911cab181f009a9ccda"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }

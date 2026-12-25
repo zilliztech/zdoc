@@ -35,8 +35,6 @@ description: "短语匹配允许您搜索包含查询词为精确短语的文档
 
 短语匹配适用于 `VARCHAR` 字段；在兼容 Milvus v3.0.x 的集群上，也适用于 `TEXT` 字段。
 
-要启用短语匹配，请通过将 `enable_analyzer` 和 `enable_match` 参数都设置为 `True` 来配置 Collection Schema。此配置会对文本进行分词，并基于位置信息构建倒排索引，从而实现高效的短语匹配查询。
-
 ### 定义字段类型\{#define-schema-fields}
 
 若要为特定的 `VARCHAR` 或 `TEXT` 字段启用短语匹配，请在定义字段 Schema 时将 `enable_analyzer` 和 `enable_match` 参数都设置为 `True`。
