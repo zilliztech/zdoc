@@ -1295,6 +1295,16 @@
       "fragment": "32-spark-job-v2.json"
     },
     {
+      "opKey": "post /v2/projects/{projectId}/jobs/knnSearch",
+      "source": "zilliz-cloud-control-plane",
+      "firstSeenPin": "44832179bb3c638752b2d1526368bcdacc2d6700",
+      "firstSeenAt": "2026-12-25",
+      "classification": "deferred",
+      "reason": "New upstream operation post /v2/projects/{projectId}/jobs/knnSearch is absent from the fragments; operation placement and content deferred to human review.",
+      "owner": "rest-decision-stage",
+      "decidedAt": "2026-12-25"
+    },
+    {
       "opKey": "post /v2/projects/{projectId}/jobs/pyspark",
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "99ee664ed2fb218199bbcc7af83b43c0f936e22c",

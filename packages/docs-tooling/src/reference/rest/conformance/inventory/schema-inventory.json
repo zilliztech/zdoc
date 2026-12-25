@@ -29,11 +29,11 @@
   "25-metrics-and-alerts-v2.json": "23b8ed766a46",
   "26-cloud-job-v2.json": "e5ca831ed91a",
   "27-invoices-v2.json": "467d3c1da709",
-  "28-usage-v2.json": "19f341d906fb",
+  "28-usage-v2.json": "728cc5c876ab",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
   "31-storage-integration-v2.json": "3b2069acf409",
-  "32-spark-job-v2.json": "a37fc408807e",
+  "32-spark-job-v2.json": "5945adac9af7",
   "33-on-demand-cluster-operations-v2.json": "f9e936df425d",
   "34-cloud-access-control-operations-v2.json": "bcb5a900abea",
   "35-cloud-api-key-operations-v2.json": "924f5feaeffb",
@@ -38799,7 +38799,10 @@
                   "spark_cu",
                   "ray_cu",
                   "model_tokens",
-                  "model_traffic"
+                  "model_traffic",
+                  "agentbase_read",
+                  "agentbase_write",
+                  "agentbase_storage"
                  ]
                 },
                 {
@@ -38914,6 +38917,35 @@
                    "in": "body",
                    "type": "string",
                    "required": false
+                  },
+                  {
+                   "name": "readType",
+                   "in": "body",
+                   "type": "string",
+                   "required": false,
+                   "enum": [
+                    "query",
+                    "return"
+                   ]
+                  },
+                  {
+                   "name": "writeType",
+                   "in": "body",
+                   "type": "string",
+                   "required": false,
+                   "enum": [
+                    "dml",
+                    "import"
+                   ]
+                  },
+                  {
+                   "name": "storageType",
+                   "in": "body",
+                   "type": "string",
+                   "required": false,
+                   "enum": [
+                    "database"
+                   ]
                   }
                  ]
                 }
@@ -43024,7 +43056,8 @@
              "FAILED",
              "TIMEOUT",
              "CANCELED",
-             "CANCELLING"
+             "CANCELLING",
+             "COMMITTING"
             ]
            },
            {

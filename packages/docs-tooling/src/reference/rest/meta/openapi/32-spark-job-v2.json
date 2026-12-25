@@ -233,6 +233,7 @@
                     },
                     "data": {
                       "type": "object",
+                      "description": "Response listing Spark jobs with pagination.",
                       "properties": {
                         "total": {
                           "type": "integer",
@@ -313,7 +314,8 @@
                                   "FAILED",
                                   "TIMEOUT",
                                   "CANCELED",
-                                  "CANCELLING"
+                                  "CANCELLING",
+                                  "COMMITTING"
                                 ],
                                 "x-i18n": {
                                   "zh-CN": {
@@ -429,7 +431,6 @@
                           }
                         }
                       },
-                      "description": "Response listing Spark jobs with pagination.",
                       "x-i18n": {
                         "zh-CN": {
                           "description": "分页列出 Spark 任务的响应。"
