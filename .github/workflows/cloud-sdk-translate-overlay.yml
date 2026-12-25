@@ -30,6 +30,10 @@ on:
         options:
           - report
           - apply
+      resume_run_id:
+        description: 'Optional completed master run ID of this workflow to restore its retained translation cache'
+        required: false
+        type: string
       budget_usd:
         description: 'Paid-run spend cap in USD per locale, binding on a conservative per-item planning estimate (the shared gateway returns no usage metrics; default 5, rate 0.005 USD/item)'
         required: false
@@ -113,11 +117,29 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Restore the overlay translation cache
-        uses: actions/cache@v5
+        if: ${{ !inputs.resume_run_id }}
+        uses: actions/cache/restore@v5
         with:
           path: tmp/cloud-sdk-translate-overlay/translation-cache.json
-          key: cloud-sdk-translate-overlay-cache-${{ github.run_id }}
+          key: cloud-sdk-translate-overlay-cache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: cloud-sdk-translate-overlay-cache-
+
+      - name: Restore a retained overlay cache
+        if: ${{ inputs.resume_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.resume_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[1-9][0-9]*$ ]] || exit 1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -e '.path == ".github/workflows/cloud-sdk-translate-overlay.yml" and
+              .event == "workflow_dispatch" and .head_branch == "master" and .status == "completed"'
+          retained=$(mktemp -d)
+          gh run download "$RUN_ID" --name "cloud-sdk-translate-overlay-$RUN_ID" --dir "$retained"
+          jq -e '.schemaVersion == "1.0" and (.entries | type == "object" and length > 0)' "$retained/translation-cache.json"
+          mkdir -p tmp/cloud-sdk-translate-overlay
+          cp "$retained/translation-cache.json" tmp/cloud-sdk-translate-overlay/translation-cache.json
 
       # One shared-stage run per locale (H14): zh-CN and ja-JP each fail
       # closed independently; the runner is fail-closed, so a non-zero exit
@@ -162,6 +184,13 @@ jobs:
             --max-items "$OVERLAY_MAX_ITEMS" \
             --cache-file tmp/cloud-sdk-translate-overlay/translation-cache.json \
             --out-dir tmp/cloud-sdk-translate-overlay/ja-JP
+
+      - name: Save accepted translations even after an incomplete stage
+        if: ${{ !cancelled() && steps.overlay_mode.outputs.mode == 'apply' && (steps.overlay_run_zh.conclusion == 'success' || steps.overlay_run_zh.conclusion == 'failure') && hashFiles('tmp/cloud-sdk-translate-overlay/translation-cache.json') != '' }}
+        uses: actions/cache/save@v5
+        with:
+          path: tmp/cloud-sdk-translate-overlay/translation-cache.json
+          key: cloud-sdk-translate-overlay-cache-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Delivery is path-scoped to the cloud-sdk meta i18n tree: the lane
       # overlays for both locales plus their provenance sidecars, nothing

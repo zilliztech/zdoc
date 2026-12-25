@@ -30,13 +30,15 @@ permissions:
   contents: read
   pull-requests: read
 
-concurrency:
-  # An approval or dismissal supersedes an in-flight translation check on the same head.
-  group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || github.event_name }}
-  cancel-in-progress: true
-
 jobs:
   validate:
+    concurrency:
+      # A delayed PR run must not cancel a newer review check. Reviews on the same
+      # translation head still supersede one another, including dismissals.
+      group: localized-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ startsWith(github.event.pull_request.head.ref || github.ref_name, 'translate/zh-guides-') && (github.event.pull_request.head.sha || inputs.source_sha) || 'current' }}
+      cancel-in-progress: true
+    outputs:
+      approval: ${{ steps.pr_body.outputs.approval }}
     # A skipped review on an unrelated PR must never satisfy the required check.
     if: github.event_name != 'pull_request_review' || (github.event.pull_request.base.ref == 'master' && startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-'))
     name: ${{ github.event_name == 'pull_request_review' && !startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-') && 'unrelated-review' || 'localized-docs-validate' }}
@@ -250,3 +252,22 @@ jobs:
             *) echo '::error::无法确认当前提交的审校状态。' ;;
           esac
           exit 1
+
+  # Scope cancellation to the validation job. A later review comment must not
+  # interrupt the site rehearsal already running for this approved head.
+  review_site:
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request_review' &&
+      github.event.action == 'submitted' &&
+      needs.validate.outputs.approval == 'approved' &&
+      github.event.review.state == 'approved' &&
+      github.event.review.user.type == 'User' &&
+      github.event.review.commit_id == github.event.pull_request.head.sha &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.pull_request.head.ref, 'translate/zh-guides-')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/site-validation.yml

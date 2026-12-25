@@ -18,7 +18,7 @@ run-name: write-review-approval ${{ github.event.pull_request.number || inputs.p
 # additive: PR-comment adjudication commands, the existing validation checks and the
 # human merge button keep working exactly as before — it never auto-merges anything.
 #
-# Bot-authored lane PRs do not receive `pull_request` runs (the bot-PR phantom CI lesson), so
+# GitHub can hold bot-authored pull_request runs for manual authorization, so
 # `dispatch-pr-validation.js` dispatches this workflow explicitly right after the PR is created;
 # `pull_request_review` events still re-run it here when a human submits or dismisses a review.
 
@@ -48,9 +48,9 @@ permissions:
   pull-requests: read
 
 concurrency:
-  # An approval or dismissal supersedes an in-flight verdict on the same head; a new push gets
-  # a fresh run pinned to the new commit.
-  group: write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.pull_request.head.sha || inputs.source_sha || github.event_name }}
+  # A held PR run can start after an approval. Only another review on the same
+  # head should supersede the review verdict.
+  group: write-review-approval-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.source_sha }}
   cancel-in-progress: true
 
 jobs:
