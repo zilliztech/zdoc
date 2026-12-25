@@ -1,0 +1,4 @@
+schema_version: 1
+publish:
+  - manual: guides
+    path: tutorials/get-started/zilliz-studio-gallery
