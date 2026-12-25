@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "analyze-cost",
-    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
+    "dev_commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
     "en_path": "content/en/guides/tutorials/management/cost-management/analyze-cost.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/analyze-cost.json",
-    "file_sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1",
+    "file_sha256": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f",
     "channels": {
-      "current_sha256": "5ebe5e2c377ec4c1418632597808a0cc65acdf3eabf948c6b4230e8b7a434a73",
-      "next_sha256": "5ebe5e2c377ec4c1418632597808a0cc65acdf3eabf948c6b4230e8b7a434a73"
+      "current_sha256": "79d2f9ab3a360291ea35cbf6cc1b511567bd9237afe1139ba5ecd9b63f887c17",
+      "next_sha256": "79d2f9ab3a360291ea35cbf6cc1b511567bd9237afe1139ba5ecd9b63f887c17"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "12877e757edcf711bb8adfccc5a6ee190b4d6fe77c555846e0592b35ec2bef03",
+    "source_sha256": "bbe22a528a4c38febf0d689518cf1bae27327dff38721bfe939a5ab97d3d1418",
     "reviewed_pr": 2693,
-    "updated_at": "2026-12-24T02:06:53.214Z"
+    "updated_at": "2026-12-25T00:10:55.142Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "procedures",
-      "en_sha256": "5e918d9f26e55aa951f88567ca868aa36c9f067e7793b44f347833b1ca6a0f02",
-      "zh_sha256": "d0c9ae3f78ce0ec1605858918ba5b0ac3a3e96374d5308dc8922d4b9daed67c6",
+      "en_sha256": "ef8455a0a8ff6df5f47a819756b392f6fb5d861e20f3361226978efc159bf05e",
+      "zh_sha256": "5dc1071f5f8fffe316e60c0dd32e27cef66d0fb04c7d0144eba9afa2fccc58ac",
       "code_blocks": []
     },
     {
@@ -46,8 +46,8 @@
     },
     {
       "anchor": "via-restful-api",
-      "en_sha256": "6366cb89681d2bbc3e880642dc95c230522ca65468f3e505dca74b28b75313d3",
-      "zh_sha256": "9918d2b974d1b489c7dd6fcd5485859428f5efb7b4871d09cf29213583c1d526",
+      "en_sha256": "cc81a1efbdcf0a9f03e03b97d5b56970e5450c8934638d1d9ed0c79e2995fcbf",
+      "zh_sha256": "299e8a0ea00e2f3ac0ab027a278a2e93b241fd3e9d44b35f687d847527997e16",
       "code_blocks": [
         {
           "lang": "bash",
@@ -58,9 +58,29 @@
     },
     {
       "anchor": "faq",
-      "en_sha256": "838fdbecf5a83b21b2ef8befaa4b7d657c32836c3d6e2ff5da94b3ed7976fb2f",
-      "zh_sha256": "336b984fbeaf93402949e152157f829d473652d4706e5a75fbcb4c9caef31374",
+      "en_sha256": "8412f9d9eb1859e6f00c651dea2a5a9b263891c67f6193160ec5f4c57f29e880",
+      "zh_sha256": "c70b9febf03cfe92052dfc354bf2e31ed19dbf6d079fc5fc71330c5e355eb0a1",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
+      "sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1"
+    },
+    "items": [
+      {
+        "id": "851136c7f2a6",
+        "section": "via-restful-api",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+          "sha256": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "299e8a0ea00e2f3ac0ab027a278a2e93b241fd3e9d44b35f687d847527997e16"
+      }
+    ]
+  }
 }
