@@ -131,24 +131,9 @@ jobs:
           set -euo pipefail
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          short_sha=${TOOLING_SHA:0:12}
-          sync_branch="${SYNC_BRANCH_PREFIX}/${short_sha}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git switch --detach "$DEV_SHA"
-          git switch -c "$sync_branch"
-          git merge --no-ff --no-commit "$TOOLING_SHA"
-          # Master-authoritative files may have an older dev-side copy. Resolve
-          # those paths explicitly to the exact reviewed master/tooling version
-          # before candidate verification; ordinary dev-owned publication state
-          # remains at the dev baseline.
-          mapfile -t authoritative_paths < <(node -e "const c=require('./deploy/contracts/master-tooling-sync.json'); for (const p of c.masterAuthoritativePaths) console.log(p)")
-          if ((${#authoritative_paths[@]})); then
-            git checkout "$TOOLING_SHA" -- "${authoritative_paths[@]}"
-          fi
-          git commit -m "chore(dev): sync master tooling ${short_sha}" \
-            -m "Tooling-SHA: ${TOOLING_SHA}" \
-            -m "Dev-Baseline-SHA: ${DEV_SHA}" \
-            -m "Workflow-Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          printf 'sync_branch=%s\n' "$sync_branch" >> "$GITHUB_OUTPUT"
+          source scripts/docs-workflow/master-tooling-sync-compose.sh
+          compose_sync_candidate
+          printf 'sync_branch=%s\n' "$SYNC_BRANCH" >> "$GITHUB_OUTPUT"
 
       - name: Install candidate tooling
         if: (steps.inspect.outputs.needs_sync == 'true' || (steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true')) && steps.guides_current.outputs.current != 'true'
@@ -166,6 +151,7 @@ jobs:
         if: steps.inspect.outputs.needs_sync == 'true'
         env:
           DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
+          SYNC_BRANCH_PREFIX: ${{ steps.bootstrap.outputs.sync_branch_prefix }}
           SYNC_BRANCH: ${{ steps.compose.outputs.sync_branch }}
           TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
           # The Chinese REST lane runs the zh-CN publication adapters, whose
@@ -176,6 +162,22 @@ jobs:
         run: |
           set -euo pipefail
           pnpm install --frozen-lockfile
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GUIDES_PUBLISH_MODE" == git ]]; then
+            next_sha=$(node scripts/docs-workflow/master-tooling-sync-batch.js)
+            if [[ "$next_sha" != "$TOOLING_SHA" ]]; then
+              [[ "$next_sha" =~ ^[0-9a-f]{40}$ ]]
+              test -z "$(git status --porcelain=v1 --untracked-files=no)"
+              initial_merge=$(git rev-parse HEAD)
+              git diff --raw -z --no-renames --no-abbrev "$TOOLING_SHA" "$next_sha" > "$RUNNER_TEMP/master-changes"
+              printf 'Batching queued Guides edits from %s through %s.\n' "$TOOLING_SHA" "$next_sha" >> "$GITHUB_STEP_SUMMARY"
+              TOOLING_SHA="$next_sha"
+              source scripts/docs-workflow/master-tooling-sync-compose.sh
+              compose_sync_candidate
+              # Reuse installed dependencies only if the merge added precisely those document edits.
+              git diff --raw -z --no-renames --no-abbrev "$initial_merge" HEAD > "$RUNNER_TEMP/merge-changes"
+              cmp "$RUNNER_TEMP/master-changes" "$RUNNER_TEMP/merge-changes"
+            fi
+          fi
           node scripts/docs-workflow/regenerate-sync-candidate.js \
             --dev-sha "$DEV_SHA" \
             --tooling-sha "$TOOLING_SHA"
@@ -187,7 +189,7 @@ jobs:
             --candidate-sha "$candidate_sha"
           test "$(git rev-parse HEAD)" = "$candidate_sha"
           test -z "$(git status --porcelain=v1 --untracked-files=no)"
-          printf 'sync_branch=%s\ncandidate_sha=%s\n' "$SYNC_BRANCH" "$candidate_sha" >> "$GITHUB_OUTPUT"
+          printf 'sync_branch=%s\ncandidate_sha=%s\ntooling_sha=%s\n' "$SYNC_BRANCH" "$candidate_sha" "$TOOLING_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Run focused candidate validation
         if: steps.inspect.outputs.needs_sync == 'true'
@@ -204,7 +206,7 @@ jobs:
           DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
           SYNC_BRANCH: ${{ steps.candidate.outputs.sync_branch }}
           TARGET_BRANCH: ${{ steps.bootstrap.outputs.target_branch }}
-          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          TOOLING_SHA: ${{ steps.candidate.outputs.tooling_sha }}
         run: |
           set -euo pipefail
           git fetch --no-tags origin dev
@@ -237,7 +239,7 @@ jobs:
           SYNC_BRANCH: ${{ steps.candidate.outputs.sync_branch }}
           VALIDATION_WORKFLOW: ${{ steps.bootstrap.outputs.validation_workflow }}
           AUTO_GUIDES: ${{ steps.refs.outputs.guides }}
-          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          TOOLING_SHA: ${{ steps.candidate.outputs.tooling_sha }}
           IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
           ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
         run: |
@@ -356,7 +358,7 @@ jobs:
           gh pr merge "$PR_URL" --merge --delete-branch --match-head-commit "$CANDIDATE_SHA"
           printf '%s\n' \
             "Merged $PR_URL" \
-            "Tooling SHA: ${{ steps.refs.outputs.tooling_sha }}" \
+            "Tooling SHA: ${{ steps.candidate.outputs.tooling_sha }}" \
             "Dev baseline SHA: $DEV_SHA" \
             "Candidate SHA: $CANDIDATE_SHA" \
             "Site validation: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
@@ -368,7 +370,7 @@ jobs:
       - name: Pin post-sync Guides tooling and dev
         if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && steps.guides_current.outputs.current != 'true'
         env:
-          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          TOOLING_SHA: ${{ steps.candidate.outputs.tooling_sha || steps.refs.outputs.tooling_sha }}
         run: |
           set -euo pipefail
           git fetch --no-tags origin dev
@@ -389,7 +391,7 @@ jobs:
           GH_TOKEN: ''
           VALIDATION_RUN_ID: ${{ steps.validation.outputs.run_id }}
           GUIDES_RENDER_DIGEST: ${{ steps.validation.outputs.render_digest }}
-          TOOLING_SHA: ${{ steps.refs.outputs.tooling_sha }}
+          TOOLING_SHA: ${{ steps.candidate.outputs.tooling_sha || steps.refs.outputs.tooling_sha }}
           DEV_SHA: ${{ steps.refs.outputs.dev_sha }}
           CANDIDATE_SHA: ${{ steps.candidate.outputs.candidate_sha }}
           IMAGE_BED_URL: ${{ vars.IMAGE_BED_URL }}
