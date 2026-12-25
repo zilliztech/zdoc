@@ -103,7 +103,7 @@ export function milvusAnchor(text: string): string {
 // which produced anchors such as
 // `add-a-function-and-its-generated-vector-field-or-public` and
 // `bitwise-operators-or-public` for headings that read as plain prose.
-const CLOUD_HEADING_VISIBILITY_SUFFIX =
+export const CLOUD_HEADING_VISIBILITY_SUFFIX =
   /\s*\|\s*(?:(?:PUBLIC|PRIVATE|ONDEMAND|ON REQUEST|BYOC|CLOUD)|Milvus\s+\d+(?:\.\d+)*[^|]*?)\s*$/i
 
 export function cloudAnchor(text: string): string {
@@ -155,6 +155,18 @@ export function createAnchorResolver(markdown: string) {
     // Manual-layout same-page fragments may carry the lowercase cloud slug directly; the
     // deduped id stays positional (a fragment naming a taken slug still resolves nowhere).
     if (allowCloudFallback && headings.some(heading => heading.cloud === anchor)) return { id: anchor }
+    // Upstream headings carry version scopes ("## X | Milvus 3.0.6+") whose anchor scheme
+    // yields fragments such as `X--Milvus-306` (spaces become dashes and the stripped pipe
+    // leaves both), while the Cloud projection stores suffix-free heading text whose
+    // `milvus` slug is the bare base. Strip the suffix and retry against the normalized
+    // base so upstream's suffixed links still reach the clean projected id.
+    const suffixed = /^([A-Za-z0-9_-]+)--Milvus-v?\d+x?$/i.exec(anchor)
+    if (suffixed) {
+      const base = milvusAnchor(suffixed[1]!)
+      const matches = headings.filter(heading => heading.milvus === base)
+      if (matches.length === 1) return { id: matches[0]!.cloud }
+      if (matches.length > 1) return { ambiguous: true }
+    }
     return {}
   }
 }
