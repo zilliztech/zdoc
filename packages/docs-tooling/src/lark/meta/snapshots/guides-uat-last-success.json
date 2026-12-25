@@ -9,7 +9,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com",
   "link_check_remote": "https://docs.zilliz.com",
-  "generated_at": "2026-12-24T10:23:40.963Z",
+  "generated_at": "2026-12-25T03:48:50.814Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides",
   "base_app_token": "gittocen",
   "records": [
@@ -16102,6 +16102,52 @@
       ]
     },
     {
+      "record_id": "tocbe7ad12b0769fb24b6bef356",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "title": "Explore the Gallery",
+      "labels": "Explore the Gallery",
+      "slug": "zilliz-studio-gallery",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/zilliz-studio-gallery",
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/zilliz-studio-gallery",
+      "cloud_page": {
+        "group": "guides",
+        "page": "zilliz-studio-gallery",
+        "page_url": "tutorials/get-started/zilliz-studio-gallery",
+        "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-gallery.json",
+        "inputs_sha256": "d6529fe1104551a0ea0505efd49c392e82dd73528a62ecd54b7749a1013b6c1f",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/zilliz-studio-gallery"
+          }
+        ],
+        "last_seen_record_id": "tocbe7ad12b0769fb24b6bef356"
+      },
+      "source_file": null,
+      "source_hash": null,
+      "node_metadata": null,
+      "parent_record_ids": [],
+      "order": 4,
+      "publish_targets": [
+        "zilliz.saas"
+      ],
+      "publish_status": "Published",
+      "release_channel": "next",
+      "outgoing_tokens": [],
+      "output_paths": [
+        "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md"
+      ],
+      "targets": [
+        "zilliz.saas"
+      ]
+    },
+    {
       "record_id": "tocbec73df95e4c4f6e8c5f8358",
       "table_id": "toctblb6524bed8b6d3d994e",
       "table_name": "Development",
@@ -19667,6 +19713,44 @@
           }
         ],
         "last_seen_record_id": "tocaf5eab1fcbfabfe7725eb24a"
+      }
+    },
+    {
+      "record_id": "tocbe7ad12b0769fb24b6bef356",
+      "table_id": "toctbl1d3ac1a7c6cb72c1b8",
+      "table_name": "Data Processing",
+      "placement_type": "canonical",
+      "parent_record_ids": [],
+      "order": 4,
+      "title": "Explore the Gallery",
+      "labels": "Explore the Gallery",
+      "slug": "zilliz-studio-gallery",
+      "targets": [
+        "zilliz.saas"
+      ],
+      "progress": "Published",
+      "doc_token": null,
+      "doc_link": "https://github.com/zilliztech/zdoc/tree/master/cloud-docs/guides/pages/zilliz-studio-gallery",
+      "ref_target": null,
+      "ref_target_token": null,
+      "ref_target_anchor": null,
+      "source_kind": "cloud-page",
+      "page_url": "tutorials/get-started/zilliz-studio-gallery",
+      "cloud_page": {
+        "group": "guides",
+        "page": "zilliz-studio-gallery",
+        "page_url": "tutorials/get-started/zilliz-studio-gallery",
+        "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-gallery.json",
+        "inputs_sha256": "d6529fe1104551a0ea0505efd49c392e82dd73528a62ecd54b7749a1013b6c1f",
+        "navigation_digest": "6425cf4c87d0aeee4c2538c297330bd6f54933d0fe43f6b94bd2ac5272e27830",
+        "channel": "next",
+        "publish": [
+          {
+            "manual": "guides",
+            "path": "tutorials/get-started/zilliz-studio-gallery"
+          }
+        ],
+        "last_seen_record_id": "tocbe7ad12b0769fb24b6bef356"
       }
     },
     {
@@ -35419,7 +35503,7 @@
   ],
   "table_digests": {
     "toctbl0993d612e1366e1e04": "41b064452ef413f8fefe05f1d1ab228bb316145a8fb70a31ec9e076d559fc319",
-    "toctbl1d3ac1a7c6cb72c1b8": "1b13081d732ba1c1bd13dfd082943b15987693c4a1951c48c5bf5eb4fe918f9d",
+    "toctbl1d3ac1a7c6cb72c1b8": "04f7a275c79fab95a1b4c1b842829fdc87a3a70b32698a08a636211943cc2e05",
     "toctbl1eac4d6d04da4f5d8e": "24b10c328682f26f155dfbb759a53927a13475f111d0ded2205f7d8c81934ca1",
     "toctbl284754cffc5f044634": "c328ae413e35bdda3323c682f941ff6e35f262221daa39e3620adaf272685098",
     "toctbl50f53683be512111f9": "27ac1e72346164813b1906c986869bf6ce333867db1b6d1abd4ecd61c5f8eaf2",
@@ -35431,5 +35515,5 @@
     "toctbld24284967097ff5d48": "59eb8ab0bff6bbef27ebc9a5436e4381d3de2047d840e3c5f3e837315606667e"
   },
   "control_plane_source": "git-toc",
-  "toc_tree_sha256": "0720ed8babc1880e666d5d3c5dc935f1b0cb0263de26dd9e94169106c84e1c3a"
+  "toc_tree_sha256": "b6a4b27c83ab0ed9c4289b13eb8cf60afd1dc092d2a79779d20f40d42a24de55"
 }

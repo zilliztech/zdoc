@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
-  "dev_baseline_commit": "cf52d43a35cdae352704ffe6ed28a699cce8cb8c",
+  "master_commit": "1f6104a25a1cac78e4d99f4b063e94bf2bb1a337",
+  "dev_baseline_commit": "b81a85302929944efcf526075ce3027688840ee4",
   "cache_eligible": true,
   "pages": [
     {
@@ -2250,6 +2250,20 @@
         }
       ],
       "inputs_sha256": "d06075760b86c10e52333c6ae8da1c832acfe2a82a7ed395f1b6f75c047dfda0"
+    },
+    {
+      "page_url": "tutorials/get-started/zilliz-studio-gallery",
+      "page": "zilliz-studio-gallery",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-gallery.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md",
+          "sha256": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09"
+        }
+      ],
+      "inputs_sha256": "d6529fe1104551a0ea0505efd49c392e82dd73528a62ecd54b7749a1013b6c1f"
     },
     {
       "page_url": "tutorials/get-started/zilliz-studio-key-concepts",

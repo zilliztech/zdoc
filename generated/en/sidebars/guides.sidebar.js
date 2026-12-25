@@ -1481,6 +1481,15 @@ module.exports = [
         "customProps": {
           "channel": "next"
         }
+      },
+      {
+        "type": "doc",
+        "id": "tutorials/get-started/zilliz-studio-gallery",
+        "label": "Explore the Gallery",
+        "key": "doc:tutorials/get-started/zilliz-studio-gallery",
+        "customProps": {
+          "channel": "next"
+        }
       }
     ]
   },

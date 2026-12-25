@@ -1,33 +1,40 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "b2666763638fa818c402d1c7e4b60a433e6b28ab",
-  "dev_baseline_sha": "cf52d43a35cdae352704ffe6ed28a699cce8cb8c",
+  "last_published_master_sha": "1f6104a25a1cac78e4d99f4b063e94bf2bb1a337",
+  "dev_baseline_sha": "b81a85302929944efcf526075ce3027688840ee4",
   "route": "mixed",
   "sites": {
     "en": {
       "affected": true,
       "published": true,
-      "rebuild_all": true,
-      "toc_changed": false,
+      "rebuild_all": false,
+      "toc_changed": true,
       "needs_upstream_milvus_repo": true,
       "shared_pages": [],
-      "cloud_pages": [],
-      "toc_tree_sha256": "0720ed8babc1880e666d5d3c5dc935f1b0cb0263de26dd9e94169106c84e1c3a",
+      "cloud_pages": [
+        "zilliz-studio-gallery"
+      ],
+      "toc_tree_sha256": "b6a4b27c83ab0ed9c4289b13eb8cf60afd1dc092d2a79779d20f40d42a24de55",
       "shared_skipped": false,
       "shared_outcomes": {
-        "success": 134
+        "reused": 134
       },
       "cloud_outcomes": {
-        "success": 298
+        "reused": 298,
+        "success": 1
       }
     },
     "zh-CN": {
-      "affected": false,
+      "affected": true,
       "published": false,
       "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": []
+      "localized_pages": [],
+      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
+      "localized_outcomes": {
+        "reused": 367
+      }
     }
   },
-  "updated_at": "2026-12-24T10:35:27.917Z"
+  "updated_at": "2026-12-25T03:53:03.989Z"
 }

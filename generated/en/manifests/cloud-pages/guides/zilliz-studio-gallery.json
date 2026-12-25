@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "zilliz-studio-gallery",
+  "master_sha": "1f6104a25a1cac78e4d99f4b063e94bf2bb1a337",
+  "dev_commit": "b81a85302929944efcf526075ce3027688840ee4",
+  "channel": "next",
+  "source_sha256": "d061058b62ba7d164443d85525adcf47dfcda0a244320bf26d429d4e655114ee",
+  "shared_config_sha256": "7e3850909345098a290f980c6c67be531bd2be417d1a86371ed05fa0cb6d5f74",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md",
+      "sha256": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09",
+      "channels": {
+        "current_sha256": "350dbe874b7464fa3444b8637fbb5443246e04d484ce9cfc95bce7f1c5b92101",
+        "next_sha256": "350dbe874b7464fa3444b8637fbb5443246e04d484ce9cfc95bce7f1c5b92101"
+      }
+    }
+  ]
+}

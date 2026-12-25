@@ -5011,6 +5011,36 @@
       ]
     },
     {
+      "page_url": "tutorials/get-started/zilliz-studio-gallery",
+      "page": "zilliz-studio-gallery",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Explore the Gallery": "explore-the-gallery",
+        "explore-the-gallery": "explore-the-gallery",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Find an example": "find-an-example",
+        "find-an-example": "find-an-example",
+        "Inspect the example": "inspect-the-example",
+        "inspect-the-example": "inspect-the-example",
+        "Choose how to use the example": "choose-how-to-use-the-example",
+        "choose-how-to-use-the-example": "choose-how-to-use-the-example",
+        "Run and adapt the example": "run-and-adapt-the-example",
+        "run-and-adapt-the-example": "run-and-adapt-the-example",
+        "What's next?": "whats-next",
+        "whats-next": "whats-next"
+      },
+      "last_seen_record_id": "tocbe7ad12b0769fb24b6bef356",
+      "record": "generated/en/manifests/cloud-pages/guides/zilliz-studio-gallery.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/zilliz-studio-gallery"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
       "page": "zilliz-studio-key-concepts",
       "feishu_doc_token": null,
