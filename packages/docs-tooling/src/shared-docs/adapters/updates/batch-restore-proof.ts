@@ -1,9 +1,18 @@
-import {canonicalBytes, compareUtf8} from '../../core/updates/canonical'
+import {compareUtf8} from '../../core/updates/canonical'
 import type {BatchPullIdentity} from '../../core/updates/batch-discovery'
-import {BatchRestoreProofSchema, type BatchBlobRef, type BatchEdge, type BatchRestoreProof} from './batch-collection-contract'
+import type {BatchEdge, BatchRestoreProof, BatchLinearPath} from './batch-collection-contract'
 import type {BatchGitStore, BatchHistory} from './batch-source'
 
+export function stepMatches(proof: BatchLinearPath, edge: BatchEdge) {
+  const step = proof.steps.find(s => s.commit === edge.commit)
+  return !!step && edge.oldPath === proof.path && edge.newPath === proof.path && edge.oldMode === proof.mode && edge.newMode === proof.mode &&
+    edge.seedKey === `pr:${proof.number}` && edge.introductionOid === proof.merge &&
+    edge.parent === step.parent && edge.oldOid === step.before && edge.newOid === step.after &&
+    edge.rangeIds.length === step.rangeIds.length && edge.rangeIds.every((id, n) => id === step.rangeIds[n])
+}
+
 export function restoreEdgeMatches(proof: BatchRestoreProof, edge: BatchEdge) {
+  if (proof.kind === 'guides-merged-restore-v2') return stepMatches(proof, edge)
   if (edge.oldPath !== proof.path || edge.newPath !== proof.path || edge.oldMode !== proof.mode || edge.newMode !== proof.mode ||
       edge.seedKey !== `pr:${proof.number}` || edge.introductionOid !== proof.merge || edge.rangeIds.length !== proof.rangeIds.length ||
       edge.rangeIds.some((id, n) => id !== proof.rangeIds[n])) return false
@@ -13,39 +22,42 @@ export function restoreEdgeMatches(proof: BatchRestoreProof, edge: BatchEdge) {
 
 interface RangeMembership {page: {pageId: string}; members: ReadonlySet<string>}
 
-/** Verify the narrow adjacent, same-path restore on an ordinary merged feature branch. */
-export async function mergedRestoreFacts(store: Pick<BatchGitStore, 'regularIdentity'>,
-  history: Pick<BatchHistory, 'parents' | 'range'>, pull: BatchPullIdentity, path: string, at: string,
-  ranges: readonly RangeMembership[]) {
-  const {head, mergeCommit: merge} = pull, parents = history.parents(merge), headParents = history.parents(head)
-  if (parents.length !== 2 || parents[1] !== head || headParents.length !== 1) return null
-  const [base] = parents, [first] = headParents
-  if (at !== head && at !== first) return null
-  const firstParents = history.parents(first)
-  if (firstParents.length !== 1) return null
-  const [prefix] = firstParents
+/** Walk back to actual base ancestry. Even a commit with no path delta must
+ * preserve the path, mode and file type. The verifier repeats this walk. */
+export async function linearPathFacts(store: Pick<BatchGitStore, 'regularIdentity'>,
+  history: Pick<BatchHistory, 'parents' | 'range' | 'isAncestor'>, pull: BatchPullIdentity, path: string,
+  ranges: readonly RangeMembership[], expected?: string) {
+  const {head, mergeCommit: merge} = pull
+  if (!merge || !pull.merged || pull.baseBranch !== 'v3.0.x' || !/^site\/en\/.+\.mdx?$/.test(path)) return null
+  const parents = history.parents(merge), [base] = parents
+  if (parents.length !== 2 || parents[1] !== head || !history.isAncestor(pull.base, base)) return null
   const branch = new Set(history.range(base, merge))
-  if (!branch.has(first) || !branch.has(head)) return null
-  const firstRanges = ranges.filter(r => r.members.has(first)).map(r => r.page.pageId).sort(compareUtf8)
-  const lastRanges = ranges.filter(r => r.members.has(head)).map(r => r.page.pageId).sort(compareUtf8)
-  if (!firstRanges.length || firstRanges.length !== lastRanges.length || firstRanges.some((id, n) => id !== lastRanges[n])) return null
-  const original = await store.regularIdentity(prefix, path), changed = await store.regularIdentity(first, path)
-  const restored = await store.regularIdentity(head, path), before = await store.regularIdentity(base, path), after = await store.regularIdentity(merge, path)
-  if (!original || !changed || !restored || !before || !after || original.oid === changed.oid || changed.mode !== original.mode ||
-      [restored, before, after].some(entry => entry.oid !== original.oid || entry.mode !== original.mode)) return null
-  // Verify the whole feature prefix for this file back to its actual base ancestry.
-  for (let cursor = prefix; branch.has(cursor);) {
-    const ps = history.parents(cursor)
+  if (!branch.has(head) || branch.size > 129) return null
+  const chain: string[] = []
+  let fork = head
+  while (branch.has(fork)) {
+    const ps = history.parents(fork)
     if (ps.length !== 1) return null
-    cursor = ps[0]
-    const entry = await store.regularIdentity(cursor, path)
-    if (!entry || entry.mode !== original.mode || entry.oid !== original.oid) return null
+    chain.push(fork)
+    fork = ps[0]
   }
-  return {kind: 'guides-merged-restore-v1' as const, mode: original.mode, path, original: original.oid, changed: changed.oid,
-    first, prefix, head, base, merge, number: pull.number, rangeIds: firstRanges}
-}
-
-export function makeRestoreProof(facts: NonNullable<Awaited<ReturnType<typeof mergedRestoreFacts>>>,
-  refs: Pick<BatchRestoreProof, 'detailRef' | 'filesRef' | 'firstAssociationRef' | 'headAssociationRef'>): Uint8Array {
-  return canonicalBytes(BatchRestoreProofSchema.parse({...facts, ...refs}))
+  const start = await store.regularIdentity(fork, path)
+  if (!start || start.mode !== '100644' && start.mode !== '100755') return null
+  const {mode, oid: original} = start
+  const steps = []
+  let parent = fork, before = original
+  for (const commit of chain.reverse()) {
+    const value = await store.regularIdentity(commit, path)
+    if (!value || value.mode !== mode) return null
+    if (value.oid !== before) {
+      const rangeIds = ranges.filter(r => r.members.has(commit)).map(r => r.page.pageId).sort(compareUtf8)
+      steps.push({commit, parent, before, after: value.oid, rangeIds})
+    }
+    parent = commit
+    before = value.oid
+  }
+  const main = await store.regularIdentity(base, path), merged = await store.regularIdentity(merge, path)
+  if (!steps.length || main?.mode !== mode || main.oid !== original || merged?.mode !== mode || merged.oid !== before ||
+      before !== (expected ?? original) || expected === original) return null
+  return {path, mode, fork, base, head, merge, number: pull.number, steps} as const
 }

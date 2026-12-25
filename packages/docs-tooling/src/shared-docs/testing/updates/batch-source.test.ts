@@ -265,7 +265,8 @@ async function inventoryFixture(scenario: string) {
   const fragment = 'site/en/fragments/shared.md'
   // #3707's topic merge 37f5505d imported primary-field.md from v3.0.x. Its PR files
   // include prepare-source-data.md, while primary-field.md has identical lock/target bytes.
-  const sync = scenario.startsWith('3707-'), secondParent = scenario === 'second-parent-lock', restore = scenario === 'merged-restoration'
+  const sync = scenario.startsWith('3707-'), secondParent = scenario === 'second-parent-lock', restore = scenario.startsWith('merged-restoration')
+  const split = scenario.startsWith('split-'), prCommits: string[] = []
   const lockSideCopy = scenario === 'bound-lock-side-copy'
   const atLock = scenario.startsWith('pr-path-at-lock')
   const sourcePath = sync ? 'site/en/userGuide/schema/primary-field.md' : 'site/en/a.md'
@@ -275,7 +276,7 @@ async function inventoryFixture(scenario: string) {
     await writeFile(join(source.root, 'site/en/b.md'), bytes)
     source.git('add', 'site/en/b.md')
   }
-  if (scenario === 'api-failed' || lockSideCopy || atLock) await stageSecondRoot('old b')
+  if (scenario === 'api-failed' || lockSideCopy || atLock || split) await stageSecondRoot('old b')
   const consumesFragment = scenario === 'fragment' || scenario === 'next-required-fragment'
   let old = await source.change(sourcePath, consumesFragment ? '{{fragments/shared.md}}' : 'hello\n')
   const unrelated = await source.change('unmapped', 'unrelated')
@@ -289,12 +290,40 @@ async function inventoryFixture(scenario: string) {
     topic = scenario === '3707-later-edit' ? await source.change(sourcePath, 'later topic edit') : syncCommit
     source.git('checkout', 'main'); source.git('merge', '--no-ff', 'topic', '-m', 'merge topic')
     t = source.git('rev-parse', 'HEAD')
+  } else if (split) {
+    source.git('checkout', '-b', 'topic', old)
+    firstRestore = await source.change(sourcePath, 'A changed')
+    topic = await source.change('site/en/b.md', 'B changed')
+    prCommits.push(firstRestore, topic)
+    source.git('checkout', 'main')
+    source.git('merge', '--no-ff', '--no-commit', 'topic')
+    if (scenario === 'split-resolution') {
+      await writeFile(join(source.root, sourcePath), 'A rewritten during merge')
+      source.git('add', sourcePath)
+    }
+    source.git('commit', '-m', 'Merge separate edits')
+    t = source.git('rev-parse', 'HEAD')
   } else if (restore) {
     source.git('checkout', '-b', 'topic', old)
     await writeFile(join(source.root, prPath), 'A genuine PR change.\n')
     source.git('add', prPath)
     firstRestore = await source.change(sourcePath, 'An intermediate change.\n')
+    if (scenario.endsWith('-multiple')) {
+      prCommits.push(await source.change('unmapped-2', 'unrelated'))
+      prCommits.push(await source.change(sourcePath, 'Edited again'))
+    }
+    if (scenario.endsWith('-mode')) source.git('update-index', '--chmod=+x', sourcePath)
+    if (scenario.endsWith('-rename')) source.git('mv', sourcePath, 'site/en/renamed.md')
+    if (scenario.endsWith('-mode') || scenario.endsWith('-rename')) {
+      source.git('commit', '-m', 'change identity')
+      prCommits.push(source.git('rev-parse', 'HEAD'))
+      if (scenario.endsWith('-rename')) source.git('mv', 'site/en/renamed.md', sourcePath)
+    }
     topic = await source.change(sourcePath, 'hello\n')
+    if (scenario.endsWith('-multiple') || scenario.endsWith('-early')) {
+      prCommits.push(topic)
+      topic = await source.change(prPath, 'An unrelated final edit')
+    }
     source.git('checkout', 'main'); source.git('merge', '--no-ff', 'topic', '-m', 'Merge an edit and revert')
     t = source.git('rev-parse', 'HEAD')
   } else if (atLock) {
@@ -339,8 +368,8 @@ async function inventoryFixture(scenario: string) {
   await put(grouped + 'source.yaml', { schema_version: 1, repository: 'https://github.com/milvus-io/milvus-docs', track: 'v3.0.x' })
   for (const id of ids) {
     const prefix = grouped + 'pages/' + id + '/'
-    const root = (scenario === 'api-failed' || lockSideCopy || atLock) && id === 'b' ? 'site/en/b.md' : sourcePath
-    await put(prefix + 'page.yaml', atLock ?
+    const root = (scenario === 'api-failed' || lockSideCopy || atLock || split) && id === 'b' ? 'site/en/b.md' : sourcePath
+    await put(prefix + 'page.yaml', atLock || split || restore ?
       `schema_version: 1
 source:
   file: ${root}
@@ -350,9 +379,9 @@ publish:
 ` :
       { schema_version: 1, source: { file: root }, publish: [{ manual: 'guides', path: 'tutorials/' + id }] })
     if (id === 'a' && scenario.startsWith('variant-')) await put(prefix + scenario, 'unsupported')
-    const next = atLock ? old : id === 'b' && (scenario === '3707-copy-origin' || lockSideCopy) ? syncedBase : id === 'b' &&
+    const next = scenario.endsWith('-inside') && id === 'b' ? firstRestore : atLock || split ? old : id === 'b' && (scenario === '3707-copy-origin' || lockSideCopy) ? syncedBase : id === 'b' &&
       !['inactive-member', 'api-failed', '3707-base-import', 'next-required-fragment'].includes(scenario) ? t : scenario === 'clean' ? unrelated : old
-    if (id !== 'b' || scenario !== 'bad-registry') await put(prefix + 'lock.yaml', atLock ?
+    if (id !== 'b' || scenario !== 'bad-registry') await put(prefix + 'lock.yaml', atLock || split || restore ?
       `schema_version: 1
 current: ${old}
 next: ${next}
@@ -412,7 +441,7 @@ next: ${next}
     const branch = path.split('/heads/')[1]
     const pr = { number: sync ? 3707 : 5, id: 55, state: 'closed', merged_at: '2026-01-01T00:00:00Z', merged: true,
       base: { repo, ref: 'v3.0.x', sha: restore || atLock ? unrelated : syncedBase || old }, head: { repo: null, sha: topic || 'f'.repeat(40) },
-      merge_commit_sha: atLock ? mergeCommit : t, commits: restore ? 2 : 1, changed_files: scenario === '3707-later-edit' || atLock ? 2 : 1 }
+      merge_commit_sha: atLock ? mergeCommit : t, commits: restore ? 2 + prCommits.length : split ? 2 : 1, changed_files: scenario === '3707-later-edit' || atLock || split ? 2 : 1 }
     const postMergePr = { number: 6, id: 66, state: 'closed', merged_at: '2026-01-02T00:00:00Z', merged: true,
       base: { repo, ref: 'v3.0.x', sha: mergeCommit || old }, head: { repo: null, sha: t },
       merge_commit_sha: t, commits: 1, changed_files: 1 }
@@ -422,7 +451,8 @@ next: ${next}
     else if (path.includes('/commits/')) {
       if (scenario === 'api-failed' && path.includes(t)) return { status: 500, headers: {}, body: Buffer.from('private-token') }
       if (scenario === 'pr-path-at-lock-post-merge' && path.includes(t)) data = [postMergePr]
-      else data = scenario === 'merged' && path.includes(t) || lockSideCopy && (path.includes(t) || path.includes(topic)) ||
+      else if (scenario === 'split-missing' && path.includes(firstRestore)) data = []
+      else data = prCommits.some(c => path.includes(c)) || split && path.includes(t) || scenario === 'merged' && path.includes(t) || lockSideCopy && (path.includes(t) || path.includes(topic)) ||
         atLock && (path.includes(mergeCommit) || path.includes(topic) || path.includes(postLock)) || sync && (path.includes(syncCommit) || path.includes(topic) || path.includes(t)) ||
         restore && (path.includes(firstRestore) || path.includes(topic) || path.includes(t)) ? [pr] : []
     } else if (path.endsWith('/pulls/' + postMergePr.number)) data = postMergePr
@@ -431,8 +461,8 @@ next: ${next}
       if (path.includes('/pulls/' + postMergePr.number + '/files?')) {
         data = [{ filename: sourcePath, sha: source.git('rev-parse', t + ':' + sourcePath), status: 'modified' }]
       } else {
-        const refCommit = atLock ? mergeCommit : t
-        const filenames = atLock ? [sourcePath, 'site/en/owned.md'] : scenario === '3707-later-edit' ? [prPath, sourcePath] : [prPath]
+        const refCommit = split ? topic : atLock ? mergeCommit : t
+        const filenames = split ? [sourcePath, 'site/en/b.md'] : atLock ? [sourcePath, 'site/en/owned.md'] : scenario === '3707-later-edit' ? [prPath, sourcePath] : [prPath]
         data = filenames.map(filename => ({ filename, sha: source.git('rev-parse', refCommit + ':' + filename), status: atLock && filename !== sourcePath ? 'added' : 'modified' }))
       }
     }
@@ -487,6 +517,62 @@ it('retains both edges of a verified merged-branch edit and revert and rejects e
 }, 30_000)
 
 
+it.each(['early', 'multiple', 'inside', 'mode', 'rename'])('replays a linear restoration with %s history', async variant => {
+  const f = await inventoryFixture('merged-restoration-' + variant)
+  const view = readBatchDiscoveryCapture(await replayBatchDiscovery(
+    {zdocRepository: f.zdoc.root, sourceRepository: f.source.root, tools: f.old},
+    {fixtureBytes: Buffer.from(variant), replayClockMs: 0}, {transport: f.transport}))
+  const rows = view.ledger.filter(e => e.associationResult === 'restored')
+  if (variant === 'mode' || variant === 'rename') {
+    expect(rows).toHaveLength(0)
+    expect(view.report.reasons).toContain('PR_CHANGED_PATH_UNVERIFIED')
+    return
+  }
+  expect(rows).toHaveLength(variant === 'multiple' ? 3 : 2)
+  if (variant === 'inside') {
+    expect(rows.find(e => e.commit === f.firstRestore)?.rangeIds).toEqual(['a'])
+    expect(rows.find(e => e.commit === f.topic)?.rangeIds).toEqual(['a', 'b'])
+  } else expect(rows.every(e => e.commit !== f.topic)).toBe(true)
+  await verifyRetainedCertificates(view, 'restored', variant === 'inside' ? 3 : rows.length)
+}, 30_000)
+
+it.each(['split-clean', 'split-resolution', 'split-missing'])('checks each file of a split PR against the real merge (%s)', async scenario => {
+  const f = await inventoryFixture(scenario)
+  const view = readBatchDiscoveryCapture(await replayBatchDiscovery(
+    {zdocRepository: f.zdoc.root, sourceRepository: f.source.root, tools: f.old},
+    {fixtureBytes: Buffer.from(scenario), replayClockMs: 0}, {transport: f.transport}))
+  const merge = view.ledger.filter(e => e.commit === f.t && e.atLockRef)
+  const {BatchAtLockProofSchema, parseBatchCanonical} = await import('../../adapters/updates/batch-collection-contract')
+  const {analyzeBatchClosure} = await import('../../adapters/updates/batch-collection')
+  const atLocks = new Map(merge.map(e => [e.atLockRef!.sha256,
+    parseBatchCanonical(view.evidence.find(v => v.ref.sha256 === e.atLockRef!.sha256)!.bytes, BatchAtLockProofSchema)]))
+  const facts = {report: view.report, ledger: view.ledger, history: view.introductionOrder, pages: [], atLocks}
+  const reason = 'PR_PATH_REQUIRES_COLLECTOR'
+  if (scenario !== 'split-clean') {
+    expect(merge.some(e => e.newPath === f.sourcePath)).toBe(false)
+    expect(analyzeBatchClosure(facts).reasons).toContain(reason)
+    if (scenario === 'split-resolution') {
+      await verifyRetainedCertificates(view, 'rewrite', 2)
+      const clue = view.report.dependencies.find(c => c.paths.includes(f.sourcePath) && c.reasons.includes(reason))!
+      const sourceSnapshots = [f.old, f.firstRestore, f.topic, f.t, ...view.introductionOrder.find(c => c.oid === f.t)!.parents]
+        .map(commit => ({commit, consumed: [{path: f.sourcePath, oid: f.source.git('rev-parse', commit + ':' + f.sourcePath)}]}))
+      const {localMergeRewrite} = await import('../../adapters/updates/batch-scope')
+      const page = {sourceFile: f.sourcePath, sourceSnapshots} as unknown as import('../../adapters/updates/batch-collection').BatchCompactPage
+      const verify = (keys: string[]) => localMergeRewrite(clue, view.report, new Map([[clue.pageIds[0], page]]),
+        view.ledger, new Set(keys), new Map(view.introductionOrder.map(c => [c.oid, c.parents])))
+      expect(verify(clue.seedKeys)).toBe(true)
+      expect(verify([])).toBe(false)
+      sourceSnapshots.find(s => s.commit === f.topic)!.consumed[0].oid = '0'.repeat(40)
+      expect(verify(clue.seedKeys)).toBe(false)
+    }
+    return
+  }
+  expect(merge).toHaveLength(2)
+  expect(analyzeBatchClosure(facts).reasons).not.toContain(reason)
+  expect(analyzeBatchClosure({...facts, ledger: view.ledger.filter(e => e.commit !== f.firstRestore)}).reasons).toContain(reason)
+  await verifyRetainedCertificates(view, 'at-lock', 4)
+}, 30_000)
+
 it.each(['pr-path-at-lock', 'pr-path-at-lock-post-merge', 'pr-path-at-lock-restore', 'pr-path-at-lock-root'])('checks the full locked path interval (%s)', async scenario => {
   const f = await inventoryFixture(scenario)
   const view = readBatchDiscoveryCapture(await replayBatchDiscovery(
@@ -534,7 +620,7 @@ it.each(['pr-path-at-lock', 'pr-path-at-lock-post-merge', 'pr-path-at-lock-resto
 
 }, 20_000)
 
-async function verifyRetainedCertificates(view: ReturnType<typeof readBatchDiscoveryCapture>, kind: 'copied' | 'restored' | 'at-lock', obligations = 2) {
+async function verifyRetainedCertificates(view: ReturnType<typeof readBatchDiscoveryCapture>, kind: 'copied' | 'restored' | 'at-lock' | 'rewrite', obligations = 2) {
   const dir = await mkdtemp(join(tmpdir(), 'batch-retained-restore-'))
   roots.push(dir)
   await mkdir(join(dir, 'blobs'))
@@ -548,10 +634,22 @@ root = sys.argv[1]
 data = json.load(open(sys.argv[2]))
 kind = sys.argv[3]
 fd, blobs = (os.open(path, os.O_RDONLY) for path in (root, os.path.join(root,'blobs')))
-def verify(ledger, report=data['report']):
+def verify(ledger, report=data['report'], rewrites=None):
     reader = p._BatchReader(fd, blobs, {'rootIdentity': p._BatchReader.identity(fd), 'blobsIdentity': p._BatchReader.identity(blobs)})
-    return p._batch_verify_source_edge_proofs(reader, report, ledger, data['history'])
+    return p._batch_verify_source_edge_proofs(reader, report, ledger, data['history'], rewrites=rewrites)
 assert len(verify(data['ledger'])) == int(sys.argv[4])
+if kind == 'rewrite':
+    rewrites = set()
+    proved = verify(data['ledger'], rewrites=rewrites)
+    (page, seed, path, head), = rewrites
+    def check(members, seeds):
+        p._batch_require_pr_path_proofs(data['report'], proved, rewrites=rewrites, members=members, selected_seeds=seeds)
+    check(['outside'], ['other'])
+    for members, seeds in (([page], ['other']), (['outside'], [seed])):
+        try: check(members, seeds)
+        except p.Hold as e: assert str(e) == 'BATCH_SOURCE_EDGE_PROOF_INVALID'
+        else: raise AssertionError('selected a merge rewrite or its sibling')
+    sys.exit(0)
 if kind == 'at-lock': p._batch_require_pr_path_proofs(data['report'], verify(data['ledger']))
 for mutation in ('drop-peer', 'wrong-mode', 'rename', 'wrong-range', 'wrong-parent'):
     ledger = copy.deepcopy(data['ledger'])
@@ -570,18 +668,19 @@ for mutation in ('drop-peer', 'wrong-mode', 'rename', 'wrong-range', 'wrong-pare
     except p.Hold as e: assert str(e) == 'BATCH_SOURCE_EDGE_PROOF_INVALID'
     else: raise AssertionError(mutation)
 if kind == 'at-lock':
+    marker = 'pr-path:' if any(e.startswith('pr-path:') for c in data['report']['dependencies'] for e in c['evidence']) else 'at-lock:'
     for mutation in ('missing-certificate', 'missing-clue', 'remove-marker-and-certificate', 'remove-clue-and-certificate',
                      'corrupt-certificate', 'drop-registry-page', 'drop-collateral-range',
                      'wrong-page', 'rehashed-wrong-page-and-source', 'wrong-lock', 'shortened-history'):
         ledger = copy.deepcopy(data['ledger'])
         report = copy.deepcopy(data['report'])
         row = next(e for e in ledger if 'atLockRef' in e)
-        clue = next(c for c in report['dependencies'] if any(e.startswith('at-lock:') for e in c['evidence']))
+        clue = next(c for c in report['dependencies'] if marker + row['atLockRef']['sha256'] in c['evidence'])
         if mutation == 'missing-certificate': del row['atLockRef']
         if mutation == 'missing-clue': report['dependencies'].remove(clue)
         if mutation in ('remove-marker-and-certificate', 'remove-clue-and-certificate'):
             del row['atLockRef']
-            clue['evidence'] = [e for e in clue['evidence'] if not e.startswith('at-lock:')]
+            clue['evidence'] = [e for e in clue['evidence'] if not e.startswith(marker)]
             if mutation == 'remove-clue-and-certificate': report['dependencies'].remove(clue)
         if mutation == 'corrupt-certificate':
             cert_path = os.path.join(root, row['atLockRef']['path'])
@@ -604,7 +703,7 @@ if kind == 'at-lock':
             path = f'blobs/{digest}'
             with open(os.path.join(root, path), 'wb') as out: out.write(forged)
             row['atLockRef'] = {'path': path, 'sha256': digest, 'bytes': len(forged)}
-            clue['evidence'] = sorted(e if not e.startswith('at-lock:') else f'at-lock:{digest}' for e in clue['evidence'])
+            clue['evidence'] = sorted(e if not e.startswith(marker) else marker + digest for e in clue['evidence'])
         if mutation == 'wrong-lock':
             next(page for page in report['pages'] if page['pageId'] == 'a')['oldNext'] = report['pins']['source']
         if mutation == 'shortened-history':

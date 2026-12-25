@@ -26,7 +26,8 @@ const journal = z.object({
     pageId: page, code, scope: z.enum(['batch', 'page']), version: z.enum(['current', 'target', 'both', 'endpoint', 'history']),
     commit: oid.optional(), manual: manual.optional(), file: file.optional(), line: z.int().nonnegative().optional(), evidence: digest,
   })),
-  paths: z.array(z.object({pageIds: z.array(page), seeds, paths: z.array(file), commits: z.array(oid), reasons: z.array(code)})),
+  warnings: z.array(z.object({pageId: page, code, evidence: digest, commits: z.array(oid).min(1)})).default([]),
+  paths: z.array(z.object({scope: z.enum(['batch', 'group']).default('batch'), pageIds: z.array(page), seeds, paths: z.array(file), commits: z.array(oid), reasons: z.array(code)})),
 })
 
 const derived = new Set(['CONTENT_OBSERVATION_INCOMPLETE', 'MANUAL_RENDER_UNAVAILABLE', 'INTERMEDIATE_OBSERVATION_INCOMPLETE'])
@@ -47,7 +48,7 @@ function action(reason) {
 }
 
 export function projectDecision(raw, master, plan, summary) {
-  const {kind, base, checkedPages, globalReasons, groups, locations, paths} = journal.parse(raw)
+  const {kind, base, checkedPages, globalReasons, groups, locations, paths, warnings} = journal.parse(raw)
   const {pins} = base
   if (pins.master !== master || (plan && (base.session !== plan.session || pins.dev !== plan.devSha || pins.source !== plan.sourceSha)))
     throw Error('Decision pins differ')
@@ -61,6 +62,7 @@ export function projectDecision(raw, master, plan, summary) {
     }
     const id = createHash('sha256').update(JSON.stringify(pages.map(p => p.pageId).sort())).digest('hex')
     const advances = pages.filter(p => p.disposition === 'advance').length
+    if (pages.some(p => (p.disposition === 'held') !== (p.reasons.length > 0))) throw Error('Inconsistent disposition')
     const status = pages.some(p => p.disposition === 'held') ? 'held' : advances ? 'ready' : 'unchanged'
     counts[status]++
     if (chosen) {
@@ -78,7 +80,7 @@ export function projectDecision(raw, master, plan, summary) {
     relatedReasons: (reasonsByPage.get(row.pageId) ?? []).filter(r => derived.has(r) &&
       (row.version === 'history') === (r === 'INTERMEDIATE_OBSERVATION_INCOMPLETE'))}))
   const pathFindings = paths.map(row => ({...row, paths: row.paths.filter(Boolean), nextStep: action(row.reasons[0])}))
-  return {kind, phase: 'closure', pins, checkedPages, globalReasons, counts, selected, groups: roster, findings, pathFindings}
+  return {kind, phase: 'closure', pins, checkedPages, globalReasons, counts, selected, groups: roster, findings, pathFindings, warnings}
 }
 
 function locationLink(item, master) {
@@ -135,6 +137,11 @@ export function formatPreparation(report, readOnly) {
       if (report.reasons?.length) lines.push('', 'Reasons: ' + preview(report.reasons.map(r => '`' + r + '`'), 8))
     }
 
+    if (details.warnings?.length) {
+      const count = details.warnings.reduce((total, row) => total + row.commits.length, 0)
+      lines.push('', count + ' historical warnings. See the decision artifact for page IDs, commits and evidence.')
+    }
+
     // Show one example per page and cause before repeating locations across manuals.
     const rows = new Map()
     function add(id, reason, location, priority) {
@@ -148,7 +155,7 @@ export function formatPreparation(report, readOnly) {
       const links = clue.seeds.map(seed => seed.startsWith('pr:') ?
         '[#' + seed.slice(3) + '](https://github.com/milvus-io/milvus-docs/pull/' + seed.slice(3) + ')' : seed)
       for (const id of clue.pageIds) for (const reason of clue.reasons)
-        add(id, reason, preview(links, 2), 1)
+        add(id, reason, preview(links, 2) + (clue.scope === 'group' ? ' (group held)' : ' (batch held)'), 1)
     }
     for (const group of groups) for (const p of group.pages) {
       const primary = p.reasons.filter(r => !derived.has(r) &&
