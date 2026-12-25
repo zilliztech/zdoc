@@ -28,6 +28,8 @@ const {
   runCloudSdkTranslation,
 } = require(path.join(CLOUD_SDK_ROOT, 'upstream', 'cloudSdkTranslation'))
 
+const {loadLaneConfig, laneConfigPath} = require(path.join(CLOUD_SDK_ROOT, '..', 'common', 'upstream', 'lane-config'))
+
 const ADAPTER_MODES = Object.freeze(['report', 'apply'])
 
 function fail(code, message) {
@@ -80,11 +82,17 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
     const overlayFile = overlayPath(metaDir, locale)
     const provenanceFile = provenancePath(metaDir, locale)
     const snapshot = {overlay: readIfExists(overlayFile), provenance: readIfExists(provenanceFile)}
-    const run = await runCloudSdkTranslation({metaDir, locale, translationScope: FULL_SCOPE, mode, ...translation})
+    const lane = loadLaneConfig(laneConfigPath('cloud-sdk'), {expectedId: 'cloud-sdk'})
+    const run = await runCloudSdkTranslation({
+        metaDir, locale, translationScope: FULL_SCOPE, mode, ...translation,
+        limits: {deadlineMs: lane.translation.p3b.deadline_ms, ...translation.limits},
+    })
     const pending = run.pending
+    // The final inventory describes missing content. Prefer the execution reason for retries.
+    const unresolved = new Map((run.result.unresolved ?? []).map(item => [item.key, item.reason]))
     const pendingEntries = (pending.pending ?? []).map(entry => ({
         label: entry.key,
-        reason: entry.reason ?? 'pending',
+        reason: unresolved.get(entry.key) ?? entry.reason ?? 'pending',
         ...(entry.detail ? {detail: entry.detail} : {}),
     }))
     const pendingEnglishReview = pendingEntries.filter(entry => entry.reason === 'pending-english-review').length
@@ -104,6 +112,7 @@ async function runLaneOverlay({locale, mode, metaRoot = null, translation = {}} 
             pendingCount: pending.pending.length,
             pending: [...new Set(pendingEntries.map(entry => entry.label))].sort(),
             pendingEntries,
+            deadline: run.result.runtime?.deadline,
             writtenPaths: [],
             cache: run.cache ?? null,
         }

@@ -116,7 +116,9 @@ test('an incomplete apply restores the pre-run bytes so the lane tree stays byte
         })),
     })
     assert.equal(result.status, 'incomplete')
+    assert.deepEqual(result.deadline, {deadlineMs: 1800000, exhausted: false})
     assert.ok(result.pendingCount > 0)
+    assert.ok(result.pendingEntries.some(entry => entry.reason === 'omitted-by-model'))
     for (const entry of result.pendingEntries) {
         assert.match(entry.reason, /^(omitted-by-model|missing|changed|pending-english-review)$/)
     }

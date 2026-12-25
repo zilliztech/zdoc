@@ -160,6 +160,17 @@ test('default validator checks structure, placeholders, code tokens and referenc
   assert.equal(validateTranslationDefault({sourceText: 'Fenced\n```js\nconst x = 1\n```', translation: '代码\n```js\nconst x = 2\n```'}).reason, 'code-token-mismatch')
 })
 
+test('double-backtick code spans protect code but leave intervening prose translatable', () => {
+  const sourceText = 'Use ``token`` with ``ClientInterceptor`` and `client`.'
+  for (const translation of ['使用 ``token`` 和 ``ClientInterceptor`` 以及 `client`。', '`client` で ``token`` と ``ClientInterceptor`` を使う。']) {
+    assert.equal(validateTranslationDefault({sourceText, translation}).ok, true)
+    for (const changed of ['``tokens``', '`token`', '', '``token`` ``token``']) {
+      assert.equal(validateTranslationDefault({sourceText, translation: translation.replace('``token``', changed)}).reason, 'code-token-mismatch')
+    }
+  }
+  assert.equal(validateTranslationDefault({sourceText: 'Use ``a`b``', translation: '使用 ``a`c``'}).reason, 'code-token-mismatch')
+})
+
 test('batching and cache helpers are deterministic and canonical', () => {
   const items = [{id: 'a', text: 'A'}, {id: 'b', text: 'B'}, {id: 'c', text: 'C'}]
   const batches = batchTranslationRequests(items, {maxItems: 2, batchBytes: 1024})

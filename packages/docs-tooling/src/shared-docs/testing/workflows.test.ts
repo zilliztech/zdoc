@@ -108,12 +108,12 @@ describe('read-only validation shell contracts', () => {
     }
   })
   it('separates PR and dispatch concurrency while allowing cancellation within each event', () => {
-    expect(validate.concurrency.group).toBe('shared-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event_name }}')
+    expect(validate.concurrency.group).toBe('shared-docs-validate-${{ github.event.pull_request.number || inputs.pr_number }}-${{ github.event.review.id || github.event_name }}')
     expect(validate.concurrency['cancel-in-progress']).toBe(true)
     expect(lock.concurrency.group).toBe('shared-docs-lock-${{ github.event.pull_request.number }}')
     expect(lock.concurrency['cancel-in-progress']).toBe(false)
   })
-  it.each(['pull_request', 'workflow_dispatch'])('accepts valid exact identities for %s', event => {
+  it.each(['pull_request', 'pull_request_review', 'workflow_dispatch'])('accepts valid exact identities for %s', event => {
     const setup = fixture(), result = execute(validate, 'validate', 'Validate immutable PR identities', setup, { GITHUB_EVENT_NAME: event })
     expect(result.status).toBe(0); expect(result.outputs).toEqual({ source_sha: setup.sha, base_sha: setup.sha })
   })

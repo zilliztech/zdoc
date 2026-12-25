@@ -14,9 +14,17 @@
       "sourceRepository": "zdoc",
       "rule": "secret.filename",
       "path": "content/zh-CN/reference/cloud-sdk/services/models/credentials.md",
-      "expectedSha256": "db8f1c3494713a37599787afea966f711a5db9b3b396ff81e527e4d8b0f78c50",
+      "expectedSha256": "ce43f3a456cee64502ebedd710fac28489c4c88c8dff2f8d29f88f1cf88730f2",
       "owner": "docs-tooling",
       "reason": "Generated zh-CN cloud-sdk client hub page documenting the zilliz-sdk `client.models.credentials` accessor; the credential-like filename mirrors the SDK mount, not a secret artifact. Re-pin expectedSha256 whenever this generated page's bytes change."
+    },
+    {
+      "sourceRepository": "zdoc",
+      "rule": "secret.filename",
+      "path": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk/services/models/credentials.md",
+      "expectedSha256": "8a63a1a2ed25c87d6b909da6aba1abfec2d2b0bbe474afc30683f914fa0c0b25",
+      "owner": "docs-tooling",
+      "reason": "Generated Japanese API reference for the client.models.credentials SDK accessor. The page contains documentation and method links only. Review the page again before updating this hash."
     }
   ]
 }

@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-text-field",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
     "en_path": "content/en/guides/tutorials/development/schema/use-text-field.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-text-field.json",
-    "file_sha256": "5e79682283ddd4fdf6f02c74ddfd8023b37fe5ea857cb3b50f6a9ace9dbe0f76",
+    "file_sha256": "69478658b9e0e916efbf98843ee34788f5ff065ac55c1a5b8c3eede60115f8c7",
     "channels": {
-      "current_sha256": "df76bf9b140f6c38a864b7aecaee6c89fd1ee784b64a983d6996c79b291d2ef2",
-      "next_sha256": "df76bf9b140f6c38a864b7aecaee6c89fd1ee784b64a983d6996c79b291d2ef2"
+      "current_sha256": "83639836a8addd5c49747b107546d7e0da130fefa232c0b3dfabee8f3b121750",
+      "next_sha256": "83639836a8addd5c49747b107546d7e0da130fefa232c0b3dfabee8f3b121750"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "5e493024ddc1614f1d4c1220be7353c78b739d5ea70435dc700a89a02f5a6c64",
+    "source_sha256": "7dbb8b0a79e609aa6c798cbc93aecd18b0638bc77c298ddea1e68c74ea387493",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:17:08.971Z"
+    "updated_at": "2026-12-25T00:10:55.142Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -74,8 +74,8 @@
     },
     {
       "anchor": "limits",
-      "en_sha256": "a566b2a7b11b548f45930e53b833c7c64150fbc0ab331cafed2ad6641ddf2539",
-      "zh_sha256": "e5d6869309b22b0cc190aa87cd9433e24e32438a0f90f4abcad7115d1104b8cd",
+      "en_sha256": "9f8a9afae499c2fbeb06aa5918ea3dc65b679b6f1c914c8da99856865fee6c3b",
+      "zh_sha256": "b08df3d881ddbf30e604a1215b447abb9682476dad7c4bfc3197236462d6c938",
       "code_blocks": []
     },
     {
