@@ -1,0 +1,47 @@
+name: Temporary review verification for 2794
+on:
+  push:
+    branches: [translate/zh-guides-ci-smoke-2794]
+permissions:
+  contents: read
+  pull-requests: write
+  actions: write
+jobs:
+  open:
+    if: github.event.created && github.run_attempt == 1 && github.repository == 'zilliztech/zdoc' && github.actor == 'liyun95'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Open the test PR and reproduce the three scheduler checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const {GITHUB_SHA, GITHUB_REF_NAME, GH_TOKEN} = process.env;
+          const root = 'https://api.github.com/repos/zilliztech/zdoc/';
+          async function post(route, body) {
+            const response = await fetch(root + route, {
+              method: 'POST',
+              headers: {Authorization: 'Bearer ' + GH_TOKEN, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'},
+              body: JSON.stringify(body),
+            });
+            if (!response.ok) throw new Error(route + ' HTTP ' + response.status + ' ' + await response.text());
+            return response.status === 204 ? null : response.json();
+          }
+          (async () => {
+            if (GITHUB_REF_NAME !== 'translate/zh-guides-ci-smoke-2794') throw new Error('Unexpected ref');
+            const pr = await post('pulls', {
+              head: GITHUB_REF_NAME, base: 'master',
+              title: '[TEST ONLY] Do not merge — Chinese Guides approval CI for #2794',
+              body: 'Temporary verification of #2794 with a copy of the two translation files from #2790 and a one-time test launcher. Review the changes and submit Approve once only. Leave the original workflows held. Do not merge. This test PR will be closed after observing the checks and merge state.',
+            });
+            console.log(pr.html_url);
+            if (pr.head.sha !== GITHUB_SHA) throw new Error('Head moved');
+            for (const name of ['localized-docs-validate','shared-docs-validate','cloud-docs-validate']) {
+              await post('actions/workflows/' + name + '.yml/dispatches', {
+                ref: GITHUB_REF_NAME, inputs: {pr_number:String(pr.number),source_sha:GITHUB_SHA,base_sha:pr.base.sha,request_id:'verify-2794-'+name},
+              });
+            }
+          })().catch(error => { console.error(error.message); process.exitCode = 1; });
+          NODE
