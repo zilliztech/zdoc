@@ -106,7 +106,7 @@ displayed_sidebar: default
      <td><p><strong>TTL</strong></p></td>
      <td><p>✅</p></td>
      <td><p>❌</p></td>
-     <td><p>❌</p></td>
+     <td><p>✅</p></td>
    </tr>
    <tr>
      <td><p><strong>Nullable/Default Value</strong></p></td>

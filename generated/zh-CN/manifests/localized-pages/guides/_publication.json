@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "9ddda8d13b4d9133141dd8ead3e209adc5f456c0e6c69259c4c63e27ff82edba",
+  "effective_sha256": "ce3699b85d29e965cf61a3cacaa188c892357adcec87b350f864d68fa3c03dd1",
   "pages": [
     {
       "page": "access-control-overview",
@@ -579,7 +579,7 @@
       "page": "external-collection-limits",
       "page_url": "tutorials/development/collection/external-collection/external-collection-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/external-collection-limits.json",
-      "output_sha256": "90ec5ea73140afef8a25c586e68431aad53bff2c216bf7c8e5c990f5c3b8414b"
+      "output_sha256": "0de07751f947331a0dc2f6996145cc92a6aa4a266694259ae9f2e26949bc201f"
     },
     {
       "page": "external-migration-basics",
