@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_model_integrations 返回的所有条目。 | Cloud"
+description: "逐个产出 list_model_integrations 返回的每个条目，并逐页遍历结果。 | Cloud"
 sidebar_position: 425
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_model_integrations()
 
-跨页迭代 list_model_integrations 返回的所有条目。
+逐个产出 list_model_integrations 返回的每个条目，并逐页遍历结果。
 
 ## 请求语法\{#request-syntax}
 

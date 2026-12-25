@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "全局 Spark 批处理作业客户端（`client.spark.jobs`）。 | Cloud"
+description: "用于 Spark 批处理作业的客户端，通过 `client.spark.jobs` 访问。 | Cloud"
 sidebar_position: 447
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # jobs
 
-全局 Spark 批处理作业客户端（`client.spark.jobs`）。
+用于 Spark 批处理作业的客户端，通过 `client.spark.jobs` 访问。
 
 ## 客户端\{#client}
 

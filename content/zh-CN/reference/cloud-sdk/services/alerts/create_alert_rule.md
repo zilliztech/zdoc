@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建告警规则（POST /v2/alertRules）。 | Cloud"
+description: "通过向 `/v2/alertRules` 发送 `POST` 请求创建告警规则。 | Cloud"
 sidebar_position: 40
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_alert_rule()
 
-创建告警规则（POST /v2/alertRules）。
+通过向 `/v2/alertRules` 发送 `POST` 请求创建告警规则。
 
 ## 请求语法\{#request-syntax}
 

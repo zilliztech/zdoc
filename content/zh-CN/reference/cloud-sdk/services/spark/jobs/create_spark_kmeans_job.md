@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Spark KMeans 作业（POST /v2/projects/\\{projectId\\}/jobs/kmeans）。 | Cloud"
+description: "使用 `POST /v2/projects/{projectId}/jobs/kmeans` 创建 Spark KMeans 任务。 | Cloud"
 sidebar_position: 455
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_kmeans_job()
 
-创建 Spark KMeans 作业（POST /v2/projects/\{projectId\}/jobs/kmeans）。
+使用 `POST /v2/projects/{projectId}/jobs/kmeans` 创建 Spark KMeans 任务。
 
 ## 请求语法\{#request-syntax}
 

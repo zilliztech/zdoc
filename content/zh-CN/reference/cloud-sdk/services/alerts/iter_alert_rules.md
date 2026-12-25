@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_alert_rules 返回的所有条目。 | Cloud"
+description: "通过迭代 `list_alert_rules` 逐页产出告警规则。 | Cloud"
 sidebar_position: 43
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_alert_rules()
 
-跨页迭代 list_alert_rules 返回的所有条目。
+通过迭代 `list_alert_rules` 逐页产出告警规则。
 
 ## 请求语法\{#request-syntax}
 

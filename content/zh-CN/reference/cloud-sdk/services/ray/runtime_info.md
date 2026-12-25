@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取此区域中活动的 Ray 集群 Python 和 Ray 运行时版本（`GET /v2/environments/ray-runtime`）。 | Cloud"
+description: "读取此区域中活动 Ray 集群的 Python 和 Ray 运行时版本（`GET /v2/environments/ray-runtime`）。 | Cloud"
 sidebar_position: 438
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # runtime_info()
 
-读取此区域中活动的 Ray 集群 Python 和 Ray 运行时版本（`GET /v2/environments/ray-runtime`）。
+读取此区域中活动 Ray 集群的 Python 和 Ray 运行时版本（`GET /v2/environments/ray-runtime`）。
 
 ## 请求语法\{#request-syntax}
 

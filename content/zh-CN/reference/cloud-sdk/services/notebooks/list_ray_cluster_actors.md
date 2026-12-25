@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 Ray 集群中创建的分页 Ray actor（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/actors）。 | Cloud"
+description: "以分页列表形式检索在 Ray 集群中创建的 Ray actors（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/actors）。 | Cloud"
 sidebar_position: 237
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_ray_cluster_actors()
 
-列出 Ray 集群中创建的分页 Ray actor（GET /v2/ray/clusters/\{rayJobId\}/ray-history/actors）。
+以分页列表形式检索在 Ray 集群中创建的 Ray actors（GET /v2/ray/clusters/\{rayJobId\}/ray-history/actors）。
 
 ## 请求语法\{#request-syntax}
 

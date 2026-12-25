@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus REST 数据面操作和原生 pymilvus 连接的入口。 | Cloud"
+description: "Milvus 数据平面入口，支持 REST 操作和原生 pymilvus 连接。 | Cloud"
 sidebar_position: 305
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # milvus
 
-Milvus REST 数据面操作和原生 pymilvus 连接的入口。
+Milvus 数据平面入口，支持 REST 操作和原生 pymilvus 连接。
 
 ## 客户端\{#client}
 

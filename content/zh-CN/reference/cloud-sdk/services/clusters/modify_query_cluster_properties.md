@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新按需集群信息（POST /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}/modifyProperties）。 | Cloud"
+description: "通过 `POST /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties` 更新按需集群的信息，例如其名称、描述或公网地址设置。 | Cloud"
 sidebar_position: 84
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_query_cluster_properties()
 
-更新按需集群信息（POST /v2/clusters/onDemandClusters/\{CLUSTER_ID\}/modifyProperties）。
+通过 `POST /v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties` 更新按需集群的信息，例如其名称、描述或公网地址设置。
 
 ## 请求语法\{#request-syntax}
 

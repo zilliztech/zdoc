@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 Volume 文件或 ``volume://`` URI 请求预签名读取 URL，并返回 PresignedReadObject。 | Cloud"
+description: "为 Volume 文件或 `volume://` URI 生成预签名读取 URL，返回 PresignedReadObject。 | Cloud"
 sidebar_position: 491
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # presign_read()
 
-为 Volume 文件或 ``volume://`` URI 请求预签名读取 URL，并返回 PresignedReadObject。
+为 Volume 文件或 `volume://` URI 生成预签名读取 URL，返回 PresignedReadObject。
 
 ## 请求语法\{#request-syntax}
 

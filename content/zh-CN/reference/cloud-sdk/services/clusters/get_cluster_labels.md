@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取集群标签（GET /v2/clusters/\\{CLUSTER_ID\\}/labels）。 | Cloud"
+description: "通过 `GET /v2/clusters/{CLUSTER_ID}/labels` 获取集群的标签。 | Cloud"
 sidebar_position: 77
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cluster_labels()
 
-获取集群标签（GET /v2/clusters/\{CLUSTER_ID\}/labels）。
+通过 `GET /v2/clusters/{CLUSTER_ID}/labels` 获取集群的标签。
 
 ## 请求语法\{#request-syntax}
 

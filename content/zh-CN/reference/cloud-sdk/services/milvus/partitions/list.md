@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出集合中的所有分区名称。 | Cloud"
+description: "返回集合中每个分区的名称。 | Cloud"
 sidebar_position: 348
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出集合中的所有分区名称。
+返回集合中每个分区的名称。
 
 ## 请求语法\{#request-syntax}
 

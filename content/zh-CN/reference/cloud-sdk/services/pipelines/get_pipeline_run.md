@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取单个 Pipeline 运行及其单元格结果（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}）。 | Cloud"
+description: "获取单个 Pipeline 运行及其单元结果（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}）。 | Cloud"
 sidebar_position: 280
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_run()
 
-读取单个 Pipeline 运行及其单元格结果（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}）。
+获取单个 Pipeline 运行及其单元结果（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}）。
 
 ## 请求语法\{#request-syntax}
 

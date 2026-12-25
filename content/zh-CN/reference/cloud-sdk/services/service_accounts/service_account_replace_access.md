@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "替换服务账号访问权限（PUT /v2/serviceAccounts/\\{serviceAccountId\\}/access）。 | Cloud"
+description: "通过 `PUT /v2/serviceAccounts/{serviceAccountId}/access` 替换服务账号的访问设置。 | Cloud"
 sidebar_position: 160
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_replace_access()
 
-替换服务账号访问权限（PUT /v2/serviceAccounts/\{serviceAccountId\}/access）。
+通过 `PUT /v2/serviceAccounts/{serviceAccountId}/access` 替换服务账号的访问设置。
 
 ## 请求语法\{#request-syntax}
 

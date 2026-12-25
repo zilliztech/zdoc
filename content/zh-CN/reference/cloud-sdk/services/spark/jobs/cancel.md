@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "按 ID 取消运行中的 Spark 批处理作业。 | Cloud"
+description: "使用作业 ID 取消正在运行的 Spark 批处理作业。 | Cloud"
 sidebar_position: 448
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel()
 
-按 ID 取消运行中的 Spark 批处理作业。
+使用作业 ID 取消正在运行的 Spark 批处理作业。
 
 ## 请求语法\{#request-syntax}
 

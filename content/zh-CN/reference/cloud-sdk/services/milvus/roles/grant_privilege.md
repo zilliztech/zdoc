@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "向角色授予权限或权限组。 | Cloud"
+description: "将某个权限或权限组分配给角色。 | Cloud"
 sidebar_position: 355
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # grant_privilege()
 
-向角色授予权限或权限组。
+将某个权限或权限组分配给角色。
 
 ## 请求语法\{#request-syntax}
 

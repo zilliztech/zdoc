@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "流式传输 Pipeline 运行单元格产生的二进制产物（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/cells/\\{cellId\\}/artifacts/\\{artifactId\\}）。 | Cloud"
+description: "流式传输由 Pipeline 运行单元生成的二进制产物（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/cells/\\{cellId\\}/artifacts/\\{artifactId\\}）。 | Cloud"
 sidebar_position: 281
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_run_cell_artifact()
 
-流式传输 Pipeline 运行单元格产生的二进制产物（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/cells/\{cellId\}/artifacts/\{artifactId\}）。
+流式传输由 Pipeline 运行单元生成的二进制产物（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/cells/\{cellId\}/artifacts/\{artifactId\}）。
 
 ## 请求语法\{#request-syntax}
 

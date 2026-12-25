@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 storage_integrations 生成的全局控制面操作。 | Cloud"
+description: "全局控制平面上的存储集成操作，通过 GeneratedStorageIntegrationsClient 提供。 | Cloud"
 sidebar_position: 163
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # storage_integrations
 
-为 storage_integrations 生成的全局控制面操作。
+全局控制平面上的存储集成操作，通过 GeneratedStorageIntegrationsClient 提供。
 
 ## 客户端\{#client}
 

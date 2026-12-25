@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述快照恢复任务的状态。 | Cloud"
+description: "返回快照恢复任务的状态。 | Cloud"
 sidebar_position: 362
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_restore_job()
 
-描述快照恢复任务的状态。
+返回快照恢复任务的状态。
 
 ## 请求语法\{#request-syntax}
 

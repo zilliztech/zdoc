@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除区域中的项目级模型端点（DELETE /v2/models/endpoints/\\{endpointId\\}）。 | Cloud"
+description: "通过 `DELETE /v2/models/endpoints/{endpointId}` 删除限定于项目和区域的模型端点。 | Cloud"
 sidebar_position: 407
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_model_endpoint()
 
-删除区域中的项目级模型端点（DELETE /v2/models/endpoints/\{endpointId\}）。
+通过 `DELETE /v2/models/endpoints/{endpointId}` 删除限定于项目和区域的模型端点。
 
 ## 请求语法\{#request-syntax}
 

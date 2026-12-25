@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "添加项目区域（POST /v2/projects/\\{projectId\\}/regions）。 | Cloud"
+description: "通过 `POST /v2/projects/{projectId}/regions` 将一个或多个云区域添加到项目。 | Cloud"
 sidebar_position: 135
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_project_regions()
 
-添加项目区域（POST /v2/projects/\{projectId\}/regions）。
+通过 `POST /v2/projects/{projectId}/regions` 将一个或多个云区域添加到项目。
 
 ## 请求语法\{#request-syntax}
 

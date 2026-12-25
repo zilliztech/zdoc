@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 service_account_list_keys 返回的所有条目。 | Cloud"
+description: "通过分页遍历结果，逐个生成 `service_account_list_keys` 返回的每个条目。 | Cloud"
 sidebar_position: 146
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_service_account_keys()
 
-跨页迭代 service_account_list_keys 返回的所有条目。
+通过分页遍历结果，逐个生成 `service_account_list_keys` 返回的每个条目。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用乐观并发应用 Notebook 单元格编辑（PATCH /v2/notebooks/\\{notebookId\\}）。 | Cloud"
+description: "在乐观并发控制下对 Notebook 单元格应用编辑（PATCH /v2/notebooks/\\{notebookId\\}）。 | Cloud"
 sidebar_position: 250
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # patch_notebook()
 
-使用乐观并发应用 Notebook 单元格编辑（PATCH /v2/notebooks/\{notebookId\}）。
+在乐观并发控制下对 Notebook 单元格应用编辑（PATCH /v2/notebooks/\{notebookId\}）。
 
 ## 请求语法\{#request-syntax}
 

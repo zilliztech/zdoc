@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Volume（POST /v2/volumes/create）。 | Cloud"
+description: "通过调用 [`POST /v2/volumes/create`](/reference/restful/create-volume-v2) 创建卷。 | Cloud"
 sidebar_position: 478
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_volume()
 
-创建 Volume（POST /v2/volumes/create）。
+通过调用 [`POST /v2/volumes/create`](/reference/restful/create-volume-v2) 创建卷。
 
 ## 请求语法\{#request-syntax}
 

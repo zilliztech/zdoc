@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "切换全局集群（POST /v2/globalClusters/\\{globalClusterId\\}/switchover）。 | Cloud"
+description: "通过 `POST /v2/globalClusters/{globalClusterId}/switchover` 将全局集群切换到新的主集群。 | Cloud"
 sidebar_position: 115
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # switchover_global_cluster()
 
-切换全局集群（POST /v2/globalClusters/\{globalClusterId\}/switchover）。
+通过 `POST /v2/globalClusters/{globalClusterId}/switchover` 将全局集群切换到新的主集群。
 
 ## 请求语法\{#request-syntax}
 

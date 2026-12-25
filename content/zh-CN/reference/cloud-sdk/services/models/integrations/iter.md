@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代项目中的所有模型提供商集成。 | Cloud"
+description: "返回一个迭代器，用于遍历项目中所有模型提供商集成，逐页遍历结果。 | Cloud"
 sidebar_position: 424
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter()
 
-跨页迭代项目中的所有模型提供商集成。
+返回一个迭代器，用于遍历项目中所有模型提供商集成，逐页遍历结果。
 
 ## 请求语法\{#request-syntax}
 

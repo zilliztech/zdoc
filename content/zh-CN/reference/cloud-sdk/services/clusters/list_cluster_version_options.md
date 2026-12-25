@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出集群版本选项（GET /v2/clusters/versions）。 | Cloud"
+description: "通过 `GET /v2/clusters/versions` 获取集群版本选项。 | Cloud"
 sidebar_position: 79
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_cluster_version_options()
 
-列出集群版本选项（GET /v2/clusters/versions）。
+通过 `GET /v2/clusters/versions` 获取集群版本选项。
 
 ## 请求语法\{#request-syntax}
 

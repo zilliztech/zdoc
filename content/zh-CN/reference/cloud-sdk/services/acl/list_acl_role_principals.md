@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 ACL 角色主体（GET /v2/roles/\\{roleId\\}/principals）。 | Cloud"
+description: "通过调用 `GET /v2/roles/{roleId}/principals` 列出分配给某个 ACL 角色的主体。 | Cloud"
 sidebar_position: 27
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_acl_role_principals()
 
-列出 ACL 角色主体（GET /v2/roles/\{roleId\}/principals）。
+通过调用 `GET /v2/roles/{roleId}/principals` 列出分配给某个 ACL 角色的主体。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取 Spark 作业日志（GET /v2/projects/\\{projectId\\}/jobs/\\{jobId\\}/logs）。 | Cloud"
+description: "通过 `GET /v2/projects/{projectId}/jobs/{jobId}/logs` 获取 Spark 作业的日志。 | Cloud"
 sidebar_position: 461
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_job_logs()
 
-获取 Spark 作业日志（GET /v2/projects/\{projectId\}/jobs/\{jobId\}/logs）。
+通过 `GET /v2/projects/{projectId}/jobs/{jobId}/logs` 获取 Spark 作业的日志。
 
 ## 请求语法\{#request-syntax}
 

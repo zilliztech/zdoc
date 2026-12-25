@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新专用集群（PATCH /v2/clusters/\\{CLUSTER_ID\\}）。 | Cloud"
+description: "修改专用集群的属性（PATCH /v2/clusters/\\{CLUSTER_ID\\}）。 | Cloud"
 sidebar_position: 86
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # patch_properties()
 
-更新专用集群（PATCH /v2/clusters/\{CLUSTER_ID\}）。
+修改专用集群的属性（PATCH /v2/clusters/\{CLUSTER_ID\}）。
 
 ## 请求语法\{#request-syntax}
 

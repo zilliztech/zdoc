@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "验证客户托管加密密钥配置（POST /v2/customerManagedEncryptionKeys/validate）。 | Cloud"
+description: "通过向 `/v2/customerManagedEncryptionKeys/validate` 发送 `POST` 请求，验证客户管理加密密钥配置。 | Cloud"
 sidebar_position: 101
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate_customer_managed_encryption_key()
 
-验证客户托管加密密钥配置（POST /v2/customerManagedEncryptionKeys/validate）。
+通过向 `/v2/customerManagedEncryptionKeys/validate` 发送 `POST` 请求，验证客户管理加密密钥配置。
 
 ## 请求语法\{#request-syntax}
 

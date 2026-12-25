@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出目标端点上的所有数据库。 | Cloud"
+description: "返回目标端点上的所有可用数据库。 | Cloud"
 sidebar_position: 333
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出目标端点上的所有数据库。
+返回目标端点上的所有可用数据库。
 
 ## 请求语法\{#request-syntax}
 

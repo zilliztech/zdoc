@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取项目和区域中聚合的 CU 用量及主要 Pipeline（GET /v2/observability/usage）。 | Cloud"
+description: "通过 `GET /v2/observability/usage` 检索项目与区域的聚合 CU 用量和热门 Pipelines。 | Cloud"
 sidebar_position: 269
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_observability_usage()
 
-读取项目和区域中聚合的 CU 用量及主要 Pipeline（GET /v2/observability/usage）。
+通过 `GET /v2/observability/usage` 检索项目与区域的聚合 CU 用量和热门 Pipelines。
 
 ## 请求语法\{#request-syntax}
 

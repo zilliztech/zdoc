@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在区域中创建项目级 OWN_KEY 或 OWN_MODEL 端点（POST /v2/models/endpoints）。 | Cloud"
+description: "使用 `POST /v2/models/endpoints` 在 `OWN_KEY` 或 `OWN_MODEL` 模式下为项目和区域创建模型端点。 | Cloud"
 sidebar_position: 405
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_model_endpoint()
 
-在区域中创建项目级 OWN_KEY 或 OWN_MODEL 端点（POST /v2/models/endpoints）。
+使用 `POST /v2/models/endpoints` 在 `OWN_KEY` 或 `OWN_MODEL` 模式下为项目和区域创建模型端点。
 
 ## 请求语法\{#request-syntax}
 

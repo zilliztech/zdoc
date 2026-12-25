@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "检查集合中是否存在分区。 | Cloud"
+description: "判断集合中是否存在指定分区。 | Cloud"
 sidebar_position: 347
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # has()
 
-检查集合中是否存在分区。
+判断集合中是否存在指定分区。
 
 ## 请求语法\{#request-syntax}
 

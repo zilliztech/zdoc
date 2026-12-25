@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 Pipeline 附加 Cron 调度（POST /v2/pipelines/\\{pipelineId\\}/schedules）。 | Cloud"
+description: "为 Pipeline 创建 Cron 调度（POST /v2/pipelines/\\{pipelineId\\}/schedules）。 | Cloud"
 sidebar_position: 274
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_pipeline_schedule()
 
-为 Pipeline 附加 Cron 调度（POST /v2/pipelines/\{pipelineId\}/schedules）。
+为 Pipeline 创建 Cron 调度（POST /v2/pipelines/\{pipelineId\}/schedules）。
 
 ## 请求语法\{#request-syntax}
 

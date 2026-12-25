@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建服务账号（POST /v2/serviceAccounts）。 | Cloud"
+description: "通过发送 `POST /v2/serviceAccounts` 创建服务账号，可选择性地指定组织角色 ID 和项目分配。 | Cloud"
 sidebar_position: 149
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # service_account_create()
 
-创建服务账号（POST /v2/serviceAccounts）。
+通过发送 `POST /v2/serviceAccounts` 创建服务账号，可选择性地指定组织角色 ID 和项目分配。
 
 ## 请求语法\{#request-syntax}
 

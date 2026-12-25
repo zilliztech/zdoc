@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "全局 ACL（RBAC）控制面客户端，将生成的 V2 操作别名为简洁的资源名称。 | Cloud"
+description: "AclClient 提供全局 ACL（RBAC）控制面接口，以简洁的资源名称暴露生成的 V2 操作。 | Cloud"
 sidebar_position: 1
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # acl
 
-全局 ACL（RBAC）控制面客户端，将生成的 V2 操作别名为简洁的资源名称。
+AclClient 提供全局 ACL（RBAC）控制面接口，以简洁的资源名称暴露生成的 V2 操作。
 
 ## 客户端\{#client}
 

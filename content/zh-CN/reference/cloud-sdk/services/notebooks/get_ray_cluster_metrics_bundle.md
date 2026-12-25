@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在一次请求中读取多条 Ray 集群每 Pod 遥测序列（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics/bundle）。 | Cloud"
+description: "在单个请求中检索 Ray 集群的多条按 Pod 划分的遥测序列（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics/bundle）。 | Cloud"
 sidebar_position: 205
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_metrics_bundle()
 
-在一次请求中读取多条 Ray 集群每 Pod 遥测序列（GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics/bundle）。
+在单个请求中检索 Ray 集群的多条按 Pod 划分的遥测序列（GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics/bundle）。
 
 ## 请求语法\{#request-syntax}
 

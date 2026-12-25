@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为组授予角色（PUT /v2/groups/\\{groupId\\}/roles/\\{roleId\\}）。 | Cloud"
+description: "通过调用 `PUT /v2/groups/{groupId}/roles/{roleId}` 为 SCIM 组授予角色。 | Cloud"
 sidebar_position: 2
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_acl_group_role()
 
-为组授予角色（PUT /v2/groups/\{groupId\}/roles/\{roleId\}）。
+通过调用 `PUT /v2/groups/{groupId}/roles/{roleId}` 为 SCIM 组授予角色。
 
 ## 请求语法\{#request-syntax}
 

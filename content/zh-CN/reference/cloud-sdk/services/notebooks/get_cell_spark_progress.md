@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取单个 Notebook 单元格执行的轻量实时 Spark 进度和集群准备阶段（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellExecutionId\\}/spark-progress）。 | Cloud"
+description: "通过 `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress` 获取单个 Notebook 单元格执行过程的轻量级实时 Spark 进度和集群准备阶段。 | Cloud"
 sidebar_position: 191
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_spark_progress()
 
-读取单个 Notebook 单元格执行的轻量实时 Spark 进度和集群准备阶段（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellExecutionId\}/spark-progress）。
+通过 `GET /v2/notebooks/{notebookId}/executions/{executionId}/cells/{cellExecutionId}/spark-progress` 获取单个 Notebook 单元格执行过程的轻量级实时 Spark 进度和集群准备阶段。
 
 ## 请求语法\{#request-syntax}
 

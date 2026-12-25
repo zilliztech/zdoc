@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建模型集成（POST /v2/model-integrations）。 | Cloud"
+description: "通过向 `/v2/model-integrations` 发出 `POST` 请求来创建模型集成。 | Cloud"
 sidebar_position: 419
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_model_integration()
 
-创建模型集成（POST /v2/model-integrations）。
+通过向 `/v2/model-integrations` 发出 `POST` 请求来创建模型集成。
 
 ## 请求语法\{#request-syntax}
 

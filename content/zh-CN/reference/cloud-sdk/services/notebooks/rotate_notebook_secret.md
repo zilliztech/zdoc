@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "轮换加密 Secret 值或更新其描述（PUT /v2/notebooks/secrets/\\{secretId\\}）。 | Cloud"
+description: "使用 `PUT /v2/notebooks/secrets/{secretId}` 轮换加密的 Notebook Secret 值或更新其描述。 | Cloud"
 sidebar_position: 256
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rotate_notebook_secret()
 
-轮换加密 Secret 值或更新其描述（PUT /v2/notebooks/secrets/\{secretId\}）。
+使用 `PUT /v2/notebooks/secrets/{secretId}` 轮换加密的 Notebook Secret 值或更新其描述。
 
 ## 请求语法\{#request-syntax}
 

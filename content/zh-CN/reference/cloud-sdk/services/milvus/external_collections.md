@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 外部集合任务操作（/v2/vectordb/jobs/external_collection/*）。 | Cloud"
+description: "`/v2/vectordb/jobs/external_collection/*` 下的 Milvus 外部集合作业操作。 | Cloud"
 sidebar_position: 334
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # external_collections
 
-Milvus 外部集合任务操作（/v2/vectordb/jobs/external_collection/*）。
+`/v2/vectordb/jobs/external_collection/*` 下的 Milvus 外部集合作业操作。
 
 ## 客户端\{#client}
 

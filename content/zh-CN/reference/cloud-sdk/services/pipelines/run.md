@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "触发 Pipeline 的按需离线运行，并可选择等待其完成。 | Cloud"
+description: "启动按需的离线 Pipeline 运行，可选择等待其完成。 | Cloud"
 sidebar_position: 299
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # run()
 
-触发 Pipeline 的按需离线运行，并可选择等待其完成。
+启动按需的离线 Pipeline 运行，可选择等待其完成。
 
 ## 请求语法\{#request-syntax}
 

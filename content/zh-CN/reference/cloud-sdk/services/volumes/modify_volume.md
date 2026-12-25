@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新 Volume（PATCH /v2/volumes/\\{VOLUME_NAME\\}）。 | Cloud"
+description: "修改卷的描述（PATCH /v2/volumes/\\{VOLUME_NAME\\}）。 | Cloud"
 sidebar_position: 490
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # modify_volume()
 
-更新 Volume（PATCH /v2/volumes/\{VOLUME_NAME\}）。
+修改卷的描述（PATCH /v2/volumes/\{VOLUME_NAME\}）。
 
 ## 请求语法\{#request-syntax}
 

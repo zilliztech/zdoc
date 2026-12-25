@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出显式绑定到 Notebook 的 Secret（仅元数据）（GET /v2/notebooks/\\{notebookId\\}/secrets）。 | Cloud"
+description: "列出显式绑定到 Notebook 的 Secrets 的元数据（GET /v2/notebooks/\\{notebookId\\}/secrets）。 | Cloud"
 sidebar_position: 232
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_secret_bindings()
 
-列出显式绑定到 Notebook 的 Secret（仅元数据）（GET /v2/notebooks/\{notebookId\}/secrets）。
+列出显式绑定到 Notebook 的 Secrets 的元数据（GET /v2/notebooks/\{notebookId\}/secrets）。
 
 ## 请求语法\{#request-syntax}
 

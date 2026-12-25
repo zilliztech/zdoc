@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 Volume 文件（GET /v2/volumes/\\{VOLUME_NAME\\}/files）。 | Cloud"
+description: "列出 Volume 中的文件，可选择按路径前缀进行筛选（GET /v2/volumes/\\{VOLUME_NAME\\}/files）。 | Cloud"
 sidebar_position: 488
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_volume_files()
 
-列出 Volume 文件（GET /v2/volumes/\{VOLUME_NAME\}/files）。
+列出 Volume 中的文件，可选择按路径前缀进行筛选（GET /v2/volumes/\{VOLUME_NAME\}/files）。
 
 ## 请求语法\{#request-syntax}
 

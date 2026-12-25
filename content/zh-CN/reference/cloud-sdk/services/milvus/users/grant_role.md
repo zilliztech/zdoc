@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "向数据库用户授予角色。 | Cloud"
+description: "将指定角色授予数据库用户。 | Cloud"
 sidebar_position: 371
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # grant_role()
 
-向数据库用户授予角色。
+将指定角色授予数据库用户。
 
 ## 请求语法\{#request-syntax}
 

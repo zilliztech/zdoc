@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 PATCH 将现有单元格移动到 Notebook 内从 1 开始的位置。 | Cloud"
+description: "使用 PATCH 将 Notebook 中的现有单元格重新定位到从 1 开始的位置。 | Cloud"
 sidebar_position: 247
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # move_cell()
 
-通过 PATCH 将现有单元格移动到 Notebook 内从 1 开始的位置。
+使用 PATCH 将 Notebook 中的现有单元格重新定位到从 1 开始的位置。
 
 ## 请求语法\{#request-syntax}
 

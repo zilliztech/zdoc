@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "检查集合是否存在。 | Cloud"
+description: "判断指定的集合是否存在。 | Cloud"
 sidebar_position: 324
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # has()
 
-检查集合是否存在。
+判断指定的集合是否存在。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 SSE 流式传输实时 Pipeline 运行状态和单元格输出增量。 | Cloud"
+description: "通过 SSE 流式获取 Pipeline 运行的实时状态和单元格输出增量。 | Cloud"
 sidebar_position: 301
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_run()
 
-通过 SSE 流式传输实时 Pipeline 运行状态和单元格输出增量。
+通过 SSE 流式获取 Pipeline 运行的实时状态和单元格输出增量。
 
 ## 请求语法\{#request-syntax}
 

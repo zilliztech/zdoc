@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "设置备份策略（POST /v2/clusters/\\{CLUSTER_ID\\}/backups/policy）。 | Cloud"
+description: "通过 `POST /v2/clusters/{CLUSTER_ID}/backups/policy` 设置集群的备份策略。 | Cloud"
 sidebar_position: 56
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # set_backup_policy()
 
-设置备份策略（POST /v2/clusters/\{CLUSTER_ID\}/backups/policy）。
+通过 `POST /v2/clusters/{CLUSTER_ID}/backups/policy` 设置集群的备份策略。
 
 ## 请求语法\{#request-syntax}
 

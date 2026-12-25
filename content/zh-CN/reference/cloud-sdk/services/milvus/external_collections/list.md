@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出外部集合刷新任务。 | Cloud"
+description: "列出外部集合的刷新作业，可选择按集合名称过滤。 | Cloud"
 sidebar_position: 336
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出外部集合刷新任务。
+列出外部集合的刷新作业，可选择按集合名称过滤。
 
 ## 请求语法\{#request-syntax}
 

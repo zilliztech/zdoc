@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_roles 返回的所有角色。 | Cloud"
+description: "通过遍历 list_roles 返回的各页，产出某个作用域的所有角色。 | Cloud"
 sidebar_position: 24
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_roles()
 
-跨页迭代 list_roles 返回的所有角色。
+通过遍历 list_roles 返回的各页，产出某个作用域的所有角色。
 
 ## 请求语法\{#request-syntax}
 

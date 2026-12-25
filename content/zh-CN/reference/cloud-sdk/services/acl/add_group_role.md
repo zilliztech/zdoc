@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为组授予角色（PUT /v2/groups/\\{groupId\\}/roles/\\{roleId\\}）。 | Cloud"
+description: "为组授予角色，可选择限定到某个 Zilliz Cloud 项目。 | Cloud"
 sidebar_position: 3
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # add_group_role()
 
-为组授予角色（PUT /v2/groups/\{groupId\}/roles/\{roleId\}）。
+为组授予角色，可选择限定到某个 Zilliz Cloud 项目。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取已授权 Spark 应用的 Spark Driver 和 Executor 日志（GET /v2/spark/applications/\\{applicationId\\}/spark-history/logs）。 | Cloud"
+description: "通过 `GET /v2/spark/applications/{applicationId}/spark-history/logs` 检索已授权 Spark 应用程序的 Spark Driver 和 Executor 日志。 | Cloud"
 sidebar_position: 209
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_logs()
 
-读取已授权 Spark 应用的 Spark Driver 和 Executor 日志（GET /v2/spark/applications/\{applicationId\}/spark-history/logs）。
+通过 `GET /v2/spark/applications/{applicationId}/spark-history/logs` 检索已授权 Spark 应用程序的 Spark Driver 和 Executor 日志。
 
 ## 请求语法\{#request-syntax}
 

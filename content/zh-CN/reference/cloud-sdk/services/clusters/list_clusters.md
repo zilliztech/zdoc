@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出集群（GET /v2/clusters）。 | Cloud"
+description: "通过 `GET /v2/clusters` 列出集群，使用 `current_page` 和 `page_size` 进行页码分页。 | Cloud"
 sidebar_position: 80
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_clusters()
 
-列出集群（GET /v2/clusters）。
+通过 `GET /v2/clusters` 列出集群，使用 `current_page` 和 `page_size` 进行页码分页。
 
 ## 请求语法\{#request-syntax}
 

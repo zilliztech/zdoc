@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 global_clusters 生成的全局控制面操作。 | Cloud"
+description: "global_clusters 服务的全局控制平面操作，由 GeneratedGlobalClustersClient 提供。 | Cloud"
 sidebar_position: 102
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # global_clusters
 
-为 global_clusters 生成的全局控制面操作。
+global_clusters 服务的全局控制平面操作，由 GeneratedGlobalClustersClient 提供。
 
 ## 客户端\{#client}
 

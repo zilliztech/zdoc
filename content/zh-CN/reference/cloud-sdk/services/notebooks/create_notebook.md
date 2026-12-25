@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Notebook（POST /v2/notebooks）。 | Cloud"
+description: "创建新 Notebook，可选择提供其名称、单元格、文件夹和计算规格（POST /v2/notebooks）。 | Cloud"
 sidebar_position: 179
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook()
 
-创建 Notebook（POST /v2/notebooks）。
+创建新 Notebook，可选择提供其名称、单元格、文件夹和计算规格（POST /v2/notebooks）。
 
 ## 请求语法\{#request-syntax}
 

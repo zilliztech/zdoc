@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将 Notebook 执行直接提交为 QUEUED（POST /v2/notebooks/\\{notebookId\\}/executions）。 | Cloud"
+description: "提交 Notebook 执行，使其立即进入 QUEUED 状态（POST /v2/notebooks/\\{notebookId\\}/executions）。 | Cloud"
 sidebar_position: 263
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_notebook_execution()
 
-将 Notebook 执行直接提交为 QUEUED（POST /v2/notebooks/\{notebookId\}/executions）。
+提交 Notebook 执行，使其立即进入 QUEUED 状态（POST /v2/notebooks/\{notebookId\}/executions）。
 
 ## 请求语法\{#request-syntax}
 

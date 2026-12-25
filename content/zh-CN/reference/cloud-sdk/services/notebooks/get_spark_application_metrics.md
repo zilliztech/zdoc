@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Spark 应用每个 Pod 的 Spark CPU 核数或工作集内存字节数（GET /v2/spark/applications/\\{applicationId\\}/spark-history/metrics）。 | Cloud"
+description: "通过 `GET /v2/spark/applications/{applicationId}/spark-history/metrics` 获取 Spark 应用程序每个 Pod 的 Spark CPU 核心数或工作集内存字节数。 | Cloud"
 sidebar_position: 210
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_metrics()
 
-读取 Spark 应用每个 Pod 的 Spark CPU 核数或工作集内存字节数（GET /v2/spark/applications/\{applicationId\}/spark-history/metrics）。
+通过 `GET /v2/spark/applications/{applicationId}/spark-history/metrics` 获取 Spark 应用程序每个 Pod 的 Spark CPU 核心数或工作集内存字节数。
 
 ## 请求语法\{#request-syntax}
 

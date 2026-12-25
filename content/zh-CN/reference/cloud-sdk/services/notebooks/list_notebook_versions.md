@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 Notebook 保存的 HISTORY 版本，最新在前（GET /v2/notebooks/\\{notebookId\\}/versions）。 | Cloud"
+description: "按最新优先顺序检索 Notebook 已保存的 HISTORY 版本（GET /v2/notebooks/\\{notebookId\\}/versions）。 | Cloud"
 sidebar_position: 235
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_versions()
 
-列出 Notebook 保存的 HISTORY 版本，最新在前（GET /v2/notebooks/\{notebookId\}/versions）。
+按最新优先顺序检索 Notebook 已保存的 HISTORY 版本（GET /v2/notebooks/\{notebookId\}/versions）。
 
 ## 请求语法\{#request-syntax}
 

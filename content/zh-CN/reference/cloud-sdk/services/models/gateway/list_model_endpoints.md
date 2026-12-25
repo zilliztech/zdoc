@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出区域中活动的 Zilliz Proxy 平台模型和项目模型端点（GET /v2/models/endpoints）。 | Cloud"
+description: "通过 `GET /v2/models/endpoints` 返回某个区域中活跃的 Zilliz Proxy 平台模型和项目模型端点。 | Cloud"
 sidebar_position: 413
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_model_endpoints()
 
-列出区域中活动的 Zilliz Proxy 平台模型和项目模型端点（GET /v2/models/endpoints）。
+通过 `GET /v2/models/endpoints` 返回某个区域中活跃的 Zilliz Proxy 平台模型和项目模型端点。
 
 ## 请求语法\{#request-syntax}
 

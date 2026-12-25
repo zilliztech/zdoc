@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在一次请求中读取 Spark 应用摘要、执行器和环境信息（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/overview）。 | Cloud"
+description: "通过一次调用 `GET /v2/notebooks/{notebookId}/executions/{executionId}/spark-history/overview` 获取 Spark 应用程序摘要、执行器和环境信息。 | Cloud"
 sidebar_position: 217
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_history_overview()
 
-在一次请求中读取 Spark 应用摘要、执行器和环境信息（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/overview）。
+通过一次调用 `GET /v2/notebooks/{notebookId}/executions/{executionId}/spark-history/overview` 获取 Spark 应用程序摘要、执行器和环境信息。
 
 ## 请求语法\{#request-syntax}
 

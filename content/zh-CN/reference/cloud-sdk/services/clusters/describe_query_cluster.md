@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述按需集群（GET /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}）。 | Cloud"
+description: "获取按需集群的详细信息（GET /v2/clusters/onDemandClusters/\\{CLUSTER_ID\\}）。 | Cloud"
 sidebar_position: 74
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_query_cluster()
 
-描述按需集群（GET /v2/clusters/onDemandClusters/\{CLUSTER_ID\}）。
+获取按需集群的详细信息（GET /v2/clusters/onDemandClusters/\{CLUSTER_ID\}）。
 
 ## 请求语法\{#request-syntax}
 

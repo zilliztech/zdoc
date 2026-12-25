@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出数据库中的快照恢复任务（可选按 collection_name 过滤）。 | Cloud"
+description: "检索数据库中的快照恢复任务，可选通过 `collection_name` 缩小结果范围。 | Cloud"
 sidebar_position: 364
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_restore_jobs()
 
-列出数据库中的快照恢复任务（可选按 collection_name 过滤）。
+检索数据库中的快照恢复任务，可选通过 `collection_name` 缩小结果范围。
 
 ## 请求语法\{#request-syntax}
 

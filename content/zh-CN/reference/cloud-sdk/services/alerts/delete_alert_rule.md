@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除告警规则（DELETE /v2/alertRules/\\{ALERT_RULE_ID\\}）。 | Cloud"
+description: "按 ID 删除告警规则（`DELETE /v2/alertRules/{ALERT_RULE_ID}`）。 | Cloud"
 sidebar_position: 41
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_alert_rule()
 
-删除告警规则（DELETE /v2/alertRules/\{ALERT_RULE_ID\}）。
+按 ID 删除告警规则（`DELETE /v2/alertRules/{ALERT_RULE_ID}`）。
 
 ## 请求语法\{#request-syntax}
 

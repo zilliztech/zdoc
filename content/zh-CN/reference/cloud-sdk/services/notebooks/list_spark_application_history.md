@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Spark 应用的分页 Spark Job、Stage 或 Task（GET /v2/spark/applications/\\{applicationId\\}/spark-history）。 | Cloud"
+description: "检索某个 Spark 应用的分页 Spark 作业、阶段或任务（GET /v2/spark/applications/\\{applicationId\\}/spark-history）。 | Cloud"
 sidebar_position: 243
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_spark_application_history()
 
-读取 Spark 应用的分页 Spark Job、Stage 或 Task（GET /v2/spark/applications/\{applicationId\}/spark-history）。
+检索某个 Spark 应用的分页 Spark 作业、阶段或任务（GET /v2/spark/applications/\{applicationId\}/spark-history）。
 
 ## 请求语法\{#request-syntax}
 

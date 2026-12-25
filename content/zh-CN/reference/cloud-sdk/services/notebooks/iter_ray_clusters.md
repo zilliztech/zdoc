@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_ray_clusters 返回的所有条目。 | Cloud"
+description: "遍历 `list_ray_clusters` 的每一页，并产出每个项。 | Cloud"
 sidebar_position: 226
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_ray_clusters()
 
-跨页迭代 list_ray_clusters 返回的所有条目。
+遍历 `list_ray_clusters` 的每一页，并产出每个项。
 
 ## 请求语法\{#request-syntax}
 

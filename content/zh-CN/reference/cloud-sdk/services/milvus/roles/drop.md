@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除访问控制角色。 | Cloud"
+description: "删除一个访问控制角色。 | Cloud"
 sidebar_position: 354
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # drop()
 
-删除访问控制角色。
+删除一个访问控制角色。
 
 ## 请求语法\{#request-syntax}
 

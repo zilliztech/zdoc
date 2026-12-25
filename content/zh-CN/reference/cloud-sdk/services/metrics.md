@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 metrics 生成的全局控制面操作。 | Cloud"
+description: "指标相关的全局控制平面操作，通过 `GeneratedMetricsClient` 暴露。 | Cloud"
 sidebar_position: 124
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # metrics
 
-为 metrics 生成的全局控制面操作。
+指标相关的全局控制平面操作，通过 `GeneratedMetricsClient` 暴露。
 
 ## 客户端\{#client}
 

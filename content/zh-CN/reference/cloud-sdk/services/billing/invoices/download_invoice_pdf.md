@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "下载发票 PDF（GET /v2/invoices/\\{INVOICE_ID\\}/downloadPdf）。 | Cloud"
+description: "通过 `GET /v2/invoices/{INVOICE_ID}/downloadPdf` 获取发票的 PDF。 | Cloud"
 sidebar_position: 59
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download_invoice_pdf()
 
-下载发票 PDF（GET /v2/invoices/\{INVOICE_ID\}/downloadPdf）。
+通过 `GET /v2/invoices/{INVOICE_ID}/downloadPdf` 获取发票的 PDF。
 
 ## 请求语法\{#request-syntax}
 

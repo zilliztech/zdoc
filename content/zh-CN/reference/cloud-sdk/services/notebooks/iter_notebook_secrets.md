@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_notebook_secrets 返回的所有条目。 | Cloud"
+description: "通过分页遍历完整结果集，逐项产出 list_notebook_secrets 中的每个项目。 | Cloud"
 sidebar_position: 219
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebook_secrets()
 
-跨页迭代 list_notebook_secrets 返回的所有条目。
+通过分页遍历完整结果集，逐项产出 list_notebook_secrets 中的每个项目。
 
 ## 请求语法\{#request-syntax}
 

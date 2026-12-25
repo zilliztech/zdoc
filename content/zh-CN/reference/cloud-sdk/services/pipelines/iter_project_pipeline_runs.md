@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_project_pipeline_runs 返回的所有条目。 | Cloud"
+description: "使用迭代器分页遍历 `list_project_pipeline_runs` 返回的所有结果。 | Cloud"
 sidebar_position: 290
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_project_pipeline_runs()
 
-跨页迭代 list_project_pipeline_runs 返回的所有条目。
+使用迭代器分页遍历 `list_project_pipeline_runs` 返回的所有结果。
 
 ## 请求语法\{#request-syntax}
 

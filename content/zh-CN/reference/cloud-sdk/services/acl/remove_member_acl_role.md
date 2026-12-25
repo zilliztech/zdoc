@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "撤销成员的角色（DELETE /v2/members/\\{user_id\\}/roles/\\{roleId\\}）。 | Cloud"
+description: "通过向 `/v2/members/{user_id}/roles/{roleId}` 发送 `DELETE` 请求来撤销组织成员的某个角色。 | Cloud"
 sidebar_position: 35
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_member_acl_role()
 
-撤销成员的角色（DELETE /v2/members/\{user_id\}/roles/\{roleId\}）。
+通过向 `/v2/members/{user_id}/roles/{roleId}` 发送 `DELETE` 请求来撤销组织成员的某个角色。
 
 ## 请求语法\{#request-syntax}
 

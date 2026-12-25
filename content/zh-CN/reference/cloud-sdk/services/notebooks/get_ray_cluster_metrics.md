@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Ray 集群每个 Pod 的 CPU、内存、Ray Object Store 或 GPU 指标（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics）。 | Cloud"
+description: "获取 Ray 集群每个 Pod 的 CPU、内存、Ray Object Store 或 GPU 指标（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/metrics）。 | Cloud"
 sidebar_position: 204
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_metrics()
 
-读取 Ray 集群每个 Pod 的 CPU、内存、Ray Object Store 或 GPU 指标（GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics）。
+获取 Ray 集群每个 Pod 的 CPU、内存、Ray Object Store 或 GPU 指标（GET /v2/ray/clusters/\{rayJobId\}/ray-history/metrics）。
 
 ## 请求语法\{#request-syntax}
 

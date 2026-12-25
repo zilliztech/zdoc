@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "恢复集合快照，并可选择等待恢复任务完成。 | Cloud"
+description: "恢复集合的快照，可选择等待恢复作业完成。 | Cloud"
 sidebar_position: 309
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_snapshot()
 
-恢复集合快照，并可选择等待恢复任务完成。
+恢复集合的快照，可选择等待恢复作业完成。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Spark 异常检测作业（POST /v2/projects/\\{projectId\\}/jobs/anomaly-detection）。 | Cloud"
+description: "使用 `POST /v2/projects/{projectId}/jobs/anomaly-detection` 创建 Spark 异常检测任务。 | Cloud"
 sidebar_position: 451
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_anomaly_detection_job()
 
-创建 Spark 异常检测作业（POST /v2/projects/\{projectId\}/jobs/anomaly-detection）。
+使用 `POST /v2/projects/{projectId}/jobs/anomaly-detection` 创建 Spark 异常检测任务。
 
 ## 请求语法\{#request-syntax}
 

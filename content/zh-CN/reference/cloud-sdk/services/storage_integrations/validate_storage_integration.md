@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "验证存储集成（POST /v2/storageIntegrations/validate）。 | Cloud"
+description: "使用 `POST /v2/storageIntegrations/validate` 验证存储集成。 | Cloud"
 sidebar_position: 170
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate_storage_integration()
 
-验证存储集成（POST /v2/storageIntegrations/validate）。
+使用 `POST /v2/storageIntegrations/validate` 验证存储集成。
 
 ## 请求语法\{#request-syntax}
 

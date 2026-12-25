@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 PATCH 更新现有单元格的源码（以及可选 cellType 或 name）。 | Cloud"
+description: "通过 PATCH 请求修改现有 Notebook 单元格的源代码，并可选择修改其类型或名称。 | Cloud"
 sidebar_position: 264
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_cell()
 
-通过 PATCH 更新现有单元格的源码（以及可选 cellType 或 name）。
+通过 PATCH 请求修改现有 Notebook 单元格的源代码，并可选择修改其类型或名称。
 
 ## 请求语法\{#request-syntax}
 

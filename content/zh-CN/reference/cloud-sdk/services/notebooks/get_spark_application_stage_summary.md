@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取某个 Spark stage 尝试的任务 5 点分位数分布和执行器指标（GET /v2/spark/applications/\\{applicationId\\}/spark-history/stages/\\{stageId\\}/attempts/\\{stageAttempt\\}/summary）。 | Cloud"
+description: "获取 Spark 阶段尝试的 5 点任务分位数分布和执行器指标（GET /v2/spark/applications/\\{applicationId\\}/spark-history/stages/\\{stageId\\}/attempts/\\{stageAttempt\\}/summary）。 | Cloud"
 sidebar_position: 212
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_stage_summary()
 
-读取某个 Spark stage 尝试的任务 5 点分位数分布和执行器指标（GET /v2/spark/applications/\{applicationId\}/spark-history/stages/\{stageId\}/attempts/\{stageAttempt\}/summary）。
+获取 Spark 阶段尝试的 5 点任务分位数分布和执行器指标（GET /v2/spark/applications/\{applicationId\}/spark-history/stages/\{stageId\}/attempts/\{stageAttempt\}/summary）。
 
 ## 请求语法\{#request-syntax}
 

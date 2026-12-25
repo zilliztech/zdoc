@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "取消 Spark 作业（POST /v2/projects/\\{projectId\\}/jobs/\\{jobId\\}/cancel）。 | Cloud"
+description: "使用 `POST /v2/projects/{projectId}/jobs/{jobId}/cancel` 取消 Spark 作业。 | Cloud"
 sidebar_position: 449
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel_spark_job()
 
-取消 Spark 作业（POST /v2/projects/\{projectId\}/jobs/\{jobId\}/cancel）。
+使用 `POST /v2/projects/{projectId}/jobs/{jobId}/cancel` 取消 Spark 作业。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述集合 schema 和元数据。 | Cloud"
+description: "检索集合的 schema 和元数据。 | Cloud"
 sidebar_position: 319
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述集合 schema 和元数据。
+检索集合的 schema 和元数据。
 
 ## 请求语法\{#request-syntax}
 

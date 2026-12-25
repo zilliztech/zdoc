@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除区域中未被引用的项目级模型凭证（DELETE /v2/models/credentials/\\{credentialId\\}）。 | Cloud"
+description: "移除区域内未被引用的项目级模型凭证 (DELETE /v2/models/credentials/\\{credentialId\\})。 | Cloud"
 sidebar_position: 406
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_model_credential()
 
-删除区域中未被引用的项目级模型凭证（DELETE /v2/models/credentials/\{credentialId\}）。
+移除区域内未被引用的项目级模型凭证 (DELETE /v2/models/credentials/\{credentialId\})。
 
 ## 请求语法\{#request-syntax}
 

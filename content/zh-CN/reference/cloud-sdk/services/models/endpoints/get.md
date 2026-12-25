@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "按 ID 读取模型端点（`GET /v2/models/endpoints/{endpointId}`）。 | Cloud"
+description: "使用 `GET /v2/models/endpoints/{endpointId}` 检索特定模型端点。 | Cloud"
 sidebar_position: 400
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get()
 
-按 ID 读取模型端点（`GET /v2/models/endpoints/{endpointId}`）。
+使用 `GET /v2/models/endpoints/{endpointId}` 检索特定模型端点。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 volume 中的文件和目录项（可选递归展开目录）。 | Cloud"
+description: "分页遍历 Volume 中的文件和目录项，可选择递归进入子目录。 | Cloud"
 sidebar_position: 485
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_files()
 
-跨页迭代 volume 中的文件和目录项（可选递归展开目录）。
+分页遍历 Volume 中的文件和目录项，可选择递归进入子目录。
 
 ## 请求语法\{#request-syntax}
 

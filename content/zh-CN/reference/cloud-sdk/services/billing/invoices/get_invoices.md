@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述发票（GET /v2/invoices/\\{INVOICE_ID\\}）。 | Cloud"
+description: "通过 `GET /v2/invoices/{INVOICE_ID}` 获取发票详情。 | Cloud"
 sidebar_position: 61
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_invoices()
 
-描述发票（GET /v2/invoices/\{INVOICE_ID\}）。
+通过 `GET /v2/invoices/{INVOICE_ID}` 获取发票详情。
 
 ## 请求语法\{#request-syntax}
 

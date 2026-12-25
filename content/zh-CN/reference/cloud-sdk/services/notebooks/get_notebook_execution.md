@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取执行状态和有界的单元格结果（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}）。 | Cloud"
+description: "返回 Notebook 执行过程的执行状态和有界单元格结果（`GET /v2/notebooks/{notebookId}/executions/{executionId}`）。 | Cloud"
 sidebar_position: 197
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_execution()
 
-读取执行状态和有界的单元格结果（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}）。
+返回 Notebook 执行过程的执行状态和有界单元格结果（`GET /v2/notebooks/{notebookId}/executions/{executionId}`）。
 
 ## 请求语法\{#request-syntax}
 

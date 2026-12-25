@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在区域中创建项目级模型凭证（`POST /v2/models/credentials`）。 | Cloud"
+description: "创建限定到项目和区域的模型凭证（`POST /v2/models/credentials`）。 | Cloud"
 sidebar_position: 393
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-在区域中创建项目级模型凭证（`POST /v2/models/credentials`）。
+创建限定到项目和区域的模型凭证（`POST /v2/models/credentials`）。
 
 ## 请求语法\{#request-syntax}
 

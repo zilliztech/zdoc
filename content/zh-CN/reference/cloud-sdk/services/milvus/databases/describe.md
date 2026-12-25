@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述数据库属性和配置。 | Cloud"
+description: "检索数据库的属性和配置。 | Cloud"
 sidebar_position: 331
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述数据库属性和配置。
+检索数据库的属性和配置。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "下载并返回 volume 对象的完整字节。 | Cloud"
+description: "下载卷对象并将其完整内容以字节形式返回。 | Cloud"
 sidebar_position: 493
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # read_bytes()
 
-下载并返回 volume 对象的完整字节。
+下载卷对象并将其完整内容以字节形式返回。
 
 ## 请求语法\{#request-syntax}
 

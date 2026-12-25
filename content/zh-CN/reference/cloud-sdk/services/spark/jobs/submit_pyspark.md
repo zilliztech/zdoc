@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从 ``volume://<volume>/<path>.py`` URI 或产物映射提交 PySpark 批处理作业。 | Cloud"
+description: "启动由 ``volume://<volume>/<path>.py`` URI 或制品映射定义的 PySpark 批处理作业。 | Cloud"
 sidebar_position: 473
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_pyspark()
 
-从 ``volume://<volume>/<path>.py`` URI 或产物映射提交 PySpark 批处理作业。
+启动由 ``volume://<volume>/<path>.py`` URI 或制品映射定义的 PySpark 批处理作业。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "下载单元格执行的二进制输出产物（例如渲染后的 PNG 图表）。 | Cloud"
+description: "检索由单元格执行生成的二进制输出产物，例如渲染后的 PNG 图表。 | Cloud"
 sidebar_position: 188
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_artifact()
 
-下载单元格执行的二进制输出产物（例如渲染后的 PNG 图表）。
+检索由单元格执行生成的二进制输出产物，例如渲染后的 PNG 图表。
 
 ## 请求语法\{#request-syntax}
 

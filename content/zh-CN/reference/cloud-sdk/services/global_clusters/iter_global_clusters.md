@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_global_clusters 返回的所有条目。 | Cloud"
+description: "通过逐页遍历 list_global_clusters 返回的结果，产出每个全局集群。 | Cloud"
 sidebar_position: 110
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_global_clusters()
 
-跨页迭代 list_global_clusters 返回的所有条目。
+通过逐页遍历 list_global_clusters 返回的结果，产出每个全局集群。
 
 ## 请求语法\{#request-syntax}
 

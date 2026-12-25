@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "以 OpenMetrics 1.0 格式抓取低基数的生产计算指标（GET /v2/observability/metrics/export）。 | Cloud"
+description: "从 `GET /v2/observability/metrics/export` 收集 OpenMetrics 1.0 格式的低基数生产计算指标。 | Cloud"
 sidebar_position: 268
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # export_observability_metrics()
 
-以 OpenMetrics 1.0 格式抓取低基数的生产计算指标（GET /v2/observability/metrics/export）。
+从 `GET /v2/observability/metrics/export` 收集 OpenMetrics 1.0 格式的低基数生产计算指标。
 
 ## 请求语法\{#request-syntax}
 

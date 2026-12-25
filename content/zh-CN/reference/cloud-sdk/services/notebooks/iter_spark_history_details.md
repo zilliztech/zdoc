@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 get_spark_history_details 返回的所有条目。 | Cloud"
+description: "在分页遍历完整结果集的同时，产出 get_spark_history_details 中的所有项。 | Cloud"
 sidebar_position: 229
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_spark_history_details()
 
-跨页迭代 get_spark_history_details 返回的所有条目。
+在分页遍历完整结果集的同时，产出 get_spark_history_details 中的所有项。
 
 ## 请求语法\{#request-syntax}
 

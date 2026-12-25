@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 集合别名操作（/v2/vectordb/aliases/*）。 | Cloud"
+description: "Milvus 的集合别名操作，涵盖 /v2/vectordb/aliases/* 端点。 | Cloud"
 sidebar_position: 310
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # aliases
 
-Milvus 集合别名操作（/v2/vectordb/aliases/*）。
+Milvus 的集合别名操作，涵盖 /v2/vectordb/aliases/* 端点。
 
 ## 客户端\{#client}
 

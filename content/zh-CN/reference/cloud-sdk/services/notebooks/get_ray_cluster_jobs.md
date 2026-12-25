@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Ray 集群的驱动作业、提交作业和按函数的任务进度（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/jobs）。 | Cloud"
+description: "检索 Ray 集群的 driver 作业、提交作业以及按函数划分的任务进度（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/jobs）。 | Cloud"
 sidebar_position: 202
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_jobs()
 
-读取 Ray 集群的驱动作业、提交作业和按函数的任务进度（GET /v2/ray/clusters/\{rayJobId\}/ray-history/jobs）。
+检索 Ray 集群的 driver 作业、提交作业以及按函数划分的任务进度（GET /v2/ray/clusters/\{rayJobId\}/ray-history/jobs）。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "重命名集合（可选将其移动到 new_db_name）。 | Cloud"
+description: "重命名集合，并可选地将其迁移到由 `new_db_name` 指定的数据库。 | Cloud"
 sidebar_position: 328
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rename()
 
-重命名集合（可选将其移动到 new_db_name）。
+重命名集合，并可选地将其迁移到由 `new_db_name` 指定的数据库。
 
 ## 请求语法\{#request-syntax}
 

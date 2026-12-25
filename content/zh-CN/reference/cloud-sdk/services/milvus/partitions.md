@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 集合分区操作（/v2/vectordb/partitions/*）。 | Cloud"
+description: "针对 Milvus 集合分区的操作，通过 /v2/vectordb/partitions/* 提供。 | Cloud"
 sidebar_position: 343
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # partitions
 
-Milvus 集合分区操作（/v2/vectordb/partitions/*）。
+针对 Milvus 集合分区的操作，通过 /v2/vectordb/partitions/* 提供。
 
 ## 客户端\{#client}
 

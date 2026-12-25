@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在一次请求中读取 Spark 应用摘要、执行器和 Spark 属性（GET /v2/spark/applications/\\{applicationId\\}/spark-history/overview）。 | Cloud"
+description: "在单个请求中检索 Spark 应用程序的摘要、执行器和 Spark 属性（GET /v2/spark/applications/\\{applicationId\\}/spark-history/overview）。 | Cloud"
 sidebar_position: 208
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_history_overview()
 
-在一次请求中读取 Spark 应用摘要、执行器和 Spark 属性（GET /v2/spark/applications/\{applicationId\}/spark-history/overview）。
+在单个请求中检索 Spark 应用程序的摘要、执行器和 Spark 属性（GET /v2/spark/applications/\{applicationId\}/spark-history/overview）。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 Volume（GET /v2/volumes）。 | Cloud"
+description: "列出 Volume，可选择按项目或 Volume 类型进行筛选，采用页码分页（GET /v2/volumes）。 | Cloud"
 sidebar_position: 489
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_volumes()
 
-列出 Volume（GET /v2/volumes）。
+列出 Volume，可选择按项目或 Volume 类型进行筛选，采用页码分页（GET /v2/volumes）。
 
 ## 请求语法\{#request-syntax}
 

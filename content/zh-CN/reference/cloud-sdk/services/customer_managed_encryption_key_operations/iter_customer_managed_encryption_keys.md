@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_customer_managed_encryption_keys 返回的所有条目。 | Cloud"
+description: "迭代遍历 list_customer_managed_encryption_keys 返回的所有项，并逐页获取。 | Cloud"
 sidebar_position: 98
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_customer_managed_encryption_keys()
 
-跨页迭代 list_customer_managed_encryption_keys 返回的所有条目。
+迭代遍历 list_customer_managed_encryption_keys 返回的所有项，并逐页获取。
 
 ## 请求语法\{#request-syntax}
 

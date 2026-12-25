@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述模型集成（GET /v2/model-integrations/\\{integrationId\\}）。 | Cloud"
+description: "使用 `GET /v2/model-integrations/{integrationId}` 获取模型集成的详细信息。 | Cloud"
 sidebar_position: 422
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_model_integration()
 
-描述模型集成（GET /v2/model-integrations/\{integrationId\}）。
+使用 `GET /v2/model-integrations/{integrationId}` 获取模型集成的详细信息。
 
 ## 请求语法\{#request-syntax}
 

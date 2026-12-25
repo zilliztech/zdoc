@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述全局集群（GET /v2/globalClusters/\\{globalClusterId\\}）。 | Cloud"
+description: "通过向 `/v2/globalClusters/{globalClusterId}` 发送 `GET` 请求，获取全局集群的描述信息。 | Cloud"
 sidebar_position: 107
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_global_cluster()
 
-描述全局集群（GET /v2/globalClusters/\{globalClusterId\}）。
+通过向 `/v2/globalClusters/{globalClusterId}` 发送 `GET` 请求，获取全局集群的描述信息。
 
 ## 请求语法\{#request-syntax}
 

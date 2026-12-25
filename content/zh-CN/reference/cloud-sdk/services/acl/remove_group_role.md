@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "撤销组的角色（DELETE /v2/groups/\\{groupId\\}/roles/\\{roleId\\}）。 | Cloud"
+description: "通过向 `/v2/groups/{groupId}/roles/{roleId}` 发送 `DELETE` 请求来撤销组的某个角色。 | Cloud"
 sidebar_position: 34
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # remove_group_role()
 
-撤销组的角色（DELETE /v2/groups/\{groupId\}/roles/\{roleId\}）。
+通过向 `/v2/groups/{groupId}/roles/{roleId}` 发送 `DELETE` 请求来撤销组的某个角色。
 
 ## 请求语法\{#request-syntax}
 

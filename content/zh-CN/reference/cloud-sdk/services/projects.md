@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 projects 生成的全局控制面操作。 | Cloud"
+description: "通过 `GeneratedProjectsClient` 执行项目的全局控制平面操作。 | Cloud"
 sidebar_position: 134
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # projects
 
-为 projects 生成的全局控制面操作。
+通过 `GeneratedProjectsClient` 执行项目的全局控制平面操作。
 
 ## 客户端\{#client}
 

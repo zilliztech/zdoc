@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 observability 生成的区域控制面操作。 | Cloud"
+description: "为可观测性生成的区域控制平面操作，通过 `GeneratedObservabilityClient` 暴露。 | Cloud"
 sidebar_position: 267
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # observability
 
-为 observability 生成的区域控制面操作。
+为可观测性生成的区域控制平面操作，通过 `GeneratedObservabilityClient` 暴露。
 
 ## 客户端\{#client}
 

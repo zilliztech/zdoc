@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建存储集成（POST /v2/storageIntegrations）。 | Cloud"
+description: "通过发送 `POST /v2/storageIntegrations` 为存储桶、容器或存储名称创建存储集成。 | Cloud"
 sidebar_position: 164
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_storage_integration()
 
-创建存储集成（POST /v2/storageIntegrations）。
+通过发送 `POST /v2/storageIntegrations` 为存储桶、容器或存储名称创建存储集成。
 
 ## 请求语法\{#request-syntax}
 

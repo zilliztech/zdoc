@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目级明文 Variable（GET /v2/notebooks/variables）。 | Cloud"
+description: "检索项目范围内的明文 Variables（GET /v2/notebooks/variables）。 | Cloud"
 sidebar_position: 234
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_variables()
 
-列出项目级明文 Variable（GET /v2/notebooks/variables）。
+检索项目范围内的明文 Variables（GET /v2/notebooks/variables）。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建导入任务（POST /v2/vectordb/jobs/import/create）。 | Cloud"
+description: "通过向 `/v2/vectordb/jobs/import/create` 发送 `POST` 请求来创建导入任务。 | Cloud"
 sidebar_position: 117
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_import_job()
 
-创建导入任务（POST /v2/vectordb/jobs/import/create）。
+通过向 `/v2/vectordb/jobs/import/create` 发送 `POST` 请求来创建导入任务。
 
 ## 请求语法\{#request-syntax}
 

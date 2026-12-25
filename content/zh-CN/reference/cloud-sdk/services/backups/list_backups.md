@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出备份（GET /v2/backups）。 | Cloud"
+description: "通过向 `/v2/backups` 发送 `GET` 请求来列出备份。 | Cloud"
 sidebar_position: 53
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_backups()
 
-列出备份（GET /v2/backups）。
+通过向 `/v2/backups` 发送 `GET` 请求来列出备份。
 
 ## 请求语法\{#request-syntax}
 

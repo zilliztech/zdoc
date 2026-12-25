@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取区域中项目的跨云 IAM/OIDC 信任身份和出站 NAT EIP（GET /v2/models/trust-identity）。 | Cloud"
+description: "获取某个区域中某个项目的跨云 IAM/OIDC 信任身份以及出站 NAT EIP（GET /v2/models/trust-identity）。 | Cloud"
 sidebar_position: 410
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_model_trust_identity()
 
-读取区域中项目的跨云 IAM/OIDC 信任身份和出站 NAT EIP（GET /v2/models/trust-identity）。
+获取某个区域中某个项目的跨云 IAM/OIDC 信任身份以及出站 NAT EIP（GET /v2/models/trust-identity）。
 
 ## 请求语法\{#request-syntax}
 

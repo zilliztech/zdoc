@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出某范围的 ACL 角色（GET /v2/roles）。 | Cloud"
+description: "返回指定作用域下的一页 ACL 角色。 | Cloud"
 sidebar_position: 32
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_roles()
 
-列出某范围的 ACL 角色（GET /v2/roles）。
+返回指定作用域下的一页 ACL 角色。
 
 ## 请求语法\{#request-syntax}
 

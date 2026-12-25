@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 alerts 生成的全局控制面操作。 | Cloud"
+description: "用于与告警相关的全局控制面操作的生成客户端。 | Cloud"
 sidebar_position: 39
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # alerts
 
-为 alerts 生成的全局控制面操作。
+用于与告警相关的全局控制面操作的生成客户端。
 
 ## 客户端\{#client}
 

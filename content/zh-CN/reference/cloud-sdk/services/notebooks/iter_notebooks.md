@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_notebooks 返回的所有条目。 | Cloud"
+description: "通过对结果分页，产出 list_notebooks 中的每一项。 | Cloud"
 sidebar_position: 222
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_notebooks()
 
-跨页迭代 list_notebooks 返回的所有条目。
+通过对结果分页，产出 list_notebooks 中的每一项。
 
 ## 请求语法\{#request-syntax}
 

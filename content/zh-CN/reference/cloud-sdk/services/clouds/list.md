@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出云提供商（GET /v2/clouds）。 | Cloud"
+description: "通过 `GET /v2/clouds` 获取云提供商列表。 | Cloud"
 sidebar_position: 67
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出云提供商（GET /v2/clouds）。
+通过 `GET /v2/clouds` 获取云提供商列表。
 
 ## 请求语法\{#request-syntax}
 

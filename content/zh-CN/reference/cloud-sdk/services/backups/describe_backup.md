@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述备份（GET /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}）。 | Cloud"
+description: "通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}` 发送 `GET` 请求获取备份详情。 | Cloud"
 sidebar_position: 49
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_backup()
 
-描述备份（GET /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}）。
+通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}` 发送 `GET` 请求获取备份详情。
 
 ## 请求语法\{#request-syntax}
 

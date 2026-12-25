@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交托管 Spark K-Means 聚类作业。 | Cloud"
+description: "启动一个执行 K-Means 聚类的托管 Spark 作业。 | Cloud"
 sidebar_position: 472
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_kmeans()
 
-提交托管 Spark K-Means 聚类作业。
+启动一个执行 K-Means 聚类的托管 Spark 作业。
 
 ## 请求语法\{#request-syntax}
 

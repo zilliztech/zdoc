@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 on_demand_compute 生成的全局控制面操作。 | Cloud"
+description: "全局控制平面中针对 `on_demand_compute` 的控制平面操作。 | Cloud"
 sidebar_position: 91
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # on_demand
 
-为 on_demand_compute 生成的全局控制面操作。
+全局控制平面中针对 `on_demand_compute` 的控制平面操作。
 
 ## 客户端\{#client}
 

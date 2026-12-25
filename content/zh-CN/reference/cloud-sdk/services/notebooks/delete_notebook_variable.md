@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除项目级明文 Variable（DELETE /v2/notebooks/variables/\\{variableId\\}）。 | Cloud"
+description: "使用 `DELETE /v2/notebooks/variables/{variableId}` 删除作用域为项目的明文 Variable。 | Cloud"
 sidebar_position: 187
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_notebook_variable()
 
-删除项目级明文 Variable（DELETE /v2/notebooks/variables/\{variableId\}）。
+使用 `DELETE /v2/notebooks/variables/{variableId}` 删除作用域为项目的明文 Variable。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 jobs 生成的全局控制面操作。 | Cloud"
+description: "全局控制平面上的任务操作。 | Cloud"
 sidebar_position: 121
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # jobs
 
-为 jobs 生成的全局控制面操作。
+全局控制平面上的任务操作。
 
 ## 客户端\{#client}
 

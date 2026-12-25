@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "执行近似最近邻向量搜索。 | Cloud"
+description: "对集合执行近似最近邻向量搜索。 | Cloud"
 sidebar_position: 381
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # search()
 
-执行近似最近邻向量搜索。
+对集合执行近似最近邻向量搜索。
 
 ## 请求语法\{#request-syntax}
 

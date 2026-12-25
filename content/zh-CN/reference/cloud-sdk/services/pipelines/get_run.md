@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Pipeline 运行，并可选择轮询直至达到终止状态。 | Cloud"
+description: "获取 Pipeline 运行，并在需要时持续轮询直至其达到终止状态。 | Cloud"
 sidebar_position: 285
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_run()
 
-读取 Pipeline 运行，并可选择轮询直至达到终止状态。
+获取 Pipeline 运行，并在需要时持续轮询直至其达到终止状态。
 
 ## 请求语法\{#request-syntax}
 

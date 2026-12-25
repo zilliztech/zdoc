@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将 Notebook 文档保存为不可变的 HISTORY 版本（POST /v2/notebooks/\\{notebookId\\}/versions）。 | Cloud"
+description: "通过发送 `POST /v2/notebooks/{notebookId}/versions`，将 Notebook 文档保存为不可变 HISTORY 版本。 | Cloud"
 sidebar_position: 258
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # save_notebook_version()
 
-将 Notebook 文档保存为不可变的 HISTORY 版本（POST /v2/notebooks/\{notebookId\}/versions）。
+通过发送 `POST /v2/notebooks/{notebookId}/versions`，将 Notebook 文档保存为不可变 HISTORY 版本。
 
 ## 请求语法\{#request-syntax}
 

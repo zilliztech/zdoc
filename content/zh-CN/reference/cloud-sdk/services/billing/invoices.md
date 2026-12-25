@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "全局 Invoice 客户端，增加经过校验的 Base64 PDF 字节解码。 | Cloud"
+description: "全局发票客户端，新增了对 PDF 数据进行经过校验的 Base64 解码并转换为字节的功能。 | Cloud"
 sidebar_position: 58
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # invoices
 
-全局 Invoice 客户端，增加经过校验的 Base64 PDF 字节解码。
+全局发票客户端，新增了对 PDF 数据进行经过校验的 Base64 解码并转换为字节的功能。
 
 ## 客户端\{#client}
 

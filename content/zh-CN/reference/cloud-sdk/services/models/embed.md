@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Unified Model Gateway 生成文本嵌入（`POST /v2/model/embeddings`）。 | Cloud"
+description: "通过统一模型网关生成文本嵌入（`POST /v2/model/embeddings`）。 | Cloud"
 sidebar_position: 386
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # embed()
 
-通过 Unified Model Gateway 生成文本嵌入（`POST /v2/model/embeddings`）。
+通过统一模型网关生成文本嵌入（`POST /v2/model/embeddings`）。
 
 ## 请求语法\{#request-syntax}
 

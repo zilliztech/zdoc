@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Unified Model Gateway 对候选文档重排序（`POST /v2/model/rerank`）。 | Cloud"
+description: "使用统一模型网关对候选文档进行重排序（`POST /v2/model/rerank`）。 | Cloud"
 sidebar_position: 389
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rerank()
 
-通过 Unified Model Gateway 对候选文档重排序（`POST /v2/model/rerank`）。
+使用统一模型网关对候选文档进行重排序（`POST /v2/model/rerank`）。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Ray 集群的 Loki 日志，默认过滤系统心跳噪声（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/logs）。 | Cloud"
+description: "检索 Ray 集群的 Loki 日志，默认过滤掉系统心跳噪声（GET /v2/ray/clusters/\\{rayJobId\\}/ray-history/logs）。 | Cloud"
 sidebar_position: 203
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_ray_cluster_logs()
 
-读取 Ray 集群的 Loki 日志，默认过滤系统心跳噪声（GET /v2/ray/clusters/\{rayJobId\}/ray-history/logs）。
+检索 Ray 集群的 Loki 日志，默认过滤掉系统心跳噪声（GET /v2/ray/clusters/\{rayJobId\}/ray-history/logs）。
 
 ## 请求语法\{#request-syntax}
 

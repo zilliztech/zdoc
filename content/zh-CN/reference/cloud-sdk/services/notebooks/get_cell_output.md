@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取单个单元格执行的完整结构化输出清单。 | Cloud"
+description: "检索单个单元格执行的完整结构化输出清单。 | Cloud"
 sidebar_position: 189
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_output()
 
-读取单个单元格执行的完整结构化输出清单。
+检索单个单元格执行的完整结构化输出清单。
 
 ## 请求语法\{#request-syntax}
 

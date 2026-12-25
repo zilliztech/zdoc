@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代所有 Spark 批处理作业。 | Cloud"
+description: "返回一个迭代器，逐页产出所有 Spark 批处理作业。 | Cloud"
 sidebar_position: 462
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter()
 
-跨页迭代所有 Spark 批处理作业。
+返回一个迭代器，逐页产出所有 Spark 批处理作业。
 
 ## 请求语法\{#request-syntax}
 

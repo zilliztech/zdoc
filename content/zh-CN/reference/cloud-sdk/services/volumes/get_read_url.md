@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 volume 中的对象请求预签名读取 URL 字符串。 | Cloud"
+description: "为存储在 Volume 中的对象生成预签名的读取 URL 字符串。 | Cloud"
 sidebar_position: 484
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_read_url()
 
-为 volume 中的对象请求预签名读取 URL 字符串。
+为存储在 Volume 中的对象生成预签名的读取 URL 字符串。
 
 ## 请求语法\{#request-syntax}
 

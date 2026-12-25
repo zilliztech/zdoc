@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出组角色（GET /v2/groups/\\{groupId\\}/roles）。 | Cloud"
+description: "列出与 SCIM 组关联的角色，该组由 group_id 标识。 | Cloud"
 sidebar_position: 12
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_group_roles()
 
-列出组角色（GET /v2/groups/\{groupId\}/roles）。
+列出与 SCIM 组关联的角色，该组由 group_id 标识。
 
 ## 请求语法\{#request-syntax}
 

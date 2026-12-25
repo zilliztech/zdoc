@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Notebook 执行单元格的完整结构化输出清单（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellId\\}/output）。 | Cloud"
+description: "获取 Notebook 执行单元格的完整结构化输出清单（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellId\\}/output）。 | Cloud"
 sidebar_position: 195
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_cell_output()
 
-读取 Notebook 执行单元格的完整结构化输出清单（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellId\}/output）。
+获取 Notebook 执行单元格的完整结构化输出清单（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellId\}/output）。
 
 ## 请求语法\{#request-syntax}
 

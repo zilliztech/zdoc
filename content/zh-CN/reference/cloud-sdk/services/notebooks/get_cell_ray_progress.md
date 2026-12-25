@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取单个 Notebook 单元格执行的轻量实时 Ray 进度、集群准备阶段和后台任务状态（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cells/\\{cellExecutionId\\}/ray-progress）。 | Cloud"
+description: "获取单个 Notebook 单元格执行过程的轻量级实时 Ray 进度、集群准备阶段和后台任务状态。 | Cloud"
 sidebar_position: 190
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_cell_ray_progress()
 
-读取单个 Notebook 单元格执行的轻量实时 Ray 进度、集群准备阶段和后台任务状态（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cells/\{cellExecutionId\}/ray-progress）。
+获取单个 Notebook 单元格执行过程的轻量级实时 Ray 进度、集群准备阶段和后台任务状态。
 
 ## 请求语法\{#request-syntax}
 

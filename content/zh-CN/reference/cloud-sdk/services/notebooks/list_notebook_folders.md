@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中的共享 Notebook 文件夹（默认所有文件夹，或按 parentFolderId 过滤）（GET /v2/notebooks/folders）。 | Cloud"
+description: "检索项目和区域内共享的 Notebook 文件夹，默认返回所有文件夹，或按 parentFolderId 筛选（GET /v2/notebooks/folders）。 | Cloud"
 sidebar_position: 231
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebook_folders()
 
-列出项目和区域中的共享 Notebook 文件夹（默认所有文件夹，或按 parentFolderId 过滤）（GET /v2/notebooks/folders）。
+检索项目和区域内共享的 Notebook 文件夹，默认返回所有文件夹，或按 parentFolderId 筛选（GET /v2/notebooks/folders）。
 
 ## 请求语法\{#request-syntax}
 

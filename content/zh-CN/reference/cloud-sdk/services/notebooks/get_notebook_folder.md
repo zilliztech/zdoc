@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取共享 Notebook 文件夹及其递归子文件夹、Notebook 和活动流水线计数（GET /v2/notebooks/folders/\\{folderId\\}）。 | Cloud"
+description: "获取共享 Notebook 文件夹，以及子文件夹、Notebook 和活跃 Pipeline 的递归计数（GET /v2/notebooks/folders/\\{folderId\\}）。 | Cloud"
 sidebar_position: 198
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook_folder()
 
-读取共享 Notebook 文件夹及其递归子文件夹、Notebook 和活动流水线计数（GET /v2/notebooks/folders/\{folderId\}）。
+获取共享 Notebook 文件夹，以及子文件夹、Notebook 和活跃 Pipeline 的递归计数（GET /v2/notebooks/folders/\{folderId\}）。
 
 ## 请求语法\{#request-syntax}
 

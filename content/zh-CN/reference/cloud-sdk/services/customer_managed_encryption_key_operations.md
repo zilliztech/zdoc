@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 customer_managed_encryption_key_operations 生成的全局控制面操作。 | Cloud"
+description: "客户管理加密密钥的全局控制平面操作。 | Cloud"
 sidebar_position: 94
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # customer_managed_encryption_key_operations
 
-为 customer_managed_encryption_key_operations 生成的全局控制面操作。
+客户管理加密密钥的全局控制平面操作。
 
 ## 客户端\{#client}
 

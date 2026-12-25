@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "故障转移全局集群（POST /v2/globalClusters/\\{globalClusterId\\}/failover）。 | Cloud"
+description: "通过向 `/v2/globalClusters/{globalClusterId}/failover` 发送 `POST` 请求，对全局集群执行故障转移。 | Cloud"
 sidebar_position: 108
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # failover_global_cluster()
 
-故障转移全局集群（POST /v2/globalClusters/\{globalClusterId\}/failover）。
+通过向 `/v2/globalClusters/{globalClusterId}/failover` 发送 `POST` 请求，对全局集群执行故障转移。
 
 ## 请求语法\{#request-syntax}
 

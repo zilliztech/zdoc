@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目中的模型提供商集成。 | Cloud"
+description: "检索项目的模型提供商集成。 | Cloud"
 sidebar_position: 426
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出项目中的模型提供商集成。
+检索项目的模型提供商集成。
 
 ## 请求语法\{#request-syntax}
 

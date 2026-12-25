@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出可用的全局集群区域（GET /v2/globalClusters/availableRegions）。 | Cloud"
+description: "检索全局集群可用的区域（GET /v2/globalClusters/availableRegions）。 | Cloud"
 sidebar_position: 111
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_available_regions()
 
-列出可用的全局集群区域（GET /v2/globalClusters/availableRegions）。
+检索全局集群可用的区域（GET /v2/globalClusters/availableRegions）。
 
 ## 请求语法\{#request-syntax}
 

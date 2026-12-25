@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从保存的 HISTORY 版本恢复 CURRENT 草稿单元格和默认环境绑定（POST /v2/notebooks/\\{notebookId\\}/versions/\\{versionId\\}/restore）。 | Cloud"
+description: "通过发送 `POST /v2/notebooks/{notebookId}/versions/{versionId}/restore`，从已保存的 HISTORY 版本恢复 Notebook 的 CURRENT 草稿单元格和默认环境绑定。 | Cloud"
 sidebar_position: 254
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_notebook_version()
 
-从保存的 HISTORY 版本恢复 CURRENT 草稿单元格和默认环境绑定（POST /v2/notebooks/\{notebookId\}/versions/\{versionId\}/restore）。
+通过发送 `POST /v2/notebooks/{notebookId}/versions/{versionId}/restore`，从已保存的 HISTORY 版本恢复 Notebook 的 CURRENT 草稿单元格和默认环境绑定。
 
 ## 请求语法\{#request-syntax}
 

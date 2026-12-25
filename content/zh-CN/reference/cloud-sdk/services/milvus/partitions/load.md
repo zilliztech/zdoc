@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将一个或多个分区加载到内存中。 | Cloud"
+description: "将一个或多个指定分区加载到内存中。 | Cloud"
 sidebar_position: 349
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # load()
 
-将一个或多个分区加载到内存中。
+将一个或多个指定分区加载到内存中。
 
 ## 请求语法\{#request-syntax}
 

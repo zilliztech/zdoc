@@ -2,7 +2,10 @@
   "fragmentHashes": {
     "fragments/transport-parameters.md": "167a545a49b052984eb343467c01495d0824933b28583a92c869e0387a36f4c8",
     "i18n/en.json": "afe65bc7e1267b08908a4620f26a23de4ac611bed622230b08e8dfc8db91fe49",
-    "i18n/zh-CN.json": "c28c5b1fc9560d51a6af2f6343d9b8326b939572d8c7c2191b71eef82abab1e3",
+    "i18n/ja-JP.json": "999808ef94405d795d585ae96ad3339f4215fdc0363a40851fc33bb10021baf5",
+    "i18n/ja-JP.provenance.json": "112bf0ab2be4340931ca0c153681eb23c27349505b41a44a48476070fa1b34fc",
+    "i18n/zh-CN.json": "eedce8afaac9b8cbe960345de4830e2253bfbd8da085875729dab5da54d0db95",
+    "i18n/zh-CN.provenance.json": "ead736d08aeea5b63aa433986e9b3ea29a5c6a9fa357d4db88dc01f6820d56b5",
     "landing.json": "6166243057a4335e3c1bc1f003258c227f6f51d489d43f99d847c82bfc1ef0ce",
     "services/acl.json": "1d91ae0275295cdd6ec55a2ddb6885f27dd6b8265238a82f50d535d8d0c5ba53",
     "services/acl/add_acl_group_role.json": "835451e3f6fe4ba852a2c650128ab76c16e56d88014f2bf2ee75b80e0f4f22c6",
@@ -499,8 +502,8 @@
     "services/volumes/read_bytes.json": "4601e551fece121c9a450c087069730ddd4ff9cd5a3e5a59b006d92440a9687d",
     "services/volumes/upload.json": "8b4b3d2f7e164c2f7ddf6d60c347d3fae27962d751aac9efa79322e5228d4146"
   },
-  "generatedAt": "2026-12-25T02:19:18.632Z",
+  "generatedAt": "2026-12-25T02:44:41.938Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+  "toolingSha": "af0a30c484fbc682ab9b1e29ae40f4d01ff5a655"
 }

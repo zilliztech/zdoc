@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "查询集群指标（POST /v2/clusters/\\{CLUSTER_ID\\}/metrics/query）。 | Cloud"
+description: "通过 `POST /v2/clusters/{CLUSTER_ID}/metrics/query` 为集群执行一个或多个指标查询。 | Cloud"
 sidebar_position: 125
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # query_metric()
 
-查询集群指标（POST /v2/clusters/\{CLUSTER_ID\}/metrics/query）。
+通过 `POST /v2/clusters/{CLUSTER_ID}/metrics/query` 为集群执行一个或多个指标查询。
 
 ## 请求语法\{#request-syntax}
 

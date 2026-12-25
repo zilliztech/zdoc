@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 PySpark 作业（POST /v2/projects/\\{projectId\\}/jobs/pyspark）。 | Cloud"
+description: "使用 `POST /v2/projects/{projectId}/jobs/pyspark` 创建 PySpark 任务。 | Cloud"
 sidebar_position: 457
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_py_spark_job()
 
-创建 PySpark 作业（POST /v2/projects/\{projectId\}/jobs/pyspark）。
+使用 `POST /v2/projects/{projectId}/jobs/pyspark` 创建 PySpark 任务。
 
 ## 请求语法\{#request-syntax}
 

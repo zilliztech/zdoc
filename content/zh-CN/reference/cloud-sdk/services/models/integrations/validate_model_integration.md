@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "验证模型集成（POST /v2/model-integrations/validate）。 | Cloud"
+description: "通过 `POST /v2/model-integrations/validate` 验证模型集成。 | Cloud"
 sidebar_position: 431
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # validate_model_integration()
 
-验证模型集成（POST /v2/model-integrations/validate）。
+通过 `POST /v2/model-integrations/validate` 验证模型集成。
 
 ## 请求语法\{#request-syntax}
 

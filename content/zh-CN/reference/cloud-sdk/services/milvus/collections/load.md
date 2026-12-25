@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将集合加载到内存中以进行向量搜索和查询操作。 | Cloud"
+description: "将集合加载到内存中，使其能够提供向量搜索和查询操作。 | Cloud"
 sidebar_position: 326
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # load()
 
-将集合加载到内存中以进行向量搜索和查询操作。
+将集合加载到内存中，使其能够提供向量搜索和查询操作。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "预签名 Volume 文件以供下载（POST /v2/volumes/presignRead）。 | Cloud"
+description: "为卷中的文件生成预签名下载 URL，可选择设置其过期时间（POST /v2/volumes/presignRead）。 | Cloud"
 sidebar_position: 492
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # presign_volume_read()
 
-预签名 Volume 文件以供下载（POST /v2/volumes/presignRead）。
+为卷中的文件生成预签名下载 URL，可选择设置其过期时间（POST /v2/volumes/presignRead）。
 
 ## 请求语法\{#request-syntax}
 

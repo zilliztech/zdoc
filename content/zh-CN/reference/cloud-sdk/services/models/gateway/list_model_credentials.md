@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出区域中的项目级模型凭证（GET /v2/models/credentials）。 | Cloud"
+description: "获取限定于给定区域中某个项目的模型凭据（GET /v2/models/credentials）。 | Cloud"
 sidebar_position: 412
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_model_credentials()
 
-列出区域中的项目级模型凭证（GET /v2/models/credentials）。
+获取限定于给定区域中某个项目的模型凭据（GET /v2/models/credentials）。
 
 ## 请求语法\{#request-syntax}
 

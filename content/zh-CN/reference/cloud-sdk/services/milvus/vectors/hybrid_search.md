@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "执行带重排序的多向量混合搜索。 | Cloud"
+description: "在多个向量字段上运行混合搜索，然后对结果进行重排序。 | Cloud"
 sidebar_position: 378
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # hybrid_search()
 
-执行带重排序的多向量混合搜索。
+在多个向量字段上运行混合搜索，然后对结果进行重排序。
 
 ## 请求语法\{#request-syntax}
 

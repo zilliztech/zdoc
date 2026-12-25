@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 PrivateLink 端点（POST /v2/projects/\\{projectId\\}/privateEndpoints）。 | Cloud"
+description: "通过调用 `POST /v2/projects/{projectId}/privateEndpoints` 创建 PrivateLink 端点。 | Cloud"
 sidebar_position: 128
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_endpoint()
 
-创建 PrivateLink 端点（POST /v2/projects/\{projectId\}/privateEndpoints）。
+通过调用 `POST /v2/projects/{projectId}/privateEndpoints` 创建 PrivateLink 端点。
 
 ## 请求语法\{#request-syntax}
 

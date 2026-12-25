@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除 Volume（DELETE /v2/volumes/\\{VOLUME_NAME\\}）。 | Cloud"
+description: "使用 `DELETE /v2/volumes/{VOLUME_NAME}` 删除指定的 Volume。 | Cloud"
 sidebar_position: 480
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_volume()
 
-删除 Volume（DELETE /v2/volumes/\{VOLUME_NAME\}）。
+使用 `DELETE /v2/volumes/{VOLUME_NAME}` 删除指定的 Volume。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 regions 生成的全局控制面操作。 | Cloud"
+description: "区域服务的全局控制平面操作。 | Cloud"
 sidebar_position: 143
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # regions
 
-为 regions 生成的全局控制面操作。
+区域服务的全局控制平面操作。
 
 ## 客户端\{#client}
 

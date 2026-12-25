@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Server-Sent Events 流式传输 Pipeline 运行的实时单元格输出增量和状态转换（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/stream）。 | Cloud"
+description: "使用服务器发送事件（Server-Sent Events）流式获取 Pipeline 运行的实时单元格输出增量和状态转换（GET /v2/pipelines/\\{pipelineId\\}/runs/\\{runId\\}/stream）。 | Cloud"
 sidebar_position: 300
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # stream_pipeline_run()
 
-通过 Server-Sent Events 流式传输 Pipeline 运行的实时单元格输出增量和状态转换（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/stream）。
+使用服务器发送事件（Server-Sent Events）流式获取 Pipeline 运行的实时单元格输出增量和状态转换（GET /v2/pipelines/\{pipelineId\}/runs/\{runId\}/stream）。
 
 ## 请求语法\{#request-syntax}
 

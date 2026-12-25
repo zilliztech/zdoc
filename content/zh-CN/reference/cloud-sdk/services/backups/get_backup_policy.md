@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "获取备份策略（GET /v2/clusters/\\{CLUSTER_ID\\}/backups/policy）。 | Cloud"
+description: "通过向 `/v2/clusters/{CLUSTER_ID}/backups/policy` 发送 `GET` 请求来获取备份策略。 | Cloud"
 sidebar_position: 51
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_backup_policy()
 
-获取备份策略（GET /v2/clusters/\{CLUSTER_ID\}/backups/policy）。
+通过向 `/v2/clusters/{CLUSTER_ID}/backups/policy` 发送 `GET` 请求来获取备份策略。
 
 ## 请求语法\{#request-syntax}
 

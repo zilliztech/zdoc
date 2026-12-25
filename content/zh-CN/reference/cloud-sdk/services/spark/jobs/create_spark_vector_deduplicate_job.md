@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建 Spark 向量去重作业（POST /v2/projects/\\{projectId\\}/jobs/dedup/vector）。 | Cloud"
+description: "通过向 `/v2/projects/{projectId}/jobs/dedup/vector` 发送 `POST` 请求来创建 Spark 向量去重任务。 | Cloud"
 sidebar_position: 458
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_spark_vector_deduplicate_job()
 
-创建 Spark 向量去重作业（POST /v2/projects/\{projectId\}/jobs/dedup/vector）。
+通过向 `/v2/projects/{projectId}/jobs/dedup/vector` 发送 `POST` 请求来创建 Spark 向量去重任务。
 
 ## 请求语法\{#request-syntax}
 

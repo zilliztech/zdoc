@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交托管 Spark 主键去重作业。 | Cloud"
+description: "提交一个按主键去重的托管 Spark 作业。 | Cloud"
 sidebar_position: 468
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_dedup_pk()
 
-提交托管 Spark 主键去重作业。
+提交一个按主键去重的托管 Spark 作业。
 
 ## 请求语法\{#request-syntax}
 

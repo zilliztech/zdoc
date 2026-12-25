@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用保存的凭证或连接目标发现可调用的上游模型（POST /v2/models/discover）。 | Cloud"
+description: "使用已保存的凭证或连接目标，通过 `POST /v2/models/discover` 发现可调用的模型。 | Cloud"
 sidebar_position: 408
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # discover_model_endpoints()
 
-使用保存的凭证或连接目标发现可调用的上游模型（POST /v2/models/discover）。
+使用已保存的凭证或连接目标，通过 `POST /v2/models/discover` 发现可调用的模型。
 
 ## 请求语法\{#request-syntax}
 

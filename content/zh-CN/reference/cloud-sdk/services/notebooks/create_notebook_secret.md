@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建加密的项目级 Secret（值只写）（POST /v2/notebooks/secrets）。 | Cloud"
+description: "通过向 `/v2/notebooks/secrets` 发送 `POST` 请求，创建作用域为项目、具有只写值的加密 Secret。 | Cloud"
 sidebar_position: 181
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_notebook_secret()
 
-创建加密的项目级 Secret（值只写）（POST /v2/notebooks/secrets）。
+通过向 `/v2/notebooks/secrets` 发送 `POST` 请求，创建作用域为项目、具有只写值的加密 Secret。
 
 ## 请求语法\{#request-syntax}
 

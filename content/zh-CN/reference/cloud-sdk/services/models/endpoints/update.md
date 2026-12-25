@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新项目级模型端点（`PATCH /v2/models/endpoints/{endpointId}`）。 | Cloud"
+description: "通过 `PATCH /v2/models/endpoints/{endpointId}` 修改限定于项目的模型端点。 | Cloud"
 sidebar_position: 402
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update()
 
-更新项目级模型端点（`PATCH /v2/models/endpoints/{endpointId}`）。
+通过 `PATCH /v2/models/endpoints/{endpointId}` 修改限定于项目的模型端点。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 backups 生成的全局控制面操作。 | Cloud"
+description: "全局平面中备份的控制平面操作。 | Cloud"
 sidebar_position: 46
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # backups
 
-为 backups 生成的全局控制面操作。
+全局平面中备份的控制平面操作。
 
 ## 客户端\{#client}
 

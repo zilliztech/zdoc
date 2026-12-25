@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "关闭本地 SparkSession，但不停止远程配套 Spark 集群。 | Cloud"
+description: "关闭本地 SparkSession，同时让远程配套 Spark 集群保持运行。 | Cloud"
 sidebar_position: 442
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # close()
 
-关闭本地 SparkSession，但不停止远程配套 Spark 集群。
+关闭本地 SparkSession，同时让远程配套 Spark 集群保持运行。
 
 ## 请求语法\{#request-syntax}
 

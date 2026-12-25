@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "区域模型端点客户端（`client.models.endpoints`）。 | Cloud"
+description: "区域模型端点的客户端，可通过 `client.models.endpoints` 访问。 | Cloud"
 sidebar_position: 397
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # endpoints
 
-区域模型端点客户端（`client.models.endpoints`）。
+区域模型端点的客户端，可通过 `client.models.endpoints` 访问。
 
 ## 客户端\{#client}
 

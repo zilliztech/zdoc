@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除模型集成（DELETE /v2/model-integrations/\\{integrationId\\}）。 | Cloud"
+description: "通过 `DELETE /v2/model-integrations/{integrationId}` 删除模型集成。 | Cloud"
 sidebar_position: 420
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete()
 
-删除模型集成（DELETE /v2/model-integrations/\{integrationId\}）。
+通过 `DELETE /v2/model-integrations/{integrationId}` 删除模型集成。
 
 ## 请求语法\{#request-syntax}
 

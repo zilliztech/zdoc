@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在集合上创建一个或多个索引。 | Cloud"
+description: "向集合添加一个或多个索引。 | Cloud"
 sidebar_position: 339
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-在集合上创建一个或多个索引。
+向集合添加一个或多个索引。
 
 ## 请求语法\{#request-syntax}
 

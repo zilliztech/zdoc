@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除存储集成（DELETE /v2/storageIntegrations/\\{integrationId\\}）。 | Cloud"
+description: "通过 `DELETE /v2/storageIntegrations/{integrationId}` 删除存储集成。 | Cloud"
 sidebar_position: 165
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_storage_integration()
 
-删除存储集成（DELETE /v2/storageIntegrations/\{integrationId\}）。
+通过 `DELETE /v2/storageIntegrations/{integrationId}` 删除存储集成。
 
 ## 请求语法\{#request-syntax}
 

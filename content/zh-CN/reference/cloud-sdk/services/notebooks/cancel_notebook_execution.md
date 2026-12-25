@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "取消 Notebook 执行（POST /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/cancel）。 | Cloud"
+description: "通过 `POST /v2/notebooks/{notebookId}/executions/{executionId}/cancel` 取消指定的 Notebook 执行。 | Cloud"
 sidebar_position: 176
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # cancel_notebook_execution()
 
-取消 Notebook 执行（POST /v2/notebooks/\{notebookId\}/executions/\{executionId\}/cancel）。
+通过 `POST /v2/notebooks/{notebookId}/executions/{executionId}/cancel` 取消指定的 Notebook 执行。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "删除 ACL 角色（DELETE /v2/roles/\\{roleId\\}）。 | Cloud"
+description: "通过调用 `DELETE /v2/roles/{roleId}` 移除 ACL 角色。 | Cloud"
 sidebar_position: 8
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_acl_role()
 
-删除 ACL 角色（DELETE /v2/roles/\{roleId\}）。
+通过调用 `DELETE /v2/roles/{roleId}` 移除 ACL 角色。
 
 ## 请求语法\{#request-syntax}
 

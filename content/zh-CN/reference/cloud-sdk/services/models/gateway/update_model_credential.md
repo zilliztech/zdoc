@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新或轮换区域中的项目级模型凭证（PATCH /v2/models/credentials/\\{credentialId\\}）。 | Cloud"
+description: "修改或轮换限定于某个项目和区域的模型凭据（PATCH /v2/models/credentials/\\{credentialId\\}）。 | Cloud"
 sidebar_position: 415
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_model_credential()
 
-更新或轮换区域中的项目级模型凭证（PATCH /v2/models/credentials/\{credentialId\}）。
+修改或轮换限定于某个项目和区域的模型凭据（PATCH /v2/models/credentials/\{credentialId\}）。
 
 ## 请求语法\{#request-syntax}
 

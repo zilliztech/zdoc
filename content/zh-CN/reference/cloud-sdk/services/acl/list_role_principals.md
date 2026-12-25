@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出绑定到角色的主体（GET /v2/roles/\\{roleId\\}/principals）。 | Cloud"
+description: "返回绑定到某个角色的主体（GET /v2/roles/\\{roleId\\}/principals）。 | Cloud"
 sidebar_position: 31
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_role_principals()
 
-列出绑定到角色的主体（GET /v2/roles/\{roleId\}/principals）。
+返回绑定到某个角色的主体（GET /v2/roles/\{roleId\}/principals）。
 
 ## 请求语法\{#request-syntax}
 

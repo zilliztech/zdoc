@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "统一 Volume 客户端，提供覆盖控制面与数据面的 Volume 操作，包括读取和上传。 | Cloud"
+description: "VolumesClient 提供跨控制平面和数据平面的卷操作，包括读取和上传。 | Cloud"
 sidebar_position: 474
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # volumes
 
-统一 Volume 客户端，提供覆盖控制面与数据面的 Volume 操作，包括读取和上传。
+VolumesClient 提供跨控制平面和数据平面的卷操作，包括读取和上传。
 
 ## 客户端\{#client}
 

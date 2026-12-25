@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 PATCH 从 Notebook 删除单个单元格。 | Cloud"
+description: "通过 PATCH 请求从 Notebook 中移除一个单元格。 | Cloud"
 sidebar_position: 183
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # delete_cell()
 
-通过 PATCH 从 Notebook 删除单个单元格。
+通过 PATCH 请求从 Notebook 中移除一个单元格。
 
 ## 请求语法\{#request-syntax}
 

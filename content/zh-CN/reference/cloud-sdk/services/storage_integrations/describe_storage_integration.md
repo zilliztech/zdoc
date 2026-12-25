@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述存储集成（GET /v2/storageIntegrations/\\{integrationId\\}）。 | Cloud"
+description: "通过 `GET /v2/storageIntegrations/{integrationId}` 检索存储集成。 | Cloud"
 sidebar_position: 166
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_storage_integration()
 
-描述存储集成（GET /v2/storageIntegrations/\{integrationId\}）。
+通过 `GET /v2/storageIntegrations/{integrationId}` 检索存储集成。
 
 ## 请求语法\{#request-syntax}
 

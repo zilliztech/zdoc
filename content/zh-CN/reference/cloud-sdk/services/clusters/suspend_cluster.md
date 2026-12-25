@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "暂停集群（POST /v2/clusters/\\{CLUSTER_ID\\}/suspend）。 | Cloud"
+description: "通过调用 `POST /v2/clusters/{CLUSTER_ID}/suspend` 暂停集群。 | Cloud"
 sidebar_position: 90
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # suspend_cluster()
 
-暂停集群（POST /v2/clusters/\{CLUSTER_ID\}/suspend）。
+通过调用 `POST /v2/clusters/{CLUSTER_ID}/suspend` 暂停集群。
 
 ## 请求语法\{#request-syntax}
 

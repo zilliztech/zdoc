@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "恢复集群备份（POST /v2/clusters/\\{CLUSTER_ID\\}/backups/\\{BACKUP_ID\\}/restoreCluster）。 | Cloud"
+description: "通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster` 发送 `POST` 请求来恢复集群备份。 | Cloud"
 sidebar_position: 54
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # restore_cluster_backup()
 
-恢复集群备份（POST /v2/clusters/\{CLUSTER_ID\}/backups/\{BACKUP_ID\}/restoreCluster）。
+通过向 `/v2/clusters/{CLUSTER_ID}/backups/{BACKUP_ID}/restoreCluster` 发送 `POST` 请求来恢复集群备份。
 
 ## 请求语法\{#request-syntax}
 

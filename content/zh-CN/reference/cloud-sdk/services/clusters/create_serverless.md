@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建无服务器集群（POST /v2/clusters/createServerless）。 | Cloud"
+description: "通过 `POST /v2/clusters/createServerless` 创建无服务器集群。 | Cloud"
 sidebar_position: 72
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create_serverless()
 
-创建无服务器集群（POST /v2/clusters/createServerless）。
+通过 `POST /v2/clusters/createServerless` 创建无服务器集群。
 
 ## 请求语法\{#request-syntax}
 

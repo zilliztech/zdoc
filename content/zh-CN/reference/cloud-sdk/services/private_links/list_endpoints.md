@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 PrivateLink 端点（GET /v2/projects/\\{projectId\\}/privateEndpoints）。 | Cloud"
+description: "通过 `GET /v2/projects/{projectId}/privateEndpoints` 返回项目的 PrivateLink 端点分页列表。 | Cloud"
 sidebar_position: 133
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_endpoints()
 
-列出 PrivateLink 端点（GET /v2/projects/\{projectId\}/privateEndpoints）。
+通过 `GET /v2/projects/{projectId}/privateEndpoints` 返回项目的 PrivateLink 端点分页列表。
 
 ## 请求语法\{#request-syntax}
 

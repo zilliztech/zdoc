@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "恢复 Pipeline 的 Cron 调度（POST /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/resume）。 | Cloud"
+description: "通过发出 `POST /v2/pipelines/{pipelineId}/schedules/{scheduleId}/resume` 恢复某个 Pipeline 的 Cron 定时任务。 | Cloud"
 sidebar_position: 298
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # resume_pipeline_schedule()
 
-恢复 Pipeline 的 Cron 调度（POST /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/resume）。
+通过发出 `POST /v2/pipelines/{pipelineId}/schedules/{scheduleId}/resume` 恢复某个 Pipeline 的 Cron 定时任务。
 
 ## 请求语法\{#request-syntax}
 

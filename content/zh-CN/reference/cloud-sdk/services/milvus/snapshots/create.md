@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "创建集合的时间点快照。 | Cloud"
+description: "创建一个捕获某一时间点集合状态的快照。 | Cloud"
 sidebar_position: 359
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # create()
 
-创建集合的时间点快照。
+创建一个捕获某一时间点集合状态的快照。
 
 ## 请求语法\{#request-syntax}
 

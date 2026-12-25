@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 Unified Model Gateway 创建聊天补全（`POST /v2/model/chat/completions`）。 | Cloud"
+description: "向统一模型网关发送对话补全请求（`POST /v2/model/chat/completions`）。 | Cloud"
 sidebar_position: 384
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # chat()
 
-通过 Unified Model Gateway 创建聊天补全（`POST /v2/model/chat/completions`）。
+向统一模型网关发送对话补全请求（`POST /v2/model/chat/completions`）。
 
 ## 请求语法\{#request-syntax}
 

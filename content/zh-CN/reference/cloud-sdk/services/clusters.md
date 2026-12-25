@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "全局集群控制面客户端，整合了按需计算操作。 | Cloud"
+description: "整合按需计算操作的全局集群控制平面客户端。 | Cloud"
 sidebar_position: 68
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # clusters
 
-全局集群控制面客户端，整合了按需计算操作。
+整合按需计算操作的全局集群控制平面客户端。
 
 ## 客户端\{#client}
 

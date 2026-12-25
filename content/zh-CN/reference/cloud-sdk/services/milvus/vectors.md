@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 实体/向量搜索、upsert、insert、query、get 和 delete 操作。 | Cloud"
+description: "Milvus 实体与向量的操作，包括 search、query、get、insert、upsert 和 delete。 | Cloud"
 sidebar_position: 375
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # vectors
 
-Milvus 实体/向量搜索、upsert、insert、query、get 和 delete 操作。
+Milvus 实体与向量的操作，包括 search、query、get、insert、upsert 和 delete。
 
 ## 客户端\{#client}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将共享 Notebook 文件夹移动到另一个父文件夹或项目根目录（POST /v2/notebooks/folders/\\{folderId\\}/move）。 | Cloud"
+description: "将共享 Notebook 文件夹重新定位到另一个父文件夹下或项目根目录（POST /v2/notebooks/folders/\\{folderId\\}/move）。 | Cloud"
 sidebar_position: 249
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # move_notebook_folder()
 
-将共享 Notebook 文件夹移动到另一个父文件夹或项目根目录（POST /v2/notebooks/folders/\{folderId\}/move）。
+将共享 Notebook 文件夹重新定位到另一个父文件夹下或项目根目录（POST /v2/notebooks/folders/\{folderId\}/move）。
 
 ## 请求语法\{#request-syntax}
 

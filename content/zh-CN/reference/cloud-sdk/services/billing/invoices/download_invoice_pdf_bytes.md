@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "下载发票 PDF 并将 Base64 JSON 载荷解码为原始 PDF 字节。 | Cloud"
+description: "获取发票 PDF，解码 Base64 JSON 载荷并返回原始 PDF 字节。 | Cloud"
 sidebar_position: 60
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # download_invoice_pdf_bytes()
 
-下载发票 PDF 并将 Base64 JSON 载荷解码为原始 PDF 字节。
+获取发票 PDF，解码 Base64 JSON 载荷并返回原始 PDF 字节。
 
 ## 请求语法\{#request-syntax}
 

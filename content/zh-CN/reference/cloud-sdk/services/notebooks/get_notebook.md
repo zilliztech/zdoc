@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Notebook 文档（GET /v2/notebooks/\\{notebookId\\}）。 | Cloud"
+description: "通过调用 `GET /v2/notebooks/{notebookId}` 获取 Notebook 文档。 | Cloud"
 sidebar_position: 193
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_notebook()
 
-读取 Notebook 文档（GET /v2/notebooks/\{notebookId\}）。
+通过调用 `GET /v2/notebooks/{notebookId}` 获取 Notebook 文档。
 
 ## 请求语法\{#request-syntax}
 

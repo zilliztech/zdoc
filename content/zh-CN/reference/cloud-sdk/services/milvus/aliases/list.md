@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出数据库中的别名（可选按 collection_name 过滤）。 | Cloud"
+description: "获取数据库中的别名，可选择按 collection_name 过滤。 | Cloud"
 sidebar_position: 315
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出数据库中的别名（可选按 collection_name 过滤）。
+获取数据库中的别名，可选择按 collection_name 过滤。
 
 ## 请求语法\{#request-syntax}
 

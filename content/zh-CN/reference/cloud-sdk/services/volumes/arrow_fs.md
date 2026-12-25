@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "返回由此 Volume 支持的 PyArrow FileSystem（用于 Ray Data、PyArrow 和 Parquet）。 | Cloud"
+description: "返回由该卷支持的 PyArrow FileSystem，适用于 Ray Data、PyArrow 和 Parquet。 | Cloud"
 sidebar_position: 477
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # arrow_fs()
 
-返回由此 Volume 支持的 PyArrow FileSystem（用于 Ray Data、PyArrow 和 Parquet）。
+返回由该卷支持的 PyArrow FileSystem，适用于 Ray Data、PyArrow 和 Parquet。
 
 ## 请求语法\{#request-syntax}
 

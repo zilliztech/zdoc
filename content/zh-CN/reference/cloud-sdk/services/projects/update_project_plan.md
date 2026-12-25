@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "升级项目（PATCH /v2/projects/\\{projectId\\}/plan）。 | Cloud"
+description: "通过发送 `PATCH /v2/projects/{projectId}/plan`，更新 Zilliz Cloud 项目的订阅套餐。 | Cloud"
 sidebar_position: 142
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_project_plan()
 
-升级项目（PATCH /v2/projects/\{projectId\}/plan）。
+通过发送 `PATCH /v2/projects/{projectId}/plan`，更新 Zilliz Cloud 项目的订阅套餐。
 
 ## 请求语法\{#request-syntax}
 

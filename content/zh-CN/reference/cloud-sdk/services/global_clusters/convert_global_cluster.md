@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将集群转换为全局集群（POST /v2/globalClusters/convert）。 | Cloud"
+description: "通过向 `/v2/globalClusters/convert` 发送 `POST` 请求，将集群转换为全局集群。 | Cloud"
 sidebar_position: 104
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # convert_global_cluster()
 
-将集群转换为全局集群（POST /v2/globalClusters/convert）。
+通过向 `/v2/globalClusters/convert` 发送 `POST` 请求，将集群转换为全局集群。
 
 ## 请求语法\{#request-syntax}
 

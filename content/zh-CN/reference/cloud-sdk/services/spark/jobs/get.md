@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "按 ID 描述 Spark 批处理作业。 | Cloud"
+description: "根据 ID 获取 Spark 批处理作业。 | Cloud"
 sidebar_position: 460
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get()
 
-按 ID 描述 Spark 批处理作业。
+根据 ID 获取 Spark 批处理作业。
 
 ## 请求语法\{#request-syntax}
 

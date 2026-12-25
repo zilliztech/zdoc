@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出项目和区域中的 Notebook（GET /v2/notebooks）。 | Cloud"
+description: "列出项目和区域内的 Notebooks（GET /v2/notebooks）。 | Cloud"
 sidebar_position: 236
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_notebooks()
 
-列出项目和区域中的 Notebook（GET /v2/notebooks）。
+列出项目和区域内的 Notebooks（GET /v2/notebooks）。
 
 ## 请求语法\{#request-syntax}
 

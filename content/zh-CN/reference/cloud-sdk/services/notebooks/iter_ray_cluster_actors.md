@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "跨页迭代 list_ray_cluster_actors 返回的所有条目。 | Cloud"
+description: "遍历 list_ray_cluster_actors 返回的每一项，覆盖所有页面。 | Cloud"
 sidebar_position: 223
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # iter_ray_cluster_actors()
 
-跨页迭代 list_ray_cluster_actors 返回的所有条目。
+遍历 list_ray_cluster_actors 返回的每一项，覆盖所有页面。
 
 ## 请求语法\{#request-syntax}
 

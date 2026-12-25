@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "绑定或切换 Notebook 的计算规格（会重启活动空闲会话）（PATCH /v2/notebooks/\\{notebookId\\}/spec）。 | Cloud"
+description: "使用 PATCH /v2/notebooks/\\{notebookId\\}/spec 设置或更改 Notebook 的计算规格，并重启处于活动状态的空闲会话。 | Cloud"
 sidebar_position: 265
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_notebook_compute_spec()
 
-绑定或切换 Notebook 的计算规格（会重启活动空闲会话）（PATCH /v2/notebooks/\{notebookId\}/spec）。
+使用 PATCH /v2/notebooks/\{notebookId\}/spec 设置或更改 Notebook 的计算规格，并重启处于活动状态的空闲会话。
 
 ## 请求语法\{#request-syntax}
 

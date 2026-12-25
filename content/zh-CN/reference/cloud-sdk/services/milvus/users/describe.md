@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述数据库用户及其分配的角色。 | Cloud"
+description: "检索数据库用户的详细信息及其已分配的角色。 | Cloud"
 sidebar_position: 369
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe()
 
-描述数据库用户及其分配的角色。
+检索数据库用户的详细信息及其已分配的角色。
 
 ## 请求语法\{#request-syntax}
 

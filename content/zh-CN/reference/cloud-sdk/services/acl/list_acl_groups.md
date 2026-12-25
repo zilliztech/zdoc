@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出 SCIM 组（GET /v2/groups）。 | Cloud"
+description: "通过 `GET /v2/groups` 列出 SCIM 组，可选按组显示名称的子字符串进行筛选。 | Cloud"
 sidebar_position: 26
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_acl_groups()
 
-列出 SCIM 组（GET /v2/groups）。
+通过 `GET /v2/groups` 列出 SCIM 组，可选按组显示名称的子字符串进行筛选。
 
 ## 请求语法\{#request-syntax}
 

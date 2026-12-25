@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将 Python 函数作为集群侧 Ray driver 任务执行（Ray head 上默认 num_cpus=0）。 | Cloud"
+description: "将 Python 函数作为集群侧 Ray 驱动任务执行，在 Ray 头节点上 `num_cpus` 默认为 `0`。 | Cloud"
 sidebar_position: 437
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # run()
 
-将 Python 函数作为集群侧 Ray driver 任务执行（Ray head 上默认 num_cpus=0）。
+将 Python 函数作为集群侧 Ray 驱动任务执行，在 Ray 头节点上 `num_cpus` 默认为 `0`。
 
 ## 请求语法\{#request-syntax}
 

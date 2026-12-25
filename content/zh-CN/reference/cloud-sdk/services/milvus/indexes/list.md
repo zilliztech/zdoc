@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "列出集合的所有索引名称。 | Cloud"
+description: "检索集合中定义的所有索引的名称。 | Cloud"
 sidebar_position: 342
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list()
 
-列出集合的所有索引名称。
+检索集合中定义的所有索引的名称。
 
 ## 请求语法\{#request-syntax}
 

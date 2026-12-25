@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "重命名 Notebook（PATCH /v2/notebooks/\\{notebookId\\}/name）。 | Cloud"
+description: "更新 Notebook 的名称（PATCH /v2/notebooks/\\{notebookId\\}/name）。 | Cloud"
 sidebar_position: 251
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rename_notebook()
 
-重命名 Notebook（PATCH /v2/notebooks/\{notebookId\}/name）。
+更新 Notebook 的名称（PATCH /v2/notebooks/\{notebookId\}/name）。
 
 ## 请求语法\{#request-syntax}
 

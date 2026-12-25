@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将当前 Notebook 草稿保存为不可变的 HISTORY 版本。 | Cloud"
+description: "从当前 Notebook 草稿创建不可变 HISTORY 版本。 | Cloud"
 sidebar_position: 259
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # save_version()
 
-将当前 Notebook 草稿保存为不可变的 HISTORY 版本。
+从当前 Notebook 草稿创建不可变 HISTORY 版本。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Pipeline Schedule 的健康摘要、最近运行矩阵、陈旧情况和 CU 预测（GET /v2/pipelines/\\{pipelineId\\}/schedules/\\{scheduleId\\}/summary）。 | Cloud"
+description: "通过 `GET /v2/pipelines/{pipelineId}/schedules/{scheduleId}/summary` 获取 Pipeline 调度计划的健康摘要、近期运行矩阵、陈旧度以及 CU 预测。 | Cloud"
 sidebar_position: 284
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_pipeline_schedule_summary()
 
-读取 Pipeline Schedule 的健康摘要、最近运行矩阵、陈旧情况和 CU 预测（GET /v2/pipelines/\{pipelineId\}/schedules/\{scheduleId\}/summary）。
+通过 `GET /v2/pipelines/{pipelineId}/schedules/{scheduleId}/summary` 获取 Pipeline 调度计划的健康摘要、近期运行矩阵、陈旧度以及 CU 预测。
 
 ## 请求语法\{#request-syntax}
 

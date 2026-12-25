@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "为 usage 生成的全局控制面操作。 | Cloud"
+description: "通过 `GeneratedUsageClient` 暴露的全局控制平面用量操作。 | Cloud"
 sidebar_position: 64
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # usage
 
-为 usage 生成的全局控制面操作。
+通过 `GeneratedUsageClient` 暴露的全局控制平面用量操作。
 
 ## 客户端\{#client}
 

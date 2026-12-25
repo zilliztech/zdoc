@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "通过 POST /v2/volumes/apply 请求临时对象存储上传凭证。 | Cloud"
+description: "通过 [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) 获取卷的临时直传凭证，返回存储端点、桶名称、远程路径以及用于上传的限时凭证。 | Cloud"
 sidebar_position: 475
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # apply_upload_credentials()
 
-通过 POST /v2/volumes/apply 请求临时对象存储上传凭证。
+通过 [POST /v2/volumes/apply](/reference/restful/apply-for-volume-upload-credentials-v2) 获取卷的临时直传凭证，返回存储端点、桶名称、远程路径以及用于上传的限时凭证。
 
 ## 请求语法\{#request-syntax}
 

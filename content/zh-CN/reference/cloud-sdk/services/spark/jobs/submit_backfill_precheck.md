@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交 Spark 回填预检查作业。 | Cloud"
+description: "为 Spark 回填提交预检查作业。 | Cloud"
 sidebar_position: 467
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_backfill_precheck()
 
-提交 Spark 回填预检查作业。
+为 Spark 回填提交预检查作业。
 
 ## 请求语法\{#request-syntax}
 

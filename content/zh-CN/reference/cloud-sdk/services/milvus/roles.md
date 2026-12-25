@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Milvus 访问控制角色操作（/v2/vectordb/roles/*，仅限 Dedicated）。 | Cloud"
+description: "处理 /v2/vectordb/roles/* 下用于角色的 Milvus 访问控制操作，仅适用于 Dedicated。 | Cloud"
 sidebar_position: 351
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # roles
 
-Milvus 访问控制角色操作（/v2/vectordb/roles/*，仅限 Dedicated）。
+处理 /v2/vectordb/roles/* 下用于角色的 Milvus 访问控制操作，仅适用于 Dedicated。
 
 ## 客户端\{#client}
 

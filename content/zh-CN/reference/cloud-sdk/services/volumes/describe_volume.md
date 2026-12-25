@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "描述 Volume（GET /v2/volumes/\\{VOLUME_NAME\\}）。 | Cloud"
+description: "使用 [`GET /v2/volumes/{VOLUME_NAME}`](/reference/restful/describe-volume-v2) 描述指定的 Volume。 | Cloud"
 sidebar_position: 482
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # describe_volume()
 
-描述 Volume（GET /v2/volumes/\{VOLUME_NAME\}）。
+使用 [`GET /v2/volumes/{VOLUME_NAME}`](/reference/restful/describe-volume-v2) 描述指定的 Volume。
 
 ## 请求语法\{#request-syntax}
 

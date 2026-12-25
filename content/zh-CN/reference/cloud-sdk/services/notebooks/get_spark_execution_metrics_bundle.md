@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "在一次请求中读取多条每 Pod Spark 资源指标（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/metrics/bundle）。 | Cloud"
+description: "在单个请求中获取多个每 Pod Spark 资源指标（GET /v2/notebooks/\\{notebookId\\}/executions/\\{executionId\\}/spark-history/metrics/bundle）。 | Cloud"
 sidebar_position: 215
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_execution_metrics_bundle()
 
-在一次请求中读取多条每 Pod Spark 资源指标（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/metrics/bundle）。
+在单个请求中获取多个每 Pod Spark 资源指标（GET /v2/notebooks/\{notebookId\}/executions/\{executionId\}/spark-history/metrics/bundle）。
 
 ## 请求语法\{#request-syntax}
 

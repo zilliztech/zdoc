@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用布尔标量过滤表达式查询实体。 | Cloud"
+description: "通过应用标量布尔过滤表达式从集合中检索实体。 | Cloud"
 sidebar_position: 380
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # query()
 
-使用布尔标量过滤表达式查询实体。
+通过应用标量布尔过滤表达式从集合中检索实体。
 
 ## 请求语法\{#request-syntax}
 

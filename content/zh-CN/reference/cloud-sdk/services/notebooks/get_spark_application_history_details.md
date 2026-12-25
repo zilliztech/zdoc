@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取 Spark 应用的详细 Spark Job、Stage、SQL、DAG、Executor 或 Environment 记录（GET /v2/spark/applications/\\{applicationId\\}/spark-history/details）。 | Cloud"
+description: "检索 Spark 应用程序的 Spark Job、Stage、SQL、DAG、Executor 或 Environment 详细记录（GET /v2/spark/applications/\\{applicationId\\}/spark-history/details）。 | Cloud"
 sidebar_position: 207
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # get_spark_application_history_details()
 
-读取 Spark 应用的详细 Spark Job、Stage、SQL、DAG、Executor 或 Environment 记录（GET /v2/spark/applications/\{applicationId\}/spark-history/details）。
+检索 Spark 应用程序的 Spark Job、Stage、SQL、DAG、Executor 或 Environment 详细记录（GET /v2/spark/applications/\{applicationId\}/spark-history/details）。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "封存并持久化集合的缓冲段。 | Cloud"
+description: "封存集合的缓冲段并持久化这些段。 | Cloud"
 sidebar_position: 321
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # flush()
 
-封存并持久化集合的缓冲段。
+封存集合的缓冲段并持久化这些段。
 
 ## 请求语法\{#request-syntax}
 

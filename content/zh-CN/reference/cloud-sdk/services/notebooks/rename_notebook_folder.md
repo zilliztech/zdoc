@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "重命名共享 Notebook 文件夹（PATCH /v2/notebooks/folders/\\{folderId\\}）。 | Cloud"
+description: "更新共享 Notebook 文件夹的名称（PATCH /v2/notebooks/folders/\\{folderId\\}）。 | Cloud"
 sidebar_position: 252
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # rename_notebook_folder()
 
-重命名共享 Notebook 文件夹（PATCH /v2/notebooks/folders/\{folderId\}）。
+更新共享 Notebook 文件夹的名称（PATCH /v2/notebooks/folders/\{folderId\}）。
 
 ## 请求语法\{#request-syntax}
 

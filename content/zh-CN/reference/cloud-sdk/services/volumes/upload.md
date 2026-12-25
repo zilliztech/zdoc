@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "将本地文件或目录上传到托管 volume，支持分片和重试。 | Cloud"
+description: "将本地文件或目录上传到托管卷，支持分片传输和重试。 | Cloud"
 sidebar_position: 494
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # upload()
 
-将本地文件或目录上传到托管 volume，支持分片和重试。
+将本地文件或目录上传到托管卷，支持分片传输和重试。
 
 Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:
 uploading a single file to a non-empty target without a trailing ``/`` (for example

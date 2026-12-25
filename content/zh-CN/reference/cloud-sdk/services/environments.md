@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "区域元数据客户端，用于计算规格和 Ray 运行时信息。 | Cloud"
+description: "公开计算规格和 Ray 运行时信息的区域元数据。 | Cloud"
 sidebar_position: 171
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # environments
 
-区域元数据客户端，用于计算规格和 Ray 运行时信息。
+公开计算规格和 Ray 运行时信息的区域元数据。
 
 ## 客户端\{#client}
 

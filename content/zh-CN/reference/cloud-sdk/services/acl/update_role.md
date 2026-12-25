@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "更新自定义 ACL 角色（PUT /v2/roles/\\{roleId\\}）。 | Cloud"
+description: "通过 `PUT /v2/roles/{roleId}` 更新自定义 ACL 角色的名称、描述和策略。 | Cloud"
 sidebar_position: 38
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # update_role()
 
-更新自定义 ACL 角色（PUT /v2/roles/\{roleId\}）。
+通过 `PUT /v2/roles/{roleId}` 更新自定义 ACL 角色的名称、描述和策略。
 
 ## 请求语法\{#request-syntax}
 
