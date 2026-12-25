@@ -1530,7 +1530,7 @@ NULL applies to the whole StructArray field. Do not configure individual Struct 
 </Admonition>
 
 
-## Use a StructArray field in an external collection | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+## Use a StructArray field in an external collection\{#use-a-structarray-field-in-an-external-collection}
 
 External collections can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. Unlike managed collections, an external StructArray field maps to a source column through `external_field`, with the following rules:
 

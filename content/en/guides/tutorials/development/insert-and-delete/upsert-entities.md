@@ -874,7 +874,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 
 <a id="upsert-array-fields-in-merge-mode"></a>
 
-## Upsert ARRAY fields in merge mode | Milvus 2.6.17+\{#upsert-array-fields-in-merge-mode}
+## Upsert ARRAY fields in merge mode\{#upsert-array-fields-in-merge-mode}
 
 Before introducing partial-update operators (`ARRAY_APPEND` and `ARRAY_REMOVE`), updating part of an `ARRAY` field required a client-side read-modify-write flow: query the existing array, change it in application code, and upsert the full replacement value. Partial-update operators let you send only the elements to append or remove, which reduces client-side logic and avoids the extra read before the upsert.
 

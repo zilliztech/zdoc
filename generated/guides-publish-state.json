@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "98b5ba221b7dc15d24891d83649cc8a462eb722e",
-  "dev_baseline_sha": "bc217e269bb3924fc66cf2399cf0a7ec77a8a8ce",
+  "last_published_master_sha": "e0491133ae8e8b4d4d071b6bd3b15ce54845a42b",
+  "dev_baseline_sha": "bca4dc0dc1ddb2f177547f374e3b6c5af535117e",
   "route": "mixed",
   "sites": {
     "en": {
@@ -29,5 +29,5 @@
       "localized_pages": []
     }
   },
-  "updated_at": "2026-12-25T10:51:29.001Z"
+  "updated_at": "2026-12-25T12:46:31.875Z"
 }
