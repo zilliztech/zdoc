@@ -1,3 +1,4 @@
+import {formatPreparation, projectDecision} from './batch-decision.mjs'
 import {execFileSync, fork} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {appendFileSync, closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync,
@@ -405,15 +406,20 @@ function ownedBlob(path, ref) {
 
 // Only project bounded public fields from the settled evidence into the
 // decision artifact. No log, worker text, local path or capability leaves here.
-function readDiagnostic(paths, journal, kind) {
+function readJournal(paths, journal, limit) {
   const path = join(paths.evidence, journal)
   physicalDirectory(paths.root, 'BATCH_PREPARE_STAGE', true)
   let stat
   try { stat = lstatSync(path) }
   catch (error) { if (error.code === 'ENOENT') return undefined; throw error }
   physicalDirectory(paths.evidence, 'BATCH_PREPARE_EVIDENCE', true)
-  check(stat.isFile() && positive(stat.size) && stat.size <= resultLimit, 'BATCH_PREPARE_MEASUREMENT')
-  const value = json(ownedBytes(path, stat.size))
+  check(stat.isFile() && positive(stat.size) && stat.size <= limit, 'BATCH_PREPARE_MEASUREMENT')
+  return json(ownedBytes(path, stat.size))
+}
+
+function readDiagnostic(paths, journal, kind) {
+  const value = readJournal(paths, journal, resultLimit)
+  if (value === undefined) return
   check(value?.kind === kind && value.observation === 'observed' &&
     Array.isArray(value.pages) && count(value.elapsedMs), 'BATCH_PREPARE_MEASUREMENT')
   const seen = new Set()
@@ -456,7 +462,18 @@ function readLastProgress(paths) {
   return {phase, pageId: id, elapsedMs, totalPages, pages, ...(authenticationMs === undefined ? {} : {authenticationMs})}
 }
 
-export function batchDecisionSummary(summary, paths) {
+export function batchDecisionSummary(summary, paths, ctx, plan) {
+  const report = withMeasurements(summary, paths)
+  if (!ctx) return report
+  try {
+    const raw = readJournal(paths, 'decision.json', 1024 * 1024)
+    return {...report, diagnostics: projectDecision(raw, ctx.master, plan, summary)}
+  } catch {
+    return {...report, diagnosticsStatus: 'unavailable'}
+  }
+}
+
+function withMeasurements(summary, paths) {
   physicalDirectory(paths.root, 'BATCH_PREPARE_STAGE', true)
   try {
     const measurements = readBatchMeasurements(paths)
@@ -758,7 +775,8 @@ async function main(env) {
   }
   const result = settleBatchPrepare(collected, paths, ctx, plan)
   const {handoffPath, handoffSha256, ...summary} = result
-  writeFileSync(join(paths.root, 'summary.json'), JSON.stringify(batchDecisionSummary(summary, paths)) + '\n', {flag: 'wx', mode: 0o600})
+  const report = batchDecisionSummary(summary, paths, ctx, plan)
+  writeFileSync(join(paths.root, 'summary.json'), JSON.stringify(report) + '\n', {flag: 'wx', mode: 0o600})
   let values = 'status=' + result.status + '\n'
   if (result.status === 'prepared') values += `handoff_path=${handoffPath}\nhandoff_sha256=${handoffSha256}\n`
   check(workflowOutputPath(env) === output, 'BATCH_PREPARE_WORKFLOW_OUTPUT')
@@ -766,7 +784,7 @@ async function main(env) {
   const decision = formatBatchDecision(summary)
   if (summary.status === 'held') console.warn('::warning::' + decision)
   if (env.GITHUB_STEP_SUMMARY) {
-    appendFileSync(workflowOutputPath(env, true), '## Shared Guides upstream update\n\n' + decision + '\n',
+    appendFileSync(workflowOutputPath(env, true), formatPreparation(report, env.GITHUB_EVENT_NAME === 'workflow_dispatch'),
       {flag: constants.O_WRONLY | constants.O_APPEND | constants.O_NOFOLLOW | constants.O_NONBLOCK})
   }
   console.log(JSON.stringify(summary))

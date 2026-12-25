@@ -744,12 +744,30 @@ it('isolates a stopped historical transform while retaining every incident edge 
   expect(result.reasons).toEqual([])
   expect(result.selected?.memberIds).toEqual(['build-pipeline'])
   expect(result.groups.find(g => g.memberIds.includes('shared-target'))?.dispositions[0].disposition).toBe('held')
+  const {recordBatchDecision} = await import('../../adapters/updates/batch-decision')
+  const writeJournal = vi.fn(async (_name: string, _bytes: Uint8Array) => {})
+  await recordBatchDecision({writeJournal}, pages[0].header.base, result, pages)
+  const report = JSON.parse(Buffer.from(writeJournal.mock.calls[0][1]).toString())
+  expect(report.globalReasons).toEqual([])
+  expect(report.groups.filter((g: {selected: boolean}) => g.selected)).toMatchObject([{pages: [{pageId: 'build-pipeline', disposition: 'advance'}]}])
+  expect(report.locations).toContainEqual(expect.objectContaining({pageId: 'shared-target', version: 'history', commit: stopped, code: 'PRODUCT_NAME_FOUND'}))
+  writeJournal.mockRejectedValueOnce(new Error('report unavailable'))
+  await expect(recordBatchDecision({writeJournal}, pages[0].header.base, result, pages)).resolves.toBeUndefined()
+  expect(result.selected?.memberIds).toEqual(['build-pipeline'])
   const stoppedEdge = discovery.ledger.find(e => e.commit === stopped)!
   const recheck = (ledger: typeof discovery.ledger) => batch.analyzeBatchClosure({
     report: discovery.report, ledger, history: discovery.introductionOrder, pages})
   const candidateSeed = result.selected!.seedKeys[0]
   const shared = discovery.ledger.map(e => e === stoppedEdge ? {...e, seedKey: candidateSeed} : e)
-  expect(recheck(shared).selected).toBeNull()
+  const localHold = recheck(shared)
+  expect(localHold.selected).toBeNull()
+  expect(localHold.globalReasons).toEqual([])
+  expect(localHold.reasons).toContain('PRODUCT_NAME_FOUND')
+  const blocked = recheck(discovery.ledger.map(e => e === stoppedEdge ? {...e, associationResult: 'unknown'} : e))
+  expect(blocked.globalReasons).toContain('SOURCE_ASSOCIATION_UNPROVEN')
+  expect(blocked.globalReasons).not.toContain('PRODUCT_NAME_FOUND')
+  expect(blocked.reasons).toContain('PRODUCT_NAME_FOUND')
+  expect(blocked.selected).toBeNull()
   const repoImage = {...stoppedEdge, oldPath: 'assets/image.png', newPath: 'assets/image.png'}
   expect(recheck([...discovery.ledger, repoImage]).reasons).toContain('COLLATERAL_INPUT_UNPROVEN')
   const upstreamVars = {...stoppedEdge, oldPath: 'site/en/Variables.json', newPath: 'site/en/Variables.json'}
