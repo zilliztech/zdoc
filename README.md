@@ -317,7 +317,8 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    extra wait. If matching edits have arrived, sync waits ten seconds once and
    checks again. The batch must stay within one language and 16 commits since
    the common base. Only English Cloud page bodies or Chinese page bodies and
-   translation baselines qualify. Other changes keep the original selection.
+   translation baselines qualify. Other changes or a failed optional fetch keep
+   the original selection. Each optional fetch has a ten-second timeout.
    A moved dev baseline stops the run. The summary records any updated selection.
    Sync composes a fresh merge from the same dev, verifies that only the selected
    edits were added and runs generation and validation on the final candidate.

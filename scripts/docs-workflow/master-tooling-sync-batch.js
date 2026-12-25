@@ -14,7 +14,15 @@ function git(cwd, ...args) {
 }
 
 function refresh(cwd) {
-  git(cwd, 'fetch', '--no-tags', 'origin', 'master', 'dev');
+  // This fetch is optional and happens before the first push. Bound the
+  // network read and keep the original pins if the read itself fails.
+  try {
+    execFileSync('git', ['fetch', '--atomic', '--no-tags', 'origin', 'master', 'dev'],
+      {cwd, stdio: 'ignore', timeout: 10000, killSignal: 'SIGKILL'});
+  } catch {
+    console.warn('::warning::Unable to refresh queued Guides edits. Keeping the original selection.');
+    return null;
+  }
   const [master, dev] = git(cwd, 'rev-parse', 'origin/master', 'origin/dev').trim().split('\n');
   return {master, dev};
 }
@@ -25,13 +33,24 @@ function batchLocale(cwd, base, tip, pinned) {
   const list = git(cwd, 'rev-list', '--parents', '--max-count=' + (MAX_COMMITS + 1), base + '..' + tip).trim();
   const rows = list.split('\n');
   if (!list || rows.length > MAX_COMMITS) return null;
-  const parents = new Map();
+  const commits = rows.map(row => row.split(' '));
+  const parents = new Map(commits.map(([commit, first]) => [commit, first]));
+  const mainline = new Set();
+  for (let cursor = tip; cursor !== base; cursor = parents.get(cursor)) {
+    if (!parents.has(cursor)) return null;
+    mainline.add(cursor);
+  }
+  if (!mainline.has(pinned)) return null;
+
   let locale;
-  for (const row of rows) {
-    const [commit, first, , extra] = row.split(' ');
+  for (const [commit, first, second, extra] of commits) {
     if (!first || extra) return null;
-    parents.set(commit, first);
-    const raw = git(cwd, 'diff-tree', '-r', '--no-renames', '--no-abbrev', '--no-commit-id', '--raw', '-z', first, commit);
+    // A topic may have merged an older master to update its CI. When that
+    // parent is already in the published base, compare the merge to that
+    // parent to isolate the topic's edits. Always inspect its earlier commits.
+    const mergedBase = second && !mainline.has(commit) && git(cwd, 'merge-base', second, base).trim() === second;
+    const raw = git(cwd, 'diff-tree', '-r', '--no-renames', '--no-abbrev', '--no-commit-id', '--raw', '-z',
+      mergedBase ? second : first, commit);
     if (!raw) return null;
     const entries = raw.slice(0, -1).split('\0');
     for (let i = 0; i < entries.length; i += 2) {
@@ -42,12 +61,7 @@ function batchLocale(cwd, base, tip, pinned) {
       locale = site;
     }
   }
-  let found = false;
-  for (let cursor = tip; cursor !== base; cursor = parents.get(cursor)) {
-    if (!parents.has(cursor)) return null;
-    if (cursor === pinned) found = true;
-  }
-  return found ? locale : null;
+  return locale;
 }
 
 async function selectBatch({
@@ -62,12 +76,15 @@ async function selectBatch({
   const site = batchLocale(cwd, base, toolingSha, toolingSha);
   if (!site) return toolingSha;
   function next(previous) {
-    const {master, dev} = readRefs();
+    const refs = readRefs();
+    if (refs === null) return toolingSha;
+    const {master, dev} = refs;
     if (dev !== devSha) throw new Error('The dev baseline moved during candidate setup');
     if (!SHA.test(master) || git(cwd, 'merge-base', previous, master).trim() !== previous) {
       throw new Error('The master history moved backwards or diverged during candidate setup');
     }
-    if (master === toolingSha || git(cwd, 'merge-base', devSha, master).trim() !== base ||
+    if (master === previous) return previous;
+    if (git(cwd, 'merge-base', devSha, master).trim() !== base ||
         batchLocale(cwd, base, master, toolingSha) !== site) return toolingSha;
     return master;
   }

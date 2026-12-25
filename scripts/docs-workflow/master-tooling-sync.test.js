@@ -146,7 +146,13 @@ test('queued Guides edits reject unsafe ranges, manual changes and a moved dev t
     assert.equal(await selectBatch({...options, environment: {...environment, ...overrides},
       readRefs: unexpected, pause: unexpected}), toolingSha);
   }
+  // An optional read can fail before any candidate is pushed. The original
+  // selection still goes through the mandatory pre-push and pre-merge checks.
+  assert.equal(await selectBatch({...options, readRefs: () => null, pause: unexpected}), toolingSha);
   const next = change(zh + 'source.md', 'next');
+  let read = 0;
+  assert.equal(await selectBatch({...options, readRefs: () => read++ ? null : {master: next, dev: devSha},
+    pause() {}}), toolingSha);
   const check = (master, dev = devSha) => selectBatch({...options, readRefs: () => ({master, dev}), pause: unexpected});
   await assert.rejects(check(next, toolingSha), /dev/i);
   await assert.rejects(check(devSha), /master/i);
@@ -202,6 +208,25 @@ test('queued Guides edits allow an English body merge but never a mode change or
   git(cwd, 'update-index', '--chmod=+x', '--', file);
   git(cwd, 'commit', '-qm', 'mode change');
   assert.equal(await select(git(cwd, 'rev-parse', 'HEAD')), toolingSha);
+});
+
+test('queued Guides edits can include a topic refreshed from the already published master', async t => {
+  const {selectBatch} = require('./master-tooling-sync-batch');
+  const {cwd, devSha: oldBase, zh} = queuedDocs(t);
+  git(cwd, 'switch', '-qc', 'landing', oldBase);
+  const devSha = commit(cwd, 'landing', 'scripts/tool.js', 'already published\n', 'published tooling');
+  const toolingSha = commit(cwd, 'landing', zh + '.baseline.json', 'initial\n', 'initial docs edit');
+  git(cwd, 'switch', '-qc', 'topic', oldBase);
+  commit(cwd, 'topic', zh + 'source.md', 'translated text\n', 'topic edit');
+  git(cwd, 'merge', '-q', '--no-ff', devSha, '-m', 'merge master into topic');
+  git(cwd, 'switch', '-q', 'landing');
+  git(cwd, 'merge', '-q', '--no-ff', 'topic', '-m', 'merge reviewed translation');
+  const tip = git(cwd, 'rev-parse', 'HEAD');
+  const selected = await selectBatch({
+    cwd, devSha, toolingSha, environment: {...batchPush, GITHUB_SHA: toolingSha},
+    readRefs: () => ({master: tip, dev: devSha}), pause() {},
+  });
+  assert.equal(selected, tip);
 });
 
 test('queued Guides edits recompose from the same dev with the final master as second parent', t => {
