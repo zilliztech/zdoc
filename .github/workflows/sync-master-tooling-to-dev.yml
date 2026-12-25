@@ -277,7 +277,7 @@ jobs:
           # 90 minutes matches the child lane's own slowest job budget, and still
           # leaves time for merge and any post-sync Guides validation.
           wait_deadline=$((SECONDS + 5400))
-          # Overlap a credential-free, local-only dry run with the required site gate.
+          # The dry run uses only local Git objects. Image checks still issue read-only HEAD requests.
           # A miss, timeout or failed prebuild must leave the existing writer intact.
           prebuild_pid=''
           stop_prebuild() {

@@ -551,7 +551,7 @@ test('early rendering requires the original parents, merge tree, and exact publi
   assert.throws(() => assertEquivalent(cwd, {...proof, final: mode}))
 })
 
-test('early rendering is offline, bound to this run and consumed once by a clean final commit', async t => {
+test('early rendering uses local Git, is bound to this run and is consumed once by a clean final commit', async t => {
   const {makeSandbox, seal, restore} = require('./master-tooling-sync-guides-prebuild')
   const {cwd, git, env, candidate, merged, early, tip, files} = renderFixture(t)
   const final = tip(merged)
@@ -700,7 +700,15 @@ test('validation failure blocks a ready render and prebuild failure leaves the s
   shim('gh', `case "$1 $2" in
     "workflow run") exit 0 ;;
     "run list") echo 1234 ;;
-    "run view") echo "completed $CONCLUSION" ;;
+    "run view")
+      if [[ -n "$WAIT_FOR" ]]; then
+        for _ in $(seq 1 100); do
+          [[ -f "$RUNNER_TEMP/$WAIT_FOR" ]] && break
+          /bin/sleep 0.05
+        done
+        [[ -f "$RUNNER_TEMP/$WAIT_FOR" ]] || { echo 'completed timed_out'; exit 0; }
+      fi
+      echo "completed $CONCLUSION" ;;
     *) exit 1 ;;
   esac`)
   shim('timeout', 'shift 2; exec "$@"')
@@ -708,7 +716,7 @@ test('validation failure blocks a ready render and prebuild failure leaves the s
   shim('sha256sum', 'shasum -a 256 "$1"')
   const script = path.join(cwd, 'scripts/docs-workflow/master-tooling-sync-guides-prebuild.js')
   fs.mkdirSync(path.dirname(script), {recursive: true})
-  const run = (conclusion, success, enabled = 'true') => {
+  const run = (conclusion, success, enabled = 'true', slow = false) => {
     const temp = fs.mkdtempSync(path.join(env.RUNNER_TEMP, 'dispatch-'))
     const output = path.join(temp, 'output')
     fs.writeFileSync(script, `
@@ -717,18 +725,31 @@ test('validation failure blocks a ready render and prebuild failure leaves the s
       if (!${success}) process.exit(1)
       const cache = process.env.RUNNER_TEMP + '/guides-prebuild'
       fs.mkdirSync(cache)
-      fs.writeFileSync(cache + '/proof.json', 'proof')
+      if (${slow}) {
+        process.on('SIGTERM', () => {
+          fs.writeFileSync(cache + '/stopped', '')
+          process.exit(1)
+        })
+        fs.writeFileSync(cache + '/started', '')
+        setInterval(() => {}, 1000)
+      } else {
+        fs.writeFileSync(cache + '/proof.json', 'proof')
+      }
     `)
     const result = spawnSync('bash', ['-c', step.run], {cwd, encoding: 'utf8', timeout: 12000, env: {
       ...env, TMPDIR: temp, RUNNER_TEMP: temp, GITHUB_OUTPUT: output, PATH: bin + ':' + env.PATH,
       GH_TOKEN: 'test', AWS_SECRET_ACCESS_KEY: 'test', CONCLUSION: conclusion, AUTO_GUIDES: enabled,
+      WAIT_FOR: slow ? 'guides-prebuild/started' : conclusion === 'failure' ? 'guides-prebuild/proof.json' : '',
       CANDIDATE_SHA: zh, VALIDATION_WORKFLOW: 'site.yml', SYNC_BRANCH: 'test',
     }})
     assert.equal(result.status, conclusion === 'success' ? 0 : 1, result.stderr)
+    if (conclusion === 'failure') assert.ok(fs.existsSync(path.join(temp, 'guides-prebuild/proof.json')))
+    if (slow) assert.ok(fs.existsSync(path.join(temp, 'guides-prebuild/stopped')))
     return fs.readFileSync(output, 'utf8')
   }
   assert.match(run('success', true), /^run_id=1234\nrender_digest=[a-f0-9]{64}\n$/)
   assert.equal(run('success', false), 'run_id=1234\n')
   assert.equal(run('success', true, 'false'), 'run_id=1234\n')
   assert.equal(run('failure', true), 'run_id=1234\n')
+  assert.equal(run('success', true, 'true', true), 'run_id=1234\n')
 })
