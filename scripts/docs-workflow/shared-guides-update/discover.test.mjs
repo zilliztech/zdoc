@@ -1070,3 +1070,21 @@ test('findRetiredOpenPulls operates in git-toc mode without guides-uat-last-succ
     reasons: ['NO_RECORD_NOT_DELETION'],
   })
 })
+
+test('run 397 overlap sample blocks every eligible component including a late rename', async () => {
+  const f = inventory()
+  const groups = [['full-text-search'], ['decay-ranker-oveview'], ['text-match'], ['modify-collections'],
+    ['decompounder-filter', 'stop-filter']]
+  const lock = id => 'shared-docs/guides/pages/' + id + '/lock.yaml'
+  const inspect = pageIds => inspectBatchWriterScope({...f, expected:{master,dev,source:head}, pageIds, changedPageIds:pageIds,
+    target:'shared-update/' + 'b'.repeat(64), stage:stageRef})
+  const overlap = pull(2776, groups.flat().map(id => file(lock(id))))
+  for (const group of groups) {
+    f.pulls = []
+    assert.equal((await inspect(group)).status, 'clear')
+    f.pulls = [overlap]
+    assert.deepEqual((await inspect(group)).reasons, ['OPEN_UPDATE_PR_2776'])
+  }
+  f.pulls = [pull(2776,[{filename:'archive/old.md', previous_filename:lock('stop-filter'), status:'renamed'}])]
+  assert.deepEqual((await inspect(groups.at(-1))).reasons, ['OPEN_UPDATE_PR_2776'])
+})

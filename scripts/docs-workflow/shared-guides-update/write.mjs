@@ -756,6 +756,23 @@ export async function runWithJournal(work, append) {
   }
 }
 
+// Use only structured scope results. A journal reason may contain remote
+// exception text and can be truncated in the middle of a PR number.
+export function batchWriterHoldSummary(reasons) {
+  const conflicts = reasons.filter(reason => /^OPEN_UPDATE_PR_[1-9][0-9]{0,14}$/.test(reason))
+    .map(reason => reason.slice('OPEN_UPDATE_PR_'.length))
+  const lines = ['**Batch writer held before requesting any GitHub mutation.**']
+  if (conflicts.length) {
+    const links = conflicts.slice(0, 8).map(id => '[#' + id + '](https://github.com/' + repo + '/pull/' + id + ')')
+    lines.push('Check existing updates ' + links.join(', ') +
+      (conflicts.length > links.length ? ' and ' + (conflicts.length - links.length) + ' more' : '') + ' before retrying.')
+  }
+  const codes = reasons.filter(reason => /^[A-Z][A-Z0-9_]{0,95}$/.test(reason) && !reason.startsWith('OPEN_UPDATE_PR_'))
+  if (codes.length) lines.push(codes.slice(0, 8).map(code => '`' + code + '`').join(', '))
+  lines.push('See the retained writer journal for the hold reason.')
+  return lines.join('\n\n')
+}
+
 async function main() {
   need(process.argv.length === 2, 'Writer accepts no command-line arguments')
   const token = process.env.GH_TOKEN, workspace = process.env.GITHUB_WORKSPACE, temp = process.env.RUNNER_TEMP
@@ -769,6 +786,7 @@ async function main() {
     artifactId:mode === 'pilot' ? process.env.PREPARE_ARTIFACT_ID : undefined,
     archiveSha256:mode === 'pilot' ? process.env.PREPARE_ARTIFACT_DIGEST : undefined,...entry}) + '\n',{mode:0o600})
   const write = (name,bytes) => writeFileSync(join(dest,name),bytes,{flag:'wx',mode:0o600})
+  let batchReasons = []
   const result = await runWithJournal(async journal => {
     const ctx = mode === 'batch' ? batchWriterContext(process.env) : mode === 'retire' ? retireWriterContext(process.env) : context(process.env)
     need(typeof token === 'string' && token.length > 0, 'Job token unavailable')
@@ -805,6 +823,7 @@ async function main() {
         await contract.verifyBatchFinalFreshness({...manifest.fetch,pins:expected},Date.now(),undefined,AbortSignal.timeout(180000))
         const scope = await inspectBatchWriterScope({token,expected,writerMaster:ctx.master,event:ctx.event,pageIds,changedPageIds,target:targetRef,stage,...owned,
           onLivePins:pins => { liveMaster = pins.master }})
+        batchReasons = scope.reasons
         need(scope.status === 'clear' && scope.historyVerified, 'Batch writer paused: ' + scope.reasons.join(','))
       }
       const provenance = (s,signed) => {
@@ -855,7 +874,7 @@ async function main() {
   if (result.status === 'held') {
     write('held.json',JSON.stringify(result) + '\n')
     console.log('Held before requesting any GitHub mutation: ' + result.reason)
-    summary = 'Held before requesting any GitHub mutation. The retained writer journal contains the reason.'
+    summary = mode === 'batch' ? batchWriterHoldSummary(batchReasons) : 'Held before requesting any GitHub mutation. The retained writer journal contains the reason.'
   } else if (result.status === 'retired-closed' || result.status === 'retired-noop') {
     const closedNumbers = result.outcome?.closed?.map(item => '#' + item.prNumber) ?? []
     console.log('Retirement closure finished: ' + result.status + (closedNumbers.length ? ' (' + closedNumbers.join(', ') + ')' : ''))
@@ -870,4 +889,11 @@ async function main() {
   appendFileSync(process.env.GITHUB_OUTPUT,'status=' + result.status + '\n')
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  main().catch(error => { console.error(error.message); process.exitCode = 1 })
+  main().catch(error => {
+    if (process.env.SHARED_GUIDES_WRITER_MODE === 'batch' && process.env.GITHUB_STEP_SUMMARY) {
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+        'Batch writer failed. Verify the remote PRs and retained journal before retrying.\n')
+    }
+    console.error(error.message)
+    process.exitCode = 1
+  })

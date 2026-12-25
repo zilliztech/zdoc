@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { test } from 'node:test'
-import { authenticateBatchPrepare, authenticatePrepare, batchDraftMaterial, batchWriterContext, closeRetiredDrafts, context, createBatchDraft,
+import { batchWriterHoldSummary, authenticateBatchPrepare, authenticatePrepare, batchDraftMaterial, batchWriterContext, closeRetiredDrafts, context, createBatchDraft,
   createDraft, gitReader, inspectPreparedBatch, material, producerBundle, runWithJournal, stageSignedCandidate, verifySignature } from './write.mjs'
 
 const master = 'a'.repeat(40), dev = 'b'.repeat(40), k = 'c'.repeat(40), tree = 'd'.repeat(40), s = 'e'.repeat(40)
@@ -333,6 +333,20 @@ test('batch writer sends one signed Draft with two changed locks and one unchang
   assert.equal(result.status,'created')
   assert.equal(result.groupSha256,manifest.groupSha256)
   assert.deepEqual(fixture.calls,['tree','candidate','stage','sign','target','draft'])
+  // A repeat run sees the previous Draft before its first mutation. A
+  // conflict that appears after staging must still stop the final POST.
+  const duplicate = scenario({batch:true,expectedOverlays:overlays})
+  await assert.rejects(run({...duplicate.hooks, fresh:async () => {throw Error('OPEN_UPDATE_PR_8')}}), /OPEN_UPDATE_PR_8/)
+  assert.deepEqual(duplicate.calls, [])
+  for (const stopAt of [1,6]) {
+    const late = scenario({batch:true,expectedOverlays:overlays})
+    let checks = 0
+    await assert.rejects(run({...late.hooks, fresh:async () => {
+      if (++checks === stopAt) throw Error('OPEN_UPDATE_PR_2776')
+    }}), /OPEN_UPDATE_PR_2776/)
+    assert.equal(late.calls.length, stopAt - 1)
+    assert.equal(late.calls.includes('draft'), false)
+  }
   const scheduledMaterial = batchDraftMaterial(contract,{...ctx,acceptedRun:ctx.run},witness)
   const scheduledFixture = scenario({batch:true,expectedOverlays:overlays})
   const scheduledResult = await createBatchDraft({...scheduledFixture.hooks,candidate:{...scheduledMaterial,stage,targetRef}})
@@ -772,4 +786,13 @@ test('pilot context and createDraft support explicit non-default PILOT_PAGE and 
   assert.equal(customCtx.sourceSha, k)
   assert.throws(() => context({...env, PILOT_PAGE:'../bad'}), /Invalid pilot page/)
   assert.throws(() => context({...env, PILOT_SOURCE_SHA:'not-a-sha'}), /Invalid pilot source SHA/)
+})
+
+test('links only verified overlapping PR numbers and never interpolates exception text', () => {
+  const text = batchWriterHoldSummary(['OPEN_UPDATE_PR_2776', 'EXISTING_UPDATE_BRANCH',
+    'OPEN_UPDATE_PR_34\n::error::', 'OPEN_UPDATE_PR_0', 'raw [link](https://evil.invalid)'])
+  assert.match(text, /\[#2776\]\(https:\/\/github.com\/zilliztech\/zdoc\/pull\/2776\)/)
+  assert.match(text, /EXISTING_UPDATE_BRANCH/)
+  assert.doesNotMatch(text, /#34|::error::|#0|evil/)
+  assert.doesNotMatch(batchWriterHoldSummary([]), /existing updates/)
 })

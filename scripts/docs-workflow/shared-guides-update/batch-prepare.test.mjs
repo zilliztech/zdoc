@@ -1,3 +1,4 @@
+import {formatPreparation} from './batch-decision.mjs'
 import {createHash} from 'node:crypto'
 import {execFileSync, spawnSync} from 'node:child_process'
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, unlinkSync,
@@ -416,4 +417,111 @@ test('extracts strictly one regular shard.tar from a shard zip and rejects malfo
     'import sys, zipfile\nwith zipfile.ZipFile(sys.argv[1], "w") as z:\n zi = zipfile.ZipInfo("shard.tar")\n zi.external_attr = (0o120777 << 16)\n z.writestr(zi, b"/etc/passwd")',
     symZip])
   assert.throws(() => extractShardZipToTar(symZip, join(root, 'sym.tar')), /BATCH_PREPARE_SHARD_ZIP/)
+})
+
+function decisionFixture(t) {
+  const {paths} = fixture(t)
+  const save = data => writeFileSync(join(paths.evidence, 'decision.json'), JSON.stringify(data), {mode: 0o600})
+  const plan = {session: '3'.repeat(64), devSha: '4'.repeat(40), sourceSha: '5'.repeat(40)}
+  const raw = {kind: 'guides-batch-decision-v1',
+    base: {origin: batchOrigin, session: plan.session, pins: {master, dev: plan.devSha, source: plan.sourceSha}},
+    checkedPages: 134, globalReasons: ['CONFIG_SOURCE_NOT_FOUND'],
+    groups: ['advance', 'held', 'noop'].map((disposition, i) => ({selected: false, seeds: ['pr:3939'], dependencies: [],
+      pages: [{pageId: 'page-' + i, disposition, reasons: i === 1 ? ['PRODUCT_NAME_FOUND', 'MANUAL_RENDER_UNAVAILABLE'] : []}]})),
+    locations: [{pageId: 'missing-page', version: 'history', commit: producer, scope: 'batch', code: 'CONFIG_SOURCE_NOT_FOUND',
+      file: 'site/en/index.md', manual: 'guides-byoc', line: 14, evidence: '7'.repeat(64), message: '::error::private'}],
+    paths: [{pageIds: ['page-1'], seeds: ['pr:3939'], paths: ['site/en/demo.md'], commits: [master], reasons: ['PR_CHANGED_PATH_UNVERIFIED']}]}
+  return {paths, raw, plan, save}
+}
+
+test('preserves the settled hold and reports the actual global veto separately from local failures', t => {
+  const {paths, raw, plan, save} = decisionFixture(t)
+  const decision = {status: 'held', reasons: ['CONFIG_SOURCE_NOT_FOUND', 'PRODUCT_NAME_FOUND']}
+  save(raw)
+  const report = batchDecisionSummary(decision, paths, ctx, plan)
+  assert.deepEqual(report.reasons, decision.reasons)
+  assert.deepEqual(report.diagnostics.counts, {ready: 1, held: 1, unchanged: 1})
+  assert.equal(report.diagnostics.selected, null)
+  assert.deepEqual(report.diagnostics.globalReasons, ['CONFIG_SOURCE_NOT_FOUND'])
+  assert.equal(report.diagnostics.findings[0].line, 14)
+  assert.doesNotMatch(JSON.stringify(report), /private/)
+  const text = formatPreparation(report, false)
+  assert.match(text, /134 .* 3 .* 1 .* 1 .* 1/)
+  assert.match(text, /Some groups passed locally. No group was selected/)
+  assert.match(text, /missing-page.*history.*guides-byoc.*CONFIG_SOURCE_NOT_FOUND/)
+  assert.match(text, /page-1.*milvus-docs\/pull\/3939/)
+  assert.ok(text.includes('milvus-docs/commit/' + producer))
+  assert.doesNotMatch(text, /index.md/)
+  assert.doesNotMatch(text, /MANUAL_RENDER_UNAVAILABLE|::error::/)
+  assert.equal(existsSync(paths.upload), false)
+})
+
+test('shows the selected group independently from the read-only or scheduled writer intent', t => {
+  const {paths, raw, plan, save} = decisionFixture(t)
+  raw.globalReasons = []
+  raw.groups[0].selected = true
+  save(raw)
+  const report = batchDecisionSummary({status: 'prepared', pageCount: 1, changeCount: 1}, paths, ctx, plan)
+  assert.equal(report.diagnostics.selected.id, report.diagnostics.groups[0].id)
+  assert.match(formatPreparation(report, true), /Read-only run. No Draft was requested/)
+  assert.match(formatPreparation(report, false), /Check the writer job/)
+  assert.match(formatPreparation(report, true), /page-0.*advance/)
+  assert.doesNotMatch(formatPreparation(report, true), /Created|writer job/)
+  const lateHold = batchDecisionSummary({status: 'held', reasons: ['FETCH_UNAVAILABLE']}, paths, ctx, plan)
+  assert.match(formatPreparation(lateHold, false), /FETCH_UNAVAILABLE[\s\S]*Selected at closure/)
+})
+
+test('missing, oversized, stale or malformed details cannot overwrite the settled result or leak into Markdown', t => {
+  const {paths, raw, plan, save} = decisionFixture(t)
+  const decision = {status: 'held', reasons: ['CONFIG_SOURCE_NOT_FOUND']}
+  const unavailable = () => {
+    const report = batchDecisionSummary(decision, paths, ctx, plan)
+    assert.deepEqual(report, {...decision, diagnosticsStatus: 'unavailable'})
+    assert.match(formatPreparation(report, false), /Group breakdown unavailable/)
+  }
+  unavailable()
+  for (const bad of ['x'.repeat(1024 ** 2), {...raw, base: {...raw.base, session: '0'.repeat(64)}},
+    {...raw, groups: [...raw.groups, raw.groups[0]]}, {...raw, locations: [{...raw.locations[0], pageId: 'bad\n::error::'}]},
+    {...raw, globalReasons: ['X|[click](https://evil.invalid)']}]) {
+    save(bad)
+    unavailable()
+  }
+  raw.locations[0].file = '/private/folder'
+  raw.paths[0].paths = ['site/en/../../secret']
+  save(raw)
+  const report = batchDecisionSummary(decision, paths, ctx, plan)
+  assert.ok(report.diagnostics)
+  assert.doesNotMatch(JSON.stringify(report), /private|secret/)
+  unlinkSync(join(paths.evidence, 'decision.json'))
+  symlinkSync(join(paths.evidence, 'blobs'), join(paths.evidence, 'decision.json'))
+  unavailable()
+})
+
+test('bounds the displayed issues and keeps the complete roster in the artifact', t => {
+  const {paths, raw, plan, save} = decisionFixture(t)
+  raw.groups = []
+  raw.paths = []
+  raw.locations = Array.from({length: 25}, (_, i) => ({...raw.locations[0], pageId: 'page-' + i}))
+  save(raw)
+  const report = batchDecisionSummary({status: 'held', reasons: raw.globalReasons}, paths, ctx, plan)
+  assert.equal(report.diagnostics.findings.length, 25)
+  assert.match(formatPreparation(report, false), /13 more page\/reason pairs/)
+  assert.doesNotMatch(formatPreparation(report, false), /page-12/)
+})
+
+test('history warnings and unresolved group paths stay separate from a verified selection', t => {
+  const {paths, raw, plan, save} = decisionFixture(t)
+  const decision = {status: 'prepared', pageCount: 1, changeCount: 1}
+  raw.globalReasons = []
+  raw.groups[0].selected = true
+  raw.paths[0].scope = 'group'
+  raw.warnings = [{pageId:'page-1',code:'ADAPT_MDX_INVALID',evidence:'a'.repeat(64),commits:[master,producer]}]
+  save(raw)
+  const report = batchDecisionSummary(decision, paths, ctx, plan)
+  assert.equal(report.diagnostics.warnings.length, 1)
+  assert.equal(report.diagnostics.pathFindings[0].scope, 'group')
+  assert.match(formatPreparation(report, false), /2 historical warnings/)
+  raw.warnings[0].commits.push('::error::injected')
+  save(raw)
+  assert.deepEqual(batchDecisionSummary(decision, paths, ctx, plan), {...decision, diagnosticsStatus:'unavailable'})
 })

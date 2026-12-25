@@ -805,6 +805,116 @@ function preserveUnchangedCloudPublicationAuthority({ buildWorktree, baselineWor
   return false
 }
 
+// The planner still reserves upstream generation for TOC changes. Only an
+// append of new Cloud pages can borrow the existing no-upstream path. Check
+// the synthesized navigation too: an edit can move or relabel unrelated rows.
+function isCloudTocAppend(plan, previous, candidate) {
+  if (!plan.tocChanged || plan.rebuildAll || plan.sharedPages.length || !plan.cloudPages.length ||
+      !plan.reasons.every(reason => reason === 'toc-en-guides' || reason.startsWith('cloud-page:'))) return false
+  const pending = new Set(plan.cloudPages)
+  if (pending.size !== plan.cloudPages.length) return false
+  const seen = new Set()
+  const occupied = new Set(previous.navigation_records.map(row => row.slug))
+  let retained = 0
+  const comparable = row => {
+    const copy = structuredClone(row)
+    // These digests include the path index or inputs to the Cloud compiler.
+    // Shared identities are checked separately against the pinned receipts.
+    if (copy.cloud_page) delete copy.cloud_page.inputs_sha256
+    if (copy.shared_page) copy.shared_page = { group: copy.shared_page.group, page: copy.shared_page.page }
+    return copy
+  }
+  for (const row of candidate.navigation_records) {
+    if (!row.record_id || seen.has(row.record_id)) return false
+    seen.add(row.record_id)
+    const old = previous.navigation_records[retained]
+    if (old?.record_id === row.record_id) {
+      if (!isDeepStrictEqual(comparable(old), comparable(row))) return false
+      retained++
+    } else if (row.source_kind !== 'cloud-page' || row.placement_type !== 'canonical' ||
+        row.cloud_page?.page !== row.slug || occupied.has(row.slug) || !pending.delete(row.slug)) return false
+  }
+  return retained === previous.navigation_records.length && pending.size === 0
+}
+
+// rewrite.ts only consults Cloud slugs after shared and explicit mappings.
+// For an already successful render, a strict superset cannot change a link:
+// an absent slug would have failed resolution. Prove the old files are still
+// byte-identical, and use the renderer's own reader to reject slug collisions.
+async function verifyCloudPageIndex({
+  baselineRoot, devFiles, previousSnapshot, receiptsByRecordId, baselineAuthority, cloudPages,
+}) {
+  if (baselineAuthority.cache_eligible !== true || baselineAuthority.fallbacks.length) return false
+  const current = new Map(devFiles.map(file => [file.path, file.sha256]))
+  const paths = renderIdentity.devMdPaths(devFiles)
+  const added = new Set()
+  for (const { inputs } of receiptsByRecordId.values()) {
+    if (!Object.hasOwn(inputs.fetch, 'active')) return false
+    const previous = new Map(inputs.dev.files.map(file => [file.path, file.sha256]))
+    const original = renderIdentity.devMdPaths(inputs.dev.files)
+    if (!original.length || original.some(file => !previous.get(file) || previous.get(file) !== current.get(file))) return false
+    for (const file of paths) if (!previous.has(file)) added.add(file)
+  }
+  // The Cloud validator checks each listed receipt. Also require coverage of
+  // the old snapshot so an omitted page cannot supply an unverified path.
+  const published = new Map(cloudPages.map(page => [page.page_url, page]))
+  if (published.size !== cloudPages.length) return false
+  const owners = new Map()
+  for (const row of previousSnapshot.records) {
+    if (row.source_kind !== 'cloud-page' || row.placement_type !== 'canonical') continue
+    const identity = row.cloud_page
+    const page = published.get(identity.page_url)
+    if (page?.status !== 'published' || page.page !== identity.page || page.record !== identity.record ||
+        !page.inputs_sha256 || page.inputs_sha256 !== identity.inputs_sha256 ||
+        !isDeepStrictEqual(page.outputs.map(out => out.path).sort(), [...row.output_paths].sort())) return false
+    published.delete(identity.page_url)
+    for (const output of page.outputs) {
+      if (owners.has(output.path) || current.get(output.path) !== output.sha256) return false
+      owners.set(output.path, row.slug)
+    }
+  }
+  if (published.size) return false
+  if (!added.size) return true
+  const { sharedGroupConfig } = require('../../packages/docs-tooling/src/lark/sharedGroups')
+  const { createZdocContentReader } = loadTypeScript(
+    path.resolve(__dirname, '../../packages/docs-tooling/src/shared-docs/adapters/zdoc-content.ts'),
+  )
+  for (const { contentRoot } of sharedGroupConfig('guides').byManual.values()) {
+    if (![...added].some(file => file.startsWith(contentRoot + '/'))) continue
+    const reader = createZdocContentReader({ checkout: baselineRoot, manualDirectory: contentRoot })
+    for (const page of await reader.listPages()) {
+      const file = contentRoot + '/' + page.path
+      if (added.has(file) && owners.get(file) === page.slug) added.delete(file)
+    }
+  }
+  return added.size === 0
+}
+
+async function checkSharedReuse(options, sitePlan, hasPreparationWork) {
+  if (!hasPreparationWork || !sitePlan.needsUpstreamMilvusRepo) {
+    return canSkipSharedGeneration({ ...options, allowDevPageIndexDrift: !sitePlan.needsUpstreamMilvusRepo })
+  }
+  const miss = { skip: false, noSharedPages: false, reason: sitePlan.rebuildAll ? 'rebuild-all' : 'needs-upstream-milvus-repo' }
+  try {
+    if (!isCloudTocAppend(sitePlan, options.preparation.previous_snapshot, options.candidateSnapshot)) return miss
+    const match = canSkipSharedGeneration({ ...options, allowDevPageIndexDrift: true })
+    if (!match.skip) return match
+    if (!isDeepStrictEqual(match.previousSnapshot, options.preparation.previous_snapshot)) return miss
+    const cloud = cloudSources.validateCloudPublication({
+      workspace: options.baselineRoot,
+      snapshotPath: path.join(options.baselineRoot, EN_SNAPSHOT_PATH),
+    })
+    if (!cloud.cache_eligible) return miss
+    const publication = readJsonIfExists(path.join(options.baselineRoot, CLOUD_PUBLICATION_AUTHORITY_PATH))
+    if (await verifyCloudPageIndex({
+      ...match, baselineRoot: options.baselineRoot, devFiles: options.preparation.dev_files, cloudPages: publication.pages,
+    })) return match
+  } catch {
+    // This proof is optional. The ordinary generator owns errors and recovery.
+  }
+  return { ...miss, reason: 'cloud-page-index-unverified' }
+}
+
 async function buildAndValidateEnglishSite({
   timing,
   production,
@@ -858,17 +968,13 @@ async function buildAndValidateEnglishSite({
         (preparation.leftover_directories || []).length > 0),
   )
 
-  const skipCheck =
-    !hasPreparationWork || (!sitePlan.needsUpstreamMilvusRepo && !forceSharedRebuild)
-      ? canSkipSharedGeneration({
-          preparation,
-          candidateSnapshot,
-          baselineRoot: baselineWorktree,
-          imageBaseUrl: enImageBaseUrl,
-          allowDevPageIndexDrift: !sitePlan.needsUpstreamMilvusRepo && !forceSharedRebuild,
-          prefetchBaselineSnapshot: production,
-        })
-      : { skip: false, noSharedPages: false, reason: forceSharedRebuild ? 'rebuild-all' : 'needs-upstream-milvus-repo' }
+  const skipCheck = await checkSharedReuse({
+    preparation,
+    candidateSnapshot,
+    baselineRoot: baselineWorktree,
+    imageBaseUrl: enImageBaseUrl,
+    prefetchBaselineSnapshot: production,
+  }, sitePlan, hasPreparationWork)
 
   let sharedBundle = null
   let sharedSkipped = false
@@ -2546,6 +2652,8 @@ module.exports = {
   loadOwnershipContractFromCommit,
   seedWorktreeFromBaseline,
   canSkipSharedGeneration,
+  isCloudTocAppend,
+  verifyCloudPageIndex,
   refineInheritedPublishPlan,
   siteHasOutputDelta,
   mirrorAndStageSiteOutputs,
