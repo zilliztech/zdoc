@@ -1442,6 +1442,26 @@
       "reason": "Translation agent, chunking, review, and recovery-artifact logic are covered by the Translation unit/integration suite."
     },
     {
+      "id": "atomic-publication-replacement",
+      "paths": [
+        "packages/docs-tooling/src/publication/atomicReplace*"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/publication/atomicReplace.test.ts packages/docs-tooling/src/publication/buildFence.integration.test.ts packages/docs-tooling/src/workflows/run.test.ts --pool=forks --isolate --maxWorkers=1"
+      ],
+      "harnesses": [
+        "pnpm test:replay:all"
+      ],
+      "gates": [
+        "pnpm test:workflow-matrix",
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm typecheck",
+        "pnpm test:workflow-policy",
+        "git diff --check"
+      ],
+      "reason": "The complete ownership set must remain fenced and validated through replacement, rollback and recovery, including unchanged files kept in place by Chinese Guides."
+    },
+    {
       "id": "publication-group-manifest-evidence",
       "paths": [
         "packages/docs-tooling/src/workflows/run.ts",

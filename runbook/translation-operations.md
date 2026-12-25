@@ -117,6 +117,14 @@ The Python check uses `python3` to parse fenced examples without running them. D
 
 When a PR edits both a Chinese page and its configured English source directory, the preview artifact records the source commit, English directory and Chinese file hash in `report.json` under `sourcePair`. The record identifies the files under review. The scheduler still compares the Chinese with the verified published English after publication. A source edit alone never advances the published baseline.
 
+### Chinese Guides CI
+
+Submit **Approve** on the current commit after reviewing the Chinese page. On a same-repository `github-actions[bot]` translation PR targeting `master`, the review starts `localized-docs-validate`, `write-review-approval`, `shared-docs-validate` and `cloud-docs-validate`. The localized check verifies the live review and any required findings. A failure at **Check translation approval** before review means the page still needs a decision.
+
+Wait for all four checks and the **Site validation gate** under the localized review workflow. Site validation starts after the localized check verifies approval. It rehearses the reviewed head against master and dev. New commits require fresh review. Dismissing a review or requesting changes rechecks the approval gate.
+
+GitHub may also display **Approve workflows to run** for the original PR event. Check the current commit and merge status. If GitHub still blocks the merge on held checks, verify the changes and authorize those workflows. They run separately from review checks. Merge manually only after validation succeeds.
+
 ### Record a finding
 
 The validation report and both channel previews remain available when only review decisions are pending. Work on the PR branch. Expand the finding and use its page, ID and suggested command. Set `REVIEW_NOTE` to a specific explanation of the correction or the verified source of the decision. For example, after correcting a button description, run the command with the ID from your PR.

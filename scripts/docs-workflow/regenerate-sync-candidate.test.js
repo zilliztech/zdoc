@@ -25,7 +25,7 @@ const LIVE_DECLARATIONS = Object.freeze({
   rest: ['zh-CN', 'ja-JP'],
   cli: ['zh-CN', 'ja-JP'],
   terraform: ['zh-CN', 'ja-JP'],
-  'cloud-sdk': ['zh-CN'],
+  'cloud-sdk': ['zh-CN', 'ja-JP'],
 });
 // The pre-flip terraform declaration (zh-CN only): used by the drift-message
 // and regression tests that model a lane whose publication has not activated
@@ -150,6 +150,8 @@ function fakeRunner(root, {pagesChange = true, inventoryChanges = true, extraWri
       }
       if (isStage(step, 'en', 'publish', 'cloud-sdk')) {
         if (pagesChange) write(root, 'content/en/reference/cloud-sdk/index.md', 'cloud-sdk en page\n');
+        if (pagesChange) write(root, 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk/index.md', 'cloud-sdk ja page\n');
+        write(root, 'generated/ja-JP/manifests/cloud-sdk-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
         write(root, 'generated/en/manifests/cloud-sdk-derivation.json', `{"fragmentHashes":{"new":"2"},"toolingSha":"${options.env.ZDOC_REST_TOOLING_SHA}"}\n`);
       }
       if (isStage(step, 'zh-CN', 'publish', 'cloud-sdk')) {
@@ -229,7 +231,7 @@ test('regenerates REST outputs into the amended merge commit and reconciles refe
     [INVENTORY, EN_REFERENCE_MANIFEST, ZH_REFERENCE_MANIFEST].sort(),
   );
   const restDiff = git(root, 'diff', '--name-only', `${dev}..${result.restCandidateSha}`).split('\n').sort();
-  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js', 'content/en/reference/terraform/resources/zillizcloud_cluster.md', JA_TERRAFORM_PAGE, 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/terraform-derivation.json', 'content/zh-CN/reference/terraform/resources/zillizcloud_cluster.md', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'content/en/reference/cloud-sdk/index.md', 'content/zh-CN/reference/cloud-sdk/index.md', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
+  assert.deepEqual(restDiff, [FRAGMENT, EN_PAGE, EN_NEW_PAGE, JA_PAGE, ...REST_MANIFESTS, 'content/en/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'content/zh-CN/reference/cli/cli/CloudManagement/CloudManagement-Cluster/Cluster-list.md', 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/zh-CN/sidebars/cli.sidebar.js', 'content/en/reference/terraform/resources/zillizcloud_cluster.md', JA_TERRAFORM_PAGE, 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/terraform-derivation.json', 'content/zh-CN/reference/terraform/resources/zillizcloud_cluster.md', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk/index.md', 'content/en/reference/cloud-sdk/index.md', 'content/zh-CN/reference/cloud-sdk/index.md', 'generated/ja-JP/manifests/cloud-sdk-derivation.json', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
   assert.equal(git(root, 'status', '--porcelain', '--untracked-files=all'), '');
   assert.equal(fs.readFileSync(path.join(root, PRESERVED_PAGE), 'utf8'), 'preserved landing\n');
 
@@ -250,7 +252,7 @@ test('skips reference reconciliation and the child commit when only derivation m
   assert.deepEqual(result.reconcileChanges, []);
   assert.equal(result.candidateSha, result.restCandidateSha);
   assert.deepEqual(git(root, 'rev-list', '--parents', '-n', '1', result.candidateSha).split(' ').slice(1).sort(), [dev, tooling].sort());
-  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/terraform-derivation.json', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
+  assert.deepEqual(result.restChanges, [...REST_MANIFESTS, 'generated/en/manifests/cli-derivation.json', 'generated/ja-JP/manifests/cli-derivation.json', 'generated/zh-CN/manifests/cli-derivation.json', 'generated/en/manifests/terraform-derivation.json', 'generated/en/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/terraform-derivation.json', 'generated/zh-CN/manifests/terraform-derivation.json', 'generated/zh-CN/sidebars/terraform.sidebar.js', 'generated/ja-JP/manifests/cloud-sdk-derivation.json', 'generated/en/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/manifests/cloud-sdk-derivation.json', 'generated/zh-CN/sidebars/cloud-sdk.sidebar.js'].sort());
   verifySyncCandidate({cwd: root, devSha: dev, toolingSha: tooling, candidateSha: result.candidateSha, contract});
 });
 
