@@ -2535,6 +2535,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cloud-providers-and-regions.md",
       "translatedAt": "2026-12-16T18:16:59.032Z"
     },
+    "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md": {
+      "sourceHash": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/create-and-manage-notebooks.md",
+      "translatedAt": "2026-12-25T06:58:04.072Z"
+    },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "9cc075665236536b80b471884c86fd47082ee11b5093271a5815c9d94fd6231d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cu-types-explained.md",
@@ -2864,6 +2869,11 @@
       "sourceHash": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/what-is-zilliz-studio.md",
       "translatedAt": "2026-12-23T16:21:16.498Z"
+    },
+    "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md": {
+      "sourceHash": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/zilliz-studio-gallery.md",
+      "translatedAt": "2026-12-25T06:58:04.072Z"
     },
     "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md": {
       "sourceHash": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",
