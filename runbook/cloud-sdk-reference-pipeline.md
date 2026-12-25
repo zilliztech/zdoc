@@ -340,18 +340,14 @@ writes nothing and lists the exact pending keys in `translation-pending.json`.
 The offline P3b contract (PR-7) extends the overlay beyond `summaries` to
 curated docstrings, per-parameter descriptions keyed by stable
 method/parameter identity and the shared `transportParameters` prose for both
-`zh-CN` and `ja-JP`. It is opt-in through `translation.overlay.scope: full`
-in the lane config — the committed default stays `summaries`, and the
-`--translation-scope` / `CLOUD_SDK_TRANSLATION_SCOPE` override for one run
-defaults to that lane config value — and only translates merged reviewed English:
-missing curation or `seed`/`agent_proposed` entries are reported as
+`zh-CN` and `ja-JP`. The lane uses `translation.overlay.scope: full` and translates only merged reviewed English.
+Any missing curation or `seed`/`agent_proposed` entries are reported as
 `pending-english-review` and block `stage`/`apply`/`publish`. Translation
 provenance is section-keyed with `sourceHash`/`sourceKind` stale detection;
 pending artifacts carry per-section counts, and multi-locale runs also write
 `translation-pending.ja-JP.json`. The staging smoke generates `en`, `zh-CN`
-and `ja-JP` when full scope is enabled. The manual registry still publishes
-zh-CN only (`localizedSites: ['zh-CN']`); ja-JP publication is a separate
-activation step, and no live model call is enabled by the offline contract.
+and `ja-JP` when full scope is enabled. The English publication owns the Japanese
+output. Generating pages from committed translations makes no model calls.
 
 ### P3b production enablement (PR-8)
 
@@ -362,8 +358,7 @@ lane config `translation.p3b.enabled`. An enabled run activates the full
 scope, processes zh-CN + ja-JP in the same refresh (H.13/H.14), and fails
 closed on any pending key exactly like PR-7; an explicit
 `--translation-scope summaries` together with the switch is a conflict error.
-With the switch off, every run stays on the legacy summaries-only behavior
-byte-identically, and P3b limits/pilot/replay never apply.
+With the switch off, the lane still uses its configured full scope.
 
 Per-run controls (lane config `translation.p3b`, env vars
 `CLOUD_SDK_P3B_TRANSLATION_*`, or the matching CLI flags):
@@ -399,21 +394,12 @@ docusaurus-i18n model): while `translation.overlay.scope: full` is committed,
 `publish-group --site en --group cloud-sdk` also generates
 `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/cloud-sdk` and
 `generated/ja-JP/manifests/cloud-sdk-derivation.json`, both gated by the same
-fail-closed completeness check. Activation checklist (one reviewed PR):
+fail-closed completeness check. Keep the following settings together in a single reviewed PR whenever changing publication.
 
-1. Land complete reviewed English curation and complete zh/ja overlays plus
-   provenance (P3b `report` must be complete for both locales).
-2. Flip `translation.overlay.scope` to `full` in the cloud-sdk lane config,
-   and add the two ja-JP paths above to `deploy/contracts/master-tooling-sync.json`
-   (`devOwnedPaths`/derived sets) in the same change.
-3. Also flip `translation.publication_locales` to `[zh-CN, ja-JP]` and add the
-   cloud-sdk ja group to `scripts/docs-workflow/sync-derived-paths.js` — the
-   sync publication does not regenerate ja outputs until both exist (see
-   README "Locale activation lockstep"; `check:sync-policy` fails the PR when
-   the declaration and the contract disagree).
-3. Verify `pnpm test:cloud-sdk-publication-contract`, `pnpm test:cloud-sdk-upstream`,
-   and the en/zh/ja publish-group validations, then let the master→dev sync
-   propagate. Until the flip, every build stays byte-identical.
+1. Verify the full-scope translation report has no pending keys for either locale.
+2. Keep `translation.overlay.scope: full` and `translation.publication_locales: [zh-CN, ja-JP]` in the lane config.
+3. Include both paths in the cloud-sdk Japanese group in `scripts/docs-workflow/sync-derived-paths.js` and in `candidateDerivedPaths` in `deploy/contracts/master-tooling-sync.json`.
+4. Run `pnpm check:sync-policy`, `pnpm test:cloud-sdk-publication-contract` and `pnpm test:cloud-sdk-upstream`. Validate both sites with the lane's publish-group commands and verify the Japanese pages and manifest after master→dev sync.
 
 ## When the watchdog fails
 
