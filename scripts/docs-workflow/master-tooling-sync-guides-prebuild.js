@@ -220,7 +220,8 @@ async function prebuild(env, root, publish) {
     return false
   }
 
-  const cache = path.join(fs.realpathSync(env.RUNNER_TEMP), 'guides-prebuild')
+  const runnerTemp = fs.realpathSync(env.RUNNER_TEMP)
+  const cache = path.join(runnerTemp, 'guides-prebuild')
   fs.mkdirSync(cache, {mode: 0o700})
   const repo = makeSandbox(root, cache, candidate)
   const {validation} = require('./master-tooling-sync-guides')
@@ -230,8 +231,11 @@ async function prebuild(env, root, publish) {
   const environment = {...env, RUNNER_TEMP: cache, DOCUSAURUS_NO_PERSISTENT_CACHE: '1'}
   delete environment.GITHUB_OUTPUT
   delete environment.GITHUB_STEP_SUMMARY
+  // Docusaurus hashes paths relative to the linked workspace dependencies.
+  // Give mkdtemp the writer's parent directory to avoid changing CSS class
+  // names. Git state and command outputs stay private under the cache.
   const result = await publish({
-    repositoryRoot: repo, dependencyRoot: root, runnerTemp: cache, environment,
+    repositoryRoot: repo, dependencyRoot: root, runnerTemp, environment,
     remote: 'offline', targetBranch: 'dev', production: true, dryRun: true, maxAttempts: 1,
     masterSha: master, expectedDevSha: candidate, runId: expected.run.run_id,
     zhImageBaseUrl: validateImageBaseUrl(env.ZH_CN_IMAGE_BED_URL),

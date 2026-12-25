@@ -2975,8 +2975,15 @@ test.describe('Chinese Guides candidate rendering', () => {
       assert.equal(options.production, true)
       assert.equal(options.expectedDevSha, env.CANDIDATE_SHA)
       assert.equal(options.remote, 'offline')
-      assert.notEqual(options.runnerTemp, env.RUNNER_TEMP)
-      assert.equal(options.environment.RUNNER_TEMP, options.runnerTemp)
+      // Keep the same relative path to linked workspace modules as the writer.
+      // Only the private Git state and validation outputs belong under the cache.
+      const runner = fs.realpathSync(env.RUNNER_TEMP)
+      const cache = path.join(runner, 'guides-prebuild')
+      assert.equal(options.runnerTemp, runner)
+      assert.equal(options.environment.RUNNER_TEMP, cache)
+      assert.equal(options.repositoryRoot, path.join(cache, 'repo'))
+      assert.equal(options.dependencyRoot, cwd)
+      assert.equal(fs.existsSync(path.join(runner, 'guides-checks')), false)
       assert.equal(options.environment.GITHUB_OUTPUT, undefined)
       assert.equal(options.environment.DOCUSAURUS_NO_PERSISTENT_CACHE, '1')
       assert.equal(options.imageUploadEnvironment, undefined)
