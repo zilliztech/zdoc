@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/pymilvus/v3.0.x",
       "current": "b806f9e7589680ab11304a1af1045af49b0d37cc",
-      "next": "b806f9e7589680ab11304a1af1045af49b0d37cc"
+      "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+      "zdoc": "d05d0fb86f02e090ff481a9c671f0a2ce63b70b1"
     },
     "config": {
       "files": [
@@ -2211,7 +2211,7 @@
       "channel": "current",
       "output": {
         "path": "python/MilvusClient/Collections/Collections-alter_collection_properties.md",
-        "sha256": "2602a077b96dfd953cd6492b71ba7bf07e8577abd28fc56f78e6a4198ba03d8a"
+        "sha256": "31c7a32fe39702905f14c690dba8f3349f310a48d2e649ec8c6da066c4f57a61"
       }
     },
     {
@@ -4632,7 +4632,7 @@
     },
     {
       "path": "python/MilvusClient/Collections/Collections-alter_collection_properties.md",
-      "sha256": "2602a077b96dfd953cd6492b71ba7bf07e8577abd28fc56f78e6a4198ba03d8a"
+      "sha256": "31c7a32fe39702905f14c690dba8f3349f310a48d2e649ec8c6da066c4f57a61"
     },
     {
       "path": "python/MilvusClient/Collections/Collections-create_alias.md",
