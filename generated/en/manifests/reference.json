@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "15cfd6381c23b45c56da28b46bef8f5312b301ba",
+  "sourceCommit": "5b2ddd82c446775e6c56970e5e12b89bd1e22f51",
   "records": [
     {
       "manual": "cli",
@@ -4320,7 +4320,7 @@
     {
       "manual": "go",
       "sourcePath": "content/en/reference/api/go/go/Collection/Collection-AlterCollectionProperties.md",
-      "sourceHash": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288"
+      "sourceHash": "751ec5f82b5978c554ffa16f4df8f0f75ec20870975840477865bde9369b3c72"
     },
     {
       "manual": "go",
@@ -5365,7 +5365,7 @@
     {
       "manual": "java",
       "sourcePath": "content/en/reference/api/java/java/Collections/Collections-alterCollectionProperties.md",
-      "sourceHash": "7b92d63e04db6d6b42d74b08d9061d4fe740b0dd176b4ef3c6f212f6e36f8d6a"
+      "sourceHash": "75cd37bf64669f9f8a14a9b1bc97a0ab5f5eb7c2a4541e7462487dc6cb5900f1"
     },
     {
       "manual": "java",
@@ -7915,7 +7915,7 @@
     {
       "manual": "python",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_properties.md",
-      "sourceHash": "2602a077b96dfd953cd6492b71ba7bf07e8577abd28fc56f78e6a4198ba03d8a"
+      "sourceHash": "31c7a32fe39702905f14c690dba8f3349f310a48d2e649ec8c6da066c4f57a61"
     },
     {
       "manual": "python",
@@ -10460,7 +10460,7 @@
     {
       "manual": "rust",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-alter_collection_properties.md",
-      "sourceHash": "e1bd3ff3672add3c395282bd06619703dab1de6996e50739dee0846139428cda"
+      "sourceHash": "c538006a2d13e3d543afd5a9b719a9440faa1d14c9c86a5a8d6fd1fc7b378229"
     },
     {
       "manual": "rust",
