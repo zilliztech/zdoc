@@ -154,3 +154,76 @@ test('evidence upload and the step summary run even when the paid run fails clos
 test('the overlay workflow never reads the refresh dispatch PAT', () => {
     assert.doesNotMatch(overlaySource, /REST_UPSTREAM_REFRESH_PAT/)
 })
+
+test('the optional target_ref input defaults to the standalone master mode', () => {
+    const inputs = (overlay.on ?? overlay[true] ?? {}).workflow_dispatch.inputs
+    assert.equal(inputs.target_ref.type, 'string')
+    assert.equal(inputs.target_ref.required, false)
+    assert.equal(inputs.target_ref.default, '')
+    assert.match(inputs.target_ref.description, /cloud-sdk-upstream-refresh\/<slug>-<hex>/)
+})
+
+test('the target resolver defaults to master and only accepts refresh-branch shapes', () => {
+    const job = overlay.jobs['translate-overlay']
+    const resolver = stepNamed(job, 'Resolve the overlay target ref')
+    assert.equal(resolver.id, 'overlay_target')
+    assert.equal(resolver.env.TARGET_REF_INPUT, "${{ inputs.target_ref || '' }}")
+    const run = resolver.run || ''
+    assert.doesNotMatch(run, /\$\{\{/)
+    assert.match(run, /target_ref=master/)
+    assert.match(run, /target_mode=master/)
+    assert.match(run, /target_mode=branch/)
+    assert.match(run, /cloud-sdk-upstream-refresh\/\*\)/)
+    assert.match(run, /-\[0-9a-f\]|end in -<7-40 hex>/)
+    assert.match(run, /-gt 40/)
+    assert.match(run, /-lt 7/)
+    // The resolver must reject bare master and foreign prefixes.
+    assert.match(run, /must be empty or a cloud-sdk-upstream-refresh/)
+})
+
+test('the checkout rides the resolved target ref, not a hardcoded branch', () => {
+    const job = overlay.jobs['translate-overlay']
+    const checkout = job.steps.find(step => step.uses === 'actions/checkout@v5')
+    assert.ok(checkout, 'the checkout step must exist')
+    assert.equal(checkout.with.ref, '${{ steps.overlay_target.outputs.target_ref }}')
+    assert.equal(checkout.with['fetch-depth'], 0)
+})
+
+test('the in-place guard fails closed unless the target branch has an open master PR', () => {
+    const job = overlay.jobs['translate-overlay']
+    const guard = stepNamed(job, 'Guard the overlay target branch')
+    assert.equal(guard.id, 'target_guard')
+    assert.equal(String(guard.if || '').trim(), "${{ steps.overlay_target.outputs.target_mode == 'branch' }}")
+    const run = guard.run || ''
+    assert.match(run, /--head "\$TARGET_REF"/)
+    assert.match(run, /baseRefName == "master"/)
+    assert.match(run, /has no open PR against master/)
+    assert.match(run, /pr_number=/)
+    // The guard must run before both locale stages.
+    for (const name of ['Run the zh-CN overlay translation stage', 'Run the ja-JP overlay translation stage']) {
+        assert.ok(job.steps.indexOf(guard) < job.steps.findIndex(step => step.name === name), name)
+    }
+})
+
+test('the two deliveries are mutually exclusive and the in-place push never force-updates', () => {
+    const job = overlay.jobs['translate-overlay']
+    const prStep = stepNamed(job, 'Open the overlay translation Draft PR')
+    assert.equal(
+        String(prStep.if || '').trim(),
+        "${{ steps.delivery.outputs.changed == 'true' && steps.overlay_target.outputs.target_mode == 'master' }}",
+    )
+    const push = stepNamed(job, 'Push the overlay translations to the refresh PR')
+    assert.equal(
+        String(push.if || '').trim(),
+        "${{ steps.delivery.outputs.changed == 'true' && steps.overlay_target.outputs.target_mode == 'branch' }}",
+    )
+    assert.equal(push.env.GITHUB_TOKEN, '${{ github.token }}')
+    assert.equal(push.env.TARGET_REF, '${{ steps.overlay_target.outputs.target_ref }}')
+    assert.equal(push.env.PR_NUMBER, '${{ steps.target_guard.outputs.pr_number }}')
+    const run = push.run || ''
+    assert.match(run, /git commit -m "docs\(cloud-sdk\): stage zh\/ja overlay translations \(translated\)"/)
+    assert.match(run, /HEAD:refs\/heads\/\$\{TARGET_REF\}/)
+    assert.doesNotMatch(run, /--force|gh pr create|gh pr merge|--auto-merge/)
+    assert.match(run, /dispatch-pr-validation\.js/)
+    assert.match(run, /localized-docs-validate\.yml/)
+})
