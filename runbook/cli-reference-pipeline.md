@@ -93,7 +93,9 @@ before any paid stage. The gate refuses when an open refresh PR already exists.
 The resulting PR moves the command fragments, `fragment-inventory.json`,
 `cli-upstream-skeleton.json` and `cli-upstream-lock.json` together (lock last)
 and carries the gap report plus the narrative/pending-translation list, which
-is the triage input for review. Hidden commands stay ledger-gated, and a new
+is the triage input for review. Reviewers adjudicate seeded and hidden
+commands with the short commands in
+[cloud-only PR adjudication](cloud-only-pr-adjudication.md). Hidden commands stay ledger-gated, and a new
 command whose group has no existing category mapping fails closed.
 
 Missing or changed zh-CN `x-i18n` keys are completed in the same refresh/PR by

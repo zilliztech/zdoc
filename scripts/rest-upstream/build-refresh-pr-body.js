@@ -25,6 +25,10 @@
 
 const fs = require('node:fs')
 const path = require('node:path')
+const {
+  makeItem,
+  renderItemsFromReport,
+} = require('../../packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication')
 
 const BODY_BUDGET = 60000
 const HARD_BODY_CAP = 65000
@@ -1734,6 +1738,18 @@ function buildRefreshPrBody({
       verdictLine,
       '',
       ...atAGlanceLines,
+      '',
+      renderItemsFromReport({
+        lane: 'rest',
+        source,
+        items: ledgerDrafts.map(entry => makeItem({
+          lane: 'rest',
+          kind: 'new-operation',
+          naturalKey: entry.opKey || entry.id || '(unknown)',
+          mode: 'report',
+          summary: entry.reason || 'deferred',
+        })),
+      }).trimEnd(),
       '',
       '### Review checklist',
       '',
