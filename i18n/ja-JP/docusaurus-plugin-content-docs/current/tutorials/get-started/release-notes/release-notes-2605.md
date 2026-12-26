@@ -31,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## [BYOC] マルチデータプレーン対応
+        ## [BYOC] マルチデータプレーン対応\{#byoc-multi-dataplane-support}
 
         Zilliz Cloud BYOC は、単一のプロジェクト内で複数のデータプレーンをサポートするようになりました。BYOC プロジェクトは複数のリージョンにまたがることができ、各データプレーンはリージョン固有のインフラストラクチャ単位を表します。
 

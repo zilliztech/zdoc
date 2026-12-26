@@ -31,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v3.0.x パブリックプレビュー
+        ## Milvus v3.0.x パブリックプレビュー\{#milvus-v30x-public-preview}
 
         Milvus v3.0.x が Zilliz Cloud の Dedicated クラスターでパブリックプレビューとして利用可能になりました。このリリースでは、より柔軟なスキーマ変更、より強力なテキスト処理、クエリと検索のためのサーバー側の並べ替えおよび集計が提供されます。試すには、Milvus v2.6.x を実行する Dedicated クラスターをデプロイするか使用したうえで、クラスターの Overview ページで **Try Preview Features** を選択します。詳細は、[プレビュー機能向けにクラスターをアップグレード](/docs/manage-cluster) を参照してください。
 

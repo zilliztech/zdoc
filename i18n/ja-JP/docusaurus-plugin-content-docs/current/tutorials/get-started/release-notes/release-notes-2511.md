@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Business Critical プランの提供開始
+        ## Business Critical プランの提供開始\{#business-critical-plan-availability}
 
         Zilliz Cloud は、最高水準のセキュリティ、コンプライアンス、可用性を必要とする組織向けに、**Business Critical** プランを提供するようになりました。既存の HIPAA および SOC 2 Type II への準拠準備に加え、このプランでは、Global クラスター、自動フェイルオーバーを備えたマルチリージョンレプリケーション、ポイントインタイムリカバリ（PITR）などの高度な機能を提供し、グローバル規模でより強固なデータ保護、規制への適合、運用レジリエンスを実現します。詳細の確認や、このプランがお使いの環境に適しているかの評価については、[お問い合わせください](https://zilliz.com/contact-sales)。
 

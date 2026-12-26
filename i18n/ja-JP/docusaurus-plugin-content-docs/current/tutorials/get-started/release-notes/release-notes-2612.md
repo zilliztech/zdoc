@@ -31,7 +31,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Dedicated クラスターで Milvus 3.0 が一般提供開始
+        ## Dedicated クラスターで Milvus 3.0 が一般提供開始\{#milvus-30-is-generally-available-for-dedicated-clusters}
 
         Zilliz Cloud で対象となる Dedicated クラスターを作成する場合、選択できるバージョンは Milvus 3.0 のみになりました。
 
@@ -47,7 +47,7 @@ import Grid from '@site/src/components/Grid';
 
         - **グローバルクラスターの互換性。** グローバルクラスターは Milvus 3.0.x と互換性を持つようになりました。詳細については、[グローバルクラスターの概要](./global-cluster-explained) を参照してください。
 
-        ## Milvus 3.0 のバックアップに構築済みインデックスファイルが含まれる
+        ## Milvus 3.0 のバックアップに構築済みインデックスファイルが含まれる\{#milvus-30-backups-include-built-index-files}
 
         Milvus 3.0 を実行しているクラスターの新しいバックアップには、データ、インデックス定義、および構築済みインデックスファイルがすべて含まれます。インデックスファイルを除外することはできません。
 
@@ -71,7 +71,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## サービスアカウントでアプリケーション ID と API キーを管理する
+        ## サービスアカウントでアプリケーション ID と API キーを管理する\{#manage-application-identities-and-api-keys-with-service-accounts}
 
         サービスアカウントを使用すると、アプリケーションと自動化に専用の ID を付与できます。各サービスアカウントにロールを割り当て、個々のユーザーとは独立してその API キーを管理できます。
 
@@ -85,7 +85,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[サービスアカウントの管理](/docs/manage-service-accounts) と [API キー](/docs/manage-api-keys) を参照してください。
 
-        ## Dedicated クラスターの作成時に Milvus バージョンを選択する
+        ## Dedicated クラスターの作成時に Milvus バージョンを選択する\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
 
         Dedicated クラスターを作成する際に、Milvus 2.6、または利用可能な場合は Milvus 3.0 を選択します。デフォルトのバージョンは自動的に選択されます。
 
@@ -95,7 +95,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[クラスターを作成](/docs/create-cluster) を参照してください。
 
-        ## プラットフォーム監査ログをダウンロードして転送する
+        ## プラットフォーム監査ログをダウンロードして転送する\{#download-and-forward-platform-audit-logs}
 
         一致する組織レベルの監査イベントをダウンロードしてオフラインで分析するか、イベントをログシステムに継続的に転送できます。
 
@@ -107,7 +107,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[プラットフォーム監査ログ](/docs/view-activities) と [HTTPS Endpoint との連携](/docs/integrate-with-https-endpoint) を参照してください。
 
-        ## Lake-Search のアクティビティと使用状況を監視する
+        ## Lake-Search のアクティビティと使用状況を監視する\{#monitor-lake-search-activity-and-usage}
 
         コンソールでクラスターのアクティビティと個々のリクエストを確認し、請求書の基になるコンピューティング使用量をダウンロードできます。
 
@@ -145,7 +145,7 @@ import Grid from '@site/src/components/Grid';
 
         詳細については、[Dedicated クラスターのコレクションをデータソースとして使用する](/docs/use-collection-from-a-dedicated-cluster-as-data-source) と [外部コレクションの制限](/docs/external-collection-limits) を参照してください。
 
-        ## BYOC の暗号化、ストレージ、移行
+        ## BYOC の暗号化、ストレージ、移行\{#byoc-encryption-storage-and-migration}
 
         BYOC は Microsoft Azure のストレージと暗号化の制御を拡張し、既存データをクラスターに取り込む方法を増やします。
 
@@ -155,7 +155,7 @@ import Grid from '@site/src/components/Grid';
 
         - **外部ボリュームのインポートと移行。** コンソールまたは REST API を使用して外部ボリュームからデータをインポートするか、コンソールを使用して外部ボリュームに保存されている Milvus バックアップファイルを移行します。ボリュームの設定については、[外部ボリューム](/docs/byoc/external-volume) を参照してください。
 
-        ## 機能強化
+        ## 機能強化\{#enhancements}
 
         - **グローバルクラスターへのデータのインポート。** インポートはプライマリクラスターで実行します。Zilliz Cloud は、インポートされたデータをセカンダリクラスターにレプリケートします。詳細については、[グローバルクラスターの概要](/docs/global-cluster-explained) を参照してください。
 

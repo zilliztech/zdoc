@@ -74,7 +74,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## ボリューム GA（旧 Stage）
+        ## ボリューム GA（旧 Stage）\{#volume-ga-formerly-stage}
 
         **Stage が GA に到達し**、正式に **ボリューム** へ名称変更されたことをお知らせできることを嬉しく思います。ボリュームは、構造化テーブルまたは非構造化データファイルのコレクションを格納するマネージドオブジェクトストアであり、Zilliz Cloud におけるスケーラブルなデータオンボーディングと ETL ワークフローのための統合データレイヤーとして機能します。
 

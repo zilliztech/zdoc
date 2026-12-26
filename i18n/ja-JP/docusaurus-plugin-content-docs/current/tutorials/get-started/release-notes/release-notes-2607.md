@@ -50,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## BYOC が Storage Integration と External Volume をサポート
+        ## BYOC が Storage Integration と External Volume をサポート\{#byoc-supports-storage-integrations-and-external-volumes}
 
         BYOC が Storage Integration と External Volume をサポートするようになりました。クロスアカウント認可を通じてオブジェクトストレージバケットを統合し、External Volume として設定できるようになりました。
 

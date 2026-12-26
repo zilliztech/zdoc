@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Milvus v2.6.x の新機能（追加）
+        ## Milvus v2.6.x の新機能（追加）\{#another-milvus-v26x-new-feature}
 
         - **主キーを使用した検索**: 生のベクトルの代わりに**主キー**を使用して ANN 検索を実行できるようになりました。これにより、検索前に対象のコレクションからベクトルを手動で取得する必要がなくなります。詳細は、[Primary-Key Search](./primary-key-search) を参照してください。
 

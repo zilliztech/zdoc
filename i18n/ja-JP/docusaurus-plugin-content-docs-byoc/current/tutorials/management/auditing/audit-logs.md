@@ -54,7 +54,7 @@ VectorDB 監査ログを使用して、検索、クエリ、コレクション�
 
 
 
-**パフォーマンスとコスト：** 監査ログはクエリと書き込みのパフォーマンスに影響を与える可能性があり、監査ログの CU コストが発生します。有効化する前に、[Audit Logs Cost](/docs/byoc/audit-log-cost) を確認してください。
+**パフォーマンスとコスト:** 監査ログはクエリと書き込みのパフォーマンスに影響する可能性があり、監査ログの CU コストが発生します。有効にする前に、[Audit Logs Cost](/docs/audit-log-cost) を確認してください。
 
 
 <Supademo id="cmwa2w2pm068rqmfqew7gz7kh" title=""  />

@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## オートスケーリングのアップグレード
+        ## オートスケーリングのアップグレード\{#autoscaling-upgrade}
 
         **Zilliz Cloud のオートスケーリング機能に大幅なアップグレードを導入します。** これにより、より優れた自動化されたリソース管理エクスペリエンスを提供できるようになります。主な改善点は以下のとおりです。
 
@@ -94,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## AWS シドニーリージョンのサポート
+        ## AWS シドニーリージョンのサポート\{#support-aws-sydney-region}
 
     </div>
 

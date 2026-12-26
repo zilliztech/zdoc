@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## SSO の適用
+        ## SSO の適用\{#sso-enforcement}
 
         Organization Owner が全メンバーに SSO を必須化できる機能を追加しました。適用すると、SSO 以外のすべての認証方法が制限されます。この更新により、ID 管理を一元化し、企業のセキュリティポリシーへの準拠を確保できます。
 
