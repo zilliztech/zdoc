@@ -94,8 +94,8 @@ Absorption is not a rubber-stamp merge; work through:
    committed overlay that is still incomplete after generation fails closed
    with `TERRAFORM_TRANSLATION_INCOMPLETE`; that is the designed guardrail, not
    a build bug — do not weaken the keying. Examples/import code blocks and
-   the generator's static section labels are locale-invariant. When the lane
-   config enables ja-JP (see below), the same staged tree also completes the
+   the generator's static section labels are locale-invariant. The committed
+   lane config enables ja-JP, so the same staged tree also completes the
    ja overlay (`translation-pending.ja-JP.json` lists its pending keys, and
    the aggregate gate fails closed while any enabled locale is incomplete) —
    each locale keeps its own pending list and completeness gate (H14).
@@ -104,35 +104,34 @@ Absorption is not a rubber-stamp merge; work through:
    a stale baseline cannot pass), then `pnpm test:terraform-publication-contract`
    and `pnpm test:terraform-upstream`, and `git diff --check`.
 
-### ja-JP enablement (PR-11, default off)
+### ja-JP publication (PR-11, enabled)
 
-The ja publication surfaces are fully wired but dormant: the committed lane
-config keeps `translation.locales: [zh-CN]`, and every ja target set stays
-byte-identical. ja rides the same identity-key model as zh-CN (H13), the same
-shared translation stage in the same refresh/PR (H14), and the same
-fail-closed gates: a missing, changed or invalid ja overlay key blocks
-`stage`/`apply`/`publish` with the exact pending keys. Generated ja pages land
-in the Docusaurus i18n tree
+The committed lane config lists `ja-JP` in both `translation.locales` and
+`translation.publication_locales`, and `meta/i18n/ja-JP.json` plus
+`ja-JP.provenance.json` are present. ja rides the same identity-key model as
+zh-CN (H13), the same shared translation stage in the same refresh/PR (H14),
+and the same fail-closed gates: a missing, changed or invalid ja overlay key
+blocks `stage`/`apply`/`publish` with the exact pending keys. Generated ja
+pages land in the Docusaurus i18n tree
 (`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`,
-like REST/CLI) and own `generated/ja-JP/manifests/terraform-derivation.json`;
-the English site publication and the sync candidate generate them only while
-the gate is on — `translation.publication_locales` in this lane's `lane.yaml`
-is the declaration every layer reads (the sync phases derive from it via
+like REST/CLI) and own `generated/ja-JP/manifests/terraform-derivation.json`.
+The English site publication and the sync candidate generate them while the
+gate is on — `translation.publication_locales` in this lane's `lane.yaml` is
+the declaration every layer reads (the sync phases derive from it via
 `scripts/docs-workflow/sync-derived-paths.js`; the refresh translation stage
-still keys off `translation.locales`).
+still keys off `translation.locales`). The generator gate itself is
+`terraformJaPublicationEnabled`, which is true only while
+`translation.locales` contains `ja-JP`.
 
-Activation is one reviewed change that lands **together**:
+Keep these declarations together:
 
-1. a complete, reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`
-   (produced by a refresh run's translation stage or by the standalone
-   overlay runner below — a real model run needs the usual cost
-   authorization),
+1. a complete, reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`,
 2. `translation.locales: [zh-CN, ja-JP]` (translation stage) **and**
    `translation.publication_locales: [zh-CN, ja-JP]` (sync publication) in
    `lane.yaml`, and
 3. the two ja entries (`generated/ja-JP/manifests/terraform-derivation.json`,
    `i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`)
-   restored under `candidateDerivedPaths` in
+   under `candidateDerivedPaths` in
    `deploy/contracts/master-tooling-sync.json`, together with the three gate
    surfaces that pin the same universe — the workflow-contract expected list
    (`deploy/contracts/master-tooling-sync-workflow.test.mjs`), the fetch-group
@@ -150,10 +149,11 @@ direction, and the sync candidate re-checks it at merge time
 publication-gated regeneration phases) instead of building a tree that
 misses (or invents) ja outputs.
 
-Enabling ja without the overlay is safe: the refresh `report` lists every
-missing ja key, `stage`/`apply` fail closed, and the generator rejects ja
-generation with `TERRAFORM_TRANSLATION_MISSING: ja-JP` — production stays on
-the zh-CN behavior until the overlay is complete.
+Removing `ja-JP` from `translation.locales` returns the generator to the
+zh-CN-only path. An enabled-but-incomplete ja overlay still fails closed:
+the refresh `report` lists every missing ja key, `stage`/`apply` fail closed,
+and the generator rejects ja generation with
+`TERRAFORM_TRANSLATION_MISSING: ja-JP`.
 
 ### Standalone overlay translation (no bump required)
 
@@ -182,10 +182,10 @@ release.
   exhausted, deadline, invalid translation) fails closed, writes nothing into
   the lane tree, and retains its evidence. The workflow never merges; a human
   merges the Draft PR.
-- **Activation stays separate**: after the overlay lands, apply the ja-JP
-  enablement checklist above as its own reviewed PR (lane.yaml
-  `translation.locales` + `translation.publication_locales` + the contract
-  ja paths — `check:sync-policy` enforces the lockstep).
+- **Keep publication lockstep**: ja-JP is already enabled. A later overlay
+  repair still has to leave `translation.locales`,
+  `translation.publication_locales`, and the contract ja paths in agreement
+  (`check:sync-policy` enforces the lockstep).
 
 The runner core is lane-parametric (`--lane` over the four cloud-only lanes);
 other lanes register adapters only when they have a real stranded-translation
