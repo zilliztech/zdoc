@@ -595,6 +595,32 @@ function renderRefreshReportMarkdown(report) {
         lines.push(`- repository: \`${report.source.repository}\``)
         lines.push(`- from: \`${report.from.tag}\` (\`${report.from.commit.slice(0, 7)}\`)`)
         if (report.to) lines.push(`- to: \`${report.to.tag}\` (\`${report.to.commit.slice(0, 7)}\`)`)
+        if (report.narrative) {
+            const {makeItem, renderItemsFromReport} = require('../../common/upstream/cloud-only-adjudication')
+            const pages = report.narrative.seededPages ?? []
+            const methods = report.narrative.seededMethods ?? []
+            lines.push('')
+            lines.push(renderItemsFromReport({
+                lane: 'cloud-sdk',
+                source: 'zilliz-sdk',
+                items: [
+                    ...pages.map(page => makeItem({
+                        lane: 'cloud-sdk',
+                        kind: 'seeded-page',
+                        naturalKey: page,
+                        mode: 'staging',
+                        summary: 'seeded client page',
+                    })),
+                    ...methods.map(method => makeItem({
+                        lane: 'cloud-sdk',
+                        kind: 'seeded-method',
+                        naturalKey: method,
+                        mode: 'staging',
+                        summary: 'seeded method page',
+                    })),
+                ],
+            }).trimEnd())
+        }
         if (report.diff) {
             const {clientChanged, services, pages, methods, methodCount, anchors} = report.diff
             lines.push('')

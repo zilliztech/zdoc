@@ -1,0 +1,206 @@
+name: cloud-only adjudicate apply
+
+# Internal writer for four-lane PR-comment adjudication. Not a trigger of its
+# own: `cloud-only-upstream-adjudicate.yml` gates a human comment and calls this
+# workflow with the lane and its exact refresh lock.
+
+on:
+  workflow_call:
+    inputs:
+      lane:
+        description: 'Lane: rest, cli, terraform, or cloud-sdk'
+        required: true
+        type: string
+      source:
+        description: 'Lock source id named by the candidate branch'
+        required: true
+        type: string
+      concurrency_group:
+        description: 'The refresh lock this command must join'
+        required: true
+        type: string
+      branch:
+        description: 'The candidate branch the command applies to'
+        required: true
+        type: string
+      head_sha:
+        description: 'The pull request head commit the comment was written against'
+        required: true
+        type: string
+      base_sha:
+        description: 'The pull request base commit used to derive the snapshot'
+        required: true
+        type: string
+      pr_number:
+        description: 'Pull request number'
+        required: true
+        type: string
+      comment_id:
+        description: 'The adjudication comment id'
+        required: true
+        type: string
+      actor:
+        description: 'The human commenter login recorded as the decision actor'
+        required: false
+        default: ''
+        type: string
+    secrets:
+      write_pat:
+        description: 'PAT used to commit, push the candidate branch, and post the confirmation'
+        required: true
+      upstream_token:
+        description: 'Optional token used only to fetch a private REST control-plane spec for accept'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.concurrency_group }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: Check out the pull request head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install tooling
+        run: pnpm install --frozen-lockfile
+
+      - name: Fetch the pinned REST spec when accept may need it
+        id: spec
+        if: inputs.lane == 'rest'
+        env:
+          SOURCE: ${{ inputs.source }}
+          UPSTREAM_TOKEN: ${{ secrets.upstream_token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const {fetchSpecBytes, PRIVATE_TOKEN_REPOSITORIES} = require('./scripts/rest-upstream/drift-watchdog')
+          ;(async () => {
+            const lock = JSON.parse(fs.readFileSync('packages/docs-tooling/src/reference/rest/meta/upstream/rest-upstream-lock.json', 'utf8'))
+            const source = lock.sources.find(entry => entry.id === process.env.SOURCE)
+            if (!source) throw new Error(`lock has no source ${process.env.SOURCE}`)
+            if (source.artifact.kind !== 'spec-file') {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'spec_path=\n')
+              return
+            }
+            const token = PRIVATE_TOKEN_REPOSITORIES.has(source.repository)
+              ? (process.env.UPSTREAM_TOKEN || '')
+              : (process.env.GITHUB_TOKEN || '')
+            if (PRIVATE_TOKEN_REPOSITORIES.has(source.repository) && !token) {
+              throw new Error('REST control-plane accept needs REST_UPSTREAM_GITHUB_TOKEN (or PRODUCT_DOC_LINKS_GITHUB_TOKEN)')
+            }
+            const bytes = await fetchSpecBytes(globalThis.fetch, {
+              repository: source.repository,
+              specPath: source.artifact.path,
+              ref: source.pin.commit,
+              token,
+            })
+            const ext = path.extname(source.artifact.path) || '.yaml'
+            const out = path.join(process.env.RUNNER_TEMP, `upstream-spec${ext}`)
+            fs.writeFileSync(out, bytes)
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `spec_path=${out}\n`)
+          })().catch(error => {
+            console.error(error.message)
+            process.exit(1)
+          })
+          NODE
+
+      - name: Apply the adjudication command
+        id: apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+          ACTOR: ${{ inputs.actor }}
+          SPEC_PATH: ${{ steps.spec.outputs.spec_path }}
+          REST_UPSTREAM_REFRESH_PAT: ${{ secrets.write_pat }}
+        run: |
+          set -euo pipefail
+          if [ -z "$REST_UPSTREAM_REFRESH_PAT" ]; then
+            echo '::error::no REST_UPSTREAM_REFRESH_PAT is configured; the adjudication cannot be delivered'
+            exit 1
+          fi
+          out="$RUNNER_TEMP/adjudicate-out"
+          rm -rf "$out"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID" --jq '.body' > "$RUNNER_TEMP/comment.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          authorization=$(printf 'x-access-token:%s' "$REST_UPSTREAM_REFRESH_PAT" | base64 | tr -d '\n')
+          actor_args=()
+          if [ -n "$ACTOR" ]; then
+            actor_args=(--actor "$ACTOR")
+          fi
+          spec_args=()
+          if [ -n "${SPEC_PATH:-}" ]; then
+            spec_args=(--spec "$SPEC_PATH")
+          fi
+          status=0
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
+          node scripts/docs-workflow/cloud-only-adjudicate.js apply \
+            --branch "$BRANCH" \
+            --head-sha "$HEAD_SHA" \
+            --base-sha "$BASE_SHA" \
+            --comment-id "$COMMENT_ID" \
+            --comment-file "$RUNNER_TEMP/comment.md" \
+            --workdir . \
+            --out "$out" \
+            --remote "https://github.com/$GITHUB_REPOSITORY.git" \
+            --decided-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            "${actor_args[@]}" \
+            "${spec_args[@]}" \
+            --commit --push 2>&1 | tee "$RUNNER_TEMP/adjudicate.log" || status=$?
+          if [ -f "$out/confirmation.md" ]; then
+            GH_TOKEN="$REST_UPSTREAM_REFRESH_PAT" gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$out/confirmation.md"
+            {
+              echo '## Proposal adjudication'
+              echo ''
+              cat "$out/confirmation.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$status" != 0 ]; then
+            echo "::error::the adjudication command failed (exit $status); see the lane log and artifact"
+            exit "$status"
+          fi
+
+      - name: Retain the adjudication evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloud-only-adjudication-${{ inputs.lane }}-${{ inputs.comment_id }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/adjudicate-out
+            ${{ runner.temp }}/adjudicate.log
+            ${{ runner.temp }}/comment.md
+          if-no-files-found: warn
+          retention-days: 30

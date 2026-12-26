@@ -76,7 +76,10 @@ pages and method pages) and
 **is** `refresh-plan.md` from the run artifact. Mechanical fields (params,
 HTTP triples, pagination, iter pairing, returns, REST anchors) are copied from
 the new skeleton and gated by parity, so the review is about what changed
-upstream and about the curated layer:
+upstream and about the curated layer. Reviewers can record seeded-page
+`accept` with the short commands in
+[cloud-only PR adjudication](cloud-only-pr-adjudication.md); `reject`/`defer`
+fail closed because coverage requires every seeded hub and method page:
 
 1. **Read the skeleton diff** (`+added / ~changed / -removed` for services,
    methods and REST anchors). It decides everything below. A removed service

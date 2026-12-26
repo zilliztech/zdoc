@@ -357,8 +357,13 @@ retirements to confirm, unresolvable subtrees, unplaced additions,
 reorganization proposals, and description drift with template copy collapsed)
 come first — with empty categories summarized in one compact footer line — and
 the automatic stage reports follow collapsed as reference. Record the
-adjudication in a PR comment — the comment is the decision anchor on this lane
-— and land each agreed batch as a follow-up commit on the refresh branch. Keep
+adjudication in a PR comment — the comment is the decision anchor on this lane.
+Prefer the short commands in
+[cloud-only PR adjudication](cloud-only-pr-adjudication.md)
+(`/adjudicate accept|reject|defer`); they reclassify deferred ledger entries
+and, when placement and translations are already complete, can place a
+control-plane operation. Anything those commands refuse still lands as a
+follow-up commit on the refresh branch. Keep
 decisions that only reclassify ledger entries in their own master PR (the
 `rest-upstream-ledger-bootstrap` merge above); they have no fragment effect
 and do not belong inside the refresh commit.

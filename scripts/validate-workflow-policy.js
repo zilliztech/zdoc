@@ -89,6 +89,9 @@ const TOP_LEVEL_DIRECT_PUSH_JOBS = Object.freeze(new Map([
   // workflow because the per-lane concurrency lock is computed from the PR branch, which
   // the issue_comment event exposes only after the gate resolves the pull request.
   ['_shared-docs-adjudicate-apply.yml', new Set(['apply'])],
+  // Four-lane PR-comment adjudication applies a human /adjudicate command and
+  // pushes it to that refresh candidate branch only.
+  ['_cloud-only-adjudicate-apply.yml', new Set(['apply'])],
   // The trusted Stage B PR image offload bot rewrites only same-repo PR branches via
   // atomic --force-with-lease CAS push with CLOUD_DOCS_IMAGE_BOT_TOKEN; it rejects master/dev.
   ['cloud-docs-image-offload.yml', new Set(['offload'])],
