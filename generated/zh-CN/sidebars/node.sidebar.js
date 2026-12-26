@@ -101,6 +101,12 @@ module.exports = [
       },
       {
         "type": "doc",
+        "id": "api/nodejs/nodejs/Client/Client-registerLink",
+        "label": "registerLink()",
+        "key": "doc:api/nodejs/nodejs/Client/client-registerlink"
+      },
+      {
+        "type": "doc",
         "id": "api/nodejs/nodejs/Client/Client-reconnectToPrimary",
         "label": "reconnectToPrimary()",
         "key": "doc:api/nodejs/nodejs/Client/client-reconnecttoprimary"
@@ -629,6 +635,12 @@ module.exports = [
         "id": "api/nodejs/nodejs/Management/Management-loadCollectionAsync",
         "label": "loadCollectionAsync()",
         "key": "doc:api/nodejs/nodejs/Management/management-loadcollectionasync"
+      },
+      {
+        "type": "doc",
+        "id": "api/nodejs/nodejs/Management/Management-batchUpdateManifest",
+        "label": "batchUpdateManifest()",
+        "key": "doc:api/nodejs/nodejs/Management/management-batchupdatemanifest"
       },
       {
         "type": "doc",
