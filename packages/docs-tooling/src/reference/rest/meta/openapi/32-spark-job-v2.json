@@ -233,6 +233,7 @@
                     },
                     "data": {
                       "type": "object",
+                      "description": "Response listing Spark jobs with pagination.",
                       "properties": {
                         "total": {
                           "type": "integer",
@@ -313,7 +314,8 @@
                                   "FAILED",
                                   "TIMEOUT",
                                   "CANCELED",
-                                  "CANCELLING"
+                                  "CANCELLING",
+                                  "COMMITTING"
                                 ],
                                 "x-i18n": {
                                   "zh-CN": {
@@ -429,7 +431,6 @@
                           }
                         }
                       },
-                      "description": "Response listing Spark jobs with pagination.",
                       "x-i18n": {
                         "zh-CN": {
                           "description": "分页列出 Spark 任务的响应。"
@@ -4269,10 +4270,10 @@
         "x-beta": "ON REQUEST"
       }
     },
-    "/v2/projects/{projectId}/jobs/exactSearch": {
+    "/v2/projects/{projectId}/jobs/knnSearch": {
       "post": {
-        "summary": "Create Exact Search Job",
-        "description": "Generate exact top-K ground truth from a Collection snapshot or Volume files. Requires project-level observability:manage permission, as with other Spark job creation APIs. All resources must belong to this project and region. Query files support Parquet and JSON Lines. The job writes Parquet results and a manifest to an unused output directory. Collection permissions and snapshot preparation reuse Backfill; Volume inputs require read access and output requires write access. Use the existing Jobs API to inspect or cancel the job.",
+        "summary": "Create KNN Search Job",
+        "description": "Run exact KNN search over a Collection snapshot or Volume files to generate top-K ground truth. Requires project-level observability:manage permission, as with other Spark job creation APIs. All resources must belong to this project and region. Query files support Parquet and JSON Lines. The job writes Parquet results and a manifest to an unused output directory. Collection permissions and snapshot preparation reuse Backfill; Volume inputs require read access and output requires write access. Use the existing Jobs API to inspect or cancel the job.",
         "tags": [
           "Batch Job (V2)"
         ],
@@ -4555,21 +4556,21 @@
         },
         "x-i18n": {
           "zh-CN": {
-            "summary": "创建批量精确搜索任务",
-            "description": "对 Collection 快照或 Volume 文件生成精确 Top-K ground truth，结果写入 Volume。须具备项目级 observability:manage 权限及输入、输出资源权限。所有资源须在同一项目和地域，复用现有 Jobs 查询与取消接口。"
+            "summary": "创建批量 KNN 搜索任务",
+            "description": "全量扫描 Collection 快照或 Volume 文件，为每个查询向量生成精确 Top-K 结果，结果写入 Volume。须具备项目级 observability:manage 权限及输入、输出资源权限。所有资源须在同一项目和地域，复用现有 Jobs 查询与取消接口。"
           },
           "ja-JP": {
-            "summary": "バッチ完全検索ジョブの作成",
-            "description": "Collection スナップショットまたは Volume ファイルから正確な Top-K ground truth を生成します。他の Spark ジョブ作成 API と同様に、プロジェクトレベルの observability:manage 権限が必要です。すべてのリソースはこのプロジェクトとリージョンに属している必要があります。クエリファイルは Parquet と JSON Lines に対応しています。ジョブは未使用の出力ディレクトリに Parquet 結果とマニフェストを書き込みます。Collection の権限とスナップショットの準備は Backfill を再利用し、Volume 入力には読み取りアクセス、出力には書き込みアクセスが必要です。ジョブの照会とキャンセルには既存の Jobs API を使用してください。"
+            "summary": "バッチKNN検索ジョブの作成",
+            "description": "Collection スナップショットまたは Volume ファイルに対して正確な KNN 検索を実行し、各クエリベクトルの正確な Top-K 結果を生成します。結果は Volume に書き込まれます。他の Spark ジョブ作成 API と同様に、プロジェクトレベルの observability:manage 権限が必要です。すべてのリソースはこのプロジェクトとリージョンに属している必要があります。クエリファイルは Parquet と JSON Lines に対応しています。ジョブは未使用の出力ディレクトリに Parquet 結果とマニフェストを書き込みます。Collection の権限とスナップショットの準備は Backfill を再利用し、Volume 入力には読み取りアクセス、出力には書き込みアクセスが必要です。ジョブの照会とキャンセルには既存の Jobs API を使用してください。"
           }
         },
         "requestBody": {
-          "description": "Exact search inputs, output and search settings.",
+          "description": "KNN Search inputs, output and search settings.",
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Create an offline exact top-K search job.",
+                "description": "Create a batch KNN Search job for exact top-K results.",
                 "properties": {
                   "description": {
                     "type": "string",
@@ -4578,9 +4579,6 @@
                     "x-i18n": {
                       "zh-CN": {
                         "description": "任务描述。"
-                      },
-                      "ja-JP": {
-                        "description": "ジョブの説明。最大 4096 UTF-8 バイト。"
                       }
                     }
                   },
@@ -4735,17 +4733,17 @@
                       "vectorField"
                     ],
                     "x-i18n": {
+                      "zh-CN": {
+                        "description": "待搜索底库；Collection 与 Volume 的专用字段互斥。"
+                      },
                       "ja-JP": {
                         "description": "Collection または Volume の入力（相互排他）。"
-                      },
-                      "zh-CN": {
-                        "description": "互斥的 Collection 或 Volume 输入。"
                       }
                     }
                   },
                   "output": {
                     "type": "object",
-                    "description": "Parquet result Volume. It must not overlap any input Volume directory.",
+                    "description": "Parquet result Volume.",
                     "properties": {
                       "type": {
                         "type": "string",
@@ -4826,17 +4824,17 @@
                       "volumeName"
                     ],
                     "x-i18n": {
+                      "zh-CN": {
+                        "description": "未占用的结果目录；不得与任何输入路径重叠。"
+                      },
                       "ja-JP": {
                         "description": "Parquet 結果の Volume。入力の Volume ディレクトリと重複してはいけません。"
-                      },
-                      "zh-CN": {
-                        "description": "Parquet 结果 Volume，不得与任何输入 Volume 目录重叠。"
                       }
                     }
                   },
                   "query": {
                     "type": "object",
-                    "description": "Volume query dataset and exact-search parameters.",
+                    "description": "Volume query dataset and KNN search parameters.",
                     "properties": {
                       "volumeName": {
                         "type": "string",
@@ -4944,11 +4942,11 @@
                       "volumeName"
                     ],
                     "x-i18n": {
-                      "ja-JP": {
-                        "description": "Volume クエリデータセットと完全検索パラメータ。"
-                      },
                       "zh-CN": {
-                        "description": "Volume 查询数据集与完全搜索参数。"
+                        "description": "查询文件、字段与搜索参数。"
+                      },
+                      "ja-JP": {
+                        "description": "ボリュームクエリデータセットと KNN 検索パラメータ。"
                       }
                     }
                   },
@@ -4996,41 +4994,11 @@
                   "regionId"
                 ],
                 "x-i18n": {
-                  "ja-JP": {
-                    "description": "オフラインの完全 top-K 検索ジョブを作成します。"
-                  },
                   "zh-CN": {
                     "description": "创建离线完全 top-K 搜索任务。"
-                  }
-                }
-              },
-              "examples": {
-                "1": {
-                  "summary": "Collection input",
-                  "value": {
-                    "regionId": "aws-us-west-2",
-                    "input": {
-                      "type": "collection",
-                      "clusterId": "in-example",
-                      "dbName": "default",
-                      "collectionName": "docs",
-                      "vectorField": "embedding"
-                    },
-                    "output": {
-                      "type": "volume",
-                      "volumeName": "results",
-                      "path": "ground-truth/run-01/"
-                    },
-                    "query": {
-                      "volumeName": "queries",
-                      "paths": [
-                        "evaluation/queries/"
-                      ],
-                      "vectorField": "embedding",
-                      "metric": "COSINE",
-                      "topK": 100
-                    },
-                    "resourceSize": "SMALL"
+                  },
+                  "ja-JP": {
+                    "description": "バッチ KNN 検索ジョブを作成し、正確な Top-K 結果を生成します。"
                   }
                 }
               }
@@ -5042,7 +5010,7 @@
               "description": "精确搜索的输入、输出与搜索参数。"
             },
             "ja-JP": {
-              "description": "完全検索の入力、出力、検索設定。"
+              "description": "KNN 検索の入力、出力、検索パラメータ。"
             }
           }
         },
