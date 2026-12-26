@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "status",
+  "file": "services/ray/status.md",
+  "slug": "/cloud-sdk/services/ray/status",
+  "title": "status",
+  "order": 500,
+  "clientClass": "RayDataClient",
+  "summary": "Read the current Ray cluster status via ComputeProxy/Status without creating a cluster.",
+  "docstring": "Returns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``\nwhen no active Ray cluster exists for the caller. Does not require Ray installed.",
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.status()",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "rpc_timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 30
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Timeout in seconds for gRPC calls."
+    },
+    {
+      "name": "target",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Explicit gRPC target endpoint."
+    },
+    {
+      "name": "insecure",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Use an insecure (plaintext) gRPC channel."
+    },
+    {
+      "name": "channel_options",
+      "variadic": false,
+      "annotation": "Sequence[tuple[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Additional gRPC channel options as `(name, value)` pairs."
+    },
+    {
+      "name": "root_certificates",
+      "variadic": false,
+      "annotation": "bytes | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "PEM-encoded root certificates for TLS verification."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "ClusterStatus"
+}

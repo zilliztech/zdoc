@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "studio",
+  "name": "access",
+  "file": "services/studio/access.md",
+  "slug": "/cloud-sdk/services/studio/access",
+  "title": "access",
+  "order": 507,
+  "clientClass": "StudioClient",
+  "summary": "Check SPARK_RAY or MODEL eligibility. Only an allowed decision establishes access.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.studio.access()",
+  "signatureClass": "StudioClient",
+  "generated": false,
+  "http": {
+    "plane": "global",
+    "method": "GET",
+    "path": "/v2/projects/{projectId}/studio/access"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/42-studio-access.json",
+    "method": "GET",
+    "path": "/v2/projects/{projectId}/studio/access"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
+    },
+    {
+      "name": "capability",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": "SPARK_RAY"
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Model capability: `EMBEDDING`, `RERANK`, or `LLM`."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}

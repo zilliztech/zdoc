@@ -3240,17 +3240,6 @@
       "project_id": "Zilliz Cloud プロジェクトの識別子。",
       "job_id": "キャンセルするジョブ ID。"
     },
-    "spark.jobs#create_exact_search_job": {
-      "project_id": "Zilliz Cloud プロジェクトの識別子。",
-      "region_id": "`aws-us-west-2` などのクラウドリージョン識別子。",
-      "input": "ジョブの入力データリソースへの参照。",
-      "output": "ジョブの出力データリソースへの参照。",
-      "query": "Volume クエリデータセットとその完全検索パラメータ。",
-      "idempotency_key": "リクエストに関連付けられた冪等性キー。",
-      "description": "リソースを説明する任意のテキスト。",
-      "resource_size": "ジョブに設定されたリソースサイズ。",
-      "timeout_seconds": "ジョブのタイムアウト（秒単位）。"
-    },
     "spark.jobs#create_spark_anomaly_detection_job": {
       "project_id": "ジョブを作成する Zilliz Cloud プロジェクトの識別子。",
       "idempotency_key": "リクエストを冪等にするために使用するキー。",
@@ -3405,11 +3394,6 @@
     },
     "spark.jobs#submit_dedup_vector": {
       "project_id": "Zilliz Cloud プロジェクトの識別子。",
-      "region_id": "クラウドリージョンの識別子（例: `aws-us-west-2`）。",
-      "kwargs": "基盤となるクライアントまたは操作に渡される追加のキーワード引数。"
-    },
-    "spark.jobs#submit_exact_search": {
-      "project_id": "対象とする Zilliz Cloud プロジェクトの識別子。",
       "region_id": "クラウドリージョンの識別子（例: `aws-us-west-2`）。",
       "kwargs": "基盤となるクライアントまたは操作に渡される追加のキーワード引数。"
     },

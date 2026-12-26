@@ -2202,11 +2202,6 @@
       "sourceHash": "7773cea648980d8863549dedf8ed444ae84f94cebc29c63bb245aaa408cfa035",
       "text": "Cancel a Spark job with `POST /v2/projects/{projectId}/jobs/{jobId}/cancel`."
     },
-    "/cloud-sdk/services/spark/jobs/create_exact_search_job": {
-      "provenance": "reviewed",
-      "sourceHash": "ebee43f78d4dbf5ff2e0f719a2261ad73666fb792c0807cceab9b22916c1d790",
-      "text": "Create an exact search job with `POST /v2/projects/{projectId}/jobs/exactSearch`."
-    },
     "/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job": {
       "provenance": "reviewed",
       "sourceHash": "ba6bbe16a6ea676c6ad7600ea7bc465ea67a9ee25fbd89b39ffdfea716aeb0cd",
@@ -2301,11 +2296,6 @@
       "provenance": "reviewed",
       "sourceHash": "7335db2399c3ab5642450cd862ef95a3f4a88ad0006a1a72167acf1fde18eecb",
       "text": "Submit a managed Spark job for vector deduplication."
-    },
-    "/cloud-sdk/services/spark/jobs/submit_exact_search": {
-      "provenance": "reviewed",
-      "sourceHash": "dfba93819f7ceeee9b0adfb64afc43481c864772a7f950e490b4ba60304102c8",
-      "text": "Submit a managed Spark job for brute-force exact search."
     },
     "/cloud-sdk/services/spark/jobs/submit_jar": {
       "provenance": "reviewed",
@@ -12486,53 +12476,6 @@
         "text": "The Zilliz Cloud project identifier."
       }
     },
-    "spark.jobs#create_exact_search_job": {
-      "description": {
-        "provenance": "reviewed",
-        "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
-        "text": "Optional text describing the resource."
-      },
-      "idempotency_key": {
-        "provenance": "reviewed",
-        "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
-        "text": "Idempotency key associated with the request."
-      },
-      "input": {
-        "provenance": "reviewed",
-        "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
-        "text": "Reference to the job's input data resource."
-      },
-      "output": {
-        "provenance": "reviewed",
-        "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
-        "text": "Reference to the job's output data resource."
-      },
-      "project_id": {
-        "provenance": "reviewed",
-        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
-        "text": "The Zilliz Cloud project identifier."
-      },
-      "query": {
-        "provenance": "reviewed",
-        "sourceHash": "35dc5066ead040bd96035f366e4431a63452c9712a7c24dc8d0bd6a802db98ad",
-        "text": "Volume query dataset and its exact-search parameters."
-      },
-      "region_id": {
-        "provenance": "reviewed",
-        "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
-        "text": "Cloud region identifier, such as `aws-us-west-2`."
-      },
-      "resource_size": {
-        "provenance": "reviewed",
-        "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
-        "text": "Resource size configured for the job."
-      },
-      "timeout_seconds": {
-        "provenance": "reviewed",
-        "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
-        "text": "Timeout for the job, expressed in seconds."
-      }
-    },
     "spark.jobs#create_spark_anomaly_detection_job": {
       "description": {
         "provenance": "reviewed",
@@ -13164,23 +13107,6 @@
         "provenance": "reviewed",
         "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
         "text": "Cloud region identifier, such as `aws-us-west-2`."
-      }
-    },
-    "spark.jobs#submit_exact_search": {
-      "kwargs": {
-        "provenance": "reviewed",
-        "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
-        "text": "Extra keyword arguments passed through to the underlying client or operation."
-      },
-      "project_id": {
-        "provenance": "reviewed",
-        "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
-        "text": "Identifier of the Zilliz Cloud project to target."
-      },
-      "region_id": {
-        "provenance": "reviewed",
-        "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
-        "text": "Identifier of the cloud region, for example `aws-us-west-2`."
       }
     },
     "spark.jobs#submit_jar": {

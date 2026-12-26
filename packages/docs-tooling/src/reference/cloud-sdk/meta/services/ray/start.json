@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "start",
+  "file": "services/ray/start.md",
+  "slug": "/cloud-sdk/services/ray/start",
+  "title": "start",
+  "order": 499,
+  "clientClass": "RayDataClient",
+  "summary": "Explicitly start or ensure the caller's Ray cluster without opening a local Ray Client session.",
+  "docstring": "Does not require Ray installed locally. Direct-connect clusters stay running and accrue\nbilling until explicitly stopped via ``stop()``. Pass ``wait=False`` to return immediately\nafter the initial ``ComputeProxy/Prepare`` call.",
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.start(wait=True)",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "head_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Ray head compute units."
+    },
+    {
+      "name": "worker_cu",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Ray worker compute units."
+    },
+    {
+      "name": "worker_count",
+      "variadic": false,
+      "annotation": "int | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Number of Ray workers."
+    },
+    {
+      "name": "use_gpu",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `use_gpu` argument."
+    },
+    {
+      "name": "wait",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Wait for the operation to reach a terminal state."
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 900
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "poll_interval",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 3
+      },
+      "required": false,
+      "plumbing": true
+    },
+    {
+      "name": "rpc_timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 30
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Timeout in seconds for gRPC calls."
+    },
+    {
+      "name": "max_transient_unavailable",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 3
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Maximum number of transient `UNAVAILABLE` retries while waiting for the cluster."
+    },
+    {
+      "name": "on_stage",
+      "variadic": false,
+      "annotation": "Callable[[PrepareStatus], None] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Optional callback invoked with each `PrepareStatus` update."
+    },
+    {
+      "name": "target",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Explicit gRPC target endpoint."
+    },
+    {
+      "name": "insecure",
+      "variadic": false,
+      "annotation": "bool | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Use an insecure (plaintext) gRPC channel."
+    },
+    {
+      "name": "channel_options",
+      "variadic": false,
+      "annotation": "Sequence[tuple[str, Any]] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Additional gRPC channel options as `(name, value)` pairs."
+    },
+    {
+      "name": "root_certificates",
+      "variadic": false,
+      "annotation": "bytes | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "PEM-encoded root certificates for TLS verification."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "PrepareStatus"
+}

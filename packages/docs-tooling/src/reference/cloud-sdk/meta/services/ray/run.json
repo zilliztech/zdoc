@@ -9,7 +9,7 @@
   "order": 437,
   "clientClass": "RayDataClient",
   "summary": "Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head).",
-  "docstring": null,
+  "docstring": "When the active Ray session is managed by this client via ``connect()``, ``run()`` first\nchecks cluster readiness via ``ComputeProxy/Prepare`` and automatically reconnects if the\ncluster was idle-reclaimed or replaced, avoiding Ray Client's 24h reconnect wait loop.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.run(lambda: \"hello from Ray\", num_cpus=0)",
   "signatureClass": "RayDataClient",

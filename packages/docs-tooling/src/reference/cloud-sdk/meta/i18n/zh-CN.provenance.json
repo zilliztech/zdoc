@@ -3152,13 +3152,6 @@
       "section": "summaries",
       "key": "/cloud-sdk/services/spark/jobs/cancel_spark_job"
     },
-    "summary:/cloud-sdk/services/spark/jobs/create_exact_search_job": {
-      "sourceHash": "0a35af2d266f59b86ff119c256c69baf8528a694dc5b1db1db5c2806b776216c",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "summaries",
-      "key": "/cloud-sdk/services/spark/jobs/create_exact_search_job"
-    },
     "summary:/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job": {
       "sourceHash": "0a6bddb2e876b32392b15864a928e29e3e35e2757e60483db82bcd4056d09874",
       "provenance": "translated",
@@ -3291,13 +3284,6 @@
       "sourceKind": "reviewed_english",
       "section": "summaries",
       "key": "/cloud-sdk/services/spark/jobs/submit_dedup_vector"
-    },
-    "summary:/cloud-sdk/services/spark/jobs/submit_exact_search": {
-      "sourceHash": "d0b42c43e8ec6dc6c3554e181e80147f8c7dffd942aa7804e348793c471985f7",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "summaries",
-      "key": "/cloud-sdk/services/spark/jobs/submit_exact_search"
     },
     "summary:/cloud-sdk/services/spark/jobs/submit_jar": {
       "sourceHash": "89b612391ea6b6fbe677579f72fca9d814094f653a22c0403017fa0a782b04b2",
@@ -17005,69 +16991,6 @@
       "section": "paramDescriptions",
       "key": "spark.jobs#cancel_spark_job#job_id"
     },
-    "param:spark.jobs#create_exact_search_job#project_id": {
-      "sourceHash": "1667a9e8d53c3feccd5464d28015f8a2963e041713fe3b26d20b7bede0b4a9eb",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#project_id"
-    },
-    "param:spark.jobs#create_exact_search_job#region_id": {
-      "sourceHash": "0f745fb8acb71b19c5d8bc3a89e5173f142a7474a598d216fce6abd2417f6bd3",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#region_id"
-    },
-    "param:spark.jobs#create_exact_search_job#input": {
-      "sourceHash": "90398e8f11123b5786d695b9cc9967c402916a5458546368e3a93b38ea645c44",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#input"
-    },
-    "param:spark.jobs#create_exact_search_job#output": {
-      "sourceHash": "85e2ae7e8bb9a0d31307870bf1c6c0c928afc8aa90c876dfd707fd6aa7f2fb55",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#output"
-    },
-    "param:spark.jobs#create_exact_search_job#query": {
-      "sourceHash": "7ae6d9c521c1b8d40309d6ba15ff42e027a5c33c92bdcf77b7ad7be90bcb5951",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#query"
-    },
-    "param:spark.jobs#create_exact_search_job#idempotency_key": {
-      "sourceHash": "fcc58a1528f37d93a17760c92a673e461d98f19f524fd36e51296da78fcc1fb7",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#idempotency_key"
-    },
-    "param:spark.jobs#create_exact_search_job#description": {
-      "sourceHash": "a1fbfbf72f4ccaed9f60e56ab198ec874e02a26d78c2e64f0782380ba310d0cf",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#description"
-    },
-    "param:spark.jobs#create_exact_search_job#resource_size": {
-      "sourceHash": "2e716808ce838b865ac48b5df9f4ac551cf567fb4d2fb9f2a2203a7ea472a0d1",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#resource_size"
-    },
-    "param:spark.jobs#create_exact_search_job#timeout_seconds": {
-      "sourceHash": "a08246aae446d58440cdf3ce19ba5812a1f57cf4dfc651220c65d503dd21447b",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#timeout_seconds"
-    },
     "param:spark.jobs#create_spark_anomaly_detection_job#project_id": {
       "sourceHash": "4fe84cc858593b9b7f75288e76e625162069acfb4290330df5386950d20dc0d4",
       "provenance": "translated",
@@ -17900,27 +17823,6 @@
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "spark.jobs#submit_dedup_vector#kwargs"
-    },
-    "param:spark.jobs#submit_exact_search#project_id": {
-      "sourceHash": "1c8d37fd5b3102e0a3172f332f4780ff3d78bb3e911cf264d84267789b463ddf",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#submit_exact_search#project_id"
-    },
-    "param:spark.jobs#submit_exact_search#region_id": {
-      "sourceHash": "a0fb04009670b6393edc91b07a8a0cfe10b5396fc661850733061706dd741d37",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#submit_exact_search#region_id"
-    },
-    "param:spark.jobs#submit_exact_search#kwargs": {
-      "sourceHash": "b5141de7afc8553052da1838ac868db3b442101b1f6f269622968c409f4023cf",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#submit_exact_search#kwargs"
     },
     "param:spark.jobs#submit_jar#artifact": {
       "sourceHash": "9b964f12439bde1bd4c0c285802001de778b9ae6583efd4ae4b92eb800826b24",

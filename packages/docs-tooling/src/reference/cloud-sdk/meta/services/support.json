@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "support",
+  "file": "services/support.md",
+  "slug": "/cloud-sdk/services/support",
+  "title": "support",
+  "order": 509,
+  "plane": "data",
+  "clientClass": "SupportClient",
+  "module": "zilliz_sdk.data.support",
+  "summary": "Zero-friction Support Portal ticket submission client mounted at ``client.support``.",
+  "nextChannel": "include"
+}
