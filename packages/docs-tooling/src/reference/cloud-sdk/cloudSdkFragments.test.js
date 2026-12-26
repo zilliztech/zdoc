@@ -169,8 +169,11 @@ test('P3 locales include zh-CN with the committed zh-CN overlay', () => {
   assert.deepEqual(Object.keys(LOCALE_ROOTS), ['en', 'zh-CN'])
   const overlay = loadTranslations(META_DIR, 'zh-CN')
   assert.ok(overlay && overlay.locale === 'zh-CN')
-  assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
   assert.equal(Object.hasOwn(overlay, 'methodSummaries'), false)
+  // A refresh Draft PR may carry a mechanical pin bump before English review
+  // and translation finish. Merge and publication keep the completeness gate.
+  if (process.env.CLOUD_SDK_ALLOW_PENDING_TRANSLATIONS === '1') return
+  assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
   // Publication contract completeness: every page, method pages included, has
   // a non-empty summary under `summaries[slug]` — the single source (D8).
   const {pages} = loadPages(META_DIR)

@@ -87,7 +87,7 @@ translation:
   gate:
     report: pending-list
     stage: fail-closed
-    apply: fail-closed
+    apply: draft-pr
     publish: fail-closed
     pending_artifact: translation-pending.json
   agent:

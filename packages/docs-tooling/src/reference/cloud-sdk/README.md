@@ -132,9 +132,12 @@ gates), with the pinned SDK source as the capability truth.
   `meta/i18n/zh-CN.provenance.json` source-hash sidecar. `report` mode makes
   zero calls, writes nothing to the meta tree and emits the exact
   `translation-pending.json` list with `CLOUD_SDK_TRANSLATION_PENDING`;
-  `stage`/`apply`/`publish` fail closed when any summary remains pending,
-  leaving the committed tree and lock untouched. The staging smoke generates
-  both `en` and `zh-CN`, the publication contract validates completeness per
+  `stage`/`publish` fail closed when any summary remains pending. `apply`
+  installs the mechanical pin bump so the refresh workflow can open a Draft PR;
+  merge and publication stay fail-closed until the pending keys are filled.
+  The staging smoke generates both `en` and `zh-CN` when translations are
+  complete, and English only when apply still has pending keys. The publication
+  contract validates completeness per
   page and per method from `summaries` (missing overlay still
   `CLOUD_SDK_TRANSLATION_MISSING`, legacy `methodSummaries` ignored), and the
   refresh CLI accepts `--mode report|stage|apply` plus translation-stage flags.
@@ -417,7 +420,7 @@ sidebar nests plane → client → method with `()` labels on method entries.
   `meta/i18n/zh-CN.json` overlay (preserving reviewed entries and recording
   source hashes in `meta/i18n/zh-CN.provenance.json`). `report` mode lists the
   exact pending keys in `translation-pending.json` and writes nothing;
-  `stage`/`apply`/`publish` fail closed while any zh summary remains pending.
+  `stage`/`publish` fail closed while any zh summary remains pending; `apply` still opens a Draft PR.
 - ja-JP is supported by the offline P3b overlay/generator contract
   (`meta/i18n/ja-JP.json` + `ja-JP.provenance.json`) and the refresh staging
   smoke generates `en`+`zh-CN`+`ja-JP` when full scope is enabled; the manual
