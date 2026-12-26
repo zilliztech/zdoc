@@ -1,1 +1,1 @@
-External collections backed by Parquet, Lance, Vortex, and Iceberg sources support adding a subfield to a StructArray field that already exists in the collection schema. The `milvus-table` format supports this as well.
+On clusters compatible with Milvus v3.0.x, external collections backed by Parquet, Lance, Vortex, and Iceberg sources support adding a subfield to a StructArray field that already exists in the collection schema. The `milvus-table` format supports this on clusters compatible with Milvus v3.0.x as well.
