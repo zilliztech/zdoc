@@ -392,9 +392,19 @@ jobs:
       # Parity (fragments vs the new skeleton, computed REST anchors) and the
       # four contracts run against the installed tree before anything is
       # committed, so a partial or inconsistent install never becomes a PR.
+      # A pin bump that still lacks reviewed English or translations may open
+      # a Draft PR; merge stays blocked until the full publication contract
+      # passes on that PR.
       - name: Run the cloud-sdk publication contract
         if: ${{ steps.refresh.outputs.changed == 'true' }}
-        run: pnpm test:cloud-sdk-publication-contract
+        run: |
+          complete=$(node -p "require('./tmp/cloud-sdk-upstream-refresh/refresh-plan.json').translation?.complete === true")
+          if [ "$complete" = "true" ]; then
+            pnpm test:cloud-sdk-publication-contract
+          else
+            CLOUD_SDK_ALLOW_PENDING_TRANSLATIONS=1 pnpm test:cloud-sdk-publication-contract
+            echo "::notice::Cloud SDK translations are pending. This run still opens a Draft PR; merge stays blocked until pnpm test:cloud-sdk-publication-contract passes without pending keys."
+          fi
 
       # Unlike the Terraform lane there is no verified-no-op receipt step: the
       # skeleton's `source` block names the release and commit, so it moves

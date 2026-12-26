@@ -710,6 +710,23 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:rest-publication-contract
 
+  cloud_sdk_publication_contract:
+    name: Validate Cloud SDK publication contract
+    needs: classify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.classify.outputs.source_sha }}
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:cloud-sdk-publication-contract
+
   cloud_data_nginx:
     name: Verify cloud-data nginx SSI chain live
     needs: classify
@@ -898,6 +915,7 @@ jobs:
       - toc_tests
       - retirement
       - rest_publication_contract
+      - cloud_sdk_publication_contract
       - cloud_data_nginx
     if: ${{ always() }}
     runs-on: ubuntu-latest
@@ -925,6 +943,7 @@ jobs:
       TOC_TESTS_RESULT: ${{ needs.toc_tests.result }}
       RETIREMENT_RESULT: ${{ needs.retirement.result }}
       REST_PUBLICATION_RESULT: ${{ needs.rest_publication_contract.result }}
+      CLOUD_SDK_PUBLICATION_RESULT: ${{ needs.cloud_sdk_publication_contract.result }}
       CLOUD_DATA_NGINX_RESULT: ${{ needs.cloud_data_nginx.result }}
     steps:
       - name: Require every selected validation to pass
@@ -936,6 +955,7 @@ jobs:
           test "$WORKFLOW_LINT_RESULT" = success
           test "$RETIREMENT_RESULT" = success
           test "$REST_PUBLICATION_RESULT" = success
+          test "$CLOUD_SDK_PUBLICATION_RESULT" = success
           test "$CLOUD_DATA_NGINX_RESULT" = success
           for result in "$OWNERSHIP_RESULT" "$PRESERVED_RESULT" "$EN_RESULT" "$ZH_CN_RESULT" "$REFERENCE_RESULT" "$TOOLS_RESULT" "$SHARED_DOCS_LIGHT_1_RESULT" "$SHARED_DOCS_LIGHT_2_RESULT" "$SHARED_DOCS_LIGHT_3_RESULT" "$SHARED_DOCS_ISOLATED_A_RESULT" "$SHARED_DOCS_ISOLATED_B_RESULT" "$SHARED_DOCS_ISOLATED_C_RESULT" "$CLOUD_DOCS_TESTS_RESULT" "$LOCALIZED_DOCS_TESTS_RESULT" "$TOC_TESTS_RESULT"; do
             test "$result" = success || test "$result" = skipped
