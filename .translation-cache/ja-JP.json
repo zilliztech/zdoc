@@ -2411,9 +2411,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/range-search.md": {
-      "sourceHash": "5d4232b5f59be97f0385a6168f87b09f63e99a98e979f79ab4b7ddb332bbd26b",
+      "sourceHash": "28d05cd55ff8d2f5d49558613b1375742dbee8d98036dc17fc5779189cf159d1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/range-search.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/development/search-and-query/search-aggregation.md": {
       "sourceHash": "ed8e5ff7b3e82be7d5d947bbf3d6ffc6034b5dac167b565141744e7f98142872",
@@ -2426,9 +2426,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "ba3cd87f0e545c858c4834e29a8f981f336e20ebec25e5c6b0e116c84b998841",
+      "sourceHash": "39bed58b918fb693f6e4e9952b1d1c2ec7596b6dba7980cec935aa240a2cb809",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-23T03:49:58.109Z"
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "7c12104dc28fc5ecd32b04c3606ca9d631d8f831e1c111f6c1e6ba6574349870",
@@ -2466,9 +2466,9 @@
       "translatedAt": "2026-12-07T16:45:06.698Z"
     },
     "content/en/guides/tutorials/development/search-and-query/text-match.md": {
-      "sourceHash": "408f07e51725ad8d6c4197bf9982bba4384f1979c9dda6de80f45720b972ff74",
+      "sourceHash": "b49a296b5b1665b159bf31a24b42fe155d81e4ec21ed644fc9b3692828ef5349",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/text-match.md",
-      "translatedAt": "2026-12-22T04:01:15.265Z"
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/development/search-and-query/tune-recall-rate.md": {
       "sourceHash": "ee05f7b69fc7466400038278a7979fbb8686cbe9cab7d9dc09a71256479ef292",
@@ -2486,9 +2486,9 @@
       "translatedAt": "2026-11-09T13:49:19.042Z"
     },
     "content/en/guides/tutorials/development/search-and-query/with-iterators.md": {
-      "sourceHash": "6c2af6dac871513f4a3ebc93008143f16e5f64ae10854c89212a675046ab63c3",
+      "sourceHash": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/search-and-query/with-iterators.md",
-      "translatedAt": "2026-11-09T13:49:19.042Z"
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/development/snapshots/manage-snapshots-console.md": {
       "sourceHash": "02ea7ec964a42ffdbd06e8aae775df22c2bc669fdd7cc6069a4166f286cdcaca",
@@ -2501,9 +2501,9 @@
       "translatedAt": "2026-12-22T04:01:15.265Z"
     },
     "content/en/guides/tutorials/development/snapshots/snapshots.md": {
-      "sourceHash": "ba140ae2de45be7ace56d2eec9039344e32f06fa4c9202019e68e9e5165ea9d9",
+      "sourceHash": "983689621049f3debc6e22494e7293650adc1e761a46999efe998a40753f63c1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/snapshots/snapshots.md",
-      "translatedAt": "2026-12-22T04:01:15.265Z"
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/development/volume/external-volume.md": {
       "sourceHash": "fac62eb92e67a362ecdf604de0692a9c1bb50ae8db560e93969063e7a92c9375",
@@ -2534,6 +2534,11 @@
       "sourceHash": "70aa2c1e5d4046fcaa7018bd7d7847e61e45e68b684aec09f6fe97345a541604",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cloud-providers-and-regions.md",
       "translatedAt": "2026-12-16T18:16:59.032Z"
+    },
+    "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md": {
+      "sourceHash": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/create-and-manage-notebooks.md",
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "9cc075665236536b80b471884c86fd47082ee11b5093271a5815c9d94fd6231d",
@@ -2864,6 +2869,11 @@
       "sourceHash": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/what-is-zilliz-studio.md",
       "translatedAt": "2026-12-23T16:21:16.498Z"
+    },
+    "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md": {
+      "sourceHash": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/zilliz-studio-gallery.md",
+      "translatedAt": "2026-12-26T07:07:53.425Z"
     },
     "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md": {
       "sourceHash": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",

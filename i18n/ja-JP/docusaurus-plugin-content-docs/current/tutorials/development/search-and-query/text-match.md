@@ -507,6 +507,8 @@ Zilliz Cloud では、さまざまな言語やシナリオに適したその他�
 
 `TEXT_MATCH` 式は、検索対象のフィールドと用語を指定するために使用します。構文は以下の通りです。
 
+<NextChannel action="exclude">
+
 ```python
 TEXT_MATCH(field_name, text)
 ```
@@ -518,6 +520,63 @@ std::string filter = "TEXT_MATCH(field_name, text)";
 ```bash
 export filter="\"TEXT_MATCH(field_name, text)\""
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+TEXT_MATCH(field_name, text)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+String filter = "TEXT_MATCH(field_name, text)";
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+filter := "TEXT_MATCH(field_name, text)"
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::string filter = "TEXT_MATCH(field_name, text)";
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const filter = "TEXT_MATCH(field_name, text)";
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export filter="\"TEXT_MATCH(field_name, text)\""
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 - `field_name`：検索対象とする、マッチングが有効な `VARCHAR` または `TEXT` フィールドの名前です。
 
@@ -750,6 +809,8 @@ zilliz collection query --collection-name my_collection --filter "not TEXT_MATCH
 
 構文は以下の通りです。
 
+<NextChannel action="exclude">
+
 ```python
 TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)
 ```
@@ -761,6 +822,63 @@ std::string filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)"
 ```bash
 export filter="\"TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\""
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+String filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+filter := "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)"
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::string filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export filter="\"TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\""
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 - `field_name`：検索対象とする、マッチングが有効な `VARCHAR` または `TEXT` フィールドの名前です。
 
