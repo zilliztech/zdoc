@@ -1,6 +1,10 @@
 schema_version: 1
 watchers:
   client-session:
-    commit: f592488440b7373b2566df919b3cce0557bfc85d
+    commit: 5cfc222da730fa1651617d434b58e7406a5bded6
   cloud-bulk-import:
     commit: 66dc8ba9cedc348045cf8e8cd25e466274ef0ecd
+    pending:
+      from: 66dc8ba9cedc348045cf8e8cd25e466274ef0ecd
+      to: 5cfc222da730fa1651617d434b58e7406a5bded6
+      reason: "not staged (no_hunks): DataImport/CloudBulkImport.md"
