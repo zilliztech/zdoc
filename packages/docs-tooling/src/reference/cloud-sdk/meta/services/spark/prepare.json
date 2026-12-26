@@ -51,6 +51,17 @@
       "description": "Number of Spark executors."
     },
     {
+      "name": "use_gpu",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `use_gpu` argument."
+    },
+    {
       "name": "client_engine_version",
       "variadic": false,
       "annotation": "str | None",
@@ -60,6 +71,17 @@
       "required": false,
       "plumbing": false,
       "description": "Client engine version used for compatibility pre-flight checks."
+    },
+    {
+      "name": "wait",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Wait for the operation to reach a terminal state."
     },
     {
       "name": "timeout",

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "service",
+  "mount": "studio",
+  "file": "services/studio.md",
+  "slug": "/cloud-sdk/services/studio",
+  "title": "studio",
+  "order": 506,
+  "plane": "global",
+  "clientClass": "StudioClient",
+  "module": "zilliz_sdk.control.studio",
+  "summary": "Check Studio access and explicitly request organization-wide Spark and Ray access.",
+  "nextChannel": "include"
+}
