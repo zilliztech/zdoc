@@ -1299,10 +1299,11 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "44832179bb3c638752b2d1526368bcdacc2d6700",
       "firstSeenAt": "2026-12-25",
-      "classification": "deferred",
-      "reason": "New upstream operation post /v2/projects/{projectId}/jobs/knnSearch is absent from the fragments; operation placement and content deferred to human review.",
+      "classification": "adopted",
+      "reason": "Adopted in the 2026-12-26 adjudication: upstream renamed exactSearch -> knnSearch at pin 4483217 (all six request/result schemas structurally identical, same parameters and responses; only operationId/summary/prose changed). UAT3 wire probes confirm the new route is live (400 10003 \"input and regionId are required\" on empty body; 400 96018 semantic-layer Cluster not found on bogus refs; missing Idempotency-Key -> 500 10041) while the old exactSearch route returns the unrouted signature (200 10041, identical to a bogus path). Fragment placed mirroring the exactSearch sibling with x-beta ON REQUEST gating; old-name retirement left to its own master PR.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-25"
+      "decidedAt": "2026-12-26",
+      "fragment": "32-spark-job-v2.json"
     },
     {
       "opKey": "post /v2/projects/{projectId}/jobs/pyspark",
