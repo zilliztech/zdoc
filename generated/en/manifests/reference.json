@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "a60d3c55e070dc1218918a8d92f2723c9aef0ad3",
+  "sourceCommit": "e346f4a69dac9abe99e4a6a0aa3fe0ea4d6a5d0b",
   "records": [
     {
       "manual": "cli",
@@ -8929,13 +8929,13 @@
     },
     {
       "manual": "rest",
-      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2.mdx",
-      "sourceHash": "b773a5c94cafb1e655f2bd4a5d2071b9506851b04171b36d0f54548141454b07"
+      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-k-means-job-v2.mdx",
+      "sourceHash": "d78ebf752ff96cf5004cd920e2563341144bf0b4eb7739380595cccbb859c54f"
     },
     {
       "manual": "rest",
-      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-k-means-job-v2.mdx",
-      "sourceHash": "d78ebf752ff96cf5004cd920e2563341144bf0b4eb7739380595cccbb859c54f"
+      "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-knn-search-job-v2.mdx",
+      "sourceHash": "a0f2958e4ca28151a1c003f634802d18bec1e1e8ce9d7d2a5c88e4befebaa6c3"
     },
     {
       "manual": "rest",
@@ -8965,7 +8965,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/list-batch-jobs-v2.mdx",
-      "sourceHash": "518718bef55d53aab454182f2625e708ad704b114d1998d728c057319598be5a"
+      "sourceHash": "d88ad068049c5677791cd5727faac232dc4f9efaedc0d891275ca231bab1b7d0"
     },
     {
       "manual": "rest",
@@ -9640,7 +9640,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/usage-v2/query-daily-usage-v2.mdx",
-      "sourceHash": "f1a0d3bd85406deeeb483690073073fd6f06a83be47b522e2d5d7e5d9a54faad"
+      "sourceHash": "28d22b01ab30cb0728dbd8109cc171c4471a81e0a6406a2a04f8186e4e2844e9"
     },
     {
       "manual": "rest",

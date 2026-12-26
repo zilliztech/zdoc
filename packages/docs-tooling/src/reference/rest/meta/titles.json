@@ -231,7 +231,7 @@
   "列出 Service Account API Key": "list-service-account-api-keys",
   "创建 Service Account API Key": "create-service-account-api-key",
   "提交 PySpark 任务": "create-pyspark-job",
-  "创建批量精确搜索任务": "create-exact-search-job",
+  "创建批量 KNN 搜索任务": "create-knn-search-job",
   "创建项目 Service Account": "create-project-service-account",
   "列出模型集成": "list-model-integrations",
   "创建模型集成": "create-model-integration",

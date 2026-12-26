@@ -27,11 +27,11 @@
     "25-metrics-and-alerts-v2.json": "23b8ed766a4670efa5235beeb1f6708335100490b3497fe603d67472d4198d7c",
     "26-cloud-job-v2.json": "e5ca831ed91a5b0780adee153f2dbecbbde60519e85ecdb1de6dcf951ecbbf34",
     "27-invoices-v2.json": "467d3c1da70992297ff3e87f8ac1e697df2ad685a47adddc245f891519654165",
-    "28-usage-v2.json": "19f341d906fbfc11c2394a97fed2340a8029decf806013813115df220044dd7f",
+    "28-usage-v2.json": "728cc5c876abe4e4355c33251a45b0233c13e02701ee69580a2644af0759f7da",
     "29-on-demand-compute-v2.json": "e4f24317b5b6312ac3756dc41a0331a050f7521fa7e097244c8b09d44b5b8c84",
     "30-global-clusters.json": "9e7a8fde862ff53d87816025a8a303443acb5f7d7991b1f693a39b2678cff8a5",
     "31-storage-integration-v2.json": "3b2069acf409a5f03d2e93dc39af6828af4e0542e69cfd632c11055f423421f4",
-    "32-spark-job-v2.json": "a37fc408807e29900a699c6f9a53349edd4eb72e00f2227c1a2e699f273d5509",
+    "32-spark-job-v2.json": "5c0753cc6a8b8025b7fd2b6bda7fbee228786db6ec44de17b2866927a2e3b25d",
     "33-on-demand-cluster-operations-v2.json": "f9e936df425dab8a6c1651de98d46aff6fc1e219acc8dd8e517562f5411e8cd1",
     "34-cloud-access-control-operations-v2.json": "bcb5a900abea99a2d58cf063a4637423b8b659ec366da96e33d9466e5d241e61",
     "35-cloud-api-key-operations-v2.json": "924f5feaeffb92481d5f33798b7a7c9149d9625b5f6beae21379adb44115274b",
@@ -43,8 +43,8 @@
     "41-customer-managed-encryption-keys-v2.json": "3692776839cad1e94df828ba2cd92497dc73a279ed0f4acf2265ee50595b095a",
     "42-studio-access.json": "948706cb50fea36e349eb3429901eaf71fd59b370c6ff03d40b9c9154229ea3d"
   },
-  "generatedAt": "2026-12-26T06:02:41.749Z",
+  "generatedAt": "2026-12-26T06:45:35.516Z",
   "locale": "en",
   "schemaVersion": 1,
-  "toolingSha": "ae098968d477dd11ceb21207360ac7e2249dfe49"
+  "toolingSha": "528de969e9dbd5ce246fd64f85eb203bd3914494"
 }
