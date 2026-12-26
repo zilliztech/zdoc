@@ -116,7 +116,131 @@ analyzerParams='{
 
 </Tabs>
 
+<NextChannel action="exclude">
+
 `thai` トークナイザーには、設定可能なパラメーターはありません。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+`thai` トークナイザーは、Milvus v3.0.x と互換性のあるクラスターでは、`tokenizer` をオブジェクト形式にすることで、オプションの `position_mode` パラメーターを受け付けます。指定できる値は次の通りです。
+
+- `"char"`（デフォルト）: トークン位置は、トークナイザーが出力からスキップする空白および句読点のセグメントも含め、Unicode 文字を数えます。そのため、フレーズ一致および近接一致は、スキップされた文字がテキスト内で位置を占有している場合と同じように動作します。
+- `"token"`: トークン位置は、出力される単語トークンのみを数えます。スキップされた空白および句読点のセグメントは、トークンを生成せず、位置も占有しません。
+
+その他の値を指定すると、スキーマの検証に失敗します。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token",
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "thai");
+    put("position_mode", "token");
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":          "thai",
+        "position_mode": "token",
+    },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token"
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "thai"},
+        {"position_mode", "token"},
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token",
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "thai",
+        ["position_mode"] = "token"
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "thai",
+    "position_mode": "token"
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 トークナイザーは 1 つ以上のフィルターと組み合わせて使用できます。たとえば、次の設定では、`thai` トークナイザーと [`lowercase`](./lowercase-filter) および [`decimaldigit`](https://milvus.io/docs/decimaldigit-filter.md) フィルターを使用します。
 
@@ -219,11 +343,25 @@ analyzerParams='{
 
 このトークナイザーは、次のように動作します。
 
+<NextChannel action="exclude">
+
 - **タイ語の分割**: 空白に依存せずに、タイ語のテキストを単語トークンに分割します。
 - **空白と句読点のフィルタリング**: 空白および句読点のみのセグメントを除外します。これは、句読点とスペースをトークンとして保持できる [`icu`](./icu-tokenizer) トークナイザーとは異なります。
 - **混在スクリプトのテキスト**: タイ語/English が混在するテキストから、ラテン文字の単語トークンを出力します。
 - **トークナイザーのみ**: トークンの小文字化、Unicode 数字の正規化、ストップワードの削除は行いません。これらの処理には、フィルターを追加するか、組み込みの [`thai`](./thai-analyzer) アナライザーを使用してください。
 - **位置のセマンティクス**: スキップされた空白と句読点を含む文字ベースのトークン位置を使用します。これにより、フレーズマッチングと近接マッチングの動作が他の非ラテン系トークナイザーと一貫します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **タイ語の分割**: 空白に依存せずに、タイ語のテキストを単語トークンに分割します。
+- **空白と句読点のフィルタリング**: 空白および句読点のみのセグメントを除外します。これは、句読点とスペースをトークンとして保持できる [`icu`](./icu-tokenizer) トークナイザーとは異なります。
+- **混在スクリプトのテキスト**: タイ語/English が混在するテキストから、ラテン文字の単語トークンを出力します。
+- **トークナイザーのみ**: トークンの小文字化、Unicode 数字の正規化、ストップワードの削除は行いません。これらの処理には、フィルターを追加するか、組み込みの [`thai`](./thai-analyzer) アナライザーを使用してください。
+- **位置のセマンティクス**: デフォルトでは、スキップされた空白と句読点を含む文字ベースのトークン位置を使用するため、フレーズ一致と近接一致の動作が他の非ラテン語トークナイザーと一貫します。単語トークンを数えるには、`position_mode` を `"token"` に設定してください。詳細は[設定](#configuration)を参照してください。
+
+</NextChannel>
 
 `analyzer_params` を定義した後、コレクションスキーマを定義するときに、アナライザーを `VARCHAR` フィールドに適用できます。詳細は、[使用例](./analyzer-overview#example-use) を参照してください。
 

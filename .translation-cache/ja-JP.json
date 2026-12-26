@@ -881,9 +881,9 @@
       "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/text-match.md": {
-      "sourceHash": "a4927bc76f19bd4e97520248c526b81a3e52db2a711f6a84a17a6cc96657057f",
+      "sourceHash": "a56d6c9d35c2c15245fa39219d224b17f6ae5a472b3d359ef1805e6618496dd2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/text-match.md",
-      "translatedAt": "2026-12-21T10:37:28.056Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/tune-recall-rate.md": {
       "sourceHash": "1c14c6a9484b6bc1b7f2f2dba1d214a08051e6badb0ec92c09eb1558391f9406",
@@ -901,9 +901,9 @@
       "translatedAt": "2026-11-09T12:54:24.094Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/with-iterators.md": {
-      "sourceHash": "27f18a309ba21590d61b8a3f11a510a590f9d1be417819fbe11debd4af6a776b",
+      "sourceHash": "98547bde0c052969bf13af9562763f8d6efba0e9a57dfa8cee5ba1340329e346",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/with-iterators.md",
-      "translatedAt": "2026-11-09T12:54:24.094Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/byoc/tutorials/development/volume/external-volume.md": {
       "sourceHash": "2b24f01ab57bcc0efbf02d872fbab9fd16bbf6dd7f8483f96ab427ffa0856e8d",
@@ -1726,14 +1726,14 @@
       "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md": {
-      "sourceHash": "6cbcae0ea1040842883772e042b2ce529426dd09d29d19d6bfe131993c828fdf",
+      "sourceHash": "b1578623e2ad2478d71cf826ffcc735eec0aad96e522f83c16bfcbd6a2d44e73",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
-      "translatedAt": "2026-11-09T12:58:44.287Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer.md": {
-      "sourceHash": "2d33f113d3cb77760d8bcbec28a7314ce5d8f2ecd5adfa8f945ea7c7dc3eb4ba",
+      "sourceHash": "4c59c423f170d053487a7674e290ea929eae2f87acc9767cfa7ebfd0c75a0c88",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer.md",
-      "translatedAt": "2026-11-09T12:58:44.287Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/language-identifier-tokenizer.md": {
       "sourceHash": "3c85f9b34068e24f118e6803b9f14bc5796d881b17d06ce23dcf82eade5db376",
@@ -1741,19 +1741,19 @@
       "translatedAt": "2026-11-09T12:58:44.287Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md": {
-      "sourceHash": "14b352729633720c831b372cbe20a7d15be735d52da0da02af84d04ec433c7c3",
+      "sourceHash": "d7965881956a3b20c6b9f81f45bc047509f940b7ef0de4fa8027d25e7c054fdf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
-      "translatedAt": "2026-11-09T13:00:23.467Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer.md": {
-      "sourceHash": "b6a4a2ee079e94c0e355aa70ca81b78faea75e514702368224232874efa04505",
+      "sourceHash": "d6a428cc4c8bdf03516c080cf543cd959ea05d30401c8f74c9a9c365e2caa8ed",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer.md",
-      "translatedAt": "2026-11-09T13:00:23.467Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md": {
-      "sourceHash": "c98f849b919fd58221ddcf1863efbb4582bbd97c5229abbb7cf9b26a6197d727",
+      "sourceHash": "6ccf6600016d1b8fc364468e31b9bc99a8496333121e9ff143e0ee78bcc7dae4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md",
-      "translatedAt": "2026-12-07T15:45:40.321Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer.md": {
       "sourceHash": "bef0dfb182fa904b71bdc48f9be0ab9838a04e4040fff88993a20b0140db8ffa",
@@ -1851,9 +1851,9 @@
       "translatedAt": "2026-11-09T13:00:23.467Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "4baa739414a0c26ab156e4e25325e8adadcafd7a8d17a30fbb04a3ddf4a71780",
+      "sourceHash": "a9b64114c1264f1276cd1bab2cb192062c763ba285f8157d127f825d6b5932c1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-12-11T14:58:53.225Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "cb2a4115c267473b4976252e3fe00a9da4cd04683e7a31f64061d40c8399e9be",
@@ -1866,9 +1866,9 @@
       "translatedAt": "2026-12-16T17:55:36.235Z"
     },
     "content/en/guides/tutorials/development/collection/load-release-collections.md": {
-      "sourceHash": "21e06c2d477bb27c6792758d7b2e4cc56aa7cef49b4559501c7615150f05c97d",
+      "sourceHash": "ea5958dfceec76f0325e9ec43a048b05c2865e13188bc9b18983ed6c23108bdb",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/collection/load-release-collections.md",
-      "translatedAt": "2026-11-09T13:00:23.467Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/collection/manage-aliases.md": {
       "sourceHash": "55bed27bfd808ec18890e535a1b172d3e2edc9ebe0aff69030547f0805a7b7d1",
@@ -1986,9 +1986,9 @@
       "translatedAt": "2026-12-16T18:04:54.400Z"
     },
     "content/en/guides/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md": {
-      "sourceHash": "3f0daa33c5fbcfb11147aa65a21ae7893d7ef81cd014d1f897e0ad5f5bd9dd1a",
+      "sourceHash": "7f247db914d35b94a0bc8131f21bb0066ca3dd23e498be38893de027e013713c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md",
-      "translatedAt": "2026-12-07T17:44:34.297Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/database/database-concept.md": {
       "sourceHash": "b7d2d8b49adef708cfb83ce7e91f313d8e7323c3be137a9e39216b39fc2a8ba2",
@@ -2026,9 +2026,9 @@
       "translatedAt": "2026-12-01T02:15:40.798Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md": {
-      "sourceHash": "2f3cd983aa15e62d2e2d5a9f4541f0c036762aae47276029669cf9a615faba19",
+      "sourceHash": "3af0eb30ee4279d5975b76ac0dd4264c45a0c4ce2c543a5577d08272838793e6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
-      "translatedAt": "2026-12-01T02:15:40.798Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md": {
       "sourceHash": "37c3d63a829cc4a47b11379032a9a0f9464652f5f97ac0e2795c20560dfd90b1",
@@ -2051,9 +2051,9 @@
       "translatedAt": "2026-12-07T16:06:08.512Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md": {
-      "sourceHash": "5df7dba230cd30aa9c82e6506aeaab374227b8738099fa8a2ffe6fabac128f40",
+      "sourceHash": "0ef3c927725803bd619100cf4e14c2b10367a2a171952a75dff3b246d6d7176d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
-      "translatedAt": "2026-11-09T13:42:33.325Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker.md": {
       "sourceHash": "784b34bc53f327ef001fc1c0c23167f4136fd1c0a881b7422963d88762d8928e",
@@ -2111,9 +2111,9 @@
       "translatedAt": "2026-12-13T05:50:24.782Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md": {
-      "sourceHash": "99142046c48385029a7ead1c2028202807bf79717abd526b193901a294801bdc",
+      "sourceHash": "9ffbc4c0974b63c9825336f033eb2a376876a064dc538031e3dca2d877411ead",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-12-07T16:25:58.775Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/index/scalar-index/ngram-index-type.md": {
       "sourceHash": "f6651bb818fb3b6c144faffc22d8a8c9b4d6ef73dd6697b2bf563d6a03eadbd1",
@@ -2141,9 +2141,9 @@
       "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md": {
-      "sourceHash": "fdc54e5552ac4bfd17b675624292d12e3515c3acc5bdf8eabf62f72981dd1e8c",
+      "sourceHash": "64be7912180f900c859a73b3b00360e7dbbf5a3f839bc658ee43483b188d5d5f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/index/vector-index/minhash-lsh.md",
-      "translatedAt": "2026-12-07T16:25:58.775Z"
+      "translatedAt": "2026-12-26T06:18:30.782Z"
     },
     "content/en/guides/tutorials/development/index/vector-index/tune-index-build-level.md": {
       "sourceHash": "3bffd4d424ce22e9728843c784346a60e412396b5f66c16450a3037e4e0d801e",

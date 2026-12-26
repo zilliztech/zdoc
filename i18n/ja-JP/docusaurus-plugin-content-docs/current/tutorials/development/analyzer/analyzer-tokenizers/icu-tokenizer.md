@@ -106,6 +106,151 @@ analyzerParams='{
 
 </Tabs>
 
+<NextChannel action="include">
+
+`icu` トークナイザーは、Milvus v3.0.x と互換性があるクラスターで、`tokenizer` のオブジェクト形式を使用してオプションのパラメーターを受け付けます。これらのパラメーターを使用するには、`tokenizer` の値として、`type` を `icu` に設定したオブジェクトを指定し、以下に示すパラメーターを追加します。
+
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+     <th><p>デフォルト値</p></th>
+   </tr>
+   <tr>
+     <td><p><code>position_mode</code></p></td>
+     <td><p>トークン位置の数え方です。フレーズマッチングと近接マッチングに影響します。指定可能な値は次のとおりです。</p><ul><li><p><code>"char"</code>：位置は Unicode 文字を数えます。各トークンは自身の文字数と同じ数の位置にまたがり、区切りトークンはテキスト内でカバーする位置を占有します。</p></li><li><p><code>"token"</code>：位置は出力されたトークンを数えます。句読点やスペースなどの区切りトークンを含め、各トークンはちょうど 1 つの位置を占有します。</p></li></ul><p>その他の値を指定すると、スキーマ検証に失敗します。</p></td>
+     <td><p><code>"char"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>skip_none</code></p></td>
+     <td><p>ブール値のフラグです。<code>true</code> の場合、文字、数字、絵文字のいずれでもないセグメント（空白や単独の句読点）は、フィルターの実行前に削除され、出力内のいずれの位置も占有しません。これは、<a href="./remove-punct-filter">removepunct</a> フィルターの代替です。</p></td>
+     <td><p><code>false</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>keep_types</code></p></td>
+     <td><p>保持するトークンタイプの空でないリストです。その他のタイプのセグメントは削除されます。指定可能な値は <code>"letter"</code>、<code>"number"</code>、<code>"emoji"</code>、<code>"none"</code> です。<code>skip_none</code> と異なり、<code>keep_types</code> によって削除されたトークンは引き続き位置を占有するため、残ったトークンはフィルターを使用しない場合と同じ位置を維持します。空のリスト、または文字列のリストではない値を指定すると、スキーマ検証に失敗します。</p></td>
+     <td><p>未設定（すべてのタイプを保持）</p></td>
+   </tr>
+</table>
+
+`position_mode` を `"char"`（デフォルト）に設定した場合、トークン位置は入力内の文字オフセットです。`"Привет! Как дела?"` の場合、出力されるトークンは位置 `0`、`6`、`7`、`8`、`11`、`12`、`16` を占有します。これらの位置は、各トークンの開始文字オフセットです。`position_mode` を `"token"` に設定した場合、同じトークンは連続する位置 `0` から `6` を占有します。どちらのモードでも同じトークンが出力され、異なるのは位置だけです。
+
+次の例は、パラメーターを組み合わせたものです。区切りを削除して文字のみを保持し、位置をトークン単位で数えます。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "icu",
+        "position_mode": "token",
+        "skip_none": True,
+        "keep_types": ["letter"],
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+  put("type", "icu");
+  put("position_mode", "token");
+  put("skip_none", true);
+  put("keep_types", Collections.singletonList("letter"));
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+  "tokenizer": map[string]any{
+    "type":          "icu",
+    "position_mode": "token",
+    "skip_none":     true,
+    "keep_types":    []any{"letter"},
+  },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "icu",
+        "position_mode": "token",
+        "skip_none": true,
+        "keep_types": ["letter"]
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "icu"},
+        {"position_mode", "token"},
+        {"skip_none", true},
+        {"keep_types", {"letter"}}
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    tokenizer: {
+        type: "icu",
+        position_mode: "token",
+        skip_none: true,
+        keep_types: ["letter"],
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "icu",
+    "position_mode": "token",
+    "skip_none": true,
+    "keep_types": ["letter"]
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+入力 `"hello, 123 world!"` の場合、この設定では `hello` が位置 `0`、`world` が位置 `2` に出力されます。`skip_none` は位置を占有せずにカンマとスペースを削除し、`123` は `keep_types` によって除外されますが、引き続き位置 `1` を占有します。
+
+`icu` トークナイザーは、最初の文字が Unicode の `Emoji` または `Extended_Pictographic` プロパティを持つセグメントを、`emoji` トークンとして分類します。これには、国旗シーケンス、キーキャップ、および異体字セレクターとゼロ幅ジョイナーで結合された複数コードポイントのシーケンスが含まれます。曖昧な基本文字（数字の `0`-`9`、`#`、`*`、および文字 `©`、`®`、`™`、`〰`、`〽`）は、異体字セレクター（`U+FE0F`）またはキーキャップ（`U+20E3`）が後ろに続く場合にのみ、`emoji` としてカウントされます。それ以外の場合は、数字が `number` になるなど、通常の単語タイプに従って分類されます。文字や数字とは独立して `emoji` を保持または削除するには、`keep_types` を使用します。
+
+</NextChannel>
+
 `icu` トークナイザーは、1 つ以上のフィルターと組み合わせて使用できます。たとえば、次のコードは `icu` トークナイザーと [remove punct filter](./remove-punct-filter) を使用するアナライザーを定義しています。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>

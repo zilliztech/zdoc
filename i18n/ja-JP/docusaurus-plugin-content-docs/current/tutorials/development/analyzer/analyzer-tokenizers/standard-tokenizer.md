@@ -51,6 +51,23 @@ Zilliz Cloud の `standard` トークナイザーは、連続する Unicode の�
 | `version①.¾` | `["version①", "¾"]` |
 | `Hello,World!` | `["Hello", "World"]` |
 
+<NextChannel action="include">
+
+### オプションの UAX #29 単語分割\{#optional-uax-29-word-segmentation}
+
+`standard` トークナイザーは、Milvus v3.0.x と互換性のあるクラスターで `uax29` フラグを受け付けます。このフラグは、トークン境界を [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/) で定義されている単語境界に切り替えます。このフラグはデフォルトで無効になっているため、フラグなしで記述された設定では、上記で説明した境界が維持されます。
+
+| 設定 | 入力 | 出力トークン |
+| --- | --- | --- |
+| `{"tokenizer": "standard"}`（デフォルト） | `dog's 32.3` | `["dog", "s", "32", "3"]` |
+| `{"tokenizer": {"type": "standard", "uax29": true}}` | `dog's 32.3` | `["dog's", "32.3"]` |
+
+UAX #29 モードは、短縮形（`dog's`）や小数（`32.3`）などのシーケンスを単一のトークンとして保持します。トークン境界はトークン位置を決定し、その結果、フレーズマッチングと近接マッチングに影響します。アナライザーの設定はフィールドの作成時に固定されるため、データを取り込む前にモードを選択してください。`uax29` はブール値である必要があります。その他の値はスキーマ検証に失敗します。
+
+このパラメーターは、カスタムアナライザー設定の `standard` トークナイザーに適用されます。組み込みの [`standard` アナライザー](./standard-analyzer) は常にデフォルトの境界を使用します。
+
+</NextChannel>
+
 ## 設定\{#configuration}
 
 `standard` トークナイザーを使用するアナライザーを設定するには、`analyzer_params` で `tokenizer` を `standard` に設定します。
@@ -141,6 +158,121 @@ analyzerParams='{
 </TabItem>
 
 </Tabs>
+
+<NextChannel action="include">
+
+上記の例では、常にデフォルトの境界を使用する省略形式の文字列を使用しています。UAX #29 単語分割を有効にするには、`type` を `standard` に、`uax29` を `true` に設定したオブジェクトとしてトークナイザーを渡します：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": True
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "standard");
+    put("uax29", true);
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":  "standard",
+        "uax29": true,
+    },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "standard"},
+        {"uax29", true}
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true,
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "standard",
+        ["uax29"] = true
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "standard",
+    "uax29": true
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 `standard` トークナイザーは、1つ以上のフィルターと組み合わせて使用できます。たとえば、次のコードは `standard` トークナイザーと `lowercase` フィルターを使用するアナライザーを定義しています。
 
