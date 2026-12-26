@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-go/v3.0.x",
       "current": "d8958a94a16c1f2dccb862d20099041f91929c0f",
-      "next": "d8958a94a16c1f2dccb862d20099041f91929c0f"
+      "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+      "zdoc": "d05d0fb86f02e090ff481a9c671f0a2ce63b70b1"
     },
     "config": {
       "files": [
@@ -628,7 +628,7 @@
       "channel": "current",
       "output": {
         "path": "go/Collection/Collection-AlterCollectionProperties.md",
-        "sha256": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288"
+        "sha256": "751ec5f82b5978c554ffa16f4df8f0f75ec20870975840477865bde9369b3c72"
       }
     },
     {
@@ -2755,7 +2755,7 @@
     },
     {
       "path": "go/Collection/Collection-AlterCollectionProperties.md",
-      "sha256": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288"
+      "sha256": "751ec5f82b5978c554ffa16f4df8f0f75ec20870975840477865bde9369b3c72"
     },
     {
       "path": "go/Collection/Collection-Collection.md",
