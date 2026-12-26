@@ -6,17 +6,17 @@
     "path": "vdc/zilliz-cloud-sdk",
     "package": "zilliz-sdk",
     "release": {
-      "version": "0.1.2",
-      "tag": "zilliz-sdk-v0.1.2"
+      "version": "0.1.4",
+      "tag": "zilliz-sdk-v0.1.4"
     },
     "pin": {
-      "commit": "ec51f7a26ceae75f44f65418b8be769369e8e182"
+      "commit": "e3e803765d69ecf95a39efd82869231899d38afc"
     },
-    "trackedRef": "zilliz-sdk-v0.1.2",
-    "lastVerifiedAt": "2026-12-16T00:00:00.000Z",
+    "trackedRef": "zilliz-sdk-v0.1.4",
+    "lastVerifiedAt": "2026-12-26T11:58:18.361Z",
     "provenance": {
       "kind": "release-tag",
-      "ref": "zilliztech/zilliz-cloud/releases/tag/zilliz-sdk-v0.1.2"
+      "ref": "zilliztech/zilliz-cloud/releases/tag/zilliz-sdk-v0.1.4"
     }
   }
 }

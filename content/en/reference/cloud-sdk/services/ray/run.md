@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 Execute a Python function as a cluster-side Ray driver task, with `num_cpus` defaulting to `0` on the Ray head.
 
+When the active Ray session is managed by this client via ``connect()``, ``run()`` first
+checks cluster readiness via ``ComputeProxy/Prepare`` and automatically reconnects if the
+cluster was idle-reclaimed or replaced, avoiding Ray Client's 24h reconnect wait loop.
+
 ## Request syntax\{#request-syntax}
 
 ```python

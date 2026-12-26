@@ -1675,6 +1675,40 @@ module.exports = [
             }
           }
         ]
+      },
+      {
+        "type": "category",
+        "label": "studio",
+        "key": "category:cloud-sdk/services/studio",
+        "items": [
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/studio",
+            "label": "studio",
+            "key": "doc:cloud-sdk/services/studio",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/studio/access",
+            "label": "access()",
+            "key": "doc:cloud-sdk/services/studio/access",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/studio/request_access",
+            "label": "request_access()",
+            "key": "doc:cloud-sdk/services/studio/request_access",
+            "customProps": {
+              "channel": "next"
+            }
+          }
+        ]
       }
     ]
   },
@@ -2555,6 +2589,15 @@ module.exports = [
             "id": "cloud-sdk/services/notebooks/update_notebook_variable",
             "label": "update_notebook_variable()",
             "key": "doc:cloud-sdk/services/notebooks/update_notebook_variable",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/notebooks/update_notebook_secret_binding",
+            "label": "update_notebook_secret_binding()",
+            "key": "doc:cloud-sdk/services/notebooks/update_notebook_secret_binding",
             "customProps": {
               "channel": "next"
             }
@@ -4255,6 +4298,42 @@ module.exports = [
             "customProps": {
               "channel": "next"
             }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/ray/read_milvus",
+            "label": "read_milvus()",
+            "key": "doc:cloud-sdk/services/ray/read_milvus",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/ray/start",
+            "label": "start()",
+            "key": "doc:cloud-sdk/services/ray/start",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/ray/status",
+            "label": "status()",
+            "key": "doc:cloud-sdk/services/ray/status",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/ray/write_milvus",
+            "label": "write_milvus()",
+            "key": "doc:cloud-sdk/services/ray/write_milvus",
+            "customProps": {
+              "channel": "next"
+            }
           }
         ]
       },
@@ -4354,15 +4433,6 @@ module.exports = [
                 "id": "cloud-sdk/services/spark/jobs/cancel_spark_job",
                 "label": "cancel_spark_job()",
                 "key": "doc:cloud-sdk/services/spark/jobs/cancel_spark_job",
-                "customProps": {
-                  "channel": "next"
-                }
-              },
-              {
-                "type": "doc",
-                "id": "cloud-sdk/services/spark/jobs/create_exact_search_job",
-                "label": "create_exact_search_job()",
-                "key": "doc:cloud-sdk/services/spark/jobs/create_exact_search_job",
                 "customProps": {
                   "channel": "next"
                 }
@@ -4540,15 +4610,6 @@ module.exports = [
               },
               {
                 "type": "doc",
-                "id": "cloud-sdk/services/spark/jobs/submit_exact_search",
-                "label": "submit_exact_search()",
-                "key": "doc:cloud-sdk/services/spark/jobs/submit_exact_search",
-                "customProps": {
-                  "channel": "next"
-                }
-              },
-              {
-                "type": "doc",
                 "id": "cloud-sdk/services/spark/jobs/submit_jar",
                 "label": "submit_jar()",
                 "key": "doc:cloud-sdk/services/spark/jobs/submit_jar",
@@ -4573,8 +4634,44 @@ module.exports = [
                 "customProps": {
                   "channel": "next"
                 }
+              },
+              {
+                "type": "doc",
+                "id": "cloud-sdk/services/spark/jobs/create_knn_search_job",
+                "label": "create_knn_search_job()",
+                "key": "doc:cloud-sdk/services/spark/jobs/create_knn_search_job",
+                "customProps": {
+                  "channel": "next"
+                }
+              },
+              {
+                "type": "doc",
+                "id": "cloud-sdk/services/spark/jobs/submit_knn_search",
+                "label": "submit_knn_search()",
+                "key": "doc:cloud-sdk/services/spark/jobs/submit_knn_search",
+                "customProps": {
+                  "channel": "next"
+                }
               }
             ]
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/spark/start",
+            "label": "start()",
+            "key": "doc:cloud-sdk/services/spark/start",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/spark/status",
+            "label": "status()",
+            "key": "doc:cloud-sdk/services/spark/status",
+            "customProps": {
+              "channel": "next"
+            }
           }
         ]
       },
@@ -4768,6 +4865,83 @@ module.exports = [
             "id": "cloud-sdk/services/volumes/upload",
             "label": "upload()",
             "key": "doc:cloud-sdk/services/volumes/upload",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/volumes/fs",
+            "label": "fs()",
+            "key": "doc:cloud-sdk/services/volumes/fs",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/volumes/write_bytes",
+            "label": "write_bytes()",
+            "key": "doc:cloud-sdk/services/volumes/write_bytes",
+            "customProps": {
+              "channel": "next"
+            }
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "auth",
+        "key": "category:cloud-sdk/services/auth",
+        "items": [
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/auth",
+            "label": "auth",
+            "key": "doc:cloud-sdk/services/auth",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/auth/whoami",
+            "label": "whoami()",
+            "key": "doc:cloud-sdk/services/auth/whoami",
+            "customProps": {
+              "channel": "next"
+            }
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "support",
+        "key": "category:cloud-sdk/services/support",
+        "items": [
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/support",
+            "label": "support",
+            "key": "doc:cloud-sdk/services/support",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/support/submit",
+            "label": "submit()",
+            "key": "doc:cloud-sdk/services/support/submit",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "cloud-sdk/services/support/upload_attachment",
+            "label": "upload_attachment()",
+            "key": "doc:cloud-sdk/services/support/upload_attachment",
             "customProps": {
               "channel": "next"
             }

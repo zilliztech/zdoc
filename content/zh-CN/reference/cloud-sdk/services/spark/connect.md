@@ -28,6 +28,7 @@ connect(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -62,6 +63,9 @@ connect(
 - **executor_count** (*int | None*) -
 
     选择固定集群大小时使用的 Spark 执行器数量。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 参数。
 - **rpc_timeout** (*float*) -
 
     gRPC 调用的时间限制（秒）。

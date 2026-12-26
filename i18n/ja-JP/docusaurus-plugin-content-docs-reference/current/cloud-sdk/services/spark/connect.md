@@ -28,6 +28,7 @@ connect(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -62,6 +63,9 @@ connect(
 - **executor_count** (*int | None*) -
 
     固定クラスターサイズを選択するときに使用する Spark エグゼキューターの数。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 引数。
 - **rpc_timeout** (*float*) -
 
     gRPC 呼び出しの制限時間（秒）。

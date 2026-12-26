@@ -3152,13 +3152,6 @@
       "section": "summaries",
       "key": "/cloud-sdk/services/spark/jobs/cancel_spark_job"
     },
-    "summary:/cloud-sdk/services/spark/jobs/create_exact_search_job": {
-      "sourceHash": "0a35af2d266f59b86ff119c256c69baf8528a694dc5b1db1db5c2806b776216c",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "summaries",
-      "key": "/cloud-sdk/services/spark/jobs/create_exact_search_job"
-    },
     "summary:/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job": {
       "sourceHash": "0a6bddb2e876b32392b15864a928e29e3e35e2757e60483db82bcd4056d09874",
       "provenance": "translated",
@@ -3291,13 +3284,6 @@
       "sourceKind": "reviewed_english",
       "section": "summaries",
       "key": "/cloud-sdk/services/spark/jobs/submit_dedup_vector"
-    },
-    "summary:/cloud-sdk/services/spark/jobs/submit_exact_search": {
-      "sourceHash": "d0b42c43e8ec6dc6c3554e181e80147f8c7dffd942aa7804e348793c471985f7",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "summaries",
-      "key": "/cloud-sdk/services/spark/jobs/submit_exact_search"
     },
     "summary:/cloud-sdk/services/spark/jobs/submit_jar": {
       "sourceHash": "89b612391ea6b6fbe677579f72fca9d814094f653a22c0403017fa0a782b04b2",
@@ -3466,6 +3452,139 @@
       "sourceKind": "reviewed_english",
       "section": "summaries",
       "key": "/cloud-sdk/services/volumes/upload"
+    },
+    "summary:/cloud-sdk/services/auth": {
+      "sourceHash": "61fceb8af66baf2604dce1e54631a482bb6e7841b09ae37cad0fff782e5e422a",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/auth"
+    },
+    "summary:/cloud-sdk/services/auth/whoami": {
+      "sourceHash": "8c761924a9915ad5a4e6102dd28c5bd13e5e6b56a54a08019b9822dddcb2198c",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/auth/whoami"
+    },
+    "summary:/cloud-sdk/services/notebooks/update_notebook_secret_binding": {
+      "sourceHash": "ab8380e9c6d921af2692f6840be5ab9186eb87f79d673554cb8a7cd7dec62c90",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/notebooks/update_notebook_secret_binding"
+    },
+    "summary:/cloud-sdk/services/ray/read_milvus": {
+      "sourceHash": "00455a1ee682b7041364e5099c833fb12f593a3ff8d7b37fa25a67dbbb29e337",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/ray/read_milvus"
+    },
+    "summary:/cloud-sdk/services/ray/start": {
+      "sourceHash": "2d1ea2b2d894246bc0ba73a3f6537d4b23f241473607e5d6062ad150813928d9",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/ray/start"
+    },
+    "summary:/cloud-sdk/services/ray/status": {
+      "sourceHash": "79e646f766786cd932fad2f6427559fc2c3e2a7379e60a0139a4cd7cc4198e77",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/ray/status"
+    },
+    "summary:/cloud-sdk/services/ray/write_milvus": {
+      "sourceHash": "4b7acb77ae5d5fc8a17c6f75835dedf784c24074a414f384f5f29d4de04f2e53",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/ray/write_milvus"
+    },
+    "summary:/cloud-sdk/services/spark/start": {
+      "sourceHash": "6dedcacf9e5eca045e5729a78cae97de54f1d80743c7c41f9c522dcf09769d5f",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/spark/start"
+    },
+    "summary:/cloud-sdk/services/spark/status": {
+      "sourceHash": "cae2f5bb9d99406f98fd5b45fd60e1679578a6af8919b755d905aa42c1cd5aa7",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/spark/status"
+    },
+    "summary:/cloud-sdk/services/spark/jobs/create_knn_search_job": {
+      "sourceHash": "bcac4c7fcbf690d04329b35478551f7b402a794f78c5678ef002cc5c29fab048",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/spark/jobs/create_knn_search_job"
+    },
+    "summary:/cloud-sdk/services/spark/jobs/submit_knn_search": {
+      "sourceHash": "ed612d05243586076fd803f9a65301fcda975bcd08313ec00adc1f7336b9f99b",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/spark/jobs/submit_knn_search"
+    },
+    "summary:/cloud-sdk/services/studio": {
+      "sourceHash": "e605c27c094e90beaec75469b682aa14d72fbbbf063d26d54da8aeaf35109187",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/studio"
+    },
+    "summary:/cloud-sdk/services/studio/access": {
+      "sourceHash": "cca1ebc7c9c35b5be0b26a62cb63e778b402c6638e570013ee929ea998168911",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/studio/access"
+    },
+    "summary:/cloud-sdk/services/studio/request_access": {
+      "sourceHash": "12d586f0811029b7cb0cc831ab80c2f5c0b55580235e1d34a782869d683e4754",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/studio/request_access"
+    },
+    "summary:/cloud-sdk/services/support": {
+      "sourceHash": "38c2a2760f15643ce1094855f19fa1e64aff5d0307fbb2c8957a6c904ea6282f",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/support"
+    },
+    "summary:/cloud-sdk/services/support/submit": {
+      "sourceHash": "1678dc5b83d88dbd5bc835d512f9ddfe1acafb2a594ec672d412c70d89dd47a8",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/support/submit"
+    },
+    "summary:/cloud-sdk/services/support/upload_attachment": {
+      "sourceHash": "5eff71dd00814b66dc1f8e977b8e4ab7c0028a269bad37fc424b6f5d955190a3",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/support/upload_attachment"
+    },
+    "summary:/cloud-sdk/services/volumes/fs": {
+      "sourceHash": "21cdc155327435013cfe48feb1f344520fdbb2fcecafe57d4bd2cc0d82465ce9",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/volumes/fs"
+    },
+    "summary:/cloud-sdk/services/volumes/write_bytes": {
+      "sourceHash": "eb41abe6ce38bb1ff468c9485bc279e09897fa045ee535cbffe0073fb9c5731d",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "summaries",
+      "key": "/cloud-sdk/services/volumes/write_bytes"
     },
     "docstring:acl": {
       "sourceHash": "1c4d42d96daa74a7f2d8d6663940590297c6471438b27a7092b2484ec1a29660",
@@ -3782,6 +3901,13 @@
       "section": "docstrings",
       "key": "ray#connect"
     },
+    "docstring:ray#run": {
+      "sourceHash": "fff1d491ed16fc7a243c14bea7da5a975ff0fd23b36f5ed9b4126febb6a00d39",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "ray#run"
+    },
     "docstring:ray#stop": {
       "sourceHash": "e5035f304f4e1774728eeed67514ed8c9dec59755db6ff38a8d89c15d1522118",
       "provenance": "translated",
@@ -3851,6 +3977,48 @@
       "sourceKind": "reviewed_english",
       "section": "docstrings",
       "key": "volumes#upload"
+    },
+    "docstring:ray#read_milvus": {
+      "sourceHash": "a8770870f8e0fd87d4e898c08473dba181b7ff921704cfb2f4cb574812408840",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "ray#read_milvus"
+    },
+    "docstring:ray#start": {
+      "sourceHash": "2a12a4b95bca6adf9c328a33e2743e0b7ad599ed93e2831d8b147f37d9b38ac9",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "ray#start"
+    },
+    "docstring:ray#status": {
+      "sourceHash": "66900c78c99e3218e4bd7935249ac8c1d1f02c44e570e7d47f52ada47750fc5b",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "ray#status"
+    },
+    "docstring:ray#write_milvus": {
+      "sourceHash": "ff43153000f6daf9e4687a29feee66f435d8e151fe82bfb948e4aba4171f2326",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "ray#write_milvus"
+    },
+    "docstring:spark#start": {
+      "sourceHash": "9b82822414020bfdbcdb61fbe55f57c26054a67a7c410a56dbf13f10a2c879af",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "spark#start"
+    },
+    "docstring:spark#status": {
+      "sourceHash": "fff054b2a2045ddc666e42fc03f609defb612a66f5dc2d6bd8190537b4ecc3ee",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "spark#status"
     },
     "param:acl#add_acl_group_role#group_id": {
       "sourceHash": "6a56296c155e4bdd4f2f893b2e31aae23c35e5dc4ad5eea2ffba5cb7fc7a23f9",
@@ -16165,6 +16333,13 @@
       "section": "paramDescriptions",
       "key": "ray#cluster#worker_count"
     },
+    "param:ray#cluster#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#cluster#use_gpu"
+    },
     "param:ray#cluster#rpc_timeout": {
       "sourceHash": "c3d897fd9008534db4f80fb30263375c10fcb1429fccf01fcf035079284dc210",
       "provenance": "translated",
@@ -16262,6 +16437,13 @@
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "ray#connect#worker_count"
+    },
+    "param:ray#connect#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#connect#use_gpu"
     },
     "param:ray#connect#rpc_timeout": {
       "sourceHash": "c9ceedc39067b61aca958e8c08e1670900f3031efef3bf5cba49e5163eacb28c",
@@ -16361,6 +16543,13 @@
       "section": "paramDescriptions",
       "key": "ray#prepare#worker_count"
     },
+    "param:ray#prepare#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#prepare#use_gpu"
+    },
     "param:ray#prepare#client_python_version": {
       "sourceHash": "0ff9f8ccf0f81cbaa0a38115089e1ed999e25ad9c98752ade02e09e17342dbb2",
       "provenance": "translated",
@@ -16374,6 +16563,13 @@
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "ray#prepare#client_engine_version"
+    },
+    "param:ray#prepare#wait": {
+      "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#prepare#wait"
     },
     "param:ray#prepare#rpc_timeout": {
       "sourceHash": "c3d897fd9008534db4f80fb30263375c10fcb1429fccf01fcf035079284dc210",
@@ -16571,6 +16767,13 @@
       "section": "paramDescriptions",
       "key": "spark#cluster#executor_count"
     },
+    "param:spark#cluster#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#cluster#use_gpu"
+    },
     "param:spark#cluster#rpc_timeout": {
       "sourceHash": "5783b2145bf0050d41299824d8d8c5bee521668835e917a6b1dde58e03da28a8",
       "provenance": "translated",
@@ -16725,6 +16928,13 @@
       "section": "paramDescriptions",
       "key": "spark#connect#executor_count"
     },
+    "param:spark#connect#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#connect#use_gpu"
+    },
     "param:spark#connect#rpc_timeout": {
       "sourceHash": "f597670159a6d36fead1a097445c7bd59c713eec41d59ed37798d8bc4fc7a979",
       "provenance": "translated",
@@ -16872,12 +17082,26 @@
       "section": "paramDescriptions",
       "key": "spark#prepare#executor_count"
     },
+    "param:spark#prepare#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#prepare#use_gpu"
+    },
     "param:spark#prepare#client_engine_version": {
       "sourceHash": "11186fa124a377b8b709a28a5ca4fa36137edf875ff76f400a340960bfe955f5",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "spark#prepare#client_engine_version"
+    },
+    "param:spark#prepare#wait": {
+      "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#prepare#wait"
     },
     "param:spark#prepare#rpc_timeout": {
       "sourceHash": "c3d897fd9008534db4f80fb30263375c10fcb1429fccf01fcf035079284dc210",
@@ -17004,69 +17228,6 @@
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "spark.jobs#cancel_spark_job#job_id"
-    },
-    "param:spark.jobs#create_exact_search_job#project_id": {
-      "sourceHash": "1667a9e8d53c3feccd5464d28015f8a2963e041713fe3b26d20b7bede0b4a9eb",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#project_id"
-    },
-    "param:spark.jobs#create_exact_search_job#region_id": {
-      "sourceHash": "0f745fb8acb71b19c5d8bc3a89e5173f142a7474a598d216fce6abd2417f6bd3",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#region_id"
-    },
-    "param:spark.jobs#create_exact_search_job#input": {
-      "sourceHash": "90398e8f11123b5786d695b9cc9967c402916a5458546368e3a93b38ea645c44",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#input"
-    },
-    "param:spark.jobs#create_exact_search_job#output": {
-      "sourceHash": "85e2ae7e8bb9a0d31307870bf1c6c0c928afc8aa90c876dfd707fd6aa7f2fb55",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#output"
-    },
-    "param:spark.jobs#create_exact_search_job#query": {
-      "sourceHash": "7ae6d9c521c1b8d40309d6ba15ff42e027a5c33c92bdcf77b7ad7be90bcb5951",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#query"
-    },
-    "param:spark.jobs#create_exact_search_job#idempotency_key": {
-      "sourceHash": "fcc58a1528f37d93a17760c92a673e461d98f19f524fd36e51296da78fcc1fb7",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#idempotency_key"
-    },
-    "param:spark.jobs#create_exact_search_job#description": {
-      "sourceHash": "a1fbfbf72f4ccaed9f60e56ab198ec874e02a26d78c2e64f0782380ba310d0cf",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#description"
-    },
-    "param:spark.jobs#create_exact_search_job#resource_size": {
-      "sourceHash": "2e716808ce838b865ac48b5df9f4ac551cf567fb4d2fb9f2a2203a7ea472a0d1",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#resource_size"
-    },
-    "param:spark.jobs#create_exact_search_job#timeout_seconds": {
-      "sourceHash": "a08246aae446d58440cdf3ce19ba5812a1f57cf4dfc651220c65d503dd21447b",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#create_exact_search_job#timeout_seconds"
     },
     "param:spark.jobs#create_spark_anomaly_detection_job#project_id": {
       "sourceHash": "4fe84cc858593b9b7f75288e76e625162069acfb4290330df5386950d20dc0d4",
@@ -17901,27 +18062,6 @@
       "section": "paramDescriptions",
       "key": "spark.jobs#submit_dedup_vector#kwargs"
     },
-    "param:spark.jobs#submit_exact_search#project_id": {
-      "sourceHash": "1c8d37fd5b3102e0a3172f332f4780ff3d78bb3e911cf264d84267789b463ddf",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#submit_exact_search#project_id"
-    },
-    "param:spark.jobs#submit_exact_search#region_id": {
-      "sourceHash": "a0fb04009670b6393edc91b07a8a0cfe10b5396fc661850733061706dd741d37",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#submit_exact_search#region_id"
-    },
-    "param:spark.jobs#submit_exact_search#kwargs": {
-      "sourceHash": "b5141de7afc8553052da1838ac868db3b442101b1f6f269622968c409f4023cf",
-      "provenance": "translated",
-      "sourceKind": "reviewed_english",
-      "section": "paramDescriptions",
-      "key": "spark.jobs#submit_exact_search#kwargs"
-    },
     "param:spark.jobs#submit_jar#artifact": {
       "sourceHash": "9b964f12439bde1bd4c0c285802001de778b9ae6583efd4ae4b92eb800826b24",
       "provenance": "translated",
@@ -18572,6 +18712,601 @@
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "volumes#upload#storage_endpoint_override"
+    },
+    "param:notebooks#update_notebook_secret_binding#notebook_id": {
+      "sourceHash": "c4a3383b6bddedc66d66925061d118e3a1a0c1c93ef495677906703aba2c153c",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "notebooks#update_notebook_secret_binding#notebook_id"
+    },
+    "param:notebooks#update_notebook_secret_binding#secret_id": {
+      "sourceHash": "b42c4e45893da53d952cfa16539f5ba3529c731ad51fe1c59cfe5d5ff84deb17",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "notebooks#update_notebook_secret_binding#secret_id"
+    },
+    "param:notebooks#update_notebook_secret_binding#bound": {
+      "sourceHash": "804e7617ba9bb117cebc09a2dd4161e1ffd4279de9c1ae67812056e5d09b1129",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "notebooks#update_notebook_secret_binding#bound"
+    },
+    "param:notebooks#update_notebook_secret_binding#project_id": {
+      "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "notebooks#update_notebook_secret_binding#project_id"
+    },
+    "param:notebooks#update_notebook_secret_binding#region_id": {
+      "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "notebooks#update_notebook_secret_binding#region_id"
+    },
+    "param:ray#read_milvus#instance_id": {
+      "sourceHash": "ffb58bb9531bdfda4d8696caae1af56dd912465b0dcba3f854381594d5f94fda",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#instance_id"
+    },
+    "param:ray#read_milvus#collection_name": {
+      "sourceHash": "63285ceeb8e4101f941319530661d3cd619953c6f7249e0935a38a68fe47df0d",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#collection_name"
+    },
+    "param:ray#read_milvus#snapshot_name": {
+      "sourceHash": "2def6e4c1ecd912618c73f113c8df9bf537c4cf0ac91498ccdacb6db2e8add56",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#snapshot_name"
+    },
+    "param:ray#read_milvus#transform": {
+      "sourceHash": "f0f30f1240e9a6ef9a53391f2055aa059f9ada173fcd275c674bd726555d7a3e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#transform"
+    },
+    "param:ray#read_milvus#db_name": {
+      "sourceHash": "56afe5180305f1429e272b57e94767717c0ac4d9c9fd217fdb38223c4e9be181",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#db_name"
+    },
+    "param:ray#read_milvus#columns": {
+      "sourceHash": "3c19fc6b1cc01ad9683df617e563602b2f40d00938c18e4df8d79ec6f8f8e9f6",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#columns"
+    },
+    "param:ray#read_milvus#filter": {
+      "sourceHash": "5a3075908188a7ee55f708c120900500609bea46b855bd378c7ac4e5723c0fe9",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#read_milvus#filter"
+    },
+    "param:ray#start#head_cu": {
+      "sourceHash": "e5ec02fd8b58102783b9d1ac0e01c9e45f0731c684fc1922aeb8c6575b2e271f",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#head_cu"
+    },
+    "param:ray#start#worker_cu": {
+      "sourceHash": "73cbd98e3ded953300ce08d72e91e8ef37c304a286f2b79220659d6999c6ad72",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#worker_cu"
+    },
+    "param:ray#start#worker_count": {
+      "sourceHash": "2b82424ce158d45087c186c454993dca3d690b53dda9a4ac3e7b1f372347b321",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#worker_count"
+    },
+    "param:ray#start#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#use_gpu"
+    },
+    "param:ray#start#wait": {
+      "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#wait"
+    },
+    "param:ray#start#rpc_timeout": {
+      "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#rpc_timeout"
+    },
+    "param:ray#start#max_transient_unavailable": {
+      "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#max_transient_unavailable"
+    },
+    "param:ray#start#on_stage": {
+      "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#on_stage"
+    },
+    "param:ray#start#target": {
+      "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#target"
+    },
+    "param:ray#start#insecure": {
+      "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#insecure"
+    },
+    "param:ray#start#channel_options": {
+      "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#channel_options"
+    },
+    "param:ray#start#root_certificates": {
+      "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#start#root_certificates"
+    },
+    "param:ray#status#rpc_timeout": {
+      "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#status#rpc_timeout"
+    },
+    "param:ray#status#target": {
+      "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#status#target"
+    },
+    "param:ray#status#insecure": {
+      "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#status#insecure"
+    },
+    "param:ray#status#channel_options": {
+      "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#status#channel_options"
+    },
+    "param:ray#status#root_certificates": {
+      "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#status#root_certificates"
+    },
+    "param:ray#write_milvus#instance_id": {
+      "sourceHash": "ffb58bb9531bdfda4d8696caae1af56dd912465b0dcba3f854381594d5f94fda",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#write_milvus#instance_id"
+    },
+    "param:ray#write_milvus#collection_name": {
+      "sourceHash": "63285ceeb8e4101f941319530661d3cd619953c6f7249e0935a38a68fe47df0d",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#write_milvus#collection_name"
+    },
+    "param:ray#write_milvus#dataset": {
+      "sourceHash": "743a45dae95917c8aec34e8c28ce9300b40a33367c3293d3cb31937dc528334c",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#write_milvus#dataset"
+    },
+    "param:ray#write_milvus#db_name": {
+      "sourceHash": "56afe5180305f1429e272b57e94767717c0ac4d9c9fd217fdb38223c4e9be181",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#write_milvus#db_name"
+    },
+    "param:ray#write_milvus#schema": {
+      "sourceHash": "abe96bdfff70e28a96bd5442711105e9bb903c2e1d50ef656983f35314ea8fcb",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "ray#write_milvus#schema"
+    },
+    "param:spark#start#driver_cu": {
+      "sourceHash": "be97c25d9d07e7c63dfad3e24b23fbc7726b4fe9f71e989694fa53a7eb342a8b",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#driver_cu"
+    },
+    "param:spark#start#executor_cu": {
+      "sourceHash": "3612b72330f18cafbbf459ecc3bd079aaabd02bae94e4f3b9c5ccc1e837eb181",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#executor_cu"
+    },
+    "param:spark#start#executor_count": {
+      "sourceHash": "a0205572e6fe5676f439c8137d509d87c42aa6ef830d1540dd42957a275cf8d8",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#executor_count"
+    },
+    "param:spark#start#use_gpu": {
+      "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#use_gpu"
+    },
+    "param:spark#start#wait": {
+      "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#wait"
+    },
+    "param:spark#start#rpc_timeout": {
+      "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#rpc_timeout"
+    },
+    "param:spark#start#max_transient_unavailable": {
+      "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#max_transient_unavailable"
+    },
+    "param:spark#start#on_stage": {
+      "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#on_stage"
+    },
+    "param:spark#start#target": {
+      "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#target"
+    },
+    "param:spark#start#insecure": {
+      "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#insecure"
+    },
+    "param:spark#start#channel_options": {
+      "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#channel_options"
+    },
+    "param:spark#start#root_certificates": {
+      "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#start#root_certificates"
+    },
+    "param:spark#status#rpc_timeout": {
+      "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#status#rpc_timeout"
+    },
+    "param:spark#status#target": {
+      "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#status#target"
+    },
+    "param:spark#status#insecure": {
+      "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#status#insecure"
+    },
+    "param:spark#status#channel_options": {
+      "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#status#channel_options"
+    },
+    "param:spark#status#root_certificates": {
+      "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark#status#root_certificates"
+    },
+    "param:spark.jobs#create_knn_search_job#project_id": {
+      "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#project_id"
+    },
+    "param:spark.jobs#create_knn_search_job#region_id": {
+      "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#region_id"
+    },
+    "param:spark.jobs#create_knn_search_job#input": {
+      "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#input"
+    },
+    "param:spark.jobs#create_knn_search_job#output": {
+      "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#output"
+    },
+    "param:spark.jobs#create_knn_search_job#query": {
+      "sourceHash": "2a1601a9aeb412f7e87ad26ae3cd5bd910422060cd6c71b33c54ee56c1791675",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#query"
+    },
+    "param:spark.jobs#create_knn_search_job#idempotency_key": {
+      "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#idempotency_key"
+    },
+    "param:spark.jobs#create_knn_search_job#description": {
+      "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#description"
+    },
+    "param:spark.jobs#create_knn_search_job#resource_size": {
+      "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#resource_size"
+    },
+    "param:spark.jobs#create_knn_search_job#timeout_seconds": {
+      "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#create_knn_search_job#timeout_seconds"
+    },
+    "param:spark.jobs#submit_knn_search#project_id": {
+      "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#submit_knn_search#project_id"
+    },
+    "param:spark.jobs#submit_knn_search#region_id": {
+      "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#submit_knn_search#region_id"
+    },
+    "param:spark.jobs#submit_knn_search#kwargs": {
+      "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "spark.jobs#submit_knn_search#kwargs"
+    },
+    "param:studio#access#project_id": {
+      "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "studio#access#project_id"
+    },
+    "param:studio#access#capability": {
+      "sourceHash": "271c8127db116b9f9fab28c33656fd9dc10ba24427dbe5fdaec6025a43c84374",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "studio#access#capability"
+    },
+    "param:studio#request_access#project_id": {
+      "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "studio#request_access#project_id"
+    },
+    "param:studio#request_access#idempotency_key": {
+      "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "studio#request_access#idempotency_key"
+    },
+    "param:support#submit#title": {
+      "sourceHash": "bf8f0ff2bddb4d22b2fc21a81dc436e66a54c6f9e9baf91f5ea249d872680765",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#title"
+    },
+    "param:support#submit#description": {
+      "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#description"
+    },
+    "param:support#submit#email": {
+      "sourceHash": "ca9ec5ab461ba43655508d66efccc074da327db0ebd958c6d9efb7357a8873ad",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#email"
+    },
+    "param:support#submit#attachments": {
+      "sourceHash": "49d3975100624cc153875a2b114f789c084dac6061f27631b9b92c031d0fcc52",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#attachments"
+    },
+    "param:support#submit#cluster_id": {
+      "sourceHash": "e8625549e2dd0568c83d539ae762cfdc235ba094dcec51dc6502a45b89f4db58",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#cluster_id"
+    },
+    "param:support#submit#project_id": {
+      "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#project_id"
+    },
+    "param:support#submit#region_id": {
+      "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#region_id"
+    },
+    "param:support#submit#source": {
+      "sourceHash": "1ac6243a4d51fb12a9103590df6511023c2df21180f3cd837e67a0b4b77a4d9e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#source"
+    },
+    "param:support#submit#include_trace": {
+      "sourceHash": "7251888257a57e905e7b3104c9ce0255e32c6b61ea652a4e0f629abf74e85801",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#include_trace"
+    },
+    "param:support#submit#dry_run": {
+      "sourceHash": "fe841d41587c46d4cc6c6f5adc03683ca423cc52eecd8059de8dd1f3c98da102",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#submit#dry_run"
+    },
+    "param:support#upload_attachment#ticket_id": {
+      "sourceHash": "c1d472f9d3112b0597d6a0b9c654c0539ee02e4ea7a3d66c33cde346d2f55bb3",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#upload_attachment#ticket_id"
+    },
+    "param:support#upload_attachment#file_path_or_bytes": {
+      "sourceHash": "b895513dfed448dc11095364388ac8adebd68d1dddf4396a603d8736ad5a3dcc",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#upload_attachment#file_path_or_bytes"
+    },
+    "param:support#upload_attachment#filename": {
+      "sourceHash": "2101799de6f3daf55bac6b9e02357731c55e162e0b0e5dd4b25787b42018bc66",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#upload_attachment#filename"
+    },
+    "param:support#upload_attachment#content_type": {
+      "sourceHash": "13a0d9a1db39c36b59e6440a915bcbdb3a11ee8f253bd7fe3713f599c6e3401a",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "support#upload_attachment#content_type"
+    },
+    "param:volumes#fs#volume_name": {
+      "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "volumes#fs#volume_name"
+    },
+    "param:volumes#fs#concurrency": {
+      "sourceHash": "07659fc77d9e6adfa9bd83d57281b8424557d5c80b159289464c5309035430b6",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "volumes#fs#concurrency"
+    },
+    "param:volumes#write_bytes#uri": {
+      "sourceHash": "e5f3f42e598b03e752198e2c21b1af0026bdc0aeff293981751e29e011ebdeb2",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "volumes#write_bytes#uri"
+    },
+    "param:volumes#write_bytes#data": {
+      "sourceHash": "5b58dcd191579520b2ec2fde7ad1cb2bfdd86e00b64389e9d44707fbf0a71ddc",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "paramDescriptions",
+      "key": "volumes#write_bytes#data"
     },
     "transportParameters": {
       "sourceHash": "611b160de76f3b2d926ce609f38ce38258083f1365be135a7c0b76aa458baba9",

@@ -51,3 +51,5 @@ zilliz_sdk.data.volumes.VolumesClient
 - [`presign_volume_read()`](./volumes/presign_volume_read.md)
 - [`read_bytes()`](./volumes/read_bytes.md)
 - [`upload()`](./volumes/upload.md)
+- [`fs()`](./volumes/fs.md)
+- [`write_bytes()`](./volumes/write_bytes.md)

@@ -19,6 +19,10 @@ displayed_sidebar: cloudSdkSidebar
 
 将 Python 函数作为集群侧 Ray 驱动任务执行，在 Ray 头节点上 `num_cpus` 默认为 `0`。
 
+当活动 Ray 会话由该客户端通过 ``connect()`` 管理时，``run()`` 会先
+通过 ``ComputeProxy/Prepare`` 检查集群就绪状态，并在集群因空闲被回收或被替换时
+自动重新连接，从而避免 Ray Client 的 24 小时重连等待循环。
+
 ## 请求语法\{#request-syntax}
 
 ```python

@@ -2,10 +2,10 @@
   "source": {
     "repo": "zilliztech/zilliz-cloud",
     "path": "vdc/zilliz-cloud-sdk",
-    "tag": "zilliz-sdk-v0.1.2",
-    "commit": "ec51f7a26ceae75f44f65418b8be769369e8e182",
+    "tag": "zilliz-sdk-v0.1.4",
+    "commit": "e3e803765d69ecf95a39efd82869231899d38afc",
     "package": "zilliz-sdk",
-    "version": "0.1.2"
+    "version": "0.1.4"
   },
   "client": {
     "class": "ZillizCloudClient",
@@ -13477,6 +13477,93 @@
       "nested": []
     },
     {
+      "key": "studio",
+      "mount": "studio",
+      "root": true,
+      "plane": "global",
+      "client_class": "StudioClient",
+      "module": "zilliz_sdk.control.studio",
+      "generated": false,
+      "docstring": "Check Studio access and explicitly request organization-wide Spark and Ray access.",
+      "methods": [
+        {
+          "name": "access",
+          "signature_class": "StudioClient",
+          "module": "zilliz_sdk.control.studio",
+          "generated": false,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "capability",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": "SPARK_RAY"
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Check SPARK_RAY or MODEL eligibility. Only an allowed decision establishes access.",
+          "returns": "dict[str, Any]",
+          "http": {
+            "plane": "global",
+            "method": "GET",
+            "path": "/v2/projects/{projectId}/studio/access"
+          },
+          "iter_variant": null
+        },
+        {
+          "name": "request_access",
+          "signature_class": "StudioClient",
+          "module": "zilliz_sdk.control.studio",
+          "generated": false,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "idempotency_key",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Submit a Spark and Ray request. Supply the same idempotency key when retrying a submission.",
+          "returns": "dict[str, Any]",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/projects/{projectId}/studio/compute-access-requests"
+          },
+          "iter_variant": null
+        }
+      ],
+      "nested": []
+    },
+    {
       "key": "environments",
       "mount": "environments",
       "root": true,
@@ -16149,7 +16236,7 @@
             }
           ],
           "pagination": null,
-          "docstring": "Soft-delete a Notebook folder (rejects non-empty folders unless recursive=true) (DELETE /v2/notebooks/folders/{folderId}).",
+          "docstring": "Soft-delete a folder only when no contained Notebook is referenced by a Pipeline (DELETE /v2/notebooks/folders/{folderId}).",
           "returns": "Any",
           "http": {
             "plane": "region",
@@ -17642,7 +17729,7 @@
             }
           ],
           "pagination": null,
-          "docstring": "Delete a Notebook and reclaim its schedules, executions, sandboxes and runtime keys (DELETE /v2/notebooks/{notebookId}).",
+          "docstring": "Soft-delete a Notebook only when no Pipeline references it (DELETE /v2/notebooks/{notebookId}).",
           "returns": "Any",
           "http": {
             "plane": "region",
@@ -20302,6 +20389,117 @@
           "iter_variant": null
         },
         {
+          "name": "update_notebook_secret_binding",
+          "signature_class": "GeneratedNotebooksClient",
+          "module": "zilliz_sdk.control._generated.region_plane.notebooks",
+          "generated": true,
+          "params": [
+            {
+              "name": "notebook_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "secret_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "bound",
+              "variadic": false,
+              "annotation": "bool",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "docstring": "Bind or unbind one Secret without changing other Notebook bindings (PATCH /v2/notebooks/{notebookId}/secrets).",
+          "returns": "Any",
+          "http": {
+            "plane": "region",
+            "method": "PATCH",
+            "path": "/v2/notebooks/{notebookId}/secrets"
+          },
+          "iter_variant": null
+        },
+        {
           "name": "replace_notebook_secret_bindings",
           "signature_class": "GeneratedNotebooksClient",
           "module": "zilliz_sdk.control._generated.region_plane.notebooks",
@@ -20397,7 +20595,7 @@
             }
           ],
           "pagination": null,
-          "docstring": "Replace the explicit allowlist of Secrets bound to a Notebook (PUT /v2/notebooks/{notebookId}/secrets).",
+          "docstring": "Replace only the Notebook Secret bindings visible to the caller (PUT /v2/notebooks/{notebookId}/secrets).",
           "returns": "Any",
           "http": {
             "plane": "region",
@@ -30132,6 +30330,42 @@
       "nested": []
     },
     {
+      "key": "auth",
+      "mount": "auth",
+      "root": true,
+      "plane": "data",
+      "client_class": "AuthClient",
+      "module": "zilliz_sdk.data.auth",
+      "generated": false,
+      "docstring": "Identity inspection helpers mounted at ``client.auth``.",
+      "methods": [
+        {
+          "name": "whoami",
+          "signature_class": "AuthClient",
+          "module": "zilliz_sdk.data.auth",
+          "generated": false,
+          "params": [
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "docstring": "Return caller identity, API key type, and organization info from ``GET /v2/whoami``.",
+          "returns": "WhoamiInfo",
+          "http": null,
+          "iter_variant": null
+        }
+      ],
+      "nested": []
+    },
+    {
       "key": "milvus",
       "mount": "milvus",
       "root": true,
@@ -35707,6 +35941,16 @@
               "plumbing": false
             },
             {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
               "name": "client_python_version",
               "variadic": false,
               "annotation": "str | None",
@@ -35722,6 +35966,16 @@
               "annotation": "str | None",
               "default": {
                 "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "wait",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
               },
               "required": false,
               "plumbing": false
@@ -35818,8 +36072,224 @@
             }
           ],
           "pagination": null,
-          "docstring": "Call ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and poll until READY.",
+          "docstring": "Call ComputeProxy/Prepare(ENGINE_RAY) with version pre-flight checks and optionally poll until READY.",
           "returns": "PrepareStatus",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "start",
+          "signature_class": "RayDataClient",
+          "module": "zilliz_sdk.data.ray",
+          "generated": false,
+          "params": [
+            {
+              "name": "head_cu",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "worker_cu",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "worker_count",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "wait",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 900.0
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "poll_interval",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 3.0
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "rpc_timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 30.0
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "max_transient_unavailable",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 3
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "on_stage",
+              "variadic": false,
+              "annotation": "Callable[[PrepareStatus], None] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "target",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "insecure",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "channel_options",
+              "variadic": false,
+              "annotation": "Sequence[tuple[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "root_certificates",
+              "variadic": false,
+              "annotation": "bytes | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Explicitly start or ensure the caller's Ray cluster without opening a local Ray Client session.\n\nDoes not require Ray installed locally. Direct-connect clusters stay running and accrue\nbilling until explicitly stopped via ``stop()``. Pass ``wait=False`` to return immediately\nafter the initial ``ComputeProxy/Prepare`` call.",
+          "returns": "PrepareStatus",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "status",
+          "signature_class": "RayDataClient",
+          "module": "zilliz_sdk.data.ray",
+          "generated": false,
+          "params": [
+            {
+              "name": "rpc_timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 30.0
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "target",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "insecure",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "channel_options",
+              "variadic": false,
+              "annotation": "Sequence[tuple[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "root_certificates",
+              "variadic": false,
+              "annotation": "bytes | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Read the current Ray cluster status via ComputeProxy/Status without creating a cluster.\n\nReturns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``\nwhen no active Ray cluster exists for the caller. Does not require Ray installed.",
+          "returns": "ClusterStatus",
           "http": null,
           "iter_variant": null
         },
@@ -35855,6 +36325,16 @@
               "annotation": "int | None",
               "default": {
                 "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
               },
               "required": false,
               "plumbing": false
@@ -36030,6 +36510,16 @@
               "plumbing": false
             },
             {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
               "name": "timeout",
               "variadic": false,
               "annotation": "float",
@@ -36164,6 +36654,148 @@
           "iter_variant": null
         },
         {
+          "name": "read_milvus",
+          "signature_class": "RayDataClient",
+          "module": "zilliz_sdk.data.ray",
+          "generated": false,
+          "params": [
+            {
+              "name": "instance_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "snapshot_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "transform",
+              "variadic": false,
+              "annotation": "Callable[[Dataset], _R]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": "default"
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "columns",
+              "variadic": false,
+              "annotation": "list[str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "filter",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Read a named snapshot and run ``transform(dataset)`` on the connected Ray cluster.\n\nThe service resolves the snapshot using your current permissions and the\nconnected cluster's read grant. The cluster reads the resolved file with its\nworkload identity. Return a small, serializable result such as a count or sample.\n\nCollections containing ``ARRAY<STRUCT>`` (``struct_array_fields``) are not\ncurrently supported.",
+          "returns": "_R",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "write_milvus",
+          "signature_class": "RayDataClient",
+          "module": "zilliz_sdk.data.ray",
+          "generated": false,
+          "params": [
+            {
+              "name": "instance_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "collection_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "dataset",
+              "variadic": false,
+              "annotation": "Callable[[], Dataset]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "db_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": {
+                "literal": "default"
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "schema",
+              "variadic": false,
+              "annotation": "bytes | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 1800
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "docstring": "Write a Ray Data dataset to a managed Dedicated or Kite collection.\n\nThe cluster calls the zero-argument dataset factory. Omit schema to append\nto an existing collection, or supply serialized Milvus CollectionSchema\nbytes to restore a new collection. Writes run through a service snapshot\nand Milvus bulk import, which is intended for batch loads rather than\nhigh-frequency small-batch streaming writes.\n\nDataset column names and Arrow types must match the target collection\nschema. Dense floating-point vector columns must use Arrow ``float32``\nelements (for example ``pyarrow.FixedSizeListArray`` or\n``pyarrow.list_(pyarrow.float32(), dim)``); Python ``float`` lists created\nvia ``ray.data.from_items`` default to ``double`` and are rejected without\nimplicit narrowing.\n\nThe timeout covers the operation in seconds. A timed-out submission may\nstill complete. Check the Milvus job before retrying. The result reports\nthe job, row count and cleanup status.",
+          "returns": "dict[str, Any]",
+          "http": null,
+          "iter_variant": null
+        },
+        {
           "name": "run",
           "signature_class": "RayDataClient",
           "module": "zilliz_sdk.data.ray",
@@ -36196,7 +36828,7 @@
             }
           ],
           "pagination": null,
-          "docstring": "Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head).",
+          "docstring": "Execute a Python function as a cluster-side Ray driver task (default num_cpus=0 on Ray head).\n\nWhen the active Ray session is managed by this client via ``connect()``, ``run()`` first\nchecks cluster readiness via ``ComputeProxy/Prepare`` and automatically reconnects if the\ncluster was idle-reclaimed or replaced, avoiding Ray Client's 24h reconnect wait loop.",
           "returns": "_R",
           "http": null,
           "iter_variant": null
@@ -36409,11 +37041,31 @@
               "plumbing": false
             },
             {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
               "name": "client_engine_version",
               "variadic": false,
               "annotation": "str | None",
               "default": {
                 "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "wait",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
               },
               "required": false,
               "plumbing": false
@@ -36510,8 +37162,224 @@
             }
           ],
           "pagination": null,
-          "docstring": "Call ComputeProxy/Prepare(ENGINE_SPARK) and poll until READY or failure.",
+          "docstring": "Call ComputeProxy/Prepare(ENGINE_SPARK) and optionally poll until READY or failure.",
           "returns": "PrepareStatus",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "start",
+          "signature_class": "SparkDataClient",
+          "module": "zilliz_sdk.data.spark",
+          "generated": false,
+          "params": [
+            {
+              "name": "driver_cu",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "executor_cu",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "executor_count",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "wait",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 900.0
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "poll_interval",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 3.0
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "rpc_timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 30.0
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "max_transient_unavailable",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 3
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "on_stage",
+              "variadic": false,
+              "annotation": "Callable[[PrepareStatus], None] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "target",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "insecure",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "channel_options",
+              "variadic": false,
+              "annotation": "Sequence[tuple[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "root_certificates",
+              "variadic": false,
+              "annotation": "bytes | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Explicitly start or ensure the caller's Spark cluster without opening a local SparkSession.\n\nDoes not require PySpark installed locally. Direct-connect clusters stay running and accrue\nbilling until explicitly stopped via ``stop()``. Pass ``wait=False`` to return immediately\nafter the initial ``ComputeProxy/Prepare`` call.",
+          "returns": "PrepareStatus",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "status",
+          "signature_class": "SparkDataClient",
+          "module": "zilliz_sdk.data.spark",
+          "generated": false,
+          "params": [
+            {
+              "name": "rpc_timeout",
+              "variadic": false,
+              "annotation": "float",
+              "default": {
+                "literal": 30.0
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "target",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "insecure",
+              "variadic": false,
+              "annotation": "bool | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "channel_options",
+              "variadic": false,
+              "annotation": "Sequence[tuple[str, Any]] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "root_certificates",
+              "variadic": false,
+              "annotation": "bytes | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Read the current Spark cluster status via ComputeProxy/Status without creating a cluster.\n\nReturns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``\nwhen no active Spark cluster exists for the caller. Does not require PySpark installed.",
+          "returns": "ClusterStatus",
           "http": null,
           "iter_variant": null
         },
@@ -36547,6 +37415,16 @@
               "annotation": "int | None",
               "default": {
                 "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
               },
               "required": false,
               "plumbing": false
@@ -36790,6 +37668,16 @@
               "annotation": "int | None",
               "default": {
                 "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "use_gpu",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
               },
               "required": false,
               "plumbing": false
@@ -37878,153 +38766,6 @@
           "iter_variant": null
         },
         {
-          "name": "create_exact_search_job",
-          "signature_class": "GeneratedSparkJobsClient",
-          "module": "zilliz_sdk.control._generated.global_plane.spark_jobs",
-          "generated": true,
-          "params": [
-            {
-              "name": "project_id",
-              "variadic": false,
-              "annotation": "str",
-              "default": null,
-              "required": true,
-              "plumbing": false
-            },
-            {
-              "name": "region_id",
-              "variadic": false,
-              "annotation": "str",
-              "default": null,
-              "required": true,
-              "plumbing": false
-            },
-            {
-              "name": "input",
-              "variadic": false,
-              "annotation": "Mapping[str, Any]",
-              "default": null,
-              "required": true,
-              "plumbing": false
-            },
-            {
-              "name": "output",
-              "variadic": false,
-              "annotation": "Mapping[str, Any]",
-              "default": null,
-              "required": true,
-              "plumbing": false
-            },
-            {
-              "name": "query",
-              "variadic": false,
-              "annotation": "Mapping[str, Any]",
-              "default": null,
-              "required": true,
-              "plumbing": false
-            },
-            {
-              "name": "idempotency_key",
-              "variadic": false,
-              "annotation": "str | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": false
-            },
-            {
-              "name": "description",
-              "variadic": false,
-              "annotation": "str | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": false
-            },
-            {
-              "name": "resource_size",
-              "variadic": false,
-              "annotation": "str | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": false
-            },
-            {
-              "name": "timeout_seconds",
-              "variadic": false,
-              "annotation": "int | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": false
-            },
-            {
-              "name": "extra_query",
-              "variadic": false,
-              "annotation": "Mapping[str, Any] | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": true
-            },
-            {
-              "name": "extra_body",
-              "variadic": false,
-              "annotation": "Mapping[str, Any] | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": true
-            },
-            {
-              "name": "extra_headers",
-              "variadic": false,
-              "annotation": "Mapping[str, str] | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": true
-            },
-            {
-              "name": "return_raw",
-              "variadic": false,
-              "annotation": "bool",
-              "default": {
-                "literal": false
-              },
-              "required": false,
-              "plumbing": true
-            },
-            {
-              "name": "timeout",
-              "variadic": false,
-              "annotation": "float | tuple[float, float] | None",
-              "default": {
-                "literal": null
-              },
-              "required": false,
-              "plumbing": true
-            }
-          ],
-          "pagination": null,
-          "docstring": "Create Exact Search Job (POST /v2/projects/{projectId}/jobs/exactSearch).",
-          "returns": "Any",
-          "http": {
-            "plane": "global",
-            "method": "POST",
-            "path": "/v2/projects/{projectId}/jobs/exactSearch"
-          },
-          "iter_variant": null
-        },
-        {
           "name": "create_spark_jar_job",
           "signature_class": "GeneratedSparkJobsClient",
           "module": "zilliz_sdk.control._generated.global_plane.spark_jobs",
@@ -38397,6 +39138,153 @@
             "plane": "global",
             "method": "POST",
             "path": "/v2/projects/{projectId}/jobs/kmeans"
+          },
+          "iter_variant": null
+        },
+        {
+          "name": "create_knn_search_job",
+          "signature_class": "GeneratedSparkJobsClient",
+          "module": "zilliz_sdk.control._generated.global_plane.spark_jobs",
+          "generated": true,
+          "params": [
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "input",
+              "variadic": false,
+              "annotation": "Mapping[str, Any]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "output",
+              "variadic": false,
+              "annotation": "Mapping[str, Any]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any]",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "idempotency_key",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "description",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "resource_size",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout_seconds",
+              "variadic": false,
+              "annotation": "int | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "extra_query",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_body",
+              "variadic": false,
+              "annotation": "Mapping[str, Any] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "extra_headers",
+              "variadic": false,
+              "annotation": "Mapping[str, str] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "return_raw",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": true
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "docstring": "Create KNN Search Job (POST /v2/projects/{projectId}/jobs/knnSearch).",
+          "returns": "Any",
+          "http": {
+            "plane": "global",
+            "method": "POST",
+            "path": "/v2/projects/{projectId}/jobs/knnSearch"
           },
           "iter_variant": null
         },
@@ -39185,7 +40073,7 @@
           "iter_variant": null
         },
         {
-          "name": "submit_exact_search",
+          "name": "submit_knn_search",
           "signature_class": "SparkJobsClient",
           "module": "zilliz_sdk.data.spark",
           "generated": false,
@@ -39219,7 +40107,7 @@
             }
           ],
           "pagination": null,
-          "docstring": "Submit a managed Spark brute-force exact-search job.",
+          "docstring": "Submit a batch KNN Search job that computes exact top-K neighbors.",
           "returns": "Any",
           "http": null,
           "iter_variant": null
@@ -39565,6 +40453,197 @@
           "pagination": null,
           "docstring": "Read bounded driver/executor logs for a Spark batch job.",
           "returns": "Any",
+          "http": null,
+          "iter_variant": null
+        }
+      ],
+      "nested": []
+    },
+    {
+      "key": "support",
+      "mount": "support",
+      "root": true,
+      "plane": "data",
+      "client_class": "SupportClient",
+      "module": "zilliz_sdk.data.support",
+      "generated": false,
+      "docstring": "Zero-friction Support Portal ticket submission client mounted at ``client.support``.",
+      "methods": [
+        {
+          "name": "upload_attachment",
+          "signature_class": "SupportClient",
+          "module": "zilliz_sdk.data.support",
+          "generated": false,
+          "params": [
+            {
+              "name": "ticket_id",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "file_path_or_bytes",
+              "variadic": false,
+              "annotation": "str | os.PathLike[str] | bytes | bytearray | memoryview",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "filename",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "content_type",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "docstring": "Upload a single attachment (up to 50 MiB) to an existing ticket via the 3-step direct upload flow.",
+          "returns": "SupportAttachmentResult",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "submit",
+          "signature_class": "SupportClient",
+          "module": "zilliz_sdk.data.support",
+          "generated": false,
+          "params": [
+            {
+              "name": "title",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "description",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "email",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "attachments",
+              "variadic": false,
+              "annotation": "Sequence[AttachmentInput] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "cluster_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "project_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "region_id",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "source",
+              "variadic": false,
+              "annotation": "str | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "include_trace",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": true
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "dry_run",
+              "variadic": false,
+              "annotation": "bool",
+              "default": {
+                "literal": false
+              },
+              "required": false,
+              "plumbing": false
+            },
+            {
+              "name": "timeout",
+              "variadic": false,
+              "annotation": "float | tuple[float, float] | None",
+              "default": {
+                "literal": null
+              },
+              "required": false,
+              "plumbing": true
+            }
+          ],
+          "pagination": null,
+          "docstring": "Submit a Zilliz Cloud support ticket (authenticated or anonymous) with secret redaction.",
+          "returns": "SupportTicketResult",
           "http": null,
           "iter_variant": null
         }
@@ -41301,6 +42380,66 @@
           "pagination": null,
           "docstring": "Download a single volume file or recursive directory prefix to local disk.\n\nAccepts either ``download(volume_name, remote_path, dest)`` or\n``download(\"volume://<volume_name>/<path>\", dest)``.",
           "returns": "Path | list[Path]",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "fs",
+          "signature_class": "VolumesClient",
+          "module": "zilliz_sdk.data.volumes",
+          "generated": false,
+          "params": [
+            {
+              "name": "volume_name",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "concurrency",
+              "variadic": false,
+              "annotation": "int",
+              "default": {
+                "literal": 8
+              },
+              "required": false,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Create an fsspec-compatible filesystem rooted at a Volume or a Volume URI.",
+          "returns": "VolumeFileSystem",
+          "http": null,
+          "iter_variant": null
+        },
+        {
+          "name": "write_bytes",
+          "signature_class": "VolumesClient",
+          "module": "zilliz_sdk.data.volumes",
+          "generated": false,
+          "params": [
+            {
+              "name": "uri",
+              "variadic": false,
+              "annotation": "str",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            },
+            {
+              "name": "data",
+              "variadic": false,
+              "annotation": "bytes",
+              "default": null,
+              "required": true,
+              "plumbing": false
+            }
+          ],
+          "pagination": null,
+          "docstring": "Overwrite one object via the managed Volume upload path.",
+          "returns": "None",
           "http": null,
           "iter_variant": null
         },

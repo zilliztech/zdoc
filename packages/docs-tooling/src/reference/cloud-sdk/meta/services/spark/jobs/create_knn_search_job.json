@@ -2,24 +2,28 @@
   "schemaVersion": "1.0",
   "kind": "method",
   "mount": "spark.jobs",
-  "name": "create_exact_search_job",
-  "file": "services/spark/jobs/create_exact_search_job.md",
-  "slug": "/cloud-sdk/services/spark/jobs/create_exact_search_job",
-  "title": "create_exact_search_job",
-  "order": 450,
+  "name": "create_knn_search_job",
+  "file": "services/spark/jobs/create_knn_search_job.md",
+  "slug": "/cloud-sdk/services/spark/jobs/create_knn_search_job",
+  "title": "create_knn_search_job",
+  "order": 504,
   "clientClass": "SparkJobsClient",
-  "summary": "Create Exact Search Job (POST /v2/projects/{projectId}/jobs/exactSearch).",
+  "summary": "Create KNN Search Job (POST /v2/projects/{projectId}/jobs/knnSearch).",
   "docstring": null,
   "nextChannel": "include",
-  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.create_exact_search_job(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n        input={\"type\": \"volume\", \"volumeName\": \"incoming\", \"paths\": [\"datasets/base/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\"},\n        output={\"type\": \"volume\", \"volumeName\": \"incoming\", \"path\": \"results/v1/\", \"format\": \"parquet\", \"writeMode\": \"ERROR_IF_EXISTS\"},\n        query={\"volumeName\": \"incoming\", \"paths\": [\"queries/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\", \"metric\": \"COSINE\", \"topK\": 10},\n    )",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.create_knn_search_job(\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n        input={\"type\": \"volume\", \"volumeName\": \"incoming\", \"paths\": [\"datasets/base/\"], \"format\": \"parquet\", \"primaryKeyField\": \"id\", \"vectorField\": \"vector\"},\n        output={\"type\": \"volume\", \"volumeName\": \"incoming\", \"path\": \"results/v1/\", \"format\": \"parquet\", \"writeMode\": \"ERROR_IF_EXISTS\"},\n        query=\"How do I reset my password?\",\n    )",
   "signatureClass": "GeneratedSparkJobsClient",
   "generated": true,
   "http": {
     "plane": "global",
     "method": "POST",
-    "path": "/v2/projects/{projectId}/jobs/exactSearch"
+    "path": "/v2/projects/{projectId}/jobs/knnSearch"
   },
-  "restAnchor": null,
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/32-spark-job-v2.json",
+    "method": "POST",
+    "path": "/v2/projects/{projectId}/jobs/knnSearch"
+  },
   "params": [
     {
       "name": "project_id",
@@ -64,7 +68,7 @@
       "default": null,
       "required": true,
       "plumbing": false,
-      "description": "Volume query dataset and exact-search parameters."
+      "description": "The `query` argument."
     },
     {
       "name": "idempotency_key",

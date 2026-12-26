@@ -1,45 +1,66 @@
 ---
-title: "submit_exact_search() | Cloud"
-slug: /cloud-sdk/services/spark/jobs/submit_exact_search
-sidebar_label: "submit_exact_search()"
+title: "update_notebook_secret_binding() | Cloud"
+slug: /cloud-sdk/services/notebooks/update_notebook_secret_binding
+sidebar_label: "update_notebook_secret_binding()"
 sidebar_class_name: verbatim-label
 beta: true
 added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "提交一个用于暴力精确搜索的托管 Spark 作业。 | Cloud"
-sidebar_position: 470
+description: "绑定或解绑一个 Secret，而不更改其他 Notebook 绑定（PATCH /v2/notebooks/\\{notebookId\\}/secrets）。 | Cloud"
+sidebar_position: 497
 sidebar_custom_props:
   channel: next
 displayed_sidebar: cloudSdkSidebar
 ---
 
-# submit_exact_search()
+# update_notebook_secret_binding()
 
-提交一个用于暴力精确搜索的托管 Spark 作业。
+绑定或解绑一个 Secret，而不更改其他 Notebook 绑定（PATCH /v2/notebooks/\{notebookId\}/secrets）。
 
 ## 请求语法\{#request-syntax}
 
 ```python
-submit_exact_search(
+update_notebook_secret_binding(
+    notebook_id: str,
+    secret_id: str,
+    bound: bool,
     project_id: str | None = None,
     region_id: str | None = None,
-    **kwargs,
+    extra_query: Mapping[str, Any] | None = None,
+    extra_body: Mapping[str, Any] | None = None,
+    extra_headers: Mapping[str, str] | None = None,
+    return_raw: bool = False,
+    timeout: float | tuple[float, float] | None = None,
 ) -> Any
 ```
 
+**RESTFUL API:** RESTful API 操作: `PATCH /v2/notebooks/{notebookId}/secrets`
+
 **参数:**
 
+- **notebook_id** (*str*) -
+
+    **[REQUIRED]**
+
+    Notebook 的标识符。
+- **secret_id** (*str*) -
+
+    **[REQUIRED]**
+
+    Notebook 密钥 ID。
+- **bound** (*bool*) -
+
+    **[REQUIRED]**
+
+    `bound` 参数。
 - **project_id** (*str | None*) -
 
-    目标 Zilliz Cloud 项目的标识符。
+    Zilliz Cloud 项目的标识符。
 - **region_id** (*str | None*) -
 
-    云区域标识符，例如 `aws-us-west-2`。
-- **kwargs** -
-
-    传递给底层客户端或操作的额外关键字参数。
+    云区域的标识符（例如 `aws-us-west-2`）。
 
 **传输层参数:**
 
@@ -82,11 +103,9 @@ HTTP `GET` 请求在超时、连接错误以及 HTTP `500`/`502`/`503`/`504` 时
 from zilliz_sdk import ZillizCloudClient
 
 with ZillizCloudClient() as client:
-    result = client.spark.jobs.submit_exact_search(
-        project_id="proj-xxxxxxxxxxxxxxxxxxxx",
-        region_id="aws-us-west-2",
-        input={"type": "volume", "volumeName": "incoming", "paths": ["datasets/base/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector"},
-        output={"type": "volume", "volumeName": "incoming", "path": "results/exact-search/", "format": "parquet", "writeMode": "ERROR_IF_EXISTS"},
-        query={"volumeName": "incoming", "paths": ["queries/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector", "metric": "COSINE", "topK": 10},
+    result = client.notebooks.update_notebook_secret_binding(
+        notebook_id="nb-xxxxxxxx",
+        secret_id="sec-xxxxxxxx",
+        bound=False,
     )
 ```

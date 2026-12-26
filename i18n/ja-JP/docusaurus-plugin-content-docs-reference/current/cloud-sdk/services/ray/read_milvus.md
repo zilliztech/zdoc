@@ -1,45 +1,73 @@
 ---
-title: "submit_exact_search() | Cloud"
-slug: /cloud-sdk/services/spark/jobs/submit_exact_search
-sidebar_label: "submit_exact_search()"
+title: "read_milvus() | Cloud"
+slug: /cloud-sdk/services/ray/read_milvus
+sidebar_label: "read_milvus()"
 sidebar_class_name: verbatim-label
 beta: true
 added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "ブルートフォースによる完全検索用のマネージド Spark ジョブを送信します。 | Cloud"
-sidebar_position: 470
+description: "名前付きスナップショットを読み取り、接続済みの Ray クラスター上で ``transform(dataset)`` を実行します。 | Cloud"
+sidebar_position: 498
 sidebar_custom_props:
   channel: next
 displayed_sidebar: cloudSdkSidebar
 ---
 
-# submit_exact_search()
+# read_milvus()
 
-ブルートフォースによる完全検索用のマネージド Spark ジョブを送信します。
+名前付きスナップショットを読み取り、接続済みの Ray クラスター上で ``transform(dataset)`` を実行します。
+
+サービスは、現在の権限と接続先クラスターの読み取り許可に基づいてスナップショットを解決します。クラスターはそのワークロード ID を使用して、解決されたファイルを読み取ります。件数やサンプルなど、小さいシリアライズ可能な結果を返してください。
+
+``ARRAY<STRUCT>``（``struct_array_fields``）を含むコレクションは現在サポートされていません。
 
 ## Request syntax\{#request-syntax}
 
 ```python
-submit_exact_search(
-    project_id: str | None = None,
-    region_id: str | None = None,
-    **kwargs,
-) -> Any
+read_milvus(
+    instance_id: str,
+    collection_name: str,
+    snapshot_name: str,
+    transform: Callable[[Dataset], _R],
+    db_name: str = 'default',
+    columns: list[str] | None = None,
+    filter: str | None = None,
+) -> _R
 ```
 
 **PARAMETERS:**
 
-- **project_id** (*str | None*) -
+- **instance_id** (*str*) -
 
-    対象とする Zilliz Cloud プロジェクトの識別子。
-- **region_id** (*str | None*) -
+    **[REQUIRED]**
 
-    クラウドリージョンの識別子（例: `aws-us-west-2`）。
-- **kwargs** -
+    `instance_id` 引数。
+- **collection_name** (*str*) -
 
-    基盤となるクライアントまたは操作に渡される追加のキーワード引数。
+    **[REQUIRED]**
+
+    コレクションの名前。
+- **snapshot_name** (*str*) -
+
+    **[REQUIRED]**
+
+    スナップショット名。
+- **transform** (*Callable[[Dataset], _R]*) -
+
+    **[REQUIRED]**
+
+    `transform` 引数。
+- **db_name** (*str*) -
+
+    データベースの名前。
+- **columns** (*list[str] | None*) -
+
+    `columns` 引数。
+- **filter** (*str | None*) -
+
+    スカラーのブールフィルタ式。
 
 **TRANSPORT PARAMETERS:**
 
@@ -74,7 +102,7 @@ HTTP `GET` リクエストは、タイムアウト、接続エラー、および
 
 **RETURN TYPE:**
 
-*Any*
+*_R*
 
 ## Example\{#example}
 
@@ -82,11 +110,10 @@ HTTP `GET` リクエストは、タイムアウト、接続エラー、および
 from zilliz_sdk import ZillizCloudClient
 
 with ZillizCloudClient() as client:
-    result = client.spark.jobs.submit_exact_search(
-        project_id="proj-xxxxxxxxxxxxxxxxxxxx",
-        region_id="aws-us-west-2",
-        input={"type": "volume", "volumeName": "incoming", "paths": ["datasets/base/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector"},
-        output={"type": "volume", "volumeName": "incoming", "path": "results/exact-search/", "format": "parquet", "writeMode": "ERROR_IF_EXISTS"},
-        query={"volumeName": "incoming", "paths": ["queries/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector", "metric": "COSINE", "topK": 10},
+    result = client.ray.read_milvus(
+        instance_id="",
+        collection_name="my_collection",
+        snapshot_name="my_snapshot",
+        transform=None,
     )
 ```

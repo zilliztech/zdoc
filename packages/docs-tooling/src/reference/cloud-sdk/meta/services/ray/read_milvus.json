@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "read_milvus",
+  "file": "services/ray/read_milvus.md",
+  "slug": "/cloud-sdk/services/ray/read_milvus",
+  "title": "read_milvus",
+  "order": 498,
+  "clientClass": "RayDataClient",
+  "summary": "Read a named snapshot and run ``transform(dataset)`` on the connected Ray cluster.",
+  "docstring": "The service resolves the snapshot using your current permissions and the\nconnected cluster's read grant. The cluster reads the resolved file with its\nworkload identity. Return a small, serializable result such as a count or sample.\n\nCollections containing ``ARRAY<STRUCT>`` (``struct_array_fields``) are not\ncurrently supported.",
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.read_milvus(\n        instance_id=\"\",\n        collection_name=\"my_collection\",\n        snapshot_name=\"my_snapshot\",\n        transform=None,\n    )",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "instance_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `instance_id` argument."
+    },
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Name of the collection."
+    },
+    {
+      "name": "snapshot_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Snapshot name."
+    },
+    {
+      "name": "transform",
+      "variadic": false,
+      "annotation": "Callable[[Dataset], _R]",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `transform` argument."
+    },
+    {
+      "name": "db_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": "default"
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Name of the database."
+    },
+    {
+      "name": "columns",
+      "variadic": false,
+      "annotation": "list[str] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `columns` argument."
+    },
+    {
+      "name": "filter",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Scalar boolean filter expression."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "_R"
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "write_bytes",
+  "file": "services/volumes/write_bytes.md",
+  "slug": "/cloud-sdk/services/volumes/write_bytes",
+  "title": "write_bytes",
+  "order": 513,
+  "clientClass": "VolumesClient",
+  "summary": "Overwrite one object via the managed Volume upload path.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    client.volumes.write_bytes(\n        uri=\"\",\n        data=[[0.1, 0.2, 0.3, 0.4]],\n    )",
+  "signatureClass": "VolumesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "uri",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `uri` argument."
+    },
+    {
+      "name": "data",
+      "variadic": false,
+      "annotation": "bytes",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `data` argument."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "None"
+}

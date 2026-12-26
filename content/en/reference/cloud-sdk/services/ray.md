@@ -38,3 +38,7 @@ zilliz_sdk.data.ray.RayDataClient
 - [`run()`](./ray/run.md)
 - [`runtime_info()`](./ray/runtime_info.md)
 - [`stop()`](./ray/stop.md)
+- [`read_milvus()`](./ray/read_milvus.md)
+- [`start()`](./ray/start.md)
+- [`status()`](./ray/status.md)
+- [`write_milvus()`](./ray/write_milvus.md)

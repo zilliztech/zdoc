@@ -26,8 +26,10 @@ prepare(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     client_python_version: str | None = None,
     client_engine_version: str | None = None,
+    wait: bool = True,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -51,12 +53,18 @@ prepare(
 - **worker_count** (*int | None*) -
 
     Number of Ray workers requested for the cluster.
+- **use_gpu** (*bool*) -
+
+    The `use_gpu` argument.
 - **client_python_version** (*str | None*) -
 
     Python version of the client, used for compatibility pre-flight checks.
 - **client_engine_version** (*str | None*) -
 
     Engine version of the client, used for compatibility pre-flight checks.
+- **wait** (*bool*) -
+
+    Wait for the operation to reach a terminal state.
 - **rpc_timeout** (*float*) -
 
     Timeout, in seconds, applied to gRPC calls.

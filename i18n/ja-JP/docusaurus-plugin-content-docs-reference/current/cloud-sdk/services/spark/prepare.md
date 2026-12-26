@@ -26,7 +26,9 @@ prepare(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     client_engine_version: str | None = None,
+    wait: bool = True,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -50,9 +52,15 @@ prepare(
 - **executor_count** (*int | None*) -
 
     使用する Spark エグゼキューターの数。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 引数。
 - **client_engine_version** (*str | None*) -
 
     互換性の事前チェックに使用されるクライアントエンジンのバージョン。
+- **wait** (*bool*) -
+
+    操作が終了状態に達するまで待機します。
 - **rpc_timeout** (*float*) -
 
     gRPC 呼び出しに適用されるタイムアウト（秒単位）。

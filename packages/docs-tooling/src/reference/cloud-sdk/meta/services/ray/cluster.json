@@ -51,6 +51,17 @@
       "description": "Number of Ray workers."
     },
     {
+      "name": "use_gpu",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `use_gpu` argument."
+    },
+    {
       "name": "timeout",
       "variadic": false,
       "annotation": "float",

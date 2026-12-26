@@ -28,6 +28,7 @@ cluster(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -55,6 +56,9 @@ cluster(
 - **worker_count** (*int | None*) -
 
     Ray クラスター内のワーカーの数。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 引数。
 - **rpc_timeout** (*float*) -
 
     gRPC 呼び出しに適用されるタイムアウト (秒)。

@@ -28,6 +28,7 @@ cluster(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -55,6 +56,9 @@ cluster(
 - **worker_count** (*int | None*) -
 
     Number of workers in the Ray cluster.
+- **use_gpu** (*bool*) -
+
+    The `use_gpu` argument.
 - **rpc_timeout** (*float*) -
 
     Timeout, in seconds, applied to gRPC calls.
