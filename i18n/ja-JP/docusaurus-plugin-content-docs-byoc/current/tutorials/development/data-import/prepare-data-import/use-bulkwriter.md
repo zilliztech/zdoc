@@ -48,7 +48,6 @@ import TabItem from '@theme/TabItem';
 - **Python**: 詳細については、SDK リファレンスの [`create_schema()`](https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md) および [`add_field()`](https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md) を参照してください。
 - **Java**: 詳細については、SDK リファレンスの [`CollectionSchema`](https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md) を参照してください。
 
-
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
 
@@ -210,7 +209,6 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 </Tabs>
 
-
 ## ソースファイル内の StructArray フィールド\{#structarray-fields-in-source-files}
 
 [StructArray](./use-array-of-structs) フィールドの表現方法は、ソースファイル形式ごとに異なります。インポートリーダーは、次のいずれかの形式を想定しています：
@@ -224,6 +222,8 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 以下のルールは、サポートされるすべての形式の StructArray 値に適用されます：
 
+<NextChannel action="exclude">
+
 - 各 Struct 要素内では、`chunks[text]` のようなパスではなく、サブフィールド名を使用します。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
 
 - Struct 要素自体を null にすることはできません（`[null, {...}]` など）。StructArray 値全体を null にできるのは、StructArray フィールドが null 許容の場合だけです。Zilliz Cloud 3.0.6 より前は、すべての Struct 要素ですべてのサブフィールドを指定する必要がありました。
@@ -234,7 +234,42 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 - Zilliz Cloud 3.0.6 以降、バックアップの復元などの binlog インポート、およびスナップショットソースのインポートは、要素レベルで null 許容のサブフィールドまたはスカラー配列のサブフィールドを持つコレクションでは拒否されます。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- 各 Struct 要素内では、`chunks[text]` のようなパスではなく、サブフィールド名を使用します。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
+
+- Struct 要素自体を null にすることはできません（`[null, {...}]` など）。StructArray 値全体を null にできるのは、StructArray フィールドが null 許容の場合だけです。Zilliz Cloud 3.0.6 より前は、すべての Struct 要素ですべてのサブフィールドを指定する必要がありました。
+
+- コレクションのサブフィールドではないキーまたは Parquet の子（削除されたサブフィールドを含む）は無視されます。
+
+- Zilliz Cloud 3.0.6 以降、要素レベルで null 許容のサブフィールドについてキーが欠落している場合、または値が `null` の場合は、その Struct 要素の null 値としてインポートされるため、サブフィールドが追加される前に書き込まれたファイルもそのサブフィールドなしでインポートできます。それ以外の場所に `null` があるとインポートは失敗します。配列のサブフィールドでは、`null` は null の内部配列であり、内部配列内の `null` は、サブフィールドが許容する場合の null の内部値です。
+
+- Zilliz Cloud 3.0.8 以降、binlog インポート（バックアップからの復元）では、要素レベルで null 許容のサブフィールド、スカラー配列のサブフィールド、および追加または削除されたサブフィールドを持つコレクションを受け入れます。詳細については、[バックアップの復元ソース](#backup-restore-sources) を参照してください。
+
+</NextChannel>
+
 pymilvus の [BulkWriter](#set-up-bulkwriter) は、要素レベルで null 許容のサブフィールドや null 許容の StructArray 値を含め、サポートされるすべての形式で上記の StructArray 形式をサポートします。ライターの `add_row()` 呼び出しでも同じ行形式を使用してください。
+
+<NextChannel action="include">
+
+### バックアップの復元ソース\{#backup-restore-sources}
+
+binlog インポートは、行ファイルを読み取るのではなく、保存済みのセグメントからデータをコピーするため、上記のファイル形式とは異なるルールに従います。Zilliz Cloud 3.0.8 以降、binlog インポートは、要素レベルで null 許容のサブフィールド、スカラー配列のサブフィールド、および追加または削除されたサブフィールドを持つコレクションを受け入れます。
+
+| ソース | 要素レベルで null 許容のサブフィールドおよびスカラー配列のサブフィールド | 追加または削除されたサブフィールド | ソースデータ内の削除 |
+| --- | --- | --- | --- |
+| Storage V1 セグメントの binlog 復元 | 3.0.8 以降でサポートされています。V1 セグメントはこれらのサブフィールドを格納できませんが、これらのサブフィールドを持つターゲットコレクションに従来の V1 バックアップを復元できます。 | 3.0.8 以降、以下の条件の下でサポートされています。 | バックアップ時に記録された削除は、復元後に反映されます。 |
+| Storage V2 セグメントの binlog 復元 | 3.0.8 以降でサポートされています。 | 3.0.8 以降、以下の条件の下でサポートされています。 | バックアップ時に記録された削除は、復元後に反映されます。 |
+
+このようなコレクションを復元する場合、以下の条件が適用されます：
+
+- **追加されたサブフィールドが null で埋められることを想定してください。** サブフィールドが追加される前に書き込まれたセグメントには、そのサブフィールドの列が格納されていません。欠落しているサブフィールドが要素レベルで null 許容の場合は、インポートは、保存されている兄弟サブフィールドの要素数を使用して各 Struct 要素を再構築し、その数だけ null 値（ネストされた配列のサブフィールドの場合は、その数だけ null の内部配列）を埋めます。サブフィールドがすべてセグメントに存在しない null 許容の StructArray フィールドは、null 値として復元されます。
+
+- **インポートが拒否される条件を把握してください。** 必須列にソースデータがない場合、インポートは失敗します。具体的には、null 許容ではなく、デフォルト値がなく、動的フィールドでもないターゲットフィールド（復元中は関数が再実行されないため、関数の出力フィールドも含まれます）、null 許容でも要素レベルで null 許容でもないベクトル列、または保存データに要素レベルで null 許容ではないサブフィールドが欠落している StructArray フィールドが対象です。サブフィールドがまったく格納されていない StructArray フィールドは、そのフィールドが null 許容でない場合に拒否されます。
+
+</NextChannel>
 
 スキーマ側の制限については、[StructArray Limits](./struct-array-limits#import-and-storage-limits) を参照してください。
 

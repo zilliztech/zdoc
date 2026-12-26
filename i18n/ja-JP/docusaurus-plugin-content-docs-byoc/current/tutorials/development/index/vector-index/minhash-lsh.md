@@ -1504,6 +1504,8 @@ curl --request POST \
 
 次の表は、[インデックスの構築](./minhash-lsh#build-index-parameters-and-create-collection) 時に `params` で設定できるパラメーターの一覧です。
 
+<NextChannel action="exclude">
+
 <table>
    <tr>
      <th><p>パラメーター</p></th>
@@ -1543,9 +1545,68 @@ curl --request POST \
    </tr>
 </table>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+     <th><p>値の範囲</p></th>
+     <th><p>チューニングの推奨事項</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_element_bit_width</code></p></td>
+     <td><p>MinHash シグネチャの各ハッシュ値のビット幅です。8 で割り切れる必要があります。</p></td>
+     <td><p>8, 16, 32, 64</p></td>
+     <td><p>パフォーマンスと精度のバランスを取るには、<code>32</code> を使用します。大規模なデータセットでより高い精度が必要な場合は、<code>64</code> を使用します。許容できる精度低下と引き換えにメモリを節約するには、<code>16</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_band</code></p></td>
+     <td><p>LSH 用に MinHash シグネチャを分割するバンド数です。再現率とパフォーマンスのトレードオフを制御します。</p></td>
+     <td><p>[1, <em>signature_length</em>]</p></td>
+     <td><p>128 次元のシグネチャの場合：32 バンド (4 values/band). から開始します。再現率を高めるには 64 に増やし、パフォーマンスを向上させるには 16 に減らします。バンド数はシグネチャ長を均等に割り切る必要があります。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_code_in_mem</code></p></td>
+     <td><p>LSH ハッシュコードを匿名メモリに格納するか（<code>true</code>）、メモリマッピングを使用するか（<code>false</code>）を指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>大規模なデータセット（100 万セット超）では、メモリ使用量を削減するために <code>false</code> を使用します。最大の検索速度が求められる小規模なデータセットでは <code>true</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>すべての LSH バンドが単一の Bloom フィルターを共有するか（<code>true</code>）、バンドごとに 1 つの Bloom フィルターを使用するか（<code>false</code>）を指定します。1 つのフィルターを共有すると、Bloom フィルターが使用するメモリがバンド数に比例して削減されます。インデックスがロードされると有効になります。</p></td>
+     <td><p>true, false</p><p><strong>デフォルト値</strong>: <code>false</code></p></td>
+     <td><p>バンド数が多い大規模なデータセットでは、Bloom フィルターが使用するメモリを削減するために <code>true</code> に設定します。小規模なデータセットでルックアップのオーバーヘッドを抑えるには、デフォルトの <code>false</code> を維持します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_aligned_block_size</code></p></td>
+     <td><p>インデックスファイルを書き込む際に、LSH バンドデータを整理するために使用するブロックサイズ（バイト単位）です。インデックスのディスク上のデータ形式を決定します。</p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>デフォルト値</strong>: <code>4096</code></p></td>
+     <td><p>インデックスファイルを 4 KB のストレージページサイズに揃えるデフォルトの <code>4096</code> を維持します。値を大きくすると、インデックスファイルが大きくなる代わりに、部分ページの読み取りを削減できる場合があります。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>with_raw_data</code></p></td>
+     <td><p>リファイン用に、元の MinHash シグネチャを LSH コードと併せて格納するかどうかを指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>高い精度が必要で、ストレージコストを許容できる場合は <code>true</code> を使用します。わずかな精度低下と引き換えにストレージのオーバーヘッドを最小限に抑える場合は <code>false</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_bloom_false_positive_prob</code></p></td>
+     <td><p>LSH バケットの最適化で使用される Bloom フィルターの偽陽性確率です。</p></td>
+     <td><p>[0.0, 1.0]</p><p><strong>デフォルト値</strong>: <code>0.01</code></p></td>
+     <td><p>メモリ使用量と精度のバランスを取るには <code>0.01</code> を使用します。値を小さくする（<code>0.001</code>）と偽陽性は減少しますが、メモリが増加します。値を大きくする（<code>0.05</code>）とメモリを節約できますが、精度が低下する可能性があります。</p></td>
+   </tr>
+</table>
+
+</NextChannel>
+
 ### インデックス固有の検索パラメーター\{#index-specific-search-params}
 
 次の表は、[インデックスに対する検索](./minhash-lsh#perform-similarity-search) 時に `search_params.params` で設定できるパラメーターの一覧です。
+
+<NextChannel action="exclude">
 
 <table>
    <tr>
@@ -1573,3 +1634,36 @@ curl --request POST \
      <td><p>複数のクエリを同時に検索してスループットを向上させる場合は <code>true</code> を使用します。単一クエリのシナリオでは、メモリオーバーヘッドを削減するために <code>false</code> を使用します。</p></td>
    </tr>
 </table>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+     <th><p>値の範囲</p></th>
+     <th><p>チューニングの推奨事項</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_search_with_jaccard</code></p></td>
+     <td><p>候補結果に対してリファイン用の正確な Jaccard 類似度計算を実行するかどうかを指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>高い精度が必要なアプリケーション（重複排除など）では <code>true</code> を使用します。わずかな精度低下を許容できる場合は、より高速な近似検索のために <code>false</code> を使用します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>refine_k</code></p></td>
+     <td><p>Jaccard リファインの前に取得する候補数です。<code>mh_search_with_jaccard</code> が <code>true</code> の場合にのみ有効です。</p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>デフォルト値</strong>: <code>1</code></p></td>
+     <td><p>再現率とパフォーマンスのバランスを良くするには、目的の <em>top_k</em> の 2～5 倍に設定します。値を大きくすると再現率は向上しますが、計算コストが増加します。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_batch_search</code></p></td>
+     <td><p>複数の同時クエリに対してバッチ最適化を有効にするかどうかを指定します。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>複数のクエリを同時に検索してスループットを向上させる場合は <code>true</code> を使用します。単一クエリのシナリオでは、メモリオーバーヘッドを削減するために <code>false</code> を使用します。</p></td>
+   </tr>
+</table>
+
+</NextChannel>
