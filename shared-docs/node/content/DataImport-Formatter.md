@@ -1,6 +1,6 @@
 # Formatter
 
-This interface serializes buffered `BulkWriter` columns into one or more files. The SDK provides JSON and Parquet formatter implementations.
+This interface serializes buffered `BulkWriter` columns into one or more files. The SDK provides JSON and Parquet formatter implementations. The Parquet formatter loads `@shanghaikid/parquetjs` lazily when `persist` is called, keeping the Parquet dependency tree out of the SDK startup path.
 
 ```typescript
 interface Formatter
