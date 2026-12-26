@@ -621,6 +621,7 @@
     {
       "id": "restore-generated-state",
       "paths": [
+        "deploy/contracts/master-tooling-sync.json",
         "scripts/restore-generated-state.sh",
         "scripts/restore-generated-state.test.js"
       ],
@@ -635,7 +636,7 @@
         "pnpm test:workflow-matrix",
         "git diff --check"
       ],
-      "reason": "The fixed restore path list defines which dev-published state re-enters Fetch/Translation/verification workspaces; it must cover every build-provenance input (including the per-locale REST derivation manifests) or restored workspaces fail closed at build time."
+      "reason": "The fixed restore path list defines which dev-published state re-enters Fetch/Translation/verification workspaces; it must cover every build-provenance input (including the per-locale REST derivation manifests) or restored workspaces fail closed at build time. The sync contract is covered here too, so every new candidateDerivedPaths entry must join the restore list in the same change (2026-12-25 #2795 added the ja cloud-sdk derivation manifest without it and failed the scheduled Fetch readiness suite)."
     },
     {
       "id": "fetch-publication-flow",
