@@ -9309,11 +9309,11 @@
     },
     {
       "manual": "python",
-      "sourceCommit": "d50d9a499600fc25e660e422aff63d347fd4b420",
-      "sourceHash": "2602a077b96dfd953cd6492b71ba7bf07e8577abd28fc56f78e6a4198ba03d8a",
+      "sourceCommit": "5b2ddd82c446775e6c56970e5e12b89bd1e22f51",
+      "sourceHash": "31c7a32fe39702905f14c690dba8f3349f310a48d2e649ec8c6da066c4f57a61",
       "sourcePath": "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_properties.md",
       "status": "translated",
-      "targetHash": "fabe6543941d200ba3ce1e781bb35debe8ffe75c679caea6ed7691a755cbfbfc",
+      "targetHash": "5b1f7b190604e49f52333e6d38f03b4f183268fba2626fb5727cfaeb43f20b75",
       "targetPath": "content/zh-CN/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_properties.md"
     },
     {
