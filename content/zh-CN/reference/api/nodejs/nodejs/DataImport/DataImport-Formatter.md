@@ -27,7 +27,7 @@ displayed_sidebar: nodeSidebar
 
 # Formatter
 
-此接口将已缓冲的 `BulkWriter` 列序列化到一个或多个文件中。SDK 提供 JSON 和 Parquet Formatter 实现。
+此接口将已缓冲的 `BulkWriter` 列序列化到一个或多个文件中。SDK 提供 JSON 和 Parquet Formatter 实现。Parquet Formatter 在调用 `persist` 时会延迟加载 `@shanghaikid/parquetjs`，从而避免将 Parquet 依赖树纳入 SDK 的启动路径。
 
 ```typescript
 interface Formatter

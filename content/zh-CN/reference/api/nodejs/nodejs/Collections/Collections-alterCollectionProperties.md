@@ -47,6 +47,8 @@ await milvusClient.alterCollectionProperties({
 
 **参数：**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*)
 
     持有目标 Collection 的 Database 名称。
@@ -81,6 +83,54 @@ await milvusClient.alterCollectionProperties({
 
     将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    持有目标 Collection 的 Database 名称。
+
+- **collection_name** (*string*)
+
+    **[必需]**
+
+    要重新分配别名的目标 Collection 名称。
+
+- **delete_keys** (*string[]*)
+
+    要删除的属性。
+
+- **properties** (*Properties*)
+
+    **[必需]**
+
+    要更改的属性及其预期值，以 TypeScript **Record** 表示。可能的值如下：
+
+    - **collection.ttl.seconds** (*number*)
+
+        Collection 的生存时间（TTL），单位为秒。
+
+    - **mmap.enabled** (*boolean*)
+
+        是否为 Collection 中所有字段的原始数据和索引启用 mmap。
+
+    - **collection.replica.number** (*number*)
+
+        Collection 的副本数。加载 Collection 时，Milvus 会将该值作为默认副本数；在已加载的 Collection 上修改此值会原地调整副本数，而无需释放并重新加载 Collection。
+
+    - **collection.resource_groups** (*string*)
+
+        承载 Collection 副本的资源组，格式为不含空格的逗号分隔字符串（例如 **rg1,rg2**）。Milvus 会将副本加载到这些资源组中；在已加载的 Collection 上修改此属性，会在指定的资源组之间原地重新分配副本。有关详细信息，请参见 [管理资源组](https://milvus.io/docs/resource_group.md)。
+
+- **timeout** (*number*)  
+
+    此操作的超时时长。 
+
+    将其设置为 **None** 表示当收到任何响应或发生任何错误时，此操作即超时。
+
+</NextChannel>
+
 **返回：**
 
 *Promise\<ResStatus\>*
@@ -109,7 +159,6 @@ await milvusClient.alterCollectionProperties({
 
     表示所报告错误原因的说明。如果此操作成功，则其为空字符串。
 
-
 **异常：**
 
 - **Error**
@@ -117,6 +166,8 @@ await milvusClient.alterCollectionProperties({
     此操作期间发生任何错误时，都会引发此异常。
 
 ## 示例\{#example}
+
+<NextChannel action="exclude">
 
 ```javascript
 const milvusClient = new MilvusClient({
@@ -129,3 +180,26 @@ const resStatus = await milvusClient.alterCollectionProperties({
 });
 ```
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```javascript
+const milvusClient = new MilvusClient({
+    address: 'YOUR_CLUSTER_ENDPOINT',
+    token: 'YOUR_CLUSTER_TOKEN',
+});
+const resStatus = await milvusClient.alterCollectionProperties({
+    collection_name: 'my-collection',
+    properties: {"collection.ttl.seconds": 18000}
+});
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it
+const scaleStatus = await milvusClient.alterCollectionProperties({
+    collection_name: 'my-collection',
+    properties: {"collection.replica.number": 2, "collection.resource_groups": "rg1,rg2"}
+});
+```
+
+</NextChannel>
