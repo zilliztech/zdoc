@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "ce3699b85d29e965cf61a3cacaa188c892357adcec87b350f864d68fa3c03dd1",
+  "effective_sha256": "36aecf66774860b4e5051098a9f9578da7d02866cd1826504b180e0af1e3789b",
   "pages": [
     {
       "page": "access-control-overview",
@@ -777,7 +777,7 @@
       "page": "hybrid-search",
       "page_url": "tutorials/development/search-and-query/hybrid-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json",
-      "output_sha256": "7fa0f757a091ff1dc8b77eae52415bb3c70af7b48b62939daba321888cdb5051"
+      "output_sha256": "1a03be13be55b3c6a2c5611ad189f65a26b8a3c1440ee3daa77cd70132d8d473"
     },
     {
       "page": "hybrid-search-with-struct-array",

@@ -1432,7 +1432,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/hybrid-search.md",
-      "sha256": "41b04c842415b865b240f8ce55d84209e5efd20abfdb4dfd4b2635e630f3a861",
+      "sha256": "ef029544975648ed311e592fbcaa16f3a48481d10c5edd4cc3b339dbefe4c075",
       "docToken": "zh-hybrid-search",
       "revisionId": null
     },
@@ -3166,7 +3166,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/hybrid-search.md",
-      "sha256": "7fa0f757a091ff1dc8b77eae52415bb3c70af7b48b62939daba321888cdb5051",
+      "sha256": "1a03be13be55b3c6a2c5611ad189f65a26b8a3c1440ee3daa77cd70132d8d473",
       "docToken": "zh-hybrid-search",
       "revisionId": null
     },

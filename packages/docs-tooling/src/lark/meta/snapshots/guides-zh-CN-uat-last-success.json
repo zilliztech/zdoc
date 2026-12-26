@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-25T16:28:13.919Z",
+  "generated_at": "2026-12-26T03:25:28.115Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -2195,7 +2195,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "dfede807d30625a27c6fd865d438eb41ad39cf4827ecc4509d85e55c287de5f8",
+        "inputs_sha256": "488323d6e96b24ce9f9c3cf481f0e9f821691fa60a9af21828524a699e47caab",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
@@ -22449,7 +22449,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "dfede807d30625a27c6fd865d438eb41ad39cf4827ecc4509d85e55c287de5f8",
+        "inputs_sha256": "488323d6e96b24ce9f9c3cf481f0e9f821691fa60a9af21828524a699e47caab",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
