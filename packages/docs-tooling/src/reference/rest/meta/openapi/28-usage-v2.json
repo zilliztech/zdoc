@@ -266,7 +266,10 @@
                                             "spark_cu",
                                             "ray_cu",
                                             "model_tokens",
-                                            "model_traffic"
+                                            "model_traffic",
+                                            "agentbase_read",
+                                            "agentbase_write",
+                                            "agentbase_storage"
                                           ],
                                           "x-i18n": {
                                             "zh-CN": {
@@ -481,6 +484,53 @@
                                                 },
                                                 "ja-JP": {
                                                   "description": "課金対象リクエストのクラスです。"
+                                                }
+                                              }
+                                            },
+                                            "readType": {
+                                              "type": "string",
+                                              "description": "AgentBase read pricing dimension.",
+                                              "enum": [
+                                                "query",
+                                                "return"
+                                              ],
+                                              "x-i18n": {
+                                                "zh-CN": {
+                                                  "description": "AgentBase 读取定价维度。"
+                                                },
+                                                "ja-JP": {
+                                                  "description": "AgentBase 読み取りの料金ディメンション。"
+                                                }
+                                              }
+                                            },
+                                            "writeType": {
+                                              "type": "string",
+                                              "description": "AgentBase write pricing dimension.",
+                                              "enum": [
+                                                "dml",
+                                                "import"
+                                              ],
+                                              "x-i18n": {
+                                                "zh-CN": {
+                                                  "description": "AgentBase 写入定价维度。"
+                                                },
+                                                "ja-JP": {
+                                                  "description": "AgentBase 書き込みの料金ディメンション。"
+                                                }
+                                              }
+                                            },
+                                            "storageType": {
+                                              "type": "string",
+                                              "description": "AgentBase storage pricing dimension.",
+                                              "enum": [
+                                                "database"
+                                              ],
+                                              "x-i18n": {
+                                                "zh-CN": {
+                                                  "description": "AgentBase 存储定价维度。"
+                                                },
+                                                "ja-JP": {
+                                                  "description": "AgentBase ストレージの料金ディメンション。"
                                                 }
                                               }
                                             }

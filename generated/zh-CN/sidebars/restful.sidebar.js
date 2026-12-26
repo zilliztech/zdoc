@@ -653,9 +653,9 @@ module.exports = [
               },
               {
                 "type": "doc",
-                "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2",
-                "label": "创建批量精确搜索任务 (V2)",
-                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-exact-search-job-v2"
+                "id": "api/restful/restful/v2/control-plane/batch-job-v2/create-knn-search-job-v2",
+                "label": "创建批量 KNN 搜索任务 (V2)",
+                "key": "doc:api/restful/restful/v2/control-plane/batch-job-v2/create-knn-search-job-v2"
               },
               {
                 "type": "doc",
