@@ -1277,11 +1277,10 @@
       "source": "zilliz-cloud-control-plane",
       "firstSeenPin": "aadaafe0b4e47b52141eea6d34d094e8c4ebcab5",
       "firstSeenAt": "2026-11-06",
-      "classification": "adopted",
-      "reason": "Adopted in the 99ee664 adjudication: fragment placed with x-next-channel include gating.",
+      "classification": "rejected",
+      "reason": "Rejected 2026-12-26: upstream renamed exactSearch to knnSearch at pin 4483217; the renamed operation is adopted (see sibling entry). UAT3 wire probes confirm the old route returns the unrouted signature (200 10041, identical to a bogus-path probe). Fragment entry removed per doc-team decision; nginx 301 for the published slug rides the post-merge publication checklist.",
       "owner": "rest-decision-stage",
-      "decidedAt": "2026-12-01",
-      "fragment": "32-spark-job-v2.json"
+      "decidedAt": "2026-12-26"
     },
     {
       "opKey": "post /v2/projects/{projectId}/jobs/kmeans",
