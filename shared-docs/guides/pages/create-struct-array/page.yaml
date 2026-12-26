@@ -88,3 +88,12 @@ transforms:
       block: structarray-add-subfield-rules
     content:
       file: cloud-structarray-add-subfield-rules.md
+  # Text match on a VARCHAR subfield is managed-engine capability, anchored
+  # at major.minor (clusters compatible with Milvus v3.0.x; block exists on
+  # the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-text-match-elements
+    content:
+      file: cloud-structarray-text-match-elements.md

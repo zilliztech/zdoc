@@ -11,3 +11,14 @@ publish:
     path: tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer
   - manual: guides-byoc
     path: tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer
+
+# Tokenizer capability statements anchor at major.minor on Cloud (clusters
+# compatible with Milvus v3.0.x); the engine is managed (block exists on the
+# next pin only).
+transforms:
+  - operation: replace
+    channel: next
+    target:
+      block: thai-position-mode-note
+    content:
+      file: cloud-thai-position-mode-note.md

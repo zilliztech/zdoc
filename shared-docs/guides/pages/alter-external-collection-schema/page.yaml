@@ -8,3 +8,25 @@ publish:
     path: tutorials/development/schema/alter-external-collection-schema
   - manual: guides-byoc
     path: tutorials/development/schema/alter-external-collection-schema
+
+transforms:
+  # The upstream StructArray statements pin capabilities to engine fix versions
+  # (Milvus 3.0.7 / 3.0.8); Cloud pages rewrite them as the major.minor.x
+  # cluster-compatibility anchors required by the product-names contract. All
+  # four blocks only exist on the next source pin.
+  - operation: replace
+    channel: next
+    target: {block: external-limits-structarray}
+    content: {file: cloud-external-limits-structarray.md}
+  - operation: replace
+    channel: next
+    target: {block: external-structarray-ways}
+    content: {file: cloud-external-structarray-ways.md}
+  - operation: replace
+    channel: next
+    target: {block: external-structarray-whole-field}
+    content: {file: cloud-external-structarray-whole-field.md}
+  - operation: replace
+    channel: next
+    target: {block: external-subfield-note}
+    content: {file: cloud-external-subfield-note.md}
