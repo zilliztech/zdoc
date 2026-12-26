@@ -1,2 +1,1 @@
-- Adding user-defined scalar fields is supported on clusters compatible with Milvus v2.6.x and later.
-- Adding user-defined vector fields is supported on clusters compatible with Milvus v2.6.x and later.
+- Adding user-defined scalar and vector fields is supported.

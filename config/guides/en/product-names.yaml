@@ -549,10 +549,6 @@ allow:
   - 'element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)'
   # struct-array-limits backup/restore pointer: "Milvus Backup" is the OSS backup tool's name (no fix version); the link maps to milvus.io.
   - 'For the backup and restore procedure, see [Milvus Backup]'
-  - 'Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x.'
-  # get-and-scalar-query base64-array-availability: cloud-authored availability line.
-  - 'Available on clusters compatible with Milvus v3.0.x.'
-  - 'supported on clusters compatible with Milvus v2.6.x and later.'
   # add-fields user-defined-fields availability: transitional — the current view keeps the
   # pre-existing 2.6.18 wording (block not adaptable at the current pin); the next view
   # carries the authored 2.6.x wording. Both anchor at major.minor, no fix-version claims.

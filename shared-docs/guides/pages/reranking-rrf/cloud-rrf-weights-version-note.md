@@ -1,5 +1,1 @@
-<div class="alert note">
-
-Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x. Earlier versions ignore the `weights` parameter without returning an error and rank results with classic RRF.
-
-</div>
+Weighted RRF requires a cluster running an engine release that supports weighted ranking. Clusters on older engine releases silently ignore the `weights` parameter and rank results with classic RRF.
