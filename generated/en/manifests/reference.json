@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "c6b1dc19d3a1336e9eda31c2170cdb111732c294",
+  "sourceCommit": "c9327c33ea1c9008b1bb5905f924e0027a3cff4c",
   "records": [
     {
       "manual": "cli",
@@ -3485,7 +3485,7 @@
     {
       "manual": "cpp",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AlterCollectionProperties.md",
-      "sourceHash": "1d7e25b13a8a85e3f6c29b10463ee96a3f91b1118853f83d34a31598266bcad5"
+      "sourceHash": "7fc5a7602a04e6bcc9af1b1c6111e8545583f60377decbb95bc7974ba1c34a22"
     },
     {
       "manual": "cpp",
