@@ -6880,6 +6880,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-reconnectToPrimary.md",
       "translatedAt": "2026-11-19T02:44:12.607Z"
     },
+    "content/en/reference/api/nodejs/nodejs/Client/Client-registerLink.md": {
+      "sourceHash": "0e23391f0cc094f29ae38ecaf51cd46d17280bd7d3e546686b281c64c7117860",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-registerLink.md",
+      "translatedAt": "2026-12-26T13:05:48.358Z"
+    },
     "content/en/reference/api/nodejs/nodejs/Client/Client-session.md": {
       "sourceHash": "270b93b1f2269def83da8fb99e7aa2ad141f39fa604b08fead6e59f4ddd2c9e4",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Client/Client-session.md",
@@ -7259,6 +7264,11 @@
       "sourceHash": "80f97f4c2494e28e29760f11781b81348f592c288334669205745fbe8f4bc401",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Management/Management-alterIndexProperties.md",
       "translatedAt": "2026-12-07T09:43:47.114Z"
+    },
+    "content/en/reference/api/nodejs/nodejs/Management/Management-batchUpdateManifest.md": {
+      "sourceHash": "e06b8c5a782670c57262ce75c3fb041a63875435a96e284dc872660fad7617d7",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Management/Management-batchUpdateManifest.md",
+      "translatedAt": "2026-12-26T13:05:48.358Z"
     },
     "content/en/reference/api/nodejs/nodejs/Management/Management-compact.md": {
       "sourceHash": "ecdc354f306e0069cca28916aa87c55ef83b1f1aa86351e4052e155ded237ff7",
