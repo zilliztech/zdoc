@@ -669,6 +669,13 @@
       "to": "/reference/go/go/v2-Authentication-DescribeRole",
       "note": "GA4 window 7d: sdk-double-segment ladder (1 events / 1 users)",
       "decided_at": "2026-12-16T03:23:14.190Z"
+    },
+    {
+      "from": "/docs/create-serverless-cluster",
+      "status": "fixed",
+      "to": "/reference/restful/create-serverless-cluster",
+      "note": "GA4 window 7d: unique-basename ladder (1 events / 1 users)",
+      "decided_at": "2026-12-26T03:23:03.956Z"
     }
   ]
 }
