@@ -401,6 +401,7 @@
         "node --test packages/docs-tooling/src/reference/common/upstream/marker-delivery.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/decision-appliers.test.js",
         "node --test packages/docs-tooling/src/reference/common/upstream/decision-store.test.js",
+        "node --test packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication.test.js",
         "node --test scripts/rest-upstream/drift-watchdog.test.js",
         "node --test scripts/rest-upstream/dispatch-refresh.test.js",
         "node --test scripts/docs-workflow/dispatch-pr-validation.test.js",
@@ -2040,6 +2041,29 @@
         "git diff --check"
       ],
       "reason": "The layer-2 cloud-pages lane has two halves. The drafting agent reads the cloud-source contract and source diff (CA-WP4), writes one page per sandboxed writing unit (CA-WP8: declared materials only, one draft.md and optional flags.json collected as text, bounded repair from the link and build diagnostics, unit_too_large instead of truncation), and proves every draft with the real whole-group `shared-docs build` in a throwaway sandbox. When the per-page diff budget withholds every hunk a page matched (an added file's whole-file hunk is one hunk), the unit receives the changed files' text at the scanned head as a fallback material instead of an empty diff. PR-12 adds the host-composed L2 metadata draft: a build-proven new page earns a `metadata_draft` derived only from its proven body (definition paragraph, title stem plus section keywords; never `sidebar_position`), validated through the real manual-config parser, with any missing, sub-confidence or validator-refused value omitted and reported instead of fabricated, and existing pages' metadata never suggested over. The deterministic staging step is the only writer: it re-derives each page's content file from manual.yaml, writes the proposed bytes exactly only for a high-confidence build-validated draft, writes a build-validated new page's content file but never registers it in manual.yaml (D4: the published slug is a human decision; the adjudication executor can insert the registration), and advances only watchers whose pages actually staged+installed, while failed/quarantined/un-staged watchers keep their reviewed pin and record an inline pending retry range (D5) that the next run retries from pending.from and clears on success; --mode report|stage|apply makes report-only and workspace-only staging explicit. A new-page-only run still delivers a PR. The workflow that calls both, and the node pilot's cloud-source config plus lock, ride the same gate so a change can never silently leave the refresh lane unmapped. Both node --test suites spawn the real build or the real CLI, so the grouped shared-docs suite must stay green alongside them. The L2 retained-artifact replay harness (replay-shared-docs-cloud-pages.js/.test.js) replays a retained proposals/report bundle through the same staging step on an isolated group copy, and the configuration contract fails closed when a registered manual cloud page has no watcher binding unless explicitly allowlisted with owner/reason (D7 added cpp's two session watchers with initial master pins). The group onboarding status runbook table is pinned to the real lane/cloud-source/manual configuration (watcher counts, discovery flags, D7 cpp session pages and the Java marker pattern), and the audit reads lane capabilities to exclude Go/Python/Java/Rust/generated noise while reporting omitted proposal counts. US-07 extends the real-group contract over all six groups: lane/manual/source/Variables/cloud-source/lock parse, D2 policy, D7 binding and explicit owner/reason allowlist semantics (missing binding fails, allowlist accepted, stale entry fails), cloud discovery runs read-only against a fixture upstream with zero group mutation, manual build inputs load with --require-registered-content, cloud-pages staging report mode writes nothing, and committed migrated decisions.jsonl equals the deterministic migration plan and dual-reads cleanly."
+    },
+    {
+      "id": "cloud-only-adjudication",
+      "paths": [
+        "scripts/docs-workflow/cloud-only-adjudicate.js",
+        "scripts/docs-workflow/cloud-only-adjudicate.test.js",
+        "packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication.js",
+        "packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication.test.js",
+        ".github/workflows/cloud-only-upstream-adjudicate.yml",
+        ".github/workflows/_cloud-only-adjudicate-apply.yml"
+      ],
+      "focusedTests": [
+        "node --test packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication.test.js",
+        "node --test scripts/docs-workflow/cloud-only-adjudicate.test.js",
+        "node --test scripts/rest-upstream/build-refresh-pr-body.test.js"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "The four cloud-only refresh lanes (REST, CLI, Terraform, cloud-sdk) share the shared-docs short-command surface `/adjudicate accept|reject|defer`. The gate is fail-closed on allowlist (CLOUD_ONLY_ADJUDICATION_ALLOWLIST falling back to SHARED_DOCS_ADJUDICATION_ALLOWLIST), bots, forks, and non-lane branches; only PR comments are read; hashed ids plus quoted natural keys address items whose keys contain spaces; the snapshot is derived from the PR vs merge base so already-open refresh PRs work after the workflow lands on master. REST reject/defer reclassify ledger.json (legacy wins on dual-read) and append decisions.jsonl; REST accept places a control-plane operation only when fragment placement and zh/ja translations are already complete, and data-plane accept fails closed without an injected spec. CLI seeded reject/defer remove the command (reject also records ledger rejected); hidden accept fails closed. Terraform and cloud-sdk reject/defer fail closed because skeleton coverage requires every seeded page. Completeness gates stay fail-closed and the executor never calls a translation model."
     },
     {
       "id": "shared-docs-adjudication",

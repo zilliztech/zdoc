@@ -27,6 +27,7 @@ const {buildUpstreamGapReport, renderGapReportMarkdown} = require('./cliUpstream
 const {installCliMetaTree, reconcileCliFragments} = require('./cliFragmentReconcile')
 const {normalizeLaneTranslationMode, pickTranslationOptions} = require('../../common/upstream/lane-translation')
 const {renderProsePatchAgentMarkdown} = require('../../common/upstream/prose-patch-agent')
+const {makeItem, renderItemsFromReport} = require('../../common/upstream/cloud-only-adjudication')
 const {
     GITHUB_API,
     compareVersions,
@@ -197,6 +198,29 @@ function renderRefreshReportMarkdown(report) {
             ? 'The fragments, inventory, skeleton baseline and lock pin were rewritten from the new commit. The lock is the last file installed.'
             : 'Dry run: the pin bump is available; re-run with `--apply` to stage fragments and write the lock last.',
     )
+    const seeded = report.narrative?.seededCommands ?? []
+    const hidden = report.narrative?.skippedHiddenCommands ?? []
+    lines.push('')
+    lines.push(renderItemsFromReport({
+        lane: 'cli',
+        source: report.sourceId ?? 'zilliz-cli',
+        items: [
+            ...seeded.map(command => makeItem({
+                lane: 'cli',
+                kind: 'seeded-command',
+                naturalKey: command,
+                mode: 'staging',
+                summary: 'seeded from the new skeleton',
+            })),
+            ...hidden.map(command => makeItem({
+                lane: 'cli',
+                kind: 'hidden-command',
+                naturalKey: command,
+                mode: 'ledger',
+                summary: 'hidden command left ledger-gated',
+            })),
+        ],
+    }).trimEnd())
     if (report.gap) {
         lines.push('')
         lines.push('### Content impact at the new pin')

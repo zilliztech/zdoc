@@ -28,6 +28,7 @@ const {isDeepStrictEqual} = require('node:util')
 const {compareVersions, parseVersion} = require('../../common/upstream/semver')
 const {normalizeLaneTranslationMode, pickTranslationOptions} = require('../../common/upstream/lane-translation')
 const {renderProsePatchAgentMarkdown} = require('../../common/upstream/prose-patch-agent')
+const {makeItem, renderItemsFromReport} = require('../../common/upstream/cloud-only-adjudication')
 const {
     latestStableRelease,
     loadTerraformUpstreamLock,
@@ -115,6 +116,19 @@ function renderRefreshReportMarkdown(report) {
             lines.push(`- checksum anchor: \`${report.to.asset.name}\` (\`${report.to.asset.sha256.slice(0, 12)}…\`)`)
         }
     }
+    const seeded = report.narrative?.seededPages ?? []
+    lines.push('')
+    lines.push(renderItemsFromReport({
+        lane: 'terraform',
+        source: 'zillizcloud-provider',
+        items: seeded.map(page => makeItem({
+            lane: 'terraform',
+            kind: 'seeded-page',
+            naturalKey: page,
+            mode: 'staging',
+            summary: 'seeded from the new schema',
+        })),
+    }).trimEnd())
     if (report.diff) {
         const {providerChanged, resources, dataSources} = report.diff
         lines.push('')

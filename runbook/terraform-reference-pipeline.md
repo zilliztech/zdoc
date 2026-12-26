@@ -70,7 +70,10 @@ body **is** `refresh-plan.md` from the run artifact: the skeleton diff, the
 narrative layer (preserved / seeded / removed pages, per-locale pending
 overlay keys — zh-CN always, ja-JP when enabled) and, when resources were
 added or changed, the UAT3 validation checklist.
-Absorption is not a rubber-stamp merge; work through:
+Reviewers can record seeded-page `accept` with the short commands in
+[cloud-only PR adjudication](cloud-only-pr-adjudication.md); `reject`/`defer`
+fail closed because skeleton coverage requires every seeded page. Absorption
+is not a rubber-stamp merge; work through:
 
 1. **Read the diff and narrative sections** (`+added / ~changed / -removed`
    for resources and data sources, plus seeded pages). Surviving pages keep

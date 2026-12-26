@@ -233,6 +233,9 @@ test('renderRefreshReportMarkdown: the ja slice adds per-locale pending lines on
         },
     })
     assert.match(zhOnly, /pending zh-CN overlay keys .*: 1/)
+    assert.match(zhOnly, /## How to adjudicate/)
+    assert.match(zhOnly, /\/adjudicate accept all/)
+    assert.match(zhOnly, /Editing this pull request body does nothing/)
     assert.doesNotMatch(zhOnly, /ja-JP/)
     const withJa = renderRefreshReportMarkdown({
         ...base,

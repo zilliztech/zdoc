@@ -1,0 +1,126 @@
+name: cloud-only upstream adjudicate
+run-name: cloud-only-upstream-adjudicate
+
+# PR-comment executor for the four cloud-only refresh lanes (REST, CLI,
+# Terraform, cloud-sdk). A human reviews a refresh Draft PR and posts one or
+# more `/adjudicate accept|reject|defer` lines as a **comment**. This workflow
+# authenticates that comment and applies it on the candidate branch.
+#
+# Security shape (same fail-closed identity rules as shared-docs):
+#   - an unset allowlist disables the executor; CLOUD_ONLY_ADJUDICATION_ALLOWLIST
+#     falls back to SHARED_DOCS_ADJUDICATION_ALLOWLIST.
+#   - bot identities are rejected; the pull request head repository must be this
+#     repository.
+#   - pull_request comments only, on a cloud-only refresh branch.
+#   - only comments are read. Editing the PR body does nothing.
+#   - no model credentials exist anywhere in this workflow; the PAT appears only
+#     in the reusable apply step.
+#
+# The concurrency lock is the same source lock the refresh writer holds, so an
+# adjudication cannot race a pin-bump rewrite of the same files.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    if: github.event.issue.pull_request != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+      lane: ${{ steps.gate.outputs.lane }}
+      source: ${{ steps.gate.outputs.source }}
+      concurrency_group: ${{ steps.gate.outputs.concurrency_group }}
+      branch: ${{ steps.gate.outputs.branch }}
+      head_sha: ${{ steps.gate.outputs.head_sha }}
+      base_sha: ${{ steps.gate.outputs.base_sha }}
+      pr_number: ${{ steps.gate.outputs.pr_number }}
+      actor: ${{ steps.gate.outputs.actor }}
+    steps:
+      - name: Check out the pinned tooling
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Gate the comment
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          COMMENT_TYPE: ${{ github.event.comment.user.type }}
+          ALLOWLIST: ${{ vars.CLOUD_ONLY_ADJUDICATION_ALLOWLIST }}
+          FALLBACK_ALLOWLIST: ${{ vars.SHARED_DOCS_ADJUDICATION_ALLOWLIST }}
+        run: |
+          set -euo pipefail
+          comment_file="$RUNNER_TEMP/comment.md"
+          gh api "repos/$REPOSITORY/issues/comments/$COMMENT_ID" --jq '.body' > "$comment_file"
+          gh pr view "$PR_NUMBER" --repo "$REPOSITORY" \
+            --json headRefName,headRefOid,baseRefOid,headRepository \
+            > "$RUNNER_TEMP/pr.json"
+          branch=$(jq -r '.headRefName // empty' "$RUNNER_TEMP/pr.json")
+          head_sha=$(jq -r '.headRefOid // empty' "$RUNNER_TEMP/pr.json")
+          base_sha=$(jq -r '.baseRefOid // empty' "$RUNNER_TEMP/pr.json")
+          head_repository=$(jq -r '.headRepository.nameWithOwner // .headRepository.owner.login // empty' "$RUNNER_TEMP/pr.json")
+          verdict=$(node scripts/docs-workflow/cloud-only-adjudicate.js gate \
+            --branch "$branch" \
+            --comment-author "$COMMENT_AUTHOR" \
+            --comment-type "$COMMENT_TYPE" \
+            --head-repository "$head_repository" \
+            --repository "$REPOSITORY" \
+            --allowlist "$ALLOWLIST" \
+            --fallback-allowlist "$FALLBACK_ALLOWLIST" \
+            --comment-file "$comment_file")
+          printf '%s\n' "$verdict"
+          proceed=$(jq -r '.proceed // false' <<< "$verdict")
+          echo "proceed=$proceed" >> "$GITHUB_OUTPUT"
+          if [ "$proceed" != true ]; then
+            reason=$(jq -r '.reason // "not allowed"' <<< "$verdict")
+            echo "::notice::Adjudication command ignored: $reason"
+            exit 0
+          fi
+          for key in lane source concurrency_group; do
+            printf '%s=%s\n' "$key" "$(jq -r ".${key}" <<< "$verdict")" >> "$GITHUB_OUTPUT"
+          done
+          printf 'branch=%s\nhead_sha=%s\nbase_sha=%s\npr_number=%s\nactor=%s\n' "$branch" "$head_sha" "$base_sha" "$PR_NUMBER" "$COMMENT_AUTHOR" >> "$GITHUB_OUTPUT"
+
+  adjudicate:
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    uses: ./.github/workflows/_cloud-only-adjudicate-apply.yml
+    with:
+      lane: ${{ needs.gate.outputs.lane }}
+      source: ${{ needs.gate.outputs.source }}
+      concurrency_group: ${{ needs.gate.outputs.concurrency_group }}
+      branch: ${{ needs.gate.outputs.branch }}
+      head_sha: ${{ needs.gate.outputs.head_sha }}
+      base_sha: ${{ needs.gate.outputs.base_sha }}
+      pr_number: ${{ needs.gate.outputs.pr_number }}
+      comment_id: ${{ github.event.comment.id }}
+      actor: ${{ needs.gate.outputs.actor }}
+    secrets:
+      write_pat: ${{ secrets.REST_UPSTREAM_REFRESH_PAT }}
+      upstream_token: ${{ secrets.REST_UPSTREAM_GITHUB_TOKEN || secrets.PRODUCT_DOC_LINKS_GITHUB_TOKEN }}
