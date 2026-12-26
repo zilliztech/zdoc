@@ -2,27 +2,6 @@
   "schema_version": 1,
   "entries": [
     {
-      "source_path": "/docs/byoc/audit-logs",
-      "site": "en",
-      "target": "/docs/byoc/audit-log-cost",
-      "note": "Follow-up: shared-page cloud-projection orphan link; the fix belongs on the zdoc tooling side (digest baseline 2026-11-21).",
-      "decided_at": "2026-11-23T00:00:00.000Z"
-    },
-    {
-      "source_path": "/ja-JP/docs/byoc/audit-logs",
-      "site": "en",
-      "target": "/ja-JP/docs/byoc/audit-log-cost",
-      "note": "Follow-up: shared-page cloud-projection orphan link; the fix belongs on the zdoc tooling side (digest baseline 2026-11-21).",
-      "decided_at": "2026-11-23T00:00:00.000Z"
-    },
-    {
-      "source_path": "/docs/home",
-      "site": "zh-CN",
-      "target": "/docs/migrate-from-pinecone",
-      "note": "Expected daily: the navigation-layer path is already covered by the #918 SPA 404 fallback on zh (digest baseline 2026-11-21).",
-      "decided_at": "2026-11-23T00:00:00.000Z"
-    },
-    {
       "source_path": "/docs/create-external-collection",
       "site": "zh-CN",
       "target": "/docs/create-external-collection#troubleshooting",

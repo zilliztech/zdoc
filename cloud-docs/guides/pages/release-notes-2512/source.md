@@ -59,7 +59,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Volume GA (formerly Stage)
+        ## Volume GA (formerly Stage)\{#volume-ga-formerly-stage}
 
         We’re excited to announce that **Stage has reached GA** and has been officially renamed to **Volume**. A Volume is a managed object store that holds either structured tables or collections of unstructured data files, serving as the unified data layer for scalable data onboarding and ETL workflows in Zilliz Cloud.
 
