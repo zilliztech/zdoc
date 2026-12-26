@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-node/v3.0.x",
       "current": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
-      "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
+      "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+      "zdoc": "85bf008ca54b3f08deafb325c2e21ddb85a7a290"
     },
     "config": {
       "files": [
@@ -30,7 +30,7 @@
         },
         {
           "path": "content/DataImport-Formatter.md",
-          "sha256": "1d57f03fe8525d92cf848e866b409217b516b52cd54eab1767ea12b93d5dbf2b"
+          "sha256": "e503e2c9e7916c0f8ec49d065db240bec1ff2a77111b0ccc5e8bd6911aaa87d8"
         },
         {
           "path": "content/DataImport-HttpImportCreateReq.md",
@@ -978,7 +978,7 @@
       "channel": "current",
       "output": {
         "path": "node/Collections/Collections-alterCollectionProperties.md",
-        "sha256": "8a6d5867d8e6dd5b47ccd2c985ffc022604fa29c260679750a791f9cab728c4b"
+        "sha256": "67d4268122afd69f378958d608a44301c78321b41e3699bdda60bf3d4d000ac2"
       }
     },
     {
@@ -1408,7 +1408,7 @@
       "channel": "current",
       "output": {
         "path": "node/DataImport/DataImport-Formatter.md",
-        "sha256": "9bd6d5449533c84337304770c8db0526f2de8b58aa1faa7cdf0f5189d9d0a7de"
+        "sha256": "4c681ed43938b55a0c45a6a563ed4224fe5ac8c8603c315acff0ce3ff991e3fe"
       }
     },
     {
@@ -3014,7 +3014,7 @@
     },
     {
       "path": "node/Collections/Collections-alterCollectionProperties.md",
-      "sha256": "8a6d5867d8e6dd5b47ccd2c985ffc022604fa29c260679750a791f9cab728c4b"
+      "sha256": "67d4268122afd69f378958d608a44301c78321b41e3699bdda60bf3d4d000ac2"
     },
     {
       "path": "node/Collections/Collections-alterCollectionSchema.md",
@@ -3138,7 +3138,7 @@
     },
     {
       "path": "node/DataImport/DataImport-Formatter.md",
-      "sha256": "9bd6d5449533c84337304770c8db0526f2de8b58aa1faa7cdf0f5189d9d0a7de"
+      "sha256": "4c681ed43938b55a0c45a6a563ed4224fe5ac8c8603c315acff0ce3ff991e3fe"
     },
     {
       "path": "node/DataImport/DataImport-HttpImportCreateReq.md",
