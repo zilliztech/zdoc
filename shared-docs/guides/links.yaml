@@ -26,6 +26,7 @@ keyword-match.md: text-match
 load-and-release.md: https://milvus.io/docs/load-and-release.md
 manage-file-resources.md: https://milvus.io/docs/manage-file-resources.md
 metric.md: search-metrics-explained
+milvus_backup_overview.md: https://milvus.io/docs/milvus_backup_overview.md
 mmap.md: use-mmap
 model-ranker-overview.md: https://milvus.io/docs/model-ranker-overview.md
 modify-collection.md: https://milvus.io/docs/modify-collection.md

@@ -40,6 +40,22 @@ transforms:
       block: structarray-null-usage-note
     content:
       file: cloud-structarray-null-usage-note.md
+  # Text-match availability is managed-engine capability; the cloud page does
+  # not anchor it to an engine fix version (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-text-match-intro
+    content:
+      file: cloud-structarray-text-match-intro.md
+  # Carry the version-neutral constraint bullets verbatim; only the Legacy
+  # collections bullet drops the engine-version clause (next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-text-match-legacy
+    content:
+      file: cloud-structarray-text-match-legacy.md
   # Cloud wording for the element-null block; no specific Milvus version numbers.
   - operation: replace
     target:

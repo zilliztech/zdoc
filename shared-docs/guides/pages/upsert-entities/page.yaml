@@ -58,3 +58,13 @@ transforms:
       block: upsert-merge-structarray-elementnull
     content:
       file: cloud-upsert-merge-structarray-elementnull.md
+  # The upstream warning gates conditional upserts at an engine fix version
+  # (a proxy older than Milvus 3.0.7); Cloud pages rewrite the gate as the
+  # major.minor.x cluster-compatibility anchor required by the product-names
+  # contract. The block only exists on the next source pin.
+  - operation: replace
+    channel: next
+    target:
+      block: conditional-upserts-proxy-note
+    content:
+      file: cloud-conditional-upserts-proxy-note.md
