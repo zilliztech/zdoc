@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-cpp/v3.0.x",
       "current": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
-      "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
+      "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+      "zdoc": "b0b0eedefd1620fa53e92851c324998a477ffb1e"
     },
     "config": {
       "files": [
@@ -693,7 +693,7 @@
       "channel": "current",
       "output": {
         "path": "cpp/Collections/Collections-AlterCollectionProperties.md",
-        "sha256": "1d7e25b13a8a85e3f6c29b10463ee96a3f91b1118853f83d34a31598266bcad5"
+        "sha256": "7fc5a7602a04e6bcc9af1b1c6111e8545583f60377decbb95bc7974ba1c34a22"
       }
     },
     {
@@ -2581,7 +2581,7 @@
     },
     {
       "path": "cpp/Collections/Collections-AlterCollectionProperties.md",
-      "sha256": "1d7e25b13a8a85e3f6c29b10463ee96a3f91b1118853f83d34a31598266bcad5"
+      "sha256": "7fc5a7602a04e6bcc9af1b1c6111e8545583f60377decbb95bc7974ba1c34a22"
     },
     {
       "path": "cpp/Collections/Collections-BatchDescribeCollections.md",
