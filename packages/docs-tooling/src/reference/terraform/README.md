@@ -92,9 +92,9 @@ provider schema as the capability truth.
   publication wiring (`publish-group --site en` also generates ja), the
   publication-owned/fetch-group/sync-candidate/sync-contract target sets, the
   fetch `en:terraform` group ownership, and the same-refresh ja translation
-  slice with its own overlay/provenance/pending artifact. The committed
-  default stays zh-CN-only: every ja path is dormant and byte-identical until
-  a reviewed activation lands the complete ja overlay with the lane flip.
+  slice with its own overlay/provenance/pending artifact. The committed lane
+  config now lists `ja-JP` in `translation.locales` and
+  `translation.publication_locales`, and the reviewed ja overlay is present.
   ja reuses the H13 identity keys, sourceHash provenance, stale-key cleanup
   and fail-closed report/stage/apply/publish gates — zh-CN behavior is
   unchanged.
@@ -106,17 +106,13 @@ release, per D10 (stable only; release candidates stay in watchdog reports):
 
 | field | value |
 | --- | --- |
-| release | `v0.6.47` (published 2026-12-07) |
-| tag commit | `9f67b4c80443b497c0604e6cdef4590930895bc2` |
-| artifact anchor | `terraform-provider-zillizcloud_0.6.47_SHA256SUMS`, sha256 `ac90bdf6…` |
-| schema source | `terraform providers schema -json` from the `darwin_arm64` asset (sha256 `952e3631…`, verified against the release digest) |
+| release | `v0.6.48` (published 2026-12-16) |
+| tag commit | `ffd260ec1905004bd5fa1f5ba75af8e097286f2d` |
+| artifact anchor | `terraform-provider-zillizcloud_0.6.48_SHA256SUMS`, sha256 `528914fd…` |
 
 The design draft recorded `v0.6.46` because that was stable on 2026-12-01.
-Implementation pins the current stable instead; `v0.6.46` actually exposed
-21 resources / 18 data sources, so the draft's "22 + 19 = 42 pages" was stale in
-both directions. **The page set is derived from the pinned schema, never
-hardcoded from the design**: `v0.6.47` has 23 resources + 23 data sources + 1
-provider page = **47 pages** (607 attributes including nested blocks).
+Implementation pins the current stable instead. **The page set is derived from
+the pinned schema, never hardcoded from the design or from an earlier pin.**
 
 ## Release channel gate (2026-12-11)
 
@@ -184,8 +180,8 @@ download in the refresh lane):
 ```bash
 node packages/docs-tooling/src/reference/terraform/scripts/bootstrap-from-schema.mjs \
   --schema /path/to/schema.json \
-  --provider-repo /path/to/terraform-provider-zillizcloud@v0.6.47 \
-  --release 0.6.47
+  --provider-repo /path/to/terraform-provider-zillizcloud@v0.6.48 \
+  --release 0.6.48
 ```
 
 ## Page format
@@ -309,22 +305,21 @@ bootstrap input, not part of the derivation hash.
   into the staged overlay in the same PR, with `report` listing pending keys
   in `translation-pending.json` and `stage`/`apply`/`publish` failing closed
   until complete.
-- ja-JP (PR-11, H14): fully wired, **dormant by default**. The translation
-  adapter is locale-parameterized, the generator carries ja static
-  section/type/marker labels (natural language only — resource names,
-  attribute paths, examples/import code and schema identifiers stay
-  invariant), `EXTRA_LOCALE_ROOTS` maps ja to the Docusaurus i18n tree
+- ja-JP (PR-11, H14): enabled. The translation adapter is
+  locale-parameterized, the generator carries ja static section/type/marker
+  labels (natural language only — resource names, attribute paths,
+  examples/import code and schema identifiers stay invariant),
+  `EXTRA_LOCALE_ROOTS` maps ja to the Docusaurus i18n tree
   (`i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/terraform`),
   the derivation manifest accepts a ja locale, the English site publication
   and the sync candidate own the ja pages + `generated/ja-JP/manifests/
   terraform-derivation.json` behind the `terraformJaPublicationEnabled` gate,
   and the refresh translates ja in the same run with its own overlay,
-  provenance and `translation-pending.ja-JP.json`. Activation = add
-  `ja-JP` to `translation.locales` in `lane.yaml` together with a complete
-  reviewed `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`; until then every
-  ja target set stays byte-identical, and an enabled-but-incomplete ja state
-  fails closed with the exact pending keys (see the runbook's
-  *ja-JP enablement* section).
+  provenance and `translation-pending.ja-JP.json`. The committed lane config
+  lists `ja-JP` in `translation.locales` together with the reviewed
+  `meta/i18n/ja-JP.json` + `ja-JP.provenance.json`. An incomplete ja overlay
+  still fails closed with the exact pending keys (see the runbook's
+  *ja-JP publication* section).
 
 ## Commands
 
@@ -366,11 +361,9 @@ candidate-derived and do not exist on master.
 
 - The 20 upstream `docs/guides/` tutorials are not migrated; the existing
   Feishu tutorial page stays untouched and the landing links back to it.
-- The ja-JP translation **content** pass (the overlay itself) is not produced
-  on master: the publication surfaces are wired and gated (PR-11), and the
-  overlay lands through a refresh run's translation stage when the ja
-  activation is approved. zh-CN landed with the P3 content pass and is
-  completed in the same refresh PR by the shared translation stage.
+- zh-CN and ja-JP overlays live on master and are completed in the same
+  refresh PR by the shared translation stage. A later overlay repair can also
+  use `terraform-translate-overlay.yml`.
 - UAT3 L0/L1/L2 validation is an operator task during refresh review (see
   `runbook/terraform-reference-pipeline.md`), never part of the build chain;
   BYOC resources are "not verifiable against UAT3".

@@ -161,7 +161,7 @@ node scripts/cli-upstream/refresh.js --out tmp/cli-upstream-refresh
 node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
 
 # pin one exact published release instead of the newest
-node scripts/cli-upstream/refresh.js --release 2.0.6 --apply
+node scripts/cli-upstream/refresh.js --release 2.0.5 --apply
 
 # What the watchdog's dispatch step runs (plan only unless --execute):
 node scripts/cli-upstream/dispatch-refresh.js \

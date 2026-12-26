@@ -1134,7 +1134,7 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 <Admonition type="info" title="注释">
 
-在混合搜索中，每个 `AnnSearchRequest` 仅支持一个查询数据。
+在混合搜索中，每个 `AnnSearchRequest` 可以包含一个或多个查询。同一个混合搜索中的所有 `AnnSearchRequest` 必须包含相同数量的查询。Zilliz Cloud 按位置配对各个请求中的查询，并针对每个位置分别返回合并后的结果。系统不会校验查询顺序，请在每个请求中保持一致的查询顺序；顺序不一致会将不同的逻辑查询配对，导致合并结果混乱。
 
 </Admonition>
 

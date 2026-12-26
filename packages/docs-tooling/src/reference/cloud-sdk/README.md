@@ -70,9 +70,12 @@ gates), with the pinned SDK source as the capability truth.
   (titles, sidebar order, summaries, per-page `nextChannel`; the landing's
   title and summary too) onto surviving hub and method pages and number new
   pages after the last surviving one (the fragment inventory's order column
-  is rewritten with them, and the staged tree is checked by the fragment
-  loader, the inventory contract, parity and the generator before anything is
-  installed) — and only then install
+  is rewritten with them; overlay and provenance keys for pages, methods or
+  parameters the release removed are dropped so the fail-closed loaders do
+  not reject the staged tree; surviving reviewed entries stay, and new pages
+  remain absent until curation/translation. The staged tree is then checked
+  by the fragment loader, the inventory contract, parity and the generator
+  before anything is installed) — and only then install
   fragments, inventory, skeleton and (last) the lock together. Between the
   narrative mirror and those gates sits the optional agent describe + triage
   stage (`upstream/cloudSdkNarrativeAgent.js`, plan
@@ -116,8 +119,8 @@ gates), with the pinned SDK source as the capability truth.
   publishes zh-CN via the `chineseTranslation` source, the fetch pipeline
   regenerates `content/zh-CN/reference/cloud-sdk` from the same fragments and
   the master→dev sync owns/regenerates the zh sidebar, manifest and pages.
-  ja-JP publication under the manual registry remains a separate activation
-  step (H.13/H.14 keep both locales in the translation contract).
+  ja-JP publication is already enabled under `translation.overlay.scope: full`
+  and stays coupled to reviewed English plus both locale overlays.
 - **PR-8a / US-08B landed (2026-12-21):** cloud-sdk zh-CN `summaries` land in
   the same refresh/PR as English through the shared translation stage
   (`common/upstream/translation-stage.js`) and shared D6 provider chain
@@ -447,7 +450,7 @@ node scripts/cloud-sdk-upstream/refresh.js --out tmp/cloud-sdk-upstream-refresh
 # Refresh: move lock + skeleton + fragments + inventory to the newest stable release
 node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh
 # Refresh: replay an exact dispatch input (an exact stable x.y.z; pre-releases fail closed)
-node scripts/cloud-sdk-upstream/refresh.js --release 0.1.3 --apply
+node scripts/cloud-sdk-upstream/refresh.js --release 0.1.4 --apply
 ```
 
 The fetch/publish pipeline calls the same generator through
