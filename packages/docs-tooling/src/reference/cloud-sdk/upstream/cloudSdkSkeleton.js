@@ -138,6 +138,7 @@ function materializeUpstreamSource({source, root, gitBin = 'git', token = null, 
 const EXTRACTOR_ENV_KEYS = Object.freeze(['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'LANG', 'LC_ALL', 'SYSTEMROOT', 'PYTHONIOENCODING'])
 
 function extractorEnv(env = process.env) {
+    // `-I` ignores this variable; runExtractor also passes `-B`.
     const out = {PYTHONDONTWRITEBYTECODE: '1'}
     for (const key of EXTRACTOR_ENV_KEYS) {
         if (env[key] !== undefined) out[key] = env[key]
@@ -146,10 +147,13 @@ function extractorEnv(env = process.env) {
 }
 
 /** Run the vendored extractor against a materialized checkout. `-I` isolates
- * the interpreter from the caller's site-packages and cwd. */
+ * the interpreter from the caller's site-packages and cwd. Isolated mode also
+ * ignores PYTHON* environment variables, so `-B` is required to keep the
+ * extractor from writing `__pycache__` beside the vendored script. */
 function runExtractor({pythonBin = 'python3', sdkRoot, source, outFile, expectMounts = null, env = process.env}) {
     if (!fs.existsSync(EXTRACTOR)) fail('CLOUD_SDK_UPSTREAM_EXTRACT_FAILED', `vendored extractor is missing: ${EXTRACTOR}`)
     const args = [
+        '-B',
         '-I',
         EXTRACTOR,
         '--source', sdkRoot,

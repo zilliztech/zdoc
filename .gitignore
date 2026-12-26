@@ -10,6 +10,10 @@
 .docusaurus
 .cache-loader
 
+# Python bytecode from the vendored Cloud SDK extractor and local runs
+__pycache__/
+*.py[cod]
+
 # Misc
 .DS_Store
 .env.local

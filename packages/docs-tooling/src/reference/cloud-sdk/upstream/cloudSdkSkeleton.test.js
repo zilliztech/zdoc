@@ -142,7 +142,7 @@ test('runExtractor builds the documented argument list', () => {
     fs.chmodSync(pythonBin, 0o755)
     runExtractor({pythonBin, sdkRoot: root, source: SOURCE, outFile: out, expectMounts: 'acl,volumes'})
     captured = fs.readFileSync(path.join(root, 'argv.txt'), 'utf8').trim().split('\n')
-    assert.equal(captured[0], '-I')
+    assert.deepEqual(captured.slice(0, 2), ['-B', '-I'])
     assert.ok(captured.includes('--source'))
     assert.ok(captured.includes(SOURCE.path === captured[captured.indexOf('--source') + 1] ? SOURCE.path : root))
     assert.equal(captured[captured.indexOf('--tag') + 1], SOURCE.release.tag)
@@ -303,7 +303,7 @@ function extractHttp(moduleFile, className) {
         `endpoints = mod.http_endpoints_of(Path(${JSON.stringify(moduleFile)}), ${JSON.stringify(className)})`,
         'print(json.dumps(endpoints, sort_keys=True))',
     ].join('\n')
-    return spawnSync('python3', ['-c', script], {encoding: 'utf8'})
+    return spawnSync('python3', ['-B', '-c', script], {encoding: 'utf8'})
 }
 
 test('the extractor resolves imported and local string constants in _call triples', () => {
