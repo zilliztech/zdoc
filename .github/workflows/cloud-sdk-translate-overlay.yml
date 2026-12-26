@@ -18,6 +18,18 @@ name: Cloud-sdk overlay translation
 # human merge. The workflow never merges or auto-merges anything, and the ja
 # activation flip (lane.yaml translation locales/publication locales/overlay
 # files + the sync contract) stays a separate human-approved PR.
+#
+# `target_ref` retargets the run at an open cloud-sdk refresh PR branch
+# (`cloud-sdk-upstream-refresh/<slug>-<hex>`): the run checks that branch out,
+# translates the pending keys seeded by the refresh (English review happens on
+# the PR first — seed/agent_proposed English never translates), commits the
+# same path-scoped i18n delivery and pushes it back onto the refresh branch
+# (fast-forward only; a concurrent push fails the run closed), then dispatches
+# the PR validations exactly like the refresh workflow does. Empty keeps the
+# standalone master mode: translate the committed master tree into its own
+# Draft PR. The cloud-sdk lane is the only overlay lane with this input — the
+# CLI/Terraform refreshes translate inside their own refresh run, so they have
+# no stranded PR-branch translation stage.
 
 on:
   workflow_dispatch:
@@ -43,6 +55,11 @@ on:
         description: 'Paid-run item cap per locale (positive integer; default 3200)'
         required: false
         default: '3200'
+        type: string
+      target_ref:
+        description: 'Optional open cloud-sdk refresh PR branch (cloud-sdk-upstream-refresh/<slug>-<hex>) to translate in place; empty translates the committed master tree into a standalone Draft PR'
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -98,12 +115,66 @@ jobs:
           echo "budget_usd=$BUDGET_USD_INPUT" >> "$GITHUB_OUTPUT"
           echo "max_items=$MAX_ITEMS_INPUT" >> "$GITHUB_OUTPUT"
 
+      # Empty keeps the standalone master mode. A non-empty value must be a
+      # refresh branch (`cloud-sdk-upstream-refresh/<slug>-<7-40 hex>`, the
+      # dispatch engine's branch shape); anything else is rejected before any
+      # checkout or model call. The script stays free of `${{` expressions.
+      - name: Resolve the overlay target ref
+        id: overlay_target
+        env:
+          TARGET_REF_INPUT: ${{ inputs.target_ref || '' }}
+        run: |
+          ref="$TARGET_REF_INPUT"
+          if [ -z "$ref" ]; then
+            echo 'target_ref=master' >> "$GITHUB_OUTPUT"
+            echo 'target_mode=master' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$ref" in
+            cloud-sdk-upstream-refresh/*) ;;
+            *)
+              echo '::error::target_ref must be empty or a cloud-sdk-upstream-refresh/<slug>-<hex> branch' >&2
+              exit 1;;
+          esac
+          slug="${ref#cloud-sdk-upstream-refresh/}"
+          suffix="${slug##*-}"
+          case "$suffix" in
+            *[!0-9a-f]*|'')
+              echo '::error::target_ref must end in -<7-40 hex> (the refresh branch shape)' >&2
+              exit 1;;
+          esac
+          len=${#suffix}
+          if [ "$len" -lt 7 ] || [ "$len" -gt 40 ]; then
+            echo '::error::target_ref must end in -<7-40 hex> (the refresh branch shape)' >&2
+            exit 1
+          fi
+          echo "target_ref=$ref" >> "$GITHUB_OUTPUT"
+          echo 'target_mode=branch' >> "$GITHUB_OUTPUT"
+
       - name: Check out the overlay base
         uses: actions/checkout@v5
         with:
-          ref: master
+          ref: ${{ steps.overlay_target.outputs.target_ref }}
           fetch-depth: 0
           persist-credentials: false
+
+      # Fail-closed before any paid work: an in-place run is only allowed
+      # against a branch that carries an open PR targeting master, so the
+      # delivery can only ever land on a reviewable refresh PR.
+      - name: Guard the overlay target branch
+        id: target_guard
+        if: ${{ steps.overlay_target.outputs.target_mode == 'branch' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_REF: ${{ steps.overlay_target.outputs.target_ref }}
+        run: |
+          set -euo pipefail
+          pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$TARGET_REF" --state open --json number,baseRefName --jq '[.[] | select(.baseRefName == "master")][0].number // empty')
+          if [ -z "$pr_number" ]; then
+            echo "::error::${TARGET_REF} has no open PR against master; nothing to translate in place" >&2
+            exit 1
+          fi
+          echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
 
       - uses: pnpm/action-setup@v5
 
@@ -227,9 +298,11 @@ jobs:
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 
       # Draft PR only, never auto-merge. The translated overlays are inert for
-      # publication until the separate ja activation flip PR lands.
+      # publication until the separate ja activation flip PR lands. Master
+      # mode only: an in-place refresh-branch run delivers through the push
+      # step below instead.
       - name: Open the overlay translation Draft PR
-        if: ${{ steps.delivery.outputs.changed == 'true' }}
+        if: ${{ steps.delivery.outputs.changed == 'true' && steps.overlay_target.outputs.target_mode == 'master' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
@@ -273,6 +346,40 @@ jobs:
             -f source_sha="$head_sha" \
             -f base_sha="$base_sha"
           echo 'dispatched site-validation, shared-docs-validate, and localized-docs-validate'
+
+      # In-place delivery: the guard step already staged exactly the meta i18n
+      # tree and ran both gates, so this only commits and fast-forward-pushes
+      # onto the refresh branch (never force), then dispatches the same PR
+      # validations the refresh workflow dispatches for its bot PR.
+      - name: Push the overlay translations to the refresh PR
+        if: ${{ steps.delivery.outputs.changed == 'true' && steps.overlay_target.outputs.target_mode == 'branch' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          TARGET_REF: ${{ steps.overlay_target.outputs.target_ref }}
+          PR_NUMBER: ${{ steps.target_guard.outputs.pr_number }}
+        run: |
+          set -euo pipefail
+          git config user.name 'zdoc cloud-sdk-upstream bot'
+          git config user.email 'bot@zilliz.com'
+          git commit -m "docs(cloud-sdk): stage zh/ja overlay translations (translated)"
+          # A concurrent push to the refresh branch fails this non-fast-forward
+          # push; the run fails closed and never force-updates the branch.
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${TARGET_REF}"
+          head_sha=$(git rev-parse HEAD)
+          base_sha=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json baseRefOid --jq '.baseRefOid')
+          node scripts/docs-workflow/dispatch-pr-validation.js \
+            --pr "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --out tmp/cloud-sdk-translate-overlay/dispatch.json \
+            --execute
+          gh workflow run localized-docs-validate.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$TARGET_REF" \
+            -f pr_number="$PR_NUMBER" \
+            -f source_sha="$head_sha" \
+            -f base_sha="$base_sha"
+          echo "pushed overlay translations to ${TARGET_REF} and dispatched validations for #${PR_NUMBER}"
 
       - name: Upload the overlay run evidence
         if: ${{ always() && hashFiles('tmp/cloud-sdk-translate-overlay/**') != '' }}
