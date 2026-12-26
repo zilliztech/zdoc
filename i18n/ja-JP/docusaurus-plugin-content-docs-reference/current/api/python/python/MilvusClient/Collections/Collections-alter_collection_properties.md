@@ -51,6 +51,8 @@ alter_collection_properties(
 
 **パラメーター：**
 
+<NextChannel action="exclude">
+
 - **collection_name** (*str*)
 
     対象のコレクションの名前です。
@@ -81,7 +83,7 @@ alter_collection_properties(
 
     - **allow_insert_auto_id** (*str*)
 
-        コレクションで AutoID が有効になっている場合に、ユーザーが指定した主キー値の受け入れを許可するかどうかを指定します。
+        コレクションで AutoID が有効になっている場合に、そのコレクションがユーザーが指定した主キー値を受け入れることを許可するかどうかを指定します。
 
         - **"true"** に設定した場合、挿入、アップサート、および一括インポートでは、ユーザーが指定した主キーが存在すればその値を使用し、存在しない場合は主キー値を自動生成します。
 
@@ -96,6 +98,66 @@ alter_collection_properties(
     この操作のタイムアウト時間です。
 
     これを None に設定すると、何らかの応答が到着したとき、または何らかのエラーが発生したときに、この操作がタイムアウトすることを示します。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **collection_name** (*str*)
+
+    対象のコレクションの名前です。
+
+- **properties** (*dict*)
+
+    プロパティとその新しい値を辞書形式で指定します。指定できる辞書のキーは以下の通りです。
+
+    - **コレクション.ttl.seconds** (*int*)
+
+        コレクションの有効期間（TTL）を秒単位で指定します。
+
+    - **ttl_field** (*str*)
+
+        エンティティレベルの TTL 有効期限の論理タイムスタンプとして使用する `TIMESTAMPTZ` フィールドの名前です。
+
+    - **mmap.enabled** (*bool*)
+
+        コレクション内のすべてのフィールドの生データとインデックスに対して mmap を有効にするかどうかを指定します。詳細については、[Mmap-enabled Data Storage](https://milvus.io/docs/mmap.md) を参照してください。
+
+    - **partitionkey.isolation** (bool)
+
+        パーティションキー分離を有効にするかどうかを指定します。詳細については、[Use Partition Key](https://milvus.io/docs/use-partition-key.md) を参照してください。
+
+    - **dynamicfield.enabled** (bool)
+
+        動的フィールドを有効にするかどうかを指定します。詳細については、[Dynamic Field](https://milvus.io/docs/enable-dynamic-field.md) を参照してください。
+
+    - **allow_insert_auto_id** (*str*)
+
+        コレクションで AutoID が有効になっている場合に、そのコレクションがユーザーが指定した主キー値を受け入れることを許可するかどうかを指定します。
+
+        - **"true"** に設定した場合、挿入、アップサート、および一括インポートでは、ユーザーが指定した主キーが存在すればその値を使用し、存在しない場合は主キー値を自動生成します。
+
+        - **"false"** に設定した場合、ユーザーが指定した主キー値は拒否または無視され、主キー値は常に自動生成されます。デフォルトは **"false"** です。
+
+    - **timezone** (*str*)
+
+        コレクションのデフォルトのタイムゾーンを設定します。値には、有効な [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) を指定する必要があります（例：**Asia/Shanghai**, **America/Chicago**, **UTC**）。詳細については、[TIMESTAMPZ Field](https://milvus.io/docs/timestamptz-field.md) および [Query](https://milvus.io/docs/get-and-scalar-query.md) を参照してください。
+
+    - **コレクション.replica.number** (*int*)
+
+        コレクションのレプリカ数です。Milvus は、コレクションをロードする際のデフォルトのレプリカ数としてこの値を使用します。また、ロード済みのコレクションでこの値を変更すると、コレクションをリリースして再ロードすることなく、レプリカ数がその場で変更されます。
+
+    - **コレクション.resource_groups** (*str*)
+
+        コレクションのレプリカをホストするリソースグループです。スペースを含まないカンマ区切りの文字列で指定します（例：**rg1,rg2**）。Milvus はレプリカをこれらのリソースグループにロードし、ロード済みのコレクションでこのプロパティを変更すると、指定したリソースグループ間でレプリカがその場で再配分されます。詳細については、[Manage Resource Groups](https://milvus.io/docs/resource_group.md) を参照してください。
+
+- **timeout** (*Optional[float]*)
+
+    この操作のタイムアウト時間です。
+
+    これを None に設定すると、何らかの応答が到着したとき、または何らかのエラーが発生したときに、この操作がタイムアウトすることを示します。
+
+</NextChannel>
 
 **戻り値の型：**
 
@@ -138,3 +200,18 @@ client.alter_collection_properties(
 )
 ```
 
+<NextChannel action="include">
+
+次の例では、ロード済みのコレクションを、リソースグループ **rg1** および **rg2** でホストされる2つのレプリカにスケールします。Milvus がレプリカのサイズ変更と再配分を行う間も、コレクションはロードされたまま維持されるため、実行中のクエリは中断されません。
+
+```python
+# alter load properties of a loaded collection
+properties = {"collection.replica.number": 2, "collection.resource_groups": "rg1,rg2"}
+
+client.alter_collection_properties(
+    collection_name="my_collection", 
+    properties = properties
+)
+```
+
+</NextChannel>

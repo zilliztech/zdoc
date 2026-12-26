@@ -8326,9 +8326,9 @@
       "translatedAt": "2026-12-20T17:47:05.819Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-alter_collection_properties.md": {
-      "sourceHash": "2602a077b96dfd953cd6492b71ba7bf07e8577abd28fc56f78e6a4198ba03d8a",
+      "sourceHash": "31c7a32fe39702905f14c690dba8f3349f310a48d2e649ec8c6da066c4f57a61",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/python/python/MilvusClient/Collections/Collections-alter_collection_properties.md",
-      "translatedAt": "2026-12-20T17:47:05.819Z"
+      "translatedAt": "2026-12-26T11:51:08.654Z"
     },
     "content/en/reference/api/python/python/MilvusClient/Collections/Collections-create_alias.md": {
       "sourceHash": "75d5e1fe0bc0c1ced4ea267a8b00187454fb93d18a53bcae2a113a5815fd0dd0",
