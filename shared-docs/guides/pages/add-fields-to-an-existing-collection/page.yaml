@@ -98,3 +98,9 @@ transforms:
       block: alter-schema-workflow-struct-link
     content:
       file: cloud-alter-schema-workflow-struct-link.md
+  - operation: replace
+    channel: next
+    target:
+      block: alter-schema-userdefined-limits
+    content:
+      file: cloud-alter-schema-userdefined-limits.md

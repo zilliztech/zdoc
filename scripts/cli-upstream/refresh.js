@@ -10,7 +10,7 @@
 //   node scripts/cli-upstream/refresh.js --apply --out tmp/cli-upstream-refresh
 //
 //   # pin an exact published release (e.g. replaying a dispatch input)
-//   node scripts/cli-upstream/refresh.js --release 2.0.6 --apply
+//   node scripts/cli-upstream/refresh.js --release 2.0.5 --apply
 //
 // Exit codes: 0 current or applied; 1 a refresh is available but was not
 // applied; 2 resolution/extraction/contract failure.

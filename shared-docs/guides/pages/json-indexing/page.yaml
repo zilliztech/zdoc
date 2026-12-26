@@ -10,6 +10,15 @@ publish:
     path: tutorials/development/schema/json-fields/json-indexing
 
 transforms:
+  # Legacy flat-index deprecation restated in major.minor form ("before
+  # v3.0.x" / "on v3.0.x clusters"); the engine fix versions are not
+  # surfaced (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: json-legacy-flat-index-note
+    content:
+      file: cloud-json-legacy-flat-index-note.md
   - operation: replace
     target:
       block: json-index-compatibility-intro

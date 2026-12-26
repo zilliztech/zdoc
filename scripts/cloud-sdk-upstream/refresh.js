@@ -10,7 +10,7 @@
 //   node scripts/cloud-sdk-upstream/refresh.js --apply --out tmp/cloud-sdk-upstream-refresh
 //
 //   # pin an exact stable release (e.g. replaying a dispatch input)
-//   node scripts/cloud-sdk-upstream/refresh.js --release 0.1.3 --apply
+//   node scripts/cloud-sdk-upstream/refresh.js --release 0.1.4 --apply
 //
 //   # with the agent describe + triage stage (plan 2026-12-19; opt-in via
 //   # CLOUD_SDK_UPSTREAM_AGENT_MODE or --agent-mode, same gateway chain as

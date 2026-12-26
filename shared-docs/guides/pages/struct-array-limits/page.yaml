@@ -81,3 +81,9 @@ transforms:
       block: structarray-import-storage-table
     content:
       file: cloud-structarray-import-storage-table.md
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-text-match-support
+    content:
+      file: cloud-structarray-text-match-support.md
