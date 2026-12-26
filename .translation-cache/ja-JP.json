@@ -606,9 +606,9 @@
       "translatedAt": "2026-11-09T12:47:48.664Z"
     },
     "content/en/byoc/tutorials/development/schema/enable-dynamic-field.md": {
-      "sourceHash": "06959d3f094f8e2e261d5e307107ae107b3148248f37822e10f7290460fe76fb",
+      "sourceHash": "7197639513bc388a6e43595a7aa49f905c5022faed6da6ea3efb97b762eeb6d1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/enable-dynamic-field.md",
-      "translatedAt": "2026-11-09T12:47:48.664Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/schema/json-fields/json-field-overview.md": {
       "sourceHash": "ea9a298b30cb80bdc75a0c9296462a33424c53b3e078ee5bedf496001b451c25",
@@ -616,9 +616,9 @@
       "translatedAt": "2026-12-07T11:47:08.360Z"
     },
     "content/en/byoc/tutorials/development/schema/json-fields/json-indexing.md": {
-      "sourceHash": "39ff1fe6e57835323a0a8bd9ea5358f224e411fc32b8abafdc7d05afce80379f",
+      "sourceHash": "729fcd91a951e08bed41bf860c67c830286909cc76a3bd1ff1bb843ef80950ce",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/json-fields/json-indexing.md",
-      "translatedAt": "2026-12-07T11:47:08.360Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/schema/json-fields/json-shredding.md": {
       "sourceHash": "4699b081a3fa3b243e760b995a46d120dd09620e0a66802467b87191a0c74606",
@@ -626,9 +626,9 @@
       "translatedAt": "2026-11-05T11:10:44.843Z"
     },
     "content/en/byoc/tutorials/development/schema/nullable-fields.md": {
-      "sourceHash": "225c43c00c895503d06e296b43e40b5e0ca01e6808e8310714d18bd56a1ea255",
+      "sourceHash": "411e402d7f602b06486c6f7fb46494f7e436a7d39aad9eff3c817db4055b1876",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/nullable-fields.md",
-      "translatedAt": "2026-12-04T06:51:37.609Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/schema/primary-field-auto-id.md": {
       "sourceHash": "aa4e9f379c582cea7658228a2d96eafc43097e85b7373cacdc104e8d793bdf35",
@@ -656,9 +656,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/create-struct-array.md": {
-      "sourceHash": "7e16a4855cdc13cc84cc025d3a66efce692335dc04a8defb697019d9ae31676a",
+      "sourceHash": "8403a343ba43d62cadec5de2465bfbf6c13a3f66aded7594aacc30ce098c9667",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/struct-array/create-struct-array.md",
-      "translatedAt": "2026-12-21T10:10:15.167Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/index-struct-array.md": {
       "sourceHash": "8ba12c47142f4048d9646351c14f05342c8072f54688d3bfa9cc02a3de6c892f",
@@ -671,9 +671,9 @@
       "translatedAt": "2026-12-21T10:10:15.167Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/struct-array-limits.md": {
-      "sourceHash": "d0b57792ab73965042a90b37801aaa771e3c9ebe433f3d1bac90622b1a62e742",
+      "sourceHash": "1fae68d301a4b40c4ed76f59004fce089dc471ba4e1911dfb5c7f313a0bf93ec",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "translatedAt": "2026-12-21T10:10:15.167Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/use-array-of-structs.md": {
       "sourceHash": "5e90c69773be868369589eee750f3f3772d40fb07daa48e2f8108400d6cb1306",
@@ -681,9 +681,9 @@
       "translatedAt": "2026-12-21T10:10:15.167Z"
     },
     "content/en/byoc/tutorials/development/schema/use-array-fields.md": {
-      "sourceHash": "2c61a7a8b41d4c6c1f7ac1c8dbe9c57087e7260b4fe4521da3a9a6785d63d008",
+      "sourceHash": "1516255f3e3af66c67cdd8af2e89ebf7e2b75274a42f548e03f0ae90d2cf46b7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/use-array-fields.md",
-      "translatedAt": "2026-12-07T15:23:39.628Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/schema/use-binary-vector.md": {
       "sourceHash": "5b83025cbbfbda10e5ca01f62eff8a8a0162583b9cc06151cf4ac897b04d5bf9",
@@ -741,19 +741,19 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtered-search.md": {
-      "sourceHash": "2904eda5e0f8417aa2114690531bb53ff29d372e9a8665cb7b86b027fe1c582a",
+      "sourceHash": "73c936bc4c5e11f67cfd559d7acefb155f0408dd603f5673ac447b0ce0e6e9b6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtered-search.md",
-      "translatedAt": "2026-11-09T12:49:41.519Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/array-filtering-operators.md": {
-      "sourceHash": "70b868f23a53a8e8e19341230e487b178849af230aecc9ee58c4574ab5e4637c",
+      "sourceHash": "a1e0465a3626791cb95cb63b82eec3bcf903e2146cc73197212fba14d9747401",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
-      "translatedAt": "2026-11-13T11:48:21.672Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/basic-filtering-operators.md": {
-      "sourceHash": "00ecfbdc827a934d539ef63cdd5cf5cededfdb1923ed1116bc7704c751f271b8",
+      "sourceHash": "6199090f656068706fb838ed048233809485f71b51ed71befb9584a623aeb6c0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "translatedAt": "2026-12-21T10:10:15.167Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/filtering-overview.md": {
       "sourceHash": "9a3eb38b9ea399654ddeb6e4098c6630b6dfc0d51d170663d7d2e1787dff2eca",
@@ -771,9 +771,9 @@
       "translatedAt": "2026-12-07T15:23:39.628Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/json-filtering-operators.md": {
-      "sourceHash": "8cdb044b31205d566a499acdf2660cbe58f140125b1c765229b4be84dfc77761",
+      "sourceHash": "2b4a6ba7d6d2ba4e13dfe569b552eea0cef6a4bc1f73872761306c26180025e5",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/json-filtering-operators.md",
-      "translatedAt": "2026-11-09T12:51:17.825Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/membership-match.md": {
       "sourceHash": "40b636d6c5201fc671f4ff587629ec7a65ce72a23571f792114c2bc4445641e8",
@@ -791,9 +791,9 @@
       "translatedAt": "2026-11-09T12:51:17.825Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/filtering/struct-array-filtering.md": {
-      "sourceHash": "10e983ccdd70fa084ae86210fde477c4b59f4763fdb79496f44264b72b9aab15",
+      "sourceHash": "1349af4266d82877d5bcf791ad39122552c88a1a9bc4866da3bd72ee0b2de317",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/filtering/struct-array-filtering.md",
-      "translatedAt": "2026-12-21T10:37:28.056Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/full-text-search.md": {
       "sourceHash": "d95fcfa7d5262c3246a34f824884a48806cf6a3c19701ed9e06bdc7102505aad",
@@ -801,14 +801,14 @@
       "translatedAt": "2026-11-19T03:42:23.854Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/get-and-scalar-query.md": {
-      "sourceHash": "d855ed47867c1abae93e28b5ba06f9db35a388463b33985f5bc8a1330400e55c",
+      "sourceHash": "2dc9d0baed0282c42946d7037ee46497c5f3847cf9d74b045bc0cd44cd71416b",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/get-and-scalar-query.md",
-      "translatedAt": "2026-12-21T10:37:28.056Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/grouping-search.md": {
-      "sourceHash": "bcac032fb7ed0e5942f8c198b50bda457195585fdb5adcb3aa10e00d3231735c",
+      "sourceHash": "ea3d3627c1442aa4395f53e31cb09c1da7a8b81cbbb97728d420f9764f14320f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/grouping-search.md",
-      "translatedAt": "2026-12-21T10:37:28.056Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/hybrid-search.md": {
       "sourceHash": "abaf70d013d65bc0a5c8e656c36f964efb9015bc5bd230585642f1bfd8f23743",
@@ -826,9 +826,9 @@
       "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/range-search.md": {
-      "sourceHash": "044dae11e78f1a038e6b8f349914e55e052eaa6dc4a1edccda76bc3cf5cf97d9",
+      "sourceHash": "12b4a9d8f7336183f0a692f1c58478c1ba498c4aacd346969b5c1026add93858",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/range-search.md",
-      "translatedAt": "2026-11-09T12:51:17.825Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/search-aggregation.md": {
       "sourceHash": "e4e9388552ad65add7b85e43606141666d68dba7d62890d95d87bcac4bd3ee79",
@@ -841,9 +841,9 @@
       "translatedAt": "2026-12-07T15:45:40.321Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/single-vector-search.md": {
-      "sourceHash": "3621ecbd46bf29e780ce516d702ff5f03f0ad7da9d5b521c3c45b6848c29a06e",
+      "sourceHash": "f865f93068dc86ffa36432443e7dc51a953b15647e3b668a2864b544fa7efc8f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/search-and-query/single-vector-search.md",
-      "translatedAt": "2026-12-23T03:49:58.109Z"
+      "translatedAt": "2026-12-26T05:43:09.472Z"
     },
     "content/en/byoc/tutorials/development/search-and-query/struct-array-search/filtered-search-with-struct-arrays.md": {
       "sourceHash": "29b69f6a1c179d0ff84c7fe15cfd41c726c34f7782bf92b949152c4172580035",

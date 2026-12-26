@@ -547,6 +547,83 @@ filter='color in ["red", "green", "blue"]'
 
 </Tabs>
 
+<NextChannel action="include">
+
+左辺がエンティティに存在しない JSON キーである場合、SQL の三値論理では `in` と `not in` の両方が UNKNOWN と評価され、エンティティは返されません。つまり、`metadata["k"] not in ["a", "b"]` は、`metadata` フィールドにキー `k` がないエンティティには一致しません。詳細については、[NULL 許容フィールド](./nullable-fields) を参照してください。
+
+キーを持たないエンティティと、キー値がリストに含まれないエンティティの両方に一致させるには、キーの存在チェックと `not in` を組み合わせます。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+String filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+filter := "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])"
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])';
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+filter='(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+</TabItem>
+
+</Tabs>
+
+`exists` 演算子はエンティティに JSON キーが存在するかどうかを確認するため、このフィルタは `metadata` フィールドにキー `k` がないエンティティと、`k` の値がリストに含まれないエンティティに一致します。
+
+</NextChannel>
+
 ## パターンマッチング演算子\{#pattern-matching-operators}
 
 パターンマッチング演算子は、ワイルドカードパターンまたは正規表現に基づいて文字列値をフィルタリングするのに役立ちます。
@@ -1418,9 +1495,24 @@ Milvus 3.0.3 以降、これらの演算子は通常のベクトルフィール�
 
 演算子では大文字と小文字が区別されません。`IS NULL` と `is null`、および `IS NOT NULL` と `is not null` はそれぞれ同等です。
 
+<NextChannel action="exclude">
+
 ### 例：欠落した値または利用可能な値を持つエンティティを検索する\{#example-find-entities-with-missing-or-available-values}
 
 `products` という名前のコレクションがインデックス化され、ロードされているとします。コレクションには、`id` という名前の `INT64` 主キー、`category` という名前の NULL 許容 `VARCHAR` フィールド、および `embedding` という名前の NULL 許容の 3 次元 `FLOAT_VECTOR` フィールドがあります。すでに次のエンティティが含まれています。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<a id="example-find-entities-with-missing-or-available-values"></a>
+<a id="Example-Find-entities-with-missing-or-available-values"></a>
+
+### 例：欠落したベクトルを持つエンティティを検索する\{#example-find-entities-with-missing-vectors}
+
+ベクトルを生成する前に、商品をコレクションに追加するとします。この例では、`products` コレクションはインデックス化され、ロードされています。`id` という名前の `INT64` 主キー、`category` という名前の NULL 許容 `VARCHAR` フィールド、および `embedding` という名前の NULL 許容の 3 次元 `FLOAT_VECTOR` フィールドがあります。以下の表は、どの商品にベクトルがあるかを示します。
+
+</NextChannel>
 
 | `id` | `category` | `embedding` |
 | --- | --- | --- |
@@ -1430,7 +1522,17 @@ Milvus 3.0.3 以降、これらの演算子は通常のベクトルフィール�
 
 コレクションの作成とデータの挿入は省略します。これらの手順については、[NULL 許容フィールド](./nullable-fields) を参照してください。
 
+<NextChannel action="exclude">
+
 まだ埋め込みが必要なエンティティを検索するには、`embedding IS NULL` でクエリを実行します。サーバーに合わせて接続設定を調整してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+まだベクトルが必要な商品を検索するには、フィルタ `embedding IS NULL` を指定して `query()` を呼び出します。`embedding` をベクトルフィールド名に置き換え、サーバーに合わせて接続設定を調整してください。この例では、その商品のベクトルが NULL であるため、クエリは ID `3` を返します。
+
+</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1653,6 +1755,12 @@ curl -X 'POST' \
 | `embedding IS NULL` | `3` | 埋め込みのないエンティティを検索します。 |
 | `embedding IS NOT NULL` | `1`、`2` | 埋め込みのあるエンティティを検索します。 |
 | `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 両方の値を持つエンティティを検索します。 |
+
+<NextChannel action="include">
+
+商品ごとに複数のチャンクがあり、各チャンクが独自のベクトルを格納している場合は、[チャンクベクトルが欠落した商品を検索する StructArray フィルタ](./struct-array-filtering#find-entities-with-missing-vectors-in-structarray-elements) を使用してください。
+
+</NextChannel>
 
 <a id="regular-scalar-fields-with-null-values"></a>
 <a id="Regular-scalar-fields-with-null-values"></a>

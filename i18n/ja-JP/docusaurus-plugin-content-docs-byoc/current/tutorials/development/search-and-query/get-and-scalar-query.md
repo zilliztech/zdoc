@@ -1761,6 +1761,58 @@ curl --request POST \
 
 </Tabs>
 
+<NextChannel action="include">
+
+### REST レスポンスにおける Base64 エンコードされた浮動小数点ベクトル\{#base64-encoded-float-vectors-in-rest-responses}
+
+この機能は、Milvus v3.0.x と互換性のあるクラスターで利用できます。
+
+デフォルトでは、RESTful API のレスポンスは `FLOAT_VECTOR` フィールドを数値配列として返します。次のエンドポイントへの任意のリクエストに `Accept-Type-Float-Vector-Encoding: base64` ヘッダーを送信することで、Base64 エンコードにオプトインできます：`/v2/vectordb/entities/get`、`/v2/vectordb/entities/query`、`/v2/vectordb/entities/search`、`/v2/vectordb/entities/advanced_search`、および `/v2/vectordb/entities/hybrid_search`。
+
+ヘッダーは単一の値を受け付けます。
+
+- `array`（デフォルト）：浮動小数点ベクトルは、1 次元あたり 1 つの数値からなる数値配列として返されます。
+- `base64`：各 `FLOAT_VECTOR` 値は、生のベクトルバイトをリトルエンディアンの 32 ビット IEEE-754 浮動小数点数（1 次元あたり 4 バイト、次元順）としてエンコードした標準の Base64 文字列として返されます。これは、[Struct Array](./use-array-of-structs) フィールド内にネストされた `FLOAT_VECTOR` フィールドにも適用されます。その他のベクトル型（`FLOAT16_VECTOR`、`BF16_VECTOR`、`BINARY_VECTOR`、およびスパースベクトル）は影響を受けず、既存のレスポンス形式を維持します。
+
+ヘッダーを省略するか空のままにすると、Zilliz Cloud は数値配列を返します。Zilliz Cloud は、サポートされていない値と重複したヘッダーを、値が同一であっても拒否します。
+
+次の例では、クエリで Base64 エンコードされた浮動小数点ベクトルをリクエストします。
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/query" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Accept-Type-Float-Vector-Encoding: base64" \
+-d '{
+    "collectionName": "my_collection",
+    "filter": "color == \"red_7025\"",
+    "outputFields": ["id", "vector"]
+}'
+
+# {"code":0,"cost":0,"data":[{"id":1,"vector":"FqRLPpy5dj06nDI/cdyFPvq2Vj8="}]}
+```
+
+クライアント側で、Base64 文字列をリトルエンディアンの float32 バイトとしてデコードします。たとえば、Python では次のとおりです。
+
+```python
+import base64
+import struct
+
+b64 = "FqRLPpy5dj06nDI/cdyFPvq2Vj8="  # In your application, use row["vector"].
+raw = base64.b64decode(b64)
+vector = struct.unpack(f"<{len(raw) // 4}f", raw)
+# (0.19886813, 0.060235605, 0.6976963, 0.26144746, 0.8387295)
+```
+
+<Admonition type="info" icon="📘" title="Notes">
+
+NumPy を使用する場合は、`numpy.frombuffer(raw, dtype="<f4")` で同じバイトをデコードできます。
+
+</Admonition>
+
+</NextChannel>
+
 ## QueryIterator の使用\{#use-queryiterator}
 
 ページネーションクエリでカスタムフィルタリング条件によりエンティティを検索する必要がある場合は、**QueryIterator** を作成し、その **next()** メソッドを使用してすべてのエンティティを反復処理し、フィルタリング条件を満たすものを検索します。以下のコード例では、`id`、`vector`、`color` という名前の 3つのフィールドがあることを前提とし、`color` 値が `red` で始まるすべてのエンティティを返します。
@@ -2527,7 +2579,6 @@ curl --request POST \
 `timezone` の値は、有効な [IANA タイムゾーン識別子](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)（たとえば、**Asia/Shanghai**, **America/Chicago**, または **UTC**）である必要があります。`TIMESTAMPTZ` フィールドの使用方法については、[TIMESTAMPTZ フィールド](./use-timestamptz-field) を参照してください。
 
 以下は、クエリ操作のタイムゾーンを一時的に設定する方法の例です。
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
