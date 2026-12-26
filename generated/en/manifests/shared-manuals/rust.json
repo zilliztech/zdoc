@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-rust/v3.0.x",
       "current": "6661ee1dc5243329b1ca89e8f7e838de9df6a151",
-      "next": "6661ee1dc5243329b1ca89e8f7e838de9df6a151"
+      "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+      "zdoc": "d05d0fb86f02e090ff481a9c671f0a2ce63b70b1"
     },
     "config": {
       "files": [
@@ -678,7 +678,7 @@
       "channel": "current",
       "output": {
         "path": "rust/Collections/Collections-alter_collection_properties.md",
-        "sha256": "e1bd3ff3672add3c395282bd06619703dab1de6996e50739dee0846139428cda"
+        "sha256": "c538006a2d13e3d543afd5a9b719a9440faa1d14c9c86a5a8d6fd1fc7b378229"
       }
     },
     {
@@ -2157,7 +2157,7 @@
     },
     {
       "path": "rust/Collections/Collections-alter_collection_properties.md",
-      "sha256": "e1bd3ff3672add3c395282bd06619703dab1de6996e50739dee0846139428cda"
+      "sha256": "c538006a2d13e3d543afd5a9b719a9440faa1d14c9c86a5a8d6fd1fc7b378229"
     },
     {
       "path": "rust/Collections/Collections-batch_describe_collections.md",
