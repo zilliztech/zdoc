@@ -14,8 +14,8 @@
 //     reviewed English (`meta/i18n/en.json`, optionally annotated by
 //     `en.provenance.json`, plus the committed curated transport markdown).
 //     Fields missing reviewed English curation are reported as
-//     `pending-english-review` and block stage/apply/publish; no model call is
-//     made for them.
+//     `pending-english-review` and block stage/publish; apply still opens a
+//     Draft PR. No model call is made for them.
 //   - grouped pending artifact: `translation-pending.json` entries carry their
 //     section and the artifact carries per-section counts; provenance sidecars
 //     are section-keyed (`summary:`, `docstring:`, `param:`, `transportParameters`)
@@ -1070,6 +1070,7 @@ module.exports = {
   TRANSLATION_LOCALES,
   TRANSLATION_SCOPE,
   assertCloudSdkTranslationComplete,
+  evaluateTranslationGate,
   buildTranslationReport,
   overlayPath,
   planCloudSdkP3bTranslation,

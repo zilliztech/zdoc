@@ -1402,41 +1402,51 @@ test('runRefresh report mode lists exact pending zh keys, makes zero calls and w
     }
 })
 
-test('runRefresh apply/stage fail closed when zh summaries stay missing (degrade path, no install)', async () => {
+test('runRefresh stage fails closed when zh summaries stay missing, and apply still installs a Draft PR tree', async () => {
     const fixture = setupFixture()
     try {
         const before = treeDigest(fixture.metaDir)
         await assert.rejects(
             () => runRefresh(runOptions(fixture, {
-                apply: true,
+                mode: 'stage',
                 translationClient: null,
                 translationEnv: {},
             })),
             /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
         )
-        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a pending translation gate installs nothing')
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a pending stage gate installs nothing')
         const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
         assert.equal(pending.complete, false)
         assert.deepEqual(pending.pending.map(entry => entry.key).sort(), missingZhKeys(fixture))
 
-        // A failing gateway degrades the same way: the pending list is exact
-        // and the lock/skeleton/fragments/overlay stay uninstalled.
+        const applied = await runRefresh(runOptions(fixture, {
+            apply: true,
+            translationClient: null,
+            translationEnv: {},
+        }))
+        assert.equal(applied.status, 'applied')
+        assert.equal(applied.translation.complete, false)
+        assert.deepEqual(applied.generation, {pages: NEXT_PAGES, manifests: ['en']})
+        assert.notDeepEqual(treeDigest(fixture.metaDir), before, 'apply installs the mechanical pin bump for Draft PR review')
+        assert.equal(readJson(path.join(fixture.lockPath)).source.release.version, NEXT_VERSION)
+
+        // A failing gateway still opens the Draft PR path: the pending list is
+        // exact and the mechanical tree is installed for review.
         const failing = setupFixture()
         try {
             const failingBefore = treeDigest(failing.metaDir)
-            await assert.rejects(
-                () => runRefresh(runOptions(failing, {
-                    apply: true,
-                    translationClient: {
-                        model: 'fake-failing',
-                        async decide() {
-                            throw new Error('gateway down')
-                        },
+            const degraded = await runRefresh(runOptions(failing, {
+                apply: true,
+                translationClient: {
+                    model: 'fake-failing',
+                    async decide() {
+                        throw new Error('gateway down')
                     },
-                })),
-                /CLOUD_SDK_TRANSLATION_PENDING/,
-            )
-            assert.deepEqual(treeDigest(failing.metaDir), failingBefore)
+                },
+            }))
+            assert.equal(degraded.status, 'applied')
+            assert.equal(degraded.translation.complete, false)
+            assert.notDeepEqual(treeDigest(failing.metaDir), failingBefore)
             assert.equal(readJson(path.join(failing.outDir, 'translation-pending.json')).complete, false)
         } finally {
             fs.rmSync(failing.root, {recursive: true, force: true})
@@ -1480,29 +1490,30 @@ test('runRefresh fails closed when the committed zh-CN overlay file is missing',
     }
 })
 
-test('runRefresh validation failure fails closed and writes no invalid prose', async () => {
+test('runRefresh validation failure writes no invalid prose and still installs a Draft PR tree', async () => {
     const fixture = setupFixture()
     try {
         const before = treeDigest(fixture.metaDir)
-        await assert.rejects(
-            () => runRefresh(runOptions(fixture, {
-                apply: true,
-                translationClient: {
-                    model: 'fake-invalid',
-                    async decide({user}) {
-                        const payload = JSON.parse(user)
-                        return JSON.stringify({
-                            translations: payload.items.map(item => ({id: item.id, translation: ''})),
-                        })
-                    },
+        const applied = await runRefresh(runOptions(fixture, {
+            apply: true,
+            translationClient: {
+                model: 'fake-invalid',
+                async decide({user}) {
+                    const payload = JSON.parse(user)
+                    return JSON.stringify({
+                        translations: payload.items.map(item => ({id: item.id, translation: ''})),
+                    })
                 },
-            })),
-            /CLOUD_SDK_TRANSLATION_PENDING/,
-        )
-        assert.deepEqual(treeDigest(fixture.metaDir), before)
+            },
+        }))
+        assert.equal(applied.status, 'applied')
+        assert.equal(applied.translation.complete, false)
+        assert.notDeepEqual(treeDigest(fixture.metaDir), before)
         const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
         assert.equal(pending.complete, false)
         assert.ok(pending.pending.some(entry => entry.key === '/cloud-sdk/services/widgets'))
+        const installed = readJson(path.join(fixture.metaDir, 'i18n', 'zh-CN.json'))
+        assert.equal(installed.summaries['/cloud-sdk/services/widgets'], undefined, 'invalid prose is not written')
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }
@@ -1750,7 +1761,7 @@ test('runRefresh P3b full report lists grouped pending-english-review keys for z
     }
 })
 
-test('runRefresh P3b stage/apply fail closed with zero model calls while reviewed English is missing', async () => {
+test('runRefresh P3b stage fails closed with zero model calls while reviewed English is missing, and apply still installs a Draft PR tree', async () => {
     const fixture = setupP3bFixture()
     try {
         const before = treeDigest(fixture.metaDir)
@@ -1763,13 +1774,20 @@ test('runRefresh P3b stage/apply fail closed with zero model calls while reviewe
             },
         }
         await assert.rejects(
-            () => runRefresh(p3bRunOptions(fixture, {apply: true, translationClient: client})),
+            () => runRefresh(p3bRunOptions(fixture, {mode: 'stage', translationClient: client})),
             /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
         )
         assert.equal(calls, 0)
-        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a pending P3b gate installs nothing')
+        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a pending P3b stage gate installs nothing')
         assert.equal(readJson(path.join(fixture.outDir, 'translation-pending.json')).complete, false)
         assert.equal(readJson(path.join(fixture.outDir, 'translation-pending.ja-JP.json')).complete, false)
+
+        const applied = await runRefresh(p3bRunOptions(fixture, {apply: true, translationClient: client}))
+        assert.equal(calls, 0)
+        assert.equal(applied.status, 'applied')
+        assert.equal(applied.translation.complete, false)
+        assert.deepEqual(applied.generation, {pages: PINNED_PAGES, manifests: ['en']})
+        assert.notDeepEqual(treeDigest(fixture.metaDir), before, 'apply installs the mechanical pin bump for Draft PR review')
     } finally {
         fs.rmSync(fixture.root, {recursive: true, force: true})
     }
@@ -1833,7 +1851,7 @@ test('runRefresh P3b full stage succeeds with reviewed English + complete zh/ja 
     }
 })
 
-test('runRefresh P3b full apply installs zh/ja overlays and provenance, and fails closed on missing translations', async () => {
+test('runRefresh P3b full apply installs zh/ja overlays and provenance, and still opens a Draft PR tree when translations stay missing', async () => {
     const fixture = setupP3bFixture()
     try {
         const {pages} = loadPages(fixture.metaDir)
@@ -1862,23 +1880,21 @@ test('runRefresh P3b full apply installs zh/ja overlays and provenance, and fail
         p3bHelpers.writeReviewedEnglishOverlay(failing.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: false}))
         const before = treeDigest(failing.metaDir)
         let calls = 0
-        await assert.rejects(
-            () => runRefresh(p3bRunOptions(failing, {
-                apply: true,
-                translationClient: {
-                    model: 'fake-missing-translations',
-                    async decide() {
-                        calls += 1
-                        throw new Error('gateway down')
-                    },
+        const degraded = await runRefresh(p3bRunOptions(failing, {
+            apply: true,
+            translationClient: {
+                model: 'fake-missing-translations',
+                async decide() {
+                    calls += 1
+                    throw new Error('gateway down')
                 },
-            })),
-            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
-        )
-        assert.ok(calls >= 1, 'reviewed English without translations attempts the model before failing closed')
-        assert.deepEqual(treeDigest(failing.metaDir), before, 'missing translations install nothing')
-        assert.equal(fs.existsSync(path.join(failing.metaDir, 'i18n', 'ja-JP.json')), false)
-        assert.equal(fs.existsSync(path.join(failing.metaDir, 'i18n', 'ja-JP.provenance.json')), false)
+            },
+        }))
+        assert.ok(calls >= 1, 'reviewed English without translations attempts the model before leaving keys pending')
+        assert.equal(degraded.status, 'applied')
+        assert.equal(degraded.translation.complete, false)
+        assert.notDeepEqual(treeDigest(failing.metaDir), before, 'apply installs the mechanical pin bump for Draft PR review')
+        assert.equal(readJson(path.join(failing.outDir, 'translation-pending.json')).complete, false)
     } finally {
         fs.rmSync(failing.root, {recursive: true, force: true})
     }
@@ -1953,29 +1969,28 @@ test('runRefresh P3b pilot apply installs only the pilot subset and preserves ou
     }
 })
 
-test('runRefresh P3b budget cap degrades fail-closed with zero calls and installs nothing', async () => {
+test('runRefresh P3b budget cap degrades with zero calls and still installs a Draft PR tree', async () => {
     const fixture = setupP3bFixture()
     try {
         const {pages} = loadPages(fixture.metaDir)
         p3bHelpers.writeReviewedEnglishOverlay(fixture.metaDir, p3bHelpers.buildReviewedEnglishOverlay(pages, {includeSingleLineDocstrings: true}))
         const before = treeDigest(fixture.metaDir)
         let calls = 0
-        await assert.rejects(
-            () => runRefresh(p3bRunOptions(fixture, {
-                apply: true,
-                translationLimits: {maxCostUsd: 0},
-                translationClient: {
-                    model: 'fake-budget-client',
-                    async decide() {
-                        calls += 1
-                        return JSON.stringify({translations: []})
-                    },
+        const degraded = await runRefresh(p3bRunOptions(fixture, {
+            apply: true,
+            translationLimits: {maxCostUsd: 0},
+            translationClient: {
+                model: 'fake-budget-client',
+                async decide() {
+                    calls += 1
+                    return JSON.stringify({translations: []})
                 },
-            })),
-            /CLOUD_SDK_TRANSLATION_PENDING: TRANSLATION_INCOMPLETE/,
-        )
+            },
+        }))
         assert.equal(calls, 0, 'an exhausted budget blocks every model call')
-        assert.deepEqual(treeDigest(fixture.metaDir), before, 'a degraded run installs nothing')
+        assert.equal(degraded.status, 'applied')
+        assert.equal(degraded.translation.complete, false)
+        assert.notDeepEqual(treeDigest(fixture.metaDir), before, 'apply installs the mechanical pin bump for Draft PR review')
         const pending = readJson(path.join(fixture.outDir, 'translation-pending.json'))
         assert.equal(pending.complete, false)
     } finally {

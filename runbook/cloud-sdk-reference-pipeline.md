@@ -21,7 +21,7 @@ commit and the lock pins that commit.
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `cloud-sdk-upstream-drift-watchdog.yml` | daily `57 5 * * *` UTC (disjoint from REST `17 4`, CLI `43 4` and Terraform `31 5`) + manual | Runs the lane suite, compares the newest **stable** `zilliz-sdk-v*` release with the lock's pin, writes a dispatch plan, dispatches one refresh run on drift, and re-runs the vendored extractor on the pinned commit to prove the committed skeleton is reproducible. |
-| `cloud-sdk-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Sparse-checks out the target commit, re-runs the extractor, diffs the skeleton semantically, regenerates the fragments and the inventory with the curated layer mirrored back, and opens one Draft PR against `master`. |
+| `cloud-sdk-upstream-refresh.yml` | dispatch only (by the watchdog or by hand) | Sparse-checks out the target commit, re-runs the extractor, diffs the skeleton semantically, regenerates the fragments and the inventory with the curated layer mirrored back, and opens one Draft PR against `master`. Pending English review or translations stay on that Draft PR; merge waits until the publication contract passes. |
 | `cloud-sdk-english-curation.yml` | dispatch only (optional, default off) | Runs the shared-runtime English prose polish agent stage (`proposals`/`apply`, default `off`), writes run artifacts + `english-curation.md`, and in `apply` mode opens a Draft PR carrying only the non-reviewed `meta/i18n/en.proposals.json` channel and canonical `decisions.jsonl` results for human review. |
 
 Unlike the Terraform lane there is no verified no-op refresh: the skeleton's
@@ -107,6 +107,9 @@ upstream and about the curated layer:
    affected pages.
 6. **Gate the result**: `pnpm test:cloud-sdk-publication-contract`,
    `pnpm test:cloud-sdk-upstream`, and `git diff --check`.
+   A Draft PR may open while English review or translations are still pending.
+   Do not merge until those pending keys are resolved and the publication
+   contract passes on the PR head.
 
 The published pages, sidebar and derivation manifest are dev-owned
 publication state: the refresh only proves that they generate (a page/sidebar/
@@ -336,16 +339,20 @@ alongside the English ones. A refresh that adds a page or method needs its zh
 summary in `meta/i18n/zh-CN.json` in the same PR; the shared translation stage
 completes missing or changed `summaries[slug]` keys in the staged overlay
 (reviewed entries preserved, provenance sidecar recorded), the refresh staging
-smoke generates both `en` and `zh-CN`, and `stage`/`apply`/`publish` fail closed
-on any pending summary key (`CLOUD_SDK_TRANSLATION_PENDING`). `report` mode
-writes nothing and lists the exact pending keys in `translation-pending.json`.
+smoke generates both `en` and `zh-CN` when translations are complete, and
+`stage`/`publish` fail closed on any pending summary key
+(`CLOUD_SDK_TRANSLATION_PENDING`). `apply` still installs the mechanical pin
+bump and the refresh workflow opens a Draft PR; merge and publication stay
+fail-closed until the pending keys are filled. `report` mode writes nothing
+and lists the exact pending keys in `translation-pending.json`.
 
 The offline P3b contract (PR-7) extends the overlay beyond `summaries` to
 curated docstrings, per-parameter descriptions keyed by stable
 method/parameter identity and the shared `transportParameters` prose for both
 `zh-CN` and `ja-JP`. The lane uses `translation.overlay.scope: full` and translates only merged reviewed English.
 Any missing curation or `seed`/`agent_proposed` entries are reported as
-`pending-english-review` and block `stage`/`apply`/`publish`. Translation
+`pending-english-review` and block `stage`/`publish`. `apply` still opens a
+Draft PR so review can finish on that PR. Translation
 provenance is section-keyed with `sourceHash`/`sourceKind` stale detection;
 pending artifacts carry per-section counts, and multi-locale runs also write
 `translation-pending.ja-JP.json`. The staging smoke generates `en`, `zh-CN`
@@ -362,8 +369,9 @@ true` refresh flag, the `CLOUD_SDK_P3B_TRANSLATION_ENABLED` variable (workflow
 var or env), and the lane config `translation.p3b.enabled`. An enabled switch
 still requires an explicit per-run budget before paid translation; an explicit
 `--translation-scope summaries` together with the switch is a conflict error.
-With the switch off, the lane still uses its configured full scope and still
-fails closed on `pending-english-review` or any missing translation key.
+With the switch off, the lane still uses its configured full scope.
+`stage`/`publish` still fail closed on `pending-english-review` or any missing
+translation key; `apply` still opens the Draft PR.
 
 Per-run controls (lane config `translation.p3b`, env vars
 `CLOUD_SDK_P3B_TRANSLATION_*`, or the matching CLI flags):

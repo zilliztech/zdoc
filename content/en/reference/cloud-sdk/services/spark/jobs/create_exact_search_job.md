@@ -40,7 +40,7 @@ create_exact_search_job(
 ) -> Any
 ```
 
-**RESTFUL API:** Same operation in the RESTful API reference: [RESTful API](/reference/restful) — `POST /v2/projects/{projectId}/jobs/exactSearch`
+**RESTFUL API:** RESTful API operation: `POST /v2/projects/{projectId}/jobs/exactSearch`
 
 **PARAMETERS:**
 
