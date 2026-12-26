@@ -25,6 +25,29 @@ JSON パスインデックスは、[JSON フィールド](./json-field-overview)
 
 クエリパスが多様なドキュメントでは、[JSON Shredding](./json-shredding) の使用を検討してください。
 
+<NextChannel action="include">
+
+## レガシー JSON フラットインデックス定義\{#legacy-json-flat-index-definitions}
+
+Milvus v3.0.x より前のバージョンでは、`json_cast_type` を `JSON` に設定し、`json_path` を指定しない（またはサブツリーパスを指定する）ことで、JSON フィールド全体に単一のフラットインデックスを構築できました。Milvus v3.0.x と互換性のあるクラスターでは、この種の物理インデックスを構築しなくなりましたが、古い定義は引き続き機能します：
+
+- 既存の `json_cast_type=JSON` 定義は、名前とパラメーターを含め、引き続き表示され、そのまま保持されます。このようなインデックスを作成すると非推奨のヒント付きで成功しますが、セグメントごとのインデックスは構築されず、クエリ時にロードされるものもありません。
+- インデックス記述では、これらの定義が、`indexed_rows` が `total_rows` に等しく、`pending_index_rows` が `0` である `Finished` として引き続き報告されます。レガシーフラット定義の場合、完了はリクエストで構築が不要だったことだけを意味し、ロード可能なインデックスアーティファクトが存在する**証拠ではありません**。
+- レガシーフラット定義でのみカバーされるパスに対するフィルターは、次に利用可能なメカニズムで処理されます。存在する場合は型付き JSON パスインデックス、次に有効化されている場合は JSON キー統計または [JSON Shredding](./json-shredding)、それ以外の場合は生の JSON のスキャンです。
+
+コレクションにレガシーな `json_cast_type=JSON` 定義がある場合は、実際にフィルターで使用しているパスを移行してください：
+
+1. JSON フィールド上のインデックス定義を一覧表示し、`json_cast_type` が `JSON` であるエントリを特定します。
+2. クエリのフィルターが使用する JSON パスと、各パスに格納されている値の型を収集します。
+3. [インデックスを作成する前に](#before-you-create-an-index) の手順に従い、それらのパスに厳密に型付けされたパスインデックスを作成します。格納されている値に一致するキャストを使用し、インデックス作成時に値を変換する必要がある場合は、`STRING_TO_DOUBLE` などのキャスト関数を使用します。
+4. 新しいインデックスがそれぞれ正常に構築されることを確認します：`indexed_rows` が増加して `total_rows` に達し、`pending_index_rows` が `0` に戻ります。
+5. フィルターが多数の異なるパスまたは予測できないパスに及ぶ場合は、パスごとに1つのインデックスを維持するのではなく、[JSON Shredding](./json-shredding) の使用を検討してください。
+6. どのパスも依存していないレガシーフラット定義は、任意で削除できます。これにより、誤解を招く `Finished` の報告が削除され、同じフィールド上の型付きパスインデックスには影響しません。
+
+型付きパスインデックス（このページで説明されているすべて）は引き続き物理インデックスを構築し、この変更の影響を受けません。フォールバック実行では、空の文字列、重複キー、通常とは異なる数値などのエッジケースにおいて、レガシーフラットインデックスのすべての結果が再現されるわけではありません。そのため、移行後は重要なフィルターを検証してください。
+
+</NextChannel>
+
 <a id="index-type-overview"></a>
 <a id="Index-type-overview"></a>
 
@@ -87,6 +110,7 @@ JSON パスインデックスは、[JSON フィールド](./json-field-overview)
 「*」が付いたオプションの可用性は、クラスターのサービス管理設定によって異なります。サポートされている場合にそのレイアウトが必要なときは `BITMAP` または `STL_SORT` を指定するか、サービス管理の選択には `AUTOINDEX` を要求してください。Cloud の自動選択ポリシーについては、[AUTOINDEX の動作](./scalar-index-overview#autoindex-behavior) を参照してください。
 
 <a id="supported-filters"></a>
+
 <details id="Supported-filters">
 <summary><strong>JSON フィルターの実行の詳細</strong></summary>
 
@@ -624,7 +648,7 @@ curl --request POST \
 
 </details>
 
-以下の例で追加するインデックス定義を収集するための index-params オブジェクトを準備します：
+以下の例で追加するインデックス定義を収集するため、index-params オブジェクトを準備します：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -696,7 +720,7 @@ export indexParams="[]"
 
 </Tabs>
 
-データに一致する定義を同じ index-params オブジェクトに追加し、その後、1 回のリクエストで [インデックスを適用](#apply-the-index) します。
+データに一致する定義を同じ index-params オブジェクトに追加し、1 回のリクエストで [インデックスを適用](#apply-the-index) します。
 
 ### 例 1: AUTOINDEX でトップレベルのキーをインデックス化する\{#example-1-index-a-top-level-key-with-autoindex}
 
@@ -1441,7 +1465,6 @@ export stringToDoubleIndex='{
 
 変換とスキップされる値の動作については、[キャスト型を理解する](#understand-cast-types) を参照してください。
 
-
 ### インデックスを適用する\{#apply-the-index}
 
 すべてのインデックスパラメーターを追加したら、それらをコレクションに適用します：
@@ -1707,7 +1730,17 @@ curl --request POST \
 }
 ```
 
+<NextChannel action="exclude">
+
 `state` に `Finished` が表示されると、互換性のあるフィルターを使用したクエリでインデックスを使用できます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+`state` に `Finished` が表示されると、互換性のあるフィルターを使用したクエリでインデックスを使用できます。レガシーの `json_cast_type=JSON` 定義の場合、`Finished` の報告は物理インデックスを示しません。詳細については、[レガシー JSON フラットインデックス定義](#legacy-json-flat-index-definitions) を参照してください。
+
+</NextChannel>
 
 `AUTOINDEX` エントリの場合、このレスポンスの `index_type` フィールドは `AUTOINDEX` として報告されます。レスポンスでは、基になるインデックスレイアウトは特定されません。選択ルールについては、[AUTOINDEX の動作](./scalar-index-overview#autoindex-behavior) を参照してください。[パスとキャストの要件](#index-requirements) は引き続き適用されます。
 
@@ -1715,6 +1748,7 @@ curl --request POST \
 <a id="FAQ"></a>
 
 <a id="how-do-i-tune-autoindexs-bitmap-vs-stlsort-threshold"></a>
+
 <details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">
 <summary><strong>詳細設定: JSON パスの自動選択を調整する</strong></summary>
 

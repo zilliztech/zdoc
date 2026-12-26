@@ -35,6 +35,8 @@ ARRAY フィールドによるデータの格納例を次に示します。
 
 ## 制限\{#limits}
 
+<NextChannel action="exclude">
+
 - **デフォルト値**: ARRAY フィールドはデフォルト値をサポートしていません。ただし、`nullable` 属性を `True` に設定すると、null 値を許可できます。詳細は、[Nullable & Default](./nullable-fields) を参照してください。
 
 - <strong>データ型:</strong> ARRAY フィールド内のすべての要素は同じデータ型である必要があり、そのデータ型は `element_type` パラメーターで定義されます。`element_type` を `VARCHAR` に設定する場合は、各配列要素に許可される最大バイト数を定義する `max_length` も指定する必要があります。`element_type` には、`JSON` を除き、Zilliz Cloud でサポートされている任意のスカラーデータ型を指定できます。`element_type=STRUCT` の場合は、StructArray フィールドを使用し、`struct_schema` を指定してください。詳細は、[StructArray](./create-struct-array) を参照してください。トップレベルの ARRAY フィールドはベクトルやネストされた配列を保持できず、その要素を個別に null にすることもできません。これらの形式は、StructArray フィールド内のサブフィールドでのみ使用できます。
@@ -45,6 +47,26 @@ ARRAY フィールドによるデータの格納例を次に示します。
 - **テキストマッチ**: `TEXT_MATCH`、`TEXT_MATCH_FUZZY`、`PHRASE_MATCH` は `VARCHAR` および `TEXT` フィールドのみをサポートしています。これらを ARRAY フィールドに適用すると、エラーが返されます。`enable_analyzer` と `enable_match` は ARRAY フィールドには影響しません。テキストマッチの詳細については、[Text Match](./text-match) を参照してください。
 
 - **文字列の処理**: Array フィールド内の文字列値は、意味的なエスケープや変換を行わずに、そのまま格納されます。たとえば、`'a"b'`、`"a'b"`、`'a\'b'`、`"a\"b"` は入力どおりに格納され、`'a'b'` と `"a"b"` は無効な値と見なされます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **デフォルト値**: ARRAY フィールドはデフォルト値をサポートしていません。ただし、`nullable=True` を設定すると配列フィールド全体を `NULL` にできるようにし、`element_nullable=True` を設定すると null でない配列内の個々の要素を `NULL` にできるようにします。詳細は、[Null 許容フィールド](./nullable-fields) および [ARRAY フィールドの Null 許容要素](#nullable-elements-in-array-fields) を参照してください。
+
+- <strong>データ型:</strong> ARRAY フィールド内のすべての要素は同じデータ型である必要があり、そのデータ型は `element_type` パラメーターで定義されます。`element_type` を `VARCHAR` に設定する場合は、各配列要素に許可される最大バイト数を定義する `max_length` も指定する必要があります。`element_type` には、`JSON` を除き、Zilliz Cloud でサポートされている任意のスカラーデータ型を指定できます。`element_type=STRUCT` の場合は、StructArray フィールドを使用し、`struct_schema` を指定してください。詳細は、[StructArray](./create-struct-array) を参照してください。トップレベルの ARRAY フィールドはベクトルやネストされた配列を保持できず、その要素を個別に null にすることもできません。これらの形式は、StructArray フィールド内のサブフィールドでのみ使用できます。
+
+- **配列の容量**: ARRAY フィールド内の要素数は、`max_capacity` で指定された、ARRAY の作成時に定義される最大容量以下である必要があります。値は 0 より大きく、デフォルト値が **4096** の `proxy.maxArrayCapacity` を超えてはなりません。
+
+- **テキストマッチ**: `TEXT_MATCH`、`TEXT_MATCH_FUZZY`、`PHRASE_MATCH` は `VARCHAR` および `TEXT` フィールドのみをサポートしています。これらを ARRAY フィールドに適用すると、エラーが返されます。`enable_analyzer` と `enable_match` は ARRAY フィールドには影響しません。テキストマッチの詳細については、[Text Match](./text-match) を参照してください。
+- **Null 許容要素（`element_nullable`）**:
+  - `element_nullable` は単一レベルのスカラー `ARRAY` フィールドに適用され、フィールドレベルの `nullable` とは独立して設定されます。フィールドの作成時に設定すると、その後は `element_nullable` を変更できません。Milvus v3.0.x 以降と互換性のあるクラスターが必要です。
+  - `element_nullable=True` の `ARRAY` フィールドにはスカラーインデックスを作成しないでください。このようなフィールドのスカラーインデックスはサポートされていません。これらのフィールドに対するフィルターは生データに対して評価され（`ratings[0]` などの添字述語はスカラーインデックスを使用しません）、このようなフィールドのインデックスは null 要素を追跡しません。
+  - `element_nullable=True` の `ARRAY` フィールドでは、`ARRAY_APPEND` および `ARRAY_REMOVE` の部分更新演算子はサポートされていません。このようなリクエストは拒否されます。代わりに、`PATH_REPLACE` またはフィールド全体の置き換えを使用してください。
+  - 要素が null を許容する `ARRAY` フィールドには Storage V2 または V3 が必要です（Storage V1 は不可）。Storage V3（`common.storage.useLoonFFI`）で growing-source flush（`common.storage.enableGrowingSourceFlush`）が有効な場合はサポートされず、外部コレクションでもサポートされていません。
+- **文字列の処理**: Array フィールド内の文字列値は、意味的なエスケープや変換を行わずに、そのまま格納されます。たとえば、`'a"b'`、`"a'b"`、`'a\'b'`、`"a\"b"` は入力どおりに格納され、`'a'b'` と `"a"b"` は無効な値と見なされます。
+
+</NextChannel>
 
 ## ARRAY フィールドを追加する\{#add-array-field}
 
@@ -398,7 +420,6 @@ export schema="{
 
 </Admonition>
 
-
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -550,6 +571,7 @@ export indexParams='[
 </Tabs>
 
 <a id="array-index-support"></a>
+
 <details id="Array-index-support">
 <summary><strong>Array インデックスのサポート：インデックスタイプと高速化されるフィルター</strong></summary>
 
@@ -988,11 +1010,24 @@ curl --request POST \
 
 </Tabs>
 
+<NextChannel action="exclude">
+
 <Admonition type="info" icon="📘" title="Notes">
 
 配列全体を挿入するだけでなく、`ARRAY` フィールドでは、`upsert` API 上で `ARRAY_APPEND` および `ARRAY_REMOVE` の部分更新演算子もサポートしています。これらの演算子を使用すると、既存の配列の現在値を取得せずに、要素の追加や一致する要素の削除を行えるため、クライアント側の読み取り・変更・書き込みパターンを回避できます。詳細は、[Upsert array fields in merge mode](./upsert-entities) を参照してください。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+配列全体を挿入するだけでなく、`ARRAY` フィールドでは、`upsert` API 上で `ARRAY_APPEND` および `ARRAY_REMOVE` の部分更新演算子もサポートしています。これらの演算子を使用すると、既存の配列の現在値を取得せずに、要素の追加や一致する要素の削除を行えるため、クライアント側の読み取り・変更・書き込みパターンを回避できます。詳細は、[Upsert array fields in merge mode](./upsert-entities) を参照してください。
+</Admonition>
+
+</NextChannel>
 
 ## フィルター式を使用したクエリ\{#query-with-filter-expressions}
 
@@ -1522,3 +1557,373 @@ curl --request POST \
 </Tabs>
 
 包含フィルターと長さフィルターについては、[ARRAY Operators](./array-filtering-operators) を参照してください。
+
+<NextChannel action="include">
+
+さらに、`ARRAY_CONTAINS`、`ARRAY_CONTAINS_ALL`、`ARRAY_CONTAINS_ANY`、`ARRAY_LENGTH` などの高度な ARRAY フィルター演算子により、クエリ機能がさらに充実します。詳細は、[ARRAY Operators](./array-filtering-operators) を参照してください。
+
+## ARRAY フィールドの Null 許容要素\{#nullable-elements-in-array-fields}
+
+Milvus v3.0.x と互換性のあるクラスターでは、単一レベルのスカラー `ARRAY` フィールドに `element_nullable=True` を設定すると、null 要素を許可できます（PyMilvus v3.0.3 以降では `element_nullable=True`、Go SDK では `WithElementNullable(true)`、RESTful API v2 では `"elementNullable": true`）。要素の null 許容性は、フィールドレベルの `nullable` とは独立しています：
+
+| `nullable` | `element_nullable` | null の行（`None` / `null`） | 配列内の null 要素（例：`[10, None, 30]`） |
+| --- | --- | --- | --- |
+| `False` | `False` | 許可されません。 | 許可されません。 |
+| `True` | `False` | 許可されます。 | 許可されません。 |
+| `False` | `True` | 許可されません。 | 許可されます。 |
+| `True` | `True` | 許可されます。 | 許可されます。 |
+
+`element_nullable=True` の場合：
+
+- **異なる状態**: null の行（`nullable=True` の場合は `None` / `null`）、空の配列（`[]`）、および null 要素を含む配列（`[None]` / `[null]` など）は、それぞれ異なる値です。
+- **容量のカウント**: `max_capacity` は、null 要素を含むすべての論理スロットをカウントします。たとえば、`[None, 5, 3]` は `max_capacity` に対して3つのスロットを消費します。
+- **変更できない設定**: フィールドの作成後は、`nullable` も `element_nullable` も変更できません。
+
+### null を許容する配列要素を定義して挿入する\{#define-and-insert-nullable-array-elements}
+
+次の例では、`nullable=True` と `element_nullable=True` の両方を有効にしたスカラー `ARRAY<INT64>` フィールド `ratings` を含むコレクションを作成し、ベクトルフィールドのみにインデックスを作成して（要素が null を許容する `ARRAY` フィールドではスカラーインデックスはサポートされていません）、null 要素（`[null, 5, 3]`）、空の配列（`[]`）、null を1つ含む配列（`[null]`）、null の行（`null`）を示す 4 行を挿入します：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import DataType, MilvusClient
+
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
+
+schema = client.create_schema(auto_id=False)
+schema.add_field(field_name="pk", datatype=DataType.INT64, is_primary=True)
+schema.add_field(field_name="embedding", datatype=DataType.FLOAT_VECTOR, dim=3)
+schema.add_field(
+    field_name="ratings",
+    datatype=DataType.ARRAY,
+    element_type=DataType.INT64,
+    max_capacity=5,
+    nullable=True,
+    # highlight-next-line
+    element_nullable=True,
+)
+
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name="embedding",
+    index_type="AUTOINDEX",
+    metric_type="COSINE",
+)
+
+client.create_collection(
+    collection_name="nullable_array_demo",
+    schema=schema,
+    index_params=index_params,
+)
+
+data = [
+    {"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [None, 5, 3]},
+    {"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
+    {"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [None]},
+    {"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": None},
+]
+
+client.insert(collection_name="nullable_array_demo", data=data)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+// java
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: milvusAddr,
+})
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+defer client.Close(ctx)
+
+schema := entity.NewSchema().
+    WithField(entity.NewField().
+        WithName("pk").
+        WithDataType(entity.FieldTypeInt64).
+        WithIsPrimaryKey(true)).
+    WithField(entity.NewField().
+        WithName("embedding").
+        WithDataType(entity.FieldTypeFloatVector).
+        WithDim(3)).
+    WithField(entity.NewField().
+        WithName("ratings").
+        WithDataType(entity.FieldTypeArray).
+        WithElementType(entity.FieldTypeInt64).
+        WithMaxCapacity(5).
+        WithNullable(true).
+        // highlight-next-line
+        WithElementNullable(true))
+
+indexOpt := milvusclient.NewCreateIndexOption("nullable_array_demo", "embedding", index.NewAutoIndex(entity.COSINE))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("nullable_array_demo", schema).
+    WithIndexOptions(indexOpt))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+// Compact mode: values hold non-null elements for non-null rows only;
+// elementValidData has one boolean per logical slot of each non-null row.
+ratingsCol, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{5, 3}, {}, {}},
+    [][]bool{{false, true, true}, {}, {false}},
+    column.WithRowValidData([]bool{true, true, true, false}),
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1, 2, 3, 4}).
+    WithFloatVectorColumn("embedding", 3, [][]float32{
+        {0.12, 0.34, 0.56},
+        {0.78, 0.91, 0.23},
+        {0.18, 0.11, 0.23},
+        {0.45, 0.22, 0.88},
+    }).
+    WithColumns(ratingsCol))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// nodejs
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "schema": {
+        "autoID": false,
+        "fields": [
+            {"fieldName": "pk", "dataType": "Int64", "isPrimary": true},
+            {"fieldName": "embedding", "dataType": "FloatVector", "elementTypeParams": {"dim": 3}},
+            {
+                "fieldName": "ratings",
+                "dataType": "Array",
+                "elementDataType": "Int64",
+                "nullable": true,
+                "elementNullable": true,
+                "elementTypeParams": {"max_capacity": 5}
+            }
+        ]
+    },
+    "indexParams": [
+        {"fieldName": "embedding", "metricType": "COSINE", "indexType": "AUTOINDEX"}
+    ]
+}'
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [null, 5, 3]},
+        {"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
+        {"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [null]},
+        {"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": null}
+    ]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+### 部分 upsert と PATH_REPLACE\{#partial-upsert-and-pathreplace}
+
+部分 upsert（`partial_update=True`）は、要素が null を許容するスカラー `ARRAY` フィールドを次のルールでサポートします：
+
+- **省略された配列フィールド**: `element_nullable=True` の配列フィールドを省略して別のフィールドを更新した場合、保存済みの配列は、null 要素のスロットをすべて含めて保持されます。
+- **フィールド全体の置き換え**: upsert ペイロードで配列全体の値を指定すると、配列全体が置き換えられ、null 要素も受け入れられます。
+- **単一スロットの置き換え（`PATH_REPLACE`）**: 0 から始まるパス `[index]` にある1つの論理スロットを、1 スロットのオペランドで置き換えます。これには、null でない要素を `[None]` / `[null]` に変更する場合や、null スロットを null でない値に変更する場合が含まれます。null の配列行（`null parent`）、配列の長さを超えるインデックス（`out of range`）、または正確に 1 スロットを含まないオペランドを指定すると、入力エラーが返されます。
+- **サポートされない演算子**: `ARRAY_APPEND` および `ARRAY_REMOVE` は、`element_nullable=True` の配列フィールドではサポートされていません。
+
+次の例では、エンティティ `pk = 1` の `ratings[1]` を `null` に置き換えてから `ratings[0]` を `4` に置き換えます（`[None, 5, 3]` を `[None, None, 3]` に変更し、次に `[4, None, 3]` に変更します）：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import FieldOp
+
+# Set logical slot 1 to None: [None, 5, 3] -> [None, None, 3]
+client.upsert(
+    collection_name="nullable_array_demo",
+    data=[{"pk": 1, "ratings": [None]}],
+    # highlight-next-line
+    field_ops={"ratings": FieldOp.path_replace("[1]")},
+)
+
+# Set logical slot 0 to 4: [None, None, 3] -> [4, None, 3]
+client.upsert(
+    collection_name="nullable_array_demo",
+    data=[{"pk": 1, "ratings": [4]}],
+    # highlight-next-line
+    field_ops={"ratings": FieldOp.path_replace("[0]")},
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+// java
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+// Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+nullSlot, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{}},
+    [][]bool{{false}},
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1}).
+    WithColumns(nullSlot).
+    // highlight-next-line
+    WithPathReplace("ratings", "[1]"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+// Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+valueSlot, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{4}},
+    [][]bool{{true}},
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1}).
+    WithColumns(valueSlot).
+    // highlight-next-line
+    WithPathReplace("ratings", "[0]"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+// nodejs
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "ratings": [null]}
+    ],
+    "fieldOps": [
+        {"fieldName": "ratings", "op": "PATH_REPLACE", "path": "[1]"}
+    ]
+}'
+
+# Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "ratings": [4]}
+    ],
+    "fieldOps": [
+        {"fieldName": "ratings", "op": "PATH_REPLACE", "path": "[0]"}
+    ]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+`element_nullable=True` のスカラー `ARRAY` フィールドに対するフィルター式は、三値論理に従います：
+
+- **行レベルの null チェック**: `ratings IS NULL` および `ratings IS NOT NULL` は配列フィールド全体を評価します。空の配列（`[]`）と null のみを含む配列（`[null]`）は、null でない行です。
+- **添字述語**: `ratings[0] > 4` などの述語は、配列行が null の場合、インデックスが範囲外の場合、またはそのインデックスの要素が null の場合、`UNKNOWN` に評価されます。三値論理では、`not (ratings[0] > 4)` も `UNKNOWN` に評価され、その行に一致しません。唯一の例外は空集合に対するメンバーシップ判定です。`ratings[0] in []` は常に `false`、`not (ratings[0] in [])` は常に `true` です。
+- **配列メンバーシップ演算子**: `ARRAY_CONTAINS`、`ARRAY_CONTAINS_ALL`、`ARRAY_CONTAINS_ANY` は、null 要素に一致しません。null でない配列行では `true` または `false` を返し、null の配列行では `UNKNOWN` に評価されます。
+- **配列の長さ**: `ARRAY_LENGTH(ratings)` は、null 要素を含むすべての論理スロットをカウントします。たとえば、`ARRAY_LENGTH([null, 5, 3])` は `3` で、`ARRAY_LENGTH([null])` は `1` です。
+
+### 一括インポートとスキーマの進化\{#bulk-import-and-schema-evolution}
+
+- **一括インポート**: JSON、JSONL、CSV、および Parquet のインポートでは、`element_nullable=True` のトップレベルスカラー `ARRAY` フィールドがサポートされます。これには Parquet の `List` 列および `FixedSizeList` 列（すべて null の子列を含む）も含まれます。null 要素は `element_nullable=True` の場合にのみ受け入れられ、要素が null を許容しない配列フィールドではゼロ値に変換されるのではなく拒否されます。行レベルの null 許容性は `element_nullable` とは独立しているため、Parquet ファイルで列を省略できるのは `nullable=True` の場合のみです。
+- **スキーマの進化**: `add_collection_field()` を使用して、`nullable=True` と `element_nullable=True` の両方を指定した新しいトップレベルのスカラー `ARRAY` フィールドを既存のコレクションに追加できます。既存のエンティティは追加したフィールドに対して `NULL` を返し、新しいエンティティは null でない配列内に null 要素を格納できます。詳細は、[コレクションスキーマの変更](./add-fields-to-an-existing-collection) を参照してください。
+
+</NextChannel>

@@ -40,7 +40,6 @@ StructArray の制限の大半は、StructArray スキーマモデル、ベク�
 | NULL を許容するフィールド | NULL を許容する StructArray フィールドは、バージョンによる制限があります。行レベルの NULL は StructArray フィールド全体に適用されます。サブフィールドでは、個々の Struct 要素で NULL 値を追加で許可できます。スカラーまたはベクトルサブフィールドでは `nullable=True`、配列サブフィールドでは `element_nullable=True` を指定します。Struct 要素自体を NULL にすることはできません。 |
 | フィールドの動的追加 | 既存のコレクションへの StructArray フィールドの追加はバージョンによる制限があり、追加するフィールドは NULL を許容する必要があります。 |
 
-
 ## スキーマの制限\{#schema-limits}
 
 StructArray スキーマには、次の制限があります。
@@ -56,7 +55,6 @@ StructArray スキーマには、次の制限があります。
 | StructArray 内では関数はサポートされていません。 | StructArray フィールドまたはそのサブフィールドにフィールド関数を定義しないでください。 |
 | StructArray フィールドのフィールドプロパティには制限があります。 | StructArray フィールドまたはサブフィールドパスに対する `alter_collection_field()` は、`mmap.enabled`、`field.description`、`warmup` のみを受け入れます。`max_capacity` や `max_length` などの他のプロパティは拒否されます。 |
 | サブフィールドではテキスト分析はサポートされていません。 | Struct サブフィールドに `enable_match` または `enable_analyzer` を設定すると拒否されます。テキストインデックスはトップレベルのフィールドにのみ構築されます。 |
-
 
 スキーマ作成の例については、[Create a StructArray Field](./create-struct-array) を参照してください。
 
@@ -84,7 +82,6 @@ StructArray のサブフィールドは、物理的な配列形式のストレ�
 | Array&lt;Array&gt; | サポート対象 | サブフィールドを `DataType.ARRAY` として定義し、スカラーの `element_type` と内部配列の `max_capacity` を指定します。各 Struct 要素は 1 つの内部配列を保持します。NULL の内部配列を許可するにはサブフィールドに `nullable=True` を設定し、内部の NULL 値を許可するには `element_nullable=True` を設定します。 |
 | `Array` of `Array` of `Array`, `Array` of ベクトル, `Struct`, or `ArrayOfStruct` | サポート対象外 | Struct 内の配列のネストは 1 レベルに制限され、内部配列にベクトルを格納することはできず、ネストされた Struct または Array-of-Struct サブフィールドはサポートされていません。 |
 
-
 ## NULL 許容と動的スキーマの制限\{#nullable-and-dynamic-schema-limits}
 
 次の表は、NULL を許容する StructArray の動作と StructArray フィールドの動的追加について説明します。これらは以下の提供状況の記述に従います。
@@ -103,14 +100,11 @@ StructArray のサブフィールドは、物理的な配列形式のストレ�
 | 動的追加後の既存エンティティ | 既存のエンティティは、追加された StructArray フィールドに対して `null` を返します。 |
 | サブフィールドの動的追加 | サポートされています。追加するサブフィールドは `nullable=True` で作成する必要があります。追加する `ARRAY` サブフィールドでは、内部配列内の NULL 値を許可するために、さらに `element_nullable=True` を指定します。既存のエンティティは、各 Struct 要素内の新しいサブフィールドに対して NULL を返し、StructArray フィールドが NULL のエンティティは NULL のままです。既存のサブフィールドは、後から `element_nullable` に変更できません。 |
 
-
 Zilliz Cloud では、NULL を許容する StructArray フィールドと StructArray フィールドの動的追加は、Dedicated クラスターおよび On-Demand クラスターでサポートされています。動的に追加する StructArray フィールドは NULL を許容する必要があります。NULL を許容するベクトル配列は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。詳細は、以下の追加機能を参照してください。
 
 要素レベルの NULL 値、スカラー `ARRAY` サブフィールド、および既存の StructArray フィールドのサブフィールドの追加または削除は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。
 
-
 これらの機能は、On-Demand クラスターではまだ利用できません。
-
 
 NULL を許容する StructArray フィールドの挿入例については、[Insert Data into StructArray Fields](./insert-struct-array) を参照してください。
 
@@ -126,7 +120,6 @@ StructArray の挿入ペイロードには、次の制限があります。
 | 容量 | 1 つのエンティティ内の Struct 要素数は、`max_capacity` を超えてはなりません。 |
 | ベクトルの次元 | ベクトル値は、対応するベクトルサブフィールドに設定された `dim` と一致する必要があります。 |
 | 検索モードの重複 | EmbeddingList 検索と要素レベルの検索の両方が必要な場合は、2 つの別々のベクトルサブフィールドにベクトルを書き込みます。 |
-
 
 ## インデックスとメトリクスの制限\{#index-and-metric-limits}
 
@@ -145,8 +138,7 @@ StructArray フィールドは、デフォルトが 256 のコレクションレ
 
 要素単位で NULL を許容するベクトルサブフィールドは、通常のベクトルメトリクスを使用する要素レベルの検索のみをサポートします。要素単位で NULL を許容するベクトルサブフィールドでは、`MAX_SIM*` メトリクス、EmbeddingList インデックス、EmbeddingList 検索は拒否され、`AUTOINDEX` はそれらに `MAX_SIM*` メトリクスを選択しません。NULL のベクトルは検索に参加しません。要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドでは、スカラーインデックスはサポートされていません。
 
-
-サポートされているインデックスタイプとメトリクスタイプのマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
+インデックスタイプとメトリクスタイプのサポートマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
 
 ## 検索の制限\{#search-limits}
 
@@ -167,6 +159,8 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 概要は次のとおりです。
 
+<NextChannel action="exclude">
+
 - `$[subfield]` は StructArray 演算子の内部でのみ使用してください。
 
 - 行レベルのフィルター式では、StructArray のパスを直接参照することもできます。たとえば、1 つの要素位置には `chunks[0][section]`、要素数には `array_length(chunks)`、要素間のサブフィールド値には `array_contains(chunks[section], ...)`、NULL を許容する StructArray フィールドには `chunks is null` を使用します。
@@ -182,6 +176,30 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 
 - 裸のブール式ではなく、`$[has_code] == true` などの明示的なブール比較を使用してください。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- `$[subfield]` は StructArray 演算子の内部でのみ使用してください。
+
+- 行レベルのフィルター式では、StructArray のパスを直接参照することもできます。たとえば、1 つの要素位置には `chunks[0][section]`、要素数には `array_length(chunks)`、要素間のサブフィールド値には `array_contains(chunks[section], ...)`、NULL を許容する StructArray フィールドには `chunks is null` を使用します。
+
+- スカラー述語にはスカラーサブフィールドを使用してください。
+
+- ベクトルサブフィールドを `$[...]` のスカラー述語入力として使用しないでください。
+
+- StructArray の要素レベル述語では、JSON パス構文、JSON 関数、テキストマッチ関数、Geometry / GIS 関数、Timestamptz 式はサポートされていません。スカラー `ARRAY` サブフィールドでは、`$[subfield]` に対して `array_contains`、`array_contains_any`、`array_contains_all`、`array_length` がサポートされ、すべてのサブフィールド型で `$[subfield] is null` / `is not null` がサポートされています。
+
+
+- Milvus v3.0.x と互換性のあるクラスターでは、`TEXT_MATCH`、`PHRASE_MATCH`、`TEXT_MATCH_FUZZY` は、`enable_analyzer=True` と `enable_match=True` を設定したスカラー `VARCHAR` サブフィールドでサポートされています。ネストされた配列サブフィールドではサポートされていません。また、StructArray のテキストマッチサポート以前のバージョンが `VARCHAR` サブフィールドに保存したアナライザーフラグは、アップグレード後も非アクティブのままです。構文と要素ごとのマッチングセマンティクスについては、[Text matching on VARCHAR subfields](./struct-array-filtering#text-matching-on-varchar-subfields) を参照してください。
+
+- Struct 要素内のサブフィールド値が NULL の場合、要素の述語は false ではなく unknown になります。`element_filter` は述語が true の要素のみを保持し、`MATCH_*` は unknown の要素を一致なしとしてカウントします。詳細については、[StructArray Operators](./struct-array-filtering) を参照してください。
+
+
+- 裸のブール式ではなく、`$[has_code] == true` などの明示的なブール比較を使用してください。
+
+</NextChannel>
 
 <a id="import-limits"></a>
 <a id="Import-limits"></a>
@@ -275,6 +293,11 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
    </tr>
 </table>
 
+<NextChannel action="include">
+
+バックアップと復元の手順については、[Milvus Backup](https://milvus.io/docs/milvus_backup_overview.md) を参照してください。
+
+</NextChannel>
 
 ## 関連ページ\{#related-pages}
 

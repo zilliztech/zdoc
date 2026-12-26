@@ -42,6 +42,20 @@ Zilliz Cloud では、フィルタリング検索は、フィルタリングを�
 
 - top-K 件のエンティティを返します。
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Milvus 3.0.3 以降では、通常のベクトルフィールドに対するクエリフィルターおよび検索フィルターで `IS NULL` と `IS NOT NULL` を使用して、ベクトルフィールドが NULL または非 NULL のエンティティをそれぞれ選択できます。
+
+`embedding` フィールドが NULL のエンティティを検索するには、`query()` でフィルター `embedding IS NULL` を使用します。このフィルターは `search()` でも有効です。ただし、このフィルターを使用して `embedding` を検索してもヒットは返されません。`embedding` 値を持たないエンティティには、クエリベクトルと比較するベクトルがないためです。
+
+サポートされている型、構文、および例については、[IS NULL および IS NOT NULL 演算子](./basic-filtering-operators#is-null-and-is-not-null-operators) を参照してください。
+
+</Admonition>
+
+</NextChannel>
+
 ### 反復フィルタリング\{#iterative-filtering}
 
 標準フィルタリングのプロセスは、検索範囲を効果的に小さな範囲に絞り込みます。ただし、過度に複雑なフィルタリング式を使用すると、検索レイテンシーが非常に高くなる可能性があります。そのような場合には、反復フィルタリングを代替手段として使用でき、スカラーフィルタリングのワークロードを削減できます。
@@ -56,7 +70,7 @@ Zilliz Cloud では、フィルタリング検索は、フィルタリングを�
 
 ## 例\{#examples}
 
-This section demonstrates how to conduct a filtered search. Code snippets in this section assume you already have the following entities in your コレクション. Each entity has four fields, namely **id**, **vector**, **color**, and **likes**. The examples use a loaded コレクション named `my_collection` with a five-dimensional `vector` field indexed with the `COSINE` metric.
+このセクションでは、フィルタリング検索を実行する方法を示します。このセクションのコードスニペットは、コレクションに以下のエンティティがすでに存在することを前提としています。各エンティティには、**id**、**ベクトル**、**color**、**likes** の 4 つのフィールドがあります。例では、`COSINE` メトリクスでインデックス付けされた 5 次元の `vector` フィールドを持つ、ロード済みの `my_collection` という名前のコレクションを使用します。
 
 ```json
 [
@@ -84,7 +98,6 @@ This section demonstrates how to conduct a filtered search. Code snippets in thi
 ### 標準フィルタリングを使用した検索\{#search-with-standard-filtering}
 
 以下のコードスニペットは、標準フィルタリングを使用した検索を示しています。次のコードスニペットのリクエストには、フィルタリング条件といくつかの出力フィールドが含まれています。
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -413,7 +426,6 @@ zilliz vector search \
 
 </Tabs>
 
-
 検索リクエストに含まれるフィルタリング条件は `color like "red%" and likes > 50` です。これは and 演算子を使用して 2つの条件を含めています。1つ目は、`color` フィールドの値が `red` で始まるエンティティを対象とし、もう一方は、`likes` フィールドの値が `50` より大きいエンティティを対象としています。これらの条件を満たすエンティティは 2つだけです。top-K を `5` に設定すると、Zilliz Cloud はこれら 2つのエンティティとクエリベクトルとの距離を計算し、検索結果として返します。
 
 次の例は、例示用のコサインスコアを含む Python の結果の形式を示しています。スコアは浮動小数点の精度によって変動する可能性があります。要求した出力フィールドのみが `entity` に表示されます。REST の例では、これらのフィールドは各ヒットのトップレベルで返されます。
@@ -444,7 +456,6 @@ zilliz vector search \
 ### 反復フィルタリングを使用した検索\{#search-with-iterative-filtering}
 
 反復フィルタリングを使用してフィルタリング検索を実行するには、次のようにします。
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -788,4 +799,3 @@ zilliz vector search \
 </TabItem>
 
 </Tabs>
-

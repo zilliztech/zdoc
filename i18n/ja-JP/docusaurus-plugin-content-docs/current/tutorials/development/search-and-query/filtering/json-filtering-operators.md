@@ -40,6 +40,16 @@ Zilliz Cloud は、JSON データのフィルタリングとクエリに役立�
 
 - [`JSON_CONTAINS_ANY(identifier, expr)`](#jsoncontainsany): JSON 式の少なくとも 1 つのメンバーがフィールド内に存在するエンティティをフィルタリングします。
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+一般的なメンバーシップ演算子 `in` と `not in` は、JSON キーに対しても機能します。エンティティの JSON フィールドにキーが存在しない場合、SQL の三値論理ではどちらの演算子も UNKNOWN と評価され、そのエンティティは返されません。`metadata["k"] not in ["a", "b"]` は、`metadata` フィールドにキー `k` がないエンティティとは一致しません。詳細は、[Nullable フィールド](./nullable-fields) を参照してください。
+
+</Admonition>
+
+</NextChannel>
+
 実際のシナリオでこれらの演算子をどのように適用できるかを、例を交えて確認します。
 
 ## JSON_CONTAINS\{#jsoncontains}
