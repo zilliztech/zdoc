@@ -47,6 +47,8 @@ await milvusClient.alterCollectionProperties({
 
 **PARAMETERS:**
 
+<NextChannel action="exclude">
+
 - **db_name** (*string*)
 
     対象のコレクションを保持するデータベースの名前です。
@@ -81,6 +83,54 @@ await milvusClient.alterCollectionProperties({
 
     これを **None** に設定すると、レスポンスが返るか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **db_name** (*string*)
+
+    対象のコレクションを保持するデータベースの名前です。
+
+- **collection_name** (*string*)
+
+    **[REQUIRED]**
+
+    エイリアスを再割り当てする対象コレクションの名前です。
+
+- **delete_keys** (*string[]*)
+
+    削除するプロパティ。
+
+- **properties** (*Properties*)
+
+    **[REQUIRED]**
+
+    変更するプロパティとその期待値を、TypeScript の **Record** で指定します。指定可能な値は以下のとおりです。
+
+    - **コレクション.ttl.seconds** (*number*)
+
+        コレクションの Time-to-live（TTL）を秒単位で指定します。
+
+    - **mmap.enabled** (*boolean*)
+
+        コレクション内のすべてのフィールドの生データとインデックスに対して mmap を有効にするかどうかです。
+
+    - **コレクション.replica.number** (*number*)
+
+        コレクションのレプリカ数です。Milvus は、コレクションをロードするときにこの値をデフォルトのレプリカ数として使用し、ロード済みのコレクションでこのプロパティを変更すると、コレクションを解放して再ロードすることなく、レプリカをその場でサイズ変更します。
+
+    - **コレクション.resource_groups** (*string*)
+
+        コレクションのレプリカをホストするリソースグループです。空白を入れず、カンマで区切った文字列で指定します（例：**rg1,rg2**）。Milvus は、これらのリソースグループにレプリカをロードし、ロード済みのコレクションでこのプロパティを変更すると、指定したリソースグループ間でレプリカをその場で再配分します。詳細については、[Manage Resource Groups](https://milvus.io/docs/resource_group.md) を参照してください。
+
+- **timeout** (*number*)  
+
+    この操作のタイムアウト時間。 
+
+    これを **None** に設定すると、レスポンスが返るか、何らかのエラーが発生した時点でこの操作はタイムアウトします。
+
+</NextChannel>
+
 **戻り値:**
 
 *Promise\<ResStatus\>*
@@ -109,7 +159,6 @@ await milvusClient.alterCollectionProperties({
 
     報告されたエラーの理由を示します。この操作が成功した場合は空文字列のままです。
 
-
 **例外:**
 
 - **Error**
@@ -117,6 +166,8 @@ await milvusClient.alterCollectionProperties({
     この操作中に何らかのエラーが発生した場合、この例外が発生します。
 
 ## Example\{#example}
+
+<NextChannel action="exclude">
 
 ```javascript
 const milvusClient = new MilvusClient({
@@ -129,3 +180,26 @@ const resStatus = await milvusClient.alterCollectionProperties({
 });
 ```
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```javascript
+const milvusClient = new MilvusClient({
+    address: 'YOUR_CLUSTER_ENDPOINT',
+    token: 'YOUR_CLUSTER_TOKEN',
+});
+const resStatus = await milvusClient.alterCollectionProperties({
+    collection_name: 'my-collection',
+    properties: {"collection.ttl.seconds": 18000}
+});
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it
+const scaleStatus = await milvusClient.alterCollectionProperties({
+    collection_name: 'my-collection',
+    properties: {"collection.replica.number": 2, "collection.resource_groups": "rg1,rg2"}
+});
+```
+
+</NextChannel>

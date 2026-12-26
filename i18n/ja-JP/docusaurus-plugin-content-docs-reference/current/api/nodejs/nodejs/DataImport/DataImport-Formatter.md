@@ -27,7 +27,7 @@ displayed_sidebar: nodeSidebar
 
 # Formatter
 
-このインターフェースは、バッファリングされた `BulkWriter` のカラムを1つ以上のファイルにシリアル化します。SDK は JSON 形式と Parquet 形式のフォーマッター実装を提供します。
+このインターフェースは、バッファリングされた `BulkWriter` のカラムを1つ以上のファイルにシリアル化します。SDK は JSON 形式と Parquet 形式のフォーマッター実装を提供します。Parquet フォーマッターは、`persist` が呼び出されたときに `@shanghaikid/parquetjs` を遅延読み込みし、SDK の起動パスに Parquet の依存関係ツリーを含めません。
 
 ```typescript
 interface Formatter

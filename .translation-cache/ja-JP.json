@@ -6946,9 +6946,9 @@
       "translatedAt": "2026-12-07T09:43:47.114Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionProperties.md": {
-      "sourceHash": "8a6d5867d8e6dd5b47ccd2c985ffc022604fa29c260679750a791f9cab728c4b",
+      "sourceHash": "67d4268122afd69f378958d608a44301c78321b41e3699bdda60bf3d4d000ac2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/Collections/Collections-alterCollectionProperties.md",
-      "translatedAt": "2026-12-07T09:43:47.114Z"
+      "translatedAt": "2026-12-26T07:47:32.519Z"
     },
     "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionSchema.md": {
       "sourceHash": "0efb029e9dd2cfab4bab0bbe8f41d76924e8a0ace9ebe69adf4cf48ee5b9a439",
@@ -7101,9 +7101,9 @@
       "translatedAt": "2026-11-18T17:00:07.283Z"
     },
     "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-Formatter.md": {
-      "sourceHash": "9bd6d5449533c84337304770c8db0526f2de8b58aa1faa7cdf0f5189d9d0a7de",
+      "sourceHash": "4c681ed43938b55a0c45a6a563ed4224fe5ac8c8603c315acff0ce3ff991e3fe",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/nodejs/nodejs/DataImport/DataImport-Formatter.md",
-      "translatedAt": "2026-12-16T11:44:18.279Z"
+      "translatedAt": "2026-12-26T07:47:32.519Z"
     },
     "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-HttpImportCreateReq.md": {
       "sourceHash": "bcd0dd3790a551814a4f19f341f4213ecb13cb15321e45481c2216b43554f3cd",
