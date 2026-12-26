@@ -19,3 +19,12 @@ transforms:
   - operation: remove
     target:
       block: jieba-dict-file-section
+  # Wholesale table replace: every cell carries verbatim except the
+  # version-bearing "Available from Milvus 3.0.8." phrase, which the cloud
+  # table drops (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: jieba-position-mode-table
+    content:
+      file: cloud-jieba-position-mode-table.md

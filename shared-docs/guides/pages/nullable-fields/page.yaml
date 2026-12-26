@@ -22,3 +22,12 @@ transforms:
       block: nullable-structarray-scope
     content:
       file: cloud-structarray-scope.md
+  # The engine fix version is a managed-engine fact on Cloud; the client
+  # requirements (PyMilvus/Go/RESTful) stay because clients are versioned
+  # independently (block exists on the next pin only).
+  - operation: replace
+    channel: next
+    target:
+      block: nullable-element-nullable-note
+    content:
+      file: cloud-element-nullable-note.md
