@@ -49,7 +49,7 @@ import TabItem from '@theme/TabItem';
 
 有关表达式语法，请参见 [基础运算符](./basic-filtering-operators) 和 [模式匹配](./pattern-match)。
 
-范围评估可能会访问多个已建立索引的字符串。后缀、子串、通用 `LIKE` 和正则表达式模式也可以根据已建立索引的字符串进行评估，但它们可能需要访问许多不同的值。对于子串或正则表达式工作负载，请使用 [FMINDEX](./fmindex-index-type) 和 [NGRAM](./ngram-index-type) 各自的模式匹配规则进行比较。
+范围评估可能会访问多个已建立索引的字符串。后缀、子串、通用 `LIKE` 和正则表达式模式也可以根据已建立索引的字符串进行评估，但它们可能需要访问许多不同的值。对于子串或正则表达式工作负载，请使用 FMINDEX 和 [NGRAM](./ngram-index-type) 各自的模式匹配规则进行比较。
 
 <a id="best-practices"></a>
 <a id="Best-practices"></a>

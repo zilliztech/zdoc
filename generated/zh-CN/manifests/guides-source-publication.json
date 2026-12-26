@@ -1102,7 +1102,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "sha256": "951be25fca531e8f07e87bf5f1fa682221f45945f8f3f1627fe4dde59285a100",
+      "sha256": "88fae95030e1dd6e6699ec80b6cfd1854b21cb18f9deadb69eb395d1b48422ba",
       "docToken": "zh-ngram-index-type",
       "revisionId": null
     },
@@ -1114,7 +1114,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "a2cf6d246208e2ef01d460d353bd7a3f757d19d4e7b8fa6654afa762d64f5162",
+      "sha256": "42e0fbf5bf3fa1c364757e0d7e0ad54a51de7d9aa5154d3d1bd80f2a804b6dfd",
       "docToken": "zh-scalar-index-overview",
       "revisionId": null
     },
@@ -1126,7 +1126,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/trie-index-type.md",
-      "sha256": "8e56ce36df4ae1c7dd42c62ade35d9d3ab5e3cf599f79133391be0f9562fd9b6",
+      "sha256": "249941fa7201dd0f15cfd99d383c26ad81f149a304441b6e45550491fb84fd7d",
       "docToken": "zh-trie-index-type",
       "revisionId": null
     },
@@ -2836,7 +2836,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/ngram-index-type.md",
-      "sha256": "080bbe2c5e11efcf90b6c9be6a8227221bcfe47a912750661d835478792d8192",
+      "sha256": "56f2ab782fa2b08bcd7f140802b90a2c1dd8f08a23d5fd70ebdf76910c5f36cb",
       "docToken": "zh-ngram-index-type",
       "revisionId": null
     },
@@ -2848,7 +2848,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "bc2d2fb93abfb78fea94c1770d67f651167262aea327519fdfd253977d2d8904",
+      "sha256": "1878095ec52691e1869988b1e68b4cc4bfe4a3fa5b614d9cfc0b12991c885fac",
       "docToken": "zh-scalar-index-overview",
       "revisionId": null
     },
@@ -2860,7 +2860,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/trie-index-type.md",
-      "sha256": "32b95421f03e353b48b5a85aea95f160d2ab04199c4bc3b66edb64213be3e641",
+      "sha256": "375009d99497d60ebd28b2cf271b759cff78da5edbb6631377ef4da3673c9ab9",
       "docToken": "zh-trie-index-type",
       "revisionId": null
     },

@@ -45,7 +45,7 @@ import Admonition from '@theme/Admonition';
 | [STL_SORT](./slt-sort-index-type) | 值查找和范围过滤。 |
 | [TRIE](./trie-index-type) | 对 `VARCHAR` 字段进行精确字符串查找和前缀匹配。 |
 | [NGRAM](./ngram-index-type) | 对 `VARCHAR` 字段和 JSON 字符串路径进行 LIKE 和符合条件的正则过滤。 |
-| [FMINDEX](./fmindex-index-type) | 对 `VARCHAR` 字段进行精确锚定的 LIKE 匹配和符合条件的正则过滤（Milvus 3.0.7 或更高版本）。 |
+| FMINDEX | 对 `VARCHAR` 字段进行精确锚定的 LIKE 匹配和符合条件的正则过滤（Milvus 3.0.7 或更高版本）。 |
 | [RTREE](./rtree-index-type) | 对 `GEOMETRY` 字段进行空间过滤。 |
 
 在创建索引之前，请查看下方的字段兼容性表和所选索引支持的过滤条件。
@@ -113,7 +113,7 @@ import Admonition from '@theme/Admonition';
 | --- | --- |
 | 精确字符串查找和前缀匹配 | [TRIE](./trie-index-type#Queries-accelerated-by-TRIE)、[STL_SORT](./slt-sort-index-type#Queries-accelerated-by-STLSORT) 或 [INVERTED](./inverted-index-type#Queries-accelerated-by-INVERTED)。 |
 | 少量不同字符串值 | [BITMAP](./bitmap-index-type#Queries-accelerated-by-BITMAP)；模式会基于索引值进行求值。 |
-| 带有合适固定字面量的 LIKE 或正则 | 在 `VARCHAR` 字段上使用 [FMINDEX](./fmindex-index-type#Queries-accelerated-by-FMINDEX)（Milvus 3.0.7 或更高版本；精确锚定的 `LIKE` 无需复核，一般 `LIKE` 和正则需进行候选复核），或在 `VARCHAR` 字段和 JSON 字符串路径上使用 [NGRAM](./ngram-index-type#Queries-accelerated-by-NGRAM)（受 gram 长度和复核条件限制）。 |
+| 带有合适固定字面量的 LIKE 或正则 | 在 `VARCHAR` 字段上使用 FMINDEX（Milvus 3.0.7 或更高版本；精确锚定的 `LIKE` 无需复核，一般 `LIKE` 和正则需进行候选复核），或在 `VARCHAR` 字段和 JSON 字符串路径上使用 [NGRAM](./ngram-index-type#Queries-accelerated-by-NGRAM)（受 gram 长度和复核条件限制）。 |
 | 没有可用固定字面量的正则 | 查询可以扫描数据或评估大量索引值；请查看所选索引的条件。 |
 
 `VARCHAR` 字段上的范围查询使用字符串排序，即使字符串包含数字也是如此。索引的使用取决于查询规划、可提取的字面量、基数和数据分布。有关规划规则，请参见 [模式匹配](./pattern-match#accelerate-pattern-matching-with-indexes)。对于 JSON 字符串路径，请查看 [JSON 索引](./json-indexing) 中的路径和类型转换要求。

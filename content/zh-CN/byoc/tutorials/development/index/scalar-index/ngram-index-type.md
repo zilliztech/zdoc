@@ -64,7 +64,7 @@ import TabItem from '@theme/TabItem';
 
 ### 使用说明\{#usage-notes}
 
-N-gram 分解基于字符，与语言无关，并包含空格和标点符号。它会保留大小写。更宽的 gram 范围会产生更多的 gram 和更大的索引；当内存紧张时，对于大型倒排列表，可考虑使用 [mmap](./use-mmap)。对于仅使用 `VARCHAR` 的工作负载（Milvus 3.0.7 或更高版本），当关键需求是在不进行候选复核的情况下进行精确锚定 `LIKE` 匹配时，请对比 [FMINDEX](./fmindex-index-type)。
+N-gram 分解基于字符，与语言无关，并包含空格和标点符号。它会保留大小写。更宽的 gram 范围会产生更多的 gram 和更大的索引；当内存紧张时，对于大型倒排列表，可考虑使用 [mmap](./use-mmap)。对于仅使用 `VARCHAR` 的工作负载（Milvus 3.0.7 或更高版本），当关键需求是在不进行候选复核的情况下进行精确锚定 `LIKE` 匹配时，请对比 FMINDEX。
 
 <Admonition type="info" icon="📘" title="说明">
 

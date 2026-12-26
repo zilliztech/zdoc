@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-26T03:25:28.115Z",
+  "generated_at": "2026-12-26T08:19:28.341Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -2062,7 +2062,7 @@
         "group": "guides",
         "page": "trie-index-type",
         "page_url": "tutorials/development/index/scalar-index/trie-index-type",
-        "inputs_sha256": "b421f2cab5e3cf2ddff20bc0d214cead3669b894b353b5cc195e697b0da0392c",
+        "inputs_sha256": "76156e41e40fb06b9f0f49931c787f979cbf94440742443ed9266bbe482efdbb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
       }
     },
@@ -2195,7 +2195,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "488323d6e96b24ce9f9c3cf481f0e9f821691fa60a9af21828524a699e47caab",
+        "inputs_sha256": "e87752e739964f5c77e5e54de54676b02ccbb0a0e90afa1e0ba8261e60991d8e",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
@@ -11288,7 +11288,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "9e0df633816402877c76c42fb1e1b068954b13b17d8f5b5ff4f2d185b1f3136a",
+        "inputs_sha256": "b5d9292c58667a77aa5bf74b2f2aee8899fd4a7951ac2823e7bc8acab59d5de6",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       }
     },
@@ -16344,7 +16344,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "39e653d55f7903883253f032aea07bf4cd94509d3138da4b5ca33994d00ca327",
+        "inputs_sha256": "e4adc92886ed5c4373652e9a7c3118e03510753468c008d018cec0669f21f268",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       }
     },
@@ -20540,7 +20540,7 @@
         "group": "guides",
         "page": "ngram-index-type",
         "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
-        "inputs_sha256": "9e0df633816402877c76c42fb1e1b068954b13b17d8f5b5ff4f2d185b1f3136a",
+        "inputs_sha256": "b5d9292c58667a77aa5bf74b2f2aee8899fd4a7951ac2823e7bc8acab59d5de6",
         "record": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json"
       }
     },
@@ -22046,7 +22046,7 @@
         "group": "guides",
         "page": "scalar-index-overview",
         "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
-        "inputs_sha256": "39e653d55f7903883253f032aea07bf4cd94509d3138da4b5ca33994d00ca327",
+        "inputs_sha256": "e4adc92886ed5c4373652e9a7c3118e03510753468c008d018cec0669f21f268",
         "record": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json"
       }
     },
@@ -22108,7 +22108,7 @@
         "group": "guides",
         "page": "trie-index-type",
         "page_url": "tutorials/development/index/scalar-index/trie-index-type",
-        "inputs_sha256": "b421f2cab5e3cf2ddff20bc0d214cead3669b894b353b5cc195e697b0da0392c",
+        "inputs_sha256": "76156e41e40fb06b9f0f49931c787f979cbf94440742443ed9266bbe482efdbb",
         "record": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json"
       }
     },
@@ -22449,7 +22449,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "488323d6e96b24ce9f9c3cf481f0e9f821691fa60a9af21828524a699e47caab",
+        "inputs_sha256": "e87752e739964f5c77e5e54de54676b02ccbb0a0e90afa1e0ba8261e60991d8e",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },

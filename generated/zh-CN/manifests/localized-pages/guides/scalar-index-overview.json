@@ -5,8 +5,8 @@
   "page": "scalar-index-overview",
   "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
   "inputs": {
-    "master_commit": "b6f19b8599cd6085ad39e49fe4d1b4cb5aa74c1e",
-    "dev_commit": "bb3c11d9985e889d772fa68a7c24a9e3bb748302",
+    "master_commit": "abb72f345849cdaddf3f553d32ee18dd1a5d90ad",
+    "dev_commit": "e79903f93851f86b352744afa787625b722b3fe5",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/scalar-index-overview/.baseline.json",
-        "sha256": "a2bbf45726ae92087bfd934f73c2a80f3bd7073eeeeafb2c386b8d7d9721ef60"
+        "sha256": "7b2b4038594b1f12d1443bd6ab7741303e743eca94812d60b21d1d57a6f44d16"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/scalar-index-overview/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/scalar-index-overview/source.md",
-        "sha256": "2d4a7ab90e657ccd93462b2f97fbbec2e2ca8acd5f134fa843666fc5e0aedde5"
+        "sha256": "bcbed5f05a609276cb6bc9cc73881e51f0d61119aa595c2aa966c6408fba3c09"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-    "sha256": "bc2d2fb93abfb78fea94c1770d67f651167262aea327519fdfd253977d2d8904"
+    "sha256": "1878095ec52691e1869988b1e68b4cc4bfe4a3fa5b614d9cfc0b12991c885fac"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "bc2d2fb93abfb78fea94c1770d67f651167262aea327519fdfd253977d2d8904"
+      "sha256": "1878095ec52691e1869988b1e68b4cc4bfe4a3fa5b614d9cfc0b12991c885fac"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/scalar-index-overview.md",
-      "sha256": "a2cf6d246208e2ef01d460d353bd7a3f757d19d4e7b8fa6654afa762d64f5162"
+      "sha256": "42e0fbf5bf3fa1c364757e0d7e0ad54a51de7d9aa5154d3d1bd80f2a804b6dfd"
     }
   ],
   "channel": null,
-  "fetch_run_id": "51748411200",
+  "fetch_run_id": "51919826811",
   "reference_record_id": "tocf3bba2484543e4cd0563d769"
 }

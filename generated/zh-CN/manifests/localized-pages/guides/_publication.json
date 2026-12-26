@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "36aecf66774860b4e5051098a9f9578da7d02866cd1826504b180e0af1e3789b",
+  "effective_sha256": "98bd6eee3f39bb3dcda2cb6a22894d45a1258d19919f7d96d232d8953477e01e",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1257,7 +1257,7 @@
       "page": "ngram-index-type",
       "page_url": "tutorials/development/index/scalar-index/ngram-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/ngram-index-type.json",
-      "output_sha256": "080bbe2c5e11efcf90b6c9be6a8227221bcfe47a912750661d835478792d8192"
+      "output_sha256": "56f2ab782fa2b08bcd7f140802b90a2c1dd8f08a23d5fd70ebdf76910c5f36cb"
     },
     {
       "page": "notice-on-config-changes",
@@ -1635,7 +1635,7 @@
       "page": "scalar-index-overview",
       "page_url": "tutorials/development/index/scalar-index/scalar-index-overview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/scalar-index-overview.json",
-      "output_sha256": "bc2d2fb93abfb78fea94c1770d67f651167262aea327519fdfd253977d2d8904"
+      "output_sha256": "1878095ec52691e1869988b1e68b4cc4bfe4a3fa5b614d9cfc0b12991c885fac"
     },
     {
       "page": "scale-global-cluster",
@@ -1881,7 +1881,7 @@
       "page": "trie-index-type",
       "page_url": "tutorials/development/index/scalar-index/trie-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/trie-index-type.json",
-      "output_sha256": "32b95421f03e353b48b5a85aea95f160d2ab04199c4bc3b66edb64213be3e641"
+      "output_sha256": "375009d99497d60ebd28b2cf271b759cff78da5edbb6631377ef4da3673c9ab9"
     },
     {
       "page": "truncate-collection",
