@@ -6,7 +6,7 @@ added_since: FALSE
 last_modified: FALSE
 deprecate_since: FALSE
 notebook: FALSE
-description: "1 つのエンティティに構造化要素の順序付きリストを格納する必要がある場合は、StructArray フィールドを作成します。各 Struct 要素は同じスキーマに従い、スカラーサブフィールド、ベクトルサブフィールド、およびスカラー配列サブフィールドを含めることができます。 | BYOC"
+description: "1つのエンティティに構造化された要素の順序付きリストを含める必要がある場合は、StructArray フィールドを作成します。各 Struct 要素は同じスキーマに従い、スカラーサブフィールド、ベクトルサブフィールド、およびスカラー配列サブフィールドを含めることができます。 | BYOC"
 type: origin
 displayed_sidebar: default
 token: shared-create-struct-array
@@ -21,26 +21,26 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # StructArray フィールドを作成する
-1 つのエンティティに構造化要素の順序付きリストを格納する必要がある場合は、StructArray フィールドを作成します。StructArray フィールドは、要素タイプが Struct である Array フィールドです。各 Struct 要素は同じスキーマに従い、スカラーサブフィールド、ベクトルサブフィールド、およびスカラー配列サブフィールドを含めることができます。
 
+1つのエンティティに構造化された要素の順序付きリストを含める必要がある場合は、StructArray フィールドを作成します。StructArray フィールドは、要素型が Struct の Array フィールドです。各 Struct 要素は同じスキーマに従い、スカラーサブフィールド、ベクトルサブフィールド、およびスカラー配列サブフィールドを含めることができます。
 
-このページでは、Struct スキーマを定義し、それを StructArray フィールドとして追加し、後で検索やフィルタリングに使用するサブフィールドを選択する方法と、データを挿入またはインデックス作成する前に適用されるスキーマルールについて説明します。
+このページでは、Struct スキーマを定義して StructArray フィールドとして追加し、後で検索やフィルタリングに使用するサブフィールドを選択し、データを挿入またはインデックス化する前に適用されるスキーマルールについて説明します。
 
 ## 事前準備\{#before-you-begin}
 
-Zilliz Cloud では、Dedicated クラスターとオンデマンドクラスターで、NULL 許容の StructArray フィールドと StructArray フィールドの動的追加がサポートされています。動的に追加する StructArray フィールドは NULL 許容である必要があります。NULL 許容のベクトル配列、要素レベルの null 値、スカラーの `ARRAY` サブフィールド、および StructArray サブフィールドの追加または削除は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。これらの機能は、オンデマンドクラスターではまだ利用できません。
+Zilliz Cloud では、null 許容の StructArray フィールドと StructArray フィールドの動的追加は、Dedicated クラスターおよびオンデマンドクラスターでサポートされています。動的に追加する StructArray フィールドは null 許容である必要があります。null 許容のベクトル配列、要素レベルの null 値、スカラー `ARRAY` サブフィールド、および StructArray サブフィールドの追加または削除は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされています。これらの機能は、オンデマンドクラスターではまだ使用できません。
 
-作成、NULL 許容での作成、要素 null での作成、およびフィールド追加の例は、それぞれ代替ワークフローです。同じコレクションに対して順番に実行しないでください。後続の例では、選択した言語のクライアント初期化を再利用してください。
+作成、null 許容への作成、要素 null の作成、およびフィールド追加の各例は、代替ワークフローです。同じコレクションに対して順番に実行しないでください。後の例では、選択した言語のクライアント初期化を再利用してください。
 
-このページでは、`tech_articles` という名前のコレクションを使用します。各エンティティは 1 つの技術記事を表し、`chunks` フィールドはチャンクレベルのデータを Struct 要素として格納します。
+このページでは、`tech_articles` という名前のコレクションを使用します。各エンティティは 1 つのテクニカル記事を表し、`chunks` フィールドにはチャンクレベルのデータが Struct 要素として格納されます。
 
 | フィールド | 型 | 用途 |
 | --- | --- | --- |
 | `doc_id` | `INT64` | 記事の主キーです。 |
 | `title` | `VARCHAR` | 記事のタイトルです。 |
 | `category` | `VARCHAR` | 記事レベルのカテゴリです。 |
-| `title_vector` | `FLOAT_VECTOR` | 記事レベルのベクトルフィールドです。後でハイブリッド検索の例で使用します。 |
-| `chunks` | `ARRAY` | チャンクレベルのテキスト、メタデータ、埋め込みを格納する StructArray フィールドです。 |
+| `title_vector` | `FLOAT_VECTOR` | 記事レベルのベクトルフィールドで、後でハイブリッド検索の例で使用します。 |
+| `chunks` | `ARRAY` | チャンクレベルのテキスト、メタデータ、および埋め込みを格納する StructArray フィールドです。 |
 
 `chunks` StructArray フィールドには、以下のサブフィールドが含まれます。
 
@@ -49,48 +49,46 @@ Zilliz Cloud では、Dedicated クラスターとオンデマンドクラスタ
 | `text` | `VARCHAR` | チャンクのテキストです。 |
 | `section` | `VARCHAR` | `index`、`search`、`filter` などのセクション名です。 |
 | `page` | `INT64` | チャンクのページ番号または論理位置です。 |
-| `quality_score` | `FLOAT` | スカラーフィルタリングと範囲の例で使用されるチャンクレベルのスコアです。 |
-| `has_code` | `BOOL` | チャンクにコードが含まれているかどうかです。 |
+| `quality_score` | `FLOAT` | スカラーフィルタリングおよび範囲の例で使用する、チャンクレベルのスコアです。 |
+| `has_code` | `BOOL` | チャンクにコードが含まれているかどうかを示します。 |
 | `emb_list_vector` | `FLOAT_VECTOR` | `MAX_SIM*` メトリクスを使用した EmbeddingList 検索用のベクトルサブフィールドです。 |
 | `emb` | `FLOAT_VECTOR` | 通常のベクトルメトリクスを使用した要素レベル検索用のベクトルサブフィールドです。 |
 
 <Admonition type="info" icon="📘" title="Notes">
 
-ベクトルフィールドまたはベクトルサブフィールドは、1 つのインデックスのみを受け付けます。EmbeddingList 検索と要素レベル検索の両方が必要な場合は、2 つの個別のベクトルサブフィールドを定義します。この例では、`chunks[emb_list_vector]` は EmbeddingList 検索用、`chunks[emb]` は要素レベル検索用です。
+ベクトルフィールドまたはベクトルサブフィールドには、1つのインデックスだけを設定できます。EmbeddingList 検索と要素レベル検索の両方が必要な場合は、2つの別個のベクトルサブフィールドを定義します。この例では、`chunks[emb_list_vector]` は EmbeddingList 検索用、`chunks[emb]` は要素レベル検索用です。
 
 </Admonition>
 
-## サポートされるサブフィールドのデータ型\{#supported-subfield-data-types}
+## サポートされるサブフィールドデータ型\{#supported-subfield-data-types}
 
-StructArray フィールドは、Struct の各サブフィールドに 1 つの配列値を格納します。Struct スキーマを定義するときは、サポートされているスカラー、スカラー配列、ベクトルの各ファミリーからサブフィールド型を選択します。
+StructArray フィールドは、各 Struct サブフィールドに 1 つの配列値を格納します。Struct スキーマを定義するときは、サポートされているスカラー、スカラー配列、およびベクトルの各ファミリーからサブフィールド型を選択します。
 
-
-| Struct サブフィールドの物理型 | サポート | 注意 |
+| Struct サブフィールドの物理型 | サポート | 備考 |
 | --- | --- | --- |
-| Array&lt;Bool&gt; | サポート対象 | サブフィールドを `DataType.BOOL` として定義します。 |
-| Array&lt;Int8/Int16/Int32/Int64&gt; | サポート対象 | サブフィールドを `DataType.INT8`、`DataType.INT16`、`DataType.INT32`、`DataType.INT64` のいずれかとして定義します。 |
-| Array&lt;Float/Double&gt; | サポート対象 | サブフィールドを `DataType.FLOAT` または `DataType.DOUBLE` として定義します。 |
-| Array&lt;VarChar&gt; | サポート対象 | サブフィールドを `DataType.VARCHAR` として定義し、`max_length` を設定します。 |
-| ArrayOfVector&lt;FloatVector&gt; | サポート対象 | サブフィールドを `DataType.FLOAT_VECTOR` として定義し、`dim` を設定します。 |
-| ArrayOfVector&lt;Float16Vector&gt; | サポート対象 | サブフィールドを `DataType.FLOAT16_VECTOR` として定義し、`dim` を設定します。 |
-| ArrayOfVector&lt;BFloat16Vector&gt; | サポート対象 | サブフィールドを `DataType.BFLOAT16_VECTOR` として定義し、`dim` を設定します。 |
-| ArrayOfVector&lt;Int8Vector&gt; | サポート対象 | サブフィールドを `DataType.INT8_VECTOR` として定義し、`dim` を設定します。 |
-| ArrayOfVector&lt;BinaryVector&gt; | サポート対象 | サブフィールドを `DataType.BINARY_VECTOR` として定義し、`dim` を設定します。 |
-| ArrayOfVector&lt;SparseFloatVector&gt; | 非サポート | スパースベクトルサブフィールドは StructArray フィールドではサポートされていません。 |
+| Array&lt;Bool&gt; | サポート | サブフィールドを `DataType.BOOL` として定義します。 |
+| Array&lt;Int8/Int16/Int32/Int64&gt; | サポート | サブフィールドを `DataType.INT8`、`DataType.INT16`、`DataType.INT32`、または `DataType.INT64` として定義します。 |
+| Array&lt;Float/Double&gt; | サポート | サブフィールドを `DataType.FLOAT` または `DataType.DOUBLE` として定義します。 |
+| Array&lt;VarChar&gt; | サポート | サブフィールドを `DataType.VARCHAR` として定義し、`max_length` を設定します。 |
+| ArrayOfVector&lt;FloatVector&gt; | サポート | サブフィールドを `DataType.FLOAT_VECTOR` として定義し、`dim` を設定します。 |
+| ArrayOfVector&lt;Float16Vector&gt; | サポート | サブフィールドを `DataType.FLOAT16_VECTOR` として定義し、`dim` を設定します。 |
+| ArrayOfVector&lt;BFloat16Vector&gt; | サポート | サブフィールドを `DataType.BFLOAT16_VECTOR` として定義し、`dim` を設定します。 |
+| ArrayOfVector&lt;Int8Vector&gt; | サポート | サブフィールドを `DataType.INT8_VECTOR` として定義し、`dim` を設定します。 |
+| ArrayOfVector&lt;BinaryVector&gt; | サポート | サブフィールドを `DataType.BINARY_VECTOR` として定義し、`dim` を設定します。 |
+| ArrayOfVector&lt;SparseFloatVector&gt; | 非サポート | スパースベクトルサブフィールドは、StructArray フィールドではサポートされていません。 |
 | Array&lt;String&gt; | 非サポート | `String` ではなく `VARCHAR` を使用します。 |
-| Array&lt;JSON&gt; | 非サポート | JSON サブフィールドは StructArray フィールドではサポートされていません。 |
-| Array&lt;Geometry&gt; | 非サポート | Geometry サブフィールドと GIS 関数は StructArray フィールドではサポートされていません。 |
-| Array&lt;Text&gt; | 非サポート | Text サブフィールドは StructArray フィールドではサポートされていません。 |
-| Array&lt;Timestamptz&gt; | 非サポート | Timestamptz サブフィールドと時間固有の式は StructArray フィールドではサポートされていません。 |
-| Array&lt;Array&gt; | サポート対象 | サブフィールドを、スカラー `element_type` と内部配列用の `max_capacity` を指定した `DataType.ARRAY` として定義します。各 Struct 要素は 1 つの内部配列を保持します。 |
-| `Array` の `Array` の `Array`、ベクトルの `Array`、`Struct`、または `ArrayOfStruct` | 非サポート | Struct 内の配列のネストは 1 レベルに制限され、内部配列はベクトルを保持できず、Struct にネストされた Struct または Array-of-Struct サブフィールドを含めることはできません。 |
+| Array&lt;JSON&gt; | 非サポート | JSON サブフィールドは、StructArray フィールドではサポートされていません。 |
+| Array&lt;Geometry&gt; | 非サポート | Geometry サブフィールドおよび GIS 関数は、StructArray フィールドではサポートされていません。 |
+| Array&lt;Text&gt; | 非サポート | Text サブフィールドは、StructArray フィールドではサポートされていません。 |
+| Array&lt;Timestamptz&gt; | 非サポート | Timestamptz サブフィールドおよび時間固有の式は、StructArray フィールドではサポートされていません。 |
+| Array&lt;Array&gt; | サポート | サブフィールドを、スカラーの `element_type` と内部配列用の `max_capacity` を指定した `DataType.ARRAY` として定義します。その後、各 Struct 要素は 1 つの内部配列を保持します。 |
+| `Array` of `Array` of `Array`, `Array` of ベクトル, `Struct`, or `ArrayOfStruct` | 非サポート | Struct 内の配列ネストは 1 レベルに制限され、内部配列はベクトルを保持できず、Struct にネストされた Struct サブフィールドまたは Array-of-Struct サブフィールドを含めることはできません。 |
 
-
-バージョン固有のサポート、null 許容の動作、その他の制限については、[StructArray Limits](./struct-array-limits) を参照してください。
+バージョン固有のサポート、null 許容動作、およびその他の制限については、[StructArray の制限](./struct-array-limits) を参照してください。
 
 ## StructArray フィールドを含むコレクションを作成する\{#create-a-collection-with-a-structarray-field}
 
-StructArray フィールドを作成するには、まず各要素が使用する Struct スキーマを定義します。次に、Array フィールドを追加し、その要素タイプを Struct に設定します。
+StructArray フィールドを作成するには、まず各要素で使用する Struct スキーマを定義します。次に、Array フィールドを追加し、その要素型を Struct に設定します。
 
 1. コレクションスキーマを作成します。
 
@@ -102,7 +100,7 @@ StructArray フィールドを作成するには、まず各要素が使用す�
 
 5. `element_type=DataType.STRUCT` を指定して Array フィールドを追加します。
 
-6. `struct_schema` を Struct スキーマに設定します。
+6. `struct_schema` に Struct スキーマを設定します。
 
 7. `max_capacity` を設定して、各エンティティがフィールドに格納できる Struct 要素の数を制限します。
 
@@ -648,8 +646,7 @@ curl --request POST \
 
 ## スカラー配列サブフィールドを追加する\{#add-a-scalar-array-subfield}
 
-Struct サブフィールドはスカラー `ARRAY` にできます。各 Struct 要素は、たとえば各チャンクのタグのリストなど、1 つの内部配列を保持します。サブフィールドは、`DataType.ARRAY`、スカラーの `element_type`、および内部配列の `max_capacity` を指定して定義します。
-
+Struct サブフィールドはスカラーの `ARRAY` にできます。各 Struct 要素は 1 つの内部配列（たとえば、各チャンクのタグのリスト）を保持します。サブフィールドを定義するには、`DataType.ARRAY`、スカラーの `element_type`、および内部配列用の `max_capacity` を指定します。
 
 ```python
 chunk_schema.add_field(
@@ -663,20 +660,19 @@ chunk_schema.add_field(
 
 配列サブフィールドには、次のルールが適用されます。
 
-- 内部配列はスカラー値のみを保持します。ベクトル、Struct 要素、または別の配列を保持することはできません。
+- 内部配列はスカラー値のみを保持できます。ベクトル、Struct 要素、または別の配列を保持することはできません。
 
 - サブフィールドの `max_capacity` は内部配列を制限します。StructArray フィールドの `max_capacity` は、引き続き Struct 要素の数を制限します。
 
-- 配列サブフィールドではスカラーインデックスはサポートされていません。
+- 配列サブフィールドでは、スカラーインデックスはサポートされていません。
 
-- フィルターでは、`element_filter` または `MATCH_*` 内の `$[tags]`、あるいは `chunks[0][tags]` などの位置指定パスに対して `array_contains`、`array_contains_any`、`array_contains_all`、`array_length` を使用します。詳細については、[StructArray Operators](./struct-array-filtering) を参照してください。
+- フィルターでは、`element_filter` または `MATCH_*` 内の `$[tags]` に対して、あるいは `chunks[0][tags]` などの位置指定パスに対して、`array_contains`、`array_contains_any`、`array_contains_all`、`array_length` を使用します。詳細については、[StructArray 演算子](./struct-array-filtering) を参照してください。
 
-## Struct 要素で null 値を許容する\{#allow-null-values-in-struct-elements}
+## Struct 要素で null 値を許可する\{#allow-null-values-in-struct-elements}
 
-スカラー、ベクトル、または配列のサブフィールドでは、個々の Struct 要素内でそのサブフィールドに null 値を許可できます（**要素レベルの null を許容するサブフィールド**）。スカラーまたはベクトルのサブフィールドでは `nullable=True` を設定します。配列サブフィールドでは、null の内部配列を許可するには `nullable=True` を、内部配列内で null 値を許可するには `element_nullable=True` を設定します。たとえば、チャンクで言語が検出されなくても、他のサブフィールドに値が保持されている場合があります。
+スカラー、ベクトル、または配列のサブフィールドは、個々の Struct 要素内でそのサブフィールドに null 値を許可できます（**要素レベル null 許容サブフィールド**）。スカラーまたはベクトルサブフィールドでは、`nullable=True` を設定します。配列サブフィールドでは、null の内部配列を許可するには `nullable=True` を設定し、内部配列内の null 値を許可するには `element_nullable=True` を設定します。たとえば、チャンクの言語が検出されなくても、他のサブフィールドに値が保持される場合があります。
 
-
-次の例では、[Insert Data into StructArray Fields](./insert-struct-array) の要素レベルの null の例が前提とする完全なスキーマを持つ `tech_articles` を作成します。このスキーマは、最初の例のサブフィールドに、要素レベルの null を許容する `lang` サブフィールドと、要素レベルの null を許容する `tags` 配列サブフィールドを加えたものです。
+次の例では、[StructArray フィールドへのデータの挿入](./insert-struct-array) の要素レベル null の例で想定する完全なスキーマを使用して `tech_articles` を作成します。このスキーマには、最初の例のサブフィールドに加えて、要素レベル null 許容の `lang` サブフィールドと要素レベル null 許容の `tags` 配列サブフィールドが含まれます。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -945,35 +941,64 @@ curl --request POST \
 
 要素レベルの null には、次のルールが適用されます。
 
-- 行レベルの `nullable` は StructArray フィールド全体に適用され、親フィールドにのみ設定します。要素レベルの null はサブフィールド自体に設定します。スカラーまたはベクトルのサブフィールドでは `nullable=True`、配列サブフィールドでは `element_nullable=True` を設定します。
+- 行レベルの `nullable` は StructArray フィールド全体に適用され、親フィールドにのみ設定します。要素レベルの null はサブフィールド自体に設定します。スカラーまたはベクトルサブフィールドでは `nullable=True`、配列サブフィールドでは `element_nullable=True` を設定します。
 
-- Struct 要素自体は null にできません。代わりに、その要素のサブフィールド値を null に設定してください。
+- Struct 要素自体を null にすることはできません。代わりに、その要素のサブフィールド値を null に設定します。
 
-- データを挿入するときに、要素レベルの null を許容するサブフィールドを Struct 要素から省略するか、`None` に設定できます。どちらも null 値を格納します。要素レベルの null を許容しないサブフィールドは、すべての Struct 要素に存在する必要があります。
+- データを挿入するときは、要素レベル null 許容サブフィールドを Struct 要素から省略するか、`None` に設定できます。どちらの場合も null 値が格納されます。要素レベル null を許可しないサブフィールドは、すべての Struct 要素に存在する必要があります。
 
-- 配列サブフィールドでは、`nullable=True` により Struct 要素の内部配列を null にでき、`element_nullable=True` により内部配列内の null 値を許可できます。空の内部配列は null ではありません。
+- 配列サブフィールドでは、`nullable=True` は Struct 要素の内部配列を null に許可し、`element_nullable=True` は内部配列内の null 値を許可します。空の内部配列は null ではありません。
 
-- 要素レベルの null を許容するベクトルサブフィールド（`nullable=True`）は、要素レベルの検索のみをサポートします。`MAX_SIM*` メトリクスと EmbeddingList 検索は拒否され、null ベクトルは検索に参加しません。
+- 要素レベル null 許容のベクトルサブフィールド（`nullable=True`）は、要素レベル検索のみをサポートします。これに対して `MAX_SIM*` メトリクスと EmbeddingList 検索は拒否され、null ベクトルは検索に参加しません。
 
-- 要素レベルの null を許容するサブフィールドでは、スカラーインデックスはサポートされていません。
+- 要素レベル null 許容サブフィールドでは、スカラーインデックスはサポートされていません。
 
-- フィルターでは、サブフィールド値が null の場合、要素の述語は false ではなく unknown になります。`element_filter` または `MATCH_*` 内で `$[lang] is null` または `$[lang] is not null` を使用してテストします。詳細については、[StructArray Operators](./struct-array-filtering) を参照してください。
+- フィルターでは、サブフィールドの値が null の場合、要素の述語は false ではなく unknown になります。テストするには、`element_filter` または `MATCH_*` 内で `$[lang] is null` または `$[lang] is not null` を使用します。詳細については、[StructArray 演算子](./struct-array-filtering) を参照してください。
+
+<NextChannel action="include">
+
+## VARCHAR サブフィールドでテキストマッチングを有効にする\{#enable-text-matching-on-a-varchar-subfield}
+
+Milvus v3.0.x と互換性のあるクラスターでは、`TEXT_MATCH`、`PHRASE_MATCH`、`TEXT_MATCH_FUZZY` は、`element_filter` または `MATCH_*` 式内のスカラー `VARCHAR` サブフィールドで動作します。サブフィールドを定義するときは、`enable_analyzer=True` と `enable_match=True` の両方を設定します。
+
+```python
+chunk_schema.add_field(
+    field_name="text",
+    datatype=DataType.VARCHAR,
+    max_length=65535,
+    enable_analyzer=True,
+    enable_match=True,
+    analyzer_params={"type": "english"},  # Optional; defaults to standard analyzer
+)
+```
+
+- `enable_match=True` を設定するには、`enable_analyzer=True` が必要です。
+
+- テキストマッチングはスカラー `VARCHAR` サブフィールドでのみサポートされ、ネストされた配列サブフィールドではサポートされません。
+
+- `analyzer_params` を使用して単一のアナライザーを構成します。`multi_analyzer_params` は `VARCHAR` サブフィールドではサポートされていません。
+
+- 既存のコレクションに追加する `VARCHAR` サブフィールドでも、アナライザーフラグを設定できます。追加前に存在した Struct 要素では、そのサブフィールドの値が null として読み取られ、テキスト述語に一致することはありません。サブフィールド追加のワークフローについては、[既存の StructArray フィールドへのサブフィールドの追加](#add-a-subfield-to-an-existing-structarray-field) を参照してください。
+
+- フィルター構文と要素ごとのマッチングのセマンティクスについては、[VARCHAR サブフィールドのテキストマッチング](./struct-array-filtering#text-matching-on-varchar-subfields) を参照してください。
+
+</NextChannel>
 
 ## StructArray フィールドのパスを理解する\{#understand-structarray-field-paths}
 
-StructArray フィールドを作成した後は、`structArray[subfield]` パス構文を使用してそのサブフィールドを参照します。この構文は、インデックスを作成するとき、ベクトルサブフィールドを検索するとき、サブフィールドを出力するとき、またはスカラーフィルターを構築するときに使用します。
+StructArray フィールドを作成した後は、`structArray[subfield]` のパス構文を使用してサブフィールドを参照します。この構文は、インデックスを作成するとき、ベクトルサブフィールドを検索するとき、サブフィールドを出力するとき、またはスカラーフィルターを構築するときに使用します。
 
 | パス | 意味 | 一般的な用途 |
 | --- | --- | --- |
-| `chunks[text]` | 各 Struct 要素内の `text` サブフィールドです。 | 出力フィールドまたはスカラーフィルタリングです。 |
-| `chunks[section]` | 各チャンクのセクションラベルです。 | スカラーフィルタリングです。 |
-| `chunks[quality_score]` | チャンクレベルの品質スコアです。 | スカラーフィルタリングまたはスカラーインデックスです。 |
-| `chunks[emb_list_vector]` | 埋め込みリストとして使用されるベクトルサブフィールドです。 | `MAX_SIM*` を使用した EmbeddingList 検索です。 |
-| `chunks[emb]` | 各 Struct 要素が個別に使用するベクトルサブフィールドです。 | 要素レベルのベクトル検索です。 |
+| `chunks[text]` | 各 Struct 要素内の `text` サブフィールド | 出力フィールドまたはスカラーフィルタリング |
+| `chunks[section]` | 各チャンクのセクションラベル | スカラーフィルタリング |
+| `chunks[quality_score]` | チャンクレベルの品質スコア | スカラーフィルタリングまたはスカラーインデックス |
+| `chunks[emb_list_vector]` | 埋め込みリストとして使用されるベクトルサブフィールド | `MAX_SIM*` を使用した EmbeddingList 検索 |
+| `chunks[emb]` | 各 Struct 要素が個別に使用するベクトルサブフィールド | 要素レベルのベクトル検索 |
 
 ## StructArray フィールドを null 許容にする\{#make-a-structarray-field-nullable}
 
-NULL 許容の StructArray フィールドでは、上記の可用性の条件に従い、エンティティはフィールド全体に NULL を格納できます。以下は、前述のコレクション作成例を完全に置き換える代替例です。`tech_articles` が存在しない場合にのみ実行してください。コレクションを作成する前に、StructArray の親で `nullable` を設定します。
+null 許容の StructArray フィールドでは、上記の利用可否に従い、エンティティがフィールド全体に NULL を格納できます。次の例は、前述のコレクション作成例に対する完全な代替例です。`tech_articles` が存在しない場合にのみ実行してください。この例では、コレクションを作成する前に、StructArray の親に `nullable` を設定します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1525,33 +1550,32 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-NULL は StructArray フィールド全体に適用されます。個々の Struct サブフィールドを行レベルの NULL 許容として個別に構成しないでください。有効な StructArray 値を指定するときは、null のサブフィールド配列と有効なサブフィールド配列を混在させないでください。Struct 要素自体は null にできません。要素レベルの null を許容するサブフィールドは、個々の Struct 要素内で null 値を保持できます。次のセクションを参照してください。詳細については、[StructArray Limits](./struct-array-limits) を参照してください。
+NULL は StructArray フィールド全体に適用されます。個々の Struct サブフィールドを行レベルの null 許容として個別に構成しないでください。有効な StructArray 値を指定するときは、null のサブフィールド配列と有効なサブフィールド配列を混在させないでください。Struct 要素自体を null にすることはできません。要素レベル null 許容サブフィールドは、個々の Struct 要素で null 値を保持できます。詳細については、次のセクションを参照してください。その他の詳細については、[StructArray の制限](./struct-array-limits) を参照してください。
 
 </Admonition>
 
+## 外部コレクションで StructArray フィールドを使用する\{#use-a-structarray-field-in-an-external-collection}
 
-## 外部コレクションで StructArray フィールドを使用する | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+外部コレクションには、外部データソースの Struct 列または Struct のリスト列から要素が読み取られる StructArray フィールドを含めることができます。マネージドコレクションとは異なり、外部 StructArray フィールドは `external_field` を介してソース列にマッピングされます。これには次のルールがあります。
 
-外部コレクションには、外部データソースの Struct 列または Struct のリスト列から要素を読み取る StructArray フィールドを含めることができます。管理対象コレクションとは異なり、外部 StructArray フィールドは `external_field` を介してソース列にマップされ、次のルールが適用されます。
+- 外部コレクション内のすべての StructArray フィールドは、Struct ペイロードを格納するソース列を `external_field` に設定する必要があります。これは、`parquet`、`lance-table`、`vortex`、`iceberg-table`、`milvus-table` など、すべての外部形式に適用されます。マッピングが欠落している場合、コレクションの作成は失敗します。
+- 親の名前は変更できます。Zilliz Cloud のフィールド名は、`external_field` で指定したソース列名と異なっていてもかまいません。
+- サブフィールドは、マッピングされたソース列の下にある同じ名前の子を選択します。ソースの子のサブセットを選択できます。サブフィールドの名前変更はサポートされていません。各サブフィールドは、同じ名前のソースの子を読み取ります。
+- ベクトル配列を保持するサブフィールドは `ArrayOfVector` 要素型を使用し、スカラーサブフィールドは対応するデータ型を使用します。
 
-- 外部コレクション内のすべての StructArray フィールドでは、Struct ペイロードを格納するソース列を `external_field` に設定する必要があります。これは、`parquet`、`lance-table`、`vortex`、`iceberg-table`、`milvus-table` などのすべての外部形式に適用されます。マッピングがない場合、コレクションの作成は失敗します。
-- 親の名前は変更できます。Zilliz Cloud のフィールド名は、`external_field` で指定されたソース列名と異なっていてもかまいません。
-- サブフィールドは、マップされたソース列の下にある同名の子フィールドを選択します。ソースの子フィールドのサブセットを選択できます。サブフィールドの名前変更はサポートされていません。各サブフィールドは、同じ名前のソース子フィールドを読み取ります。
-- ベクトル配列を保持するサブフィールドでは、`ArrayOfVector` 要素タイプを使用します。スカラーサブフィールドでは、対応するデータ型を使用します。
+ソース列には、単一の Struct オブジェクトまたは Struct オブジェクトのリストを格納できます。Milvus は、次のようにしてそれを StructArray 行に読み取ります。
 
-ソース列には、単一の Struct オブジェクトまたは Struct オブジェクトのリストを格納できます。Milvus は、これを次のように StructArray の行に読み取ります。
-
-| ソース値 | StructArray の行 |
+| ソース値 | StructArray 行 |
 | --- | --- |
-| null 以外の Struct オブジェクト | 1 要素の配列 |
-| null の Struct オブジェクト | null の行 |
-| null 以外の Struct オブジェクトのリスト | 要素の順序が同じ配列 |
-| 空のリスト | null 以外の空の配列 |
-| null のリスト | null の行 |
+| 非 null の Struct オブジェクト | 1 要素の配列 |
+| null の Struct オブジェクト | null 行 |
+| 非 null の Struct オブジェクトのリスト | 同じ要素順の配列 |
+| 空のリスト | 空の非 null 配列 |
+| null のリスト | null 行 |
 
-null 以外のリスト内にある null の Struct オブジェクトは無効であり、リフレッシュに失敗します。サブフィールドの null 許容性は、[StructArray Limits](./struct-array-limits) で説明されているサブフィールドの仕様に従います。null のサブフィールド値は、そのサブフィールドが null 許容として宣言されている場合にのみ許可されます。
+非 null のリスト内に null の Struct オブジェクトがあると無効であり、リフレッシュが失敗します。サブフィールドの null 許容性は、[StructArray の制限](./struct-array-limits) で説明するサブフィールドの規約に従います。null のサブフィールド値は、そのサブフィールドが null 許容として宣言されている場合にのみ許可されます。
 
-次の例では、同じく `clips` という名前のソース列にマップされる `clips` StructArray フィールドを公開します。
+次の例では、`clips` という名前のソース列にマッピングされる `clips` StructArray フィールドを公開します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1644,21 +1668,20 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="Notes">
 
-- cURL の例では、スカラーサブフィールドは RESTful API 上でスカラー型の `Array` として宣言され、`elementNullable` は個々の Struct 要素で null 値を許可するかどうかを指定します。
+- cURL の例では、スカラーサブフィールドが RESTful API 上でスカラー型の `Array` として宣言され、`elementNullable` は個々の Struct 要素で null 値を許可するかどうかを宣言します。
 - `clips[score]` などのサブフィールドパスは自動的に解決されます。コレクションをクエリすると、StructArray フィールドはオブジェクトの配列として返され、null のソース値は `null` として返されます。
 
 </Admonition>
 
-`milvus-table` の外部コレクションでは、StructArray の親定義がソーススナップショットのスキーマと一致している必要がありますが、選択したサブフィールドはソースの子フィールドのサブセットにできます。詳細については、[Expose snapshot data as an external コレクション](https://milvus.io/docs/snapshot-use-cases.md) を参照してください。
+`milvus-table` 外部コレクションでは、StructArray の親定義はソーススナップショットスキーマと一致する必要がありますが、選択したサブフィールドはソースの子のサブセットにできます。詳細については、[スナップショットデータを外部コレクションとして公開する](https://milvus.io/docs/snapshot-use-cases.md) を参照してください。
 
-コレクションを作成した後、[Create an External コレクション](./create-external-collection) の説明に従ってインデックスを作成し、リフレッシュします。後でソースフィールドを追加で公開するには、[Alter External コレクション Schema](./alter-external-collection-schema) を参照してください。
-
+コレクションを作成した後は、[外部コレクションを作成する](./create-external-collection) の説明に従ってインデックスを作成し、リフレッシュします。後で追加のソースフィールドを公開するには、[外部コレクションのスキーマを変更する](./alter-external-collection-schema) を参照してください。
 
 ## 既存のコレクションに StructArray フィールドを追加する\{#add-a-structarray-field-to-an-existing-collection}
 
-上記の可用性の条件に従い、既存のコレクションに StructArray フィールドを追加できます。追加する StructArray フィールドは NULL 許容である必要があります。これは、コレクションに既に存在するエンティティには、新しいフィールドの値がないためです。
+上記の利用可否に従い、既存のコレクションに StructArray フィールドを追加できます。追加する StructArray フィールドは null 許容である必要があります。これは、コレクション内にすでに存在するエンティティには新しいフィールドの値がないためです。
 
-この代替ワークフローでは、最初の例に含まれる 4 つのコレクションレベルのフィールドを持ち、`chunks` フィールドを持たない `tech_articles` から始めます。選択した言語で初期化したクライアントを再利用します。完全な Struct スキーマを定義し、親を NULL 許容としてマークしたうえでフィールドを追加します。このスキーマ操作は、コレクションの動的フィールド設定（`enable_dynamic_field`）とは独立しており、Struct 内で任意のサブフィールドを有効にするものではありません。
+この代替ワークフローでは、最初の例の 4 つのコレクションレベルフィールドを持ち、`chunks` フィールドを持たない `tech_articles` から開始します。選択した言語で初期化済みのクライアントを再利用します。Struct スキーマ全体を定義してから、親を null 許容としてマークしたフィールドを追加します。このスキーマ操作は、コレクションの動的フィールド設定（`enable_dynamic_field`）とは独立しており、Struct 内の任意のサブフィールドを有効にするものではありません。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1936,12 +1959,13 @@ curl --request POST \
 
 </Tabs>
 
-StructArray フィールドを追加した後、既存のエンティティは、そのフィールドにデータを入力するまで、新しいフィールドに対して NULL を返します。
+StructArray フィールドを追加した後、既存のエンティティは、値を設定するまで新しいフィールドに対して NULL を返します。
 
 ### 既存の StructArray フィールドにサブフィールドを追加する\{#add-a-subfield-to-an-existing-structarray-field}
 
-データが既に格納されている StructArray フィールドにサブフィールドを追加できます。サブフィールドのパスをフィールド名として `add_collection_field()` を呼び出し、新しいサブフィールドに `nullable=True` を設定します（追加するすべてのサブフィールドに必須であり、要素レベルの null を可能にする設定です）。配列サブフィールドの場合は、追加で `element_nullable=True` を設定して、内部配列内の null 値を許可します。新しいサブフィールドは、行レベルの `nullable` 設定と StructArray フィールドの `max_capacity` を継承します。
+データがすでに格納されている StructArray フィールドにサブフィールドを追加できます。フィールド名にサブフィールドパスを指定して `add_collection_field()` を呼び出し、新しいサブフィールドに `nullable=True` を設定します（すべての追加サブフィールドで必須で、要素レベルの null を許可します）。配列サブフィールドでは、内部配列内の null 値を許可するために `element_nullable=True` も設定します。新しいサブフィールドは、StructArray フィールドの行レベルの `nullable` 設定と `max_capacity` を継承します。
 
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1999,17 +2023,94 @@ curl --request POST \
 
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+client.add_collection_field(
+    collection_name="tech_articles",
+    field_name="chunks[lang]",
+    data_type=DataType.VARCHAR,
+    max_length=16,
+    nullable=True,
+)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+err = cli.AddCollectionField(ctx, milvusclient.NewAddCollectionFieldOption("tech_articles",
+        entity.NewField().
+                WithName("chunks[lang]").
+                WithDataType(entity.FieldTypeVarChar).
+                WithMaxLength(16).
+                WithNullable(true)))
+if err != nil {
+    fmt.Println(err)
+    return
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+  --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/fields/add" \
+  --header "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data-raw '{
+    "collectionName": "tech_articles",
+    "schema": {
+      "fieldName": "chunks[lang]",
+      "dataType": "Array",
+      "elementDataType": "VarChar",
+      "elementNullable": true,
+      "elementTypeParams": {"max_length": "16"}
+    }
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
 サブフィールドの追加には、次のルールが適用されます。
 
-- 追加するサブフィールドは `nullable=True` で作成する必要があり、配列サブフィールドを追加する場合は、内部配列内の null 値を許可するために `element_nullable=True` も指定します。デフォルト値は設定できません。既存のエンティティでは、各 Struct 要素の新しいサブフィールドに対して null が返され、StructArray フィールドが null のエンティティは null のままです。
+<NextChannel action="exclude">
 
-- サブフィールドは、スカラー、ベクトル、またはスカラー配列にできます。Zilliz Cloud は既存のサブフィールドの後に追加します。
+- 追加するサブフィールドは `nullable=True` を指定して作成する必要があり、追加する配列サブフィールドでは内部配列内の null 値を許可するために `element_nullable=True` も指定します。デフォルト値は設定できません。既存のエンティティでは、各 Struct 要素の新しいサブフィールドに null が返され、StructArray フィールドが null のエンティティは null のままです。
 
-- サブフィールドを追加するときにインデックスをバインドすることはできません。別の `create_index()` 呼び出しでインデックスを作成します。追加されたベクトルサブフィールドは要素レベルのメトリクスのみをサポートし、新しいサブフィールドを含めてコレクションをロードする前に、そのインデックスをコレクションに作成しておく必要があります。
+- サブフィールドには、スカラー、ベクトル、またはスカラー配列を指定できます。Zilliz Cloud は既存のサブフィールドの後にそのサブフィールドを追加します。
 
-- 挿入時に新しいサブフィールドを省略するクライアントは引き続き動作します。Zilliz Cloud は、省略された要素レベルの null を許容するサブフィールドに対して null を格納するためです。
+- サブフィールドの追加時にインデックスをバインドすることはできません。別の `create_index()` 呼び出しでインデックスを作成します。追加したベクトルサブフィールドは要素レベルのメトリクスのみをサポートし、新しいサブフィールドを含めてコレクションをロードする前に、コレクションにそのインデックスを作成する必要があります。
 
-フィールドを削除すると、そのデータも削除されます。再度追加しても以前の値は復元されません。必要なデータを保持し、[Alter コレクション スキーマ](./add-fields-to-an-existing-collection) の事前準備に従ってから、置き換えたフィールドにデータを再入力し、インデックスを再作成してください。この例ではコレクションレベルの `title_vector` フィールドを保持するため、`chunks` を削除してもコレクションからすべてのベクトルフィールドが削除されることはありません。
+- 挿入時に新しいサブフィールドを省略するクライアントは引き続き動作します。Zilliz Cloud は省略された要素レベル null 許容サブフィールドに null を格納するためです。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 追加するサブフィールドは要素レベルの null を許可する必要があります。pymilvus では `nullable=True` を設定し、raw REST では `elementNullable=true` を設定します。追加する配列サブフィールドでは、内部配列内の null 値を許可するために `element_nullable=True` も指定します。デフォルト値は設定できません。既存のエンティティでは、各 Struct 要素の新しいサブフィールドに null が返され、StructArray フィールドが null のエンティティは null のままです。行レベルの `nullable` は常に StructArray フィールド自体に従います。
+
+- サブフィールドには、スカラー、ベクトル、またはスカラー配列を指定できます。Zilliz Cloud は既存のサブフィールドの後にそのサブフィールドを追加します。
+
+- サブフィールドの追加時にインデックスをバインドすることはできません。別の `create_index()` 呼び出しでインデックスを作成します。追加したベクトルサブフィールドは要素レベルのメトリクスのみをサポートし、新しいサブフィールドを含めてコレクションをロードする前に、コレクションにそのインデックスを作成する必要があります。
+
+- 挿入時に新しいサブフィールドを省略するクライアントは引き続き動作します。Zilliz Cloud は省略された要素レベル null 許容サブフィールドに null を格納するためです。
+
+</NextChannel>
+
+フィールドを削除すると、そのデータは削除されます。再度追加しても以前の値は復元されません。必要なデータを保持し、[コレクションスキーマを変更する](./add-fields-to-an-existing-collection) の前提条件に従ってから、置換フィールドにデータを再入力し、インデックスを再作成します。この例では、`chunks` を削除してもコレクション内のすべてのベクトルフィールドが削除されないように、コレクションレベルの `title_vector` フィールドを保持します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2333,8 +2434,7 @@ curl --request POST \
 
 ### StructArray フィールドからサブフィールドを削除する\{#drop-a-subfield-from-a-structarray-field}
 
-既存の StructArray フィールドから、そのパスを指定してサブフィールドを削除できます。Zilliz Cloud は、サブフィールド、そのデータ、およびそのインデックスを削除します。
-
+パスを指定して、既存の StructArray フィールドからサブフィールドを削除できます。Zilliz Cloud は、そのサブフィールド、データ、およびインデックスを削除します。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -2377,57 +2477,56 @@ curl --request POST \
 
 </Tabs>
 
-StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または関数で使用されているサブフィールドは削除できません。StructArray フィールド全体を削除するには、`chunks` などの名前でフィールドを削除します。サブフィールドを削除した後、そのサブフィールドを引き続き含む挿入リクエストは拒否されます。
+StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または Function で使用されるサブフィールドは削除できません。StructArray フィールド全体を削除するには、`chunks` などのフィールド名でフィールドを削除します。サブフィールドを削除した後、そのサブフィールドを含む挿入リクエストは拒否されます。
 
-サブフィールドに対するクエリの実行中にそのサブフィールドを削除すると、一時的に失敗する可能性があります。古いスキーマに基づいて構築されたクエリプランは、しばらく実行を続けて内部エラーで失敗します。サブフィールドを削除する前に、そのサブフィールドに対するクエリを完了するか、実行中のクエリの完了後に削除を再試行してください。
+サブフィールドに対するクエリがまだ実行中にそのサブフィールドを削除すると、一時的に失敗する可能性があります。古いスキーマに基づいて構築されたクエリプランは短時間の間実行され続け、内部エラーで失敗します。サブフィールドを削除する前に、そのサブフィールドに対するクエリを完了するか、実行中のクエリが完了した後に削除を再試行してください。
 
-## スキーマのルール\{#schema-rules}
+## スキーマルール\{#schema-rules}
 
 | ルール | 説明 |
 | --- | --- |
-| Struct は Array の要素タイプとして使用します。 | StructArray フィールドは、`element_type=STRUCT` を指定した Array フィールドとして作成します。Struct をトップレベルのコレクションフィールドとして作成しないでください。 |
+| Struct は Array 要素型として使用されます。 | StructArray フィールドを、`element_type=STRUCT` を指定した Array フィールドとして作成します。Struct をトップレベルのコレクションフィールドとして作成しないでください。 |
 | すべての要素が 1 つのスキーマを共有します。 | 同じ StructArray フィールド内のすべての Struct 要素は、そのフィールドに定義された Struct スキーマに従います。 |
 | `max_capacity` は必須です。 | 各エンティティが StructArray フィールドに格納できる Struct 要素の数を制限します。 |
 | サポートされているサブフィールド型のみ使用できます。 | StructArray でサポートされているスカラー、スカラー配列、およびベクトルのサブフィールド型を使用します。JSON、Geometry、Text、Timestamptz、SparseFloatVector、またはネストされた Struct サブフィールドを定義しないでください。 |
 | ベクトルサブフィールドには検索前にインデックスが必要です。 | ベクトル検索を実行する前に、`chunks[emb_list_vector]` や `chunks[emb]` などのパスにインデックスを作成します。 |
-| 1 つのベクトルサブフィールドには 1 つのインデックスがあります。 | EmbeddingList 検索と要素レベル検索の両方が必要な場合は、2 つの個別のベクトルサブフィールドを作成します。 |
-| サブフィールドのみ変更できます。 | 要素レベルの null を許容するサブフィールドを追加するか、パスを指定してサブフィールドを削除します。既存のサブフィールドを後から `element_nullable` に変更することはできません。 |
-| すべてのサブフィールドが 1 つの `max_capacity` を共有します。 | StructArray フィールドの `max_capacity` はすべてのサブフィールドに適用されます。追加されたサブフィールドはそれを継承します。 |
-| Struct 内部では関数はサポートされていません。 | StructArray フィールド内のフィールドまたはサブフィールドに対して関数を定義しないでください。 |
-| スカラーサブフィールドはフィルターのニーズに合わせます。 | `section`、`quality_score`、`has_code` などのフィールドは、後でフィルター、グループ化、出力を行う場合にのみ追加してください。 |
-
+| 1 つのベクトルサブフィールドに 1 つのインデックスがあります。 | EmbeddingList 検索と要素レベル検索の両方が必要な場合は、2 つの別個のベクトルサブフィールドを作成します。 |
+| サブフィールドは追加と削除のみ可能です。 | 要素レベル null 許容サブフィールドを追加するか、パスを指定してサブフィールドを削除します。既存のサブフィールドは、後から `element_nullable` に変更できません。 |
+| すべてのサブフィールドが 1 つの `max_capacity` を共有します。 | StructArray フィールドの `max_capacity` はすべてのサブフィールドに適用されます。追加するサブフィールドはそれを継承します。 |
+| Struct 内では Function はサポートされていません。 | StructArray フィールド内のフィールドまたはサブフィールドに Function を定義しないでください。 |
+| スカラーサブフィールドはフィルターのニーズに合わせる必要があります。 | `section`、`quality_score`、`has_code` などのフィールドは、後でフィルタリング、グループ化、または出力する場合にのみ追加してください。 |
 
 ## よくある間違い\{#common-mistakes}
 
-- `DataType.STRUCT` を Array フィールドの要素タイプとして使用せず、トップレベルのコレクションフィールドとして作成する。
+- `DataType.STRUCT` を Array フィールドの要素型として使用せず、トップレベルのコレクションフィールドとして作成しています。
 
-- StructArray フィールドに `max_capacity` を設定するのを忘れる。
+- StructArray フィールドに `max_capacity` を設定し忘れています。
 
-- JSON、Geometry、Text、Timestamptz、SparseFloatVector、ネストされた Struct、Array-of-Struct、またはベクトルや別の配列を保持する配列サブフィールドなど、サポートされていないサブフィールド型を定義する。
+- JSON、Geometry、Text、Timestamptz、SparseFloatVector、ネストされた Struct、Array-of-Struct、またはベクトルや別の配列を保持する配列サブフィールドなど、サポートされていないサブフィールド型を定義しています。
 
-- サブフィールド型として `String` を使用する。`VARCHAR` を使用し、`max_length` を設定してください。
+- サブフィールド型として `String` を使用しています。`VARCHAR` を使用し、`max_length` を設定してください。
 
-- 1 つのベクトルサブフィールドを EmbeddingList 検索と要素レベル検索の両方に使用する。
+- EmbeddingList 検索と要素レベル検索の両方に 1 つのベクトルサブフィールドを使用しています。
 
-- ベクトルサブフィールドのみを追加し、`section`、`quality_score`、`has_code` などフィルタリングに必要なスカラーサブフィールドを忘れる。
+- ベクトルサブフィールドのみを追加し、フィルタリングに必要な `section`、`quality_score`、`has_code` などのスカラーサブフィールドを忘れています。
 
-- ベクトルサブフィールドを `$[...]` スカラー述語の入力として扱う。ベクトル検索にはベクトルサブフィールドを使用し、スカラー述語にはスカラーサブフィールドを使用してください。
+- ベクトルサブフィールドを `$[...]` スカラー述語の入力として扱っています。ベクトルサブフィールドはベクトル検索に、スカラーサブフィールドはスカラー述語に使用してください。
 
-- 要素レベルの null なしで既存の StructArray フィールドにサブフィールドを追加できると想定する、または要素レベルの null を許可しないサブフィールドを追加する。
+- 要素レベルの null なしで既存の StructArray フィールドにサブフィールドを追加できると想定しているか、要素レベルの null を許可しないサブフィールドを追加しています。
 
 
-- 行レベルの null をサブフィールドに設定する。行レベルの null は StructArray の親にのみ設定します。Struct 要素内の null 値については、スカラーまたはベクトルのサブフィールドに `nullable=True` を、配列サブフィールドに `element_nullable=True` を設定します。
+- サブフィールドに行レベルの null を設定しています。行レベルの null は StructArray の親にのみ設定します。Struct 要素内の null 値については、スカラーまたはベクトルサブフィールドに `nullable=True` を、配列サブフィールドに `element_nullable=True` を設定します。
 
-- 必須のパス構文 `chunks[emb]` または `chunks[emb_list_vector]` を使用せず、`chunks.emb` または `chunks.emb_list_vector` を使用する。
+- 必須のパス構文 `chunks[emb]` または `chunks[emb_list_vector]` の代わりに、`chunks.emb` または `chunks.emb_list_vector` を使用しています。
 
-- null 許容の StructArray の動作がすべてのターゲットバージョンで利用可能であると見なす。
+- null 許容の StructArray の動作がすべてのターゲットバージョンで使用できると想定しています。
 
 ## 次のステップ\{#next-steps}
 
-1. StructArray フィールドにネストされたデータを挿入するには、[Insert Data into StructArray Fields](./insert-struct-array) を参照してください。
+1. StructArray フィールドにネストされたデータを挿入するには、[StructArray フィールドへのデータの挿入](./insert-struct-array) を参照してください。
 
-2. ベクトルインデックスとスカラーインデックスを作成するには、[Index StructArray Fields](./index-struct-array) を参照してください。
+2. ベクトルインデックスとスカラーインデックスを作成するには、[StructArray フィールドのインデックス作成](./index-struct-array) を参照してください。
 
-3. StructArray のベクトルサブフィールドを検索するには、[Basic ベクトル Search with StructArray](./search-with-struct-array) を参照してください。
+3. StructArray のベクトルサブフィールドを検索するには、[StructArray での基本的なベクトル検索](./search-with-struct-array) を参照してください。
 
-4. サポートされるデータ型、null 許容の動作、バージョン固有の制限を確認するには、[StructArray Limits](./struct-array-limits) を参照してください。
+4. サポートされているデータ型、null 許容動作、およびバージョン固有の制限を確認するには、[StructArray の制限](./struct-array-limits) を参照してください。

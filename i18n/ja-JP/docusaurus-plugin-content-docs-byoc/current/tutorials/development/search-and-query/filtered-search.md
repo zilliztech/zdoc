@@ -42,6 +42,20 @@ Zilliz Cloud では、フィルタ付き検索は、フィルタリングを適�
 
 - 上位 K 件のエンティティを返します。
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Milvus 3.0.3 以降では、通常のベクトルフィールドに対するクエリフィルターと検索フィルターで `IS NULL` と `IS NOT NULL` を使用し、ベクトルフィールドが NULL または non-NULL のエンティティをそれぞれ選択できます。
+
+`embedding` フィールドが NULL のエンティティを検索するには、フィルター `embedding IS NULL` を指定して `query()` を使用します。このフィルターは `search()` でも有効です。ただし、このフィルターを使用して `embedding` を検索しても、ヒットは返されません。`embedding` 値を持たないエンティティには、クエリベクトルと比較するベクトルが存在しないためです。
+
+サポートされている型、構文、および例については、[IS NULL および IS NOT NULL 演算子](./basic-filtering-operators#is-null-and-is-not-null-operators) を参照してください。
+
+</Admonition>
+
+</NextChannel>
+
 ### 反復フィルタリング\{#iterative-filtering}
 
 標準フィルタリングのプロセスは、検索範囲を小さな範囲に効果的に絞り込みます。ただし、フィルタリング式が過度に複雑な場合、検索レイテンシーが非常に高くなる可能性があります。そのような場合、反復フィルタリングを代替手段として使用でき、スカラーフィルタリングの負荷を軽減できます。
@@ -84,7 +98,6 @@ Zilliz Cloud では、フィルタ付き検索は、フィルタリングを適�
 ### 標準フィルタリングを使用した検索\{#search-with-standard-filtering}
 
 以下のコードスニペットは、標準フィルタリングを使用した検索を示しています。次のコードスニペットのリクエストには、フィルタリング条件といくつかの出力フィールドが含まれています。
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -413,7 +426,6 @@ zilliz vector search \
 
 </Tabs>
 
-
 検索リクエストに含まれるフィルタリング条件は `color like "red%" and likes > 50` です。これは and 演算子を使用して 2 つの条件を含めています。1 つ目は、`color` フィールドの値が `red` で始まるエンティティを要求し、もう 1 つは、`likes` フィールドの値が `50` より大きいエンティティを要求します。これらの要件を満たすエンティティは 2 つだけです。top-K を `5` に設定すると、Zilliz Cloud はこれら 2 つのエンティティとクエリベクトルとの距離を計算し、検索結果として返します。
 
 以下の例は、説明用のコサインスコアを伴う Python の結果の形式を示しています。スコアは浮動小数点の精度によって変動する可能性があります。要求された出力フィールドのみが `entity` に表示されます。REST の例では、これらのフィールドは各ヒットの最上位レベルで返されます。
@@ -444,7 +456,6 @@ zilliz vector search \
 ### 反復フィルタリングを使用した検索\{#search-with-iterative-filtering}
 
 反復フィルタリングを使用してフィルタ付き検索を実行するには、次のようにします。
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -788,4 +799,3 @@ zilliz vector search \
 </TabItem>
 
 </Tabs>
-
