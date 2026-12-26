@@ -9,10 +9,10 @@
       "repository": "https://github.com/milvus-io/web-content",
       "dir": "API_Reference/milvus-sdk-java/v3.0.x/v2",
       "current": "b806f9e7589680ab11304a1af1045af49b0d37cc",
-      "next": "b806f9e7589680ab11304a1af1045af49b0d37cc"
+      "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "78953d4349d6bf5c2e9b112f3c846eae2a4fde84"
+      "zdoc": "d05d0fb86f02e090ff481a9c671f0a2ce63b70b1"
     },
     "config": {
       "files": [
@@ -1300,7 +1300,7 @@
       "channel": "current",
       "output": {
         "path": "java/Collections/Collections-alterCollectionProperties.md",
-        "sha256": "7b92d63e04db6d6b42d74b08d9061d4fe740b0dd176b4ef3c6f212f6e36f8d6a"
+        "sha256": "75cd37bf64669f9f8a14a9b1bc97a0ab5f5eb7c2a4541e7462487dc6cb5900f1"
       }
     },
     {
@@ -3623,7 +3623,7 @@
     },
     {
       "path": "java/Collections/Collections-alterCollectionProperties.md",
-      "sha256": "7b92d63e04db6d6b42d74b08d9061d4fe740b0dd176b4ef3c6f212f6e36f8d6a"
+      "sha256": "75cd37bf64669f9f8a14a9b1bc97a0ab5f5eb7c2a4541e7462487dc6cb5900f1"
     },
     {
       "path": "java/Collections/Collections-batchDescribeCollection.md",
