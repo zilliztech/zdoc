@@ -192,7 +192,11 @@ test('a legacy methodSummaries section in an overlay is tolerated and ignored', 
   })
   try {
     const overlay = loadTranslations(root, 'zh-CN')
-    assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
+    // Completeness stays on the merge/publication gate. A refresh Draft PR
+    // may install a pin bump whose new pages still lack zh-CN summaries.
+    if (process.env.CLOUD_SDK_ALLOW_PENDING_TRANSLATIONS !== '1') {
+      assert.equal(Object.keys(overlay.summaries).length, PAGE_COUNT)
+    }
     assert.deepEqual(overlay.methodSummaries, {'acl#legacy_only': '旧方法摘要'})
   } finally {
     fs.rmSync(root, {recursive: true, force: true})
