@@ -26,7 +26,7 @@
    </tr>
    <tr>
      <td><p><code>position_mode</code></p></td>
-     <td><p>How token positions are counted, which affects phrase and proximity matching. Possible values:</p><ul><li><p><code>"char"</code>: Positions count Unicode characters; each token spans as many positions as it has characters.</p></li><li><p><code>"token"</code>: Positions count emitted tokens; each token occupies one position. Requires <code>mode</code> to be <code>"exact"</code>: search mode emits overlapping tokens and cannot express token-based positions, so combining <code>"token"</code> with <code>"search"</code> fails at schema validation.</p></li></ul></td>
+     <td><p>Available on clusters compatible with Milvus v3.0.x. How token positions are counted, which affects phrase and proximity matching. Possible values:</p><ul><li><p><code>"char"</code>: Positions count Unicode characters; each token spans as many positions as it has characters.</p></li><li><p><code>"token"</code>: Positions count emitted tokens; each token occupies one position. Requires <code>mode</code> to be <code>"exact"</code>: search mode emits overlapping tokens and cannot express token-based positions, so combining <code>"token"</code> with <code>"search"</code> fails at schema validation.</p></li></ul></td>
      <td><p><code>"char"</code></p></td>
    </tr>
 </table>
