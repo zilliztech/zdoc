@@ -12,7 +12,7 @@
       "next": "0ddadc78bd73c3657e0732e62d887d0f256749bf"
     },
     "tools": {
-      "zdoc": "d05d0fb86f02e090ff481a9c671f0a2ce63b70b1"
+      "zdoc": "a4390d341f72cd5ebdf216be27bfd8ba772d74e0"
     },
     "config": {
       "files": [
@@ -94,7 +94,7 @@
         },
         {
           "path": "manual.yaml",
-          "sha256": "e6b7e9580876f72ead7aa1e24f975843c9ff39364ec7c6609ad58f21fc09861d"
+          "sha256": "9a11e445ed63ad9873ebdbd7e6df922a8e6475d9566fb88cc2dce60a8f78e319"
         },
         {
           "path": "product-names.yaml",
@@ -760,6 +760,19 @@
       "output": {
         "path": "node/Client/Client-reconnectToPrimary.md",
         "sha256": "1f8438d9d90b7145ffb1e6fecf48de9ca2c7dd13c0dbb3d1671e5c21e952eaf2"
+      }
+    },
+    {
+      "logical": "Client/registerLink.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-node/v3.0.x/Client/registerLink.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "node/Client/Client-registerLink.md",
+        "sha256": "0e23391f0cc094f29ae38ecaf51cd46d17280bd7d3e546686b281c64c7117860"
       }
     },
     {
@@ -1806,6 +1819,19 @@
       "output": {
         "path": "node/Management/Management-alterIndexProperties.md",
         "sha256": "80f97f4c2494e28e29760f11781b81348f592c288334669205745fbe8f4bc401"
+      }
+    },
+    {
+      "logical": "Management/batchUpdateManifest.md",
+      "source": {
+        "kind": "upstream",
+        "file": "API_Reference/milvus-sdk-node/v3.0.x/Management/batchUpdateManifest.md",
+        "commit": null
+      },
+      "channel": "current",
+      "output": {
+        "path": "node/Management/Management-batchUpdateManifest.md",
+        "sha256": "e06b8c5a782670c57262ce75c3fb041a63875435a96e284dc872660fad7617d7"
       }
     },
     {
@@ -2953,6 +2979,10 @@
       "sha256": "1f8438d9d90b7145ffb1e6fecf48de9ca2c7dd13c0dbb3d1671e5c21e952eaf2"
     },
     {
+      "path": "node/Client/Client-registerLink.md",
+      "sha256": "0e23391f0cc094f29ae38ecaf51cd46d17280bd7d3e546686b281c64c7117860"
+    },
+    {
       "path": "node/Client/Client-session.md",
       "sha256": "270b93b1f2269def83da8fb99e7aa2ad141f39fa604b08fead6e59f4ddd2c9e4"
     },
@@ -3255,6 +3285,10 @@
     {
       "path": "node/Management/Management-alterIndexProperties.md",
       "sha256": "80f97f4c2494e28e29760f11781b81348f592c288334669205745fbe8f4bc401"
+    },
+    {
+      "path": "node/Management/Management-batchUpdateManifest.md",
+      "sha256": "e06b8c5a782670c57262ce75c3fb041a63875435a96e284dc872660fad7617d7"
     },
     {
       "path": "node/Management/Management-compact.md",
