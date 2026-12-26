@@ -10241,9 +10241,9 @@
       "translatedAt": "2026-12-02T10:18:56.623Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-alter_collection_properties.md": {
-      "sourceHash": "e1bd3ff3672add3c395282bd06619703dab1de6996e50739dee0846139428cda",
+      "sourceHash": "c538006a2d13e3d543afd5a9b719a9440faa1d14c9c86a5a8d6fd1fc7b378229",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/rust/rust/Collections/Collections-alter_collection_properties.md",
-      "translatedAt": "2026-12-02T10:18:56.623Z"
+      "translatedAt": "2026-12-26T11:54:46.225Z"
     },
     "content/en/reference/api/rust/rust/Collections/Collections-batch_describe_collections.md": {
       "sourceHash": "b310af44ddad99515df5c9f536bfa6a12900ca8053db7b12d1935b1046b48dd8",

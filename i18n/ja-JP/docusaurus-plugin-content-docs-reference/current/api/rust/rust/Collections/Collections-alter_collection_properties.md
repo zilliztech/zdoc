@@ -62,3 +62,18 @@ let request = AlterCollectionPropertiesRequest::builder()
     .build()?;
 client.alter_collection_properties(request).await?;
 ```
+
+<NextChannel action="include">
+
+ロード済みのコレクションを、リリースして再ロードすることなく、リソースグループ **rg1** と **rg2** にまたがる 2 つのレプリカにスケールします：
+
+```rust
+let request = AlterCollectionPropertiesRequest::builder()
+    .collection_name("books")
+    .property("collection.replica.number", "2")
+    .property("collection.resource_groups", "rg1,rg2")
+    .build()?;
+client.alter_collection_properties(request).await?;
+```
+
+</NextChannel>
