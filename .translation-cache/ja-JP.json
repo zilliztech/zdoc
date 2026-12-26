@@ -221,14 +221,14 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md": {
-      "sourceHash": "8e344421dc5f429972f3baca273558011d09675df72e741690071de746eb3209",
+      "sourceHash": "be46c9bd9e7584ba3cd74a3150a8dff45bdcc5108b978d9525927202a2488691",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
-      "translatedAt": "2026-11-09T12:43:22.514Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer.md": {
-      "sourceHash": "dcb97075333c543a174a36c462036307f983d28fe0e77f70c513f256c3ac3b33",
+      "sourceHash": "73fdc3e024e6e3efb8502c12c7e6b13039659abbfd3efb83b2bbf11ca58db547",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer.md",
-      "translatedAt": "2026-11-09T12:43:22.514Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/language-identifier-tokenizer.md": {
       "sourceHash": "3bc9b296d2278d42b2edc45802e68cb0bbe30a3765f408b08fc8559679af813c",
@@ -236,19 +236,19 @@
       "translatedAt": "2026-11-09T12:43:22.514Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md": {
-      "sourceHash": "d699a0cd4713759c30538da7e5442fd280609969c7602f92811e2aa6ca49d507",
+      "sourceHash": "c05ba8d1f0b4e5ec6d930e72806b694710a9278bb8f0b7d0de87172d366ab48f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
-      "translatedAt": "2026-11-09T12:44:47.358Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer.md": {
-      "sourceHash": "7700883c3e573ccbe3fc70efe8907e0613002a5c1c71e728990dc790b9363718",
+      "sourceHash": "8ba107b6459f8d4c3c69f3bbdb31d6c71d319f3419e85c132a7677dcadf97dc2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer.md",
-      "translatedAt": "2026-11-09T12:44:47.358Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md": {
-      "sourceHash": "3e6e31cda6d90ba3a58f70facfe4f506d8ea41971c9f9d6b84ec1cd6abdfff5f",
+      "sourceHash": "c8d9970b993d768037f6c453de9fa2063a058f181111f724ddf935ff72ed6bd7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md",
-      "translatedAt": "2026-12-07T15:01:25.013Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/analyzer/analyzer-tokenizers/whitespace-tokenizer.md": {
       "sourceHash": "8ac0bd4a38be36b8313b853234c8d78aae3849ea75e782f2e91b962939df02c1",
@@ -306,9 +306,9 @@
       "translatedAt": "2026-11-09T12:44:47.358Z"
     },
     "content/en/byoc/tutorials/development/collection/external-collection/create-external-collection.md": {
-      "sourceHash": "87ca5a7fffaa868a172d750160115abfacabf202980d0a5bd19493b55d594f18",
+      "sourceHash": "7046ec30a5aa566860e9e3d5fe323e9dbc517adcfce2559b6f2a9e66cbc9dec1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/external-collection/create-external-collection.md",
-      "translatedAt": "2026-12-11T14:51:37.674Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/collection/external-collection/external-collection-limits.md": {
       "sourceHash": "5d9e631c48db157580c91ac53fda0556093fa7bc4bdbdd4593618f35f858ceb3",
@@ -321,9 +321,9 @@
       "translatedAt": "2026-12-16T16:59:37.408Z"
     },
     "content/en/byoc/tutorials/development/collection/load-release-collections.md": {
-      "sourceHash": "d370a7469f2268f21e1658db4bf0ee0f456b119180ea761fbb39c846b846edaf",
+      "sourceHash": "b52cf036709ede6f7f3b9fa808a528f337a295284863bce104d8935ac4ec0616",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/collection/load-release-collections.md",
-      "translatedAt": "2026-11-09T12:44:47.358Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/collection/manage-aliases.md": {
       "sourceHash": "3d9279cff990c54d6c8b80d2fb1296503270a81b35727d397063e8681f37c8f3",
@@ -436,9 +436,9 @@
       "translatedAt": "2026-12-16T08:49:38.390Z"
     },
     "content/en/byoc/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md": {
-      "sourceHash": "8c8a7dfcd1e5bb806b4c44399398dc100d4ddddbcdb31631cd89ec628b1696ba",
+      "sourceHash": "a68e4c67f76652fbfc12d965e92b6eb7db358569a2396a7765b62f42dfabc091",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/data-import/prepare-data-import/use-bulkwriter.md",
-      "translatedAt": "2026-12-07T17:44:34.297Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/database/database-concept.md": {
       "sourceHash": "c1b0671559c6941cd0107ee52858288febdc6849503fac491607e0ce548cadf5",
@@ -476,9 +476,9 @@
       "translatedAt": "2026-12-01T02:07:13.781Z"
     },
     "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md": {
-      "sourceHash": "c411643b8998111d9ec55d344f7c348ca5398ffa5d0765dfa988357bc77260a5",
+      "sourceHash": "9503db4dd4217de4d597fd7ffce30b53bfac928560e1c168aad13703f4881f62",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
-      "translatedAt": "2026-12-01T02:07:13.781Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/function/reranking-functions/decay-rankers/exponential-decay.md": {
       "sourceHash": "931a238b76ef6d9091ee9c1b308edb72acc0c6cfb2ef1581b96a4a7bdcbda22b",
@@ -501,9 +501,9 @@
       "translatedAt": "2026-12-07T15:01:25.013Z"
     },
     "content/en/byoc/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md": {
-      "sourceHash": "109040becb3e8f512fe6acb425f4f5f5a6bcf18772ebeee5f6d0a71681f37e7b",
+      "sourceHash": "09389c1bb5a1e51c938f022aaf019502e9df1f5af93457c83253b23f43e007b2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
-      "translatedAt": "2026-11-09T12:46:01.582Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-weighted-reranker.md": {
       "sourceHash": "9ee6ba5d132659c3ad9e2048891c92d0a079c5bb99b0c7e38afaff8f9676378a",
@@ -526,9 +526,9 @@
       "translatedAt": "2026-12-13T05:50:24.782Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/inverted-index-type.md": {
-      "sourceHash": "a483a0019965a37c10636141d51f0f44f7a7c2e3415809b231516911c1ac9ce2",
+      "sourceHash": "167e0f12efb1b90d01a69839555c39a27f79e73f71d434730a3b19905d6dd302",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "translatedAt": "2026-12-07T15:01:25.013Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/index/scalar-index/ngram-index-type.md": {
       "sourceHash": "63e4a6898646f03331fa38af3200f10f04995cdf06d91a24b9b725eda25f1f82",
@@ -556,9 +556,9 @@
       "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/minhash-lsh.md": {
-      "sourceHash": "1cc026a28d3f65fa28e62e3d79208f8a04e0969d6f589252b4c8076183eb7e48",
+      "sourceHash": "095e6b025527649c5f32a121877ff2e30d62189ca2c5cc9a51d9a716480f5dd6",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/index/vector-index/minhash-lsh.md",
-      "translatedAt": "2026-12-07T15:01:25.013Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/index/vector-index/tune-index-build-level.md": {
       "sourceHash": "d1da3a92358ec654305682c6603daac11f9cdb795c03ff78a5e6c50ff48b5daa",
@@ -581,14 +581,14 @@
       "translatedAt": "2026-11-13T11:48:21.672Z"
     },
     "content/en/byoc/tutorials/development/insert-and-delete/upsert-entities.md": {
-      "sourceHash": "7a39ca74a28e669154fd6bacd36e8058953d1e3b5f0313cb278d6b8a17d877c9",
+      "sourceHash": "a90de1d7b815a913e256f676594e789b39c8931e9fff503ab6804ccea4dcc908",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/insert-and-delete/upsert-entities.md",
-      "translatedAt": "2026-12-11T14:51:37.674Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md": {
-      "sourceHash": "e72c01c4dff05539e265dee9fbf67bf7562758625221dbb97006e63aaaf95255",
+      "sourceHash": "a5d6255194ea7efe4773dccc288cd0a508f0da4fb4f2a64c4230ed560c5bc059",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "translatedAt": "2026-12-21T10:10:15.167Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/schema/alter-collection-field.md": {
       "sourceHash": "11f644929ff8b1e2a1115f3b03a26cd7d7f0b2fecfb6127b0713d769357adca9",
@@ -596,9 +596,9 @@
       "translatedAt": "2026-11-12T04:42:08.344Z"
     },
     "content/en/byoc/tutorials/development/schema/alter-external-collection-schema.md": {
-      "sourceHash": "545662600abec3c8cb9f756d913c513def1103c9000e30b3dc94472fb8da77bc",
+      "sourceHash": "d03e1b068b2263c774df032aa6879ab1014aaecd27920931222c226831949fb9",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/alter-external-collection-schema.md",
-      "translatedAt": "2026-11-09T12:47:48.664Z"
+      "translatedAt": "2026-12-26T05:22:43.670Z"
     },
     "content/en/byoc/tutorials/development/schema/default-fields.md": {
       "sourceHash": "835572e20dd1887b801443a798cabb04155681a637f6747df78bbebeb18465c0",

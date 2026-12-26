@@ -34,6 +34,8 @@ import TabItem from '@theme/TabItem';
 
 **ユーザー定義フィールドの追加**
 
+<NextChannel action="exclude">
+
 - 追加するユーザー定義フィールドは Null 許容である必要があります。`add_collection_field()` を呼び出すときに `nullable=True` を設定してください。既存のエンティティでは、`default_value` を持つスカラーフィールドを追加しない限り、追加したフィールドは `NULL` になります。
 
 - ユーザー定義スカラーフィールドの追加は Milvus 2.6.x 以降でサポートされています。ユーザー定義ベクトルフィールドの追加は Milvus 2.6.18 以降でサポートされています。
@@ -43,6 +45,21 @@ import TabItem from '@theme/TabItem';
 - 既存の StructArray フィールドへのサブフィールドの追加は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。追加するサブフィールドでは、要素レベルの null を許可する必要があり（スカラーまたはベクトルのサブフィールドでは `nullable=True`、配列のサブフィールドでは `element_nullable=True`）、デフォルト値を持たせることはできず、同じリクエストでインデックスにバインドすることもできません。
 
 - フィールド名は、コレクション内のフィールド間で一意である必要があります。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- ユーザー定義スカラーフィールドの追加は、Milvus v2.6.x 以降と互換性のあるクラスターでサポートされています。
+- ユーザー定義ベクトルフィールドの追加は、Milvus v2.6.x 以降と互換性のあるクラスターでサポートされています。
+
+- Null 許容の StructArray フィールド、および動的な StructArray フィールドの追加は、Dedicated クラスターとオンデマンドクラスターでサポートされています。動的に追加する StructArray フィールドは Null 許容である必要があります。
+
+- 既存の StructArray フィールドへのサブフィールドの追加は、Milvus v3.0.x と互換性のある Dedicated クラスターでサポートされていますが、オンデマンドクラスターではまだ利用できません。追加するサブフィールドでは、要素レベルの null を許可する必要があり（スカラーまたはベクトルのサブフィールドでは `nullable=True`、配列のサブフィールドでは `element_nullable=True`）、デフォルト値を持たせることはできず、同じリクエストでインデックスにバインドすることもできません。
+
+- フィールド名は、コレクション内のフィールド間で一意である必要があります。
+
+</NextChannel>
 
 **Function とその生成ベクトルフィールドの追加**
 
@@ -112,6 +129,12 @@ import TabItem from '@theme/TabItem';
 - `nullable=True` と `default_value` を指定してスカラーフィールドを追加した場合、既存のエンティティは `NULL` ではなくデフォルト値を返します。
 
 スカラーフィルター式は `NULL` のスカラー値に一致しません。詳細は、[Null 許容フィールド](./nullable-fields) を参照してください。
+
+<NextChannel action="include">
+
+`nullable=True` と `element_nullable=True` を指定したトップレベルのスカラー `ARRAY` フィールドを追加することもできます。これにより、既存のエンティティは `NULL` として読み取られ、新しいエンティティは配列内に null 要素を格納できます。詳細と制限については、[ARRAY フィールドの Null 許容要素](./use-array-fields#nullable-elements-in-array-fields) を参照してください。
+
+</NextChannel>
 
 **例：Null 許容スカラーフィールドの追加**
 
@@ -712,7 +735,6 @@ await client.AddCollectionStructFieldAsync(new AddCollectionStructFieldReq
 
 StructArray フィールドが追加されると、コレクションにすでに存在するエンティティは、`chunks` のすべてのサブフィールドに対して `NULL` を返します。新しいエンティティを挿入する場合、すべての Struct 要素はすべてのサブフィールドに値を指定する必要があり、Struct 要素自体を `NULL` にすることはできません。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルで Null 許容のサブフィールドは個々の Struct 要素で `NULL` を保持できます。詳細は、[StructArray フィールドの作成](./create-struct-array) を参照してください。
 
-
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
@@ -1109,6 +1131,20 @@ curl --request POST \
 </Tabs>
 
 既存のエンティティは `embedding_v2` に対して `NULL` を持ち、このフィールドで検索するとスキップされます。既存のエンティティを `embedding_v2` で検索可能にするには、upsert またはバックフィルワークフローを通じて NULL 以外のベクトル値を書き込みます。新しいエンティティは、挿入時に `embedding_v2` を含めることができます。
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Milvus 3.0.3 以降では、通常のベクトルフィールドに対するクエリフィルターおよび検索フィルターで `IS NULL` と `IS NOT NULL` を使用し、ベクトルフィールドが NULL または非 NULL のエンティティをそれぞれ選択できます。
+
+`embedding` フィールドが NULL のエンティティを検索するには、`query()` でフィルター `embedding IS NULL` を使用します。このフィルターは `search()` でも有効です。ただし、このフィルターを使用して `embedding` を検索してもヒットは返されません。`embedding` 値を持たないエンティティには、クエリベクトルと比較するベクトルがないためです。
+
+サポートされている型、構文、および例については、[IS NULL オペレーターと IS NOT NULL オペレーター](./basic-filtering-operators#is-null-and-is-not-null-operators) を参照してください。
+
+</Admonition>
+
+</NextChannel>
 
 <a id="add-vector-fields-generated-by-functions-milvus-30x"></a>
 <a id="add-vector-fields-generated-by-functions--milvus-30x"></a>
@@ -1668,7 +1704,6 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 
 `image_vector` がコレクション内の最後のベクトルフィールドである場合、削除操作は拒否されます。
 
-
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
@@ -1746,7 +1781,6 @@ curl --request POST \
 StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または Function で使用されているサブフィールドは削除できません。StructArray フィールド全体を削除するには、前の例に示すように、フィールド名を指定して削除します。サブフィールドを削除した後、そのサブフィールドをまだ含む挿入リクエストおよび upsert リクエストは拒否されます。
 
 そのサブフィールドに対してクエリがまだ実行されている間に削除すると、一時的に失敗する場合があります。古いスキーマに基づいて構築されたクエリプランは、短時間引き続き実行され、内部エラーで失敗します。サブフィールドを削除する前に、そのサブフィールドに対するクエリを完了するか、実行中のクエリが終了した後に削除を再試行してください。
-
 
 <a id="drop-vector-fields-generated-by-functions-milvus-30x"></a>
 <a id="drop-vector-fields-generated-by-functions--milvus-30x"></a>
@@ -1897,11 +1931,9 @@ Function 名を指定して `drop_function_field()` を呼び出します。こ�
 
 分散デプロイメントでは、Zilliz Cloud のコンポーネントがコレクションメタデータを更新する間、短い伝播期間が発生することがあります。スキーマ変更直後の操作がスキーマ関連のエラーで失敗する場合は、スキーマを更新して操作を再試行してください。
 
-
 ### 追加したベクトルサブフィールドが FieldNotLoaded エラーで失敗するのはなぜですか？\{#why-does-an-added-vector-sub-field-fail-with-a-fieldnotloaded-error}
 
 ベクトルサブフィールドを追加してそのインデックスを作成した後も、コレクションが準備完了を報告していても、新しいサブフィールドに対するクエリはエラー 2027（`FieldNotLoaded`）で失敗する場合があります。コレクションを解放して再ロードしてください。その後、クエリは新しいサブフィールドを対象にするようになります。
-
 
 ### フィールドの削除後にストレージ容量が再利用されるのはいつですか？\{#when-is-storage-space-reclaimed-after-dropping-a-field}
 
