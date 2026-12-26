@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "release-notes-2512",
-  "master_sha": "b5fa565303847508632b96bb30e08e0a7c4d9b67",
-  "dev_commit": "7920a5a0550c14e2dd9c694a4e99ab2905f5ddce",
+  "master_sha": "abb72f345849cdaddf3f553d32ee18dd1a5d90ad",
+  "dev_commit": "e79903f93851f86b352744afa787625b722b3fe5",
   "channel": null,
-  "source_sha256": "05516ddd26570b6716d766daef59a73bceacbf6c9e7748ea647e4505c200f522",
+  "source_sha256": "a2c9572591d8f9ed4474082db580f921dd867ea5abf1e27b5421853d17deed4e",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2512.md",
-      "sha256": "2254a16bef9e24b28e64b68a94ef06e9ff9b65448dbf8a0550a6de11008fb67f",
+      "sha256": "f2b20e473f796904f8fdd73c0400e91eb99ac9dbb96b68177c47c9050d569033",
       "channels": {
-        "current_sha256": "2e1dc62aa4ad6bb28d162ddaefec3830b174e9b1a97f2aa73d55fadb144ebce7",
-        "next_sha256": "2e1dc62aa4ad6bb28d162ddaefec3830b174e9b1a97f2aa73d55fadb144ebce7"
+        "current_sha256": "2bb106ab8a194fef20e30c213a8341b09e1b1e037572078e62f1624d08680427",
+        "next_sha256": "2bb106ab8a194fef20e30c213a8341b09e1b1e037572078e62f1624d08680427"
       }
     }
   ],

@@ -54,7 +54,7 @@ For the existing BYOC audit logging setup, logs are written to the object storag
 
 
 
-**Performance and cost:** Audit logging may affect query and write performance and incurs audit log CU costs. Review [Audit Logs Cost](/docs/byoc/audit-log-cost) before enabling it.
+**Performance and cost:** Audit logging may affect query and write performance and incurs audit log CU costs. Review [Audit Logs Cost](/docs/audit-log-cost) before enabling it.
 
 
 <Supademo id="cmwa2w2pm068rqmfqew7gz7kh" title=""  />

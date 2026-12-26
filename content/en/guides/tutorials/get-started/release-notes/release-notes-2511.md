@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Business Critical Plan Availability
+        ## Business Critical Plan Availability\{#business-critical-plan-availability}
 
         Zilliz Cloud now offers the **Business Critical** plan, designed for organizations with the highest security, compliance, and availability requirements. In addition to our existing HIPAA and SOC 2 Type II readiness, this plan provides advanced capabilities such as Global Cluster, multi-region replication with automatic failover, and point-in-time recovery (PITR) to deliver stronger data protection, regulatory alignment, and operational resilience at global scale. For more information or to evaluate whether this plan is right for your environment, please [contact us](https://zilliz.com/contact-sales).
 

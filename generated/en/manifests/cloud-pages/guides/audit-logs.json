@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "page_id": "audit-logs",
-  "master_sha": "b5fa565303847508632b96bb30e08e0a7c4d9b67",
-  "dev_commit": "7920a5a0550c14e2dd9c694a4e99ab2905f5ddce",
+  "master_sha": "abb72f345849cdaddf3f553d32ee18dd1a5d90ad",
+  "dev_commit": "e79903f93851f86b352744afa787625b722b3fe5",
   "channel": null,
-  "source_sha256": "9d3d7455cbec80f27ad2944bd42d8476b01faf208a6558f85f4af9da793e8d53",
+  "source_sha256": "110f8a5475b88ec5fe7f2202835756394d958f9afcd27426b4c6c89cf8aa5db9",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
   "outputs": [
     {
@@ -19,10 +19,10 @@
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/auditing/audit-logs.md",
-      "sha256": "3905a3324a7813b27d574ea186b549136ecd8013268d620de9584572147f67e2",
+      "sha256": "8efffd4912b27c61f91049fc670695787f07f4d1bfbc2cbd85f385c8f131f1d9",
       "channels": {
-        "current_sha256": "8c654605a7db891a73b9e436ed745fe9b72825685944e6c9b481b8aa16402177",
-        "next_sha256": "8c654605a7db891a73b9e436ed745fe9b72825685944e6c9b481b8aa16402177"
+        "current_sha256": "2d1e38491927a750c1801a0fc3264636af54d9c5b0f8a40fbe1d4a61cb3699b1",
+        "next_sha256": "2d1e38491927a750c1801a0fc3264636af54d9c5b0f8a40fbe1d4a61cb3699b1"
       }
     }
   ],

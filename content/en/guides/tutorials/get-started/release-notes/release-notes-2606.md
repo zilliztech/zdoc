@@ -79,7 +79,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Nullable Vector
+        ## Nullable Vector\{#nullable-vector}
 
         Vector fields now support the `nullable` attribute, making it possible to add a new vector field to an existing collection — a capability many customers have been waiting for. With nullable vectors, you can evolve your schema by adding vector columns after collection creation, then backfill embeddings at your own pace while the collection remains fully operational.
 

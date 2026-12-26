@@ -2,7 +2,7 @@
   "schema_version": 1,
   "dev_commit": "7920a5a0550c14e2dd9c694a4e99ab2905f5ddce",
   "observed_sha256": "8b58bf8febc65e1515c273b36c57916afeacb3d938ef4b037243c5390dcb8833",
-  "effective_sha256": "1b35494230e2d52836683f70d8bb288c5a48aa6f4c6c6a4e9aaa44993fd43ae4",
+  "effective_sha256": "52cabc34828bd2a3541e9d0b5247e5079d504304e426629b107e5bce7fabfd64",
   "active": {
     "schema_version": 1,
     "pages": [

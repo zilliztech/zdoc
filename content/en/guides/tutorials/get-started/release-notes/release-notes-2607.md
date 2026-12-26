@@ -50,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## BYOC supports storage integrations and external volumes
+        ## BYOC supports storage integrations and external volumes\{#byoc-supports-storage-integrations-and-external-volumes}
 
         BYOC now supports Storage Integration and External Volume. You can now integrate an object-storage bucket through cross-account authorization and set it as an external volume.
 

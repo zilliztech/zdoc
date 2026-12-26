@@ -30,7 +30,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Autoscaling Upgrade
+        ## Autoscaling Upgrade\{#autoscaling-upgrade}
 
         **We will introduce a significant upgrade to the autoscaling feature in Zilliz Cloud,** evolving to provide a better and automated resource management experience. Here are the key improvements:
 
@@ -94,7 +94,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## Support AWS Sydney Region
+        ## Support AWS Sydney Region\{#support-aws-sydney-region}
 
     </div>
 
