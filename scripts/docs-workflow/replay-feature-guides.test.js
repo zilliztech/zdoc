@@ -22,11 +22,12 @@ const cli = 'packages/docs-tooling/src/cli-main.ts'
 const compiler = /^packages\/docs-tooling\/src\/(?:features|cloud-docs|toc|shared-docs|localized-docs|mdx|markdown|manuals|lark|workflows)\//
 const publisher = /^scripts\/docs-workflow\/(?:guides-|pure-git-guides-publish|master-tooling-sync-guides|generate-guides-sidebars)/
 const manualWorkflows = ['adjudicate-proposals', 'cloud-pages-propose', 'cloud-pages-register', 'cloud-pages-stage',
-  'manual-cloud-propose', 'manual-stage-cloud-patches'].map(name => 'scripts/docs-workflow/shared-docs-' + name)
+  'manual-cloud-propose', 'manual-revival-decide', 'manual-stage-cloud-patches'].map(name => 'scripts/docs-workflow/shared-docs-' + name)
 const manualEdges = new Set([
   state + ' -> ' + review, manual + ' -> ' + review,
   ...manualWorkflows.map(file => file + '.js -> ' + state),
   'scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.js -> ' + manual,
+  'scripts/docs-workflow/shared-docs-manual-revival-decide.js -> ' + manual,
 ])
 const pathLists = new Map([
   ['packages/docs-tooling/src/toc/core/incremental-plan.ts', 'SHARED_DOCS_TOOL_PATHS'],
