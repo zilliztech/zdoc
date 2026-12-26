@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "c9327c33ea1c9008b1bb5905f924e0027a3cff4c",
+  "sourceCommit": "a60d3c55e070dc1218918a8d92f2723c9aef0ad3",
   "records": [
     {
       "manual": "cli",
@@ -6545,7 +6545,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/Collections/Collections-alterCollectionProperties.md",
-      "sourceHash": "8a6d5867d8e6dd5b47ccd2c985ffc022604fa29c260679750a791f9cab728c4b"
+      "sourceHash": "67d4268122afd69f378958d608a44301c78321b41e3699bdda60bf3d4d000ac2"
     },
     {
       "manual": "node",
@@ -6700,7 +6700,7 @@
     {
       "manual": "node",
       "sourcePath": "content/en/reference/api/nodejs/nodejs/DataImport/DataImport-Formatter.md",
-      "sourceHash": "9bd6d5449533c84337304770c8db0526f2de8b58aa1faa7cdf0f5189d9d0a7de"
+      "sourceHash": "4c681ed43938b55a0c45a6a563ed4224fe5ac8c8603c315acff0ce3ff991e3fe"
     },
     {
       "manual": "node",
