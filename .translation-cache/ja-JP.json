@@ -3886,9 +3886,9 @@
       "translatedAt": "2026-12-08T17:40:48.697Z"
     },
     "content/en/reference/api/cpp/cpp/Collections/Collections-AlterCollectionProperties.md": {
-      "sourceHash": "1d7e25b13a8a85e3f6c29b10463ee96a3f91b1118853f83d34a31598266bcad5",
+      "sourceHash": "7fc5a7602a04e6bcc9af1b1c6111e8545583f60377decbb95bc7974ba1c34a22",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/cpp/cpp/Collections/Collections-AlterCollectionProperties.md",
-      "translatedAt": "2026-12-08T17:40:48.697Z"
+      "translatedAt": "2026-12-26T07:46:13.708Z"
     },
     "content/en/reference/api/cpp/cpp/Collections/Collections-BatchDescribeCollections.md": {
       "sourceHash": "86b566a2abf0ece8e75ea867128d7e331ff6a61b1a6227a69f12b0bddcdcc4f8",

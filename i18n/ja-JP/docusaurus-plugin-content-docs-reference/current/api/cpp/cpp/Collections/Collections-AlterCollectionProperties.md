@@ -89,6 +89,8 @@ auto request = AlterCollectionPropertiesRequest()
 
 接続済みの MilvusClientV2 で AlterCollectionProperties() を呼び出し、コレクションのプロパティを変更します。
 
+<NextChannel action="exclude">
+
 ```cpp
 auto client = milvus::MilvusClientV2::Create();
 milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
@@ -106,3 +108,40 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```cpp
+auto client = milvus::MilvusClientV2::Create();
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT", "YOUR_CLUSTER_TOKEN"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+auto request = milvus::AlterCollectionPropertiesRequest()
+    .WithDatabaseName(db_name)
+    .WithCollectionName(collection_name)
+    .AddProperty("mmap.enabled", "true");
+status = client->AlterCollectionProperties(request);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it. The keys are also available
+// as the constants milvus::COLLECTION_REPLICA_NUMBER and
+// milvus::COLLECTION_RESOURCE_GROUPS.
+auto scale_request = milvus::AlterCollectionPropertiesRequest()
+    .WithCollectionName(collection_name)
+    .AddProperty("collection.replica.number", "2")
+    .AddProperty("collection.resource_groups", "rg1,rg2");
+status = client->AlterCollectionProperties(scale_request);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</NextChannel>
