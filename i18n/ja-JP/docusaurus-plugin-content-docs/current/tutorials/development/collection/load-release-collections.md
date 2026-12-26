@@ -16,6 +16,7 @@ custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/u
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -43,6 +44,18 @@ import TabItem from '@theme/TabItem';
 ## コレクションをロードする\{#load-collection}
 
 コレクションをロードすると、Zilliz Cloud はインデックスファイルとすべてのフィールドの生データをメモリにロードし、検索およびクエリに迅速に応答できるようにします。コレクションのロード後に挿入されたエンティティは、自動的にインデックスが作成され、ロードされます。
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+クラスターを再起動すると、以前にロードされていたコレクションは自動的に再ロードされるため、改めてロードする必要はありません。再起動前にリリースされたコレクションは、明示的にロードするまでリリースされた状態のままです。
+
+コレクションの再ロード中は、検索およびクエリが一時的に利用できない場合があります。検索およびクエリを再開する前に、`get_load_state()` を使用して、コレクションが `Loaded` であることを確認してください。
+
+</Admonition>
+
+</NextChannel>
 
 次のコードスニペットは、コレクションをロードする方法を示しています。
 
@@ -772,4 +785,3 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
-

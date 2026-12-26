@@ -30,7 +30,6 @@ import TabItem from '@theme/TabItem';
 
 </Admonition>
 
-
 ## 概要\{#overview}
 
 一般的な AI データパイプラインでは、ユーザーがすでに AWS S3 などのストレージシステムに Parquet やその他の形式でデータを保存している場合があります。Zilliz Cloud でこの外部に保存されたデータを使用できるようにするには、通常、Extract-Transform-Load（ETL）パイプラインを使用して、そのデータを Zilliz Cloud 独自のストレージにインポートする必要があります。
@@ -369,6 +368,47 @@ export schema="{
 - 動的フィールドは、`milvus-table` 形式を使用する外部コレクションでのみ使用できます。この形式では、非表示の `$meta` 列がソーススナップショットによって提供されます。他の形式の外部コレクションで動的フィールドを有効にすると失敗します。詳細は、[動的フィールドを有効にする](./enable-dynamic-field) を参照してください。
 
 </Admonition>
+
+<NextChannel action="include">
+
+### 事前計算済みのスパースベクトルをマップする\{#map-precomputed-sparse-vectors}
+
+外部コレクションは、値がソースデータ内で事前に計算されたスパースベクトルフィールドを公開できます。そのフィールドを `SPARSE_FLOAT_VECTOR` として宣言し、他のフィールドと同様に `external_field` でソース列にマップします。
+
+```python
+schema.add_field(
+    field_name="sparse_vec",
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field="sparse_vec" # column name in the external data file
+)
+```
+
+ソースファイル形式がサポートしている場合、ソース列には次のいずれかの表現でスパースベクトルを格納できます。
+
+| 表現 | 説明 |
+| --- | --- |
+| Arrow `map<index, weight>` | 整数のインデックスと浮動小数点の重みを持つ Arrow Map 列です。 |
+| Arrow `struct<indices: list<I>, values: list<V>>` | インデックスリストと重みリストを並列に持つ Struct 列です。子リストは `list` または `large_list` にできます。 |
+| バイナリ | 連続する `(uint32, float32)` のインデックスと重みのペアをエンコードする生のバイト列です。別途 `dim` は必要ありません。 |
+
+インデックス（`I`）の型には `int32`、`uint32`、`int64`、`uint64` を使用でき、重み（`V`）の型には `float32` または `float64` を使用できます。
+
+外部データが読み取られると、ソースファイルを変更せずに行がインデックスの昇順に正規化されます。次のソース行は拒否されます。
+
+- 重複するインデックスを含む行。
+- インデックスが `[0, UINT32_MAX)` の範囲外の行。
+- 重みが負または非有限である行、または重みが float32 に収まらない行。
+- 完全な `(uint32, float32)` ペアを含まないバイナリ行。
+
+null の処理は行全体については寛容ですが、行内では厳格です。null を許容するフィールドは null 行を受け入れ、空の行は空のスパースベクトルのままです。また、2 つの子リストがどちらも null である非 null の Struct も、空のベクトルを表します。ただし、一方の子リストのみが null である Struct、またはリスト内のインデックスもしくは重みが null である Struct は拒否されます。
+
+<Admonition type="info" icon="📘" title="Notes">
+
+- 作成済みの外部コレクションにスパースベクトルフィールドを追加する場合も、他のフィールドと同じスキーマ進化ルールに従います。`external_field` でマップし、コレクションをリフレッシュします。スキーマ進化の制限については、[外部コレクションスキーマの変更](./alter-external-collection-schema) を参照してください。
+
+</Admonition>
+
+</NextChannel>
 
 ## ステップ 3：コレクションを作成する\{#step-3-create-a-collection}
 

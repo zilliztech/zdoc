@@ -239,6 +239,8 @@ curl --request POST \
 
 </Tabs>
 
+<NextChannel action="exclude">
+
 <table>
    <tr>
      <th><p>パラメーター</p></th>
@@ -257,6 +259,179 @@ curl --request POST \
      <td><p>分割後に適用するトークナイザーレベルのフィルターのリストです。各フィルターは次の項目を持つオブジェクトです：</p><ul><li><p><code>kind</code>：フィルターのタイプです。サポートされる値：</p><ul><li><p><code>korean_stop_tags</code>：指定された韓国語の品詞タグに一致するトークンを削除します。</p></li><li><p><code>japanese_stop_tags</code>：指定された日本語の品詞タグに一致するトークンを削除します。</p></li></ul></li><li><p><code>tags</code>：除外する品詞タグのリストです。使用可能なタグは <code>kind</code> によって異なります：</p><ul><li><p><code>korean_stop_tags</code> の場合：完全なタグコード（<code>JKS</code>、<code>JKO</code>、<code>SF</code> など）を使用します。韓国語のタグは完全一致が必要です。Sejong タグセットに基づく完全なリストについては、<a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera Korean stop tags source</a> を参照してください。</p></li><li><p><code>japanese_stop_tags</code> の場合：完全なタグコード（<code>助詞,格助詞</code>、<code>助詞,係助詞</code>、<code>助動詞</code> など）を使用します。日本語のタグは完全一致が必要です。完全なリスト（IPADIC）については、<a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">Japanese POS tags reference</a> を参照してください。</p></li></ul></li></ul></td>
    </tr>
 </table>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+   </tr>
+   <tr>
+     <td><p><code>type</code></p></td>
+     <td><p>トークナイザーのタイプです。これは <code>"lindera"</code> に固定されています。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>dict_kind</code></p></td>
+     <td><p>語彙を定義するために使用する辞書です。使用可能な値：</p><ul><li><p><code>ko-dic</code>：韓国語 - 韓国語の形態素辞書（<a href="https://bitbucket.org/eunjeon/mecab-ko-dic">MeCab Ko-dic</a>）</p></li><li><p><code>ipadic</code>：日本語 - 標準的な形態素辞書（<a href="https://taku910.github.io/mecab/">MeCab IPADIC</a>）</p></li><li><p><code>ipadic-neologd</code>：新語辞書付き日本語（拡張） - 新語と固有名詞を含みます（<a href="https://github.com/neologd/mecab-ipadic-neologd">IPADIC NEologd</a>）</p></li><li><p><code>unidic</code>：日本語 UniDic（拡張） - 詳細な言語情報を備えた学術標準辞書（<a href="https://clrd.ninjal.ac.jp/unidic/">UniDic</a>）</p></li><li><p><code>cc-cedict</code>：中国語（標準語、繁体字・簡体字、traditional/simplified) - コミュニティーで管理されている中国語・英語辞書（<a href="https://cc-cedict.org/wiki/">CC-CEDICT</a>）</p></li></ul></td>
+   </tr>
+   <tr>
+     <td><p><code>filter</code></p></td>
+     <td><p>分割後に適用するトークナイザーレベルのフィルターのリストです。各フィルターは次の項目を持つオブジェクトです：</p><ul><li><p><code>kind</code>：フィルターのタイプです。サポートされる値：</p><ul><li><p><code>korean_stop_tags</code>：指定された韓国語の品詞タグに一致するトークンを削除します。</p></li><li><p><code>japanese_stop_tags</code>：指定された日本語の品詞タグに一致するトークンを削除します。</p></li></ul></li><li><p><code>tags</code>：除外する品詞タグのリストです。使用可能なタグは <code>kind</code> によって異なります：</p><ul><li><p><code>korean_stop_tags</code> の場合：完全なタグコード（<code>JKS</code>、<code>JKO</code>、<code>SF</code> など）を使用します。韓国語のタグは完全一致が必要です。Sejong タグセットに基づく完全なリストについては、<a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera Korean stop tags source</a> を参照してください。</p></li><li><p><code>japanese_stop_tags</code> の場合：完全なタグコード（<code>助詞,格助詞</code>、<code>助詞,係助詞</code>、<code>助動詞</code> など）を使用します。日本語のタグは完全一致が必要です。完全なリスト（IPADIC）については、<a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">Japanese POS tags reference</a> を参照してください。</p></li></ul></li></ul></td>
+   </tr>
+   <tr>
+     <td><p><code>sentence_split_chars</code></p></td>
+     <td><p>形態素解析の前に入力テキストを文に分割するために使用する、省略可能な単一文字のリストです。各エントリは 1 文字の文字列です（例：<code>["。", "！"]</code>）。区切り文字は保持されるため、トークンのオフセットは入力と揃ったままになります。省略した場合は、デフォルトのセット <code>["。", "、", "\n", "\t"]</code> が適用されます。このリストから文字を削除すると、その文字を含む辞書エントリが分割されず、1 つのトークンとして一致するようになります。値は 1 文字の文字列の配列である必要があり、複数文字の文字列は拒否されます。</p></td>
+   </tr>
+</table>
+
+デフォルトでは、`lindera` トークナイザーは入力テキストを `。`、`、`、改行（`\n`）、タブ（`\t`）で文に分割し、各文を個別に解析します。デフォルトの境界がデータに適さない場合（たとえば、句読点を辞書エントリ内に保持する場合）は、`sentence_split_chars` を使用します。次の設定では、日本語の文の境界を終止符と感嘆符のみに変更します：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        # highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        # highlight-end
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+  analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+      put("type", "lindera");
+      put("dict_kind", "ipadic");
+      // highlight-start
+      put("sentence_split_chars", Arrays.asList("。", "！", "？", "\n"));
+      // highlight-end
+  }});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]interface{}{
+      "tokenizer": map[string]interface{}{
+          "type":      "lindera",
+          "dict_kind": "ipadic",
+          // highlight-start
+          "sentence_split_chars": []string{"。", "！", "？", "\n"},
+          // highlight-end
+      },
+  }
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use serde_json::json;
+
+let analyzer_params = json!({
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        // highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        // highlight-end
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "lindera"},
+        {"dict_kind", "ipadic"},
+        // highlight-start
+        {"sentence_split_chars", {"。", "！", "？", "\n"}},
+        // highlight-end
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        // highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        // highlight-end
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using System.Collections.Generic;
+
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "lindera",
+        ["dict_kind"] = "ipadic",
+        ["sentence_split_chars"] = new List<object> { "。", "！", "？", "\n" }
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "analyzerParams": "{\"tokenizer\":{\"type\":\"lindera\",\"dict_kind\":\"ipadic\",\"sentence_split_chars\":[\"。\",\"！\",\"？\",\"\\n\"]}}",
+    "text": ["東京スカイツリーの最寄り駅はとうきょうスカイツリー駅です。"]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+`sentence_split_chars` の各エントリは、1 文字だけを含む文字列である必要があります。配列でない値、文字列以外のエントリ、または複数文字の文字列は、アナライザーの作成時に検証エラーで拒否されます。
+
+</Admonition>
+
+</NextChannel>
 
 `analyzer_params` を定義したら、コレクションスキーマを定義する際に、それを `VARCHAR` フィールドに適用できます。これにより、Zilliz Cloud は、指定されたアナライザーを使用してそのフィールド内のテキストを処理し、効率的なトークン化とフィルタリングを行えます。詳細については、[使用例](./analyzer-overview#example-use) を参照してください。
 

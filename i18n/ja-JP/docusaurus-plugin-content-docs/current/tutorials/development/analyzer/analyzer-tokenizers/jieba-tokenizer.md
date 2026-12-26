@@ -388,6 +388,8 @@ analyzerParams='{
 
 </Tabs>
 
+<NextChannel action="exclude">
+
 <table>
    <tr>
      <th><p>パラメーター</p></th>
@@ -415,6 +417,47 @@ analyzerParams='{
      <td><p><code>true</code></p></td>
    </tr>
 </table>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>パラメーター</p></th>
+     <th><p>説明</p></th>
+     <th><p>デフォルト値</p></th>
+   </tr>
+   <tr>
+     <td><p><code>type</code></p></td>
+     <td><p>トークナイザーのタイプです。これは <code>"jieba"</code> に固定されています。</p></td>
+     <td><p><code>"jieba"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>dict</code></p></td>
+     <td><p>アナライザーが語彙ソースとして読み込む辞書のリストです。組み込みオプション：</p><ul><li><p><code>"_default_"</code>: エンジンに組み込まれている簡体字中国語辞書を読み込みます。詳細については、<a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">dict.txt</a> を参照してください。</p></li><li><p><code>"_extend_default_"</code>: <code>"_default_"</code> の内容すべてに加えて、繁体字中国語の補足辞書を読み込みます。詳細については、<a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">dict.txt.big</a> を参照してください。</p><p>組み込み辞書と任意の数のカスタム辞書を併用することもできます。例：<code>["_default_", "结巴分词器"]</code>。</p></li></ul></td>
+     <td><p><code>["_default_"]</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>mode</code></p></td>
+     <td><p>分割モードです。使用可能な値は次のとおりです。</p><ul><li><p><code>"exact"</code>: 文を可能な限り正確に分割しようとするため、テキスト分析に適しています。</p></li><li><p><code>"search"</code>: exact モードを基に長い単語をさらに分割して再現率を向上させるため、検索エンジンのトークン化に適しています。</p><p>詳細については、<a href="https://github.com/fxsjy/jieba">Jieba GitHub Project</a> を参照してください。</p></li></ul></td>
+     <td><p><code>"search"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>hmm</code></p></td>
+     <td><p>辞書にない単語を確率的に分割するために、隠れマルコフモデル（HMM）を有効にするかどうかを示すブール値のフラグです。</p></td>
+     <td><p><code>true</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>position_mode</code></p></td>
+     <td><p>Milvus v3.0.x と互換性のあるクラスターで利用できます。トークンの位置の数え方です。フレーズ一致と近接一致に影響します。使用可能な値は次のとおりです。</p><ul><li><p><code>"char"</code>: 位置を Unicode 文字数で数えます。各トークンは、その文字数と同じ数の位置を占有します。</p></li><li><p><code>"token"</code>: 出力されたトークン数で位置を数えます。各トークンは 1 つの位置を占有します。<code>mode</code> に <code>"exact"</code> を指定する必要があります。search モードは重複するトークンを出力するためトークンベースの位置を表現できず、<code>"token"</code> と <code>"search"</code> を組み合わせるとスキーマ検証で失敗します。</p></li></ul></td>
+     <td><p><code>"char"</code></p></td>
+   </tr>
+</table>
+
+`"char"` モード（デフォルト）では、各トークンの位置は入力内の文字オフセットです。`"token"` モードでは、位置は連続するトークンのインデックスです。アナライザーの設定はフィールドの作成時に固定されるため、データを取り込む前にモードを選択してください。
+
+</NextChannel>
 
 `analyzer_params` を定義した後、コレクションスキーマを定義する際に、それを `VARCHAR` フィールドに適用できます。これにより、Zilliz Cloud は指定したアナライザーを使用してそのフィールド内のテキストを処理し、効率的なトークン化とフィルタリングを実行できます。詳細については、[使用例](./analyzer-overview#example-use) を参照してください。
 

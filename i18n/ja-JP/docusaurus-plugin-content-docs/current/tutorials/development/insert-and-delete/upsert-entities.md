@@ -26,9 +26,9 @@ import TabItem from '@theme/TabItem';
 
 ## 概要\{#overview}
 
-`upsert` を使用すると、upsert リクエストで指定したプライマリキーがコレクションに存在するかどうかに応じて、新しいエンティティの挿入または既存のエンティティの更新を行えます。プライマリキーが見つからない場合は、挿入操作が実行されます。それ以外の場合は、更新操作が実行されます。`autoID` コレクションでの部分更新は例外で、以下で説明するように既存のエンティティのみを更新します。
+`upsert` を使用すると、upsert リクエストで指定したプライマリキーがコレクションに存在するかどうかに応じて、新しいエンティティを挿入するか、既存のエンティティを更新できます。プライマリキーが見つからない場合は挿入操作が実行され、存在する場合は更新操作が実行されます。`autoID` コレクションでの部分更新は例外で、以下で説明するように既存のエンティティのみを更新します。
 
-Zilliz Cloud での upsert は、**上書き**モードと**マージ**モードのいずれかで動作します。
+Zilliz Cloud での upsert は、**上書き**モードまたは**マージ**モードで動作します。
 
 ### 上書きモードでの Upsert\{#upsert-in-override-mode}
 
@@ -45,7 +45,7 @@ Zilliz Cloud での upsert は、**上書き**モードと**マージ**モード
 
 ### マージモードでの Upsert\{#upsert-in-merge-mode}
 
-マージモードを使用すると、既存のエンティティの特定のフィールドのみを更新し、その他のフィールドは変更せずに保持できます。
+マージモードを使用すると、既存のエンティティの特定のフィールドを更新しつつ、その他のフィールドを変更せずに保持できます。
 
 ![マージモードでの Upsert](https://zdoc-images.s3.us-west-2.amazonaws.com/shared/a4dd47f055ed299fb600638f41ef2be283f7984a29236072a76e39eec300588f.png)
 
@@ -86,11 +86,11 @@ Zilliz Cloud は強整合性クエリで既存のエンティティを取得し�
 
     `author`、`year`、`tags` などのキーを指定してエンティティを upsert する場合、または他のキーを追加する場合は、次の点に注意してください。
 
-    - `partial_update` を無効にして upsert した場合、デフォルトの動作は **上書き** です。つまり、動的フィールドの値は、リクエストに含まれるスキーマ定義外のすべてのフィールドとその値によって上書きされます。
+    - `partial_update` を無効にして upsert した場合、デフォルトの動作は**上書き**です。つまり、動的フィールドの値は、リクエストに含まれるスキーマ定義外のすべてのフィールドとその値によって上書きされます。
 
         例えば、リクエストに含まれるデータが `{"author": "Jane", "genre": "fantasy"}` の場合、対象エンティティの動的フィールド内のキーと値のペアはその内容に更新されます。
 
-    - `partial_update` を有効にして upsert した場合、デフォルトの動作は **マージ** です。これは、動的フィールドの値が、リクエストに含まれるスキーマ定義外のすべてのフィールドとその値とマージされることを意味します。
+    - `partial_update` を有効にして upsert した場合、デフォルトの動作は**マージ**です。つまり、動的フィールドの値は、リクエストに含まれるスキーマ定義外のすべてのフィールドとその値とマージされます。
 
         例えば、リクエストに含まれるデータが `{"author": "John", "year": 2020, "tags": ["fiction"]}` の場合、upsert 後に、対象エンティティの動的フィールド内のキーと値のペアは `{"author": "John", "year": 2020, "tags": ["fiction"], "genre": "fantasy"}` になります。
 
@@ -98,31 +98,30 @@ Zilliz Cloud は強整合性クエリで既存のエンティティを取得し�
 
     例のコレクションに `extras` という名前のスキーマ定義の JSON フィールドがあり、エンティティのこの JSON フィールド内のキーと値のペアが `{"author": "John", "year": 2020, "tags": ["fiction"]}` のようになっているとします。
 
-    変更した JSON データでエンティティの `extras` フィールドを upsert する場合、JSON フィールドは全体として扱われ、個々のキーを選択的に更新することはできません。つまり、JSON フィールドは **マージ** モードでの upsert を **サポートしていません**。
+    変更した JSON データでエンティティの `extras` フィールドを upsert する場合、JSON フィールドは全体として扱われ、個々のキーを選択的に更新することはできません。つまり、JSON フィールドは**マージ**モードでの upsert を**サポートしていません**。
 
 - **`ARRAY` フィールドの Upsert。**
 
-    デフォルトでは、マージモードの `ARRAY` フィールドは **REPLACE** セマンティクスに従います。つまり、リクエストに含まれる値が既存の配列を上書きします。より細かい更新のために、Zilliz Cloud は 2 つの演算子もサポートしています。
+    デフォルトでは、マージモードの `ARRAY` フィールドは **REPLACE** セマンティクスに従います。リクエストに含まれる値が既存の配列を上書きします。より細かい粒度の更新のために、Zilliz Cloud は次の 2 つの演算子もサポートしています：
 
-    - `ARRAY_APPEND` は、リクエストペイロード内の要素を既存の配列に追加します。
+    - `ARRAY_APPEND` は、リクエストペイロードの要素を既存の配列に追加します。
 
-    - `ARRAY_REMOVE` は、既存の配列からリクエストペイロード内の値に一致するすべての要素を削除します。
+    - `ARRAY_REMOVE` は、リクエストペイロード内の値と一致するすべての要素を既存の配列から削除します。
 
     演算子の構文、サポートされる要素型、その他の制約については、[マージモードでの ARRAY フィールドの Upsert](./upsert-entities#upsert-array-fields-in-merge-mode) を参照してください。
 
 
 - **StructArray フィールドの Upsert。**
 
-    エンティティの StructArray フィールドを upsert すると、そのフィールド値は上書きされます。そのため、マージモードで upsert を実行する場合でも、struct スキーマで定義されたすべてのサブフィールドを含む辞書のリストを指定する必要があります。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルで null を許容するサブフィールドを省略できます。その場合、Zilliz Cloud はその Struct 要素に null を格納します。StructArray フィールドを含むコレクションへの upsert は、On-Demand クラスターではまだ利用できず、そこでは一括インポートが StructArray データの唯一の書き込み経路です。
+    エンティティの StructArray フィールドを upsert すると、そのフィールド値は上書きされます。そのためには、マージモードで upsert を実行する場合でも、struct スキーマで定義されたすべてのサブフィールドを含むディクショナリのリストを指定する必要があります。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルで null を許容するサブフィールドを省略できます。その場合、Zilliz Cloud はその Struct 要素に null を格納します。StructArray フィールドを含むコレクションへの upsert は、On-Demand クラスターではまだ利用できず、そこでは一括インポートが StructArray データの唯一の書き込み経路です。
 
     詳細は、[マージモードでの StructArray フィールドの Upsert](./upsert-entities#upsert-structarray-field-in-merge-mode) を参照してください。
 
-
 ### 制限と制約\{#limits-and-restrictions}
 
-上記の内容に基づき、従うべき制限と制約がいくつかあります。
+上記の内容に基づき、従うべき制限と制約がいくつかあります：
 
-- `upsert` リクエストには、`autoID` が有効な場合でも、常に対象エンティティのプライマリキーを含める必要があります。`autoID` コレクションでは、プライマリキーの扱いは upsert モードによって異なります。
+- `upsert` リクエストには、`autoID` が有効な場合でも、対象エンティティのプライマリキーを常に含める必要があります。`autoID` コレクションでは、プライマリキーの扱いは upsert モードによって異なります：
 
     - 上書きモードでは、プライマリキーが置き換える既存のエンティティを特定し、Zilliz Cloud が置き換え後のエンティティ用に新しいプライマリキーを生成します。
 
@@ -872,13 +871,142 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 
 </Tabs>
 
+<NextChannel action="include">
+
+## 条件付き Upsert\{#conditional-upserts}
+
+条件付き upsert は、リクエストに含まれるバージョン値がその行の保存済みバージョンとの比較に合格した場合にのみ、各行を書き込む部分更新です。順不同で到着する可能性がある更新を適用する場合に使用します。古いビジネスバージョンを持つ行は、より新しいデータを上書きせずにスキップされます。
+
+upsert リクエストに書き込み条件を追加すると、そのリクエストは部分更新になります。リクエストで省略したフィールドは保存済みの値を保持するため、`partial_update`（REST: `partialUpdate`）を設定する必要はありません。
+
+| パラメーター | 説明 |
+| --- | --- |
+| `field` | 比較するバージョン列です。リクエストに含める必要がある通常の整数フィールド（`INT8`、`INT16`、`INT32`、または `INT64`）です。プライマリキー、パーティションキー、クラスタリングキー、動的フィールド、および struct サブフィールドは拒否されます。 |
+| `op` | `gt` は、受信したバージョンが保存済みのバージョンより大きい場合に行を書き込みます。`gte` は同じバージョンも受け入れます。 |
+| `on_missing`（REST: `onMissing`） | プライマリキーが存在しない行に適用するポリシーです。`insert`（デフォルト）は新しいエンティティとして挿入し、`skip` は成功した no-op として扱い、`error` はリクエストを失敗させます。 |
+
+`op` と `on_missing` の値はどちらも大文字と小文字を区別しません。
+
+既存の行に対する比較結果：
+
+| 保存済みバージョン | `gt` | `gte` |
+| --- | --- | --- |
+| `NULL` | 更新されます。 | 更新されます。 |
+| 受信バージョンより小さい | 更新されます。 | 更新されます。 |
+| 受信バージョンと等しい | スキップされます。 | 更新されます。 |
+| 受信バージョンより大きい | スキップされます。 | スキップされます。 |
+
+スキップされた行は成功した no-op であり、書き込まれず、リクエストも失敗させません。
+
+追加のルール：
+
+- 受信バージョンが `NULL` の場合、フィールドにデフォルト値がない限り、リクエストは失敗します。保存済みの `NULL` バージョンは、任意の受信バージョンより古いものとして比較されるため、そのような行は更新されます。
+- バージョン列はフィールド全体として置き換える必要があり、`ARRAY_APPEND` や `ARRAY_REMOVE` 演算子を適用することはできません。`gte` では、リクエスト内のすべてのフィールドが `REPLACE` を使用する必要があります。`gt` では、他のフィールドに[マージモードでの ARRAY フィールドの Upsert](./upsert-entities#upsert-array-fields-in-merge-mode) で説明する演算子を使用することもできます。
+- マージモードと同様に、リクエスト内のすべての行は同じフィールドセットを持つ必要があります。
+- 各リクエストには一意のプライマリキーを含める必要があります。
+- パーティションキーのないコレクションでは、比較はリクエストの対象パーティションのみが対象となり、他のパーティションにある同じプライマリキーを持つ行は保護されません。パーティションキーを持つコレクションでは、バージョンの検索はすべてのパーティションに及び、条件を満たす更新に対して発行される削除もすべてのパーティションに及びます。同じプライマリキーが別のパーティションですでにバージョン 10 を持っている場合、`gt` は受信バージョン 5 をスキップします。
+- 削除された行はバージョン履歴を失うため、後から同じプライマリキーを挿入する際には任意のバージョンが受け入れられます。デフォルトの `insert` ポリシーでは、そのようなリクエストは削除された行を再作成します。再作成するには、リクエストに挿入に必要なすべてのフィールドを含める必要があります。また、`autoID` が有効なコレクションでは、Zilliz Cloud はリクエストのプライマリキーを再利用せず、再作成された行に新しいプライマリキーを割り当てます。削除された行を削除済みのままにする場合は、`on_missing` を `skip` に設定します。
+
+次の例では、整数の `version` 列を保存する `my_collection` を更新します。実行する前に、コレクションには `version=3` の `id=1` と `version=9` の `id=2` が含まれているものとします。`id=1` の行は新しいバージョンを持つため書き込まれ、`id=2` の行は古いバージョンを持つためスキップされます。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+# Requires PyMilvus v3.0.4 or later
+data = [
+    {
+        "id": 1,
+        "vector": [0.1, 0.2, 0.3, 0.4, 0.5],
+        "title": "What Is Milvus",
+        "issue": "vol.15",
+        "version": 4,
+    },
+    {
+        "id": 2,
+        "vector": [0.2, 0.3, 0.4, 0.5, 0.6],
+        "title": "Hollow Man",
+        "issue": "vol.7",
+        "version": 2,
+    },
+]
+
+res = client.upsert(
+    collection_name="my_collection",
+    data=data,
+    write_condition={"field": "version", "op": "gt", "on_missing": "insert"},
+)
+
+print(res)
+
+# Output
+# {'upsert_count': 1, 'ids': [1], 'succ_index': [0]}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "my_collection",
+    "data": [
+        {"id": 1, "vector": [0.1, 0.2, 0.3, 0.4, 0.5], "title": "What Is Milvus", "issue": "vol.15", "version": 4},
+        {"id": 2, "vector": [0.2, 0.3, 0.4, 0.5, 0.6], "title": "Hollow Man", "issue": "vol.7", "version": 2}
+    ],
+    "writeCondition": {"field": "version", "op": "gt", "onMissing": "insert"}
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "succIndex": [
+#             0
+#         ],
+#         "upsertCount": 1,
+#         "upsertIds": [
+#             1
+#         ]
+#     }
+# }
+```
+
+</TabItem>
+
+</Tabs>
+
+レスポンスは書き込まれた行のみを報告します。`upsert_count` と `ids`（REST: `upsertCount` と `upsertIds`）は実際に書き込まれたエンティティの数と ID を表し、条件付きリクエストでは、それらの行の元のリクエストインデックスを昇順で保持する `succ_index`（REST: `succIndex`）が追加されます。すべての行がスキップされたリクエストは、カウントが `0` で、ID リストとインデックスリストが空のまま成功します。
+
+### 失敗時の処理\{#failure-handling}
+
+- 無効な条件は書き込み前に失敗します（PyMilvus でのクライアント側検証エラー、またはサーバーコード `1100` の無効なパラメーター）：不明なフィールド、除外されたフィールドまたは整数でないフィールド、デフォルト値のない受信バージョン `NULL`、バージョン列のないリクエスト、重複するプライマリキー、またはプライマリキーが存在しない場合に `error` に設定された `on_missing`（REST: `onMissing`）。
+- コード `112`（条件付き upsert の実行失敗）は、一部がコミットされた可能性がある失敗を報告します。そのようなリクエストを自動的に再実行しないでください。影響を受けた行をクエリして結果を確認してください。`on_missing` が `insert` のときにレスポンスが失われると、挿入が成功した後でも、元のプライマリキーによる検索で行が返らないことがあります。`autoID` が有効なコレクションは、不足している行を新しく割り当てられたプライマリキーで保存するためです。この状態でリクエストを再実行すると、別の新しいプライマリキーで重複行が挿入されます。
+
+<Admonition type="warning" icon="🚧" title="Warning">
+
+条件付き upsert を送信する前に、サービスを提供するすべての Zilliz Cloud プロキシが条件付き upsert をサポートしていることを確認する必要があります。Milvus v3.0.x より古いエンジンのプロキシは書き込み条件を暗黙的に無視し、無条件の upsert を実行するため、新しいデータを古いデータで上書きする可能性があります。混在バージョンのアップグレード中に条件付き upsert を送信しないでください。また、ダウングレードする前に送信を停止してください。
+
+書き込み条件のサポート前にリリースされたクライアント SDK も同様に安全ではありません。PyMilvus では **v3.0.4 以降**が必要です。v3.0.3 までのリリースは `write_condition` キーワード引数を受け入れて暗黙的に無視し、無条件の upsert を実行します。書き込み条件のサポートがまだ文書化されていないその他の SDK では、条件付き upsert に PyMilvus v3.0.4+ または RESTful v2 を使用し、それ以外の場所ではクライアント側でバージョンチェックを適用してください。
+
+</Admonition>
+
+</NextChannel>
+
 <a id="upsert-array-fields-in-merge-mode"></a>
 
-## マージモードでの ARRAY フィールドの Upsert | Milvus 2.6.17+\{#upsert-array-fields-in-merge-mode}
+## マージモードでの ARRAY フィールドの Upsert\{#upsert-array-fields-in-merge-mode}
 
 部分更新演算子（`ARRAY_APPEND` と `ARRAY_REMOVE`）が導入される前は、`ARRAY` フィールドの一部を更新するには、クライアント側で読み取り・変更・書き込みのフローが必要でした。つまり、既存の配列をクエリし、アプリケーションコードで変更し、置き換える完全な値を upsert します。部分更新演算子を使用すると、追加または削除する要素のみを送信できるため、クライアント側のロジックを削減し、upsert 前の余分な読み取りを回避できます。
 
-プライマリキー `1` を持つエンティティにすでに `tags = ["new", "trial"]` があるとします。部分更新演算子が導入される前は、配列に要素 `"premium"` を追加するには、置き換える完全な配列を upsert する必要がありました。
+プライマリキー `1` を持つエンティティにすでに `tags = ["new", "trial"]` があるとします。部分更新演算子が導入される前は、配列に要素 `"premium"` を追加するには、置き換える完全な配列を upsert する必要がありました：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1024,7 +1152,7 @@ curl --request POST \
 
 </Tabs>
 
-`ARRAY_APPEND` を使用する場合は、追加する要素のみを送信します。
+`ARRAY_APPEND` を使用すると、追加する要素のみを送信できます：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"}]}>
 <TabItem value='python'>
@@ -1143,7 +1271,7 @@ await client.upsert({
 
 </Tabs>
 
-`ARRAY_REMOVE` では、削除する一致する要素のみを送信します：
+`ARRAY_REMOVE` を使用すると、削除する一致要素のみを送信できます：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"}]}>
 <TabItem value='python'>
@@ -1264,7 +1392,7 @@ await client.upsert({
 
 <Admonition type="info" icon="📘" title="Notes">
 
-`field_ops` を介してフィールドにいずれかの演算子を指定すると、部分更新のセマンティクスが暗黙的に有効になります。そのため、`field_ops` と一緒に `partial_update=True` を渡す必要は **ありません**。
+`field_ops` を介してフィールドにいずれかの演算子を関連付けると、部分更新のセマンティクスが暗黙的に有効になります。そのため、`field_ops` と併せて `partial_update=True` を渡す**必要はありません**。
 
 </Admonition>
 
@@ -1856,10 +1984,9 @@ console.log(res.data);
 
 ## マージモードでの StructArray フィールドの Upsert\{#upsert-structarray-field-in-merge-mode}
 
+エンティティの StructArray フィールドを upsert すると、そのフィールド値は上書きされます。つまり、StructArray フィールドを upsert するときは、struct スキーマで定義されたすべてのサブフィールドを含める必要があります。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルで null を許容するサブフィールドを省略するか、Struct 要素内で `None` に設定でき、Zilliz Cloud はそれらに null を格納します。StructArray フィールドを含むコレクションへの upsert は、On-Demand クラスターではまだ利用できません。On-Demand クラスターでは、一括インポートが StructArray データの唯一の書き込み経路です。削除されたサブフィールドを依然として含むリクエストは拒否されます。
 
-エンティティの StructArray フィールドを upsert すると、そのフィールド値は上書きされます。つまり、StructArray フィールドを upsert するときは、struct スキーマで定義されたすべてのサブフィールドを含める必要があります。Milvus v3.0.x と互換性のある Dedicated クラスターでは、要素レベルで null を許容するサブフィールドを省略するか、Struct 要素内で `None` に設定できます。その場合、Zilliz Cloud はそれらに null を格納します。StructArray フィールドを含むコレクションへの upsert は、On-Demand クラスターではまだ利用できず、そこでは一括インポートが StructArray データの唯一の書き込み経路です。削除されたサブフィールドを依然として含むリクエストは拒否されます。
-
-pymilvus では、StructArray 値の一部を置き換えることもできます。`upsert()` に `field_ops` を渡し、`FieldOp.path_replace()` を指定します。たとえば、`[1][lang]` のようなパスは 1 つの Struct 要素の 1 つのサブフィールドを置き換え、他の Struct 要素とサブフィールドは保持します。`[1]` のようなパスは Struct 要素全体を 1 つ置き換えます。子パスは選択したサブフィールドのみを対象とし、各オペランドにはそのキーを明示的に含める必要があります。要素全体を指定するパスでは、要素レベルで null を許容しないすべてのサブフィールドが必要であり、省略された要素レベルで null を許容するサブフィールドは null に設定されます。
+pymilvus では、StructArray 値の一部を置き換えることもできます。`upsert()` に `field_ops` を渡し、`FieldOp.path_replace()` を指定します。`[1][lang]` のようなパスは 1 つの Struct 要素の 1 つのサブフィールドを置き換え、他の Struct 要素とサブフィールドは保持します。`[1]` のようなパスは Struct 要素全体を 1 つ置き換えます。子パスは選択したサブフィールドのみを対象とし、各オペランドにはそのキーを明示的に含める必要があります。要素全体を指定するパスでは、要素レベルで null を許容しないすべてのサブフィールドが必要であり、省略された要素レベルで null を許容するサブフィールドは null に設定されます。
 
 ```python
 from pymilvus import FieldOp
@@ -1875,7 +2002,6 @@ client.upsert(
     field_ops={"chunks": FieldOp.path_replace("[1][lang]")},
 )
 ```
-
 
 次の例では、6 つのサブフィールドを持つ StructArray フィールドである `chunks` フィールドをマージモードで upsert する方法を示します。操作が完了すると、id 1 のエンティティの `chunks` フィールドは、リクエストで指定された 2 要素の struct の配列に設定されます。
 

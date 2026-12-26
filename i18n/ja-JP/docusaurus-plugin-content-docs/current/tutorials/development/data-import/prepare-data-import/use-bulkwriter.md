@@ -48,7 +48,6 @@ import TabItem from '@theme/TabItem';
 - **Python**: 詳細については、SDK リファレンスの [`create_schema()`](https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md) および [`add_field()`](https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md) を参照してください。
 - **Java**: 詳細については、SDK リファレンスの [`CollectionSchema`](https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md) を参照してください。
 
-
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"}]}>
 <TabItem value='python'>
 
@@ -210,7 +209,6 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 </Tabs>
 
-
 ## ソースファイル内の StructArray フィールド\{#structarray-fields-in-source-files}
 
 [StructArray](./use-array-of-structs) フィールドは、ソースファイルの形式ごとに異なる方法で格納されます。インポートリーダーは、次のいずれかの形式を想定します。
@@ -224,6 +222,8 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 次のルールは、サポートされているすべての形式の StructArray 値に適用されます。
 
+<NextChannel action="exclude">
+
 - 各 Struct 要素内では、`chunks[text]` のようなパスではなく、サブフィールド名を使用してください。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
 
 - Struct 要素自体を null にすることはできません（例：`[null, {...}]`）。StructArray 全体の値を null にできるのは、StructArray フィールドが null を許容する場合だけです。Zilliz Cloud 3.0.6 より前は、すべての Struct 要素ですべてのサブフィールドを指定する必要がありました。
@@ -234,7 +234,42 @@ private static CreateCollectionReq.CollectionSchema createSchema() {
 
 - Zilliz Cloud 3.0.6 以降、要素単位で null を許容するサブフィールドまたはスカラー配列サブフィールドを持つコレクションでは、バックアップの復元などの binlog インポートとスナップショットソースのインポートは拒否されます。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- 各 Struct 要素内では、`chunks[text]` のようなパスではなく、サブフィールド名を使用してください。`chunks[text]` という名前のフラットな列またはキーは拒否されます。
+
+- Struct 要素自体を null にすることはできません（例：`[null, {...}]`）。StructArray 全体の値を null にできるのは、StructArray フィールドが null を許容する場合だけです。Zilliz Cloud 3.0.6 より前は、すべての Struct 要素ですべてのサブフィールドを指定する必要がありました。
+
+- コレクションのサブフィールドではないキーや Parquet の子（削除されたサブフィールドを含む）は無視されます。
+
+- Zilliz Cloud 3.0.6 以降、要素単位で null を許容するサブフィールドにキーがない場合や `null` 値がある場合は、その Struct 要素の null 値としてインポートされるため、サブフィールドを追加する前に書き込まれたファイルでも、そのサブフィールドなしでインポートできます。それ以外の場所に `null` があると、インポートは失敗します。配列サブフィールドの場合、`null` は null の内側配列を表し、内側配列内の `null` は、サブフィールドがそれを許容する場合に null の内側値を表します。
+
+- Zilliz Cloud 3.0.8 以降、binlog インポート（バックアップからの復元）は、要素単位で null を許容するサブフィールド、スカラー配列サブフィールド、および追加または削除されたサブフィールドを持つコレクションを受け付けます。[バックアップの復元ソース](#backup-restore-sources) を参照してください。
+
+</NextChannel>
+
 pymilvus の [BulkWriter](#set-up-bulkwriter) は、要素単位で null を許容するサブフィールドと null を許容する StructArray 値を含め、サポートされているすべての形式で上記の StructArray 形式をサポートしています。ライターの `add_row()` 呼び出しでは、同じ行形式を使用してください。
+
+<NextChannel action="include">
+
+### バックアップの復元ソース\{#backup-restore-sources}
+
+binlog インポートは、行ファイルを読み取るのではなく、保存済みのセグメントからデータをコピーするため、上記のファイル形式とは異なるルールに従います。Zilliz Cloud 3.0.8 以降、binlog インポートは、要素単位で null を許容するサブフィールド、スカラー配列サブフィールド、および追加または削除されたサブフィールドを持つコレクションを受け付けます。
+
+| ソース | 要素単位で null を許容するサブフィールドとスカラー配列サブフィールド | 追加または削除されたサブフィールド | ソースデータ内の削除 |
+| --- | --- | --- | --- |
+| Storage V1 セグメントの binlog 復元 | 3.0.8 以降でサポートされています。V1 セグメントはこれらのサブフィールドを保存できませんが、レガシー V1 バックアップは、これらのサブフィールドを持つターゲットコレクションに復元できます。 | 3.0.8 以降、以下の条件下でサポートされています。 | バックアップ時に記録された削除は、復元後も適用されます。 |
+| Storage V2 セグメントの binlog 復元 | 3.0.8 以降でサポートされています。 | 3.0.8 以降、以下の条件下でサポートされています。 | バックアップ時に記録された削除は、復元後も適用されます。 |
+
+このようなコレクションを復元する場合、以下の条件が適用されます：
+
+- **追加されたサブフィールドに null が補完されることを想定してください。** サブフィールドが追加される前に書き込まれたセグメントは、その列を保存しません。欠落したサブフィールドが要素単位で null を許容する場合、インポートは保存済みの兄弟サブフィールドの要素数に合わせて各 Struct 要素を再構築し、その数だけ null 値を補完します。ネストされた配列サブフィールドの場合は、その数だけ null の内側配列を補完します。null を許容する StructArray フィールドのうち、サブフィールドがセグメント内に 1つも存在しないものは、null 値として復元されます。
+
+- **インポートが拒否される条件を把握してください。** 必須列にソースデータがない場合、インポートは失敗します。対象は、null を許容せず、デフォルト値がなく、動的フィールドでもないターゲットフィールド（Function の出力フィールドも含みます。復元時に Function は再実行されないためです）、null を許容せず、要素単位の null も許容しないベクトル列、または保存済みデータに要素単位で null を許容しないサブフィールドが欠けている StructArray フィールドです。サブフィールドが 1つも保存されていない StructArray フィールドは、そのフィールドが null を許容しない場合に拒否されます。
+
+</NextChannel>
 
 スキーマ側の制限については、[StructArray Limits](./struct-array-limits#import-and-storage-limits) を参照してください。
 
