@@ -547,8 +547,6 @@ allow:
   # schema/enable-dynamic-field.md:57
   - 'while the source snapshot also enables it, and Milvus maps the dynamic column automatically. Do not'
   - 'element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)'
-  # schema/structarray-limits.md:202
-  - '- In Milvus 3.0.8 and later, `TEXT_MATCH`, `PHRASE_MATCH'
   # struct-array-limits backup/restore pointer: "Milvus Backup" is the OSS backup tool's name (no fix version); the link maps to milvus.io.
   - 'For the backup and restore procedure, see [Milvus Backup]'
   - 'Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x.'
