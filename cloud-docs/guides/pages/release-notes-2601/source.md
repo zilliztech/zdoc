@@ -15,7 +15,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Another Milvus v2.6.x new feature
+        ## Another Milvus v2.6.x new feature\{#another-milvus-v26x-new-feature}
 
         - **Search using primary keys**: You can now perform ANN searches using a **primary key** instead of a raw vector. This eliminates the need to manually retrieve vectors from the target collection before searching. For more details, refer to [Primary-Key Search](./primary-key-search)
 

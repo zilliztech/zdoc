@@ -606,7 +606,10 @@ test('the 2026-10-31 GA-derived cleanup fixes wrong targets and sends dead CLI l
   assert.match(en, /location = \/reference\/python\/Vector-GroupBy \{ return 301 \/reference\/python; \}/);
   assert.match(en, /location = \/reference\/node\/Collections \{ return 301 \/reference\/nodejs; \}/);
   assert.match(en, /location = \/reference\/java\/v1-Authentication \{ return 301 \/reference\/java; \}/);
-  assert.match(en, /location = \/reference\/java\/java\/v2-Volume-VolumeFileManager\/v2-VolumeFileManager-uploadFilesAsync \{ return 301 \/reference\/java\/java\/v2-Volume-VolumeFileManager; \}/);
+  // The java v2 reference cutover dropped the "v2-" slug segment (live sitemap
+  // 2026-12-26), so every java/java/v2-* redirect target flips to its de-prefixed
+  // successor page; this chain's final hop is pinned here.
+  assert.match(en, /location = \/reference\/java\/java\/v2-Volume-VolumeFileManager\/v2-VolumeFileManager-uploadFilesAsync \{ return 301 \/reference\/java\/java\/Volume-VolumeFileManager; \}/);
   // The ja mirrors of the top GA 404 sources (docs.zilliz.com ja traffic).
   assert.match(en, /location = \/ja-JP\/docs\/agents\/zilliz-import-prompts \{ return 301 \/ja-JP\/docs\/zilliz-import-prompts; \}/);
   assert.match(en, /location = \/ja-JP\/docs\/zilliz-mcp-server \{ return 301 \/ja-JP\/docs\/zilliz-skill; \}/);
