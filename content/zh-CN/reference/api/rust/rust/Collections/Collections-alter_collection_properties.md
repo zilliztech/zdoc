@@ -62,3 +62,18 @@ let request = AlterCollectionPropertiesRequest::builder()
     .build()?;
 client.alter_collection_properties(request).await?;
 ```
+
+<NextChannel action="include">
+
+无需释放并重新加载，即可将已加载的 Collection 扩容到跨资源组 **rg1** 和 **rg2** 的两个副本：
+
+```rust
+let request = AlterCollectionPropertiesRequest::builder()
+    .collection_name("books")
+    .property("collection.replica.number", "2")
+    .property("collection.resource_groups", "rg1,rg2")
+    .build()?;
+client.alter_collection_properties(request).await?;
+```
+
+</NextChannel>

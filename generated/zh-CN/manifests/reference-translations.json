@@ -11794,11 +11794,11 @@
     },
     {
       "manual": "rust",
-      "sourceCommit": "e3e2bc21710feaf1867c6110f8e31981da28ecc7",
-      "sourceHash": "e1bd3ff3672add3c395282bd06619703dab1de6996e50739dee0846139428cda",
+      "sourceCommit": "5b2ddd82c446775e6c56970e5e12b89bd1e22f51",
+      "sourceHash": "c538006a2d13e3d543afd5a9b719a9440faa1d14c9c86a5a8d6fd1fc7b378229",
       "sourcePath": "content/en/reference/api/rust/rust/Collections/Collections-alter_collection_properties.md",
       "status": "translated",
-      "targetHash": "cd4bbe5163fdff70fc5a4525335cc7ffd192cfaea25231a0518e500a9f3e7794",
+      "targetHash": "c7490df95d5988f9085af434a20c00786ca394a2fe45dc8d3080512c40b9ec3d",
       "targetPath": "content/zh-CN/reference/api/rust/rust/Collections/Collections-alter_collection_properties.md"
     },
     {
