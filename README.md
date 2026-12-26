@@ -5,6 +5,7 @@ This repository builds the English/Japanese and Chinese documentation sites from
 This file is the operator runbook: setup, branch ownership, the publication runbook, and verification. Deep-dive reference pages live under [`runbook/`](runbook/):
 
 - [REST reference pipeline](runbook/rest-reference-pipeline.md) — editing fragments, upstream drift watchdog and refresh, availability operations
+- [Cloud-only refresh PR adjudication](runbook/cloud-only-pr-adjudication.md) — `/adjudicate accept|reject|defer` on REST, CLI, Terraform and Cloud SDK refresh PRs
 - [CLI reference pipeline](runbook/cli-reference-pipeline.md) — zilliz-cli upstream loop: daily watchdog, auto-dispatched refresh, Draft PR, plan reasons, kill switches
 - [Terraform reference pipeline](runbook/terraform-reference-pipeline.md) — provider release watchdog, refresh PR absorption (UAT3 checklist, zh overlay), kill switches
 - [Cloud SDK reference pipeline](runbook/cloud-sdk-reference-pipeline.md) — zilliz-sdk release watchdog, refresh PR absorption (curated summaries, sidebar order, NEXT gate), kill switches
@@ -252,6 +253,7 @@ Task recipes and deep-dives live under [`runbook/`](runbook/):
 
 - Adding a new reference manual: [runbook/content-production.md](runbook/content-production.md).
 - Editing REST spec fragments, the REST upstream drift watchdog and refresh, and the REST upstream and availability operations cadence: [runbook/rest-reference-pipeline.md](runbook/rest-reference-pipeline.md).
+- Adjudicating a REST, CLI, Terraform or Cloud SDK refresh PR with `/adjudicate accept|reject|defer`: [runbook/cloud-only-pr-adjudication.md](runbook/cloud-only-pr-adjudication.md).
 - Operating the zilliz-cli reference upstream loop (release watchdog, auto-dispatched refresh, Draft PR evidence, kill switches): [runbook/cli-reference-pipeline.md](runbook/cli-reference-pipeline.md).
 - Reviewing a Terraform provider refresh PR (skeleton diff, zh overlay absorption, the UAT3 validation checklist) or operating the loop: [runbook/terraform-reference-pipeline.md](runbook/terraform-reference-pipeline.md).
 - Reviewing a zilliz-sdk (Cloud SDK) refresh PR (skeleton diff, seeded summaries, sidebar order, the NEXT release gate) or operating the loop: [runbook/cloud-sdk-reference-pipeline.md](runbook/cloud-sdk-reference-pipeline.md).

@@ -405,6 +405,10 @@ test('the report markdown carries the counts and the review checklist', async ()
     assert.match(markdown, /zilliztech\/zilliz-cloud#12000/)
     assert.match(markdown, /new upstream commands: 1 visible/)
     assert.match(markdown, /Review checklist/)
+    assert.match(markdown, /## How to adjudicate/)
+    assert.match(markdown, /\/adjudicate accept all/)
+    assert.match(markdown, /Editing this pull request body does nothing/)
+    assert.match(markdown, /invalidates earlier replies/)
 })
 
 // Characterisation of the GitHub access itself (2026-12-06), ahead of sharing

@@ -1192,6 +1192,11 @@ test('renderRefreshReportMarkdown carries the diff, the narrative ledger and the
     assert.match(applied, /- \[ \] Preserved summaries over a changed upstream docstring/)
     assert.match(applied, /docstring-only methods: `models#list`/)
     assert.match(applied, /pnpm test:cloud-sdk-publication-contract/)
+    assert.match(applied, /## How to adjudicate/)
+    assert.match(applied, /\/adjudicate accept all/)
+    assert.match(applied, /Editing this pull request body does nothing/)
+    assert.match(applied, /`widgets`/)
+    assert.match(applied, /`acl#list_widget_links`/)
 })
 
 // ---------------------------------------------------------------------------

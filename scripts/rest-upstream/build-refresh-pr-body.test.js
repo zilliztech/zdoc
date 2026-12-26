@@ -100,9 +100,14 @@ function assertBodyIntegrity(body) {
   }
   assert.equal(inCodeFence, false, 'unclosed code fence')
   assert.equal(depth, 0, 'unclosed <details> tag')
-  assert.equal(h2Headings.length, 3, `expected exactly 3 H2 headings, got: ${h2Headings.join(' | ')}`)
-  assert.equal(h2Headings[1], '## Decisions required (adjudicate before merge)')
-  assert.equal(h2Headings[2], '## Automatic stage reports (reference)')
+  assert.equal(h2Headings.length, 4, `expected exactly 4 H2 headings, got: ${h2Headings.join(' | ')}`)
+  assert.equal(h2Headings[1], '## How to adjudicate')
+  assert.equal(h2Headings[2], '## Decisions required (adjudicate before merge)')
+  assert.equal(h2Headings[3], '## Automatic stage reports (reference)')
+  assert.equal(body.includes('Editing this pull request body does nothing'), true, 'how-to states the inert-body rule')
+  assert.equal(body.includes('/adjudicate defer all'), true, 'how-to pre-fills the REST report-mode default')
+  assert.equal(body.includes('/adjudicate reject <id> reason="why"'), true, 'how-to lists the reject command')
+  assert.equal(body.includes('invalidates earlier replies'), true, 'how-to states the exact-head rule')
 
   const jumpMatches = [...body.matchAll(/\[Review\]\(#([^)]+)\)/gu)]
   for (const match of jumpMatches) {
