@@ -25,6 +25,29 @@ JSON パスインデックスは、[JSON フィールド](./json-field-overview)
 
 クエリパスが多様なドキュメントでは、[JSON Shredding](./json-shredding) の使用を検討してください。
 
+<NextChannel action="include">
+
+## レガシー JSON フラットインデックス定義\{#legacy-json-flat-index-definitions}
+
+Milvus v3.0.x より前のバージョンでは、`json_path` を指定せずに（またはサブツリーパスを指定して）`json_cast_type` を `JSON` に設定することで、JSON フィールド全体に対して単一のフラットインデックスを構築できました。Milvus v3.0.x と互換性のあるクラスターでは、この種の物理インデックスは構築されなくなりましたが、古い定義は引き続き動作します：
+
+- 既存の `json_cast_type=JSON` 定義は引き続き表示され、名前とパラメーターを含めてそのまま保持されます。このようなインデックスを作成すると、非推奨のヒントとともに成功しますが、セグメントごとのインデックスは構築されず、クエリ時に読み込まれることもありません。
+- インデックスの説明では、引き続きこれらの定義が `Finished` として報告され、`indexed_rows` は `total_rows` と等しく、`pending_index_rows` は `0` です。レガシーなフラット定義の場合、完了はリクエストで構築が不要だったことだけを意味し、読み込み可能なインデックスアーティファクトが存在する証拠では**ありません**。
+- レガシーなフラット定義によってのみカバーされているパスに対するフィルターは、次に利用可能なメカニズムで処理されます。型付き JSON パスインデックスがある場合はそれを使用し、次に、有効になっている場合は JSON キー統計または [JSON Shredding](./json-shredding) を使用し、それ以外の場合は生の JSON をスキャンします。
+
+コレクションにレガシーな `json_cast_type=JSON` 定義がある場合は、実際にフィルターで使用しているパスを移行してください：
+
+1. JSON フィールドのインデックス定義を一覧表示し、`json_cast_type` が `JSON` であるエントリを特定します。
+2. クエリフィルターで使用する JSON パスと、各パスに格納されている値の型を収集します。
+3. [インデックスを作成する前に](#before-you-create-an-index) に従って、これらのパス用の厳密に型付けされたパスインデックスを作成します。格納されている値に一致するキャストを使用し、インデックス作成時に値の変換が必要な場合は、`STRING_TO_DOUBLE` などのキャスト関数を使用します。
+4. 新しいインデックスがそれぞれ正常に構築されることを確認します：`indexed_rows` が `total_rows` に達するまで増加し、`pending_index_rows` が `0` に戻ります。
+5. フィルターが多数の異なるパスまたは予測できないパスに及ぶ場合は、パスごとに 1つのインデックスを維持するのではなく、[JSON Shredding](./json-shredding) を検討してください。
+6. 必要に応じて、どのパスも依存していないレガシーなフラット定義を削除できます。これにより、誤解を招く `Finished` レポートが取り除かれ、同じフィールド上の型付きパスインデックスには影響しません。
+
+型付きパスインデックス（このページで説明されているすべて）は、引き続き物理インデックスを構築し、この変更の影響を受けません。フォールバック実行では、空文字列、重複キー、通常とは異なる数値などのエッジケースで、レガシーなフラットインデックスのすべての結果が再現されるわけではないため、移行後は重要なフィルターを検証してください。
+
+</NextChannel>
+
 <a id="index-type-overview"></a>
 <a id="Index-type-overview"></a>
 
@@ -87,6 +110,7 @@ JSON パスインデックスは、[JSON フィールド](./json-field-overview)
 「*」が付いたオプションの可用性は、クラスターのサービス管理設定によって異なります。サポートされている場合にそのレイアウトが必要なときは `BITMAP` または `STL_SORT` を指定するか、サービス管理の選択には `AUTOINDEX` を要求してください。Cloud の自動選択ポリシーについては、[AUTOINDEX の動作](./scalar-index-overview#autoindex-behavior) を参照してください。
 
 <a id="supported-filters"></a>
+
 <details id="Supported-filters">
 <summary><strong>JSON フィルターの実行の詳細</strong></summary>
 
@@ -696,7 +720,7 @@ export indexParams="[]"
 
 </Tabs>
 
-データに一致する定義を同じ index-params オブジェクトに追加し、その後、1 回のリクエストで [インデックスを適用](#apply-the-index) します。
+データに一致する定義を同じ index-params オブジェクトに追加し、1 回のリクエストで [インデックスを適用](#apply-the-index) します。
 
 ### 例 1: AUTOINDEX でトップレベルのキーをインデックス化する\{#example-1-index-a-top-level-key-with-autoindex}
 
@@ -1441,7 +1465,6 @@ export stringToDoubleIndex='{
 
 変換とスキップされる値の動作については、[キャスト型を理解する](#understand-cast-types) を参照してください。
 
-
 ### インデックスを適用する\{#apply-the-index}
 
 すべてのインデックスパラメーターを追加したら、それらをコレクションに適用します：
@@ -1707,7 +1730,17 @@ curl --request POST \
 }
 ```
 
+<NextChannel action="exclude">
+
 `state` に `Finished` が表示されると、互換性のあるフィルターを使用したクエリでインデックスを使用できます。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+`state` に `Finished` が表示されると、互換性のあるフィルターを使用したクエリでインデックスを使用できます。レガシーな `json_cast_type=JSON` 定義の場合、`Finished` レポートは物理インデックスを示しません。[レガシー JSON フラットインデックス定義](#legacy-json-flat-index-definitions) を参照してください。
+
+</NextChannel>
 
 `AUTOINDEX` エントリの場合、このレスポンスの `index_type` フィールドは `AUTOINDEX` として報告されます。レスポンスでは、基になるインデックスレイアウトは特定されません。選択ルールについては、[AUTOINDEX の動作](./scalar-index-overview#autoindex-behavior) を参照してください。[パスとキャストの要件](#index-requirements) は引き続き適用されます。
 
@@ -1715,6 +1748,7 @@ curl --request POST \
 <a id="FAQ"></a>
 
 <a id="how-do-i-tune-autoindexs-bitmap-vs-stlsort-threshold"></a>
+
 <details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">
 <summary><strong>詳細設定: JSON パスの自動選択を調整する</strong></summary>
 

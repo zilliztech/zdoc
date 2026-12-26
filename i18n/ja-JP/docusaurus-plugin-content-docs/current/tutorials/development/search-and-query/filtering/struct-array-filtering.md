@@ -30,7 +30,6 @@ StructArray フィルタリングには、2つの演算子ファミリーと一�
 
 StructArray 演算子では、スカラーサブフィールドと配列サブフィールドを使用します。ベクトルサブフィールドはベクトル検索パスで使用され、スカラー述語の入力にはなりません。
 
-
 ## どの演算子を使うべきか\{#when-to-use-which-operator}
 
 フィルタリングの目的に応じて、適切な演算子を選択してください。
@@ -253,7 +252,6 @@ chunks[0][page] in [1, 2, 3]
 
 位置指定パスは、スカラー `ARRAY` サブフィールドも参照できます。`chunks[0][tags]` は最初の Struct 要素の内側の配列です。配列リテラルとの `==` および `!=`、`array_contains`、`array_contains_any`、`array_contains_all`、`array_length` をサポートします。これに対する比較演算子、`in`、`like`、および算術演算は拒否されます。
 
-
 ```python
 # The first chunk is tagged "tuning".
 array_contains(chunks[0][tags], "tuning")
@@ -343,13 +341,11 @@ chunks is not null
 | 要素レベルの null を許容するサブフィールド | `$[subfield] is null` と `$[subfield] is not null` は、現在の Struct 要素内の値が null かどうかをテストします。null 値を保持できないサブフィールドでは、`is null` は常に false です。 |
 | ベクトルサブフィールド | `$[...]` スカラー述語の入力としてはサポートされません。ただし、要素レベルの null を許容するベクトルサブフィールドに対する `$[emb] is null` と `$[emb] is not null` は例外です。代わりに、EmbeddingList 検索または要素レベルベクトル検索でベクトルサブフィールドを使用してください。 |
 
-
 `&&`、`||`、`!` などの論理演算子は述語式に適用されます。たとえば、`!$[has_code]` ではなく `!($[has_code] == true)` と記述してください。
 
 ## 要素レベル述語における null 値\{#null-values-in-element-level-predicates}
 
 要素レベルの null を許容するサブフィールドは、Struct 要素内で null 値を保持できます。StructArray 述語では、null 値は三値論理に従います。
-
 
 - null のサブフィールド値に対する比較、`in`、`like`、または算術述語は、false ではなく unknown になります。`&&`、`\|\|`、および `!` は unknown の結果を伝播するため、`$[lang]` が null の場合、`!($[lang] == "en")` は引き続き unknown です。
 
@@ -374,9 +370,68 @@ MATCH_ANY(chunks, array_contains($[tags], "tuning"))
 
 行レベルの位置指定パスも同じルールに従います。最初の要素の `lang` 値が null の場合、エンティティにその位置の要素がない場合、または StructArray フィールドが null の場合、`chunks[0][lang] == "en"` は unknown になるため、エンティティは一致しません。
 
+<NextChannel action="include">
+
+### StructArray 要素内でベクトルが欠落しているエンティティを検索する\{#find-entities-with-missing-vectors-in-structarray-elements}
+
+各製品が説明の一部を `chunks` という名前の StructArray フィールドに格納しているとします。各チャンクには `embedding` という名前のベクトルサブフィールドがあり、ベクトルが欠落している場合は NULL を許容します。製品 A には 2つのチャンクがあり、そのうち 1つでベクトルが欠落しています。製品 B の 2つのチャンクにはどちらもベクトルがあります。
+
+スキーマの設定については、[Struct 要素での null 値の許容](./create-struct-array#allow-null-values-in-struct-elements) を参照してください。
+
+ベクトルが欠落しているチャンクを少なくとも 1つ持つ製品を検索するには、このフィルターを `query()` に渡します。
+
+```text
+MATCH_ANY(chunks, $[embedding] IS NULL)
+```
+
+`$[embedding]` は現在のチャンク内のベクトルを参照します。`MATCH_ANY` は、チャンクの少なくとも 1つに NULL ベクトルがある製品を選択します。クエリは製品 A を返します。
+
+## VARCHAR サブフィールドに対するテキストマッチ\{#text-matching-on-varchar-subfields}
+
+Milvus v3.0.x と互換性のあるクラスターでは、`enable_analyzer=True` と `enable_match=True` の両方を設定したスカラー `VARCHAR` サブフィールドは、`element_filter` 内および 5つすべての `MATCH_*` 数量子（`MATCH_ANY`、`MATCH_ALL`、`MATCH_LEAST`、`MATCH_MOST`、`MATCH_EXACT`）で `TEXT_MATCH`、`PHRASE_MATCH`、`TEXT_MATCH_FUZZY` をサポートします。
+
+これらの関数は、トップレベルの `VARCHAR` フィールドと同じアナライザー設定と、`minimum_should_match`、フレーズの `slop`、`max_edit_distance` などのパラメーター（いずれも整数である必要があります）を受け入れます。
+
+```python
+# Keyword match with minimum_should_match
+element_filter(chunks, TEXT_MATCH($[text], "vector index", minimum_should_match=2))
+
+# A review element must be English AND contain the exact phrase
+MATCH_ANY(reviews, $[lang] == "en" && PHRASE_MATCH($[body], "new york"))
+
+# Phrase match with slop combined with another subfield predicate
+MATCH_ANY(chunks, $[section] == "index" && PHRASE_MATCH($[text], "vector index", 2))
+
+# Exact count of elements matching a phrase
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], "hybrid search", 1), threshold=1)
+
+# Fuzzy text match with max_edit_distance
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], "vectro", max_edit_distance=1))
+```
+
+次の動作と制約に注意してください。
+
+- **同一要素の条件**: `element_filter` または `MATCH_*` 述語で `&&` を使用して複数のサブフィールド条件を組み合わせる場合、すべての条件は同じ Struct 要素で満たされる必要があります。`MATCH_ANY(reviews, $[lang] == "en" && PHRASE_MATCH($[body], "new york"))` は、1つのレビュー要素で `lang` が `"en"` に設定され、その `body` に `"new york"` というフレーズが正確に含まれている場合にのみ、エンティティを選択します。本文が異なる英語のレビューと、本文にそのフレーズを含む別のレビューの両方があっても、フィルターには一致しません。
+
+- **要素ごとのインデックス作成とフレーズの分離**: 各 Struct 要素は、要素オフセット順にそれぞれ別のドキュメントとしてインデックス化されます。フレーズの位置は個々の要素内で分離されているため、どのような slop 値であっても、フレーズが 2つの別個の要素にまたがって一致することはありません。たとえば、2つの別個の要素に格納されたレビュー本文 `"new"` と `"york"` は、`PHRASE_MATCH($[body], "new york")` を満たすことはありません。
+
+- **null と空配列のセマンティクス**: null のサブフィールド値は、要素の位置と有効性を保持し、前述の要素レベルの null ルールに従います。述語は unknown になり、外側の数量子はその要素を不一致としてカウントします（[要素レベル述語における null 値](#null-values-in-element-level-predicates) を参照）。空の StructArray の要素数は 0 で、`MATCH_ANY` は `false` を返しますが、`MATCH_ALL` は `true` を返します。
+
+- **追加されたサブフィールド**: テキストマッチは、アナライザーフラグを設定した状態で既存のコレクションに追加されたスカラー `VARCHAR` サブフィールドでも機能します。サブフィールドの追加より前に存在していた Struct 要素は null 値として読み取られ、テキスト述語に一致することはありません。
+
+- **アナライザー**: 単一のアナライザーを `analyzer_params` で設定します。`multi_analyzer_params` は StructArray の `VARCHAR` サブフィールドではサポートされず、テキストハイライト（`LexicalHighlighter`）も同様にサポートされていません。
+
+- **適用範囲**: テキストマッチ関数は、`element_filter` または `MATCH_*` 内にある StructArray のスカラー `VARCHAR` サブフィールドでのみサポートされます。トップレベルの `Array<VARCHAR>` フィールド、ネストされた配列サブフィールド、または `element_filter` / `MATCH_*` の外にある `$[subfield]` 式ではサポートされません。
+
+- **レガシーコレクション**: StructArray のテキストマッチに対応する前に作成され、`enable_analyzer` または `enable_match` が保存されている `VARCHAR` サブフィールドは、非アクティブのままです。
+
+</NextChannel>
+
 ## サポートされない述語\{#unsupported-predicates}
 
 要素レベルの `$[...]` 述語は次をサポートしません。
+
+<NextChannel action="exclude">
 
 - `text_match(field, "...")` や `phrase_match(field, "...")` などのテキストマッチ関数。
 
@@ -396,6 +451,29 @@ MATCH_ANY(chunks, array_contains($[tags], "tuning"))
 - フィールドレベルのベクトル述語。
 
 - 特定の関数シグネチャと実行パスが StructArray 要素レベル述語を明示的にサポートしている場合を除き、汎用フィルター関数呼び出し。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- JSON パス構文、JSON パスに対する `exists`、または `json_contains`、`json_contains_all`、`json_contains_any` などの JSON 関数。
+
+- スカラーサブフィールドの `$[subfield]` に対する `array_contains`、`array_contains_all`、`array_contains_any`、`array_length` などの配列コンテナ関数。代わりに、行レベル述語の `chunks[section]` などのサブフィールドパスでこれらの関数を使用してください。スカラー `ARRAY` サブフィールドの `$[tags]` ではサポートされます。
+
+
+- `$[tags][0]` などの配列サブフィールドへの添字アクセス、および `$[tags]` に対する `like`。
+
+- Geometry / GIS 関数。
+
+- Timestamptz 式。
+
+- `random_sample(...)`。
+
+- フィールドレベルのベクトル述語。
+
+- 特定の関数シグネチャと実行パスが StructArray 要素レベル述語を明示的にサポートしている場合を除き、汎用フィルター関数呼び出し。
+
+</NextChannel>
 
 ## 構文ルール\{#syntax-rules}
 
