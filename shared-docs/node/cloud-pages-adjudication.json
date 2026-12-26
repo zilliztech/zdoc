@@ -1,13 +1,13 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "kind": "shared-docs-cloud-proposals-snapshot",
   "group": "node",
   "mode": "cloud-pages",
   "staged": true,
-  "pr_head": "2652f4533de954d45da6c6f863f170fac7313eea",
-  "base_pin": "075cc300025a4c3d0bed00867a1e97987f2bd7f2",
-  "head_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
-  "proposals_sha256": "1f394e3ad7a1b0ba1403bf7eec72f30d2b60d15c98f75814a2df321cec68c3e0",
+  "pr_head": "e10b538f409318f6289fcd1729d8a7be5ef32fe1",
+  "base_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
+  "head_pin": "b88747dabcc420d9a76a19e3da39bed94079014f",
+  "proposals_sha256": "7d3cf9fac49579b63496af68950a4951f6461b8f613d9356c1e59286c9e2ea4d",
   "decisions": [],
   "items": [
     {
@@ -17,7 +17,7 @@
       "target_file": "DataImport-Formatter.md",
       "channel": "both",
       "new_page": false,
-      "content_sha256": "1d57f03fe8525d92cf848e866b409217b516b52cd54eab1767ea12b93d5dbf2b",
+      "content_sha256": "e503e2c9e7916c0f8ec49d065db240bec1ff2a77111b0ccc5e8bd6911aaa87d8",
       "matched_by": "path-only",
       "summary": "Complete DataImport-Formatter.md draft derived from the formatter source change.",
       "evidence": [],
@@ -30,12 +30,12 @@
         "headings_added": [],
         "headings_removed": [],
         "heading_shrinkage": false,
-        "bytes_before": 765,
-        "bytes_after": 1191,
-        "bytes_delta": 426
+        "bytes_before": 1191,
+        "bytes_after": 1342,
+        "bytes_delta": 151
       },
-      "base_pin": "075cc300025a4c3d0bed00867a1e97987f2bd7f2",
-      "head_pin": "ef54838d75cc54cb926e06b688ad7850e6857553"
+      "base_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
+      "head_pin": "b88747dabcc420d9a76a19e3da39bed94079014f"
     }
   ],
   "advisory": [],
