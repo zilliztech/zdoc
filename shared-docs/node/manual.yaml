@@ -3726,6 +3726,29 @@ metadata:
       - "target_collection_name"
       - "MilvusClient"
     sidebar_position: 3
+  Client/registerLink.md:
+    description: "Calls the legacy proxy link registration RPC and returns the proxy address when provided."
+    keywords:
+      - "registerLink"
+      - "legacy proxy link registration"
+      - "client_request_id"
+      - "RegisterLinkResponse"
+      - "ResStatus"
+      - "MilvusClient"
+      - "node.js SDK"
+    sidebar_position: 11
+  Management/batchUpdateManifest.md:
+    description: "Publishes already-written manifest versions for persisted Storage V3 segments."
+    keywords:
+      - "batchUpdateManifest"
+      - "manifest version"
+      - "Storage V3"
+      - "segment_id"
+      - "collection_name"
+      - "BatchUpdateManifestReq"
+      - "MilvusClient"
+      - "node.js SDK"
+    sidebar_position: 31
 exclude:
   - ResourceGroup/
   - About.md
@@ -3736,8 +3759,6 @@ exclude:
   - Management/getPersistentSegmentInfo.md
   - Management/getQuerySegmentInfo.md
   - Management/loadBalance.md
-  - Client/registerLink.md
-  - Management/batchUpdateManifest.md
 milvus_values:
   endpoint: '''localhost:19530'''
   token: root:Milvus
