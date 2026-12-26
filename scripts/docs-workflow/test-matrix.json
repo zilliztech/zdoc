@@ -1964,6 +1964,8 @@
         "scripts/docs-workflow/shared-docs-proposal-reminders.test.js",
         "scripts/docs-workflow/shared-docs-manual-decide.js",
         "scripts/docs-workflow/shared-docs-manual-decide.test.js",
+        "scripts/docs-workflow/shared-docs-manual-revival-decide.js",
+        "scripts/docs-workflow/shared-docs-manual-revival-decide.test.js",
         "scripts/docs-workflow/shared-docs-manual-cloud-propose.js",
         "scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js",
         "scripts/docs-workflow/shared-docs-manual-merge-proposals.js",
@@ -1975,7 +1977,7 @@
         "pnpm test:lane-doc-contract",
         "pnpm test:shared-docs",
         "node --test scripts/docs-workflow/shared-docs-cloud-pages-config.test.js",
-        "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
+        "node --test scripts/docs-workflow/shared-docs-delivery-workflow.test.js scripts/docs-workflow/discover-manual-groups.test.js scripts/docs-workflow/shared-docs-manual-decide.test.js scripts/docs-workflow/shared-docs-manual-revival-decide.test.js scripts/docs-workflow/shared-docs-manual-cloud-propose.test.js scripts/docs-workflow/shared-docs-manual-stage-cloud-patches.test.js scripts/docs-workflow/shared-docs-proposal-reminders.test.js"
       ],
       "harnesses": [],
       "gates": [

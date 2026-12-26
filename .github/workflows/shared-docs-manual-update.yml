@@ -772,6 +772,53 @@ jobs:
           echo "dispatched site-validation, shared-docs-validate, and localized-docs-validate for #${pr_number}"
           printf 'Pull request: %s\n' "$(cat "$RUNNER_TEMP/shared-docs-pr-url")" >> "$GITHUB_STEP_SUMMARY"
 
+      # L1 revival advisory: the up-to-date/no-op run carries no fresh upstream diff, so the
+      # ordinary decide stage sees zero pending pages. Derive the revival pending set from the
+      # group ledger + decision state, draft metadata proposals against the reviewed pin, and
+      # merge them into a candidate-only ledger. All calls ride the same provisioned D6 gateway
+      # fallback chain as the candidate advisory (`AGENTIC_PROVIDER_API_KEY` -> `DEEPSEEK_API_KEY`,
+      # `REST_UPSTREAM_AGENT_BASE_URL` -> `AGENTIC_BASE_URL` -> `DEEPSEEK_BASE_URL`,
+      # `REST_UPSTREAM_AGENT_MODEL` -> `AGENTIC_TRANSLATION_MODEL`). Degrade-safe: a missing key
+      # or gateway failure leaves the snapshot's manual items without metadata drafts.
+      - name: Draft advisory proposals for revived additions
+        if: >-
+          steps.single_flight.outputs.proceed == 'true' && env.MODE == 'update' &&
+          (steps.classify.outputs.result == 'up-to-date' || steps.classify.outputs.result == 'no-op')
+        env:
+          AGENTIC_PROVIDER_API_KEY: ${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}
+          REST_UPSTREAM_AGENT_MODEL: ${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}
+          REST_UPSTREAM_AGENT_BASE_URL: ${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          test -n "$REST_UPSTREAM_AGENT_MODEL" || { echo 'REST_UPSTREAM_AGENT_MODEL (or AGENTIC_TRANSLATION_MODEL) var is not configured' >&2; exit 1; }
+          test -n "$REST_UPSTREAM_AGENT_BASE_URL" || { echo 'REST_UPSTREAM_AGENT_BASE_URL (or AGENTIC_BASE_URL or DEEPSEEK_BASE_URL) var is not configured' >&2; exit 1; }
+          node scripts/docs-workflow/shared-docs-manual-revival-decide.js \
+            --shared-docs "shared-docs/$GROUP" \
+            --lane-report "$out/report.json" \
+            --repo "$RUNNER_TEMP/upstream/$GROUP" \
+            --out "$out" \
+            --base-url "$REST_UPSTREAM_AGENT_BASE_URL" \
+            --api-key-env AGENTIC_PROVIDER_API_KEY \
+            --model "$REST_UPSTREAM_AGENT_MODEL"
+
+      - name: Merge the revived advisory proposals
+        if: >-
+          steps.single_flight.outputs.proceed == 'true' && env.MODE == 'update' &&
+          (steps.classify.outputs.result == 'up-to-date' || steps.classify.outputs.result == 'no-op')
+        env:
+          CANDIDATE_OUT: ${{ steps.candidate.outputs.candidate_out }}
+        run: |
+          set -euo pipefail
+          out="$CANDIDATE_OUT"
+          [ -f "$out/revival-proposals.jsonl" ] || { echo 'No revived advisory proposals to merge; the revival ledger stays as staged.'; exit 0; }
+          node scripts/docs-workflow/shared-docs-manual-merge-proposals.js \
+            --ledger "$out/revival-ledger.json" \
+            --proposals "$out/revival-proposals.jsonl" \
+            --shared-docs "shared-docs/$GROUP" \
+            --out "$out/revival-ledger.json"
+
       # L1 deferred revival (PR-12, H.8): a `defer` decision re-proposes its pending addition on
       # the next scheduled run — including a run with no fresh upstream diff at all. When the
       # group classifies up-to-date or no-op the lane stages no lock candidate, so without this
@@ -795,6 +842,8 @@ jobs:
             exit 0
           fi
           jq -e '.schema_version == 1 and (.entries | type == "array")' "shared-docs/$GROUP/ledger.json" > /dev/null
+          ledger="$out/revival-ledger.json"
+          [ -f "$ledger" ] || ledger="shared-docs/$GROUP/ledger.json"
           # Snapshot-only candidate run: the gate reads the decision state (legacy snapshot +
           # canonical decisions.jsonl), keeps rejected additions suppressed and deferrals pinned
           # to their recorded source range, and stages exactly one path — the snapshot.
@@ -803,7 +852,7 @@ jobs:
             --repo "$RUNNER_TEMP/upstream/$GROUP" \
             --dev .shared-docs-dev \
             --out "$out" \
-            --ledger "shared-docs/$GROUP/ledger.json" \
+            --ledger "$ledger" \
             --lane-report "$out/report.json" \
             --pr-head "$(git rev-parse HEAD)" \
             --candidate
@@ -859,6 +908,10 @@ jobs:
             cat "$out/cloud-patch-staging.md"
           } > "$RUNNER_TEMP/shared-docs-revival-pr-body.md"
           body="$RUNNER_TEMP/shared-docs-revival-pr-body.md"
+          if [ -f "$out/revival-decide-report.json" ] && [ "$(jq -r '.summary.degraded // false' "$out/revival-decide-report.json")" = true ]; then
+            reason=$(jq -r '.summary.reason // "unavailable"' "$out/revival-decide-report.json" | tr '\n' ' ')
+            printf '\n> **Revival advisory degraded** (reason: %s): no metadata drafts were generated, so every pending page reviews with no model guidance. Human review is the only decision surface for this revival.\n' "$reason" >> "$body"
+          fi
           template="$out/adjudication-template.md"
           if [ -f "$template" ]; then
             printf '\n' >> "$body"
