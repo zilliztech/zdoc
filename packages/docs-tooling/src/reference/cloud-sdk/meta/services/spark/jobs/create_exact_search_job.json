@@ -19,11 +19,7 @@
     "method": "POST",
     "path": "/v2/projects/{projectId}/jobs/exactSearch"
   },
-  "restAnchor": {
-    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/32-spark-job-v2.json",
-    "method": "POST",
-    "path": "/v2/projects/{projectId}/jobs/exactSearch"
-  },
+  "restAnchor": null,
   "params": [
     {
       "name": "project_id",

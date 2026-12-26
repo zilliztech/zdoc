@@ -39,6 +39,7 @@ const {extractSourceSkeleton} = require('./cloudSdkSkeleton')
 const {
   assertCloudSdkTranslationComplete,
   buildTranslationReport,
+  evaluateTranslationGate,
   runCloudSdkTranslation,
   writeTranslationPendingArtifact,
 } = require('./cloudSdkTranslation')
@@ -667,7 +668,7 @@ function renderRefreshReportMarkdown(report) {
                 if (complete) {
                     lines.push(`- all ${counts?.total ?? 0} page summary key(s) present under \`summaries\` (reviewed or translated; D8 single source, no \`methodSummaries\`)`)
                 } else {
-                    lines.push(`- status code: \`${localeReport.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` — ${counts?.pending ?? pending.length} of ${counts?.total ?? 0} summary key(s) pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}); report mode lists them, stage/apply/publish fail closed`)
+                    lines.push(`- status code: \`${localeReport.code ?? 'CLOUD_SDK_TRANSLATION_PENDING'}\` — ${counts?.pending ?? pending.length} of ${counts?.total ?? 0} summary key(s) pending (missing ${counts?.missing ?? 0}, changed ${counts?.changed ?? 0}); report mode lists them, stage/publish fail closed, apply opens a Draft PR`)
                     if (pending.length > 0) {
                         lines.push(`- pending keys: ${pending.slice(0, 20).map(entry => `\`${entry.key}\` (${entry.reason})`).join(', ')}${pending.length > 20 ? ` (+${pending.length - 20} more in \`translation-pending.json\`)` : ''}`)
                     }
@@ -697,7 +698,7 @@ function renderRefreshReportMarkdown(report) {
                     }
                 }
                 if (!report.translation.complete) {
-                    lines.push('- report mode lists the exact pending keys per locale; stage/apply/publish fail closed until every reviewed English source and translation is complete')
+                    lines.push('- report mode lists the exact pending keys per locale; stage/publish fail closed until every reviewed English source and translation is complete; apply still opens a Draft PR')
                 }
             }
         }
@@ -714,9 +715,9 @@ function renderRefreshReportMarkdown(report) {
             if (report.translation && report.translation.complete === false) {
                 const scope = report.translation.scope ?? 'summaries'
                 if (scope === 'summaries') {
-                    lines.push('- [ ] Fill the pending zh-CN summary keys listed under Translation; stage/apply/publish fail closed until every page summary is present.')
+                    lines.push('- [ ] Fill the pending zh-CN summary keys listed under Translation on this Draft PR; stage/publish fail closed until every page summary is present.')
                 } else {
-                    lines.push('- [ ] Resolve the pending keys listed under Translation (including `pending-english-review` keys that lack merged reviewed English curation); stage/apply/publish fail closed until every reviewed English source and translation is complete.')
+                    lines.push('- [ ] Resolve the pending keys listed under Translation (including `pending-english-review` keys that lack merged reviewed English curation) on this Draft PR; stage/publish fail closed until every reviewed English source and translation is complete.')
                 }
             }
             lines.push('- [ ] Preserved summaries over a changed upstream docstring: re-read the client and method pages listed above; the reviewed wording was kept, not re-seeded.')
@@ -906,7 +907,11 @@ async function runRefresh({
 
     function localeTranslationReports(localeRuns, gateMode) {
         return localeRuns.map(({locale, translation, pendingArtifactPath}) => {
-            const gate = assertCloudSdkTranslationComplete({pending: translation.pending, mode: gateMode})
+            // Apply installs a reviewable Draft PR even when English review or
+            // translations are still pending. Stage and publish stay fail-closed.
+            const gate = gateMode === 'apply'
+                ? evaluateTranslationGate({mode: 'report', pending: translation.pending, lane: 'cloud-sdk'})
+                : assertCloudSdkTranslationComplete({pending: translation.pending, mode: gateMode})
             return {
                 locale,
                 translation,
@@ -1191,10 +1196,12 @@ async function runRefresh({
             // Shared translation stage (US-08B legacy summary-only or PR-7
             // P3b full): runs on the final staged prose (after the agent
             // applier), writes accepted values into the staged overlays and
-            // emits validated translation-pending.json artifacts. Stage/apply
-            // fail closed below when any locale key is still missing/changed
-            // or a P3b key still lacks reviewed English (pending-english-review);
-            // report never reaches this branch.
+            // emits validated translation-pending.json artifacts. Stage fails
+            // closed when any locale key is still missing/changed or a P3b
+            // key still lacks reviewed English (pending-english-review).
+            // Apply records the same pending list and still installs the
+            // mechanical pin bump so the refresh workflow can open a Draft PR.
+            // Publish stays fail-closed. Report never reaches this branch.
             const {localeRuns: stageLocaleRuns} = await translateMeta(stagedMeta, effectiveTranslationMode)
             const stageLocaleReports = localeTranslationReports(stageLocaleRuns, effectiveMode)
             translation = aggregateTranslationReport(stageLocaleReports)
@@ -1206,15 +1213,17 @@ async function runRefresh({
                 loadPages(stagedMeta).pages,
             )
             parity = verifyParity({metaDir: stagedMeta, skeletonPath: path.join(stagedMeta, 'upstream', SKELETON_NAME), restMetaDir})
+            const translationsComplete = translation?.complete === true
             const generated = generateReference({
                 outputRoot: path.join(stage, 'generated'),
                 fragmentRoot: stagedMeta,
                 categoriesPath: path.join(stagedMeta, 'categories.json'),
-                // The staging smoke gate generates every enabled translated
-                // locale: legacy summaries covers en+zh-CN (D1); P3b full
-                // covers en+zh-CN+ja-JP same-batch (H.14) and fails closed if
-                // any reviewed English source or translation is incomplete.
-                locales: ['en', ...effectiveTranslationLocales],
+                // Complete translations smoke every enabled locale. A pending
+                // apply still proves English generation so the Draft PR can
+                // carry the mechanical pin bump; publish remains fail-closed.
+                locales: translationsComplete || effectiveMode !== 'apply'
+                    ? ['en', ...effectiveTranslationLocales]
+                    : ['en'],
                 translationScope,
                 // The pilot scope agrees with the translation stage above so
                 // the smoke gate only requires the declared in-scope subset.

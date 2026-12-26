@@ -627,7 +627,8 @@
             },
             "apply": {
               "enum": [
-                "fail-closed"
+                "fail-closed",
+                "draft-pr"
               ]
             },
             "publish": {

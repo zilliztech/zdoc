@@ -1123,7 +1123,9 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
       position('Merge the advisory proposals') > position('Apply the candidate to the group') ||
       position('Apply the candidate to the group') > position('Stage the validated cloud fragments') ||
       position('Stage the validated cloud fragments') > position('Deliver the candidate as a PR') ||
-      position('Deliver the candidate as a PR') > position('Revive deferred pending additions') ||
+      position('Deliver the candidate as a PR') > position('Draft advisory proposals for revived additions') ||
+      position('Draft advisory proposals for revived additions') > position('Merge the revived advisory proposals') ||
+      position('Merge the revived advisory proposals') > position('Revive deferred pending additions') ||
       position('Revive deferred pending additions') > position('Deliver the deferred-addition revival as a PR')) {
     fail('single-flight gating must precede install, proposals must be drafted and merged before the candidate is applied, cloud fragments must stage before delivery, and the revival pass must sit between the candidate delivery and the lane summary')
   }
@@ -1179,11 +1181,28 @@ function validateSharedDocsManualUpdateWorkflow(workflow, source, file, errors) 
   // candidate (up-to-date or no-op), feeds the snapshot-only staging gate with the group's
   // current ledger and the up-to-date lane report, and never stages a fragment or a lock.
   const revivalGuard = `${proceedGuard} && env.MODE == 'update' && (steps.classify.outputs.result == 'up-to-date' || steps.classify.outputs.result == 'no-op')`
+  const revivalDecideStep = step('lane', 'Draft advisory proposals for revived additions')
+  const revivalMergeStep = step('lane', 'Merge the revived advisory proposals')
+  const revivalDecide = run('lane', 'Draft advisory proposals for revived additions')
+  const revivalMerge = run('lane', 'Merge the revived advisory proposals')
+  if (revivalDecideStep?.if !== revivalGuard ||
+      revivalDecideStep?.env?.AGENTIC_PROVIDER_API_KEY !== '${{ secrets.AGENTIC_PROVIDER_API_KEY || secrets.DEEPSEEK_API_KEY }}' ||
+      revivalDecideStep?.env?.REST_UPSTREAM_AGENT_MODEL !== '${{ vars.REST_UPSTREAM_AGENT_MODEL || vars.AGENTIC_TRANSLATION_MODEL }}' ||
+      revivalDecideStep?.env?.REST_UPSTREAM_AGENT_BASE_URL !== '${{ vars.REST_UPSTREAM_AGENT_BASE_URL || vars.AGENTIC_BASE_URL || vars.DEEPSEEK_BASE_URL }}' ||
+      !revivalDecide.includes('shared-docs-manual-revival-decide.js') ||
+      !revivalDecide.includes('--api-key-env AGENTIC_PROVIDER_API_KEY') ||
+      !revivalDecide.includes('--lane-report "$out/report.json"') ||
+      revivalMergeStep?.if !== revivalGuard ||
+      !revivalMerge.includes('shared-docs-manual-merge-proposals.js') ||
+      !revivalMerge.includes('--ledger "$out/revival-ledger.json"')) {
+    fail('the revival advisory must use the provisioned D6 gateway fallback chain, draft from the group ledger and merge into a candidate-only ledger')
+  }
   const reviveStep = step('lane', 'Revive deferred pending additions')
   const revive = run('lane', 'Revive deferred pending additions')
   if (reviveStep?.id !== 'revive' || reviveStep?.if !== revivalGuard ||
       !revive.includes('shared-docs-manual-stage-cloud-patches.js') ||
-      !revive.includes('--ledger "shared-docs/$GROUP/ledger.json"') ||
+      !revive.includes('[ -f "$ledger" ] || ledger="shared-docs/$GROUP/ledger.json"') ||
+      !revive.includes('--ledger "$ledger"') ||
       !revive.includes('--lane-report "$out/report.json"') ||
       !revive.includes('--pr-head "$(git rev-parse HEAD)"') ||
       !revive.includes('--candidate') ||

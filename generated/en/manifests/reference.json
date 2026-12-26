@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "e346f4a69dac9abe99e4a6a0aa3fe0ea4d6a5d0b",
+  "sourceCommit": "15cfd6381c23b45c56da28b46bef8f5312b301ba",
   "records": [
     {
       "manual": "cli",
@@ -2985,7 +2985,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/create_exact_search_job.md",
-      "sourceHash": "dd6758234c0ddce2265ff4e95e7f3e24e532579e2f9748aea48d794303df98b4"
+      "sourceHash": "6563d684ba9633312ad79f7e1158fc5a4e8a83268c12ad478bfdcf6ecd1cddab"
     },
     {
       "manual": "cloud-sdk",

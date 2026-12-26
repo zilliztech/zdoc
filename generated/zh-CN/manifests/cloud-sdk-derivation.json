@@ -446,7 +446,7 @@
     "services/spark/jobs.json": "31464fcddd68284c90345ec6a7b1ccbfaec9b01e6115ea7a674c6d655ba1c15b",
     "services/spark/jobs/cancel.json": "0fc2c5bccb0db695f59c16ec8dd75c196364d62bdcfadd131131d854107be281",
     "services/spark/jobs/cancel_spark_job.json": "e1d2d1761b22ec2b4c64548849896be8d197d0bfd55850342f259d9d57541494",
-    "services/spark/jobs/create_exact_search_job.json": "8803992afd85678f6c4920c2ba85839e57f36543bf9e7f4685f5ec8ce6bc3b7c",
+    "services/spark/jobs/create_exact_search_job.json": "8fa7a1f6e3a13db204e24a5c850335c9768e602f6e795bb49fae43317c70e986",
     "services/spark/jobs/create_spark_anomaly_detection_job.json": "e2cb9847915367d81d8ccb31fbebdef2683867554148f352ab1c32868d36258b",
     "services/spark/jobs/create_spark_backfill_job.json": "9e4e8172dad56a3fe862d473640d684f33c1ac3c8461e9f611fceeb3c97072ba",
     "services/spark/jobs/create_spark_backfill_precheck_job.json": "e12e24ff8330c1d46df9615db4d132d19c5964d6c86705b9b01b449b8c827a55",
@@ -502,8 +502,8 @@
     "services/volumes/read_bytes.json": "4601e551fece121c9a450c087069730ddd4ff9cd5a3e5a59b006d92440a9687d",
     "services/volumes/upload.json": "8b4b3d2f7e164c2f7ddf6d60c347d3fae27962d751aac9efa79322e5228d4146"
   },
-  "generatedAt": "2026-12-26T08:10:46.808Z",
+  "generatedAt": "2026-12-26T08:34:21.483Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "abb72f345849cdaddf3f553d32ee18dd1a5d90ad"
+  "toolingSha": "d05d0fb86f02e090ff481a9c671f0a2ce63b70b1"
 }

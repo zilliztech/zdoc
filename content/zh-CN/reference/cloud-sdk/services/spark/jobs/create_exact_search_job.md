@@ -40,7 +40,7 @@ create_exact_search_job(
 ) -> Any
 ```
 
-**RESTFUL API:** 同一操作见 RESTful API 参考： [RESTful API](/reference/restful) — `POST /v2/projects/{projectId}/jobs/exactSearch`
+**RESTFUL API:** RESTful API 操作: `POST /v2/projects/{projectId}/jobs/exactSearch`
 
 **参数:**
 
