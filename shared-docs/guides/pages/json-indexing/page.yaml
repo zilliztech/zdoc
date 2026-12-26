@@ -10,9 +10,9 @@ publish:
     path: tutorials/development/schema/json-fields/json-indexing
 
 transforms:
-  # Legacy flat-index deprecation stands alone on Cloud; the engine fix
-  # versions ("before 3.0.8" / "3.0.8") are never surfaced (block exists on
-  # the next pin only).
+  # Legacy flat-index deprecation restated in major.minor form ("before
+  # v3.0.x" / "on v3.0.x clusters"); the engine fix versions are not
+  # surfaced (block exists on the next pin only).
   - operation: replace
     channel: next
     target:

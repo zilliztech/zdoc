@@ -88,8 +88,9 @@ transforms:
       block: structarray-add-subfield-rules
     content:
       file: cloud-structarray-add-subfield-rules.md
-  # Text match on a VARCHAR subfield is managed-engine capability; no engine
-  # fix-version anchor (block exists on the next pin only).
+  # Text match on a VARCHAR subfield is managed-engine capability, anchored
+  # at major.minor (clusters compatible with Milvus v3.0.x; block exists on
+  # the next pin only).
   - operation: replace
     channel: next
     target:

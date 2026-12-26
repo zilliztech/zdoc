@@ -554,3 +554,32 @@ allow:
   # carries the authored 2.6.x wording. Both anchor at major.minor, no fix-version claims.
   - 'Adding user-defined scalar fields is supported in Milvus 2.6.x and later.'
   - 'Adding user-defined vector fields is supported in Milvus 2.6.18 and later.'
+  # Round-3 (marker-wrapped statements, milvus-docs #3968/#3969): authored
+  # cloud texts restored with major.minor.x compatibility anchors; the
+  # version names the engine, not the product.
+  - 'a proxy from an engine older than Milvus v3.0.x silently ignores the write condition'
+  - 'This feature is available on clusters compatible with Milvus v3.0.x.'
+  - 'Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x.'
+  - 'supported on clusters compatible with Milvus v2.6.x and later.'
+  - 'supported only in collections that use the `milvus-table` format on clusters compatible with Milvus v3.0.x'
+  - 'also support adding a subfield to an existing StructArray field on clusters compatible with Milvus v3.0.x'
+  - '`milvus-table` supports this on clusters compatible with Milvus v3.0.x as well'
+  - 'supported only in `milvus-table` external collections on clusters compatible with Milvus v3.0.x'
+  - 'On clusters compatible with Milvus v3.0.x, this is supported in external collections that use the `parquet`, `lance-table`, `vortex`, or `iceberg-table` format, in addition to `milvus-table`.'
+  - 'you can add a whole StructArray field after creation, on clusters compatible with Milvus v3.0.x, by mapping it to'
+  - 'On clusters compatible with Milvus v3.0.x, external collections backed by Parquet, Lance, Vortex, and Iceberg sources support adding a subfield to a StructArray field that already exists in the collection schema.'
+  - 'The `milvus-table` format supports this on clusters compatible with Milvus v3.0.x as well'
+  # Round-3 (struct-array/schema/tokenizer marker-wrapped statements): authored
+  # cloud texts restored with major.minor.x compatibility anchors.
+  - 'On clusters compatible with Milvus v3.0.x, a scalar `VARCHAR` subfield configured with both `enable_analyzer=True` and `enable_match=True` supports `TEXT_MATCH`'
+  - 'On clusters compatible with Milvus v3.0.x, `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` are supported on scalar `VARCHAR` subfields'
+  - 'On clusters compatible with Milvus v3.0.x, `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` work on a scalar `VARCHAR` subfield'
+  - 'On clusters compatible with Milvus v3.0.x, in addition to row-level `nullable`, a top-level single-level scalar `ARRAY` field'
+  - 'Requires clusters compatible with Milvus v3.0.x or later'
+  - 'On clusters compatible with Milvus v3.0.x, a single-level scalar `ARRAY` field can allow null elements'
+  - 'Milvus versions before v3.0.x could build a single flat index over an entire JSON field'
+  - 'Clusters compatible with Milvus v3.0.x no longer build physical indexes of this kind'
+  - 'accepts a `uax29` flag on clusters compatible with Milvus v3.0.x'
+  - 'accepts an optional `position_mode` parameter on clusters compatible with Milvus v3.0.x'
+  - 'accepts optional parameters on clusters compatible with Milvus v3.0.x'
+  - 'Available on clusters compatible with Milvus v3.0.x. How token positions are counted'

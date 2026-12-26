@@ -12,8 +12,9 @@ publish:
   - manual: guides-byoc
     path: tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer
 
-# Tokenizer capability statements need no engine version anchor on Cloud; the
-# engine is managed (block exists on the next pin only).
+# Tokenizer capability statements anchor at major.minor on Cloud (clusters
+# compatible with Milvus v3.0.x); the engine is managed (block exists on the
+# next pin only).
 transforms:
   - operation: replace
     channel: next
