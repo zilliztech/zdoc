@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "volumes",
+  "name": "fs",
+  "file": "services/volumes/fs.md",
+  "slug": "/cloud-sdk/services/volumes/fs",
+  "title": "fs",
+  "order": 512,
+  "clientClass": "VolumesClient",
+  "summary": "Create an fsspec-compatible filesystem rooted at a Volume or a Volume URI.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.fs(volume_name=\"incoming\")",
+  "signatureClass": "VolumesClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "volume_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Name of the volume."
+    },
+    {
+      "name": "concurrency",
+      "variadic": false,
+      "annotation": "int",
+      "default": {
+        "literal": 8
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Maximum number of concurrent upload parts."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "VolumeFileSystem"
+}

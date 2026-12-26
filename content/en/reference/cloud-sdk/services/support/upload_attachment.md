@@ -1,45 +1,54 @@
 ---
-title: "submit_exact_search() | Cloud"
-slug: /cloud-sdk/services/spark/jobs/submit_exact_search
-sidebar_label: "submit_exact_search()"
+title: "upload_attachment() | Cloud"
+slug: /cloud-sdk/services/support/upload_attachment
+sidebar_label: "upload_attachment()"
 sidebar_class_name: verbatim-label
 beta: true
 added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a managed Spark job for brute-force exact search. | Cloud"
-sidebar_position: 470
+description: "Upload a single attachment (up to 50 MiB) to an existing ticket via the 3-step direct upload flow. | Cloud"
+sidebar_position: 511
 sidebar_custom_props:
   channel: next
 displayed_sidebar: cloudSdkSidebar
 ---
 
-# submit_exact_search()
+# upload_attachment()
 
-Submit a managed Spark job for brute-force exact search.
+Upload a single attachment (up to 50 MiB) to an existing ticket via the 3-step direct upload flow.
 
 ## Request syntax\{#request-syntax}
 
 ```python
-submit_exact_search(
-    project_id: str | None = None,
-    region_id: str | None = None,
-    **kwargs,
-) -> Any
+upload_attachment(
+    ticket_id: str,
+    file_path_or_bytes: str | os.PathLike[str] | bytes | bytearray | memoryview,
+    filename: str | None = None,
+    content_type: str | None = None,
+    timeout: float | tuple[float, float] | None = None,
+) -> SupportAttachmentResult
 ```
 
 **PARAMETERS:**
 
-- **project_id** (*str | None*) -
+- **ticket_id** (*str*) -
 
-    Identifier of the Zilliz Cloud project to target.
-- **region_id** (*str | None*) -
+    **[REQUIRED]**
 
-    Identifier of the cloud region, for example `aws-us-west-2`.
-- **kwargs** -
+    The `ticket_id` argument.
+- **file_path_or_bytes** (*str | os.PathLike[str] | bytes | bytearray | memoryview*) -
 
-    Extra keyword arguments passed through to the underlying client or operation.
+    **[REQUIRED]**
+
+    The `file_path_or_bytes` argument.
+- **filename** (*str | None*) -
+
+    The `filename` argument.
+- **content_type** (*str | None*) -
+
+    The `content_type` argument.
 
 **TRANSPORT PARAMETERS:**
 
@@ -74,7 +83,7 @@ HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s
 
 **RETURN TYPE:**
 
-*Any*
+*SupportAttachmentResult*
 
 ## Example\{#example}
 
@@ -82,11 +91,8 @@ HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s
 from zilliz_sdk import ZillizCloudClient
 
 with ZillizCloudClient() as client:
-    result = client.spark.jobs.submit_exact_search(
-        project_id="proj-xxxxxxxxxxxxxxxxxxxx",
-        region_id="aws-us-west-2",
-        input={"type": "volume", "volumeName": "incoming", "paths": ["datasets/base/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector"},
-        output={"type": "volume", "volumeName": "incoming", "path": "results/exact-search/", "format": "parquet", "writeMode": "ERROR_IF_EXISTS"},
-        query={"volumeName": "incoming", "paths": ["queries/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector", "metric": "COSINE", "topK": 10},
+    result = client.support.upload_attachment(
+        ticket_id="",
+        file_path_or_bytes=None,
     )
 ```

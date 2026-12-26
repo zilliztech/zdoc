@@ -123,3 +123,4 @@ zilliz_sdk.control.notebooks.NotebooksClient
 - [`update_cell()`](./notebooks/update_cell.md)
 - [`update_notebook_compute_spec()`](./notebooks/update_notebook_compute_spec.md)
 - [`update_notebook_variable()`](./notebooks/update_notebook_variable.md)
+- [`update_notebook_secret_binding()`](./notebooks/update_notebook_secret_binding.md)

@@ -28,6 +28,7 @@ cluster(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -63,6 +64,9 @@ cluster(
 - **executor_count** (*int | None*) -
 
     集群使用的 Spark executor 数量。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 参数。
 - **rpc_timeout** (*float*) -
 
     应用于每个 gRPC 调用的超时时间（秒）。

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "support",
+  "name": "submit",
+  "file": "services/support/submit.md",
+  "slug": "/cloud-sdk/services/support/submit",
+  "title": "submit",
+  "order": 510,
+  "clientClass": "SupportClient",
+  "summary": "Submit a Zilliz Cloud support ticket (authenticated or anonymous) with secret redaction.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.support.submit(\n        title=\"\",\n        description=\"Created from the Python SDK.\",\n    )",
+  "signatureClass": "SupportClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "title",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `title` argument."
+    },
+    {
+      "name": "description",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Optional description of the resource."
+    },
+    {
+      "name": "email",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Organization member email address."
+    },
+    {
+      "name": "attachments",
+      "variadic": false,
+      "annotation": "Sequence[AttachmentInput] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `attachments` argument."
+    },
+    {
+      "name": "cluster_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Identifier of the cluster."
+    },
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
+    },
+    {
+      "name": "region_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Identifier of the cloud region (for example, `aws-us-west-2`)."
+    },
+    {
+      "name": "source",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Local file or directory to upload."
+    },
+    {
+      "name": "include_trace",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": true
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `include_trace` argument."
+    },
+    {
+      "name": "dry_run",
+      "variadic": false,
+      "annotation": "bool",
+      "default": {
+        "literal": false
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `dry_run` argument."
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "SupportTicketResult"
+}

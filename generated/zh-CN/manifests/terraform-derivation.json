@@ -106,8 +106,8 @@
     "resources/zillizcloud_user_role.json": "1cdd8a94e12bf3d1712d9876ebfbcab664451941cf00d27178d0260f0235a387",
     "resources/zillizcloud_volume.json": "c11a05f621ef4b079da8fb547f1f8d373608f833279dba394be098f733fc6145"
   },
-  "generatedAt": "2026-12-26T12:50:49.098Z",
+  "generatedAt": "2026-12-26T14:39:21.867Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "7801e1a6f980cd9d092fe3ccaeacbcf58732a2ac"
+  "toolingSha": "3b0e072050ed259414f3a2257c09a7f0d6f6b876"
 }

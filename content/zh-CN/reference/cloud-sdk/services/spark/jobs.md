@@ -33,7 +33,6 @@ zilliz_sdk.data.spark.SparkJobsClient
 ## 方法\{#methods}
 - [`cancel()`](./jobs/cancel.md)
 - [`cancel_spark_job()`](./jobs/cancel_spark_job.md)
-- [`create_exact_search_job()`](./jobs/create_exact_search_job.md)
 - [`create_spark_anomaly_detection_job()`](./jobs/create_spark_anomaly_detection_job.md)
 - [`create_spark_backfill_job()`](./jobs/create_spark_backfill_job.md)
 - [`create_spark_backfill_precheck_job()`](./jobs/create_spark_backfill_precheck_job.md)
@@ -53,7 +52,8 @@ zilliz_sdk.data.spark.SparkJobsClient
 - [`submit_backfill_precheck()`](./jobs/submit_backfill_precheck.md)
 - [`submit_dedup_pk()`](./jobs/submit_dedup_pk.md)
 - [`submit_dedup_vector()`](./jobs/submit_dedup_vector.md)
-- [`submit_exact_search()`](./jobs/submit_exact_search.md)
 - [`submit_jar()`](./jobs/submit_jar.md)
 - [`submit_kmeans()`](./jobs/submit_kmeans.md)
 - [`submit_pyspark()`](./jobs/submit_pyspark.md)
+- [`create_knn_search_job()`](./jobs/create_knn_search_job.md)
+- [`submit_knn_search()`](./jobs/submit_knn_search.md)

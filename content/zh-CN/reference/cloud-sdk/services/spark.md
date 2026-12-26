@@ -37,6 +37,8 @@ zilliz_sdk.data.spark.SparkDataClient
 - [`connect()`](./spark/connect.md)
 - [`prepare()`](./spark/prepare.md)
 - [`stop()`](./spark/stop.md)
+- [`start()`](./spark/start.md)
+- [`status()`](./spark/status.md)
 
 ## 子客户端\{#sub-clients}
 - [`jobs`](./spark/jobs.md)

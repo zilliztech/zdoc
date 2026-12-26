@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "studio",
+  "name": "request_access",
+  "file": "services/studio/request_access.md",
+  "slug": "/cloud-sdk/services/studio/request_access",
+  "title": "request_access",
+  "order": 508,
+  "clientClass": "StudioClient",
+  "summary": "Submit a Spark and Ray request. Supply the same idempotency key when retrying a submission.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.studio.request_access()",
+  "signatureClass": "StudioClient",
+  "generated": false,
+  "http": {
+    "plane": "global",
+    "method": "POST",
+    "path": "/v2/projects/{projectId}/studio/compute-access-requests"
+  },
+  "restAnchor": {
+    "fragment": "packages/docs-tooling/src/reference/rest/meta/openapi/42-studio-access.json",
+    "method": "POST",
+    "path": "/v2/projects/{projectId}/studio/compute-access-requests"
+  },
+  "params": [
+    {
+      "name": "project_id",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Identifier of the Zilliz Cloud project."
+    },
+    {
+      "name": "idempotency_key",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Idempotency key for the request."
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}

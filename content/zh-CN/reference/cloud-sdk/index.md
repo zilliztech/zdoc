@@ -42,9 +42,9 @@ client = ZillizCloudClient(
 
 | 操作面 | 服务客户端数 |
 | --- | --- |
-| 全局控制面 | 19 |
+| 全局控制面 | 20 |
 | 区域控制面 | 5 |
-| 数据面 | 19 |
+| 数据面 | 21 |
 
 ## Extras 门控客户端\{#extras-gated-clients}
 

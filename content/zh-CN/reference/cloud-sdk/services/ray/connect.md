@@ -28,6 +28,7 @@ connect(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -55,6 +56,9 @@ connect(
 - **worker_count** (*int | None*) -
 
     集群中 Ray 工作节点的数量。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 参数。
 - **rpc_timeout** (*float*) -
 
     应用于 gRPC 请求的单次调用超时时间，单位为秒。

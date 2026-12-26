@@ -26,8 +26,10 @@ prepare(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     client_python_version: str | None = None,
     client_engine_version: str | None = None,
+    wait: bool = True,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -51,12 +53,18 @@ prepare(
 - **worker_count** (*int | None*) -
 
     为集群请求的 Ray worker 数量。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 参数。
 - **client_python_version** (*str | None*) -
 
     客户端的 Python 版本，用于兼容性预检。
 - **client_engine_version** (*str | None*) -
 
     客户端的引擎版本，用于兼容性预检。
+- **wait** (*bool*) -
+
+    等待操作达到终止状态。
 - **rpc_timeout** (*float*) -
 
     应用于 gRPC 调用的超时时间，单位为秒。

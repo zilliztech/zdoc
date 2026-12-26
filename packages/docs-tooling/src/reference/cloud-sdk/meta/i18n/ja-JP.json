@@ -451,7 +451,6 @@
     "/cloud-sdk/services/spark/jobs": "`client.spark.jobs` としてアクセスされる Spark バッチジョブ用のクライアント。",
     "/cloud-sdk/services/spark/jobs/cancel": "ジョブ ID を使用して、アクティブな Spark バッチジョブをキャンセルします。",
     "/cloud-sdk/services/spark/jobs/cancel_spark_job": "`POST /v2/projects/{projectId}/jobs/{jobId}/cancel` を使用して Spark ジョブをキャンセルします。",
-    "/cloud-sdk/services/spark/jobs/create_exact_search_job": "`POST /v2/projects/{projectId}/jobs/exactSearch` で完全検索ジョブを作成します。",
     "/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job": "`POST /v2/projects/{projectId}/jobs/anomaly-detection` でSpark異常検知ジョブを作成します。",
     "/cloud-sdk/services/spark/jobs/create_spark_backfill_job": "`POST /v2/projects/{projectId}/jobs/backfill` でSparkバックフィルジョブを作成します。",
     "/cloud-sdk/services/spark/jobs/create_spark_backfill_precheck_job": "`POST /v2/projects/{projectId}/jobs/backfill/precheck` でSparkバックフィルの事前チェックジョブを作成します。",
@@ -471,7 +470,6 @@
     "/cloud-sdk/services/spark/jobs/submit_backfill_precheck": "Sparkバックフィルの事前チェックジョブを送信します。",
     "/cloud-sdk/services/spark/jobs/submit_dedup_pk": "主キーで重複排除を行うマネージドSparkジョブを送信します。",
     "/cloud-sdk/services/spark/jobs/submit_dedup_vector": "ベクター重複排除用のマネージドSparkジョブを送信します。",
-    "/cloud-sdk/services/spark/jobs/submit_exact_search": "ブルートフォースによる完全検索用のマネージド Spark ジョブを送信します。",
     "/cloud-sdk/services/spark/jobs/submit_jar": "``volume://<volume>/<path>.jar`` URI またはアーティファクトマッピングを使用して、Spark JAR バッチジョブを送信します。",
     "/cloud-sdk/services/spark/jobs/submit_kmeans": "K-Means クラスタリングを実行するマネージド Spark ジョブを開始します。",
     "/cloud-sdk/services/spark/jobs/submit_pyspark": "``volume://<volume>/<path>.py`` URI またはアーティファクトマッピングで定義された PySpark バッチジョブを起動します。",
@@ -495,7 +493,26 @@
     "/cloud-sdk/services/volumes/presign_read": "Volume ファイルまたは `volume://` URI の署名付き読み取り URL を生成し、PresignedReadObject を返します。",
     "/cloud-sdk/services/volumes/presign_volume_read": "ボリューム内のファイルの署名付きダウンロード URL を生成します。有効期限を任意で設定できます (POST /v2/volumes/presignRead)。",
     "/cloud-sdk/services/volumes/read_bytes": "ボリュームオブジェクトをダウンロードし、その完全な内容をバイトとして返します。",
-    "/cloud-sdk/services/volumes/upload": "ローカルファイルまたはディレクトリを管理ボリュームにアップロードします。マルチパート転送とリトライをサポートします。"
+    "/cloud-sdk/services/volumes/upload": "ローカルファイルまたはディレクトリを管理ボリュームにアップロードします。マルチパート転送とリトライをサポートします。",
+    "/cloud-sdk/services/auth": "``client.auth`` にマウントされた ID 確認ヘルパー。",
+    "/cloud-sdk/services/auth/whoami": "``GET /v2/whoami`` から呼び出し元の ID、API キーの種類、組織情報を返します。",
+    "/cloud-sdk/services/notebooks/update_notebook_secret_binding": "他の Notebook バインディングを変更せずに、1 つの Secret をバインドまたはバインド解除します (PATCH /v2/notebooks/{notebookId}/secrets)。",
+    "/cloud-sdk/services/ray/read_milvus": "名前付きスナップショットを読み取り、接続済みの Ray クラスター上で ``transform(dataset)`` を実行します。",
+    "/cloud-sdk/services/ray/start": "ローカルの Ray Client セッションを開かずに、呼び出し元の Ray クラスターを明示的に起動または確保します。",
+    "/cloud-sdk/services/ray/status": "クラスターを作成せずに、ComputeProxy/Status を介して現在の Ray クラスターのステータスを読み取ります。",
+    "/cloud-sdk/services/ray/write_milvus": "Ray Data データセットをマネージド Dedicated または Kite コレクションに書き込みます。",
+    "/cloud-sdk/services/spark/start": "ローカルの SparkSession を開かずに、呼び出し元の Spark クラスターを明示的に起動または確保します。",
+    "/cloud-sdk/services/spark/status": "クラスターを作成せずに、ComputeProxy/Status を介して現在の Spark クラスターのステータスを読み取ります。",
+    "/cloud-sdk/services/spark/jobs/create_knn_search_job": "KNN Search ジョブを作成します (POST /v2/projects/{projectId}/jobs/knnSearch)。",
+    "/cloud-sdk/services/spark/jobs/submit_knn_search": "正確なtop-K近傍を計算するバッチKNN Searchジョブを送信します。",
+    "/cloud-sdk/services/studio": "Studioアクセスを確認し、組織全体のSparkおよびRayアクセスを明示的にリクエストします。",
+    "/cloud-sdk/services/studio/access": "SPARK_RAYまたはMODELの適格性を確認します。アクセスが確立されるのは、許可された判定の場合のみです。",
+    "/cloud-sdk/services/studio/request_access": "SparkおよびRayリクエストを送信します。再送信時には同じidempotency keyを指定してください。",
+    "/cloud-sdk/services/support": "``client.support`` にマウントされた、手間のかからないSupport Portalチケット送信クライアントです。",
+    "/cloud-sdk/services/support/submit": "シークレットをリダクションしたうえで、Zilliz Cloudサポートチケットを（認証済みまたは匿名で）送信します。",
+    "/cloud-sdk/services/support/upload_attachment": "3ステップの直接アップロードフローにより、単一の添付ファイル（最大50 MiB）を既存のチケットにアップロードします。",
+    "/cloud-sdk/services/volumes/fs": "VolumeまたはVolume URIをルートとするfsspec互換ファイルシステムを作成します。",
+    "/cloud-sdk/services/volumes/write_bytes": "管理されたVolumeアップロードパスを使用して、1つのオブジェクトを上書きします。"
   },
   "docstrings": {
     "acl": "zilliz_sdk.control.acl モジュールの AclClient は、グローバル ACL（RBAC）を管理するコントロールプレーンのインターフェースを提供します。自動生成された V2 の操作を、簡潔なリソース名で利用できます。",
@@ -543,6 +560,7 @@
     "ray": "`zilliz_sdk.data.ray` の `RayDataClient` は、Compute Gateway を通じてオンデマンド Ray クラスターを操作するためのデータプレーンのエントリポイントとして機能します。",
     "ray#cluster": "Ray のフェーズ全体が完了したときに、``with`` ブロックの終了と同時にリモートのコンパニオンクラスターを終了させ、課金を停止したい場合は、これを選択してください。セルをまたいでリモートクラスターをウォームな状態に保ちながら対話的に探索するには、代わりに ``connect()`` を使用してください。",
     "ray#connect": "固定クラスターサイズを使用するには、worker_cu（1、2、4、または 8）を worker_count と一緒に渡します。head_cu を指定しない場合、デフォルトは worker_cu になります。サービスデフォルトを使用するには、3 つの引数をすべて省略します。``with client.ray.connect() as ray_ctx:`` ブロックを抜けると、ローカルの Ray Client セッションのみが切断され、リモートクラスターはウォームな状態に保たれます。終了時にリモートのコンパニオンクラスターを自動的に停止するには、``client.ray.cluster()`` を使用します。",
+    "ray#run": "アクティブなRayセッションが``connect()``を介してこのクライアントにより管理されている場合、``run()``はまず\n``ComputeProxy/Prepare``を介してクラスターの準備状況を確認し、クラスターがアイドル状態で回収または置換された場合は自動的に再接続するため、Ray Clientの24時間の再接続待機ループを回避します。",
     "ray#stop": "この操作は冪等です。Ray コンパニオンクラスターがアクティブでない場合、``StopStatus(state=\"STOP_STATE_NOT_FOUND\", stopped=False, ...)`` を返します。後で ``connect()`` を呼び出すと新しいクラスターが起動し、必要に応じて別の CU サイズを選択できます。",
     "spark": "`zilliz_sdk.data.spark` で定義されている `SparkDataClient` は、Compute Gateway を通じてオンデマンドで作成される Spark Connect セッションへのデータプレーンアクセスを提供します。",
     "spark#cluster": "完全な Spark フェーズで、``with`` ブロックの終了直後にリモートコンパニオンクラスターを終了して課金を停止する場合は、このコンテキストマネージャーを使用します。セルをまたいでウォーム状態のリモートクラスターを維持する対話的な探索には、代わりに ``connect()`` を使用してください。",
@@ -552,7 +570,13 @@
     "volumes": "`zilliz_sdk.data.volumes` で定義されている `VolumesClient` は、ボリューム操作のための統合クライアントです。コントロールプレーンのアクションと、データプレーンの読み取りおよびアップロードをまとめています。",
     "volumes#delete_files": "明示的な引数を渡すか、`volume://<volume_name>/<path>` URI を指定します。ディレクトリが非常に大きい場合、サーバーはリクエストごとの時間予算を使い果たし、`truncated=True` を返すことがあります。その場合、この操作はプレフィックス配下のすべてのオブジェクトが削除されるまで同期バッチ削除呼び出しを繰り返します。",
     "volumes#download": "2 つの呼び出し形式がサポートされています: ``download(volume_name, remote_path, dest)`` と ``download(\"volume://<volume_name>/<path>\", dest)``。",
-    "volumes#upload": "``exact_path`` を省略した場合、アップロードの動作は ``zilliz volume cp`` および ``s3 cp`` の末尾スラッシュの規約に従います。単一のファイルが、末尾に ``/`` がない空でないターゲット（たとえば ``\"volume://vol/dir/file.parquet\"`` や ``remote_path=\"dir/file.parquet\"``）にアップロードされると、ファイルはその正確なオブジェクトキーに直接書き込まれます。反対に、空のターゲット、``/`` で終わるターゲット（``\"dir/\"``）、またはディレクトリのソースでは、``remote_path`` がディレクトリプレフィックスとして扱われます。推論された動作を上書きするには、``exact_path=True`` または ``exact_path=False`` を設定します。"
+    "volumes#upload": "``exact_path`` を省略した場合、アップロードの動作は ``zilliz volume cp`` および ``s3 cp`` の末尾スラッシュの規約に従います。単一のファイルが、末尾に ``/`` がない空でないターゲット（たとえば ``\"volume://vol/dir/file.parquet\"`` や ``remote_path=\"dir/file.parquet\"``）にアップロードされると、ファイルはその正確なオブジェクトキーに直接書き込まれます。反対に、空のターゲット、``/`` で終わるターゲット（``\"dir/\"``）、またはディレクトリのソースでは、``remote_path`` がディレクトリプレフィックスとして扱われます。推論された動作を上書きするには、``exact_path=True`` または ``exact_path=False`` を設定します。",
+    "ray#read_milvus": "サービスは、現在の権限と接続先クラスターの読み取り許可に基づいてスナップショットを解決します。クラスターはそのワークロード ID を使用して、解決されたファイルを読み取ります。件数やサンプルなど、小さいシリアライズ可能な結果を返してください。\n\n``ARRAY<STRUCT>``（``struct_array_fields``）を含むコレクションは現在サポートされていません。",
+    "ray#start": "ローカルに Ray がインストールされている必要はありません。ダイレクト接続クラスターは稼働し続け、``stop()`` で明示的に停止するまで課金が発生します。初期の ``ComputeProxy/Prepare`` 呼び出し後にすぐ返すには、``wait=False`` を渡します。",
+    "ray#status": "呼び出し元にアクティブな Ray クラスターが存在しない場合、``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`` を返します。Ray がインストールされている必要はありません。",
+    "ray#write_milvus": "クラスターは引数なしのデータセットファクトリを呼び出します。既存のコレクションに追加する場合は schema を省略し、新しいコレクションを復元する場合はシリアライズされた Milvus CollectionSchema のバイト列を指定します。書き込みはサービススナップショットと Milvus の一括インポートを通じて実行されます。これはバッチロードを想定しており、高頻度の小バッチストリーミング書き込みを想定したものではありません。\n\nデータセットの列名と Arrow 型は、対象コレクションのスキーマと一致する必要があります。密な浮動小数点ベクトル列には Arrow の ``float32`` 要素を使用する必要があります（例：``pyarrow.FixedSizeListArray`` または ``pyarrow.list_(pyarrow.float32(), dim)``）。``ray.data.from_items`` 経由で作成された Python の ``float`` リストはデフォルトで ``double`` になるため、暗黙的な型の縮小なしに拒否されます。\n\nタイムアウトはこの操作の秒数です。タイムアウトした送信が完了する場合もあります。再試行する前に Milvus のジョブを確認してください。結果にはジョブ、行数、クリーンアップのステータスが報告されます。",
+    "spark#start": "ローカルに PySpark がインストールされている必要はありません。ダイレクト接続クラスターは稼働し続け、``stop()`` で明示的に停止するまで課金が発生します。初期の ``ComputeProxy/Prepare`` 呼び出し後にすぐ返すには、``wait=False`` を渡します。",
+    "spark#status": "呼び出し元にアクティブな Spark クラスターが存在しない場合、``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`` を返します。PySpark がインストールされている必要はありません。"
   },
   "paramDescriptions": {
     "acl#add_acl_group_role": {
@@ -3093,6 +3117,7 @@
       "head_cu": "Ray ヘッドに割り当てられるコンピュートユニットの数。",
       "worker_cu": "Ray ワーカー用のコンピュートユニット。",
       "worker_count": "Ray クラスター内のワーカーの数。",
+      "use_gpu": "`use_gpu` 引数。",
       "rpc_timeout": "gRPC 呼び出しに適用されるタイムアウト (秒)。",
       "max_transient_unavailable": "クラスタを待機している間の一時的な `UNAVAILABLE` エラーに対する最大リトライ回数。",
       "on_stage": "各 `PrepareStatus` の更新を受け取るオプションのコールバック。",
@@ -3109,6 +3134,7 @@
       "head_cu": "Rayヘッドのコンピュートユニット数。",
       "worker_cu": "Rayワーカーに割り当てるコンピュートユニット。",
       "worker_count": "クラスター内のRayワーカーノード数。",
+      "use_gpu": "`use_gpu` 引数。",
       "rpc_timeout": "gRPCリクエストに適用される呼び出しごとのタイムアウト（秒）。",
       "max_transient_unavailable": "クラスターを待機している間の一時的な`UNAVAILABLE`リトライの最大回数。",
       "on_stage": "各ステージ更新時に`PrepareStatus`オブジェクトを受け取るオプションのコールバック。",
@@ -3125,8 +3151,10 @@
       "head_cu": "Ray ヘッドのコンピュートユニット数。",
       "worker_cu": "Ray ワーカーに割り当てられるコンピュートユニット。",
       "worker_count": "クラスターに要求される Ray ワーカーの数。",
+      "use_gpu": "`use_gpu` 引数。",
       "client_python_version": "クライアントの Python バージョン。互換性の事前チェックに使用されます。",
       "client_engine_version": "クライアントのエンジンバージョン。互換性の事前チェックに使用されます。",
+      "wait": "操作が終了状態に達するまで待機します。",
       "rpc_timeout": "gRPC 呼び出しに適用されるタイムアウト（秒）。",
       "max_transient_unavailable": "クラスタの待機中における一時的な `UNAVAILABLE` リトライの上限。",
       "on_stage": "`PrepareStatus` の更新ごとに呼び出されるオプションのコールバック。",
@@ -3167,6 +3195,7 @@
       "driver_cu": "Spark ドライバーに割り当てられるコンピュートユニット。",
       "executor_cu": "各 Spark エグゼキューターに割り当てられるコンピュートユニット。",
       "executor_count": "クラスターに使用される Spark エグゼキューターの数。",
+      "use_gpu": "`use_gpu` 引数。",
       "rpc_timeout": "各 gRPC 呼び出しに適用されるタイムアウト（秒）。",
       "max_transient_unavailable": "クラスターを待機している間の一時的な `UNAVAILABLE` エラーの最大リトライ回数。",
       "on_stage": "各 `PrepareStatus` 更新を受け取るオプションのコールバック。",
@@ -3191,6 +3220,7 @@
       "driver_cu": "Spark ドライバーに割り当てられるコンピュートユニット。",
       "executor_cu": "`executor_count` とともに使用して固定クラスターサイズを選択する、エグゼキューターのコンピュートユニット（1、2、4、または 8）。",
       "executor_count": "固定クラスターサイズを選択するときに使用する Spark エグゼキューターの数。",
+      "use_gpu": "`use_gpu` 引数。",
       "rpc_timeout": "gRPC 呼び出しの制限時間（秒）。",
       "max_transient_unavailable": "クラスタを待機している間の一時的な `UNAVAILABLE` エラーに対するリトライの上限。",
       "on_stage": "指定された場合、各 `PrepareStatus` 更新を受け取るコールバック。",
@@ -3214,7 +3244,9 @@
       "driver_cu": "ドライバーに割り当てられるコンピュートユニット。",
       "executor_cu": "Spark エグゼキューターに割り当てられるコンピュートユニット。",
       "executor_count": "使用する Spark エグゼキューターの数。",
+      "use_gpu": "`use_gpu` 引数。",
       "client_engine_version": "互換性の事前チェックに使用されるクライアントエンジンのバージョン。",
+      "wait": "操作が終了状態に達するまで待機します。",
       "rpc_timeout": "gRPC 呼び出しに適用されるタイムアウト（秒単位）。",
       "max_transient_unavailable": "クラスタを待機している間の一時的な `UNAVAILABLE` エラーに対する最大リトライ回数。",
       "on_stage": "各 `PrepareStatus` 更新を受け取るオプションのコールバック。",
@@ -3239,17 +3271,6 @@
     "spark.jobs#cancel_spark_job": {
       "project_id": "Zilliz Cloud プロジェクトの識別子。",
       "job_id": "キャンセルするジョブ ID。"
-    },
-    "spark.jobs#create_exact_search_job": {
-      "project_id": "Zilliz Cloud プロジェクトの識別子。",
-      "region_id": "`aws-us-west-2` などのクラウドリージョン識別子。",
-      "input": "ジョブの入力データリソースへの参照。",
-      "output": "ジョブの出力データリソースへの参照。",
-      "query": "Volume クエリデータセットとその完全検索パラメータ。",
-      "idempotency_key": "リクエストに関連付けられた冪等性キー。",
-      "description": "リソースを説明する任意のテキスト。",
-      "resource_size": "ジョブに設定されたリソースサイズ。",
-      "timeout_seconds": "ジョブのタイムアウト（秒単位）。"
     },
     "spark.jobs#create_spark_anomaly_detection_job": {
       "project_id": "ジョブを作成する Zilliz Cloud プロジェクトの識別子。",
@@ -3408,11 +3429,6 @@
       "region_id": "クラウドリージョンの識別子（例: `aws-us-west-2`）。",
       "kwargs": "基盤となるクライアントまたは操作に渡される追加のキーワード引数。"
     },
-    "spark.jobs#submit_exact_search": {
-      "project_id": "対象とする Zilliz Cloud プロジェクトの識別子。",
-      "region_id": "クラウドリージョンの識別子（例: `aws-us-west-2`）。",
-      "kwargs": "基盤となるクライアントまたは操作に渡される追加のキーワード引数。"
-    },
     "spark.jobs#submit_jar": {
       "artifact": "Spark ジョブのアーティファクト。`volume://` URI またはアーティファクトの場所を指定するマッピングとして指定します。",
       "main_class": "Spark JAR 内のメインクラス。",
@@ -3551,6 +3567,121 @@
       "on_bytes": "アップロード済みバイト数を渡して進捗を報告する、任意のコールバック。",
       "options": "任意の `UploadOptions` バンドル。指定された場合、個別のアップロード調整パラメータより優先されます。",
       "storage_endpoint_override": "このアップロードのデフォルトエンドポイントを上書きする、任意のストレージエンドポイント。"
+    },
+    "notebooks#update_notebook_secret_binding": {
+      "notebook_id": "Notebook の識別子。",
+      "secret_id": "Notebook シークレット ID。",
+      "bound": "`bound` 引数。",
+      "project_id": "Zilliz Cloud プロジェクトの識別子。",
+      "region_id": "クラウドリージョンの識別子（例：`aws-us-west-2`）。"
+    },
+    "ray#read_milvus": {
+      "instance_id": "`instance_id` 引数。",
+      "collection_name": "コレクションの名前。",
+      "snapshot_name": "スナップショット名。",
+      "transform": "`transform` 引数。",
+      "db_name": "データベースの名前。",
+      "columns": "`columns` 引数。",
+      "filter": "スカラーのブールフィルタ式。"
+    },
+    "ray#start": {
+      "head_cu": "Ray ヘッドのコンピュートユニット。",
+      "worker_cu": "Ray ワーカーのコンピュートユニット。",
+      "worker_count": "Ray ワーカーの数。",
+      "use_gpu": "`use_gpu` 引数。",
+      "wait": "操作が終了状態に達するまで待機します。",
+      "rpc_timeout": "gRPC 呼び出しのタイムアウト（秒）。",
+      "max_transient_unavailable": "クラスタを待機中に一時的な `UNAVAILABLE` を再試行する最大回数。",
+      "on_stage": "各 `PrepareStatus` の更新時に呼び出される任意のコールバック。",
+      "target": "明示的な gRPC ターゲットエンドポイント。",
+      "insecure": "非セキュア（平文）の gRPC チャネルを使用します。",
+      "channel_options": "`(name, value)` ペアとして指定する追加の gRPC チャネルオプション。",
+      "root_certificates": "TLS 検証用の PEM エンコードされたルート証明書。"
+    },
+    "ray#status": {
+      "rpc_timeout": "gRPC 呼び出しのタイムアウト（秒）。",
+      "target": "明示的な gRPC ターゲットエンドポイント。",
+      "insecure": "安全でない (平文) gRPC チャネルを使用します。",
+      "channel_options": "追加の gRPC チャネル オプションを `(name, value)` ペアとして指定します。",
+      "root_certificates": "TLS 検証用の PEM エンコードされたルート証明書。"
+    },
+    "ray#write_milvus": {
+      "instance_id": "`instance_id` 引数。",
+      "collection_name": "コレクションの名前。",
+      "dataset": "`dataset` 引数。",
+      "db_name": "データベースの名前。",
+      "schema": "コレクション作成用の完全なコレクション スキーマ。"
+    },
+    "spark#start": {
+      "driver_cu": "ドライバーのコンピューティング ユニット。",
+      "executor_cu": "エグゼキューターのコンピューティング ユニット。",
+      "executor_count": "Sparkエグゼキュータの数。",
+      "use_gpu": "`use_gpu`引数。",
+      "wait": "操作が終了状態に達するまで待機します。",
+      "rpc_timeout": "gRPC呼び出しのタイムアウト（秒）。",
+      "max_transient_unavailable": "クラスタを待機している間の一時的な`UNAVAILABLE`再試行の最大回数。",
+      "on_stage": "各`PrepareStatus`更新時に呼び出されるオプションのコールバック。",
+      "target": "明示的なgRPCターゲットエンドポイント。",
+      "insecure": "非セキュア（平文）のgRPCチャネルを使用します。",
+      "channel_options": "`(name, value)`ペアとして指定する追加のgRPCチャネルオプション。",
+      "root_certificates": "TLS検証用のPEMエンコード済みルート証明書。"
+    },
+    "spark#status": {
+      "rpc_timeout": "gRPC 呼び出しのタイムアウト（秒）。",
+      "target": "明示的な gRPC ターゲットエンドポイント。",
+      "insecure": "安全でない（平文の）gRPC チャネルを使用します。",
+      "channel_options": "追加の gRPC チャネルオプションを `(name, value)` のペアとして指定します。",
+      "root_certificates": "TLS 検証用の PEM エンコードされたルート証明書。"
+    },
+    "spark.jobs#create_knn_search_job": {
+      "project_id": "Zilliz Cloud プロジェクトの識別子。",
+      "region_id": "クラウドリージョンの識別子（例：`aws-us-west-2`）。",
+      "input": "ジョブの入力データリソース参照。",
+      "output": "ジョブの出力データリソース参照。",
+      "query": "`query` 引数。",
+      "idempotency_key": "リクエストの冪等性キー。",
+      "description": "リソースの任意の説明。",
+      "resource_size": "ジョブのリソースサイズ。",
+      "timeout_seconds": "ジョブのタイムアウト（秒）。"
+    },
+    "spark.jobs#submit_knn_search": {
+      "project_id": "Zilliz Cloud プロジェクトの識別子。",
+      "region_id": "クラウドリージョンの識別子（例：`aws-us-west-2`）。",
+      "kwargs": "基盤となるクライアントまたは操作に転送される追加のキーワード引数。"
+    },
+    "studio#access": {
+      "project_id": "Zilliz Cloud プロジェクトの識別子。",
+      "capability": "モデル機能：`EMBEDDING`、`RERANK`、または `LLM`。"
+    },
+    "studio#request_access": {
+      "project_id": "Zilliz Cloud プロジェクトの識別子。",
+      "idempotency_key": "リクエストの冪等性キー。"
+    },
+    "support#submit": {
+      "title": "`title` 引数。",
+      "description": "リソースのオプションの説明。",
+      "email": "組織メンバーのメールアドレス。",
+      "attachments": "`attachments` 引数。",
+      "cluster_id": "クラスタの識別子。",
+      "project_id": "Zilliz Cloud プロジェクトの識別子。",
+      "region_id": "クラウドリージョンの識別子（例：`aws-us-west-2`）。",
+      "source": "アップロードするローカルファイルまたはディレクトリ。",
+      "include_trace": "`include_trace` 引数。",
+      "dry_run": "`dry_run` 引数。"
+    },
+    "support#upload_attachment": {
+      "ticket_id": "`ticket_id` 引数。",
+      "file_path_or_bytes": "`file_path_or_bytes` 引数。",
+      "filename": "`filename` 引数。",
+      "content_type": "`content_type` 引数。"
+    },
+    "volumes#fs": {
+      "volume_name": "ボリュームの名前。",
+      "concurrency": "同時にアップロードできるパートの最大数。"
+    },
+    "volumes#write_bytes": {
+      "uri": "`uri` 引数。",
+      "data": "`data` 引数。"
     }
   },
   "transportParameters": "トランスポート用のキーワード引数は上記のパラメータ一覧から省略されています。メソッドシグネチャに、そのメソッドが受け付ける引数が示されています。\n\n- **extra_query** (*Mapping[str, Any] | None*) -\n\n    リクエストクエリにマージされる追加のクエリ文字列パラメータ。リージョンプレーン操作では、クライアントの `project_id` または `region_id` と競合する値は `ContextMismatchError` を発生させます。\n- **extra_body** (*Mapping[str, Any] | None*) -\n\n    ボディを送信する操作で、リクエストボディにマージされる追加の JSON ボディフィールド。\n- **extra_headers** (*Mapping[str, str] | None*) -\n\n    リクエストヘッダーにマージされる追加の HTTP ヘッダー。\n- **return_raw** (*bool*) -\n\n    アンラップされた `data` ペイロードではなく、完全なレスポンスエンベロープ（`code` と `data`）を返します。`iter_*` ヘルパーでは受け付けられません。\n- **timeout** (*float | tuple[float, float] | None*) -\n\n    リクエストのタイムアウト（秒単位）（`(connect, read)` タプルまたは単一の値）。connect ヘルパーでは、基盤となるクライアントに渡されます。`None` の場合はクライアントのデフォルト（HTTP では `(10.0, 60.0)`、SSE リクエストでは `(10.0, 310.0)`）が使用されます。`poll_interval` も受け付けるポーリングヘルパーでは、`timeout` が待機全体を制限し、`request_timeout` が各 HTTP リクエストを制限します。\n- **max_pages** (*int*) -\n\n    `iter_*` ヘルパーがたどるページの最大数。\n- **poll_interval** (*float*) -\n\n    終了状態を待機するヘルパーで、ステータスポーリング間の遅延（秒）。\n- **stream** (*bool*) -\n\n    ストリーミングメソッドでストリーミングレスポンスを要求します。\n\nHTTP `GET` リクエストは、タイムアウト、接続エラー、および HTTP `500`/`502`/`503`/`504` の場合に、指数バックオフ（`0.5s`、`1.0s`）で最大 3 回試行されるまで再試行されます。その他のメソッドは自動的には再試行されません。"

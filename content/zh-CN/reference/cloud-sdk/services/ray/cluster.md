@@ -28,6 +28,7 @@ cluster(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -55,6 +56,9 @@ cluster(
 - **worker_count** (*int | None*) -
 
     Ray 集群中的 worker 数量。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 参数。
 - **rpc_timeout** (*float*) -
 
     应用于 gRPC 调用的超时时间，单位为秒。

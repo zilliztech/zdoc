@@ -1,37 +1,33 @@
 ---
-title: "create_exact_search_job() | Cloud"
-slug: /cloud-sdk/services/spark/jobs/create_exact_search_job
-sidebar_label: "create_exact_search_job()"
+title: "update_notebook_secret_binding() | Cloud"
+slug: /cloud-sdk/services/notebooks/update_notebook_secret_binding
+sidebar_label: "update_notebook_secret_binding()"
 sidebar_class_name: verbatim-label
 beta: true
 added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Create an exact search job with `POST /v2/projects/{projectId}/jobs/exactSearch`. | Cloud"
-sidebar_position: 450
+description: "Bind or unbind one Secret without changing other Notebook bindings (PATCH /v2/notebooks/\\{notebookId\\}/secrets). | Cloud"
+sidebar_position: 497
 sidebar_custom_props:
   channel: next
 displayed_sidebar: cloudSdkSidebar
 ---
 
-# create_exact_search_job()
+# update_notebook_secret_binding()
 
-Create an exact search job with `POST /v2/projects/{projectId}/jobs/exactSearch`.
+Bind or unbind one Secret without changing other Notebook bindings (PATCH /v2/notebooks/\{notebookId\}/secrets).
 
 ## Request syntax\{#request-syntax}
 
 ```python
-create_exact_search_job(
-    project_id: str,
-    region_id: str,
-    input: Mapping[str, Any],
-    output: Mapping[str, Any],
-    query: Mapping[str, Any],
-    idempotency_key: str | None = None,
-    description: str | None = None,
-    resource_size: str | None = None,
-    timeout_seconds: int | None = None,
+update_notebook_secret_binding(
+    notebook_id: str,
+    secret_id: str,
+    bound: bool,
+    project_id: str | None = None,
+    region_id: str | None = None,
     extra_query: Mapping[str, Any] | None = None,
     extra_body: Mapping[str, Any] | None = None,
     extra_headers: Mapping[str, str] | None = None,
@@ -40,47 +36,31 @@ create_exact_search_job(
 ) -> Any
 ```
 
-**RESTFUL API:** RESTful API operation: `POST /v2/projects/{projectId}/jobs/exactSearch`
+**RESTFUL API:** RESTful API operation: `PATCH /v2/notebooks/{notebookId}/secrets`
 
 **PARAMETERS:**
 
-- **project_id** (*str*) -
+- **notebook_id** (*str*) -
 
     **[REQUIRED]**
 
-    The Zilliz Cloud project identifier.
-- **region_id** (*str*) -
+    Identifier of the Notebook.
+- **secret_id** (*str*) -
 
     **[REQUIRED]**
 
-    Cloud region identifier, such as `aws-us-west-2`.
-- **input** (*Mapping[str, Any]*) -
+    Notebook secret ID.
+- **bound** (*bool*) -
 
     **[REQUIRED]**
 
-    Reference to the job's input data resource.
-- **output** (*Mapping[str, Any]*) -
+    The `bound` argument.
+- **project_id** (*str | None*) -
 
-    **[REQUIRED]**
+    Identifier of the Zilliz Cloud project.
+- **region_id** (*str | None*) -
 
-    Reference to the job's output data resource.
-- **query** (*Mapping[str, Any]*) -
-
-    **[REQUIRED]**
-
-    Volume query dataset and its exact-search parameters.
-- **idempotency_key** (*str | None*) -
-
-    Idempotency key associated with the request.
-- **description** (*str | None*) -
-
-    Optional text describing the resource.
-- **resource_size** (*str | None*) -
-
-    Resource size configured for the job.
-- **timeout_seconds** (*int | None*) -
-
-    Timeout for the job, expressed in seconds.
+    Identifier of the cloud region (for example, `aws-us-west-2`).
 
 **TRANSPORT PARAMETERS:**
 
@@ -123,11 +103,9 @@ HTTP `GET` requests are retried up to 3 attempts with exponential backoff (`0.5s
 from zilliz_sdk import ZillizCloudClient
 
 with ZillizCloudClient() as client:
-    result = client.spark.jobs.create_exact_search_job(
-        project_id="proj-xxxxxxxxxxxxxxxxxxxx",
-        region_id="aws-us-west-2",
-        input={"type": "volume", "volumeName": "incoming", "paths": ["datasets/base/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector"},
-        output={"type": "volume", "volumeName": "incoming", "path": "results/v1/", "format": "parquet", "writeMode": "ERROR_IF_EXISTS"},
-        query={"volumeName": "incoming", "paths": ["queries/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector", "metric": "COSINE", "topK": 10},
+    result = client.notebooks.update_notebook_secret_binding(
+        notebook_id="nb-xxxxxxxx",
+        secret_id="sec-xxxxxxxx",
+        bound=False,
     )
 ```

@@ -1,28 +1,28 @@
 ---
-title: "create_exact_search_job() | Cloud"
-slug: /cloud-sdk/services/spark/jobs/create_exact_search_job
-sidebar_label: "create_exact_search_job()"
+title: "create_knn_search_job() | Cloud"
+slug: /cloud-sdk/services/spark/jobs/create_knn_search_job
+sidebar_label: "create_knn_search_job()"
 sidebar_class_name: verbatim-label
 beta: true
 added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "使用 `POST /v2/projects/{projectId}/jobs/exactSearch` 创建精确搜索任务。 | Cloud"
-sidebar_position: 450
+description: "创建 KNN Search 作业（POST /v2/projects/\\{projectId\\}/jobs/knnSearch）。 | Cloud"
+sidebar_position: 504
 sidebar_custom_props:
   channel: next
 displayed_sidebar: cloudSdkSidebar
 ---
 
-# create_exact_search_job()
+# create_knn_search_job()
 
-使用 `POST /v2/projects/{projectId}/jobs/exactSearch` 创建精确搜索任务。
+创建 KNN Search 作业（POST /v2/projects/\{projectId\}/jobs/knnSearch）。
 
 ## 请求语法\{#request-syntax}
 
 ```python
-create_exact_search_job(
+create_knn_search_job(
     project_id: str,
     region_id: str,
     input: Mapping[str, Any],
@@ -40,7 +40,7 @@ create_exact_search_job(
 ) -> Any
 ```
 
-**RESTFUL API:** RESTful API 操作: `POST /v2/projects/{projectId}/jobs/exactSearch`
+**RESTFUL API:** 同一操作见 RESTful API 参考： [RESTful API](/reference/restful) — `POST /v2/projects/{projectId}/jobs/knnSearch`
 
 **参数:**
 
@@ -48,39 +48,39 @@ create_exact_search_job(
 
     **[REQUIRED]**
 
-    Zilliz Cloud 项目标识符。
+    Zilliz Cloud 项目的标识符。
 - **region_id** (*str*) -
 
     **[REQUIRED]**
 
-    云区域标识符，例如 `aws-us-west-2`。
+    云区域的标识符（例如 `aws-us-west-2`）。
 - **input** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    作业输入数据资源的引用。
+    作业的输入数据资源引用。
 - **output** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    作业输出数据资源的引用。
+    作业的输出数据资源引用。
 - **query** (*Mapping[str, Any]*) -
 
     **[REQUIRED]**
 
-    Volume 查询数据集及其精确搜索参数。
+    `query` 参数。
 - **idempotency_key** (*str | None*) -
 
-    与请求关联的幂等键。
+    请求的幂等键。
 - **description** (*str | None*) -
 
-    描述该资源的可选文本。
+    资源的可选描述。
 - **resource_size** (*str | None*) -
 
-    为作业配置的资源大小。
+    作业的资源大小。
 - **timeout_seconds** (*int | None*) -
 
-    作业超时时间，以秒为单位。
+    作业超时时间（秒）。
 
 **传输层参数:**
 
@@ -123,11 +123,11 @@ HTTP `GET` 请求在超时、连接错误以及 HTTP `500`/`502`/`503`/`504` 时
 from zilliz_sdk import ZillizCloudClient
 
 with ZillizCloudClient() as client:
-    result = client.spark.jobs.create_exact_search_job(
+    result = client.spark.jobs.create_knn_search_job(
         project_id="proj-xxxxxxxxxxxxxxxxxxxx",
         region_id="aws-us-west-2",
         input={"type": "volume", "volumeName": "incoming", "paths": ["datasets/base/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector"},
         output={"type": "volume", "volumeName": "incoming", "path": "results/v1/", "format": "parquet", "writeMode": "ERROR_IF_EXISTS"},
-        query={"volumeName": "incoming", "paths": ["queries/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector", "metric": "COSINE", "topK": 10},
+        query="How do I reset my password?",
     )
 ```

@@ -451,7 +451,6 @@
     "/cloud-sdk/services/spark/jobs": "用于 Spark 批处理作业的客户端，通过 `client.spark.jobs` 访问。",
     "/cloud-sdk/services/spark/jobs/cancel": "使用作业 ID 取消正在运行的 Spark 批处理作业。",
     "/cloud-sdk/services/spark/jobs/cancel_spark_job": "使用 `POST /v2/projects/{projectId}/jobs/{jobId}/cancel` 取消 Spark 作业。",
-    "/cloud-sdk/services/spark/jobs/create_exact_search_job": "使用 `POST /v2/projects/{projectId}/jobs/exactSearch` 创建精确搜索任务。",
     "/cloud-sdk/services/spark/jobs/create_spark_anomaly_detection_job": "使用 `POST /v2/projects/{projectId}/jobs/anomaly-detection` 创建 Spark 异常检测任务。",
     "/cloud-sdk/services/spark/jobs/create_spark_backfill_job": "使用 `POST /v2/projects/{projectId}/jobs/backfill` 创建 Spark 回填任务。",
     "/cloud-sdk/services/spark/jobs/create_spark_backfill_precheck_job": "使用 `POST /v2/projects/{projectId}/jobs/backfill/precheck` 创建 Spark 回填的预检查任务。",
@@ -471,7 +470,6 @@
     "/cloud-sdk/services/spark/jobs/submit_backfill_precheck": "为 Spark 回填提交预检查作业。",
     "/cloud-sdk/services/spark/jobs/submit_dedup_pk": "提交一个按主键去重的托管 Spark 作业。",
     "/cloud-sdk/services/spark/jobs/submit_dedup_vector": "提交一个用于向量去重的托管 Spark 作业。",
-    "/cloud-sdk/services/spark/jobs/submit_exact_search": "提交一个用于暴力精确搜索的托管 Spark 作业。",
     "/cloud-sdk/services/spark/jobs/submit_jar": "使用 ``volume://<volume>/<path>.jar`` URI 或制品映射提交 Spark JAR 批处理作业。",
     "/cloud-sdk/services/spark/jobs/submit_kmeans": "启动一个执行 K-Means 聚类的托管 Spark 作业。",
     "/cloud-sdk/services/spark/jobs/submit_pyspark": "启动由 ``volume://<volume>/<path>.py`` URI 或制品映射定义的 PySpark 批处理作业。",
@@ -495,7 +493,26 @@
     "/cloud-sdk/services/volumes/presign_read": "为 Volume 文件或 `volume://` URI 生成预签名读取 URL，返回 PresignedReadObject。",
     "/cloud-sdk/services/volumes/presign_volume_read": "为卷中的文件生成预签名下载 URL，可选择设置其过期时间（POST /v2/volumes/presignRead）。",
     "/cloud-sdk/services/volumes/read_bytes": "下载卷对象并将其完整内容以字节形式返回。",
-    "/cloud-sdk/services/volumes/upload": "将本地文件或目录上传到托管卷，支持分片传输和重试。"
+    "/cloud-sdk/services/volumes/upload": "将本地文件或目录上传到托管卷，支持分片传输和重试。",
+    "/cloud-sdk/services/auth": "挂载在 ``client.auth`` 的身份检查辅助函数。",
+    "/cloud-sdk/services/auth/whoami": "从 ``GET /v2/whoami`` 返回调用方身份、API 密钥类型和组织信息。",
+    "/cloud-sdk/services/notebooks/update_notebook_secret_binding": "绑定或解绑一个 Secret，而不更改其他 Notebook 绑定（PATCH /v2/notebooks/{notebookId}/secrets）。",
+    "/cloud-sdk/services/ray/read_milvus": "读取指定名称的快照，并在已连接的 Ray 集群上运行 ``transform(dataset)``。",
+    "/cloud-sdk/services/ray/start": "显式启动或确保调用方的 Ray 集群，而不打开本地 Ray Client 会话。",
+    "/cloud-sdk/services/ray/status": "通过 ComputeProxy/Status 读取当前 Ray 集群状态，而不创建集群。",
+    "/cloud-sdk/services/ray/write_milvus": "将 Ray Data 数据集写入托管的 Dedicated 或 Kite 集合。",
+    "/cloud-sdk/services/spark/start": "显式启动或确保调用方的 Spark 集群，而不打开本地 SparkSession。",
+    "/cloud-sdk/services/spark/status": "通过 ComputeProxy/Status 读取当前 Spark 集群状态，而不创建集群。",
+    "/cloud-sdk/services/spark/jobs/create_knn_search_job": "创建 KNN Search 作业（POST /v2/projects/{projectId}/jobs/knnSearch）。",
+    "/cloud-sdk/services/spark/jobs/submit_knn_search": "提交一个批量 KNN Search 作业，计算精确的 top-K 近邻。",
+    "/cloud-sdk/services/studio": "检查 Studio 访问权限，并明确申请组织范围的 Spark 和 Ray 访问权限。",
+    "/cloud-sdk/services/studio/access": "检查 SPARK_RAY 或 MODEL 资格。只有明确允许的决定才确立访问权限。",
+    "/cloud-sdk/services/studio/request_access": "提交 Spark 和 Ray 请求。重试提交时提供相同的幂等键。",
+    "/cloud-sdk/services/support": "零摩擦的 Support Portal 工单提交客户端，挂载于 ``client.support``。",
+    "/cloud-sdk/services/support/submit": "提交 Zilliz Cloud 支持工单（已认证或匿名），并进行机密信息脱敏。",
+    "/cloud-sdk/services/support/upload_attachment": "通过 3 步直传流程将单个附件（最大 50 MiB）上传到现有工单。",
+    "/cloud-sdk/services/volumes/fs": "创建一个以 Volume 或 Volume URI 为根目录、兼容 fsspec 的文件系统。",
+    "/cloud-sdk/services/volumes/write_bytes": "通过托管的 Volume 上传路径覆盖一个对象。"
   },
   "docstrings": {
     "acl": "AclClient 位于 zilliz_sdk.control.acl，提供全局 ACL（RBAC）控制平面接口。它以简洁的资源名称对外暴露生成的 V2 操作。",
@@ -543,6 +560,7 @@
     "ray": "`zilliz_sdk.data.ray` 中的 `RayDataClient` 是通过 Compute Gateway 处理按需 Ray 集群的数据平面入口点。",
     "ray#cluster": "当完整的 Ray 阶段应在 ``with`` 块退出后立即终止远程配套集群（从而停止计费）时，请选择此项。若要在保留远程集群热状态的同时跨单元格进行交互式探索，请改用 ``connect()``。",
     "ray#connect": "若要在固定集群大小上运行，请传入 worker_cu（1、2、4 或 8）以及 worker_count。如果未指定 head_cu，则默认为 worker_cu；省略这三个参数则使用服务默认值。退出 ``with client.ray.connect() as ray_ctx:`` 块只会断开本地 Ray Client 会话，并保持远程集群处于热状态。若要在退出时自动停止远程配套集群，请使用 ``client.ray.cluster()``。",
+    "ray#run": "当活动 Ray 会话由该客户端通过 ``connect()`` 管理时，``run()`` 会先\n通过 ``ComputeProxy/Prepare`` 检查集群就绪状态，并在集群因空闲被回收或被替换时\n自动重新连接，从而避免 Ray Client 的 24 小时重连等待循环。",
     "ray#stop": "该操作是幂等的：当没有活动的 Ray 配套集群时，它返回 ``StopStatus(state=\"STOP_STATE_NOT_FOUND\", stopped=False, ...)``。之后调用 ``connect()`` 会启动一个新集群，从而可按需选择不同的 CU 大小。",
     "spark": "`SparkDataClient` 定义于 `zilliz_sdk.data.spark`，提供对通过 Compute Gateway 按需创建的 Spark Connect 会话的数据平面访问。",
     "spark#cluster": "当完整的 Spark 阶段应在 ``with`` 块退出后立即终止远程配套集群以停止计费时，请使用此上下文管理器；若要进行跨单元格保持远程集群热状态的交互式探索，请改用 ``connect()``。",
@@ -552,7 +570,13 @@
     "volumes": "`VolumesClient` 定义于 `zilliz_sdk.data.volumes`，是卷操作的统一客户端。它将控制面操作与数据面读取和上传归组在一起。",
     "volumes#delete_files": "可以传入显式参数，也可以提供 `volume://<volume_name>/<path>` URI。当目录非常大时，服务器可能耗尽每次请求的时间预算并返回 `truncated=True`；在这种情况下，该操作会重复执行同步批量删除调用，直到该前缀下的所有对象都被移除。",
     "volumes#download": "支持两种调用形式：``download(volume_name, remote_path, dest)`` 和 ``download(\"volume://<volume_name>/<path>\", dest)``。",
-    "volumes#upload": "省略 ``exact_path`` 时，上传行为遵循 ``zilliz volume cp`` 和 ``s3 cp`` 的尾斜杠约定。如果将单个文件上传到非空且不以 ``/`` 结尾的目标（例如 ``\"volume://vol/dir/file.parquet\"`` 或 ``remote_path=\"dir/file.parquet\"``），该文件会被直接写入该确切对象键。相反，空目标、以 ``/`` 结尾的目标（``\"dir/\"``）或目录源会将 ``remote_path`` 视为目录前缀。设置 ``exact_path=True`` 或 ``exact_path=False`` 可覆盖推断出的行为。"
+    "volumes#upload": "省略 ``exact_path`` 时，上传行为遵循 ``zilliz volume cp`` 和 ``s3 cp`` 的尾斜杠约定。如果将单个文件上传到非空且不以 ``/`` 结尾的目标（例如 ``\"volume://vol/dir/file.parquet\"`` 或 ``remote_path=\"dir/file.parquet\"``），该文件会被直接写入该确切对象键。相反，空目标、以 ``/`` 结尾的目标（``\"dir/\"``）或目录源会将 ``remote_path`` 视为目录前缀。设置 ``exact_path=True`` 或 ``exact_path=False`` 可覆盖推断出的行为。",
+    "ray#read_milvus": "服务使用您当前的权限和已连接集群的读取授权来解析快照。集群使用其工作负载身份读取解析后的文件。请返回一个小的、可序列化的结果，例如计数或样本。\n\n包含 ``ARRAY<STRUCT>``（``struct_array_fields``）的集合目前不受支持。",
+    "ray#start": "不需要在本地安装 Ray。直连集群会保持运行并持续产生\n费用，直到通过 ``stop()`` 显式停止。传入 ``wait=False`` 可在初始 ``ComputeProxy/Prepare`` 调用后立即返回。",
+    "ray#status": "当调用方没有活跃的 Ray 集群时，返回 ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``。不需要安装 Ray。",
+    "ray#write_milvus": "集群会调用无参数的数据集工厂。省略 schema 以追加到现有集合，或提供序列化的 Milvus CollectionSchema 字节来恢复新集合。写入通过服务快照和 Milvus 批量导入执行，该方式适用于批量加载，而不是高频小批量流式写入。\n\n数据集列名和 Arrow 类型必须与目标集合 schema 匹配。稠密浮点向量列必须使用 Arrow ``float32`` 元素（例如 ``pyarrow.FixedSizeListArray`` 或 ``pyarrow.list_(pyarrow.float32(), dim)``）；通过 ``ray.data.from_items`` 创建的 Python ``float`` 列表默认是 ``double``，会被拒绝，而不会进行隐式收窄。\n\n超时以秒为单位覆盖该操作。已超时的提交仍可能完成。重试前请检查 Milvus 作业。结果会报告作业、行数和清理状态。",
+    "spark#start": "不需要在本地安装 PySpark。直连集群会保持运行并持续产生\n费用，直到通过 ``stop()`` 显式停止。传入 ``wait=False`` 可在初始 ``ComputeProxy/Prepare`` 调用后立即返回。",
+    "spark#status": "当调用方没有活跃的 Spark 集群时，返回 ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``。不需要安装 PySpark。"
   },
   "paramDescriptions": {
     "acl#add_acl_group_role": {
@@ -3093,6 +3117,7 @@
       "head_cu": "分配给 Ray head 的计算单元数量。",
       "worker_cu": "Ray worker 的计算单元数。",
       "worker_count": "Ray 集群中的 worker 数量。",
+      "use_gpu": "`use_gpu` 参数。",
       "rpc_timeout": "应用于 gRPC 调用的超时时间，单位为秒。",
       "max_transient_unavailable": "等待集群时，对瞬态 `UNAVAILABLE` 错误的最大重试次数。",
       "on_stage": "可选回调，用于接收每次 `PrepareStatus` 更新。",
@@ -3109,6 +3134,7 @@
       "head_cu": "Ray 头节点的计算单元数量。",
       "worker_cu": "分配给 Ray 工作节点的计算单元。",
       "worker_count": "集群中 Ray 工作节点的数量。",
+      "use_gpu": "`use_gpu` 参数。",
       "rpc_timeout": "应用于 gRPC 请求的单次调用超时时间，单位为秒。",
       "max_transient_unavailable": "在等待集群时，临时 `UNAVAILABLE` 重试的最大次数。",
       "on_stage": "可选回调函数，在每次阶段更新时接收一个 `PrepareStatus` 对象。",
@@ -3125,8 +3151,10 @@
       "head_cu": "Ray head 的计算单元数量。",
       "worker_cu": "分配给 Ray worker 的计算单元。",
       "worker_count": "为集群请求的 Ray worker 数量。",
+      "use_gpu": "`use_gpu` 参数。",
       "client_python_version": "客户端的 Python 版本，用于兼容性预检。",
       "client_engine_version": "客户端的引擎版本，用于兼容性预检。",
+      "wait": "等待操作达到终止状态。",
       "rpc_timeout": "应用于 gRPC 调用的超时时间，单位为秒。",
       "max_transient_unavailable": "等待集群时，对瞬时 `UNAVAILABLE` 重试次数设置上限。",
       "on_stage": "可选回调，每次 `PrepareStatus` 更新时调用。",
@@ -3167,6 +3195,7 @@
       "driver_cu": "分配给 Spark driver 的计算单元。",
       "executor_cu": "分配给每个 Spark executor 的计算单元。",
       "executor_count": "集群使用的 Spark executor 数量。",
+      "use_gpu": "`use_gpu` 参数。",
       "rpc_timeout": "应用于每个 gRPC 调用的超时时间（秒）。",
       "max_transient_unavailable": "在等待集群时，针对暂时性 `UNAVAILABLE` 错误的最大重试次数。",
       "on_stage": "可选回调，接收每次 `PrepareStatus` 更新。",
@@ -3191,6 +3220,7 @@
       "driver_cu": "分配给 Spark 驱动器的计算单元。",
       "executor_cu": "执行器计算单元（1、2、4 或 8），与 `executor_count` 一起用于选择固定集群大小。",
       "executor_count": "选择固定集群大小时使用的 Spark 执行器数量。",
+      "use_gpu": "`use_gpu` 参数。",
       "rpc_timeout": "gRPC 调用的时间限制（秒）。",
       "max_transient_unavailable": "等待集群时，对瞬时 `UNAVAILABLE` 错误的重试次数上限。",
       "on_stage": "接收每次 `PrepareStatus` 更新的回调（如果提供）。",
@@ -3214,7 +3244,9 @@
       "driver_cu": "分配给 driver 的计算单元。",
       "executor_cu": "分配给 Spark executor 的计算单元。",
       "executor_count": "要使用的 Spark executor 数量。",
+      "use_gpu": "`use_gpu` 参数。",
       "client_engine_version": "用于兼容性预检的客户端引擎版本。",
+      "wait": "等待操作达到终止状态。",
       "rpc_timeout": "应用于 gRPC 调用的超时时间（以秒为单位）。",
       "max_transient_unavailable": "等待集群时，针对暂时性 `UNAVAILABLE` 错误的最大重试次数。",
       "on_stage": "可选回调，用于接收每次 `PrepareStatus` 更新。",
@@ -3239,17 +3271,6 @@
     "spark.jobs#cancel_spark_job": {
       "project_id": "Zilliz Cloud 项目标识符。",
       "job_id": "要取消的作业 ID。"
-    },
-    "spark.jobs#create_exact_search_job": {
-      "project_id": "Zilliz Cloud 项目标识符。",
-      "region_id": "云区域标识符，例如 `aws-us-west-2`。",
-      "input": "作业输入数据资源的引用。",
-      "output": "作业输出数据资源的引用。",
-      "query": "Volume 查询数据集及其精确搜索参数。",
-      "idempotency_key": "与请求关联的幂等键。",
-      "description": "描述该资源的可选文本。",
-      "resource_size": "为作业配置的资源大小。",
-      "timeout_seconds": "作业超时时间，以秒为单位。"
     },
     "spark.jobs#create_spark_anomaly_detection_job": {
       "project_id": "要在其中创建作业的 Zilliz Cloud 项目标识符。",
@@ -3408,11 +3429,6 @@
       "region_id": "云区域标识符，例如 `aws-us-west-2`。",
       "kwargs": "传递给底层客户端或操作的附加关键字参数。"
     },
-    "spark.jobs#submit_exact_search": {
-      "project_id": "目标 Zilliz Cloud 项目的标识符。",
-      "region_id": "云区域标识符，例如 `aws-us-west-2`。",
-      "kwargs": "传递给底层客户端或操作的额外关键字参数。"
-    },
     "spark.jobs#submit_jar": {
       "artifact": "Spark 作业产物，以 `volume://` URI 或指定产物位置的映射形式给出。",
       "main_class": "Spark JAR 中的主类。",
@@ -3551,6 +3567,121 @@
       "on_bytes": "可选回调，调用时传入已上传的字节数，用于报告进度。",
       "options": "可选的 `UploadOptions` 配置包；提供后将优先于各个上传调优参数。",
       "storage_endpoint_override": "可选的存储端点，用于覆盖此次上传的默认端点。"
+    },
+    "notebooks#update_notebook_secret_binding": {
+      "notebook_id": "Notebook 的标识符。",
+      "secret_id": "Notebook 密钥 ID。",
+      "bound": "`bound` 参数。",
+      "project_id": "Zilliz Cloud 项目的标识符。",
+      "region_id": "云区域的标识符（例如 `aws-us-west-2`）。"
+    },
+    "ray#read_milvus": {
+      "instance_id": "`instance_id` 参数。",
+      "collection_name": "集合名称。",
+      "snapshot_name": "快照名称。",
+      "transform": "`transform` 参数。",
+      "db_name": "数据库名称。",
+      "columns": "`columns` 参数。",
+      "filter": "标量布尔过滤表达式。"
+    },
+    "ray#start": {
+      "head_cu": "Ray head 计算单元。",
+      "worker_cu": "Ray worker 计算单元。",
+      "worker_count": "Ray worker 数量。",
+      "use_gpu": "`use_gpu` 参数。",
+      "wait": "等待操作达到终止状态。",
+      "rpc_timeout": "gRPC 调用的超时时间，单位为秒。",
+      "max_transient_unavailable": "等待集群时，针对瞬时 `UNAVAILABLE` 错误的最大重试次数。",
+      "on_stage": "可选回调，在每次收到 `PrepareStatus` 更新时调用。",
+      "target": "显式指定的 gRPC 目标端点。",
+      "insecure": "使用非安全（明文）gRPC 通道。",
+      "channel_options": "额外的 gRPC 通道选项，以 `(name, value)` 对的形式提供。",
+      "root_certificates": "用于 TLS 验证的 PEM 编码根证书。"
+    },
+    "ray#status": {
+      "rpc_timeout": "gRPC 调用的超时时间，单位为秒。",
+      "target": "显式指定的 gRPC 目标端点。",
+      "insecure": "使用不安全的（明文）gRPC 通道。",
+      "channel_options": "额外的 gRPC 通道选项，以 `(name, value)` 对的形式提供。",
+      "root_certificates": "用于 TLS 验证的 PEM 编码根证书。"
+    },
+    "ray#write_milvus": {
+      "instance_id": "`instance_id` 参数。",
+      "collection_name": "集合的名称。",
+      "dataset": "`dataset` 参数。",
+      "db_name": "数据库的名称。",
+      "schema": "用于创建集合的完整集合 schema。"
+    },
+    "spark#start": {
+      "driver_cu": "Driver 计算单元。",
+      "executor_cu": "Executor 计算单元。",
+      "executor_count": "Spark executor 的数量。",
+      "use_gpu": "`use_gpu` 参数。",
+      "wait": "等待操作达到终止状态。",
+      "rpc_timeout": "gRPC 调用的超时时间（秒）。",
+      "max_transient_unavailable": "等待集群时临时 `UNAVAILABLE` 重试的最大次数。",
+      "on_stage": "可选回调，在每次 `PrepareStatus` 更新时调用。",
+      "target": "显式指定的 gRPC 目标端点。",
+      "insecure": "使用不安全的（明文）gRPC 通道。",
+      "channel_options": "以 `(name, value)` 对形式提供的额外 gRPC 通道选项。",
+      "root_certificates": "用于 TLS 验证的 PEM 编码根证书。"
+    },
+    "spark#status": {
+      "rpc_timeout": "gRPC 调用的超时时间（以秒为单位）。",
+      "target": "显式指定的 gRPC 目标端点。",
+      "insecure": "使用不安全的（明文）gRPC 通道。",
+      "channel_options": "以 `(name, value)` 对形式指定的附加 gRPC 通道选项。",
+      "root_certificates": "用于 TLS 校验的 PEM 编码根证书。"
+    },
+    "spark.jobs#create_knn_search_job": {
+      "project_id": "Zilliz Cloud 项目的标识符。",
+      "region_id": "云区域的标识符（例如 `aws-us-west-2`）。",
+      "input": "作业的输入数据资源引用。",
+      "output": "作业的输出数据资源引用。",
+      "query": "`query` 参数。",
+      "idempotency_key": "请求的幂等键。",
+      "description": "资源的可选描述。",
+      "resource_size": "作业的资源大小。",
+      "timeout_seconds": "作业超时时间（秒）。"
+    },
+    "spark.jobs#submit_knn_search": {
+      "project_id": "Zilliz Cloud 项目的标识符。",
+      "region_id": "云区域的标识符（例如 `aws-us-west-2`）。",
+      "kwargs": "转发给底层客户端或操作的其他关键字参数。"
+    },
+    "studio#access": {
+      "project_id": "Zilliz Cloud 项目的标识符。",
+      "capability": "模型能力：`EMBEDDING`、`RERANK` 或 `LLM`。"
+    },
+    "studio#request_access": {
+      "project_id": "Zilliz Cloud 项目的标识符。",
+      "idempotency_key": "用于该请求的幂等键。"
+    },
+    "support#submit": {
+      "title": "`title` 参数。",
+      "description": "资源可选描述。",
+      "email": "组织成员邮箱地址。",
+      "attachments": "`attachments` 参数。",
+      "cluster_id": "集群标识符。",
+      "project_id": "Zilliz Cloud 项目标识符。",
+      "region_id": "云区域标识符（例如 `aws-us-west-2`）。",
+      "source": "要上传的本地文件或目录。",
+      "include_trace": "`include_trace` 参数。",
+      "dry_run": "`dry_run` 参数。"
+    },
+    "support#upload_attachment": {
+      "ticket_id": "`ticket_id` 参数。",
+      "file_path_or_bytes": "`file_path_or_bytes` 参数。",
+      "filename": "`filename` 参数。",
+      "content_type": "`content_type` 参数。"
+    },
+    "volumes#fs": {
+      "volume_name": "卷的名称。",
+      "concurrency": "并发上传分片的最大数量。"
+    },
+    "volumes#write_bytes": {
+      "uri": "`uri` 参数。",
+      "data": "`data` 参数。"
     }
   },
   "transportParameters": "传输关键字参数未在上方参数列表中列出；方法签名显示了该方法接受哪些参数。\n\n- **extra_query** (*Mapping[str, Any] | None*) -\n\n    合并到请求查询中的额外查询字符串参数。对于区域平面操作，与客户端的 `project_id` 或 `region_id` 冲突的值会引发 `ContextMismatchError`。\n- **extra_body** (*Mapping[str, Any] | None*) -\n\n    在发送请求体的操作中，合并到请求体中的额外 JSON 体字段。\n- **extra_headers** (*Mapping[str, str] | None*) -\n\n    合并到请求头中的额外 HTTP 头。\n- **return_raw** (*bool*) -\n\n    返回完整响应信封（`code` 和 `data`），而不是解包后的 `data` 负载。`iter_*` 辅助方法不接受此参数。\n- **timeout** (*float | tuple[float, float] | None*) -\n\n    请求超时时间（秒）（`(connect, read)` 元组或单个值）；在连接辅助方法上，它会传递给底层客户端。`None` 使用客户端默认值（HTTP 为 `(10.0, 60.0)`；SSE 请求默认为 `(10.0, 310.0)`）。在同样接受 `poll_interval` 的轮询辅助方法上，`timeout` 限制总等待时间，而 `request_timeout` 限制每个 HTTP 请求。\n- **max_pages** (*int*) -\n\n    `iter_*` 辅助方法遍历的最大页数。\n- **poll_interval** (*float*) -\n\n    在等待终止状态的辅助方法上，状态轮询之间的延迟秒数。\n- **stream** (*bool*) -\n\n    在流式方法上请求流式响应。\n\nHTTP `GET` 请求在超时、连接错误以及 HTTP `500`/`502`/`503`/`504` 时最多重试 3 次，采用指数退避（`0.5s`、`1.0s`）；其他方法不会自动重试。"

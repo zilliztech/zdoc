@@ -28,6 +28,7 @@ connect(
     head_cu: int | None = None,
     worker_cu: int | None = None,
     worker_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -55,6 +56,9 @@ connect(
 - **worker_count** (*int | None*) -
 
     クラスター内のRayワーカーノード数。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 引数。
 - **rpc_timeout** (*float*) -
 
     gRPCリクエストに適用される呼び出しごとのタイムアウト（秒）。

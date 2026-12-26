@@ -26,7 +26,9 @@ prepare(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     client_engine_version: str | None = None,
+    wait: bool = True,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -50,9 +52,15 @@ prepare(
 - **executor_count** (*int | None*) -
 
     要使用的 Spark executor 数量。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 参数。
 - **client_engine_version** (*str | None*) -
 
     用于兼容性预检的客户端引擎版本。
+- **wait** (*bool*) -
+
+    等待操作达到终止状态。
 - **rpc_timeout** (*float*) -
 
     应用于 gRPC 调用的超时时间（以秒为单位）。

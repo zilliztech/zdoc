@@ -28,6 +28,7 @@ connect(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -62,6 +63,9 @@ connect(
 - **executor_count** (*int | None*) -
 
     Number of Spark executors used when selecting a fixed cluster size.
+- **use_gpu** (*bool*) -
+
+    The `use_gpu` argument.
 - **rpc_timeout** (*float*) -
 
     Time limit, in seconds, for gRPC calls.

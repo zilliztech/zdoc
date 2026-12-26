@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "support",
+  "name": "upload_attachment",
+  "file": "services/support/upload_attachment.md",
+  "slug": "/cloud-sdk/services/support/upload_attachment",
+  "title": "upload_attachment",
+  "order": 511,
+  "clientClass": "SupportClient",
+  "summary": "Upload a single attachment (up to 50 MiB) to an existing ticket via the 3-step direct upload flow.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.support.upload_attachment(\n        ticket_id=\"\",\n        file_path_or_bytes=None,\n    )",
+  "signatureClass": "SupportClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "ticket_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `ticket_id` argument."
+    },
+    {
+      "name": "file_path_or_bytes",
+      "variadic": false,
+      "annotation": "str | os.PathLike[str] | bytes | bytearray | memoryview",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `file_path_or_bytes` argument."
+    },
+    {
+      "name": "filename",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `filename` argument."
+    },
+    {
+      "name": "content_type",
+      "variadic": false,
+      "annotation": "str | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "The `content_type` argument."
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "SupportAttachmentResult"
+}

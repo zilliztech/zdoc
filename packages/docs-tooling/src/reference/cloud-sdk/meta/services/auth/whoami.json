@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "auth",
+  "name": "whoami",
+  "file": "services/auth/whoami.md",
+  "slug": "/cloud-sdk/services/auth/whoami",
+  "title": "whoami",
+  "order": 496,
+  "clientClass": "AuthClient",
+  "summary": "Return caller identity, API key type, and organization info from ``GET /v2/whoami``.",
+  "docstring": null,
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.auth.whoami()",
+  "signatureClass": "AuthClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float | tuple[float, float] | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "WhoamiInfo"
+}

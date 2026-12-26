@@ -26,7 +26,9 @@ prepare(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     client_engine_version: str | None = None,
+    wait: bool = True,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -50,9 +52,15 @@ prepare(
 - **executor_count** (*int | None*) -
 
     How many Spark executors to use.
+- **use_gpu** (*bool*) -
+
+    The `use_gpu` argument.
 - **client_engine_version** (*str | None*) -
 
     Client engine version supplied for compatibility pre-flight checks.
+- **wait** (*bool*) -
+
+    Wait for the operation to reach a terminal state.
 - **rpc_timeout** (*float*) -
 
     Timeout, in seconds, applied to gRPC calls.

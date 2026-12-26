@@ -1,86 +1,55 @@
 ---
-title: "create_exact_search_job() | Cloud"
-slug: /cloud-sdk/services/spark/jobs/create_exact_search_job
-sidebar_label: "create_exact_search_job()"
+title: "status() | Cloud"
+slug: /cloud-sdk/services/ray/status
+sidebar_label: "status()"
 sidebar_class_name: verbatim-label
 beta: true
 added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "`POST /v2/projects/{projectId}/jobs/exactSearch` で完全検索ジョブを作成します。 | Cloud"
-sidebar_position: 450
+description: "クラスターを作成せずに、ComputeProxy/Status を介して現在の Ray クラスターのステータスを読み取ります。 | Cloud"
+sidebar_position: 500
 sidebar_custom_props:
   channel: next
 displayed_sidebar: cloudSdkSidebar
 ---
 
-# create_exact_search_job()
+# status()
 
-`POST /v2/projects/{projectId}/jobs/exactSearch` で完全検索ジョブを作成します。
+クラスターを作成せずに、ComputeProxy/Status を介して現在の Ray クラスターのステータスを読み取ります。
+
+呼び出し元にアクティブな Ray クラスターが存在しない場合、``ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)`` を返します。Ray がインストールされている必要はありません。
 
 ## Request syntax\{#request-syntax}
 
 ```python
-create_exact_search_job(
-    project_id: str,
-    region_id: str,
-    input: Mapping[str, Any],
-    output: Mapping[str, Any],
-    query: Mapping[str, Any],
-    idempotency_key: str | None = None,
-    description: str | None = None,
-    resource_size: str | None = None,
-    timeout_seconds: int | None = None,
-    extra_query: Mapping[str, Any] | None = None,
-    extra_body: Mapping[str, Any] | None = None,
-    extra_headers: Mapping[str, str] | None = None,
-    return_raw: bool = False,
-    timeout: float | tuple[float, float] | None = None,
-) -> Any
+status(
+    rpc_timeout: float = 30,
+    target: str | None = None,
+    insecure: bool | None = None,
+    channel_options: Sequence[tuple[str, Any]] | None = None,
+    root_certificates: bytes | None = None,
+) -> ClusterStatus
 ```
-
-**RESTFUL API:** RESTful API operation: `POST /v2/projects/{projectId}/jobs/exactSearch`
 
 **PARAMETERS:**
 
-- **project_id** (*str*) -
+- **rpc_timeout** (*float*) -
 
-    **[REQUIRED]**
+    gRPC 呼び出しのタイムアウト（秒）。
+- **target** (*str | None*) -
 
-    Zilliz Cloud プロジェクトの識別子。
-- **region_id** (*str*) -
+    明示的な gRPC ターゲットエンドポイント。
+- **insecure** (*bool | None*) -
 
-    **[REQUIRED]**
+    安全でない (平文) gRPC チャネルを使用します。
+- **channel_options** (*Sequence[tuple[str, Any]] | None*) -
 
-    `aws-us-west-2` などのクラウドリージョン識別子。
-- **input** (*Mapping[str, Any]*) -
+    追加の gRPC チャネル オプションを `(name, value)` ペアとして指定します。
+- **root_certificates** (*bytes | None*) -
 
-    **[REQUIRED]**
-
-    ジョブの入力データリソースへの参照。
-- **output** (*Mapping[str, Any]*) -
-
-    **[REQUIRED]**
-
-    ジョブの出力データリソースへの参照。
-- **query** (*Mapping[str, Any]*) -
-
-    **[REQUIRED]**
-
-    Volume クエリデータセットとその完全検索パラメータ。
-- **idempotency_key** (*str | None*) -
-
-    リクエストに関連付けられた冪等性キー。
-- **description** (*str | None*) -
-
-    リソースを説明する任意のテキスト。
-- **resource_size** (*str | None*) -
-
-    ジョブに設定されたリソースサイズ。
-- **timeout_seconds** (*int | None*) -
-
-    ジョブのタイムアウト（秒単位）。
+    TLS 検証用の PEM エンコードされたルート証明書。
 
 **TRANSPORT PARAMETERS:**
 
@@ -115,7 +84,7 @@ HTTP `GET` リクエストは、タイムアウト、接続エラー、および
 
 **RETURN TYPE:**
 
-*Any*
+*ClusterStatus*
 
 ## Example\{#example}
 
@@ -123,11 +92,5 @@ HTTP `GET` リクエストは、タイムアウト、接続エラー、および
 from zilliz_sdk import ZillizCloudClient
 
 with ZillizCloudClient() as client:
-    result = client.spark.jobs.create_exact_search_job(
-        project_id="proj-xxxxxxxxxxxxxxxxxxxx",
-        region_id="aws-us-west-2",
-        input={"type": "volume", "volumeName": "incoming", "paths": ["datasets/base/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector"},
-        output={"type": "volume", "volumeName": "incoming", "path": "results/v1/", "format": "parquet", "writeMode": "ERROR_IF_EXISTS"},
-        query={"volumeName": "incoming", "paths": ["queries/"], "format": "parquet", "primaryKeyField": "id", "vectorField": "vector", "metric": "COSINE", "topK": 10},
-    )
+    result = client.ray.status()
 ```

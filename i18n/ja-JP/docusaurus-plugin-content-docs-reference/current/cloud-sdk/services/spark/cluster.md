@@ -28,6 +28,7 @@ cluster(
     driver_cu: int | None = None,
     executor_cu: int | None = None,
     executor_count: int | None = None,
+    use_gpu: bool = False,
     timeout: float = 900,
     poll_interval: float = 3,
     rpc_timeout: float = 30,
@@ -63,6 +64,9 @@ cluster(
 - **executor_count** (*int | None*) -
 
     クラスターに使用される Spark エグゼキューターの数。
+- **use_gpu** (*bool*) -
+
+    `use_gpu` 引数。
 - **rpc_timeout** (*float*) -
 
     各 gRPC 呼び出しに適用されるタイムアウト（秒）。

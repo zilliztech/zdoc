@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "method",
+  "mount": "ray",
+  "name": "write_milvus",
+  "file": "services/ray/write_milvus.md",
+  "slug": "/cloud-sdk/services/ray/write_milvus",
+  "title": "write_milvus",
+  "order": 501,
+  "clientClass": "RayDataClient",
+  "summary": "Write a Ray Data dataset to a managed Dedicated or Kite collection.",
+  "docstring": "The cluster calls the zero-argument dataset factory. Omit schema to append\nto an existing collection, or supply serialized Milvus CollectionSchema\nbytes to restore a new collection. Writes run through a service snapshot\nand Milvus bulk import, which is intended for batch loads rather than\nhigh-frequency small-batch streaming writes.\n\nDataset column names and Arrow types must match the target collection\nschema. Dense floating-point vector columns must use Arrow ``float32``\nelements (for example ``pyarrow.FixedSizeListArray`` or\n``pyarrow.list_(pyarrow.float32(), dim)``); Python ``float`` lists created\nvia ``ray.data.from_items`` default to ``double`` and are rejected without\nimplicit narrowing.\n\nThe timeout covers the operation in seconds. A timed-out submission may\nstill complete. Check the Milvus job before retrying. The result reports\nthe job, row count and cleanup status.",
+  "nextChannel": "include",
+  "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.write_milvus(\n        instance_id=\"\",\n        collection_name=\"my_collection\",\n        dataset=None,\n    )",
+  "signatureClass": "RayDataClient",
+  "generated": false,
+  "http": null,
+  "restAnchor": null,
+  "params": [
+    {
+      "name": "instance_id",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `instance_id` argument."
+    },
+    {
+      "name": "collection_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "Name of the collection."
+    },
+    {
+      "name": "dataset",
+      "variadic": false,
+      "annotation": "Callable[[], Dataset]",
+      "default": null,
+      "required": true,
+      "plumbing": false,
+      "description": "The `dataset` argument."
+    },
+    {
+      "name": "db_name",
+      "variadic": false,
+      "annotation": "str",
+      "default": {
+        "literal": "default"
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Name of the database."
+    },
+    {
+      "name": "schema",
+      "variadic": false,
+      "annotation": "bytes | None",
+      "default": {
+        "literal": null
+      },
+      "required": false,
+      "plumbing": false,
+      "description": "Full collection schema for collection creation."
+    },
+    {
+      "name": "timeout",
+      "variadic": false,
+      "annotation": "float",
+      "default": {
+        "literal": 1800
+      },
+      "required": false,
+      "plumbing": true
+    }
+  ],
+  "pagination": null,
+  "iterVariant": null,
+  "returns": "dict[str, Any]"
+}
