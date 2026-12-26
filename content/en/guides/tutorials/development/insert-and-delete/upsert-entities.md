@@ -117,7 +117,6 @@ There are several special notes you should consider before using the merge featu
 
     For details, refer to [Upsert StructArray field in merge mode](./upsert-entities#upsert-structarray-field-in-merge-mode).
 
-
 ### Limits & Restrictions\{#limits-and-restrictions}
 
 Based on the above content, there are several limits and restrictions to follow:
@@ -871,6 +870,135 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 </TabItem>
 
 </Tabs>
+
+<NextChannel action="include">
+
+## Conditional upserts\{#conditional-upserts}
+
+A conditional upsert is a partial update that writes each row only when the version value carried in the request passes a comparison against the stored version of that row. Use it to apply updates that can arrive out of order: a row carrying a stale business version is skipped instead of overwriting newer data.
+
+Adding a write condition to an upsert request turns it into a partial update: fields omitted from the request retain their stored values, so you do not need to set `partial_update` (REST: `partialUpdate`).
+
+| Parameter | Description |
+| --- | --- |
+| `field` | The version column to compare: an ordinary integer field (`INT8`, `INT16`, `INT32`, or `INT64`) that must be present in the request. The primary key, partition key, clustering key, dynamic field, and struct subfields are rejected. |
+| `op` | `gt` writes the row when the incoming version is greater than the stored version. `gte` also accepts an equal version. |
+| `on_missing` (REST: `onMissing`) | Policy for rows whose primary key does not exist: `insert` (default) inserts them as new entities, `skip` treats them as successful no-ops, and `error` fails the request. |
+
+Both `op` and `on_missing` values are case-insensitive.
+
+Outcome of the comparison for a row that exists:
+
+| Stored version | `gt` | `gte` |
+| --- | --- | --- |
+| `NULL` | Updated | Updated |
+| Lower than incoming | Updated | Updated |
+| Equal to incoming | Skipped | Updated |
+| Higher than incoming | Skipped | Skipped |
+
+Skipped rows are successful no-ops: they are never written and do not fail the request.
+
+Additional rules:
+
+- An incoming version of `NULL` fails the request unless the field has a default value. A stored `NULL` version compares as older than any incoming version, so such rows are updated.
+- The version column must be replaced as a whole: you cannot apply the `ARRAY_APPEND` or `ARRAY_REMOVE` operators to it. With `gte`, every field in the request must use `REPLACE`; with `gt`, the other fields may also use the operators described in [Upsert ARRAY fields in merge mode](./upsert-entities#upsert-array-fields-in-merge-mode).
+- All rows in the request must carry the same set of fields, as in merge mode.
+- Each request must contain unique primary keys.
+- On a collection without a partition key, the comparison covers only the partition that the request targets: rows with the same primary key in other partitions are not protected. On a collection with a partition key, the version lookup spans all partitions, and the delete issued for a qualifying update also spans all partitions: `gt` skips an incoming version of 5 when the same primary key already carries version 10 in another partition.
+- Deleted rows lose their version history: a later insert of the same primary key accepts any version. Under the default `insert` policy, such a request recreates the deleted row. Recreating requires the request to include every field required for insertion, and on a collection with `autoID` enabled, Zilliz Cloud allocates a new primary key for the recreated row instead of reusing the primary key in the request. Set `on_missing` to `skip` if deleted rows should stay deleted.
+
+The following example updates `my_collection`, which stores an integer `version` column. Before running it, the collection contains `id=1` with `version=3` and `id=2` with `version=9`. The row with `id=1` carries a newer version and is written; the row with `id=2` carries a stale version and is skipped.
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+# Requires PyMilvus v3.0.4 or later
+data = [
+    {
+        "id": 1,
+        "vector": [0.1, 0.2, 0.3, 0.4, 0.5],
+        "title": "What Is Milvus",
+        "issue": "vol.15",
+        "version": 4,
+    },
+    {
+        "id": 2,
+        "vector": [0.2, 0.3, 0.4, 0.5, 0.6],
+        "title": "Hollow Man",
+        "issue": "vol.7",
+        "version": 2,
+    },
+]
+
+res = client.upsert(
+    collection_name="my_collection",
+    data=data,
+    write_condition={"field": "version", "op": "gt", "on_missing": "insert"},
+)
+
+print(res)
+
+# Output
+# {'upsert_count': 1, 'ids': [1], 'succ_index': [0]}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "my_collection",
+    "data": [
+        {"id": 1, "vector": [0.1, 0.2, 0.3, 0.4, 0.5], "title": "What Is Milvus", "issue": "vol.15", "version": 4},
+        {"id": 2, "vector": [0.2, 0.3, 0.4, 0.5, 0.6], "title": "Hollow Man", "issue": "vol.7", "version": 2}
+    ],
+    "writeCondition": {"field": "version", "op": "gt", "onMissing": "insert"}
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "succIndex": [
+#             0
+#         ],
+#         "upsertCount": 1,
+#         "upsertIds": [
+#             1
+#         ]
+#     }
+# }
+```
+
+</TabItem>
+
+</Tabs>
+
+The response reports only the written rows: `upsert_count` and `ids` (REST: `upsertCount` and `upsertIds`) count the entities actually written, and conditional requests add `succ_index` (REST: `succIndex`), which holds the original request indexes of those rows in ascending order. A request in which every row is skipped succeeds with a count of `0` and empty ID and index lists.
+
+### Failure handling\{#failure-handling}
+
+- Invalid conditions fail before any write (client-side validation error in PyMilvus, or server code `1100` invalid parameter): unknown field, excluded or non-integer field, an incoming version of `NULL` without a default, a request without the version column, duplicate primary keys, or `on_missing` (REST: `onMissing`) set to `error` on a nonexistent primary key.
+- Code `112` (conditional upsert execution failed) reports a failure that may have partially committed. Do not automatically replay such a request: query the affected rows to determine the outcome. If the response is lost while `on_missing` is `insert`, a lookup by the original primary key can return no row even after a successful insert, because a collection with `autoID` enabled stores the missing row under a newly allocated primary key. Replaying the request in this state inserts a duplicate under another new primary key.
+
+<Admonition type="warning" icon="🚧" title="Warning">
+
+Every serving Zilliz Cloud proxy must support conditional upserts before you send them: a proxy from an engine older than Milvus v3.0.x silently ignores the write condition and performs an unconditional upsert, which can overwrite newer data with older data. Do not send conditional upserts during a mixed-version upgrade, and stop sending them before downgrading.
+
+Client SDKs released before write-condition support are equally unsafe. PyMilvus requires **v3.0.4 or later**—releases through v3.0.3 accept and silently ignore a `write_condition` keyword argument and perform an unconditional upsert. For other SDKs that do not yet document write-condition support, use PyMilvus v3.0.4+ or RESTful v2 for conditional upserts and apply version checks client-side everywhere else.
+
+</Admonition>
+
+</NextChannel>
 
 <a id="upsert-array-fields-in-merge-mode"></a>
 
@@ -1856,7 +1984,6 @@ console.log(res.data);
 
 ## Upsert StructArray field in merge mode\{#upsert-structarray-field-in-merge-mode}
 
-
 Upserting a StructArray field in an entity overwrites the field value. That means you need to include all subfields defined in the struct schema when you upsert a StructArray field. On Dedicated Clusters compatible with Milvus v3.0.x, element-nullable subfields can be omitted or set to `None` in a Struct element, and Zilliz Cloud stores null for them; upsert into collections that contain StructArray fields is not yet available on On-Demand Clusters, where bulk import is the only write path for StructArray data. A request that still carries a dropped subfield is rejected.
 
 pymilvus can also replace part of a StructArray value. Pass `field_ops` to `upsert()` with `FieldOp.path_replace()`: a path such as `[1][lang]` replaces one subfield of one Struct element and preserves the other Struct elements and subfields, and a path such as `[1]` replaces one whole Struct element. A child path carries only the selected subfield, and every operand must explicitly include its keys. A whole-element path requires every subfield that is not element-nullable and sets omitted element-nullable subfields to null.
@@ -1875,7 +2002,6 @@ client.upsert(
     field_ops={"chunks": FieldOp.path_replace("[1][lang]")},
 )
 ```
-
 
 The following example demonstrates how to upsert the `chunks` field in merge mode, a StructArray field with 6 subfields. When the operation completes, the `chunks` field of the entity with id 1 is set to the array with the two-element structs provided in the request.
 

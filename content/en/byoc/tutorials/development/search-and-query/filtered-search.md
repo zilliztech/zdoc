@@ -42,6 +42,20 @@ As shown in the above diagram, the search request carries `chunk like "%red%"` a
 
 - Returns top-K entities.
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Starting in Milvus 3.0.3, you can use `IS NULL` and `IS NOT NULL` in query and search filters on ordinary vector fields to select entities whose vector field is NULL or non-NULL, respectively.
+
+To find entities whose `embedding` field is NULL, use `query()` with the filter `embedding IS NULL`. This filter is also valid in `search()`. However, searching on `embedding` with this filter returns no hits: entities without an `embedding` value have no vector to compare with the query vector.
+
+For supported types, syntax, and examples, see [IS NULL and IS NOT NULL operators](./basic-filtering-operators#is-null-and-is-not-null-operators).
+
+</Admonition>
+
+</NextChannel>
+
 ### Iterative filtering\{#iterative-filtering}
 
 The standard filtering process effectively narrows the search scope to a small range. However, overly complex filtering expressions may result in very high search latency. In such cases, iterative filtering can serve as an alternative, helping to reduce the workload of scalar filtering.
@@ -84,7 +98,6 @@ The examples use PyMilvus 3.0.2, Java SDK 3.0.10, Go SDK 3.0.0 (`client/v3`), Ru
 ### Search with standard filtering\{#search-with-standard-filtering}
 
 The following code snippets demonstrate a search with standard filtering, and the request in the following code snippet carries a filtering condition and several output fields.
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -413,7 +426,6 @@ zilliz vector search \
 
 </Tabs>
 
-
 The filtering condition carried in the search request reads `color like "red%" and likes > 50`. It uses the and operator to include two conditions: the first one asks for entities that have a value starting with `red` in the `color` field, and the other asks for entities with a value greater than `50` in the `likes` field. There are only two entities meeting these requirements. With the top-K set to `5`, Zilliz Cloud will calculate the distance between these two entities to the query vector and return them as the search results.
 
 The following example shows the shape of the Python results with illustrative cosine scores. Scores can vary with floating-point precision. Only the requested output fields appear in `entity`; the REST examples return those fields at the top level of each hit.
@@ -444,7 +456,6 @@ For more information on the operators you can use in metadata filtering, refer t
 ### Search with iterative filtering\{#search-with-iterative-filtering}
 
 To conduct a filtered search with iterative filtering, you can do as follows:
-
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
@@ -788,4 +799,3 @@ zilliz vector search \
 </TabItem>
 
 </Tabs>
-

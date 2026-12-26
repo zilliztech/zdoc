@@ -21,8 +21,8 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Create a StructArray Field
-Create a StructArray field when one entity needs to contain an ordered list of structured elements. A StructArray field is an Array field whose element type is Struct. Each Struct element follows the same schema and can contain scalar subfields, vector subfields, and, scalar array subfields.
 
+Create a StructArray field when one entity needs to contain an ordered list of structured elements. A StructArray field is an Array field whose element type is Struct. Each Struct element follows the same schema and can contain scalar subfields, vector subfields, and, scalar array subfields.
 
 This page shows how to define a Struct schema, add it as a StructArray field, choose subfields for later search and filtering, and understand the schema rules that apply before you insert or index data.
 
@@ -64,7 +64,6 @@ A vector field or vector subfield accepts only one index. If you need both Embed
 
 A StructArray field stores one array value for each Struct subfield. When you define a Struct schema, choose subfield types from the supported scalar, scalar array, and vector families.
 
-
 | Struct subfield physical type | Support | Notes |
 | --- | --- | --- |
 | Array&lt;Bool&gt; | Supported | Define the subfield as `DataType.BOOL`. |
@@ -84,7 +83,6 @@ A StructArray field stores one array value for each Struct subfield. When you de
 | Array&lt;Timestamptz&gt; | Not supported | Timestamptz subfields and time-specific expressions are not supported in StructArray fields. |
 | Array&lt;Array&gt; | Supported | Define the subfield as `DataType.ARRAY` with a scalar `element_type` and a `max_capacity` for the inner array. Each Struct element then holds one inner array. |
 | `Array` of `Array` of `Array`, `Array` of vectors, `Struct`, or `ArrayOfStruct` | Not supported | Array nesting inside a Struct is limited to one level, the inner array cannot hold vectors, and a Struct cannot contain nested Struct or Array-of-Struct subfields. |
-
 
 For version-specific support, nullable behavior, and other limits, see [StructArray Limits](./struct-array-limits).
 
@@ -650,7 +648,6 @@ curl --request POST \
 
 A Struct subfield can be a scalar `ARRAY`. Each Struct element then holds one inner array, such as a list of tags for each chunk. Define the subfield with `DataType.ARRAY`, a scalar `element_type`, and a `max_capacity` for the inner array.
 
-
 ```python
 chunk_schema.add_field(
     field_name="tags",
@@ -674,7 +671,6 @@ Array subfields follow these rules:
 ## Allow null values in Struct elements\{#allow-null-values-in-struct-elements}
 
 A scalar, vector, or array subfield can allow a null value for that subfield in individual Struct elements (an **element-nullable subfield**). Set `nullable=True` on a scalar or vector subfield. On an array subfield, set `nullable=True` to allow a null inner array and `element_nullable=True` to allow null values inside the inner array. For example, a chunk can have no detected language while its other subfields hold values.
-
 
 The following example creates `tech_articles` with the complete schema that the element-level-null examples in [Insert Data into StructArray Fields](./insert-struct-array) assume: the subfields from the first example, plus an element-nullable `lang` subfield and an element-nullable `tags` array subfield.
 
@@ -958,6 +954,35 @@ Element-level null follows these rules:
 - Scalar indexes are not supported on element-nullable subfields.
 
 - In filters, a null subfield value makes the element predicate unknown rather than false. Use `$[lang] is null` or `$[lang] is not null` inside `element_filter` or `MATCH_*` to test it. For details, see [StructArray Operators](./struct-array-filtering).
+
+<NextChannel action="include">
+
+## Enable text matching on a VARCHAR subfield\{#enable-text-matching-on-a-varchar-subfield}
+
+On clusters compatible with Milvus v3.0.x, `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` work on a scalar `VARCHAR` subfield inside `element_filter` or `MATCH_*` expressions. Set both `enable_analyzer=True` and `enable_match=True` when defining the subfield:
+
+```python
+chunk_schema.add_field(
+    field_name="text",
+    datatype=DataType.VARCHAR,
+    max_length=65535,
+    enable_analyzer=True,
+    enable_match=True,
+    analyzer_params={"type": "english"},  # Optional; defaults to standard analyzer
+)
+```
+
+- Setting `enable_match=True` requires `enable_analyzer=True`.
+
+- Text matching is supported only on scalar `VARCHAR` subfields, not on nested array subfields.
+
+- Configure a single analyzer with `analyzer_params`. `multi_analyzer_params` is not supported on `VARCHAR` subfields.
+
+- You can also set the analyzer flags on a `VARCHAR` subfield that you add to an existing collection. Struct elements that predate the addition read as null values for that subfield and never match a text predicate. For the add-subfield flow, see [Add a subfield to an existing StructArray field](#add-a-subfield-to-an-existing-structarray-field).
+
+- For filter syntax and per-element matching semantics, see [Text matching on VARCHAR subfields](./struct-array-filtering#text-matching-on-varchar-subfields).
+
+</NextChannel>
 
 ## Understand StructArray field paths\{#understand-structarray-field-paths}
 
@@ -1529,7 +1554,6 @@ NULL applies to the whole StructArray field. Do not configure individual Struct 
 
 </Admonition>
 
-
 ## Use a StructArray field in an external collection\{#use-a-structarray-field-in-an-external-collection}
 
 External collections can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. Unlike managed collections, an external StructArray field maps to a source column through `external_field`, with the following rules:
@@ -1652,7 +1676,6 @@ curl --request POST \
 For a `milvus-table` external collection, the StructArray parent definition must match the source snapshot schema, while the selected subfields can be a subset of the source children. For details, see [Expose snapshot data as an external collection](https://milvus.io/docs/snapshot-use-cases.md).
 
 After the collection is created, create indexes and refresh it as described in [Create an External Collection](./create-external-collection). To expose additional source fields later, see [Alter External Collection Schema](./alter-external-collection-schema).
-
 
 ## Add a StructArray field to an existing collection\{#add-a-structarray-field-to-an-existing-collection}
 
@@ -1942,6 +1965,7 @@ After the StructArray field is added, existing entities return NULL for the new 
 
 You can add a subfield to a StructArray field that already holds data. Call `add_collection_field()` with the subfield path as the field name and set `nullable=True` on the new subfield (required for every added subfield, and what allows element-level null). On an array subfield, additionally set `element_nullable=True` to allow null values inside the inner array. The new subfield inherits the row-level `nullable` setting and the `max_capacity` of the StructArray field.
 
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1999,7 +2023,70 @@ curl --request POST \
 
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+client.add_collection_field(
+    collection_name="tech_articles",
+    field_name="chunks[lang]",
+    data_type=DataType.VARCHAR,
+    max_length=16,
+    nullable=True,
+)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+err = cli.AddCollectionField(ctx, milvusclient.NewAddCollectionFieldOption("tech_articles",
+        entity.NewField().
+                WithName("chunks[lang]").
+                WithDataType(entity.FieldTypeVarChar).
+                WithMaxLength(16).
+                WithNullable(true)))
+if err != nil {
+    fmt.Println(err)
+    return
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+  --url "YOUR_CLUSTER_ENDPOINT/v2/vectordb/collections/fields/add" \
+  --header "Authorization: Bearer YOUR_CLUSTER_TOKEN" \
+  --header "Content-Type: application/json" \
+  --data-raw '{
+    "collectionName": "tech_articles",
+    "schema": {
+      "fieldName": "chunks[lang]",
+      "dataType": "Array",
+      "elementDataType": "VarChar",
+      "elementNullable": true,
+      "elementTypeParams": {"max_length": "16"}
+    }
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
 Adding a subfield follows these rules:
+
+<NextChannel action="exclude">
 
 - The added subfield must be created with `nullable=True`, and an added array subfield additionally takes `element_nullable=True` to allow null values inside the inner array. It cannot have a default value. Existing entities return null for the new subfield in each of their Struct elements, and entities whose StructArray field is null stay null.
 
@@ -2008,6 +2095,20 @@ Adding a subfield follows these rules:
 - You cannot bind an index while adding the subfield. Create the index with a separate `create_index()` call. An added vector subfield supports element-level metrics only, and the collection must have an index on it before you load the collection with the new subfield included.
 
 - Clients that omit the new subfield when inserting keep working, because Zilliz Cloud stores null for omitted element-nullable subfields.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- The added subfield must allow element-level null: set `nullable=True` in pymilvus, or `elementNullable=true` in raw REST. An added array subfield additionally takes `element_nullable=True` to allow null values inside the inner array. It cannot have a default value. Existing entities return null for the new subfield in each of their Struct elements, and entities whose StructArray field is null stay null. Row-level `nullable` always follows the StructArray field itself.
+
+- The subfield can be a scalar, a vector, or a scalar array. Zilliz Cloud appends it after the existing subfields.
+
+- You cannot bind an index while adding the subfield. Create the index with a separate `create_index()` call. An added vector subfield supports element-level metrics only, and the collection must have an index on it before you load the collection with the new subfield included.
+
+- Clients that omit the new subfield when inserting keep working, because Zilliz Cloud stores null for omitted element-nullable subfields.
+
+</NextChannel>
 
 Dropping a field removes its data; adding it again does not restore the old values. Preserve the data you need, follow the prerequisites in [Alter Collection Schema](./add-fields-to-an-existing-collection), then repopulate and reindex the replacement field. This example retains the collection-level `title_vector` field so that dropping `chunks` does not remove every vector field from the collection.
 
@@ -2335,7 +2436,6 @@ curl --request POST \
 
 You can drop a subfield from an existing StructArray field by its path. Zilliz Cloud removes the subfield, its data, and its index.
 
-
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -2395,7 +2495,6 @@ Dropping a subfield while queries are still running against it can fail transien
 | All subfields share one `max_capacity`. | The StructArray field's `max_capacity` applies to every subfield. An added subfield inherits it. |
 | Functions are not supported inside Struct. | Do not define functions for fields or subfields inside a StructArray field. |
 | Scalar subfields should match filter needs. | Add fields such as `section`, `quality_score`, or `has_code` only when you need to filter, group, or output them later. |
-
 
 ## Common mistakes\{#common-mistakes}
 

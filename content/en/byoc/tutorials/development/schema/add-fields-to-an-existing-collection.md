@@ -34,6 +34,8 @@ This guide covers schema changes for user-defined fields and for Functions with 
 
 **Add user-defined fields**
 
+<NextChannel action="exclude">
+
 - Added user-defined fields must be nullable. Set `nullable=True` when calling `add_collection_field()`. For existing entities, the added field is `NULL` unless you add a scalar field with a `default_value`.
 
 - Adding user-defined scalar fields is supported in Milvus 2.6.x and later. Adding user-defined vector fields is supported in Milvus 2.6.18 and later.
@@ -43,6 +45,21 @@ This guide covers schema changes for user-defined fields and for Functions with 
 - Adding a sub-field to an existing StructArray field is supported on Dedicated Clusters compatible with Milvus v3.0.x; it is not yet available on On-Demand Clusters. The added sub-field must allow element-level null (`nullable=True` on a scalar or vector sub-field, `element_nullable=True` on an array sub-field), cannot have a default value, and cannot be bound to an index in the same request.
 
 - Field names must be unique among fields in the collection.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- Adding user-defined scalar fields is supported on clusters compatible with Milvus v2.6.x and later.
+- Adding user-defined vector fields is supported on clusters compatible with Milvus v2.6.x and later.
+
+- Nullable StructArray fields and dynamic StructArray field addition are supported on Dedicated and On-Demand Clusters. A StructArray field added dynamically must be nullable.
+
+- Adding a sub-field to an existing StructArray field is supported on Dedicated Clusters compatible with Milvus v3.0.x; it is not yet available on On-Demand Clusters. The added sub-field must allow element-level null (`nullable=True` on a scalar or vector sub-field, `element_nullable=True` on an array sub-field), cannot have a default value, and cannot be bound to an index in the same request.
+
+- Field names must be unique among fields in the collection.
+
+</NextChannel>
 
 **Add a Function and its generated vector field**
 
@@ -112,6 +129,12 @@ Because existing entities were inserted before the new field existed, every adde
 - If you add a scalar field with `nullable=True` and `default_value`, existing entities return the default value instead of `NULL`.
 
 Scalar filter expressions do not match `NULL` scalar values. For details, refer to [Nullable Fields](./nullable-fields).
+
+<NextChannel action="include">
+
+You can also add a top-level scalar `ARRAY` field with `nullable=True` and `element_nullable=True` so that existing entities read as `NULL` while new entities can store null elements inside the array. For details and limits, refer to [Nullable elements in ARRAY fields](./use-array-fields#nullable-elements-in-array-fields).
+
+</NextChannel>
 
 **Example: Add a nullable scalar field**
 
@@ -712,7 +735,6 @@ await client.AddCollectionStructFieldAsync(new AddCollectionStructFieldReq
 
 After the StructArray field is added, entities that already exist in the collection return `NULL` for `chunks` across all its sub-fields. When you insert a new entity, every Struct element must provide a value for every sub-field, and a Struct element itself cannot be `NULL`. On Dedicated Clusters compatible with Milvus v3.0.x, element-nullable sub-fields may hold `NULL` in individual Struct elements; for details, refer to [Create a StructArray Field](./create-struct-array).
 
-
 <a id="add-a-sub-field-to-an-existing-structarray-field-milvus-306"></a>
 <a id="add-a-sub-field-to-an-existing-structarray-field--milvus-306"></a>
 
@@ -1109,6 +1131,20 @@ curl --request POST \
 </Tabs>
 
 Existing entities have `NULL` for `embedding_v2` and are skipped when you search on this field. To make existing entities searchable through `embedding_v2`, write non-NULL vector values through upsert or a backfill workflow. New entities can include `embedding_v2` during insert.
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Starting in Milvus 3.0.3, you can use `IS NULL` and `IS NOT NULL` in query and search filters on ordinary vector fields to select entities whose vector field is NULL or non-NULL, respectively.
+
+To find entities whose `embedding` field is NULL, use `query()` with the filter `embedding IS NULL`. This filter is also valid in `search()`. However, searching on `embedding` with this filter returns no hits: entities without an `embedding` value have no vector to compare with the query vector.
+
+For supported types, syntax, and examples, see [IS NULL and IS NOT NULL operators](./basic-filtering-operators#is-null-and-is-not-null-operators).
+
+</Admonition>
+
+</NextChannel>
 
 <a id="add-vector-fields-generated-by-functions-milvus-30x"></a>
 <a id="add-vector-fields-generated-by-functions--milvus-30x"></a>
@@ -1668,7 +1704,6 @@ await client.DropCollectionFieldAsync(new DropCollectionFieldReq
 
 If `image_vector` is the last vector field in the collection, the drop operation is rejected.
 
-
 <a id="drop-a-structarray-sub-field-milvus-306"></a>
 <a id="drop-a-structarray-sub-field--milvus-306"></a>
 
@@ -1746,7 +1781,6 @@ curl --request POST \
 You cannot drop the last sub-field of a StructArray field, the last vector field of the collection, or a sub-field used by a Function. To remove the whole StructArray field, drop it by name, as shown in the previous example. After a sub-field is dropped, insert and upsert requests that still carry the sub-field are rejected.
 
 Dropping a sub-field while queries are still running against it can fail transiently: query plans that were built on the older schema keep executing for a short time and fail with an internal error. Finish queries against a sub-field before dropping it, or retry the drop after the running queries finish.
-
 
 <a id="drop-vector-fields-generated-by-functions-milvus-30x"></a>
 <a id="drop-vector-fields-generated-by-functions--milvus-30x"></a>
@@ -1897,11 +1931,9 @@ Usually, no manual wait is required. If your next operation depends on the updat
 
 In a distributed deployment, there can be a short propagation window while Zilliz Cloud components refresh collection metadata. If an operation immediately after the schema change fails with a schema-related error, refresh the schema and retry the operation.
 
-
 ### Why does an added vector sub-field fail with a FieldNotLoaded error?\{#why-does-an-added-vector-sub-field-fail-with-a-fieldnotloaded-error}
 
 After you add a vector sub-field and create its index, queries against the new sub-field can still fail with error 2027 (`FieldNotLoaded`) even though the collection reports ready. Release the collection and load it again; queries then cover the new sub-field.
-
 
 ### When is storage space reclaimed after dropping a field?\{#when-is-storage-space-reclaimed-after-dropping-a-field}
 

@@ -40,7 +40,6 @@ The main StructArray limits are:
 | Nullable fields | Nullable StructArray fields are version-gated. Row-level null applies to the whole StructArray field. A subfield can additionally allow a null value in an individual Struct element: `nullable=True` on a scalar or vector subfield, `element_nullable=True` on an array subfield. A Struct element itself cannot be null. |
 | Dynamic add field | Adding a StructArray field to an existing collection is version-gated and requires the added field to be nullable. |
 
-
 ## Schema limits\{#schema-limits}
 
 StructArray schemas have the following limits:
@@ -56,7 +55,6 @@ StructArray schemas have the following limits:
 | Functions are not supported inside StructArray. | Do not define field functions for StructArray fields or their subfields. |
 | Field properties are limited on StructArray fields. | `alter_collection_field()` on a StructArray field or on a subfield path accepts only `mmap.enabled`, `field.description`, and `warmup`. Other properties, such as `max_capacity` and `max_length`, are rejected. |
 | Text analysis is not supported on subfields. | Setting `enable_match` or `enable_analyzer` on a Struct subfield is rejected. Text indexes are built only for top-level fields. |
-
 
 For schema creation examples, see [Create a StructArray Field](./create-struct-array).
 
@@ -84,7 +82,6 @@ StructArray subfields map to physical array-style storage. The following table l
 | Array&lt;Array&gt; | Supported | Define the subfield as `DataType.ARRAY` with a scalar `element_type` and a `max_capacity` for the inner array. Each Struct element then holds one inner array. Set `nullable=True` on the subfield to allow a null inner array and `element_nullable=True` to allow null values inside it. |
 | `Array` of `Array` of `Array`, `Array` of vectors, `Struct`, or `ArrayOfStruct` | Not supported | Array nesting inside a Struct is limited to one level, the inner array cannot hold vectors, and nested Struct or Array-of-Struct subfields are not supported. |
 
-
 ## Nullable and dynamic schema limits\{#nullable-and-dynamic-schema-limits}
 
 The following table describes nullable StructArray behavior and dynamic StructArray field addition, subject to the availability statement below:
@@ -103,14 +100,11 @@ The following table describes nullable StructArray behavior and dynamic StructAr
 | Existing entities after dynamic add | Existing entities return `null` for the added StructArray field. |
 | Dynamic add subfield | Supported. An added subfield must be created with `nullable=True`; an added `ARRAY` subfield additionally takes `element_nullable=True` for null values inside the inner array. Existing entities return null for the new subfield in each of their Struct elements, and entities whose StructArray field is null stay null. Existing subfields cannot be changed to `element_nullable` afterward. |
 
-
 On Zilliz Cloud, nullable StructArray fields and dynamic StructArray field addition are supported on Dedicated and On-Demand Clusters. A StructArray field added dynamically must be nullable. Nullable vector arrays are supported on Dedicated Clusters compatible with Milvus v3.0.x; see the additional capabilities below.
 
 Element-level null values, scalar `ARRAY` subfields, and adding or dropping subfields of an existing StructArray field are supported on Dedicated Clusters compatible with Milvus v3.0.x.
 
-
 These capabilities are not yet available on On-Demand Clusters.
-
 
 For insert examples with nullable StructArray fields, see [Insert Data into StructArray Fields](./insert-struct-array).
 
@@ -126,7 +120,6 @@ StructArray insert payloads have the following limits:
 | Capacity | The number of Struct elements in one entity must not exceed `max_capacity`. |
 | Vector dimensions | Vector values must match the `dim` configured for their vector subfields. |
 | Search-mode duplication | If you need both EmbeddingList search and element-level search, write vectors to two separate vector subfields. |
-
 
 ## Index and metric limits\{#index-and-metric-limits}
 
@@ -144,7 +137,6 @@ StructArray vector subfields count as vector fields toward the collection-level 
 StructArray fields also count toward the collection-level field limit `proxy.maxFieldNum`, which defaults to 256. Each StructArray field counts as 1 plus the number of its subfields; the dynamic field (`$meta`) does not count. This limit also applies when you add fields to an existing collection.
 
 An element-nullable vector subfield supports only element-level search with regular vector metrics. `MAX_SIM*` metrics, EmbeddingList indexes, and EmbeddingList search are rejected on element-nullable vector subfields, and `AUTOINDEX` does not select a `MAX_SIM*` metric for them. Null vectors do not participate in search. Scalar indexes are not supported on element-nullable subfields or on scalar `ARRAY` subfields.
-
 
 For the supported index-type and metric-type matrix, see [Index StructArray Fields](./index-struct-array).
 
@@ -167,6 +159,8 @@ StructArray scalar filtering is handled by StructArray operators, such as `eleme
 
 At a high level:
 
+<NextChannel action="exclude">
+
 - Use `$[subfield]` only inside StructArray operators.
 
 - Row-level filter expressions can also reference StructArray paths directly: `chunks[0][section]` for one element position, `array_length(chunks)` for the element count, `array_contains(chunks[section], ...)` for subfield values across elements, and `chunks is null` on a nullable StructArray field.
@@ -182,6 +176,30 @@ At a high level:
 
 
 - Prefer explicit boolean comparisons such as `$[has_code] == true` instead of bare boolean expressions.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- Use `$[subfield]` only inside StructArray operators.
+
+- Row-level filter expressions can also reference StructArray paths directly: `chunks[0][section]` for one element position, `array_length(chunks)` for the element count, `array_contains(chunks[section], ...)` for subfield values across elements, and `chunks is null` on a nullable StructArray field.
+
+- Use scalar subfields for scalar predicates.
+
+- Do not use vector subfields as `$[...]` scalar predicate inputs.
+
+- JSON path syntax, JSON functions, text match functions, Geometry / GIS functions, and Timestamptz expressions are not supported for StructArray element-level predicates. `array_contains`, `array_contains_any`, `array_contains_all`, and `array_length` are supported on `$[subfield]` for scalar `ARRAY` subfields, and `$[subfield] is null` / `is not null` is supported for every subfield type.
+
+
+- On clusters compatible with Milvus v3.0.x, `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` are supported on scalar `VARCHAR` subfields with `enable_analyzer=True` and `enable_match=True`. They are not supported on nested array subfields, and analyzer flags stored on `VARCHAR` subfields by versions that predate StructArray text-match support remain inactive after upgrade. For syntax and per-element matching semantics, see [Text matching on VARCHAR subfields](./struct-array-filtering#text-matching-on-varchar-subfields).
+
+- a null subfield value in a Struct element makes the element predicate unknown rather than false. `element_filter` keeps only elements whose predicate is true, and `MATCH_*` counts an unknown element as a miss. For details, see [StructArray Operators](./struct-array-filtering).
+
+
+- Prefer explicit boolean comparisons such as `$[has_code] == true` instead of bare boolean expressions.
+
+</NextChannel>
 
 <a id="import-limits"></a>
 <a id="Import-limits"></a>
@@ -275,6 +293,11 @@ The following table compares the StructArray field operations supported by exter
    </tr>
 </table>
 
+<NextChannel action="include">
+
+For the backup and restore procedure, see [Milvus Backup](https://milvus.io/docs/milvus_backup_overview.md).
+
+</NextChannel>
 
 ## Related pages\{#related-pages}
 

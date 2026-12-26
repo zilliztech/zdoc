@@ -40,6 +40,16 @@ Zilliz Cloud provides several powerful JSON operators that help filter and query
 
 - [`JSON_CONTAINS_ANY(identifier, expr)`](#jsoncontainsany): Filters entities where at least one member of the JSON expression exists within the field.
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+The general membership operators `in` and `not in` also work on JSON keys. If a key is missing from an entity's JSON field, both operators evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — `metadata["k"] not in ["a", "b"]` does not match entities whose `metadata` field lacks the key `k`. For details, refer to [Nullable Fields](./nullable-fields).
+
+</Admonition>
+
+</NextChannel>
+
 Let’s explore these operators with examples to see how they can be applied in real-world scenarios.
 
 ## JSON_CONTAINS\{#jsoncontains}

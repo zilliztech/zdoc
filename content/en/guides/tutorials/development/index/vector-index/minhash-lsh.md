@@ -1504,6 +1504,8 @@ This section provides an overview of the parameters used for building an index a
 
 The following table lists the parameters that can be configured in `params` when [building an index](./minhash-lsh#build-index-parameters-and-create-collection).
 
+<NextChannel action="exclude">
+
 <table>
    <tr>
      <th><p>Parameter</p></th>
@@ -1543,9 +1545,68 @@ The following table lists the parameters that can be configured in `params` when
    </tr>
 </table>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_element_bit_width</code></p></td>
+     <td><p>Bit width of each hash value in the MinHash signature. Must be divisible by 8.</p></td>
+     <td><p>8, 16, 32, 64</p></td>
+     <td><p>Use <code>32</code> for balanced performance and accuracy. Use <code>64</code> for higher precision with larger datasets. Use <code>16</code> to save memory with acceptable accuracy loss.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_band</code></p></td>
+     <td><p>Number of bands to divide the MinHash signature for LSH. Controls the recall-performance tradeoff.</p></td>
+     <td><p>[1, <em>signature_length</em>]</p></td>
+     <td><p>For 128-dim signatures: start with 32 bands (4 values/band). Increase to 64 for higher recall, decrease to 16 for better performance. Must divide signature length evenly.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_code_in_mem</code></p></td>
+     <td><p>Whether to store LSH hash codes in anonymous memory (<code>true</code>) or use memory mapping (<code>false</code>).</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>false</code> for large datasets (&gt;1M sets) to reduce memory usage. Use <code>true</code> for smaller datasets requiring maximum search speed.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>Whether all LSH bands share a single Bloom filter (<code>true</code>) instead of one Bloom filter per band (<code>false</code>). Sharing one filter reduces the memory used by Bloom filters in proportion to the band count. Takes effect when the index is loaded.</p></td>
+     <td><p>true, false</p><p><strong>Default value</strong>: <code>false</code></p></td>
+     <td><p>Set to <code>true</code> for large datasets with many bands to cut the memory used by Bloom filters. Keep the default <code>false</code> for lower lookup overhead on smaller datasets.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_aligned_block_size</code></p></td>
+     <td><p>Block size (in bytes) used to organize LSH band data when writing index files. Determines the on-disk data format of the index.</p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>Default value</strong>: <code>4096</code></p></td>
+     <td><p>Keep the default <code>4096</code>, which aligns index files to the 4-KB storage page size. Larger values may reduce partial-page reads at the cost of larger index files.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>with_raw_data</code></p></td>
+     <td><p>Whether to store original MinHash signatures alongside LSH codes for refinement.</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>true</code> when high precision is required and storage cost is acceptable. Use <code>false</code> to minimize storage overhead with slight accuracy reduction.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_bloom_false_positive_prob</code></p></td>
+     <td><p>False positive probability for Bloom filter used in LSH bucket optimization.</p></td>
+     <td><p>[0.0, 1.0]</p><p><strong>Default value</strong>: <code>0.01</code></p></td>
+     <td><p>Use <code>0.01</code> for balanced memory usage and accuracy. Lower values (<code>0.001</code>) reduce false positives but increase memory. Higher values (<code>0.05</code>) save memory but may reduce precision.</p></td>
+   </tr>
+</table>
+
+</NextChannel>
+
 ### Index-specific search params\{#index-specific-search-params}
 
 The following table lists the parameters that can be configured in `search_params.params` when [searching on the index](./minhash-lsh#perform-similarity-search).
+
+<NextChannel action="exclude">
 
 <table>
    <tr>
@@ -1573,3 +1634,36 @@ The following table lists the parameters that can be configured in `search_param
      <td><p>Use <code>true</code> when searching with multiple queries simultaneously for better throughput. Use <code>false</code> for single-query scenarios to reduce memory overhead.</p></td>
    </tr>
 </table>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Value Range</p></th>
+     <th><p>Tuning Suggestion</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_search_with_jaccard</code></p></td>
+     <td><p>Whether to perform exact Jaccard similarity computation on candidate results for refinement.</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>true</code> for applications requiring high precision (e.g., deduplication). Use <code>false</code> for faster approximate search when slight accuracy loss is acceptable.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>refine_k</code></p></td>
+     <td><p>Number of candidates to retrieve before Jaccard refinement. Only effective when <code>mh_search_with_jaccard</code> is <code>true</code>.</p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>Default value</strong>: <code>1</code></p></td>
+     <td><p>Set to 2-5x the desired <em>top_k</em> for good recall-performance balance. Higher values improve recall but increase computation cost.</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_batch_search</code></p></td>
+     <td><p>Whether to enable batch optimization for multiple simultaneous queries.</p></td>
+     <td><p>true, false</p></td>
+     <td><p>Use <code>true</code> when searching with multiple queries simultaneously for better throughput. Use <code>false</code> for single-query scenarios to reduce memory overhead.</p></td>
+   </tr>
+</table>
+
+</NextChannel>

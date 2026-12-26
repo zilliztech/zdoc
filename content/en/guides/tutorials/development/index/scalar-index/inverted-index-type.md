@@ -22,7 +22,19 @@ import TabItem from '@theme/TabItem';
 
 # INVERTED
 
+<NextChannel action="exclude">
+
 `INVERTED` maps field values to the entities containing them to accelerate scalar filtering.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+`INVERTED` is a general-purpose scalar index that maps each distinct field value to the entities containing it. Instead of scanning every entity during scalar filtering, it looks up matching entity IDs directly from these value-to-entity mappings.
+
+Use `INVERTED` to accelerate filtering across common scalar fields, high-cardinality fields with many distinct values, `ARRAY` elements, and typed `JSON` paths. This page covers supported targets and filters, memory considerations, and index creation.
+
+</NextChannel>
 
 ## Overview\{#overview}
 

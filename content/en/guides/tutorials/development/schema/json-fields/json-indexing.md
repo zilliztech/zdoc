@@ -25,6 +25,29 @@ JSON path indexes accelerate filters on selected keys in a [JSON field](./json-f
 
 For documents with diverse query paths, consider [JSON Shredding](./json-shredding).
 
+<NextChannel action="include">
+
+## Legacy JSON flat index definitions\{#legacy-json-flat-index-definitions}
+
+Milvus versions before v3.0.x could build a single flat index over an entire JSON field by setting `json_cast_type` to `JSON` with no `json_path` (or with a subtree path). Clusters compatible with Milvus v3.0.x no longer build physical indexes of this kind, but they keep old definitions working:
+
+- Existing `json_cast_type=JSON` definitions remain visible and are preserved as-is, including their names and parameters. Creating such an index succeeds with a deprecation hint, but no per-segment index is built and none is loaded at query time.
+- Index descriptions still report these definitions as `Finished` with `indexed_rows` equal to `total_rows` and `pending_index_rows` of `0`. For legacy flat definitions, completion only means the request required no build — it is **not** evidence that a loadable index artifact exists.
+- Filters on paths covered only by a legacy flat definition are answered by the next available mechanism: a typed JSON path index where one exists, then JSON key statistics or [JSON Shredding](./json-shredding) where enabled, and otherwise a scan of the raw JSON.
+
+If your collection carries legacy `json_cast_type=JSON` definitions, migrate the paths you actually filter on:
+
+1. List the index definitions on the JSON field and identify entries whose `json_cast_type` is `JSON`.
+2. Collect the JSON paths your query filters use and the value type stored at each path.
+3. Create strongly typed path indexes for those paths, following [Before you create an index](#before-you-create-an-index). Use the cast that matches the stored values, and a cast function such as `STRING_TO_DOUBLE` where values need conversion at index time.
+4. Verify each new index builds normally: `indexed_rows` increases until it reaches `total_rows`, and `pending_index_rows` returns to `0`.
+5. When filters touch many distinct or unpredictable paths, evaluate [JSON Shredding](./json-shredding) instead of maintaining one index per path.
+6. Optionally drop legacy flat definitions that no path relies on. This removes the misleading `Finished` report and does not affect typed path indexes on the same field.
+
+Typed path indexes — everything documented on this page — continue to build physical indexes and are unaffected by this change. Note that fallback execution does not reproduce every legacy flat-index result on edge cases such as empty strings, duplicate keys, or unusual numeric values, so validate critical filters after migrating.
+
+</NextChannel>
+
 <a id="index-type-overview"></a>
 <a id="Index-type-overview"></a>
 
@@ -87,6 +110,7 @@ Check these conditions before creating an index:
 Availability of the options marked * depends on your cluster's service-managed configuration. Where supported, specify `BITMAP` or `STL_SORT` when you require that layout, or request `AUTOINDEX` for service-managed selection. For Cloud's automatic-selection policy, see [AUTOINDEX behavior](./scalar-index-overview#autoindex-behavior).
 
 <a id="supported-filters"></a>
+
 <details id="Supported-filters">
 <summary><strong>JSON filter execution details</strong></summary>
 
@@ -1441,7 +1465,6 @@ export stringToDoubleIndex='{
 
 For conversion and skipped-value behavior, see [Understand cast types](#understand-cast-types).
 
-
 ### Apply the index\{#apply-the-index}
 
 After adding all your index parameters, apply them to your collection:
@@ -1707,7 +1730,17 @@ Sample response:
 }
 ```
 
+<NextChannel action="exclude">
+
 Once `state` reports `Finished`, the index is available to queries with compatible filters.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+Once `state` reports `Finished`, the index is available to queries with compatible filters. For legacy `json_cast_type=JSON` definitions, a `Finished` report does not indicate a physical index; see [Legacy JSON flat index definitions](#legacy-json-flat-index-definitions).
+
+</NextChannel>
 
 For `AUTOINDEX` entries, the `index_type` field in this response is reported as `AUTOINDEX`. The response does not identify the underlying index layout. For the selection rules, see [AUTOINDEX behavior](./scalar-index-overview#autoindex-behavior); the [path and cast requirements](#index-requirements) still apply.
 
@@ -1715,6 +1748,7 @@ For `AUTOINDEX` entries, the `index_type` field in this response is reported as 
 <a id="FAQ"></a>
 
 <a id="how-do-i-tune-autoindexs-bitmap-vs-stlsort-threshold"></a>
+
 <details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">
 <summary><strong>Advanced: Tune automatic selection for a JSON path</strong></summary>
 

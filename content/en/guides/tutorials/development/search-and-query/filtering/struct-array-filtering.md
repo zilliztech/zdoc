@@ -30,7 +30,6 @@ StructArray filtering has two operator families and a set of row-level path pred
 
 Use scalar subfields, and array subfields, in StructArray operators. Vector subfields are used by vector search paths and are not scalar predicate inputs.
 
-
 ## When to use which operator\{#when-to-use-which-operator}
 
 Choose an operator according to your filtering goal:
@@ -253,7 +252,6 @@ Positional paths support comparison, `in`, `not in`, and chained range predicate
 
 A positional path can also reference a scalar `ARRAY` subfield. `chunks[0][tags]` is the inner array of the first Struct element. It supports `==` and `!=` with an array literal, `array_contains`, `array_contains_any`, `array_contains_all`, and `array_length`. Comparison operators, `in`, `like`, and arithmetic on it are rejected.
 
-
 ```python
 # The first chunk is tagged "tuning".
 array_contains(chunks[0][tags], "tuning")
@@ -343,13 +341,11 @@ The `$[...]` syntax represents the scalar value of the current Struct element. P
 | Any element-nullable subfield | `$[subfield] is null` and `$[subfield] is not null` test whether the value in the current Struct element is null. On a subfield that cannot hold null values, `is null` is always false. |
 | Vector subfields | Not supported as `$[...]` scalar predicate inputs, except `$[emb] is null` and `$[emb] is not null` on an element-nullable vector subfield. Use vector subfields through EmbeddingList search or element-level vector search instead. |
 
-
 Logical operators such as `&&`, `||`, and `!` apply to predicate expressions. For example, write `!($[has_code] == true)` instead of `!$[has_code]`.
 
 ## Null values in element-level predicates\{#null-values-in-element-level-predicates}
 
 An element-nullable subfield can hold a null value in a Struct element. Null values follow three-valued logic in StructArray predicates:
-
 
 - A comparison, `in`, `like`, or arithmetic predicate on a null subfield value is unknown rather than false. `&&`, `\|\|`, and `!` propagate unknown results, so `!($[lang] == "en")` is still unknown when `$[lang]` is null.
 
@@ -374,9 +370,68 @@ MATCH_ANY(chunks, array_contains($[tags], "tuning"))
 
 Row-level positional paths follow the same rule: `chunks[0][lang] == "en"` is unknown when the `lang` value of the first element is null, when the entity has no element at that position, or when the StructArray field is null, so the entity does not match.
 
+<NextChannel action="include">
+
+### Find entities with missing vectors in StructArray elements\{#find-entities-with-missing-vectors-in-structarray-elements}
+
+Suppose each product stores pieces of its description in a StructArray field named `chunks`. Each chunk has a vector subfield named `embedding` that allows NULL when its vector is missing. Product A has two chunks and one is missing its vector. Both chunks for product B have vectors.
+
+For schema setup, see [Allow null values in Struct elements](./create-struct-array#allow-null-values-in-struct-elements).
+
+To find products with at least one chunk missing its vector, pass this filter to `query()`.
+
+```text
+MATCH_ANY(chunks, $[embedding] IS NULL)
+```
+
+`$[embedding]` refers to the vector in the current chunk. `MATCH_ANY` selects a product when at least one of its chunks has a NULL vector. The query returns product A.
+
+## Text matching on VARCHAR subfields\{#text-matching-on-varchar-subfields}
+
+On clusters compatible with Milvus v3.0.x, a scalar `VARCHAR` subfield configured with both `enable_analyzer=True` and `enable_match=True` supports `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` inside `element_filter` and all five `MATCH_*` quantifiers (`MATCH_ANY`, `MATCH_ALL`, `MATCH_LEAST`, `MATCH_MOST`, and `MATCH_EXACT`).
+
+These functions accept the same analyzer configuration and parameters—such as `minimum_should_match`, phrase `slop`, and `max_edit_distance`, all of which must be integers—as top-level `VARCHAR` fields:
+
+```python
+# Keyword match with minimum_should_match
+element_filter(chunks, TEXT_MATCH($[text], "vector index", minimum_should_match=2))
+
+# A review element must be English AND contain the exact phrase
+MATCH_ANY(reviews, $[lang] == "en" && PHRASE_MATCH($[body], "new york"))
+
+# Phrase match with slop combined with another subfield predicate
+MATCH_ANY(chunks, $[section] == "index" && PHRASE_MATCH($[text], "vector index", 2))
+
+# Exact count of elements matching a phrase
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], "hybrid search", 1), threshold=1)
+
+# Fuzzy text match with max_edit_distance
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], "vectro", max_edit_distance=1))
+```
+
+Keep the following behavior and constraints in mind:
+
+- **Same-element conditions**: When an `element_filter` or `MATCH_*` predicate combines several subfield conditions with `&&`, all conditions must be satisfied by the same Struct element. `MATCH_ANY(reviews, $[lang] == "en" && PHRASE_MATCH($[body], "new york"))` selects an entity only when one review element has `lang` set to `"en"` and its `body` contains the exact phrase `"new york"`. An English review with a different body plus a separate review whose body contains the phrase do not match the filter.
+
+- **Per-element indexing and phrase isolation**: Each Struct element is indexed as its own document in element-offset order. Phrase positions are isolated within individual elements, so a phrase cannot match across two separate elements at any slop value. For example, review bodies `"new"` and `"york"` stored in two separate elements never satisfy `PHRASE_MATCH($[body], "new york")`.
+
+- **Null and empty-array semantics**: A null subfield value keeps its element position and validity, and follows the element-level null rules above: the predicate is unknown and the enclosing quantifier counts the element as a miss (see [Null values in element-level predicates](#null-values-in-element-level-predicates)). An empty StructArray contributes zero elements, and `MATCH_ANY` returns `false` while `MATCH_ALL` returns `true` on it.
+
+- **Added subfields**: Text match also works on a scalar `VARCHAR` subfield added to an existing collection with the analyzer flags set. Struct elements that predate the subfield read as null values and never match a text predicate.
+
+- **Analyzers**: Configure a single analyzer with `analyzer_params`. `multi_analyzer_params` is not supported on StructArray `VARCHAR` subfields, and text highlighting (`LexicalHighlighter`) is not supported on them either.
+
+- **Scope**: Text match functions are supported only on scalar `VARCHAR` subfields of a StructArray inside `element_filter` or `MATCH_*`. They are not supported on top-level `Array<VARCHAR>` fields, nested array subfields, or `$[subfield]` expressions outside `element_filter` / `MATCH_*`.
+
+- **Legacy collections**: `VARCHAR` subfields created before StructArray text-match support that had `enable_analyzer` or `enable_match` stored remain inactive.
+
+</NextChannel>
+
 ## Unsupported predicates\{#unsupported-predicates}
 
 Element-level `$[...]` predicates do not support:
+
+<NextChannel action="exclude">
 
 - Text match functions, such as `text_match(field, "...")` or `phrase_match(field, "...")`.
 
@@ -396,6 +451,29 @@ Element-level `$[...]` predicates do not support:
 - Field-level vector predicates.
 
 - Generic filter function calls unless the specific function signature and execution path explicitly support StructArray element-level predicates.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- JSON path syntax, `exists` on JSON paths, or JSON functions such as `json_contains`, `json_contains_all`, or `json_contains_any`.
+
+- Array container functions such as `array_contains`, `array_contains_all`, `array_contains_any`, or `array_length` on `$[subfield]` of a scalar subfield. Use these functions on a subfield path such as `chunks[section]` in a row-level predicate instead. They are supported on `$[tags]` for scalar `ARRAY` subfields.
+
+
+- A subscript into an array subfield, such as `$[tags][0]`, and `like` on `$[tags]`.
+
+- Geometry / GIS functions.
+
+- Timestamptz expressions.
+
+- `random_sample(...)`.
+
+- Field-level vector predicates.
+
+- Generic filter function calls unless the specific function signature and execution path explicitly support StructArray element-level predicates.
+
+</NextChannel>
 
 ## Syntax rules\{#syntax-rules}
 

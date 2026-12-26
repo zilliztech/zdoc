@@ -16,6 +16,7 @@ custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/u
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -43,6 +44,18 @@ Although the same load request applies to both external and managed collections,
 ## Load Collection\{#load-collection}
 
 When you load a collection, Zilliz Cloud loads the index files and the raw data of all fields into memory for rapid response to searches and queries. Entities inserted after a collection load are automatically indexed and loaded.
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="Notes">
+
+After a cluster restart, collections that were previously loaded are reloaded automatically — you do not need to load them again. Collections that were released before the restart remain released until you explicitly load them.
+
+Searches and queries may be temporarily unavailable while a collection reloads. Use `get_load_state()` to confirm that the collection is `Loaded` before resuming searches and queries.
+
+</Admonition>
+
+</NextChannel>
 
 The following code snippets demonstrate how to load a collection.
 
@@ -772,4 +785,3 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
-

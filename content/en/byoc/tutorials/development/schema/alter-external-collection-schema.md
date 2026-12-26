@@ -16,6 +16,7 @@ custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/u
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -23,14 +24,38 @@ import TabItem from '@theme/TabItem';
 
 External data sources often evolve after you create an external collection. For example, a lakehouse table that already stores embeddings might later include a new scalar field, such as a score, category, or timestamp, that you want to return in query results or use in filters.
 
+<NextChannel action="exclude">
+
 Instead of recreating the external collection or copying the source data into Zilliz Cloud, add a Zilliz Cloud field that maps to the existing field in the external data source. After adding the field, refresh the external collection so the new field can be used in queries and searches.
 
+</NextChannel>
+
+<NextChannel action="include">
+
+Instead of recreating the external collection or copying the source data into Zilliz Cloud, add a Zilliz Cloud field that maps to the existing field in the external data source. After adding the field, refresh the external collection so the new field can be used in queries and searches. You can also add a subfield to an existing StructArray field to expose a child column that the source data provides.
+
+</NextChannel>
+
 ## Limits\{#limits}
+
+<NextChannel action="exclude">
 
 - External collections currently support adding fields after creation. Other schema changes, such as dropping fields, renaming fields, changing field data types, changing vector dimensions, or remapping `external_field`, are not supported.
 - You can only add a field that already exists in the external data source. This operation maps an existing external field to a Zilliz Cloud field. It does not create a new field in the external data source or backfill source data.
 - Adding `SPARSE_FLOAT_VECTOR` fields to an existing external collection is not supported.
 - Adding StructArray fields to an existing external collection is not supported. If your external collection needs a StructArray field, define it in the collection schema when you create the collection.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- External collections currently support adding fields after creation. Other schema changes, such as dropping fields, renaming fields, changing field data types, changing vector dimensions, or remapping `external_field`, are not supported.
+- You can only add a field that is backed by a column in the external data source. This operation maps an existing external field to a Zilliz Cloud field. It does not create a new field in the external data source or backfill source data. You may declare the field before the source data provides the column. For an added StructArray subfield, the refresh validates every source file for a compatible child column before publishing the mapping and fails otherwise. For an added top-level field, the refresh validates only the first source file: ensure that every source file contains a compatible top-level column before you refresh, because a refresh can create new segments in which only the first carries data for the added field.
+- You can add a precomputed sparse vector field to an existing external collection: declare it nullable, map it to the source column with `external_field`, and refresh the collection. You cannot add a BM25 function and its output field after creation, although an external collection can define a BM25 function and its sparse output field when it is created (for example, in the Parquet format).
+- Adding a whole StructArray field to an existing external collection is supported only in collections that use the `milvus-table` format on clusters compatible with Milvus v3.0.x. The field does not need to exist in the source snapshot yet: you can declare it ahead of the source data, and the refresh binds it to the source column and validates the source files. External collections in other formats do not support adding a whole StructArray field: define it in the collection schema when you create the collection. For details, see [Add a whole StructArray field](#add-a-whole-structarray-field).
+- External collections that use the `parquet`, `lance-table`, `vortex`, or `iceberg-table` format also support adding a subfield to an existing StructArray field on clusters compatible with Milvus v3.0.x (`milvus-table` supports this on clusters compatible with Milvus v3.0.x as well). Adding a subfield follows the same rules as in managed collections: use the `structArray[subfield]` path as the field name, declare the subfield nullable, and map it to the source child with the same name. Subfield renaming is not supported. For details, see [Add a subfield to an existing StructArray field](#add-a-subfield-to-an-existing-structarray-field).
+
+</NextChannel>
 
 ## Add a field\{#add-a-field}
 
@@ -41,6 +66,8 @@ Unlike managed collections, values for the added field are read from the externa
 ### Add a scalar field\{#add-a-scalar-field}
 
 Use `add_collection_field()` to add a scalar field when you want to return the field in query results or use it in filters. The following example adds a `score` field that maps to the `score` field in the external data source.
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -168,6 +195,142 @@ await client.addCollectionField({
 
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import DataType, MilvusClient
+
+client = MilvusClient(
+    uri="YOUR_CLUSTER_ENDPOINT",
+    token="YOUR_CLUSTER_TOKEN",
+)
+
+client.add_collection_field(
+    collection_name="product_embeddings",
+    field_name="score",
+    data_type=DataType.DOUBLE,
+    nullable=True,
+    # highlight-next-line
+    external_field="score",
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+// Note: milvus-sdk-java does not support adding a field to an
+// external collection as of v3.0.10 (addCollectionField() routes through
+// AlterCollectionSchema, which rejects external collections).
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+// Note: The Go SDK does not support adding a field to an external
+// collection as of client/v3.0.0 (AddCollectionField() routes through
+// AlterCollectionSchema, which rejects external collections).
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2 as sdk;
+use milvus::v2::error::Result;
+use milvus::v2::prelude::*;
+
+let client = ClientV2::new(
+    &ConnectConfig::new()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN"),
+).await?;
+
+client.add_collection_field(
+    sdk::request::collection::AddCollectionFieldRequest::builder()
+        .collection_name("product_embeddings")
+        .field(
+            sdk::FieldSchema::new()
+                .name("score")
+                .data_type(sdk::DataType::Double)
+                .nullable(true)
+                .external_field("score"),
+        )
+        .build()?,
+).await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+// Note: milvus-sdk-cpp does not support adding a field to an external
+// collection as of v3.0.3 (AddCollectionField() routes through
+// AlterCollectionSchema, which rejects external collections).
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const { MilvusClient, DataType } = require("@zilliz/milvus2-sdk-node");
+
+const address = "YOUR_CLUSTER_ENDPOINT";
+const token = "YOUR_CLUSTER_TOKEN";
+const client = new MilvusClient({address, token});
+
+await client.addCollectionField({
+   collection_name: 'product_embeddings',
+   field: {
+     name: 'score',
+     data_type: DataType.Double,
+     nullable: true,
+     external_field: 'score',
+   },
+ });
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+// Note: milvus-sdk-csharp does not support adding a field to an external
+// collection as of v3.0.0 (AddCollectionFieldAsync cannot set the
+// external_field mapping).
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Note: The RESTful API does not support adding a field to an external
+# collection (POST /v2/vectordb/collections/fields/add routes through
+# AlterCollectionSchema, which rejects external collections). This applies
+# to external collections in formats other than milvus-table. To add a
+# StructArray field to a milvus-table external collection, use
+# POST /v2/vectordb/collections/struct_fields/add instead. See
+# Add a StructArray field for details.
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
 In this example, `score` is the Zilliz Cloud field name and `external_field="score"` maps it to the `score` field in the external data source. Set `nullable=True` because the field is added after the collection has already been created.
 
 ### Add a vector field\{#add-a-vector-field}
@@ -175,6 +338,8 @@ In this example, `score` is the Zilliz Cloud field name and `external_field="sco
 You can also add a vector field if the external data source already contains the vector values. Set the vector `data_type` and `dim` to match the vector field in the external data source.
 
 The following example adds a dense vector field named `image_embedding_v2`.
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -282,7 +447,122 @@ await client.addCollectionField({
 
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+client.add_collection_field(
+    collection_name="product_embeddings",
+    field_name="image_embedding_v2",
+    data_type=DataType.FLOAT_VECTOR,
+    dim=768,
+    nullable=True,
+    # highlight-next-line
+    external_field="image_embedding_v2",
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+// Note: milvus-sdk-java does not support adding a field to an
+// external collection as of v3.0.10 (addCollectionField() routes through
+// AlterCollectionSchema, which rejects external collections).
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+// Note: The Go SDK does not support adding a field to an external
+// collection as of client/v3.0.0 (AddCollectionField() routes through
+// AlterCollectionSchema, which rejects external collections).
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+client.add_collection_field(
+    sdk::request::collection::AddCollectionFieldRequest::builder()
+        .collection_name("product_embeddings")
+        .field(
+            sdk::FieldSchema::new()
+                .name("image_embedding_v2")
+                .data_type(sdk::DataType::FloatVector)
+                .dimension(768)
+                .nullable(true)
+                .external_field("image_embedding_v2"),
+        )
+        .build()?,
+).await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+// Note: milvus-sdk-cpp does not support adding a field to an external
+// collection as of v3.0.3 (AddCollectionField() routes through
+// AlterCollectionSchema, which rejects external collections).
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+await client.addCollectionField({
+   collection_name: 'product_embeddings',
+   field: {
+     name: 'image_embedding_v2',
+     data_type: DataType.FloatVector,
+     dim: 768,
+     nullable: true,
+     external_field: 'image_embedding_v2',
+   },
+ });
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+// Note: milvus-sdk-csharp does not support adding a field to an external
+// collection as of v3.0.0 (AddCollectionFieldAsync cannot set the
+// external_field mapping).
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Note: The RESTful API does not support adding a field to an external
+# collection (POST /v2/vectordb/collections/fields/add routes through
+# AlterCollectionSchema, which rejects external collections). This applies
+# to external collections in formats other than milvus-table.
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
 If you plan to run vector search on the added vector field, create an index for the field before refreshing the external collection.
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -447,3 +727,261 @@ curl --request POST \
 </TabItem>
 
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+index_params = client.prepare_index_params()
+
+index_params.add_index(
+    field_name="image_embedding_v2",
+    index_type="AUTOINDEX",
+    metric_type="COSINE",
+)
+
+client.create_index(
+    collection_name="product_embeddings",
+    index_params=index_params,
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.index.request.CreateIndexReq;
+import java.util.Collections;
+import io.milvus.v2.service.utility.request.RefreshExternalCollectionReq;
+import io.milvus.v2.service.utility.response.RefreshExternalCollectionResp;
+
+ConnectConfig connectConfig = ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
+        .build();
+MilvusClientV2 client = new MilvusClientV2(connectConfig);
+
+IndexParam indexParam = IndexParam.builder()
+        .fieldName("image_embedding_v2")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .metricType(IndexParam.MetricType.COSINE)
+        .build();
+client.createIndex(CreateIndexReq.builder()
+        .collectionName("product_embeddings")
+        .indexParams(Collections.singletonList(indexParam))
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+    APIKey:  "YOUR_CLUSTER_TOKEN",
+})
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+defer client.Close(ctx)
+
+_, err = client.CreateIndex(ctx, milvusclient.NewCreateIndexOption(
+    "product_embeddings", "image_embedding_v2",
+    index.NewAutoIndex(index.MetricType(entity.COSINE))))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+client.create_index(
+    sdk::request::index::CreateIndexRequest::builder()
+        .collection_name("product_embeddings")
+        .index_param(
+            sdk::IndexParam::new()
+                .field_name("image_embedding_v2")
+                .index_type(sdk::IndexType::AutoIndex)
+                .metric_type(sdk::MetricType::Cosine),
+        )
+        .build()?,
+).await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include 
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT").WithToken("YOUR_CLUSTER_TOKEN"));
+if (!status.IsOk()) {
+    std::cout CreateIndex(milvus::CreateIndexRequest()
+                                 .WithCollectionName("product_embeddings")
+                                 .AddIndex(std::move(index_desc)));
+if (!status.IsOk()) {
+    std::cout RefreshExternalCollection(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+await client.refreshExternalCollection({
+   collection_name: 'product_embeddings',
+ });
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+RefreshExternalCollectionResp resp = await client.RefreshExternalCollectionAsync(
+    new RefreshExternalCollectionReq
+    {
+        CollectionName = "product_embeddings"
+    });
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/external_collection/refresh" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_embeddings"
+}' 
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+If the external collection is loaded, release and reload it after the refresh completes so the added field becomes queryable.
+
+</Admonition>
+
+## Add a StructArray field\{#add-a-structarray-field}
+
+You can extend the StructArray schema of an external collection after creation in two ways, depending on the source format:
+
+- **Add a whole StructArray field** by mapping it to a StructArray field in the source snapshot schema through `external_field`. This is supported only in `milvus-table` external collections on clusters compatible with Milvus v3.0.x.
+- **Add a subfield to an existing StructArray field** by using the `structArray[subfield]` path as the field name. The subfield maps to the source child with the same name and must be nullable. On clusters compatible with Milvus v3.0.x, this is supported in external collections that use the `parquet`, `lance-table`, `vortex`, or `iceberg-table` format, in addition to `milvus-table`.
+
+### Add a whole StructArray field\{#add-a-whole-structarray-field}
+
+In a `milvus-table` external collection, you can add a whole StructArray field after creation, on clusters compatible with Milvus v3.0.x, by mapping it to a StructArray field in the source snapshot schema through `external_field`. The field does not need to exist in the source snapshot yet: you can declare it ahead of the source data. At refresh time, the refresh binds the field to the source column and validates the source files; if the source snapshot still does not provide the column, the refresh job fails and the previous revision stays live. After the field is added, refresh the external collection and release and reload it, as described above.
+
+The following example adds a whole StructArray field named `extra` that maps to the `extra` field in the source snapshot.
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/struct_fields/add" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "snapshot_external_collection",
+    "schema": {
+        "fieldName": "extra",
+        "dataType": "Array",
+        "elementDataType": "Struct",
+        "externalField": "extra",
+        "nullable": true,
+        "fields": [
+            {"fieldName": "weight", "dataType": "Array", "elementDataType": "Double", "elementTypeParams": {"max_capacity": "8"}}
+        ]
+    }
+}'
+```
+
+### Add a subfield to an existing StructArray field\{#add-a-subfield-to-an-existing-structarray-field}
+
+On clusters compatible with Milvus v3.0.x, external collections backed by Parquet, Lance, Vortex, and Iceberg sources support adding a subfield to a StructArray field that already exists in the collection schema. The `milvus-table` format supports this on clusters compatible with Milvus v3.0.x as well.
+
+As in managed collections, call `add_collection_field()` with the `structArray[subfield]` path as the field name and declare the subfield nullable. The subfield reads the source child with the same name under the mapped source column of the parent StructArray field. In external collections that use a format other than `milvus-table`, set `external_field` on the new subfield to either the child column name or its full path `parent_external_field[child]`. Omitting `external_field` also resolves the mapping to the same-named child of the parent's source column. Subfield renaming is not supported. On the RESTful API, use `POST /v2/vectordb/collections/fields/add` with the same bracket path as the field name (e.g. `metadata[tag]`) and set `externalField` to the source child column. The RESTful request has no SDK conveniences, so declare the subfield type explicitly: set `dataType` to `Array` with `elementDataType` set to the child data type (e.g. `VarChar`), and set `elementNullable` to `true`. Omit `nullable`: the server takes the subfield's row-level nullability from the parent StructArray field, and rejects a request that sets `nullable` on a subfield of a non-nullable parent.
+
+In a `milvus-table` external collection, the subfield does not need to exist in the source snapshot yet either: you can declare it ahead of the source data, and the refresh binds it to the source child and validates the source files, failing if the source does not provide the child column. The following example adds a `tag` subfield to the existing `metadata` StructArray field.
+
+```python
+client.add_collection_field(
+    collection_name="snapshot_external_collection",
+    field_name="metadata[tag]",
+    data_type=DataType.VARCHAR,
+    max_length=64,
+    nullable=True,
+)
+```
+
+After the subfield is added, refresh the external collection and release and reload it, as described above.
+
+In external collections that use other formats, the child column can arrive later with a source refresh: the schema change succeeds even if the source does not provide the column yet. The following example adds a nullable `tag` subfield of type `VARCHAR` to the existing `metadata` StructArray field of an external collection backed by a Parquet source.
+
+```python
+client.add_collection_field(
+    collection_name="product_embeddings",
+    field_name="metadata[tag]",
+    data_type=DataType.VARCHAR,
+    max_length=64,
+    nullable=True,
+    # highlight-next-line
+    external_field="tag",
+)
+```
+
+Here, `metadata[tag]` is the Zilliz Cloud subfield path and `external_field="tag"` maps it to the child column `tag` under the source column that the `metadata` StructArray field maps to. If the parent is mapped to a renamed source column, such as `doc_meta`, the mapping resolves to `doc_meta[tag]`, and the source must provide `tag` under `doc_meta`. Until a successful refresh publishes the new mapping, queries and searches that reference `metadata[tag]` fail with an error asking you to refresh the external collection and reload it, while the existing subfields of `metadata` keep working.
+
+Make the new subfield queryable as follows:
+
+1. Refresh the external collection as described above. Before publishing a new revision, the refresh validates every source file against the StructArray schema. If a source file does not contain the child column, or its data type is incompatible with the declared subfield, the refresh job fails and reports the reason, and the previous revision stays live: existing subfields keep working, and you can fix the source data and refresh again. When the source files of a retained segment already contain the child column, the refresh only updates the field bindings of that segment.
+2. Release and reload the collection if it is loaded, as described above, so the updated revision becomes visible.
+
+<Admonition type="info" icon="📘" title="Notes">
+
+If you plan to run vector search on a vector subfield, such as an `ArrayOfVector` subfield, create an index for it after the refresh succeeds and before reloading the collection.
+
+</Admonition>
+
+For `parquet`, `lance-table`, `vortex`, and `iceberg-table` external collections, adding a whole StructArray field is still not supported: define the StructArray field in the collection schema when you create the collection. For details, see [Use a StructArray field in an external collection](./create-struct-array#use-a-structarray-field-in-an-external-collection).
+
+</NextChannel>

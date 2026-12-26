@@ -547,6 +547,83 @@ filter='color in ["red", "green", "blue"]'
 
 </Tabs>
 
+<NextChannel action="include">
+
+If the left-hand side is a JSON key that is missing from an entity, both `in` and `not in` evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — `metadata["k"] not in ["a", "b"]` does not match entities whose `metadata` field lacks the key `k`. For details, refer to [Nullable Fields](./nullable-fields).
+
+To match entities that lack the key as well as entities whose key value is outside the list, combine a key-existence check with `not in`:
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+String filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+filter := "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])"
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])';
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+filter='(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+</TabItem>
+
+</Tabs>
+
+The `exists` operator tests whether a JSON key is present in an entity, so this filter matches entities whose `metadata` field lacks the key `k`, plus entities whose `k` value is not in the list.
+
+</NextChannel>
+
 ## Pattern matching operators\{#pattern-matching-operators}
 
 Pattern matching operators help filter string values based on wildcard patterns or regular expressions.
@@ -1418,9 +1495,24 @@ Starting in Milvus 3.0.3, the operators also support ordinary vector fields: `FL
 
 The operators are case-insensitive: `IS NULL` and `is null` are equivalent, as are `IS NOT NULL` and `is not null`.
 
+<NextChannel action="exclude">
+
 ### Example: Find entities with missing or available values\{#example-find-entities-with-missing-or-available-values}
 
 Assume a collection named `products` is indexed and loaded. The collection has an `INT64` primary key named `id`, a nullable `VARCHAR` field named `category`, and a nullable, three-dimensional `FLOAT_VECTOR` field named `embedding`. It already contains the following entities:
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<a id="example-find-entities-with-missing-or-available-values"></a>
+<a id="Example-Find-entities-with-missing-or-available-values"></a>
+
+### Example: Find entities with missing vectors\{#example-find-entities-with-missing-vectors}
+
+Suppose you add products to a collection before generating their vectors. In this example, the `products` collection is indexed and loaded. It has an `INT64` primary key named `id`, a nullable `VARCHAR` field named `category`, and a nullable, three-dimensional `FLOAT_VECTOR` field named `embedding`. The following table shows which products have a vector.
+
+</NextChannel>
 
 | `id` | `category` | `embedding` |
 | --- | --- | --- |
@@ -1430,7 +1522,17 @@ Assume a collection named `products` is indexed and loaded. The collection has a
 
 Collection creation and data insertion are omitted. For those steps, see [Nullable Fields](./nullable-fields).
 
+<NextChannel action="exclude">
+
 To find entities that still need an embedding, query for `embedding IS NULL`. Adjust the connection settings for your server.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+To find products that still need a vector, call `query()` with the filter `embedding IS NULL`. Replace `embedding` with your vector field name and adjust the connection settings for your server. In this example, the query returns ID `3` because that product's vector is NULL.
+
+</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1653,6 +1755,12 @@ Replace the `filter` in the same query to check either field or combine conditio
 | `embedding IS NULL` | `3` | Find entities without an embedding |
 | `embedding IS NOT NULL` | `1`, `2` | Find entities with an embedding |
 | `category IS NOT NULL AND embedding IS NOT NULL` | `1` | Find entities with both values |
+
+<NextChannel action="include">
+
+If each product has several chunks and each chunk stores its own vector, use a [StructArray filter to find products with a missing chunk vector](./struct-array-filtering#find-entities-with-missing-vectors-in-structarray-elements).
+
+</NextChannel>
 
 <a id="regular-scalar-fields-with-null-values"></a>
 <a id="Regular-scalar-fields-with-null-values"></a>

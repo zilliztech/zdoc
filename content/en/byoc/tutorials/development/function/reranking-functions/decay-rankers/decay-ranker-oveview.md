@@ -215,6 +215,8 @@ Before using decay functions, you must first create a collection with appropriat
 
 To implement decay ranking, first define a `Function` object with the appropriate configuration:
 
+<NextChannel action="exclude">
+
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -370,6 +372,206 @@ var rerank = new DecayRerank("time_decay")     // Function identifier
 
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import Function, FunctionType
+import datetime
+
+# Create a decay function for timestamp-based decay
+# Note: All time parameters must use the same unit as your collection data
+rerank = Function(
+    name="time_decay",                  # Function identifier
+    input_field_names=["timestamp"],    # Numeric field to use for decay
+    function_type=FunctionType.RERANK,  # Must be set to RERANK for decay rankers
+    params={
+        "reranker": "decay",            # Specify decay reranker. Must be "decay"
+        "function": "gauss",            # Choose decay function type: "gauss", "exp", or "linear"
+        "origin": int(datetime.datetime(2025, 1, 15).timestamp()),    # Reference point (seconds)
+        "scale": 7 * 24 * 60 * 60,      # 7 days in seconds (must match collection data unit)
+        "offset": 24 * 60 * 60,         # 1 day no-decay zone (must match collection data unit)
+        "decay": 0.5                    # Half score at scale distance
+    }
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.ranker.DecayRanker;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.Collections;
+
+ZonedDateTime zdt = ZonedDateTime.of(2025, 1, 25, 0, 0, 0, 0, ZoneId.systemDefault());
+
+DecayRanker rerank = DecayRanker.builder()
+        .name("time_decay")
+        .inputFieldNames(Collections.singletonList("timestamp"))
+        .function("gauss")
+        .origin(zdt.toInstant().getEpochSecond())
+        .scale(7 * 24 * 60 * 60)
+        .offset(24 * 60 * 60)
+        .decay(0.5)
+        .build();
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import "github.com/milvus-io/milvus/client/v3/entity"
+
+rerank := entity.NewFunction().
+    WithName("time_decay").
+    WithInputFields("timestamp").
+    WithType(entity.FunctionTypeRerank).
+    WithParam("reranker", "decay").
+    WithParam("function", "gauss").
+    WithParam("origin", 1735689600).
+    WithParam("scale", 7*24*60*60).
+    WithParam("offset", 24*60*60).
+    WithParam("decay", 0.5)
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let config = ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN");
+let client = ClientV2::new(&config).await?;
+
+let rerank = DecayRerank::new()
+    .function(Function::new()
+        .name("time_decay")
+        .input_fields(["timestamp"])
+        .function_type(FunctionType::Rerank)
+        .param("reranker", "decay"))
+    .decay_function("gauss")
+    .origin(1735689600)
+    .scale(7 * 24 * 60 * 60)
+    .offset(24 * 60 * 60)
+    .decay(0.5);
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto rerank = std::make_shared<milvus::DecayRerank>("time_decay");
+rerank->AddInputFieldName("timestamp");
+rerank->SetFunction("gauss");
+rerank->SetOrigin(1735689600);
+rerank->SetScale(7 * 24 * 60 * 60);
+rerank->SetOffset(24 * 60 * 60);
+rerank->SetDecay(0.5);
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import {FunctionType } from "@zilliz/milvus2-sdk-node";
+
+const rerank = {
+  name: "time_decay",
+  input_field_names: ["timestamp"],
+  type: FunctionType.RERANK,
+  params: {
+    reranker: "decay",
+    function: "gauss",
+    origin: Math.floor(Date.UTC(2025, 0, 15) / 1000),
+    scale: 7 * 24 * 60 * 60,
+    offset: 24 * 60 * 60,
+    decay: 0.5,
+  },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Types;
+
+// Create a decay function for timestamp-based decay
+// Note: All time parameters must use the same unit as your collection data
+var rerank = new DecayRerank("time_decay")     // Function identifier
+    .WithInputField("timestamp")                // Numeric field to use for decay
+    .WithFunction("gauss")                       // Choose decay function type: "gauss", "exp", or "linear"
+    .WithOrigin(new DateTimeOffset(2025, 1, 15, 0, 0, 0, TimeSpan.Zero).ToUnixTimeSeconds()) // Reference point (seconds)
+    .WithScale(7 * 24 * 60 * 60)                 // 7 days in seconds (must match collection data unit)
+    .WithOffset(24 * 60 * 60)                    // 1 day no-decay zone (must match collection data unit)
+    .WithDecay(0.5f);                            // Half score at scale distance
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "your_collection",
+    "schema": {
+        "autoID": false,
+        "enableDynamicField": false,
+        "fields": [
+            {
+                "fieldName": "id",
+                "dataType": "Int64",
+                "isPrimary": true
+            },
+            {
+                "fieldName": "document",
+                "dataType": "VarChar",
+                "elementTypeParams": {
+                    "max_length": 65535
+                }
+            },
+            {
+                "fieldName": "timestamp",
+                "dataType": "Int64"
+            },
+            {
+                "fieldName": "vector_field",
+                "dataType": "FloatVector",
+                "elementTypeParams": {
+                    "dim": 768
+                }
+            }
+        ]
+    }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
 <table>
    <tr>
      <th><p>Parameter</p></th>
@@ -436,6 +638,8 @@ var rerank = new DecayRerank("time_decay")     // Function identifier
 ### Apply to standard vector search\{#apply-to-standard-vector-search}
 
 After defining your decay ranker, you can apply it during search operations by passing it to the `ranker` parameter:
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -610,3 +814,227 @@ SearchResp results = await client.SearchAsync(new SearchReq
 </TabItem>
 
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+# Use the decay function in standard vector search
+results = milvus_client.search(
+    collection_name,
+    data=[your_query_vector], # Replace with your query vector
+    anns_field="vector_field",
+    limit=10,
+    output_fields=["document", "timestamp"],  # Include the decay field in outputs to see values
+    #  highlight-next-line
+    ranker=rerank,                      # Apply the decay ranker here
+    consistency_level="Strong"
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.service.vector.request.FunctionScore;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.EmbeddedText;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
+import java.util.Collections;
+
+SearchReq searchReq = SearchReq.builder()
+        .collectionName(COLLECTION_NAME)
+        .data(Collections.singletonList(new EmbeddedText("search query")))
+        .annsField("vector_field")
+        .limit(10)
+        .outputFields(Arrays.asList("document", "timestamp"))
+        .functionScore(FunctionScore.builder()
+                .addFunction(rerank)
+                .build())
+        .build();
+SearchResp searchResp = client.search(searchReq);
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+functionScore := entity.NewFunctionScore().AddFunction(rerank)
+
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    collectionName, // collection name
+    10,              // limit
+    []entity.Vector{entity.FloatVector(yourQueryVector)}, // query vector
+).WithANNSField("vector_field").
+    WithFunctionScore(functionScore).
+    WithOutputFields("document", "timestamp"))
+if err != nil {
+    fmt.Println(err.Error())
+    return
+}
+
+fmt.Println(resultSets)
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let function_score = FunctionScore::new().add_function(rerank);
+let request = SearchRequest::builder()
+    .collection_name(collection_name)
+    .vectors(SearchVectors::Float(vec![your_query_vector]))
+    .vector_field("vector_field")
+    .limit(10)
+    .output_fields(vec!["document", "timestamp"])
+    .rerank(function_score)
+    .build()?;
+let resp = client.search(request).await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+auto function_score = std::make_shared<milvus::FunctionScore>();
+function_score->AddFunction(rerank);
+
+auto request = milvus::SearchRequest()
+                   .WithCollectionName(collection_name)
+                   .WithAnnsField("vector_field")
+                   .WithLimit(10)
+                   .WithRerank(function_score)
+                   .AddOutputField("document")
+                   .AddOutputField("timestamp")
+                   .AddFloatVector(your_query_vector);
+
+milvus::SearchResponse response;
+status = client->Search(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const result = await milvusClient.search({
+  collection_name: collection_name,
+  data: [your_query_vector], // Replace with your query vector
+  anns_field: "vector_field",
+  limit: 10,
+  output_fields: ["document", "timestamp"],
+  rerank: rerank,
+  consistency_level: "Strong",
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Responses.Dql;
+using Milvus.Client.V2.Types;
+
+var config = new ConnectConfig
+{
+    Uri = "YOUR_CLUSTER_ENDPOINT",
+    ApiKey = "YOUR_CLUSTER_TOKEN"
+};
+using var client = new MilvusClientV2(config);
+await client.ConnectAsync();
+
+// Use the decay function in standard vector search
+SearchResp results = await client.SearchAsync(new SearchReq
+{
+    CollectionName = collectionName,
+    Vectors = [yourQueryVector], // Replace with your query vector
+    VectorFieldName = "vector_field",
+    Limit = 10,
+    Parameters = new SearchParameters
+    {
+        OutputFields = { "document", "timestamp" },  // Include the decay field in outputs to see values
+        FunctionScoreReranker = rerank,              // Apply the decay ranker here
+        ConsistencyLevel = ConsistencyLevel.Strong
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+# The ranker configuration is passed with the search request
+export rankerFunction='{
+    "name": "time_decay",
+    "type": "Rerank",
+    "inputFieldNames": [
+        "timestamp"
+    ],
+    "outputFieldNames": [],
+    "params": {
+        "reranker": "decay",
+        "function": "gauss",
+        "origin": 1735689600,
+        "scale": 604800,
+        "offset": 86400,
+        "decay": 0.5
+    }
+}'
+
+# A query vector matching the collection dimension
+export QUERY_VECTOR=$(jq -n '[range(768) | 0.01]')
+
+request=$(jq -n \
+--argjson vec "$QUERY_VECTOR" \
+--argjson fn "$rankerFunction" \
+'{
+    collectionName: "your_collection",
+    data: [$vec],
+    annsField: "vector_field",
+    limit: 10,
+    outputFields: ["document", "timestamp"],
+    consistencyLevel: "Strong",
+    functionScore: {functions: [$fn]}
+}')
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d "$request"
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>

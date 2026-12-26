@@ -30,7 +30,6 @@ This feature requires Storage V3. For enablement instructions and compatibility 
 
 </Admonition>
 
-
 ## Overview\{#overview}
 
 In a typical AI data pipeline, users may already have stored their data in Parquet or other formats on their storage system, such as AWS S3. To make Zilliz Cloud consume this externally stored data, users usually need to import it into Zilliz Cloud' own storage using Extract-Transform-Load (ETL) pipelines.
@@ -369,6 +368,47 @@ export schema="{
 - The dynamic field is available only in external collections that use the `milvus-table` format, where the hidden `$meta` column is supplied by the source snapshot. Enabling the dynamic field in an external collection with any other format fails. For details, see [Enable Dynamic Field](./enable-dynamic-field).
 
 </Admonition>
+
+<NextChannel action="include">
+
+### Map precomputed sparse vectors\{#map-precomputed-sparse-vectors}
+
+An external collection can expose a sparse vector field whose values are precomputed in the source data. Declare the field as `SPARSE_FLOAT_VECTOR` and map it to the source column with `external_field` as you would for any other field:
+
+```python
+schema.add_field(
+    field_name="sparse_vec",
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field="sparse_vec" # column name in the external data file
+)
+```
+
+The source column can store sparse vectors in any of the following representations, provided the source file format supports it:
+
+| Representation | Description |
+| --- | --- |
+| Arrow `map<index, weight>` | An Arrow Map column with integer indices and floating-point weights. |
+| Arrow `struct<indices: list<I>, values: list<V>>` | A Struct column with parallel index and weight lists. The child lists may be `list` or `large_list`. |
+| Binary | Raw bytes encoding consecutive `(uint32, float32)` index-weight pairs. A separate `dim` is not required. |
+
+Indices (`I`) may be typed `int32`, `uint32`, `int64`, or `uint64`, and weights (`V`) may be typed `float32` or `float64`.
+
+When the external data is read, rows are normalized to ascending indices without modifying the source files. The following source rows are rejected:
+
+- Rows containing duplicate indices.
+- Rows with an index outside the range `[0, UINT32_MAX)`.
+- Rows with a negative or non-finite weight, or a weight that does not fit a float32.
+- Binary rows that do not contain complete `(uint32, float32)` pairs.
+
+Null handling is permissive on whole rows but strict within them: nullable fields accept null rows, empty rows remain empty sparse vectors, and a non-null Struct whose two child lists are both null also represents an empty vector. However, a Struct with only one null child list, or null indices or weights inside a list, is rejected.
+
+<Admonition type="info" icon="📘" title="Notes">
+
+- Adding a sparse vector field to an already-created external collection follows the same schema-evolution rules as other fields: map it with `external_field` and refresh the collection. For the evolution limits, refer to [Alter External Collection Schema](./alter-external-collection-schema).
+
+</Admonition>
+
+</NextChannel>
 
 ## Step 3: Create a collection\{#step-3-create-a-collection}
 

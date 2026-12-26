@@ -116,7 +116,131 @@ analyzerParams='{
 
 </Tabs>
 
+<NextChannel action="exclude">
+
 The `thai` tokenizer has no configurable parameters.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+The `thai` tokenizer accepts an optional `position_mode` parameter on clusters compatible with Milvus v3.0.x through the object form of `tokenizer`. Possible values:
+
+- `"char"` (default): Token positions count Unicode characters, including the whitespace and punctuation segments that the tokenizer skips out of its output. Phrase and proximity matching therefore behaves as if skipped characters occupy their positions in the text.
+- `"token"`: Token positions count emitted word tokens only. Skipped whitespace and punctuation segments neither produce tokens nor occupy positions.
+
+Any other value fails schema validation.
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token",
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "thai");
+    put("position_mode", "token");
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":          "thai",
+        "position_mode": "token",
+    },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token"
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "thai"},
+        {"position_mode", "token"},
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token",
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "thai",
+        ["position_mode"] = "token"
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "thai",
+    "position_mode": "token"
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 The tokenizer can work with one or more filters. For example, the following configuration uses the `thai` tokenizer with the [`lowercase`](./lowercase-filter) and [`decimaldigit`](https://milvus.io/docs/decimaldigit-filter.md) filters:
 
@@ -219,11 +343,25 @@ This custom pipeline is not equivalent to the built-in `thai` analyzer because i
 
 The tokenizer applies the following behavior:
 
+<NextChannel action="exclude">
+
 - **Thai segmentation**: Segments Thai text into word tokens without relying on whitespace.
 - **Whitespace and punctuation filtering**: Filters out whitespace and punctuation-only segments. This differs from the [`icu`](./icu-tokenizer) tokenizer, which can preserve punctuation and spaces as tokens.
 - **Mixed-script text**: Emits Latin word tokens in mixed Thai/English text.
 - **Tokenizer only**: Does not lowercase tokens, normalize Unicode digits, or remove stop words. Add filters or use the built-in [`thai`](./thai-analyzer) analyzer for those steps.
 - **Position semantics**: Uses character-based token positions that include skipped whitespace and punctuation, which keeps phrase and proximity matching behavior consistent with other non-Latin tokenizers.
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- **Thai segmentation**: Segments Thai text into word tokens without relying on whitespace.
+- **Whitespace and punctuation filtering**: Filters out whitespace and punctuation-only segments. This differs from the [`icu`](./icu-tokenizer) tokenizer, which can preserve punctuation and spaces as tokens.
+- **Mixed-script text**: Emits Latin word tokens in mixed Thai/English text.
+- **Tokenizer only**: Does not lowercase tokens, normalize Unicode digits, or remove stop words. Add filters or use the built-in [`thai`](./thai-analyzer) analyzer for those steps.
+- **Position semantics**: Uses character-based token positions that include skipped whitespace and punctuation by default, which keeps phrase and proximity matching behavior consistent with other non-Latin tokenizers. Set `position_mode` to `"token"` to count word tokens instead; see [Configuration](#configuration).
+
+</NextChannel>
 
 After defining `analyzer_params`, you can apply the analyzer to a `VARCHAR` field when defining a collection schema. For details, refer to [Example use](./analyzer-overview#example-use).
 

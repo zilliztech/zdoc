@@ -51,6 +51,23 @@ The following examples use `{"tokenizer": "standard"}` with no filters. The toke
 | `version①.¾` | `["version①", "¾"]` |
 | `Hello,World!` | `["Hello", "World"]` |
 
+<NextChannel action="include">
+
+### Optional UAX #29 word segmentation\{#optional-uax-29-word-segmentation}
+
+The `standard` tokenizer accepts a `uax29` flag on clusters compatible with Milvus v3.0.x. The flag switches token boundaries to the word boundaries defined in [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/). The flag is disabled by default, so configurations written without it keep the boundaries described above.
+
+| Configuration | Input | Output tokens |
+| --- | --- | --- |
+| `{"tokenizer": "standard"}` (default) | `dog's 32.3` | `["dog", "s", "32", "3"]` |
+| `{"tokenizer": {"type": "standard", "uax29": true}}` | `dog's 32.3` | `["dog's", "32.3"]` |
+
+UAX #29 mode keeps sequences such as contractions (`dog's`) and decimal numbers (`32.3`) as single tokens. Token boundaries determine token positions, which in turn affect phrase and proximity matching. Analyzer settings are fixed when the field is created, so choose the mode before you ingest data. `uax29` must be a boolean; any other value fails schema validation.
+
+This parameter applies to the `standard` tokenizer in a custom analyzer configuration. The built-in [`standard` analyzer](./standard-analyzer) always uses the default boundaries.
+
+</NextChannel>
+
 ## Configuration\{#configuration}
 
 To configure an analyzer using the `standard` tokenizer, set `tokenizer` to `standard` in `analyzer_params`.
@@ -141,6 +158,121 @@ analyzerParams='{
 </TabItem>
 
 </Tabs>
+
+<NextChannel action="include">
+
+The example above uses the shorthand string form, which always uses the default boundaries. To enable UAX #29 word segmentation, pass the tokenizer as an object with `type` set to `standard` and `uax29` set to `true`:
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": True
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "standard");
+    put("uax29", true);
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":  "standard",
+        "uax29": true,
+    },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "standard"},
+        {"uax29", true}
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true,
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "standard",
+        ["uax29"] = true
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "standard",
+    "uax29": true
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 The `standard` tokenizer can work in conjunction with one or more filters. For example, the following code defines an analyzer that uses the `standard` tokenizer and `lowercase` filter:
 

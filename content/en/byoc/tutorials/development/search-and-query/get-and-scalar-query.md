@@ -1761,6 +1761,58 @@ curl --request POST \
 
 </Tabs>
 
+<NextChannel action="include">
+
+### Base64-encoded float vectors in REST responses\{#base64-encoded-float-vectors-in-rest-responses}
+
+This feature is available on clusters compatible with Milvus v3.0.x.
+
+By default, RESTful API responses return `FLOAT_VECTOR` fields as numeric arrays. You can opt in to Base64 encoding by sending the `Accept-Type-Float-Vector-Encoding: base64` header on any request to the following endpoints: `/v2/vectordb/entities/get`, `/v2/vectordb/entities/query`, `/v2/vectordb/entities/search`, `/v2/vectordb/entities/advanced_search`, and `/v2/vectordb/entities/hybrid_search`.
+
+The header accepts a single value:
+
+- `array` (default): float vectors are returned as numeric arrays, one number per dimension.
+- `base64`: each `FLOAT_VECTOR` value is returned as a standard Base64 string of the raw vector bytes, encoded as little-endian 32-bit IEEE-754 floats (four bytes per dimension, in dimension order). This also applies to `FLOAT_VECTOR` fields nested inside [Struct Array](./use-array-of-structs) fields. Other vector types (`FLOAT16_VECTOR`, `BF16_VECTOR`, `BINARY_VECTOR`, and sparse vectors) are unaffected and keep their existing response formats.
+
+If you omit the header or leave it empty, Zilliz Cloud returns numeric arrays. Zilliz Cloud rejects unsupported values and repeated headers, even when the values are identical.
+
+The following example requests Base64-encoded float vectors in a query:
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/query" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Accept-Type-Float-Vector-Encoding: base64" \
+-d '{
+    "collectionName": "my_collection",
+    "filter": "color == \"red_7025\"",
+    "outputFields": ["id", "vector"]
+}'
+
+# {"code":0,"cost":0,"data":[{"id":1,"vector":"FqRLPpy5dj06nDI/cdyFPvq2Vj8="}]}
+```
+
+Decode the Base64 string as little-endian float32 bytes on the client side. For example, in Python:
+
+```python
+import base64
+import struct
+
+b64 = "FqRLPpy5dj06nDI/cdyFPvq2Vj8="  # In your application, use row["vector"].
+raw = base64.b64decode(b64)
+vector = struct.unpack(f"<{len(raw) // 4}f", raw)
+# (0.19886813, 0.060235605, 0.6976963, 0.26144746, 0.8387295)
+```
+
+<Admonition type="info" icon="📘" title="Notes">
+
+If you use NumPy, `numpy.frombuffer(raw, dtype="<f4")` decodes the same bytes.
+
+</Admonition>
+
+</NextChannel>
+
 ## Use QueryIterator\{#use-queryiterator}
 
 When you need to find entities by custom filtering conditions through paginated queries, create a **QueryIterator** and use its **next()** method to iterate over all entities to find those meeting the filtering conditions. The following code examples assume that there are three fields named `id`, `vector`, and `color` and return all entities that hold a `color` value starting with `red`.
@@ -2528,7 +2580,6 @@ The value of `timezone` must be a valid [IANA time zone identifier](https://en.w
 
 The example below shows how to temporarily set a timezone for a query operation:
 
-
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -2687,4 +2738,3 @@ QueryResp results = await client.QueryAsync(new QueryReq
 </TabItem>
 
 </Tabs>
-

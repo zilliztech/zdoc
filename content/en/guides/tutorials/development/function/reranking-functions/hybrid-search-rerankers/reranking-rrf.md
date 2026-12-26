@@ -16,6 +16,7 @@ custom_edit_url: "https://github.com/milvus-io/milvus-docs/edit/v3.0.x/site/en/u
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -56,6 +57,12 @@ RRF Ranker is specifically designed for hybrid search scenarios where you want t
 </table>
 
 If your hybrid search application requires balancing multiple search paths democratically without assigning explicit weights, RRF Ranker is your ideal choice.
+
+<NextChannel action="include">
+
+If some search paths are more reliable than others but their raw scores are not comparable, you can still fuse results by rank and give each path its own weight. For details, refer to [Assign weights to search paths](./reranking-rrf#assign-weights-to-search-paths). To combine the paths' scores instead of their ranks, use [Weighted Ranker](./reranking-weighted-reranker).
+
+</NextChannel>
 
 ## Mechanism of RRF Ranker\{#mechanism-of-rrf-ranker}
 
@@ -234,6 +241,8 @@ When using the RRF reranking strategy, you need to configure the parameter `k`. 
 
 After your collection is set up with multiple vector fields, create an RRF Ranker with an appropriate smoothing parameter:
 
+<NextChannel action="exclude">
+
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -354,6 +363,126 @@ functions='[
 
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import Function, FunctionType
+
+ranker = Function(
+    name="rrf",
+    input_field_names=[], # Must be an empty list
+    function_type=FunctionType.RERANK,
+    params={
+        "reranker": "rrf",
+        "k": 100  # Optional
+    }
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.common.clientenum.FunctionType;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+
+CreateCollectionReq.Function rerank = CreateCollectionReq.Function.builder()
+        .name("rrf")
+        .functionType(FunctionType.RERANK)
+        .param("reranker", "rrf")
+        .param("k", "100")
+        .build();
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import "github.com/milvus-io/milvus/client/v3/milvusclient"
+
+rerank := milvusclient.NewRRFReranker().WithK(100)
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let rerank = RRFRerank::new().k(100);
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <memory>
+#include "milvus/MilvusClientV2.h"
+
+auto rerank = std::make_shared<milvus::RRFRerank>(100);
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { FunctionType } from "@zilliz/milvus2-sdk-node";
+
+const ranker = {
+  name: "rrf",
+  input_field_names: [],
+  type: FunctionType.RERANK,
+  params: {
+    reranker: "rrf",
+    k: 100,
+  },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Types;
+
+var rerank = new RrfReranker(100);
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+functions='[
+  {
+    "name": "rrf",
+    "type": "Rerank",
+    "inputFieldNames": [],
+    "params": {
+      "reranker": "rrf",
+      "k": 100
+    }
+  }
+]'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
 <table>
    <tr>
      <th><p>Parameter</p></th>
@@ -392,6 +521,218 @@ functions='[
      <td><p><code>100</code></p></td>
    </tr>
 </table>
+
+<NextChannel action="include">
+
+### Assign weights to search paths\{#assign-weights-to-search-paths}
+
+Set `params.weights` to give each search path a different influence on the fused ranking. Each document's score becomes `score(d) = Σ weights[i] / (k + rank_i(d))`. The value at position *i* applies to the *i*-th search request in your hybrid search call, in the order you pass the requests. Each weight must be from 0 to 1 inclusive, and you must provide exactly one weight per search request; otherwise, the request fails with a parameter error. Weights are not normalized and don't need to sum to 1. A weight of `0` removes that path's contribution to the score, but its results can still appear in the merged results. If you omit `weights`, every path has a weight of 1, which is classic RRF.
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Weighted RRF requires clusters compatible with Milvus v3.0.x or Milvus v2.6.x. Earlier versions ignore the `weights` parameter without returning an error and rank results with classic RRF.
+
+</Admonition>
+
+For example, apply weights `[0.3, 0.7]` to the [sparse-dense example](./reranking-rrf#example-of-rrf-ranker) above with `k` set to 60. The sparse request is passed first, so `0.3` applies to the sparse search and `0.7` to the dense search:
+
+<table>
+   <tr>
+     <th><p><strong>ID</strong></p></th>
+     <th><p><strong>Rank (sparse)</strong></p></th>
+     <th><p><strong>Rank (dense)</strong></p></th>
+     <th><p><strong>Final Score</strong></p></th>
+   </tr>
+   <tr>
+     <td><p>101</p></td>
+     <td><p>1</p></td>
+     <td><p>2</p></td>
+     <td><p>0.3/(60+1)+0.7/(60+2) = 0.01620836</p></td>
+   </tr>
+   <tr>
+     <td><p>198</p></td>
+     <td><p>4</p></td>
+     <td><p>1</p></td>
+     <td><p>0.3/(60+4)+0.7/(60+1) = 0.01616291</p></td>
+   </tr>
+   <tr>
+     <td><p>175</p></td>
+     <td><p>5</p></td>
+     <td><p>4</p></td>
+     <td><p>0.3/(60+5)+0.7/(60+4) = 0.01555288</p></td>
+   </tr>
+   <tr>
+     <td><p>110</p></td>
+     <td><p>N/A</p></td>
+     <td><p>3</p></td>
+     <td><p>0.7/(60+3) = 0.01111111</p></td>
+   </tr>
+   <tr>
+     <td><p>250</p></td>
+     <td><p>N/A</p></td>
+     <td><p>5</p></td>
+     <td><p>0.7/(60+5) = 0.01076923</p></td>
+   </tr>
+   <tr>
+     <td><p>203</p></td>
+     <td><p>2</p></td>
+     <td><p>N/A</p></td>
+     <td><p>0.3/(60+2) = 0.00483871</p></td>
+   </tr>
+   <tr>
+     <td><p>150</p></td>
+     <td><p>3</p></td>
+     <td><p>N/A</p></td>
+     <td><p>0.3/(60+3) = 0.00476190</p></td>
+   </tr>
+</table>
+
+With topK=5, IDs 110 and 250, which appear only in the dense results, replace IDs 203 and 150 in the final results.
+
+To create a weighted RRF Ranker, add `weights` to the ranker parameters, and then pass the ranker to your hybrid search as shown in [Apply to hybrid search](./reranking-rrf#apply-to-hybrid-search). For cURL, use the object as the `rerank` value of the hybrid search request:
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+from pymilvus import Function, FunctionType
+
+ranker = Function(
+    name="rrf",
+    input_field_names=[], # Must be an empty list
+    function_type=FunctionType.RERANK,
+    params={
+        "reranker": "rrf",
+        "k": 100,
+        "weights": [0.3, 0.7]  # One weight per search request, in request order
+    }
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.common.clientenum.FunctionType;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+
+CreateCollectionReq.Function rerank = CreateCollectionReq.Function.builder()
+        .name("rrf")
+        .functionType(FunctionType.RERANK)
+        .param("reranker", "rrf")
+        .param("k", "100")
+        .param("weights", "[0.3, 0.7]")
+        .build();
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import "github.com/milvus-io/milvus/client/v3/milvusclient"
+
+rerank := milvusclient.NewRRFReranker().WithK(100).WithWeights([]float64{0.3, 0.7})
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// Hybrid search reads RRF settings from the strategy and params keys
+let rerank = Function::new()
+    .name("rrf")
+    .function_type(FunctionType::Rerank)
+    .param("strategy", "rrf")
+    .param("params", r#"{"k": 100, "weights": [0.3, 0.7]}"#);
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <memory>
+#include "milvus/MilvusClientV2.h"
+
+// Hybrid search reads RRF settings from the strategy and params keys
+auto rerank = std::make_shared<milvus::Function>("rrf", milvus::FunctionType::RERANK);
+rerank->AddParam("strategy", "rrf");
+rerank->AddParam("params", R"({"k": 100, "weights": [0.3, 0.7]})");
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { FunctionType } from "@zilliz/milvus2-sdk-node";
+
+const ranker = {
+  name: "rrf",
+  input_field_names: [],
+  type: FunctionType.RERANK,
+  params: {
+    reranker: "rrf",
+    k: 100,
+    weights: [0.3, 0.7],
+  },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using System.Collections.Generic;
+using Milvus.Client.V2.Types;
+
+var rerank = new WeightedRrfReranker();
+
+// RrfReranker does not accept weights, so implement IReranker.
+// Hybrid search reads RRF settings from the strategy and params keys.
+sealed class WeightedRrfReranker : IReranker
+{
+    public IReadOnlyList<KeyValuePair<string, string>> ToRankParams() => new[]
+    {
+        new KeyValuePair<string, string>("strategy", "rrf"),
+        new KeyValuePair<string, string>("params", "{\"k\": 100, \"weights\": [0.3, 0.7]}")
+    };
+
+    public FunctionScore? ToFunctionScore() => null;
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+"rerank": {
+    "strategy": "rrf",
+    "params": {
+        "k": 100,
+        "weights": [0.3, 0.7]
+    }
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="Notes">
+
+Pass weights in the forms shown above. Apart from `WithWeights` in the Go SDK, the SDKs' RRF helper classes have no weights option, and weights added to them through a generic parameter method are ignored without an error.
+
+</Admonition>
+
+</NextChannel>
 
 ### Apply to hybrid search\{#apply-to-hybrid-search}
 
