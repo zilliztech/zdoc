@@ -2031,11 +2031,11 @@
     },
     {
       "manual": "go",
-      "sourceCommit": "279f46bffce44ce07021095800f4261ca0ec7786",
-      "sourceHash": "e905eaa856274f622aa6d588205deafdeed0a7e4e07e55c40d2e51f980692288",
+      "sourceCommit": "5b2ddd82c446775e6c56970e5e12b89bd1e22f51",
+      "sourceHash": "751ec5f82b5978c554ffa16f4df8f0f75ec20870975840477865bde9369b3c72",
       "sourcePath": "content/en/reference/api/go/go/Collection/Collection-AlterCollectionProperties.md",
       "status": "translated",
-      "targetHash": "08737a6a22a625872a44fdbb9f5717e95ed8b810cf2073af1cbc7a53904f7956",
+      "targetHash": "7ce4fac86f3cbb61e909a9c074f83140b3a3e380d1305e9debefe96ea97752aa",
       "targetPath": "content/zh-CN/reference/api/go/go/Collection/Collection-AlterCollectionProperties.md"
     },
     {

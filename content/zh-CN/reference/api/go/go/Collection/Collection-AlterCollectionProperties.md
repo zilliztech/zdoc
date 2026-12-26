@@ -70,6 +70,8 @@ err := client.AlterCollectionProperties(ctx, option)
 
 ## 示例\{#example}
 
+<NextChannel action="exclude">
+
 ```go
 import (
 	"context"
@@ -98,3 +100,47 @@ if err != nil {
 	// handle error
 }
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```go
+import (
+	"context"
+	"log"
+
+	"github.com/milvus-io/milvus/client/v3/milvusclient"
+	"github.com/milvus-io/milvus/pkg/v2/common"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+	Address: milvusAddr,
+})
+if err != nil {
+	log.Fatal("failed to connect to milvus server: ", err.Error())
+}
+
+defer cli.Close(ctx)
+
+err = cli.AlterCollectionProperties(ctx, milvusclient.NewAlterCollectionPropertiesOption("my_collection").WithProperty(common.CollectionTTLConfigKey, 60))
+if err != nil {
+	// handle error
+}
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it.
+err = cli.AlterCollectionProperties(ctx, milvusclient.NewAlterCollectionPropertiesOption("my_collection").
+	WithProperty(common.CollectionReplicaNumber, 2).
+	WithProperty(common.CollectionResourceGroups, "rg1,rg2"))
+if err != nil {
+	// handle error
+}
+```
+
+</NextChannel>
