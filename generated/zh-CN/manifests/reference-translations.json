@@ -528,11 +528,11 @@
     },
     {
       "manual": "cpp",
-      "sourceCommit": "f8c142af2454ba06516d5b6df8d9a8b766f096a1",
-      "sourceHash": "1d7e25b13a8a85e3f6c29b10463ee96a3f91b1118853f83d34a31598266bcad5",
+      "sourceCommit": "e346f4a69dac9abe99e4a6a0aa3fe0ea4d6a5d0b",
+      "sourceHash": "7fc5a7602a04e6bcc9af1b1c6111e8545583f60377decbb95bc7974ba1c34a22",
       "sourcePath": "content/en/reference/api/cpp/cpp/Collections/Collections-AlterCollectionProperties.md",
       "status": "translated",
-      "targetHash": "61e64f05cda2372b183d729d594ae8ce4b1d149005e32d8256a109525f52a505",
+      "targetHash": "388cef29179f67985f7f6c6725e2b8f2145d63513dcc3eb3e7d3dcb35a2093a7",
       "targetPath": "content/zh-CN/reference/api/cpp/cpp/Collections/Collections-AlterCollectionProperties.md"
     },
     {
