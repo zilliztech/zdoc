@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "go",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "a2c6f6d840d168599ef101a3dc7f7b6998ed9d9b",
+  "base_pin": "multiple",
+  "head_pin": "5cfc222da730fa1651617d434b58e7406a5bded6",
+  "proposals_sha256": "8ced5fd9aae10d5abf8254536ad3eae9c4f9af8275bf1454a290b04b20364574",
+  "decisions": [],
+  "items": [
+    {
+      "id": "cp-client-session-716e1876",
+      "page": "Client/session.md",
+      "kind": "update_cloud_page",
+      "target_file": "session.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "d20b5592d4603db6ad6872eb4de05bda15bb53b1d12f3105ec33db4fe1a641ab",
+      "matched_by": "semantic:cluster @ client/bulkwriter/bulk_import.go:55",
+      "summary": "Complete session.md draft derived from the client-session source change.",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "Client/session.md",
+        "file": "session.md",
+        "headings_before": 2,
+        "headings_after": 2,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 2472,
+        "bytes_after": 2603,
+        "bytes_delta": 131
+      },
+      "base_pin": "f592488440b7373b2566df919b3cce0557bfc85d",
+      "head_pin": "5cfc222da730fa1651617d434b58e7406a5bded6"
+    }
+  ],
+  "advisory": [],
+  "not_proposed": [
+    {
+      "page": "DataImport/CloudBulkImport.md",
+      "target_file": "DataImport-CloudBulkImport.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    }
+  ]
+}
