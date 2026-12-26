@@ -15,7 +15,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Milvus 3.0 is generally available for Dedicated clusters
+        ## Milvus 3.0 is generally available for Dedicated clusters\{#milvus-30-is-generally-available-for-dedicated-clusters}
 
         Milvus 3.0 is now the only version you can select when you create an eligible Dedicated cluster on Zilliz Cloud.
 
@@ -31,7 +31,7 @@ description: "(placeholder)"
 
         - **Global Cluster compatibility.** Global Clusters are compatible with Milvus 3.0.x now. For details, see [Global Cluster Explained](./global-cluster-explained).
 
-        ## Milvus 3.0 backups include built index files
+        ## Milvus 3.0 backups include built index files\{#milvus-30-backups-include-built-index-files}
 
         Every new backup of a cluster running Milvus 3.0 includes your data, index definitions, and built index files. You cannot exclude the index files.
 
@@ -55,7 +55,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Manage application identities and API keys with Service Accounts
+        ## Manage application identities and API keys with Service Accounts\{#manage-application-identities-and-api-keys-with-service-accounts}
 
         Use Service Accounts to give applications and automation their own identities. Assign roles to each Service Account and manage its API keys independently of individual users.
 
@@ -69,7 +69,7 @@ description: "(placeholder)"
 
         For details, refer to [Manage Service Accounts](/docs/manage-service-accounts) and [API Keys](/docs/manage-api-keys).
 
-        ## Choose the Milvus version when creating a Dedicated cluster
+        ## Choose the Milvus version when creating a Dedicated cluster\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
 
         Choose Milvus 2.6 or, where available, Milvus 3.0 when you create a Dedicated cluster. The default version is selected automatically.
 
@@ -79,7 +79,7 @@ description: "(placeholder)"
 
         For details, refer to [Create Cluster](/docs/create-cluster).
 
-        ## Download and forward platform audit logs
+        ## Download and forward platform audit logs\{#download-and-forward-platform-audit-logs}
 
         Download matching organization-level audit events for offline analysis, or forward events continuously to your logging system.
 
@@ -91,7 +91,7 @@ description: "(placeholder)"
 
         For details, refer to [Platform Audit Logs](/docs/view-activities) and [Integrate with an HTTPS Endpoint](/docs/integrate-with-https-endpoint).
 
-        ## Monitor Lake-Search activity and usage
+        ## Monitor Lake-Search activity and usage\{#monitor-lake-search-activity-and-usage}
 
         Inspect cluster activity and individual requests in the console, and download the compute usage behind your invoice.
 
@@ -129,7 +129,7 @@ description: "(placeholder)"
 
         For details, refer to [Use a Collection from a Dedicated Cluster as Data Source](/docs/use-collection-from-a-dedicated-cluster-as-data-source) and [External Collection Limits](/docs/external-collection-limits).
 
-        ## BYOC encryption, storage, and migration
+        ## BYOC encryption, storage, and migration\{#byoc-encryption-storage-and-migration}
 
         BYOC expands storage and encryption controls on Microsoft Azure and adds more ways to bring existing data into your clusters.
 
@@ -139,7 +139,7 @@ description: "(placeholder)"
 
         - **External Volume import and migration.** Import data from an External Volume using the console or REST API, or use the console to migrate Milvus backup files stored in an External Volume. For volume setup, refer to [External Volumes](/docs/byoc/external-volume).
 
-        ## Enhancements
+        ## Enhancements\{#enhancements}
 
         - **Import data into a Global Cluster.** Run the import on the primary cluster. Zilliz Cloud replicates the imported data to secondary clusters. For details, refer to [Global Cluster Explained](/docs/global-cluster-explained).
 

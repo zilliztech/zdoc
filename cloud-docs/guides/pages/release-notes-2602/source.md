@@ -15,7 +15,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## SSO enforcement
+        ## SSO enforcement\{#sso-enforcement}
 
         We have added the ability for Organization owners to mandate SSO for all members. Once enforced, all non-SSO authentication methods are restricted. This update allows for centralized identity management and ensures compliance with corporate security policies.
 
