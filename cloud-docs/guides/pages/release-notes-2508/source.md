@@ -15,7 +15,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Autoscaling Upgrade
+        ## Autoscaling Upgrade\{#autoscaling-upgrade}
 
         **We will introduce a significant upgrade to the autoscaling feature in Zilliz Cloud,** evolving to provide a better and automated resource management experience. Here are the key improvements:
 
@@ -79,7 +79,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Support AWS Sydney Region
+        ## Support AWS Sydney Region\{#support-aws-sydney-region}
 
     </div>
 

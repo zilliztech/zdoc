@@ -53,7 +53,7 @@ For the existing BYOC audit logging setup, logs are written to the object storag
 
 <include target="paas">
 
-**Performance and cost:** Audit logging may affect query and write performance and incurs audit log CU costs. Review [Audit Logs Cost](/docs/byoc/audit-log-cost) before enabling it.
+**Performance and cost:** Audit logging may affect query and write performance and incurs audit log CU costs. Review [Audit Logs Cost](/docs/audit-log-cost) before enabling it.
 
 </include>
 

@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "b0732b3d00d6ba9f512beb22fd37a0d2d59d77ada161472ed27f6aa00eea721f",
+    "source_sha256": "9c8c4b2f4a3b5fd4ebca27474f94ae6a6115963a74b8d8aba390b6d32ae42ede",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T00:11:51.231Z"
+    "updated_at": "2026-12-26T07:12:43.000Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -41,7 +41,7 @@
     {
       "anchor": "filter-acceleration",
       "en_sha256": "9c69fc7650aa4757f84353bd43a2d5527c68960dccf0501bf93de168a6c5aaea",
-      "zh_sha256": "63241d6ce6dfb0a57657ce9c1a644358fd6a5e04df00ac0995fbac57a239419a",
+      "zh_sha256": "766749209d824a1e9169c4e23170270b0d9d022c31e6ba2e65c5f55d20bebb32",
       "code_blocks": []
     },
     {
