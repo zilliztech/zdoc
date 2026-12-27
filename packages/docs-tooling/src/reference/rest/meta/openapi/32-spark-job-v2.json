@@ -622,7 +622,7 @@
                       "properties": {
                         "result": {
                           "type": "object",
-                          "description": "Exact-search result, present only after successful completion.",
+                          "description": "KNN search result, present only after successful completion.",
                           "properties": {
                             "volumeName": {
                               "type": "string",
@@ -1583,7 +1583,7 @@
                       "properties": {
                         "result": {
                           "type": "object",
-                          "description": "Exact-search result; null unless the job succeeded.",
+                          "description": "KNN search result; null unless the job succeeded.",
                           "properties": {
                             "volumeName": {
                               "type": "string",
@@ -1653,16 +1653,16 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "精确搜索结果；除非作业成功，否则为 null。"
+                              "description": "KNN 搜索结果；除非作业成功，否则为 null。"
                             },
                             "ja-JP": {
-                              "description": "完全一致検索の結果。ジョブが成功した場合を除き null。"
+                              "description": "KNN 検索の結果。ジョブが成功した場合を除き null。"
                             }
                           }
                         },
                         "progress": {
                           "type": "object",
-                          "description": "Exact-search progress; null when no progress has been reported.",
+                          "description": "KNN search progress; null when no progress has been reported.",
                           "properties": {
                             "phase": {
                               "type": "string",
@@ -1706,10 +1706,10 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "精确搜索进度；未报告进度时为 null。"
+                              "description": "KNN 搜索进度；未报告进度时为 null。"
                             },
                             "ja-JP": {
-                              "description": "完全一致検索の進捗。進捗が報告されていない場合は null。"
+                              "description": "KNN 検索の進捗。進捗が報告されていない場合は null。"
                             }
                           }
                         },
@@ -4375,7 +4375,7 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "Summary information about the created exact search job.",
+                      "description": "Summary information about the created KNN search job.",
                       "properties": {
                         "jobId": {
                           "type": "string",
@@ -4524,10 +4524,10 @@
                       },
                       "x-i18n": {
                         "zh-CN": {
-                          "description": "创建的精确搜索任务的摘要信息。"
+                          "description": "创建的 KNN 搜索任务的摘要信息。"
                         },
                         "ja-JP": {
-                          "description": "作成された Exact Search ジョブの概要情報。"
+                          "description": "作成された KNN Search ジョブの概要情報。"
                         }
                       }
                     }
@@ -5008,7 +5008,7 @@
           "required": true,
           "x-i18n": {
             "zh-CN": {
-              "description": "精确搜索的输入、输出与搜索参数。"
+              "description": "KNN 搜索的输入、输出与搜索参数。"
             },
             "ja-JP": {
               "description": "KNN 検索の入力、出力、検索パラメータ。"
