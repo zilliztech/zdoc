@@ -2,17 +2,13 @@
 
 Creates a lightweight DQL session bound to a target cluster ID in a global-cluster deployment.
 
-<div class="alert note">
-
-This operation applies to Zilliz Cloud only.
-
-</div>
+> **Note:** This operation applies to Zilliz Cloud only.
 
 ```go
 func (c *Client) Session(clusterID string) *Session
 ```
 
-Every DQL request issued through the session carries the cluster ID in the request params (`search_params`, `query_params`, or `rank_params`) so a global-cluster gateway can route it to the target cluster. A session never owns the underlying connection: it delegates every call to the parent client and follows the parent's reconnect behavior.
+Every DQL request issued through the session carries the cluster ID in the request params (`search_params`, `query_params`, or `rank_params`) so a global-cluster gateway can route it to the target cluster. For `SearchIterator`, the session pins the cluster ID on a cloned iterator option, so iterator pagination does not alter the caller's search parameters. A session never owns the underlying connection: it delegates every call to the parent client and follows the parent's reconnect behavior.
 
 **PARAMETERS:**
 
