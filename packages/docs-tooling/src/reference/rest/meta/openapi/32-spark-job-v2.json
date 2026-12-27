@@ -4375,6 +4375,7 @@
                     },
                     "data": {
                       "type": "object",
+                      "description": "Summary information about the created exact search job.",
                       "properties": {
                         "jobId": {
                           "type": "string",
@@ -4435,7 +4436,8 @@
                             "FAILED",
                             "TIMEOUT",
                             "CANCELED",
-                            "CANCELLING"
+                            "CANCELLING",
+                            "COMMITTING"
                           ],
                           "x-i18n": {
                             "zh-CN": {
@@ -4520,7 +4522,6 @@
                           }
                         }
                       },
-                      "description": "Summary information about the created exact search job.",
                       "x-i18n": {
                         "zh-CN": {
                           "description": "创建的精确搜索任务的摘要信息。"
