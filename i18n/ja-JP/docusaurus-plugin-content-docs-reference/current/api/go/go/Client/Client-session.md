@@ -23,23 +23,17 @@ displayed_sidebar: goSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # session()
 
 グローバルクラスターデプロイメントで、対象クラスター ID にバインドされた軽量な DQL セッションを作成します。
 
-<Admonition type="info" icon="📘" title="Notes">
-
-この操作は Zilliz Cloud にのみ適用されます。
-
-</Admonition>
+> **注記：** この操作は Zilliz Cloud にのみ適用されます。
 
 ```go
 func (c *Client) Session(clusterID string) *Session
 ```
 
-セッションを通じて発行されるすべての DQL リクエストには、リクエストパラメーター（`search_params`、`query_params`、または `rank_params`）にクラスター ID が含まれるため、グローバルクラスターゲートウェイはそのリクエストを対象クラスターにルーティングできます。セッションは基盤となる接続を所有しません。すべての呼び出しを親クライアントに委任し、親クライアントの再接続動作に従います。
+セッションを通じて発行されるすべての DQL リクエストでは、リクエストパラメーター（`search_params`、`query_params`、または `rank_params`）にクラスター ID が含まれるため、グローバルクラスターゲートウェイがそのリクエストを対象クラスターにルーティングできます。`SearchIterator` の場合、セッションはクローンしたイテレーターオプションにクラスター ID を固定するため、イテレーターのページネーションによって呼び出し元の検索パラメーターが変更されることはありません。セッションは基になる接続を一切所有しません。すべての呼び出しを親クライアントに委譲し、親クライアントの再接続動作に従います。
 
 **パラメーター：**
 

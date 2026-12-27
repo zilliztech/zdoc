@@ -4696,9 +4696,9 @@
       "translatedAt": "2026-12-10T12:45:49.302Z"
     },
     "content/en/reference/api/go/go/Client/Client-session.md": {
-      "sourceHash": "b8f632244b72af34151ee12f720cef853ce1620b97ba9c091d7e50854e2d60a8",
+      "sourceHash": "2e6b0421741245ec386889de94b05e5b02367170ef981a1355c9fc59145a582d",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/go/go/Client/Client-session.md",
-      "translatedAt": "2026-12-20T19:44:45.573Z"
+      "translatedAt": "2026-12-27T13:56:47.866Z"
     },
     "content/en/reference/api/go/go/Collection/Collection-AddCollectionField.md": {
       "sourceHash": "6f85c16a50a50b92364cb9c724e89853f03bf2575acda0d8dc28ad970226af4a",
