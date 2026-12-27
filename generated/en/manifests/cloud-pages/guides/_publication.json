@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "abb72f345849cdaddf3f553d32ee18dd1a5d90ad",
-  "dev_baseline_commit": "e79903f93851f86b352744afa787625b722b3fe5",
+  "master_commit": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_baseline_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
   "cache_eligible": true,
   "pages": [
     {
@@ -1233,6 +1233,20 @@
       "inputs_sha256": "0e46bddded2174ca957bdaab22a76d42211e718e05195a1b12101f674020fd20"
     },
     {
+      "page_url": "tutorials/get-started/configure-notebook-compute",
+      "page": "configure-notebook-compute",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-notebook-compute.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/configure-notebook-compute.md",
+          "sha256": "99657cc53db2e8bf9e67d2630f88fbdac53a283ea45071710e7042742fc582b0"
+        }
+      ],
+      "inputs_sha256": "b28cf18ec5e99ab61e5ee43ae6e251d6bdda51486603286f7784728c89529104"
+    },
+    {
       "page_url": "tutorials/get-started/create-and-manage-notebooks",
       "page": "create-and-manage-notebooks",
       "status": "published",
@@ -1241,10 +1255,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md",
-          "sha256": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c"
+          "sha256": "de9f3139d38ecc2dbf538cdcce633d6cab44ef6627e2075467539ce34ae2928f"
         }
       ],
-      "inputs_sha256": "cef1b522bc98c42473952d2b15776b99e1d991d0c9e387bad4a7e5503af0d0c1"
+      "inputs_sha256": "e8d3621f31d7607972e596d4e6d0e4b8fa4d6ddf09674bd0c63f1055734639d6"
     },
     {
       "page_url": "tutorials/get-started/cu-types-explained",
@@ -1536,6 +1550,20 @@
       "inputs_sha256": "56e872177642b9017751fbe96bcc9fca50900683a9b1265885a16f453301138d"
     },
     {
+      "page_url": "tutorials/get-started/manage-notebook-versions",
+      "page": "manage-notebook-versions",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-notebook-versions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/manage-notebook-versions.md",
+          "sha256": "8c7266dc8de8e4a5fe6d6c32baa9baf5cffdcc28a3631a55a16f38f4e694563b"
+        }
+      ],
+      "inputs_sha256": "a36d9dbaa62eee16476bccdcf4ae2ecc78559567d6d3a247a3dec2d30f464be1"
+    },
+    {
       "page_url": "tutorials/get-started/quickstarts/cli-and-agent-integration-guide",
       "page": "cli-and-agent-integration-guide",
       "status": "published",
@@ -1620,10 +1648,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md",
-          "sha256": "4d3d28df8f0440feb7ead720f75d0b07980fcb3aebeeaa6f5037fc57c4739cf4"
+          "sha256": "cc25246a65b24f3ff322510fecfe839f3287b3288bda9efa917263f90f7db6e2"
         }
       ],
-      "inputs_sha256": "53126a8ef289c73227f6fb058e141d9b3fa5f65bf5927b25f0001705f5275456"
+      "inputs_sha256": "b49dfc277b9817fa400406d67fe2898ba7afecf35ffc64fe5a3fce74ee0c8c84"
     },
     {
       "page_url": "tutorials/get-started/register-with-zilliz-cloud",
@@ -2260,10 +2288,24 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/what-is-zilliz-studio.md",
-          "sha256": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934"
+          "sha256": "d0884d56dae3aacf6ea9006820caa218bc95a0fdcf6f137b696a259a776e9bf1"
         }
       ],
-      "inputs_sha256": "2f5da0ed725962a45901ac83801cbfcd19da5a38ed186900885b33fe3c560cce"
+      "inputs_sha256": "0eed27d2b9f33ff109801ba18159f148d88073c4908e1acd62fab376fa47c9d3"
+    },
+    {
+      "page_url": "tutorials/get-started/write-and-run-code",
+      "page": "write-and-run-code",
+      "status": "published",
+      "record": "generated/en/manifests/cloud-pages/guides/write-and-run-code.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "content/en/guides/tutorials/get-started/write-and-run-code.md",
+          "sha256": "0cc3d64cbace0fcf42472528c94287358e3e03e2c18de13158a8bb0badec8690"
+        }
+      ],
+      "inputs_sha256": "cc9bc25507f8c4c1854ce2f9b47b205912b5872ce86e9971753629731087f493"
     },
     {
       "page_url": "tutorials/get-started/zilliz-studio-gallery",
@@ -2274,10 +2316,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md",
-          "sha256": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09"
+          "sha256": "2537c09ecbfe82b37f014f3b8d75485b469c5883752f241930c195da2a1a9ccf"
         }
       ],
-      "inputs_sha256": "6c266ac75a30a273037f279bcb1aa6411aaf6e55c6ceae8529df0d9556bb46bc"
+      "inputs_sha256": "afe28c673549844cad5b091b5aecc312d336387483b10ee1f0ccc4783796456a"
     },
     {
       "page_url": "tutorials/get-started/zilliz-studio-key-concepts",
@@ -2288,10 +2330,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md",
-          "sha256": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8"
+          "sha256": "d307a67cba47f76150888aa69836b4e8a47fb25fe1c7ea039201ae295ffd2938"
         }
       ],
-      "inputs_sha256": "80c27bdb097ac3361a1a73406f83005f475b70c885fcf0d6cbf00979a49d7bbd"
+      "inputs_sha256": "76d3fa0cc492c2255a0e888fb7a059555f46781f781d9ae6c805c1023550ba50"
     },
     {
       "page_url": "tutorials/management/access-control/access-control-overview",

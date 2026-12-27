@@ -2858,6 +2858,40 @@
       ]
     },
     {
+      "page_url": "tutorials/get-started/configure-notebook-compute",
+      "page": "configure-notebook-compute",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Configure Notebook Compute": "configure-notebook-compute",
+        "configure-notebook-compute": "configure-notebook-compute",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Choose a compute size": "choose-a-compute-size",
+        "choose-a-compute-size": "choose-a-compute-size",
+        "Check the compute status": "check-the-compute-status",
+        "check-the-compute-status": "check-the-compute-status",
+        "What happens when compute starts, pauses, or stops": "what-happens-when-compute-starts-pauses-or-stops",
+        "what-happens-when-compute-starts-pauses-or-stops": "what-happens-when-compute-starts-pauses-or-stops",
+        "Stop or change compute": "stop-or-change-compute",
+        "stop-or-change-compute": "stop-or-change-compute",
+        "Notebook compute and Spark or Ray": "notebook-compute-and-spark-or-ray",
+        "notebook-compute-and-spark-or-ray": "notebook-compute-and-spark-or-ray",
+        "When to move to Spark or Ray": "when-to-move-to-spark-or-ray",
+        "when-to-move-to-spark-or-ray": "when-to-move-to-spark-or-ray",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "toc319322b9aff8bacd01626918",
+      "record": "generated/en/manifests/cloud-pages/guides/configure-notebook-compute.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/configure-notebook-compute"
+        }
+      ]
+    },
+    {
       "page_url": "tutorials/get-started/create-and-manage-notebooks",
       "page": "create-and-manage-notebooks",
       "feishu_doc_token": null,
@@ -3472,6 +3506,42 @@
         {
           "manual": "guides",
           "path": "tutorials/get-started/feature-availability"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/manage-notebook-versions",
+      "page": "manage-notebook-versions",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Manage Notebook Versions": "manage-notebook-versions",
+        "manage-notebook-versions": "manage-notebook-versions",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "What a version captures": "what-a-version-captures",
+        "what-a-version-captures": "what-a-version-captures",
+        "Save a version": "save-a-version",
+        "save-a-version": "save-a-version",
+        "How versions relate to drafts and Pipelines": "how-versions-relate-to-drafts-and-pipelines",
+        "how-versions-relate-to-drafts-and-pipelines": "how-versions-relate-to-drafts-and-pipelines",
+        "View versions": "view-versions",
+        "view-versions": "view-versions",
+        "Restore a draft from a version": "restore-a-draft-from-a-version",
+        "restore-a-draft-from-a-version": "restore-a-draft-from-a-version",
+        "Pipelines and Schedules keep their bound version": "pipelines-and-schedules-keep-their-bound-version",
+        "pipelines-and-schedules-keep-their-bound-version": "pipelines-and-schedules-keep-their-bound-version",
+        "Check before you publish or restore": "check-before-you-publish-or-restore",
+        "check-before-you-publish-or-restore": "check-before-you-publish-or-restore",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "toc6bf4978188a4ff83114c3b3c",
+      "record": "generated/en/manifests/cloud-pages/guides/manage-notebook-versions.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/manage-notebook-versions"
         }
       ]
     },
@@ -5041,6 +5111,42 @@
         {
           "manual": "guides",
           "path": "tutorials/get-started/what-is-zilliz-studio"
+        }
+      ]
+    },
+    {
+      "page_url": "tutorials/get-started/write-and-run-code",
+      "page": "write-and-run-code",
+      "feishu_doc_token": null,
+      "feishu_aliases": [],
+      "anchors": {
+        "Write and Run Code": "write-and-run-code",
+        "write-and-run-code": "write-and-run-code",
+        "Before you start": "before-you-start",
+        "before-you-start": "before-you-start",
+        "Open a notebook and understand cells": "open-a-notebook-and-understand-cells",
+        "open-a-notebook-and-understand-cells": "open-a-notebook-and-understand-cells",
+        "Run a single cell": "run-a-single-cell",
+        "run-a-single-cell": "run-a-single-cell",
+        "Run the whole notebook": "run-the-whole-notebook",
+        "run-the-whole-notebook": "run-the-whole-notebook",
+        "Read outputs and errors": "read-outputs-and-errors",
+        "read-outputs-and-errors": "read-outputs-and-errors",
+        "Fix code and rerun safely": "fix-code-and-rerun-safely",
+        "fix-code-and-rerun-safely": "fix-code-and-rerun-safely",
+        "What happens after a restart or reload": "what-happens-after-a-restart-or-reload",
+        "what-happens-after-a-restart-or-reload": "what-happens-after-a-restart-or-reload",
+        "Choose between running a cell and Run All": "choose-between-running-a-cell-and-run-all",
+        "choose-between-running-a-cell-and-run-all": "choose-between-running-a-cell-and-run-all",
+        "Next steps": "next-steps",
+        "next-steps": "next-steps"
+      },
+      "last_seen_record_id": "toc0b4a46dcf245d12f69842770",
+      "record": "generated/en/manifests/cloud-pages/guides/write-and-run-code.json",
+      "outputs": [
+        {
+          "manual": "guides",
+          "path": "tutorials/get-started/write-and-run-code"
         }
       ]
     },

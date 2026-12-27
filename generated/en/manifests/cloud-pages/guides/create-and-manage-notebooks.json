@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "create-and-manage-notebooks",
-  "master_sha": "b5fa565303847508632b96bb30e08e0a7c4d9b67",
-  "dev_commit": "7920a5a0550c14e2dd9c694a4e99ab2905f5ddce",
+  "master_sha": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
   "channel": "next",
   "source_sha256": "7b546dce5ab869e123cf39b0b46ea67651e4b9d940fd48012c00c1171bdbf1d0",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md",
-      "sha256": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c",
+      "sha256": "de9f3139d38ecc2dbf538cdcce633d6cab44ef6627e2075467539ce34ae2928f",
       "channels": {
         "current_sha256": "cf99e619d3d487e6b7e76aa652d27e74287074be76cb664648b246a44d2b250c",
         "next_sha256": "cf99e619d3d487e6b7e76aa652d27e74287074be76cb664648b246a44d2b250c"

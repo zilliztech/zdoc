@@ -92,7 +92,7 @@ Service eligibility depends on whether your organization uses the overseas or do
 | Service | Overseas | Domestic |
 | --- | --- | --- |
 | Notebook free Sandbox | All customers | All customers |
-| Large Sandbox | Card-bound paying customers | Card-bound paying customers |
+| Larger notebook compute sizes | Card-bound paying customers | Card-bound paying customers |
 | AI coding service | Card-bound paying customers | Card-bound paying customers |
 | Spark and Ray | Allowlisted enterprise customers | Enterprise-verified customers |
 | Model service | Card-bound paying customers | Enterprise-verified customers |

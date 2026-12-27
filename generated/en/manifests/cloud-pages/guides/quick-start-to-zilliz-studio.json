@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "quick-start-to-zilliz-studio",
-  "master_sha": "b5fa565303847508632b96bb30e08e0a7c4d9b67",
-  "dev_commit": "7920a5a0550c14e2dd9c694a4e99ab2905f5ddce",
+  "master_sha": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
   "channel": "next",
   "source_sha256": "ce1bfc1b06f23d57339b07e5e0f5bc771bcc7ac947b807b2951093566e392650",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md",
-      "sha256": "4d3d28df8f0440feb7ead720f75d0b07980fcb3aebeeaa6f5037fc57c4739cf4",
+      "sha256": "cc25246a65b24f3ff322510fecfe839f3287b3288bda9efa917263f90f7db6e2",
       "channels": {
         "current_sha256": "3d73f67e2836e3f2876280e9474bc308601456931c9ee1342015f73f9bcf0111",
         "next_sha256": "3d73f67e2836e3f2876280e9474bc308601456931c9ee1342015f73f9bcf0111"

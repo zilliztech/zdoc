@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "manage-notebook-versions",
+  "master_sha": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
+  "channel": "next",
+  "source_sha256": "225350c2bbe25b87cb1e2aa230982cc98247f6a4d683c20757a5cd5d74b720f4",
+  "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/manage-notebook-versions.md",
+      "sha256": "8c7266dc8de8e4a5fe6d6c32baa9baf5cffdcc28a3631a55a16f38f4e694563b",
+      "channels": {
+        "current_sha256": "3012a0c752baaa876d834732fcf7c037867928e126039edc02800ad248ca0584",
+        "next_sha256": "3012a0c752baaa876d834732fcf7c037867928e126039edc02800ad248ca0584"
+      }
+    }
+  ]
+}

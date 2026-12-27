@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-studio-key-concepts",
-  "master_sha": "b5fa565303847508632b96bb30e08e0a7c4d9b67",
-  "dev_commit": "7920a5a0550c14e2dd9c694a4e99ab2905f5ddce",
+  "master_sha": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
   "channel": "next",
   "source_sha256": "a2f65a758d2706f307ea089954dee0ffe8b14ff3849f66c096338d82ec0a97d4",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
@@ -10,7 +10,7 @@
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md",
-      "sha256": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",
+      "sha256": "d307a67cba47f76150888aa69836b4e8a47fb25fe1c7ea039201ae295ffd2938",
       "channels": {
         "current_sha256": "8d2214c9925bacecdf4135a4889465665869bd37df602338777eab71d437d8e0",
         "next_sha256": "8d2214c9925bacecdf4135a4889465665869bd37df602338777eab71d437d8e0"

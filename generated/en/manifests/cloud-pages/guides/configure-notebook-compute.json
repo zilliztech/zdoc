@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "configure-notebook-compute",
+  "master_sha": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
+  "channel": "next",
+  "source_sha256": "7cae61756c2101d4ff202317c5111e8cb40298796c415ca988d14b0aa888570b",
+  "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/configure-notebook-compute.md",
+      "sha256": "99657cc53db2e8bf9e67d2630f88fbdac53a283ea45071710e7042742fc582b0",
+      "channels": {
+        "current_sha256": "51c858e259c7896ddf83dbb0f6ff1b0114e111a3a4ca6b8b682a90a82ab64297",
+        "next_sha256": "51c858e259c7896ddf83dbb0f6ff1b0114e111a3a4ca6b8b682a90a82ab64297"
+      }
+    }
+  ]
+}

@@ -1492,13 +1492,47 @@ module.exports = [
         }
       },
       {
-        "type": "doc",
-        "id": "tutorials/get-started/create-and-manage-notebooks",
-        "label": "Create and Manage Notebooks",
-        "key": "doc:tutorials/get-started/create-and-manage-notebooks",
-        "customProps": {
-          "channel": "next"
-        }
+        "type": "category",
+        "label": "Notebooks",
+        "key": "category:tutorials/data-processing/notebooks",
+        "items": [
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/create-and-manage-notebooks",
+            "label": "Create and Manage Notebooks",
+            "key": "doc:tutorials/get-started/create-and-manage-notebooks",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/write-and-run-code",
+            "label": "Write and Run Code",
+            "key": "doc:tutorials/get-started/write-and-run-code",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/configure-notebook-compute",
+            "label": "Configure Notebook Compute",
+            "key": "doc:tutorials/get-started/configure-notebook-compute",
+            "customProps": {
+              "channel": "next"
+            }
+          },
+          {
+            "type": "doc",
+            "id": "tutorials/get-started/manage-notebook-versions",
+            "label": "Manage Notebook Versions",
+            "key": "doc:tutorials/get-started/manage-notebook-versions",
+            "customProps": {
+              "channel": "next"
+            }
+          }
+        ]
       }
     ]
   },

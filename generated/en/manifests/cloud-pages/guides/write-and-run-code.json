@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "page_id": "write-and-run-code",
+  "master_sha": "eacf86c1d03212a38c6d2c7ce8e2e424112b1401",
+  "dev_commit": "fb4f531128a8a624e8b31983e3881e63df184575",
+  "channel": "next",
+  "source_sha256": "b3f5ed4a9e27b3e517f1e35d06452bd5b6d461d77d0e108ae2f8b90968b42621",
+  "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
+  "outputs": [
+    {
+      "manual": "guides",
+      "path": "content/en/guides/tutorials/get-started/write-and-run-code.md",
+      "sha256": "0cc3d64cbace0fcf42472528c94287358e3e03e2c18de13158a8bb0badec8690",
+      "channels": {
+        "current_sha256": "7c7d057fdca6c393f703cf83efc9f4525562461c5292e5c78968a6b438fbc0a2",
+        "next_sha256": "7c7d057fdca6c393f703cf83efc9f4525562461c5292e5c78968a6b438fbc0a2"
+      }
+    }
+  ]
+}
