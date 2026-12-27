@@ -234,8 +234,10 @@ test('renderRefreshReportMarkdown: the ja slice adds per-locale pending lines on
     })
     assert.match(zhOnly, /pending zh-CN overlay keys .*: 1/)
     assert.match(zhOnly, /## How to adjudicate/)
-    assert.match(zhOnly, /\/adjudicate accept all/)
-    assert.match(zhOnly, /Editing this pull request body does nothing/)
+    // seededPages is empty here: the how-to announces the empty lane instead of
+    // teaching commands that would have no target.
+    assert.match(zhOnly, /No adjudicable items in this candidate/)
+    assert.doesNotMatch(zhOnly, /\/adjudicate accept all/)
     assert.doesNotMatch(zhOnly, /ja-JP/)
     const withJa = renderRefreshReportMarkdown({
         ...base,
