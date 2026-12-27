@@ -101,7 +101,8 @@ agent:
     persist: artifact
 decisions:
   store: shared-docs/go/decisions.jsonl
-  legacy_readers: []
+  legacy_readers:
+    - shared-docs/go/cloud-pages-adjudication.json
   appliers:
     - adopt_new_page
     - exclude_page
