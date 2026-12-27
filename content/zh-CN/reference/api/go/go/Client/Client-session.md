@@ -23,23 +23,17 @@ displayed_sidebar: goSidebar
 
 ---
 
-import Admonition from '@theme/Admonition';
-
 # session()
 
 在全局集群部署中，创建一个绑定到目标集群 ID 的轻量级 DQL 会话。
 
-<Admonition type="info" icon="📘" title="Notes">
-
-此操作仅适用于 Zilliz Cloud。
-
-</Admonition>
+> **注意：** 此操作仅适用于 Zilliz Cloud。
 
 ```go
 func (c *Client) Session(clusterID string) *Session
 ```
 
-通过该会话发出的每个 DQL 请求都会在请求参数（`search_params`、`query_params` 或 `rank_params`）中携带集群 ID，以便全局集群网关将其路由到目标集群。会话从不拥有底层连接：它会将每次调用委托给父客户端，并遵循父客户端的重连行为。
+通过该会话发出的每个 DQL 请求都会在请求参数（`search_params`、`query_params` 或 `rank_params`）中携带集群 ID，以便全局集群网关可以将其路由到目标集群。对于 `SearchIterator`，会话会将集群 ID 固定在克隆的迭代器选项上，因此迭代器分页不会更改调用方的搜索参数。会话从不拥有底层连接：它会将每次调用委托给父客户端，并遵循父客户端的重连行为。
 
 **参数：**
 
