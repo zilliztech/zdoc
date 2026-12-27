@@ -11,7 +11,7 @@ type: origin
 displayed_sidebar: default
 token: cloud-zilliz-studio-key-concepts
 sidebar_label: "主要概念"
-sidebar_position: 3
+sidebar_position: 6
 custom_edit_url: "https://github.com/zilliztech/zdoc/edit/master/cloud-docs/guides/pages/zilliz-studio-key-concepts/source.md"
 channel: next
 sidebar_custom_props:

@@ -2535,10 +2535,15 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/cloud-providers-and-regions.md",
       "translatedAt": "2026-12-16T18:16:59.032Z"
     },
+    "content/en/guides/tutorials/get-started/configure-notebook-compute.md": {
+      "sourceHash": "99657cc53db2e8bf9e67d2630f88fbdac53a283ea45071710e7042742fc582b0",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/configure-notebook-compute.md",
+      "translatedAt": "2026-12-27T14:03:45.869Z"
+    },
     "content/en/guides/tutorials/get-started/create-and-manage-notebooks.md": {
-      "sourceHash": "9ed56ae542e8117abac621b3cc229554de665dbf337ae93d4050e3d4945d984c",
+      "sourceHash": "de9f3139d38ecc2dbf538cdcce633d6cab44ef6627e2075467539ce34ae2928f",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/create-and-manage-notebooks.md",
-      "translatedAt": "2026-12-26T09:34:42.675Z"
+      "translatedAt": "2026-12-27T14:03:45.869Z"
     },
     "content/en/guides/tutorials/get-started/cu-types-explained.md": {
       "sourceHash": "9cc075665236536b80b471884c86fd47082ee11b5093271a5815c9d94fd6231d",
@@ -2620,6 +2625,11 @@
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/feature-availability.md",
       "translatedAt": "2026-12-23T03:49:58.109Z"
     },
+    "content/en/guides/tutorials/get-started/manage-notebook-versions.md": {
+      "sourceHash": "8c7266dc8de8e4a5fe6d6c32baa9baf5cffdcc28a3631a55a16f38f4e694563b",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/manage-notebook-versions.md",
+      "translatedAt": "2026-12-27T14:03:45.869Z"
+    },
     "content/en/guides/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md": {
       "sourceHash": "241ace75d1ee49d839dfb21a39c566212b3acc0ae21f493f70eeee35ca04faa7",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/cli-and-agent-integration-guide.md",
@@ -2636,9 +2646,9 @@
       "translatedAt": "2026-12-16T18:34:21.789Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md": {
-      "sourceHash": "4d3d28df8f0440feb7ead720f75d0b07980fcb3aebeeaa6f5037fc57c4739cf4",
+      "sourceHash": "cc25246a65b24f3ff322510fecfe839f3287b3288bda9efa917263f90f7db6e2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/quickstarts/quick-start-to-zilliz-studio.md",
-      "translatedAt": "2026-12-23T16:21:16.498Z"
+      "translatedAt": "2026-12-27T14:03:45.869Z"
     },
     "content/en/guides/tutorials/get-started/quickstarts/quick-start.md": {
       "sourceHash": "29d25805915ffc0456ce76ae378d87553c4488a181ad831830d593e8713cbd34",
@@ -2866,19 +2876,24 @@
       "translatedAt": "2026-12-16T18:34:21.789Z"
     },
     "content/en/guides/tutorials/get-started/what-is-zilliz-studio.md": {
-      "sourceHash": "63abc718eb18d7aa4c54dd42e951f537cd225d5a96dc075b68851a6d2ed32934",
+      "sourceHash": "d0884d56dae3aacf6ea9006820caa218bc95a0fdcf6f137b696a259a776e9bf1",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/what-is-zilliz-studio.md",
-      "translatedAt": "2026-12-23T16:21:16.498Z"
+      "translatedAt": "2026-12-27T14:03:45.869Z"
+    },
+    "content/en/guides/tutorials/get-started/write-and-run-code.md": {
+      "sourceHash": "0cc3d64cbace0fcf42472528c94287358e3e03e2c18de13158a8bb0badec8690",
+      "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/write-and-run-code.md",
+      "translatedAt": "2026-12-27T14:03:45.869Z"
     },
     "content/en/guides/tutorials/get-started/zilliz-studio-gallery.md": {
-      "sourceHash": "a700e026054f332b537df2e0f43586d395ac534828c7832e14c4dd16dbcdbc09",
+      "sourceHash": "2537c09ecbfe82b37f014f3b8d75485b469c5883752f241930c195da2a1a9ccf",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/zilliz-studio-gallery.md",
-      "translatedAt": "2026-12-26T09:34:42.675Z"
+      "translatedAt": "2026-12-27T14:03:45.869Z"
     },
     "content/en/guides/tutorials/get-started/zilliz-studio-key-concepts.md": {
-      "sourceHash": "0111ef076d8f6a0fd519faed5926cf9ccb4578a38a29f30f2e782dc71322eaf8",
+      "sourceHash": "d307a67cba47f76150888aa69836b4e8a47fb25fe1c7ea039201ae295ffd2938",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/get-started/zilliz-studio-key-concepts.md",
-      "translatedAt": "2026-12-23T16:21:16.498Z"
+      "translatedAt": "2026-12-27T14:03:45.869Z"
     },
     "content/en/guides/tutorials/home.md": {
       "sourceHash": "07f4aaec526bfd71e60e70f945f014396c491aa00c9a06a973a03058ba1f1744",
