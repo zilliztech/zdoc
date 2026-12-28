@@ -239,7 +239,35 @@ function docstringBody(docstring) {
   const first = lines.findIndex(line => line.trim() !== '')
   if (first === -1) return null
   const rest = lines.slice(first + 1).join('\n').trim()
-  return rest || null
+  return normalizeInlineCode(rest) || null
+}
+
+// SDK docstrings are reStructuredText, whose inline literal is ``x``; the
+// published pages are MDX, whose inline code span uses single backticks.
+// Convert paired double backticks to single ones so seeds match the curated
+// prose convention instead of shipping RST markers. Fenced code blocks (and
+// their content) pass through untouched — replacing inside them would corrupt
+// the fence. Unbalanced pairs fail closed later through the prose MDX-safety
+// check (unbalanced-code-span). Shared by the bootstrap seed writer and the
+// parity check so both sides of the committed-vs-derived comparison see the
+// same normalized text.
+function normalizeInlineCode(text) {
+  if (!text || !text.includes('``')) return text
+  let fence = null
+  const normalized = text.split('\n').map(line => {
+    if (fence === null) {
+      const open = line.match(/^[ \t]*(`{3,}|~{3,})/u)
+      if (open) {
+        fence = open[1]
+        return line
+      }
+      return line.replaceAll('``', '`')
+    }
+    const close = line.match(/^[ \t]*(`{3,}|~{3,})[ \t]*$/u)
+    if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null
+    return line
+  })
+  return normalized.join('\n')
 }
 
 function loadCategories(categoriesPath = path.join(META_DIR, 'categories.json')) {
@@ -920,6 +948,7 @@ module.exports = {
   buildInventory,
   collectServiceFragments,
   docstringBody,
+  normalizeInlineCode,
   docstringSourceSha256,
   englishOverlayPath,
   englishProvenancePath,

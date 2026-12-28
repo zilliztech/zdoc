@@ -52,7 +52,7 @@ const laneRoot = path.resolve(HERE, '..')
 const require = createRequire(import.meta.url)
 
 const {restUniverse, REST_META_RELATIVE} = require(path.join(laneRoot, 'cloudSdkParity.js'))
-const {LOCALE_ROOTS, assertInventoryShape, docstringBody, mountPath} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
+const {LOCALE_ROOTS, assertInventoryShape, docstringBody, mountPath, normalizeInlineCode} = require(path.join(laneRoot, 'cloudSdkFragments.js'))
 const {defaultMethodExample} = require(path.join(laneRoot, 'cloudSdkExamples.js'))
 const {defaultParamDescription} = require(path.join(laneRoot, 'cloudSdkParamDescriptions.js'))
 
@@ -107,7 +107,7 @@ function validateOptions(args) {
 function firstDocLine(docstring, fallback) {
   if (!docstring) return fallback
   const line = docstring.split('\n').map(candidate => candidate.trim()).find(candidate => candidate !== '')
-  return line || fallback
+  return normalizeInlineCode(line) || fallback
 }
 
 function humanize(name) {

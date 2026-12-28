@@ -8,7 +8,7 @@
   "title": "list_specs",
   "order": 246,
   "clientClass": "NotebooksClient",
-  "summary": "List active compute specs available for Notebooks (or paid-only Job specs when ``job_only=True``).",
+  "summary": "List active compute specs available for Notebooks (or paid-only Job specs when `job_only=True`).",
   "docstring": null,
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.list_specs()",
