@@ -200,6 +200,48 @@ it('preserves configured cloud gates when the receipt is missing, invalid, incom
   expect(status()).toBe('unverified')
 })
 
+it('reports damaged page evidence ahead of a stale lock without downgrading intact siblings', () => {
+  const { source, dir, scan, output, published, record, path } = fixture([
+    { name: 'AlterCollectionProperties', body: common + preview },
+    { name: 'BrokenTag', body: common + '<NextChannel action="include">SECRET' },
+    { name: 'Channel', front: 'channel: next\n' },
+    { name: 'Corrupt' }, { name: 'Duplicate' }, { name: 'MissingRow' },
+    { name: 'Valid', body: common + preview }, { name: 'ValidNext', channel: 'next' },
+  ])
+  source.set(dir + 'lock.yaml', JSON.stringify({ schema_version: 1, current: next, next }))
+  published.delete(output('AlterCollectionProperties'))
+  published.set(output('Corrupt'), 'SECRET')
+  record.outputs.push(record.outputs.find(item => item.path.endsWith('-Duplicate.md'))!)
+  record.pages = record.pages.filter(item => item.logical !== 'Api/MissingRow.md')
+  published.set(path, JSON.stringify(record))
+
+  const result = scan()
+  const views = new Map(result.candidates.map(item => [item.label, item.views[0]]))
+  expect(result.issues).toMatchObject([{ file: path, reason: expect.stringContaining('尚未同步') }])
+  for (const name of ['AlterCollectionProperties', 'MissingRow']) {
+    expect(views.get('Api/' + name + '.md')).toMatchObject({
+      status: 'unverified', path: output(name), reason: expect.stringContaining('缺少'),
+    })
+  }
+  for (const name of ['BrokenTag', 'Channel', 'Corrupt', 'Duplicate']) {
+    expect(views.get('Api/' + name + '.md')).toMatchObject({ status: 'unverified', path: output(name) })
+  }
+  for (const name of ['Valid', 'ValidNext']) expect(views.get('Api/' + name + '.md')?.status).toBe('waiting-sync')
+  expect(JSON.stringify(result)).not.toContain('SECRET')
+})
+
+it('checks individual input claims even when the upstream lock is stale', () => {
+  const { source, dir, published, record, path, scan } = fixture([
+    { name: 'Cloud', cloud: common }, { name: 'Other' }, { name: 'Transformed' },
+  ], next, { transforms: { 'Api/Transformed.md': [
+    { operation: 'replace', target: { block: 'demo' }, content: { file: 'Cloud.md' } },
+  ] } })
+  source.set(dir + 'lock.yaml', JSON.stringify({ schema_version: 1, current: next, next }))
+  record.inputs.config.files = record.inputs.config.files.filter(file => file.path !== 'content/Cloud.md')
+  published.set(path, JSON.stringify(record))
+  expect(scan().candidates.map(item => item.views[0].status)).toEqual(['unverified', 'waiting-sync', 'unverified'])
+})
+
 it('keeps a previous gate visible after a lock change and isolates broken manuals from a valid Node.js publication', () => {
   const cpp = fixture([{ name: 'Before', body: common + preview }])
   cpp.source.set(cpp.dir + 'lock.yaml', JSON.stringify({ schema_version: 1, current: next, next }))
@@ -213,12 +255,14 @@ it('keeps a previous gate visible after a lock change and isolates broken manual
 })
 
 it('retains an old cloud page as waiting for sync when its manual registration disappears', () => {
-  const { source, dir, scan } = fixture([{ name: 'Local', cloud: common, channel: 'next' }], current)
+  const { source, dir, scan, published, output } = fixture([{ name: 'Local', cloud: common, channel: 'next' }], current)
   source.set(dir + 'manual.yaml', JSON.stringify({ schema_version: 1, source: { dir: 'sdk' }, publish: { manual: 'cpp' } }))
   const [item] = scan().candidates
   expect(item.views[0].status).toBe('waiting-sync')
   expect(item.file).toBe(dir + 'manual.yaml')
   expect(item.evidence.join(' ')).toContain('上次回执为云端页面')
+  published.delete(output('Local'))
+  expect(scan().candidates[0].views[0].status).toBe('unverified')
 })
 
 it('finds channel directives in a line transform and does not claim an unchanged view with no matching receipt digest', () => {

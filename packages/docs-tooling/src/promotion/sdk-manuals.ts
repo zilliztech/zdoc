@@ -59,40 +59,52 @@ function readRecord(text: string | undefined, group: string) {
   } catch { return undefined }
 }
 
-function checkInputs(record: SharedManualRecord, files: Map<string, string>, lock: PageLock, dir: string) {
+function checkInputs(record: SharedManualRecord, files: Map<string, string>, lock: PageLock, publishedConfig: ManualConfig | undefined) {
   const { upstream, config } = record.inputs
   const claims = new Map(config.files.map(file => [file.path, file.sha256]))
   if (configFiles.some(path => !claims.has(path))) return unverified('手册回执缺少配置摘要')
-  if (upstream.current !== lock.current || upstream.next !== lock.next ||
-      claims.get('manual.yaml') !== sha256(files.get('manual.yaml')!)) {
+  if (upstream.repository !== upstreamRepository || (publishedConfig && upstream.dir !== publishedConfig.source.dir)) {
+    return unverified('手册回执的上游来源不符')
+  }
+  if (upstream.current !== lock.current || upstream.next !== lock.next || !publishedConfig) {
     return waiting('回执中的上游版本或手册配置尚未同步')
   }
-  if (claims.size !== files.size || [...files.keys()].some(path => !claims.has(path)) ||
-      upstream.repository !== upstreamRepository || upstream.dir !== dir) {
-    return unverified('手册回执的上游来源或输入清单不符')
+  if (claims.size !== files.size || [...files.keys()].some(path => !claims.has(path))) {
+    return unverified('手册回执的输入清单不符')
   }
   if ([...files].some(([path, text]) => claims.get(path) !== sha256(text))) {
     return waiting('回执中的手册输入尚未同步')
   }
 }
 
-function pageProblem(record: SharedManualRecord, page: ManualRecordPage, config: ManualConfig, text: string) {
+function pageProblem(record: SharedManualRecord, page: ManualRecordPage, config: ManualConfig | undefined, text: string) {
   const { logical, channel } = page
   const { pageId, publishPath } = manualPageIdentity(logical)
   const path = record.manual + '/' + publishPath + '.md'
   const output = { path, sha256: sha256(text) }
-  const cloud = config.cloud_pages?.[logical]
+  const cloud = config?.cloud_pages?.[logical]
   const { upstream } = record.inputs
-  const source = cloud ? { kind: 'cloud' as const, file: 'content/' + cloud.file }
+  // A newer manual.yaml can legitimately retire a cloud page or change its
+  // channel or token. In that case check the old publication against its own claims.
+  let cloudFile = cloud && 'content/' + cloud.file
+  if (!config && page.source?.kind === 'cloud') {
+    cloudFile = page.source.file
+    if (typeof cloudFile !== 'string' || !/^content\/[^/]+$/u.test(cloudFile)) return unverified('云端页面回执来源无效')
+  }
+  const paths = config ? [...contentNames(config, logical)].map(name => 'content/' + name) : cloudFile ? [cloudFile] : []
+  if (paths.some(path => !record.inputs.config.files.some(file => file.path === path))) {
+    return unverified('手册回执缺少本页引用的云端正文或转换文件')
+  }
+  const source = cloudFile ? { kind: 'cloud' as const, file: cloudFile }
     : { kind: 'upstream' as const, file: upstream.dir + '/' + logical,
       commit: channel === 'next' ? upstream.next : channel === 'retire-in-next' ? upstream.current : null }
-  const token = config.metadata?.[logical]?.token
+  const token = config ? config.metadata?.[logical]?.token : page.token
   const entry = { logical, channel: cloud ? cloud.channel ?? 'current' : channel, source, token, output }
   const pages = record.pages.filter(p => p?.logical === logical || p?.output?.path === path || (token && p?.token === token))
   const outputs = record.outputs.filter(o => o?.path === path)
   if (validateManualRecord({ ...record, pages, outputs }, {
     ...record.inputs, group: record.group, manual: record.manual, pages: [entry], outputs: [output],
-  }).length || (!cloud && upstream.current === upstream.next && channel !== 'current')) {
+  }).length || (!cloudFile && upstream.current === upstream.next && channel !== 'current')) {
     return unverified('页面来源、通道、输出路径或文件摘要与回执不符')
   }
   const front = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/u.exec(text)
@@ -197,8 +209,10 @@ function scanManual(root: string, master: string, dev: string, group: string, re
   const published = readBatch(root, dev, [recordPath, ...paths])
   const record = readRecord(published.get(recordPath), group)
   if (!record) result.issues.push({ file: recordPath, reason: '手册发布回执缺失、为空或无效，无法核实完整页集' })
+  const manualDigest = record?.inputs.config.files.find(file => file.path === 'manual.yaml')?.sha256
+  const publishedConfig = manualDigest === sha256(files.get('manual.yaml')!) ? config : undefined
   const problem = !record || !lock || result.issues.length ? unverified('手册来源或发布回执不完整')
-    : checkInputs(record, files, lock, config.source.dir)
+    : checkInputs(record, files, lock, publishedConfig)
   if (problem && !result.issues.length) result.issues.push({ file: recordPath, reason: problem.reason })
 
   const pages = new Map<string, ManualRecordPage>()
@@ -233,7 +247,7 @@ function scanManual(root: string, master: string, dev: string, group: string, re
     const removedCloud = !local && page?.source?.kind === 'cloud'
     const channel = local?.channel ?? 'current'
     const evidence: string[] = []
-    let issue = problem
+    let issue: typeof problem
     let file = local || removedCloud ? configPath : lockPath
     const changed = lock && lock.current !== lock.next
     const lockTarget = !local && !removedCloud && (changed || (previous && previous.current !== previous.next))
@@ -266,14 +280,15 @@ function scanManual(root: string, master: string, dev: string, group: string, re
       evidence.push(recordPath + ' · 整页 channel: ' + page.channel)
     }
     if (!text || !page || !record) issue ??= unverified('缺少发布页面或对应的手册回执条目')
-    if (page && text && record && !issue) {
-      issue = excluded(logical) ? unverified('回执含已排除的上游页面') : pageProblem(record, page, config, text)
-    }
+    else if (publishedConfig && excluded(logical)) issue ??= unverified('回执含已排除的上游页面')
+    else issue ??= pageProblem(record, page, publishedConfig, text)
     const shell = stripEnShell(text ?? '')
     const body = 'body' in shell ? shell.body : ''
     const gates = markers(body, page?.channel ?? channel)
     if (!body.trim() || gates.error) issue ??= unverified('发布正文或通道标记无效')
     if (gates.names.size) evidence.push('英文输出 · ' + [...gates.names].join('、'))
+    // A stale manual explains a pending sync only for intact page evidence.
+    issue ??= problem
     if (!lockTarget && !evidence.length && !issue) continue
     if (lock) evidence.push(lockPath + ' ' + lock.current + (changed ? ' → ' + lock.next : '（current = next）'))
     evidence.push(local ? '云端页面 · ' + dir + 'content/' + local.file :
