@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2607",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2607.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2607.json",
-    "file_sha256": "7118059354994fad9f26398a2f9a9629f672db059510615eea7a702adedc7aa2",
+    "file_sha256": "daae82b99f1e5e9d6f781a4780fce3148066f42710902fb435e2c036334a95d8",
     "channels": {
-      "current_sha256": "dbcae998034838182beb2891698b49455b62736e3360a2cdee258114ca7fc3ee",
-      "next_sha256": "dbcae998034838182beb2891698b49455b62736e3360a2cdee258114ca7fc3ee"
+      "current_sha256": "514e48e3f3f2adb444469842a3bc97219360fb5b63bca9d8bdbea81b3e6d9893",
+      "next_sha256": "514e48e3f3f2adb444469842a3bc97219360fb5b63bca9d8bdbea81b3e6d9893"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "74be90ed46b869fe4072fd9a5b0d8eb486690f08fd13ceb8b452e5a3d5c01523",
+    "source_sha256": "6072390df4d5ffca71e66eb7b7ec842d9b66a3b684ded2661bb140ebc435284c",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T05:04:20.327Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "byoc-supports-storage-integrations-and-external-volumes",
-      "en_sha256": "38ab50298980734e2f2b2a020e44ea0570301c972c79db8729d8c37a500d49bf",
-      "zh_sha256": "4129d38049f0952926bcf480a765426a65386332bf6ede970445d2ec0352bcd8",
+      "en_sha256": "a1cf32ee4ec4f3286148e41de0afec2ef58e924e4effae795456d9a45c4d26e7",
+      "zh_sha256": "3f692127a368d6049389a398e6c08566075bae666ff19512e7316c87986ee4ba",
       "code_blocks": []
     },
     {
