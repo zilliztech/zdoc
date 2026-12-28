@@ -356,10 +356,18 @@ jobs and progress notifications have separate bindings, so keep their secrets.
 
    An English `page.yaml` edit can move a Chinese page with a different ID. When this is
    the only possible Chinese impact, the publisher compares the last published
-   master and the selected master. It skips Chinese work only if all changed
-   page configurations are valid, retain their publish targets and differ at
-   most in metadata. Missing evidence keeps Chinese validation enabled. English and
-   Chinese publication commits share a single forward push. Successful writes
+   master and the selected master. Metadata-only edits with unchanged publish
+   targets can skip Chinese work. New single-manual Cloud Guides with source
+   and English TOC changes can also skip it when every Chinese page configuration
+   is readable and none shares a new page ID or points to it via
+   `en_source.cloud_page`. Missing evidence keeps Chinese validation enabled.
+
+   A manual adjudication change accompanied only by known Reference review
+   files still goes through tooling sync. It can skip Guides publication, so
+   the previous Guides watermark stays in place. Unknown companions retain
+   the English refresh.
+
+   English and Chinese publication commits share a single forward push. Successful writes
    retain `publication.json` inside `guides-git-publication-<run_id>-<run_attempt>`.
    Match the workflow, run, artifact digest and dev ancestry. Require a non-null
    `en_commit_sha` for English Shared evidence. A shadow, skipped or state-only
@@ -376,6 +384,25 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    retaining Git TOC. Verify the next normal Git-backed Guides Fetch, actual
    published commits and both UAT sites. Reconcile changes made during fallback
    and repeat shadow comparison before re-enabling automatic publication.
+
+### Measure Guides merge-to-dev latency
+
+For a successful automatic sync with one publication attempt, use the complete
+timestamped sync job log and the final dev commit from `publication.json`.
+Run in a checkout with both histories and the previous publication watermark.
+
+```bash
+node scripts/docs-workflow/guides-publication-timing.js sync-job.log "$DEV_RESULT_SHA"
+# For a batch, list the master merges that delivered the changes of interest.
+node scripts/docs-workflow/guides-publication-timing.js sync-job.log "$DEV_RESULT_SHA" "$MERGE_A" "$MERGE_B"
+```
+
+The default row measures the selected master PR. Each row starts at its Git
+committer timestamp and ends at the successful push log entry. Queue time
+includes runner startup. Sync validation covers the dispatch and wait step.
+Delivery includes image work, the baseline check and push. `pushMs` is already
+included. The ten-minute target excludes Jenkins. Use this report for timing
+only. Verify delivery and artifact provenance separately.
 
 ### Before publishing
 

@@ -655,6 +655,55 @@ test('[WP4b] English metadata edits validate the exact English candidate without
   assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), expectedDevSha)
 })
 
+test('[WP4b] Cloud additions with no Chinese consumers validate only the English candidate', { timeout }, async t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const initial = await publishInheritedBaseline(fx)
+  const toc = 'toc/en/guides/get-started.yaml'
+  const changes = { [toc]: fs.readFileSync(path.join(fx.masterRoot, toc), 'utf8') + '  - new-one\n  - new-two\n' }
+  for (const id of ['new-one', 'new-two']) {
+    const root = 'cloud-docs/guides/pages/' + id
+    changes[root + '/page.yaml'] = 'schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/get-started/' + id + '\n'
+    changes[root + '/source.md'] = '---\ntitle: ' + id + '\nsummary: Added.\n---\n\n# ' + id + '\n\nAdded.\n'
+  }
+  const masterSha = commitMasterChange(fx, changes, 'add Cloud guides')
+  const expectedDevSha = syncFixtureMaster(fx)
+  const events = []
+  const dry = await publishPureGitGuides({
+    ...productionOptions(fx), masterSha, expectedDevSha, dryRun: true, onTiming: e => events.push(e),
+  })
+  assert.equal(dry.status, 'dry_run', JSON.stringify(dry.failure))
+  assert.equal(dry.plan.zh.affected, false)
+  assert.equal(events.some(e => e.stage.includes('zh-CN')), false)
+  assert.equal(fs.readFileSync(path.join(fx.root, 'validated-en'), 'utf8').trim(), dry.resultSha)
+  assert.equal(fs.readFileSync(path.join(fx.root, 'validated-zh-CN'), 'utf8').trim(), initial.resultSha)
+  assert.equal(git(fx.masterRoot, 'diff', '--name-only', expectedDevSha, dry.resultSha, '--',
+    'content/zh-CN', 'generated/zh-CN'), '')
+  assert.equal(git(fx.remoteGit, 'rev-parse', 'refs/heads/dev'), expectedDevSha)
+})
+
+test('[WP4b] Cloud additions keep Chinese checks for differently named consumers or incomplete inputs', t => {
+  const fx = createIsolatedPureGitFixture(t)
+  const zh = 'localized-docs/zh-CN/guides/pages/quick-start/page.yaml'
+  const page = 'cloud-docs/guides/pages/new-one/page.yaml'
+  const source = 'cloud-docs/guides/pages/new-one/source.md'
+  const toc = 'toc/en/guides/get-started.yaml'
+  const yaml = 'schema_version: 1\npublish:\n  - manual: guides\n    path: tutorials/get-started/new-one\n'
+  const { planGuidesIncrementalPublish } = loadTypeScript(path.join(repoRoot, 'packages/docs-tooling/src/toc/core/incremental-plan.ts'))
+  for (const [why, config, newPage] of [
+    ['consumer', 'schema_version: 1\nmode: incremental\nen_source:\n  cloud_page: new-one\n', yaml],
+    ['unreadable', 'invalid: [', yaml],
+    ['missing', null, yaml],
+    ['invalid addition', 'schema_version: 1\nmode: zh_only\n', 'publish: ['],
+  ]) {
+    const base = commitMasterChange(fx, { [zh]: config, [page]: null, [source]: null }, why)
+    const files = { [page]: newPage, [source]: 'New guide', [toc]: 'pages: [new-one]\n# ' + why }
+    const head = commitMasterChange(fx, files, 'add Cloud page')
+    const changedPaths = Object.keys(files).sort()
+    const plan = planGuidesIncrementalPublish({ changedPaths })
+    assert.equal(refineInheritedPublishPlan(fx.masterRoot, base, head, changedPaths, plan), plan, why)
+  }
+})
+
 test('[WP4b] Incomplete or ambiguous English path evidence always requires Chinese validation', { timeout }, async t => {
   const fx = createIsolatedPureGitFixture(t)
   const options = productionOptions(fx)

@@ -58,6 +58,9 @@ const { parsePageConfig } = loadTypeScript(
 const { parseCloudPageConfig } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/cloud-docs/core/config.ts'),
 )
+const { parseLocalizedPageConfig } = loadTypeScript(
+  path.resolve(__dirname, '../../packages/docs-tooling/src/localized-docs/core/config.ts'),
+)
 const { englishGuidesPublish } = loadTypeScript(
   path.resolve(__dirname, '../../packages/docs-tooling/src/localized-docs/core/publish.ts'),
 )
@@ -294,6 +297,34 @@ function diffChangedPaths(repositoryRoot, baseSha, headSha) {
   return output.split('\0').filter(Boolean).sort(compareCodePoints)
 }
 
+// A newly added Cloud page can supply a previously missing English target.
+// Check every localized source binding, including those under a different ID.
+// Missing or malformed entries cannot establish the absence of a dependency.
+function independentCloudAdditions(root, head, added, decoder) {
+  const prefix = 'localized-docs/zh-CN/guides/pages/'
+  const tree = git(root, ['ls-tree', '-r', '-z', head, '--', prefix]).stdout.split('\0')
+  if (tree.pop() !== '' || !tree.length) return false
+  const pages = new Set()
+  const objects = []
+  for (const row of tree) {
+    const match = /^100644 blob ([0-9a-f]{40})\t(.+)$/u.exec(row)
+    if (!match || !match[2].startsWith(prefix)) return false
+    const [id, name, extra] = match[2].slice(prefix.length).split('/')
+    if (!id || !name || extra !== undefined || added.has(id)) return false
+    pages.add(id)
+    if (name === 'page.yaml') objects.push({ path: match[2], oid: match[1], id })
+  }
+  if (objects.length !== pages.size) return false
+  const batch = git(root, ['cat-file', '--batch'], {
+    input: Buffer.from(objects.map(object => object.oid + '\n').join('')), encoding: 'buffer',
+  })
+  const blobs = decodeGitBlobs(batch.stdout, objects)
+  return objects.every(({ id }, index) => {
+    const { config } = parseLocalizedPageConfig(id, decoder.decode(blobs[index].bytes))
+    return config && !added.has(config.en_source?.cloud_page)
+  })
+}
+
 // The path-only planner must assume any English page.yaml could move a
 // translation, including one with an unrelated ID. Only the publisher has
 // both immutable trees and a verified last-published master watermark.
@@ -305,18 +336,29 @@ function refineInheritedPublishPlan(repositoryRoot, baseSha, headSha, changedPat
   const files = plan.guidesPaths.filter(file => /^(?:shared|cloud)-docs\/guides\/pages\/[^/]+\/page\.yaml$/u.test(file))
   if (!files.length) return plan
   try {
-    // Reject adds, removals, type changes and incomplete reads. Resolve all
+    // Reject removals, type changes and incomplete reads. Resolve all
     // blob IDs together so a batch edit costs a constant number of Git calls.
     const raw = git(repositoryRoot, [
       '--literal-pathspecs', 'diff', '--raw', '--no-abbrev', '--no-renames', '-z', baseSha, headSha, '--', ...files,
     ]).stdout.split('\0')
     if (raw.length !== 2 * files.length + 1 || raw.at(-1) !== '') return plan
     const objects = []
+    const added = new Set()
     for (const [index, file] of files.entries()) {
+      if (raw[index * 2 + 1] !== file) return plan
+      const addition = /^:000000 100644 0{40} ([a-f0-9]{40}) A$/u.exec(raw[index * 2])
+      if (addition) {
+        if (!file.startsWith('cloud-docs/') || !plan.en.tocChanged || plan.en.rebuildAll ||
+            plan.en.sharedPages.length || !plan.guidesPaths.includes(file.replace(/page\.yaml$/u, 'source.md'))) return plan
+        added.add(file.split('/')[3])
+        objects.push({ path: file, oid: addition[1] })
+        continue
+      }
       const change = /^:100644 100644 ([a-f0-9]{40}) ([a-f0-9]{40}) M$/u.exec(raw[index * 2])
-      if (!change || raw[index * 2 + 1] !== file) return plan
+      if (!change || added.size) return plan
       objects.push({ path: file, oid: change[1] }, { path: file, oid: change[2] })
     }
+    if (added.size && added.size !== files.length) return plan
     const batch = git(repositoryRoot, ['cat-file', '--batch'], {
       input: Buffer.from(objects.map(object => object.oid + '\n').join('')), encoding: 'buffer',
     })
@@ -327,12 +369,18 @@ function refineInheritedPublishPlan(repositoryRoot, baseSha, headSha, changedPat
     for (const [index, file] of files.entries()) {
       const parse = file.startsWith('shared-docs/') ? parsePageConfig : parseCloudPageConfig
       const page = file.split('/')[3]
+      if (added.size) {
+        const config = parse(page, decoder.decode(blobs[index].bytes), context).config
+        if (!config || config.publish.length !== 1 || englishGuidesPublish(config).length !== 1) return plan
+        continue
+      }
       const before = parse(page, decoder.decode(blobs[index * 2].bytes), context).config
       const after = parse(page, decoder.decode(blobs[index * 2 + 1].bytes), context).config
       if (!before || !after || englishGuidesPublish(before).length !== 1 ||
           new Set(before.publish.map(target => target.manual)).size !== before.publish.length ||
           !isDeepStrictEqual({ ...before, metadata: null }, { ...after, metadata: null })) return plan
     }
+    if (added.size && !independentCloudAdditions(repositoryRoot, headSha, added, decoder)) return plan
   } catch {
     // A missing object, oversized diff or unreadable config cannot prove reuse.
     return plan
