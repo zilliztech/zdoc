@@ -436,3 +436,17 @@ it('does not turn a retirement or a cross-manual switch into a regular toc-page 
   expect(() => plan(scan, ['both'])).toThrow(/demo.yaml.*bindings\[0\].*guides-byoc/)
   expect(plan(scan, ['hosted']).releaseUnits[0].targets).toEqual(['en/cloud/hosted'])
 })
+
+it.each(['page: shared', 'link: shared, label: Shared'])('does not lose a paired BYOC peer on a shared gate (%s)', peer => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation('  - {page: shared, targets: [paas], channel: retire-in-next}\n' +
+      '  - {group: Demo, channel: next, pages: [foo, {' + peer + ', targets: [paas]}]}\n' +
+      '  - {page: separate, channel: next}'),
+    ...page('foo'), ...page('separate'),
+    'shared-docs/guides/pages/shared/page.yaml': 'publish: [{manual: guides-byoc, path: tutorials/shared}]',
+  }))
+  expect(scan.issues).toEqual([])
+  expect(() => plan(scan, ['foo'])).toThrow(/access.yaml.*目录.*shared/)
+  expect(plan(scan, ['separate']).releaseUnits).toHaveLength(1)
+})

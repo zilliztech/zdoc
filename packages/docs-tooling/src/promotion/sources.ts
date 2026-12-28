@@ -12,7 +12,7 @@ import { createTocIdFactory, parsePageYamlMeta } from '../toc/adapters/control-p
 import { decodeGitBlobs } from '../toc/adapters/git-blobs.ts'
 import { compileToc, intersectTargets } from '../toc/core/compile.ts'
 import { buildTocControlPlaneView } from '../toc/core/control-plane.ts'
-import { isSafeSectionFileName, isValidTocPageId, parseTocIndexYaml, parseTocSectionYaml } from '../toc/core/schema.ts'
+import { classifyTocLink, isSafeSectionFileName, isValidTocPageId, parseTocIndexYaml, parseTocSectionYaml } from '../toc/core/schema.ts'
 import { manualToTarget, targetToManual, TOC_TARGETS } from '../toc/core/types.ts'
 import type { TocCompileResult, TocNode, TocPageMetadata, TocSectionDocument, TocTarget, TocTreeDocument } from '../toc/core/types.ts'
 import { CHANNEL_DIRECTIVE_PATTERNS, validateToc } from '../toc/core/validate-toc.ts'
@@ -201,7 +201,18 @@ function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRo
         owners.add(node.page)
         keyOwners.set(node.key, owners)
       }
-      if (node.kind === 'link' || (node.kind === 'page' && node.status === 'hidden')) continue
+      const targets = intersectTargets(scope, node.targets) ?? TOC_TARGETS
+      // A shortcut inherits the group channel without a page binding. A
+      // paired move may preserve the route while changing its navigation.
+      if (node.kind === 'link') {
+        if (!node.channel && parent?.tocChannel === 'next' && targets.length) {
+          const link = classifyTocLink(node.link)
+          const name = link.kind === 'shortcut' && link.pageId ? link.pageId : tocNode
+          ;(parent.tocNavigationPeers ??= []).push(name)
+        }
+        continue
+      }
+      if (node.kind === 'page' && node.status === 'hidden') continue
       const { line, channel } = node
       let gate = parent
       if (channel === 'current') gate = undefined
@@ -214,8 +225,10 @@ function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRo
         }
       }
       const page = node.kind === 'page' ? node.page : node.index
-      const targets = intersectTargets(scope, node.targets) ?? TOC_TARGETS
       if (page && gate) {
+        if (gate.tocChannel === 'next' && targets.some(target => routes.get(page)?.[target] === null)) {
+          ;(gate.tocNavigationPeers ??= []).push(page)
+        }
         const active = targets.filter(target => routes.get(page)?.[target])
         if (active.length) {
           // All inheriting mounts reference the same declaration. A child
