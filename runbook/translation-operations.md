@@ -149,6 +149,16 @@ pnpm docs-tooling localized-docs resolve-review --page release-notes-2130 \
 
 Commit the resulting `.baseline.json` with any `source.md` edits. The command never writes the Chinese text or the published English snapshot. An ordinary PR without a required finding only needs one human approval on the current head. Editing the PR description cannot resolve a tracked finding. If the source needs a correction, follow the normal English publication path and verify the next published snapshot.
 
+### Recover an incomplete weekday Guides scan
+
+[`translate-zh-guides.yml`](../.github/workflows/translate-zh-guides.yml) processes one page at a time. It stops starting pages after 80 minutes. The runner bounds the command at 90 minutes and the job at 100 minutes to leave time for setup and reporting. A new rolling branch is checked after the three-way diff and again before push. Inspect stale branches with their owners before taking action.
+
+Download `zh-guides-schedule-<run-id>-<attempt>` and open `schedule-summary.json`. The job summary also lists unfinished pages. A partial live scan attempts a failure digest before failing the workflow. Dry runs do not send a digest.
+
+- `scanned_pages` counts finished decisions, including blocked pages. Keep existing review and validation requirements for delivered PRs.
+- `incomplete.in_flight` means the last page may have incurred a model charge or changed GitHub. Inspect its logs, branch head, open PR and validation runs before deciding whether any work remains. An interrupted scan does not advance manual notification state.
+- `incomplete.unstarted` lists pages that had not started. For targeted recovery use **Run workflow** on `master` with a single `page`. Preview with `dry_run=true` and `provider=fake`. Dry run alone can still use a paid model. Check current state before a live run, which resolves a fresh dev snapshot. Avoid rerunning the whole job to recover individual pages.
+
 ### Follow up on unresolved findings
 
 `en_baseline` identifies the latest English snapshot used for the diff. While work is pending, `review_state.last_synced_en` retains the previous synchronized version or `null` for a first draft. Entries refer to the exact English commit and file hash. Existing baselines without review state remain valid. Older unresolved records with limited evidence may still report `REVIEW_DECISION_REQUIRED`.

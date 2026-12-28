@@ -284,6 +284,8 @@ describe('commands/schedule CLI argument parsing & empty-root handling', () => {
       'delete-entities',
       '--dry-run',
       '--always-notify',
+      '--scan-budget-minutes',
+      '80',
       '--out',
       'tmp/out',
     ])
@@ -293,10 +295,12 @@ describe('commands/schedule CLI argument parsing & empty-root handling', () => {
       page: 'delete-entities',
       dryRun: true,
       alwaysNotify: true,
+      scanBudgetMinutes: 80,
       out: 'tmp/out',
       dispatchValidate: true,
     })
 
+    expect(() => parseScheduleArgs(['--root', 'r', '--scan-budget-minutes', '0'])).toThrow('positive integer')
     expect(() => parseScheduleArgs([])).toThrow('--root is required')
     expect(() => parseScheduleArgs(['--root', 'r', '--bogus'])).toThrow('Unknown localized-docs schedule option')
   })
@@ -330,6 +334,75 @@ describe('commands/schedule CLI argument parsing & empty-root handling', () => {
 })
 
 describe('commands/schedule end-to-end orchestration (offline fake GitHub + fake LLM)', () => {
+  it('stops between pages, with an exact remainder and an actionable digest even if all completed pages skipped', async () => {
+    const work = await makeTempDir()
+    const root = join(work, 'localized-docs/zh-CN/guides')
+    const out = join(work, 'out')
+    await seedGroupRoot(root)
+    for (const id of ['alpha', 'beta', 'gamma']) {
+      const dir = join(root, 'pages', id)
+      await mkdir(dir, { recursive: true })
+      await writeFile(join(dir, 'page.yaml'), 'schema_version: 1\nmode: zh_only\n')
+      await writeFile(join(dir, 'source.md'), '# 中文\n')
+    }
+    let clock = 0
+    const code = await runSchedule(
+      { root, out, scanBudgetMinutes: 1, localeContractRoot: REPO_ROOT },
+      {
+        repositoryRoot: work, githubAdapter: new FakeGitHubPrAdapter(),
+        monotonicMs: () => clock, write: line => { if (line.startsWith('[alpha]')) clock = 60_000 },
+      },
+    )
+    expect(code).toBe(0)
+    const summary = JSON.parse(await readFile(join(out, 'schedule-summary.json'), 'utf8'))
+    expect(summary).toMatchObject({
+      scanned_pages: 1, skipped_pages: [{ pageId: 'alpha' }], should_notify: true,
+      incomplete: { reason: 'deadline', unstarted: ['beta', 'gamma'] },
+    })
+    expect(await readFile(join(out, 'digest-note.md'), 'utf8')).toContain('workflow_dispatch')
+    await expect(readFile(join(out, 'scan-progress.json'))).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
+  it('checkpoints the uncertain page before lookup and rejects stale branches before a model call', async () => {
+    const work = await makeTempDir()
+    const root = join(work, 'localized-docs/zh-CN/guides')
+    const devRoot = join(work, 'dev')
+    await seedGroupRoot(root)
+    for (const id of ['alpha', 'beta', 'gamma']) {
+      const dir = join(root, 'pages', id)
+      await mkdir(dir, { recursive: true })
+      await writeFile(join(dir, 'page.yaml'), 'schema_version: 1\nmode: incremental\nen_source:\n  shared_page: ' + id + '\n')
+      await writeVerifiedDevPage(devRoot, id, COMMIT_1, makeEnMdx('Intro', '# Intro\n\nAn example.\n'))
+    }
+    const out = join(work, 'out')
+    const fake = new FakeGitHubPrAdapter()
+    let lookups = 0
+    let calls = 0
+    const githubAdapter = Object.assign(fake, {
+      async findOpenPrByBranch() {
+        if (++lookups === 2) throw new Error('connection lost')
+        return null
+      },
+      async preflightNewBranch() { throw new Error('stale branch') },
+    })
+    const code = await runSchedule(
+      { root, devRoot, devCommit: COMMIT_1, out, scanBudgetMinutes: 1, localeContractRoot: REPO_ROOT },
+      {
+        repositoryRoot: work, githubAdapter, write: () => {}, writeError: () => {},
+        llmProvider: new FakeDraftLlmProvider({ responder: () => { calls++; return '中文' } }),
+      },
+    )
+    expect(code).toBe(1)
+    expect(calls).toBe(0)
+    expect(fake.pushCalls).toHaveLength(0)
+    const progress = JSON.parse(await readFile(join(out, 'scan-progress.json'), 'utf8'))
+    expect(progress.summary).toMatchObject({
+      scanned_pages: 1, blocked: [{ pageId: 'alpha', reason: 'pr-delivery-failed' }],
+      incomplete: { reason: 'interrupted', in_flight: 'beta', unstarted: ['gamma'] }, should_notify: true,
+    })
+    expect(progress.markdown).toContain('beta')
+  })
+
   it('blocks an initial translation that cannot inherit guides before drafting a PR', async () => {
     const work = await makeTempDir()
     const root = join(work, 'localized-docs/zh-CN/guides')

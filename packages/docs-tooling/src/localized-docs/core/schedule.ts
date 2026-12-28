@@ -273,6 +273,9 @@ export interface ScheduleRunSummary {
   base_branch: string
   dry_run: boolean
   scanned_pages: number
+  incomplete?:
+    | { reason: 'deadline'; unstarted: string[] }
+    | { reason: 'interrupted'; in_flight: string; unstarted: string[] }
   skipped_pages: { pageId: string; reason: string }[]
   prs: SchedulePrDigestItem[]
   deferred: ScheduleDeferredDigestItem[]
@@ -989,7 +992,7 @@ export function renderDailyDigestCardNote(
       summary.prs.length + summary.deferred.length + summary.manual.length + summary.blocked.length + pending.length,
   }
 
-  const shouldNotify = counts.totalActionable > 0 || options.alwaysNotify === true
+  const shouldNotify = !!summary.incomplete || counts.totalActionable > 0 || options.alwaysNotify === true
   if (!shouldNotify) {
     return {
       shouldNotify: false,
@@ -1006,6 +1009,19 @@ export function renderDailyDigestCardNote(
     `扫描页面：${summary.scanned_pages} · 翻译 PR：${counts.prs} · 暂缓提醒：${counts.deferred} · 手工页变更：${counts.manual} · 阻塞待办：${counts.blocked}${pending.length ? ` · 未确认同步：${pending.length}` : ''}`,
     '',
   ]
+
+  if (summary.incomplete) {
+    const remaining = summary.incomplete
+    lines.push('### 扫描未完成')
+    if (remaining.reason === 'interrupted') {
+      lines.push(`- \`${remaining.in_flight}\` 结果未知。先核对分支、PR 和校验记录，避免重复付费或写入。`)
+    }
+    lines.push(
+      `- 尚未开始 ${remaining.unstarted.length} 页。完整清单见本次运行产物 schedule-summary.json 的 incomplete.unstarted。`,
+      '- 需要补跑时用 workflow_dispatch 指定单页 page。预演选 dry_run=true、provider=fake。',
+      '',
+    )
+  }
 
   // Section 1: Opened / updated translation PRs
   lines.push('### 1. 新开 / 更新的中文翻译 PR')
