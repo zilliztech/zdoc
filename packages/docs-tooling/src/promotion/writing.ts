@@ -1,5 +1,7 @@
 import { parseArgs } from 'node:util'
 import { pinned } from './git-reader.ts'
+import { restRisk } from './rest-risk.ts'
+import { locator, route } from './rest-risk-sources.ts'
 import { guideRisk } from './guide-risk.ts'
 
 function options(args: string[]) {
@@ -34,16 +36,56 @@ function guideSummary(guides: ReturnType<typeof guideRisk>, head: string) {
   return lines
 }
 
+const resultText = { matched: '一致', unverified: '待核实', mismatch: '不一致', leak: '当前版含待发项' }
+
+function identifier(label: string) {
+  return /^[\w .,:/{}~*·+-]{1,320}$/u.test(label) ? '\x60' + label + '\x60' : '标识见本地 JSON'
+}
+
+function projection(row?: { definition: boolean; required: boolean; example: boolean }) {
+  if (!row) return '未知'
+  return [row.definition && '定义', row.required && '必填', row.example && '示例'].filter(Boolean).join('、') || '无'
+}
+
+function restSummary(rest: ReturnType<typeof restRisk>) {
+  const lines = ['## REST 接口', '',
+    '涉及 ' + rest.items.length + ' 项定义，' + rest.issues.length + ' 项来源问题待核实。', '']
+  if (rest.issues.length) lines.push('来源核对不完整，请在本地查看 rest.issues。', '')
+  if (rest.items.length) lines.push('页面按当前版、预览版列出。下载仅提供当前版。推导结果来自片段，提交内缺少产物时仍需核实。', '')
+  for (const item of rest.items) {
+    lines.push('- ' + identifier(item.label) + ' · ' + item.reason + '。' + item.fix, '',
+      '  <details><summary>核对 ' + item.uses.length + ' 个引用位置的页面和下载</summary>', '')
+    for (const use of item.uses) {
+      const key = locator(use)
+      const scope = use.current ? use.next ? '两版可见' : '仅当前版' : use.next ? '仅预览版' : '两版均隐藏'
+      lines.push('  - ' + identifier(route(use)) + ' · ' + scope + (use.inherited ? '（继承上层限制）' : '') +
+        (use.required ? ' · 必填' : ''))
+      for (const view of item.views.filter(v => v.locator === key)) {
+        lines.push('    - ' + view.language + ' 页面 · ' + resultText[view.status] + ' · 推导 ' +
+          projection(view.local?.current) + ' / ' + projection(view.local?.next) + ' · 提交内 ' +
+          projection(view.actual?.current) + ' / ' + projection(view.actual?.next))
+      }
+      for (const asset of item.downloads.filter(d => d.locator === key)) {
+        lines.push('    - ' + identifier(asset.asset) + ' · ' + resultText[asset.status] + ' · 推导 ' +
+          projection(asset.local) + ' · 提交内 ' + projection(asset.actual))
+      }
+    }
+    lines.push('', '  </details>', '')
+  }
+  return lines
+}
+
 export function writingReview(root: string, args: string[]) {
   const { base, head, format } = options(args)
   const guides = guideRisk(root, base, head)
-  const report = { schemaVersion: 1, base, head, guides }
+  const rest = restRisk(root, base, head)
+  const report = { schemaVersion: 1, base, head, guides, rest }
   if (format === 'json') return JSON.stringify(report, null, 2) + '\n'
   const lines = [
     '# Cloud 写作范围核对', '',
     '仅提示 · 按本次分支的全部改动核对提前公开的风险。结果来自源码投影，尚未核实部署产物。', '',
     '比较起点 \x60' + base + '\x60 · 分支提交 \x60' + head + '\x60', '',
-    ...guideSummary(guides, head),
+    ...guideSummary(guides, head), '', ...restSummary(rest),
   ]
   let bytes = 0
   const result: string[] = []

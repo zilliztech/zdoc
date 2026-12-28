@@ -10,6 +10,7 @@ on:
       - 'toc/en/guides/**'
       - 'releases/features/**'
       - 'config/promotion/**'
+      - 'packages/docs-tooling/src/reference/rest/meta/openapi/**'
       - 'packages/docs-tooling/src/promotion/**'
       - '.github/workflows/promotion-writing-review.yml'
 
