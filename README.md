@@ -377,6 +377,25 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    published commits and both UAT sites. Reconcile changes made during fallback
    and repeat shadow comparison before re-enabling automatic publication.
 
+### Measure Guides merge-to-dev latency
+
+For a successful automatic sync with one publication attempt, use the complete
+timestamped sync job log and the final dev commit from `publication.json`.
+Run in a checkout with both histories and the previous publication watermark.
+
+```bash
+node scripts/docs-workflow/guides-publication-timing.js sync-job.log "$DEV_RESULT_SHA"
+# For a batch, list the master merges that delivered the changes of interest.
+node scripts/docs-workflow/guides-publication-timing.js sync-job.log "$DEV_RESULT_SHA" "$MERGE_A" "$MERGE_B"
+```
+
+The default row measures the selected master PR. Each row starts at its Git
+committer timestamp and ends at the successful push log entry. Queue time
+includes runner startup. Sync validation covers the dispatch and wait step.
+Delivery includes image work, the baseline check and push. `pushMs` is already
+included. The ten-minute target excludes Jenkins. Use this report for timing
+only. Verify delivery and artifact provenance separately.
+
 ### Before publishing
 
 1. Confirm that the intended tooling is already on `dev` through the PR-based [`sync-master-tooling-to-dev.yml`](.github/workflows/sync-master-tooling-to-dev.yml) workflow. The candidate must be an exact master commit and the resulting merge must be identifiable in the workflow and PR history.
