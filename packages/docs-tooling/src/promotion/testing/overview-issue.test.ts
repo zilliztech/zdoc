@@ -75,7 +75,7 @@ it('scans through the terminal page and checks both pins immediately before crea
   expect(issue.body).toContain(summary(10))
   expect(issue.body).toContain(heads.dev)
   expect(request.mock.calls).toEqual([
-    ['GET', list + '1'], ['GET', list + '2'], ['GET', '/issues/101'], ...refs, ['PATCH', '/issues/101', { body: issue.body }],
+    ['GET', list + '1'], ['GET', list + '2'], ['GET', '/issues/101'], ...refs, ['GET', '/issues/101'], ['PATCH', '/issues/101', { body: issue.body }],
   ])
 })
 
@@ -195,4 +195,16 @@ it('never retries a lost or invalid write response and rediscovers the result on
       expect(writes()).toHaveLength(1)
     }
   }
+})
+
+it('preserves edits made while the branch pins are being checked', async () => {
+  const { refresh, issues, request, writes } = await existing()
+  const send = request.getMockImplementation()!
+  request.mockImplementation(async (method, path, payload) => {
+    if (path.endsWith('/heads/dev')) issues[0].body += ' manual edit'
+    return send(method, path, payload)
+  })
+  await expect(refresh({ attempt: 2 })).rejects.toThrow()
+  expect(writes()).toEqual([])
+  expect(issues[0].body).toContain('manual edit')
 })

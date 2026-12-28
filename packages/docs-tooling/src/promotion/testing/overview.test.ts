@@ -77,3 +77,18 @@ it('escapes path punctuation and excludes notifications from identifiers', () =>
   report.targets[0].file = '../preview'
   expect(() => overview(report, context)).toThrow()
 })
+
+it('uses separate summaries for groups that fit individually and preserves qualified SDK names', () => {
+  const r = example()
+  r.sources = ['Python SDK', 'Go SDK'].map((source, n) => ({
+    ...r.sources[0], source, candidates: Array.from({ length: 2500 }, (_, i) => ({
+      ...r.sources[0].candidates[0], id: 'en/sdk/class-' + n + '-' + i + '/__call__.md',
+      file: 'shared-docs/sdk/' + 'x'.repeat(90) + '/lock.yaml',
+    })),
+  }))
+  const { pages, parts } = overview(r, context)
+  expect(parts).toHaveLength(0)
+  expect(pages.every(page => Buffer.byteLength(page) < 1024 * 1024)).toBe(true)
+  expect(pages.join('')).toContain('class-0-2499/__call__.md')
+  expect(pages.join('')).toContain('class-1-2499/__call__.md')
+})

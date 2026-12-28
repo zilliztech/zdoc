@@ -61,13 +61,14 @@ function transport(job, env) {
 }
 
 function readPayload(file, env, options) {
-  if (!/^[0-9a-f]{64}$/.test(env.DIGEST) || fs.statSync(file).size > 64 * 1024 * 1024) throw new Error('Invalid scan transfer')
+  if (!/^[0-9a-f]{64}$/.test(env.DIGEST) || fs.statSync(file).size > 80 * 1024 * 1024) throw new Error('Invalid scan transfer')
   const bytes = fs.readFileSync(file)
   if (hash(bytes) !== env.DIGEST) throw new Error('Unexpected scan digest')
   const data = JSON.parse(bytes)
   if (!data || Object.entries(options).some(([key, value]) => data[key] !== value) || !oid(data.dev) ||
       data.complete !== true || typeof data.body !== 'string' || !data.body.trim() || data.body.includes('@') ||
-      !Array.isArray(data.parts) || data.parts.length > 64 || data.parts.some(p => typeof p !== 'string' || p.includes('@'))) {
+      !Array.isArray(data.parts) || !Array.isArray(data.pages) || data.parts.length + data.pages.length > 64 ||
+      [...data.parts, ...data.pages].some(p => typeof p !== 'string' || p.includes('@') || Buffer.byteLength(p) >= 1024 * 1024)) {
     throw new Error('Unexpected overview payload')
   }
   return data
@@ -79,17 +80,28 @@ async function run(job, env, { inspect = scan, request } = {}) {
   const summary = text => fs.appendFileSync(env.GITHUB_STEP_SUMMARY, text + '\n')
   const output = (key, value) => fs.appendFileSync(env.GITHUB_OUTPUT, key + '=' + value + '\n')
   if (job === 'scan') {
-    const { dev, complete, body, parts, summary: text } = inspect(options)
+    const { dev, complete, body, parts: long, pages: short = [], summary: text } = inspect(options)
     summary(text)
     if (complete !== true || !oid(dev)) throw new Error('Incomplete scan')
-    if (env.PUBLISH !== 'true') return
-    const json = JSON.stringify({ ...options, dev, complete, body, parts })
+    const publish = env.PUBLISH === 'true'
+    const parts = publish ? long : []
+    const pages = publish ? short : [...short, ...long]
+    if (!publish && !pages.length) return
+    const json = JSON.stringify({ ...options, dev, complete, body, parts, pages, publish })
     fs.writeFileSync(file, json, { mode: 0o600, flag: 'wx' })
     output('digest', hash(json))
     output('long', parts.length > 0)
+    if (pages.length) output('pages', JSON.stringify(pages.map((_, index) => index + 1)))
     return
   }
-  const { dev, complete, body, parts } = readPayload(file, env, options)
+  const { dev, complete, body, parts, pages, publish } = readPayload(file, env, options)
+  if (job === 'summary') {
+    const index = Number(env.PAGE)
+    if (!positive(index) || index > pages.length) throw new Error('Invalid summary index')
+    summary(pages[index - 1])
+    return
+  }
+  if (publish !== true) throw new Error('Preview cannot be published')
   const input = { ...options, dev, request: request ?? transport(job, env) }
   if (job === 'reports') {
     const { sha } = await publishOverviewReports({ ...input, parts })

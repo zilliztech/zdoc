@@ -10,6 +10,9 @@ const limit = 900 * 1024
 const size = (text: string) => Buffer.byteLength(text)
 const name = (s: string) => /^[\p{L}\p{N}][\p{L}\p{N} ._+-]{0,125}$/u.test(s) ? s : '待核对'
 const literal = (s: string) => '\x60' + name(s) + '\x60'
+function identifier(id: string) {
+  return /^[\p{L}\p{N}_.+/-][\p{L}\p{N}_.+ /-]{0,255}$/u.test(id) ? '\x60' + id + '\x60' : literal(id)
+}
 
 function state(row: Target) {
   const downloads = 'downloads' in row ? row.downloads ?? [] : []
@@ -45,7 +48,7 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
   }
   function entry(row: Target) {
     const file = row.file.split('/').at(-1)!
-    const title = 'page' in row ? row.page : row.rest ? file : row.id.split('/').at(-1) || file
+    const title = 'page' in row ? row.page : row.rest ? file : row.id
     const labels = 'rest' in row && row.rest ? row.rest.uses.map(use => {
       const endpoint = use.method.toUpperCase() + ' ' + use.path
       const field = use.location.at(-1)
@@ -57,7 +60,7 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
       const label = name(view.product) + ' ' + name(view.language || language)
       return link(label, dev, view.path) + ' ' + status(view)
     })
-    return '- ' + link(labels.join('、') || literal(title), row.revision ?? master, row.file) + ' · ' + state(row) +
+    return '- ' + link(labels.join('、') || identifier(title), row.revision ?? master, row.file) + ' · ' + state(row) +
       (views.length ? ' · ' + views.join('、') : '') + '\n'
   }
   const all = [
@@ -101,36 +104,45 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
     if (s.candidates.length) groups.push({ title: '未归组 · ' + name(s.source), items: s.candidates })
   }
   let body = header.join('\n') + '\n'
-  const lines: string[] = []
+  const sections: string[][] = []
   for (const { title, items } of groups) {
     const heading = title + '（' + items.length + ' 项）'
     // Keep all actionable entries ahead of identical output, once per group.
     const priority = { 待核实: 0, 待同步: 1, 有变化: 2, 无可见变化: 3 }
     const details = [...items].sort((a, b) => priority[state(a)] - priority[state(b)]).map(entry)
-    lines.push('\n### ' + heading + '\n\n', ...details)
+    sections.push(['\n### ' + heading + '\n\n', ...details])
     const short = '\n<details><summary>' + heading + '</summary>\n\n' +
       details.slice(0, 8).join('') + (items.length > 8 ? '\n其余项目见核对结果。\n' : '') + '\n</details>\n'
     if (size(body + short) < 52_000) body += short
     else if (size(body + heading) < 53_000) body += '\n- ' + heading + '\n'
     else if (!body.endsWith('其余分组见核对结果。\n')) body += '\n其余分组见核对结果。\n'
   }
-  const summary = header.join('\n') + '\n' + lines.join('')
-  if (size(summary) <= 1024 * 1024 - 1024) return { body, complete, summary, parts: [] as string[] }
+  const summary = header.join('\n') + '\n' + sections.map(s => s.join('')).join('')
   const parts: string[] = []
-  let chunk = ''
-  let bytes = 0
-  let heading = ''
-  for (const line of lines) {
-    if (bytes + size(line) > limit) {
-      parts.push(chunk)
-      chunk = line.startsWith('\n### ') ? '' : heading
-      bytes = size(chunk)
+  const pages: string[] = []
+  if (size(summary) <= 1024 * 1024 - 1024) return { body, complete, summary, parts, pages }
+  // Use separate browser-visible job summaries when only the aggregate is
+  // too large. Persist a report only for a group that exceeds one summary.
+  for (const [heading, ...details] of sections) {
+    const section = heading + details.join('')
+    if (size(section) <= 1024 * 1024 - 1024) {
+      pages.push(section)
+      continue
     }
-    if (line.startsWith('\n### ')) heading = line
-    chunk += line
-    bytes += size(line)
-    if (bytes > limit || parts.length >= 64) throw new Error('Overview report capacity exceeded')
+    let chunk = heading
+    let bytes = size(heading)
+    for (const line of details) {
+      if (bytes + size(line) > limit) {
+        parts.push(chunk)
+        chunk = heading
+        bytes = size(chunk)
+      }
+      chunk += line
+      bytes += size(line)
+      if (bytes > limit) throw new Error('Overview entry exceeds report capacity')
+    }
+    parts.push(chunk)
   }
-  if (chunk) parts.push(chunk)
-  return { complete, parts, body, summary: body + '\n完整清单分为 ' + parts.length + ' 份。仅写入模式会保存分片并在总览中提供链接。\n' }
+  if (parts.length + pages.length > 64) throw new Error('Overview report capacity exceeded')
+  return { complete, parts, pages, body, summary: body + '\n各组明细见本次运行的分组摘要或总览中的固定链接。\n' }
 }

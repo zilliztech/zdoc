@@ -27,6 +27,7 @@ jobs:
     outputs:
       digest: ${{ steps.scan.outputs.digest }}
       long: ${{ steps.scan.outputs.long }}
+      pages: ${{ steps.scan.outputs.pages }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -50,6 +51,32 @@ jobs:
           path: ${{ runner.temp }}/overview.json
           if-no-files-found: error
           retention-days: 1
+
+  summary:
+    needs: scan
+    if: needs.scan.outputs.pages != ''
+    strategy:
+      max-parallel: 4
+      matrix:
+        page: ${{ fromJSON(needs.scan.outputs.pages) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: overview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - run: node scripts/docs-workflow/channel-promotion-watchdog.js summary
+        env:
+          DIGEST: ${{ needs.scan.outputs.digest }}
+          PAGE: ${{ matrix.page }}
 
   reports:
     needs: scan
@@ -84,11 +111,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   issue:
-    needs: [scan, reports]
+    needs: [scan, reports, summary]
     if: >-
       github.ref == 'refs/heads/master' && vars.CHANNEL_PROMOTION_OVERVIEW_ENABLED == 'true' &&
       (github.event_name == 'schedule' || inputs.publish == true) &&
       !cancelled() && needs.scan.result == 'success' && needs.scan.outputs.digest != '' &&
+      ((needs.scan.outputs.pages == '' && needs.summary.result == 'skipped') || needs.summary.result == 'success') &&
       ((needs.scan.outputs.long == 'true' && needs.reports.result == 'success') ||
        (needs.scan.outputs.long == 'false' && needs.reports.result == 'skipped'))
     runs-on: ubuntu-latest

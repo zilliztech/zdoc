@@ -108,6 +108,15 @@ async function refreshOverviewIssue({ request, master, dev, runId, attempt, body
   if (masterHead !== master || devHead !== dev) {
     return overview ? { status: 'stale', number: overview.number } : { status: 'stale' }
   }
+  // Discovery and both pin reads may take time. Check the bot-owned body
+  // again at the write boundary. Issue PATCH cannot lock out a human edit.
+  if (overview) {
+    const latest = await get('/issues/' + overview.number)
+    inspect(latest)
+    if (latest.number !== overview.number || latest.body !== overview.body) {
+      throw new Error('Overview issue changed during pin checks')
+    }
+  }
   try {
     const result = overview
       ? await request('PATCH', '/issues/' + overview.number, { body: content })
