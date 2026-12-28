@@ -35,8 +35,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
-      "sha256": "d36f3fa48bbd1651c66505b36ae2ac33f1976ac8882c508ce8dd8f2b250bfe7f"
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "ec2f699ba5318dae6223b335c6c60cdb402b66e14f41f5cef372ec2085645f35"
     },
     "items": [
       {
@@ -49,7 +49,11 @@
           "sha256": "ec2f699ba5318dae6223b335c6c60cdb402b66e14f41f5cef372ec2085645f35"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "keep-local",
+          "note": "英文仅为已有的 SSO enforcement 标题补充锚点。原中文仅发布集群级权限控制，未找到中国区于 2026 年 2 月 9 日发布强制 SSO 的依据，保留中国区原有版本说明。"
+        }
       }
     ]
   }
