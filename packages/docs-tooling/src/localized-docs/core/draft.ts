@@ -17,7 +17,9 @@ import {
 } from './diff.ts'
 import {
   buildBaselineSections,
+  normalizeCodeFenceLang,
   parseStructuredDocument,
+  type BlockUnit,
   type BlockUnitKind,
   type ChannelScope,
   type ParsedDocStructure,
@@ -484,6 +486,53 @@ function extractChannelTagSequence(markdown: string): string[] {
     seq.push(match[0].replace(/'/g, '"'))
   }
   return seq
+}
+
+// Re-read the candidate independently of the merge plan. Balanced wrappers
+// alone cannot tell whether both versions of an example landed in Current.
+function codeChannelViolations(
+  baseEn: ParsedDocStructure, newEn: ParsedDocStructure, curZh: ParsedDocStructure, candidate: ParsedDocStructure,
+): string[] {
+  function examples(doc: ParsedDocStructure) {
+    const groups = new Map<string, BlockUnit[]>()
+    for (const section of doc.sections) {
+      for (const block of section.blocks) {
+        if (!block.code) continue
+        const key = section.anchor + '/' + normalizeCodeFenceLang(block.code.lang)
+        const group = groups.get(key) ?? []
+        group.push(block)
+        groups.set(key, group)
+      }
+    }
+    return groups
+  }
+  const before = examples(baseEn)
+  const local = examples(curZh)
+  const actual = examples(candidate)
+  const scopes = (blocks: BlockUnit[]) => blocks.map(b => b.channel).join(',')
+  const violations: string[] = []
+  for (const [key, expected] of examples(newEn)) {
+    const previous = before.get(key) ?? []
+    if (!expected.some(b => b.channel !== 'shared') && !previous.some(b => b.channel !== 'shared')) continue
+    const output = actual.get(key) ?? []
+    const priorZh = local.get(key) ?? []
+    // A localized summary may omit whole SDK examples. Do not require it to
+    // import them, or revisit unrelated historical differences.
+    if (previous.length && !priorZh.length && !output.length) continue
+    if (scopes(priorZh) === scopes(output) && previous.length === expected.length &&
+        previous.every((b, i) => b.sha256 === expected[i].sha256 && b.channel === expected[i].channel)) continue
+    // Localized code can differ byte-for-byte. If it is a verbatim EN
+    // example, it must not match only the opposite channel.
+    const sources = new Set(expected.map(b => b.sha256))
+    const placements = new Set(expected.map(b => b.channel + ':' + b.sha256))
+    const misplaced = output.find(b => sources.has(b.sha256) && !placements.has(b.channel + ':' + b.sha256))
+    if (misplaced) {
+      violations.push(`CODE_CHANNEL_MISMATCH: ${key} line ${misplaced.startLine} belongs to another channel`)
+    } else if (scopes(expected) !== scopes(output)) {
+      violations.push(`CODE_CHANNEL_MISMATCH: ${key} expected [${scopes(expected)}], got [${scopes(output)}]`)
+    }
+  }
+  return violations
 }
 
 function findEmptyAdmonitionBlocks(markdown: string): number[] {
@@ -1299,6 +1348,12 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     )
   }
 
+  const candidateContext = { file: `pages/${pageId}/source.md`, page: pageId }
+  const parsedDraft = parseStructuredDocument({ kind: 'zh', text: candidateSourceMd }, candidateContext)
+  if (parsedBaseEn && parsedCurZh && 'doc' in parsedDraft) {
+    postViolations.push(...codeChannelViolations(parsedBaseEn, parsedNewEn, parsedCurZh, parsedDraft.doc))
+  }
+
   if (postViolations.length > 0) {
     return {
       status: 'blocked',
@@ -1340,10 +1395,9 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   }
 
   // 11. Parse candidate ZH to build updated .baseline.json
-  const parsedCandidateZh = parseStructuredDocument(
-    { kind: 'zh', text: finalCandidateSourceMd },
-    { file: `pages/${pageId}/source.md`, page: pageId },
-  )
+  const parsedCandidateZh = finalCandidateSourceMd === candidateSourceMd
+    ? parsedDraft
+    : parseStructuredDocument({ kind: 'zh', text: finalCandidateSourceMd }, candidateContext)
   if ('errors' in parsedCandidateZh) {
     return {
       status: 'blocked',
