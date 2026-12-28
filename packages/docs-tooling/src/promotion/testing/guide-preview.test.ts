@@ -204,3 +204,14 @@ it.each(['intro#first%2Dstep', '/docs/intro?tab=en#first-step', '/docs/intro/#fi
     const report = JSON.parse(inventoryCommand(root, select(master, native)))
     expect(report.issues).toContainEqual(expect.objectContaining({ code: 'link', target: '/docs/intro#first-step' }))
   })
+
+it('does not count product-filtered whitespace as a reader-visible change on BYOC', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('intro'), ...page('intro', [
+    'Existing', '', '<Feature id="alpha">', '', '<include target="saas">', '',
+    'StructArray tip', '', '</include>', '', '</Feature>', '', 'Other content',
+  ].join('\n'), true) })
+  const report = JSON.parse(inventoryCommand(root, select(master, native)))
+  expect(report.changes).toMatchObject([{ page: 'intro', manual: 'guides' }])
+  expect(report.issues).toEqual([])
+})

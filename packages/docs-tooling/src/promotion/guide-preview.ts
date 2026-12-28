@@ -114,8 +114,8 @@ function selection(root: string, input: ReturnType<typeof options>, before: Snap
   return { selected, switches, expected, overlay }
 }
 
-function routes(snapshot: Snapshot, expand: ReturnType<typeof templates>, issues: Issue[]) {
-  const projected = new Map<string, Omit<GuideLinkRoute, 'before' | 'after'> & { text: string | null }>()
+function routes(snapshot: Snapshot, expand: ReturnType<typeof templates>, expected: Set<string>, issues: Issue[]) {
+  const projected = new Map<string, Omit<GuideLinkRoute, 'before' | 'after'> & { text: string | null; content?: string }>()
   const bindings = snapshot.view?.compiled.pageBindings ?? []
   for (const source of snapshot.scan.sources) {
     const { page, file } = source
@@ -124,18 +124,22 @@ function routes(snapshot: Snapshot, expand: ReturnType<typeof templates>, issues
       const projection = snapshot.projections.get(page)
       const route = binding?.route
       let text: string | null = null
+      let content: string | undefined
       try {
         if (!projection || !route) throw new Error()
-        if (routeChannel !== 'next') {
+        if (routeChannel !== 'next' || expected.has('en/cloud/' + page)) {
           const rendered = expand(productText(projection.currentMarkdown, file, manual), file)
           if (rendered.markdown === undefined) throw new Error()
-          text = rendered.markdown
+          // Product filters leave blank lines at the removed block. Use the
+          // same reader-visible lines as writing review, retaining the full diff.
+          content = rendered.lines.join('\n')
+          if (routeChannel !== 'next') text = rendered.markdown
         }
       } catch {
         issues.push({ code: 'source', page, manual, target: file, reason: '当前版的目录、变量或片段无法核实。' })
         continue
       }
-      projected.set(page + '/' + manual, { page, manual, route, path, text })
+      projected.set(page + '/' + manual, { page, manual, route, path, text, content })
     }
   }
   return projected
@@ -147,8 +151,8 @@ function compare(root: string, master: string, before: Snapshot, after: Snapshot
     const errors: ScanIssue[] = []
     const expand = templates(root, master, folder, '试算', errors)
     for (const { file, reason } of errors) issues.push({ code: 'source', target: file, reason })
-    const a = routes(before, expand, issues)
-    const b = routes(after, expand, issues)
+    const a = routes(before, expand, expected, issues)
+    const b = routes(after, expand, expected, issues)
     const links: GuideLinkRoute[] = []
     const changes = []
     for (const id of [...new Set([...a.keys(), ...b.keys()])].sort()) {
@@ -166,20 +170,10 @@ function compare(root: string, master: string, before: Snapshot, after: Snapshot
       }
       const projected = right?.text ?? null
       links.push({ page, manual, route, path, before: left.text, after: projected })
-      if (left.text === null && projected === null && expected.has(target) && right) {
-        const original = before.projections.get(page)
-        const changed = after.projections.get(page)
-        const file = 'cloud-docs/guides/pages/' + page + '/source.md'
-        try {
-          if (original && changed &&
-              productText(original.currentMarkdown, file, manual) !== productText(changed.currentMarkdown, file, manual)) {
-            issues.push({ code: 'dependency', target, manual, reason: '该产品的正文有变化，但页面仍受目录开关限制。' })
-          }
-        } catch {
-          issues.push({ code: 'source', target, manual, reason: '无法核对该产品的预览正文。' })
-        }
+      if (left.text === null && projected === null && right && left.content !== right.content) {
+        issues.push({ code: 'dependency', target, manual, reason: '该产品的正文有变化，但页面仍受目录开关限制。' })
       }
-      if (left.text === projected) continue
+      if (left.text === projected || (left.text !== null && projected !== null && left.content === right?.content)) continue
       if (!expected.has(target)) issues.push({ code: 'extra', target, manual, reason: '未选页面也会变化。' })
       const diff = buildSingleFileEnglishDiff(left.text ?? '', projected ?? '', route)
       changes.push({ page, manual, route, path, current: left.text !== null, projected: projected !== null, diff })
