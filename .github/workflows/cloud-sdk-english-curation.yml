@@ -128,11 +128,28 @@ jobs:
           raw="$CURATION_PATHS_INPUT"
           if [ -z "$raw" ]; then raw="$CURATION_PATHS_VAR"; fi
           if [ -n "$raw" ]; then
-            case "$raw" in
-              *[!A-Za-z0-9_./,#-]*)
-                echo '::error::paths must be comma-separated slugs, mounts, method identities or candidate ids (letters, digits, dot, slash, underscore, hash, dash, comma)' >&2
-                exit 1;;
-            esac
+            # Per-token validation mirroring the polish CLI contract: each
+            # token is a slug, mount, method identity or candidate id, with
+            # an optional `summary:`/`docstring:`/`param:` prefix (candidate
+            # ids carry the section prefix, e.g. param:ray#cluster.use_gpu;
+            # method identities use '#', param candidates use '.'). The CLI
+            # also rejects '..' traversal, so the same token must not contain
+            # it. No GitHub expressions in this script.
+            ok=true
+            for token in $(printf '%s' "$raw" | tr ',' ' '); do
+              body="$token"
+              case "$body" in
+                summary:*) body="${body#summary:}";;
+                docstring:*) body="${body#docstring:}";;
+                param:*) body="${body#param:}";;
+              esac
+              case "$body" in
+                *..*|*[!A-Za-z0-9_./#-]*|'')
+                  echo "::error::path filter '$token' must be a slug, mount, method identity or candidate id (optional summary:/docstring:/param: prefix; no '..')" >&2
+                  ok=false;;
+              esac
+            done
+            [ "$ok" = true ] || exit 1
             printf 'paths=%s\n' "$raw" >> "$GITHUB_OUTPUT"
           fi
 

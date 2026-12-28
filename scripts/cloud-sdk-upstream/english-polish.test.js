@@ -278,6 +278,24 @@ test('the curation workflow is dispatch-only, default off and delivers only the 
   assert.equal(pathsStep.id, 'curation_paths')
   assert.equal(pathsStep.env.CURATION_PATHS_INPUT, "${{ inputs.paths || '' }}")
   assert.equal(pathsStep.env.CURATION_PATHS_VAR, "${{ vars.CLOUD_SDK_ENGLISH_POLISH_PATHS || '' }}")
+  {
+    const run = pathsStep.run || ''
+    // The validator mirrors the polish CLI contract: an optional
+    // summary:/docstring:/param: prefix is stripped before the character
+    // class, so param candidate ids (param:ray#cluster.use_gpu) pass while
+    // '..' traversal and unknown colons fail closed.
+    assert.doesNotMatch(run, /\$\{\{/)
+    for (const prefix of ['summary', 'docstring', 'param']) {
+      assert.ok(
+        run.includes(`${prefix}:*) body="\${body#${prefix}:}";;`),
+        `paths validator must strip the ${prefix}: prefix`,
+      )
+    }
+    assert.ok(run.includes('*..*|*[!A-Za-z0-9_./#-]*|\'\''), 'paths validator must reject traversal and unknown characters')
+    assert.ok(run.includes(`no '..')`), 'paths validator error must mention traversal')
+    assert.ok(run.includes('ok=false'), 'paths validator must fail closed per token')
+    assert.ok(run.includes('[ "$ok" = true ] || exit 1'), 'paths validator must gate the output on validation')
+  }
 
   const runStep = byName('Run the English polish stage')
   assert.equal(runStep.id, 'curate_run')

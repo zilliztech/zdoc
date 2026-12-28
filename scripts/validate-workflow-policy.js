@@ -4295,7 +4295,13 @@ function validateCloudSdkEnglishCurationWorkflow(workflow, source, file, errors)
     if (env.CURATION_PATHS_VAR !== "${{ vars.CLOUD_SDK_ENGLISH_POLISH_PATHS || '' }}") fail('the paths repo variable must reach the resolver through env')
     const run = pathStep.run || ''
     if (run.includes('${{')) fail('no GitHub expression is substituted inside the paths resolver script')
-    if (!run.includes('*[!A-Za-z0-9_./,#-]*)')) fail('the paths resolver must whitelist path filter characters')
+    if (!run.includes('summary:*) body="${body#summary:}";;') ||
+        !run.includes('docstring:*) body="${body#docstring:}";;') ||
+        !run.includes('param:*) body="${body#param:}";;')) {
+      fail('the paths resolver must whitelist the summary:/docstring:/param: candidate-id prefixes')
+    }
+    if (!run.includes("*..*|*[!A-Za-z0-9_./#-]*|''")) fail('the paths resolver must whitelist path filter characters and reject traversal')
+    if (!run.includes('[ "$ok" = true ] || exit 1')) fail('the paths resolver must fail closed after per-token validation')
   }
   const runStep = byName('Run the English polish stage')
   if (!runStep || runStep.id !== 'curate_run') {
