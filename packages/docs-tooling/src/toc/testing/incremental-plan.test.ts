@@ -268,6 +268,31 @@ describe('planGuidesIncrementalPublish', () => {
     })
   })
 
+  it('keeps a manual review update with only Reference adjudication companions out of Guides', () => {
+    const paths = [
+      review,
+      '.github/workflows/cloud-only-upstream-adjudicate.yml',
+      'packages/docs-tooling/src/reference/cli/upstream/cliUpstreamRefresh.test.js',
+      'packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication.js',
+      'packages/docs-tooling/src/reference/common/upstream/cloud-only-adjudication.test.js',
+      'packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.test.js',
+      'packages/docs-tooling/src/shared-docs/testing/manual/cloud-adjudication.test.ts',
+      'scripts/rest-upstream/build-refresh-pr-body.test.js',
+      'shared-docs/go/lane.yaml',
+      'shared-docs/node/decisions.jsonl',
+    ]
+    expect(planGuidesIncrementalPublish({ changedPaths: paths })).toMatchObject({
+      route: 'tooling-only', needsToolingSync: true, needsGuidesPublish: false,
+      toolingPaths: [...paths].sort(), en: { affected: false }, zh: { affected: false },
+    })
+    for (const file of ['scripts/helper.js', 'shared-docs/unknown/lane.yaml', 'shared-docs/guides/lane.yaml',
+      'scripts/rest-upstream/build-refresh-pr-body.js', 'packages/docs-tooling/src/reference/common/upstream/new.js',
+      'shared-docs/go/pages/lane.yaml', zh]) {
+      const plan = planGuidesIncrementalPublish({ changedPaths: [...paths, file] })
+      expect(plan.en.reasons, file).toContain(batchReason)
+    }
+  })
+
   it.each([
     { tooling: [review, 'scripts/helper.js'], localized: [], pages: [] },
     { tooling: [prose], localized: [zh], pages: ['text-match'] },
