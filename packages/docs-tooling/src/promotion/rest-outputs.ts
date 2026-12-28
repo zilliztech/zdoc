@@ -6,7 +6,10 @@ import type { Evidence } from './additional.ts'
 import type { RestGate, RestUse } from './rest-types.ts'
 
 type Node = Record<string, unknown>
-type Page = { path: string } & ({ specs: Node; heading: string } | { reason: string })
+type Page = { path: string } & (
+  | { specs: Node; heading: string; language: string; method: string; endpoint: string }
+  | { reason: string }
+)
 type Channel = 'current' | 'next'
 const roots = {
   'content/en/reference/api/restful/restful/': 'en-US',
@@ -60,7 +63,7 @@ function readPage(path: string, text: string, lang: string, method: string, endp
         !isDeepStrictEqual(sidebar.badges, [method]) || meta.slug !== '/restful/' + path.split('/').at(-1)!.slice(0, -4)) {
       return { path, reason: 'REST 页面标题、路径或方法与元数据不符' }
     }
-    return { path, specs, heading: title.replace(/ *[(（]V[12][)）]$/, '') }
+    return { path, specs, language: lang, method, endpoint, heading: title.replace(/ *[(（]V[12][)）]$/, '') }
   } catch {
     return { path, reason: 'REST 页面 frontmatter 或 specs 无法解析' }
   }
@@ -81,6 +84,13 @@ export function indexRestPages(files: ReadonlyMap<string, string>): ReadonlyMap<
     pages.set(key, matches)
   }
   return pages
+}
+
+/** Enumerate parsed MDX payloads, retaining each consumer's locale and file for historical scans. */
+export function generatedRestOperations(index: ReturnType<typeof indexRestPages>) {
+  return [...index.values()].flatMap(pages => pages.filter(page => 'specs' in page).map(page => ({
+    language: page.language, method: page.method, path: page.endpoint, file: page.path, operation: page.specs,
+  })))
 }
 
 const includes = (scope: unknown, value: string) =>
@@ -188,27 +198,45 @@ function requestSamples(op: Node, lang: string) {
   return list(op['x-request-examples']).filter(item => applicable(item, lang))
 }
 
+// ExampleRequests prints the exports above the curl command. Only include
+// variables referenced by this parameter, leaving other query examples independent.
+function querySamples(item: Node, name: string) {
+  return new URLSearchParams(String(item.query ?? '')).getAll(name).map(value => {
+    const names = new Set(Array.from(value.matchAll(/\$(?:\{([A-Za-z_]\w*)\}|([A-Za-z_]\w*))/g), m => m[1] ?? m[2]))
+    if (!names.size) return value
+    const entries = Object.entries(fields(item.exports)).filter(([key]) => names.has(key))
+    return { value, exports: Object.fromEntries(entries) }
+  })
+}
+
+function visibleParameters(op: Node, lang: string, channel: Channel) {
+  const base = list(op['x-base-urls'])[0]?.key
+  return list(op.parameters).filter(param => applicable(param, lang) && visible(param, channel) &&
+    (!param['x-base-url-target'] || (typeof base === 'string' && includes(param['x-base-url-target'], base))))
+}
+
 function operationView(op: Node, lang: string, channel: Channel) {
+  const parameters = visibleParameters(op, lang, channel)
+  const requests = parameters.length || op.requestBody ? requestSamples(op, lang) : []
   function body(node: unknown, request: boolean) {
     const media = jsonMedia(node)
     return { description: request ? undefined : description(fields(node), lang),
       schema: object(media.schema) ? schemaView(media.schema, lang, channel) : undefined,
-      examples: request && requestSamples(op, lang).length ? [] : examples(media, request, lang) }
+      examples: request && requests.length ? [] : examples(media, request, lang) }
   }
-  const parameters = list(op.parameters).filter(param => applicable(param, lang) && visible(param, channel))
   const responses = Object.entries(fields(op.responses)).filter(([code]) => /^([1-5]\d\d|default)$/.test(code))
   return { summary: summary(op, lang), description: description(op, lang),
     parameters: parameters.map(param => parameter(param, lang)),
     requestBody: op.requestBody ? body(op.requestBody, true) : undefined,
     responses: Object.fromEntries(responses.map(([code, response]) => [code, body(response, false)])),
-    requests: requestSamples(op, lang).map(item => ({
+    requests: requests.map(item => ({
       label: item.summary ?? item['x-tab-label'], query: item.query, exports: item.exports,
     })) }
 }
 
 // Translate the source array positions through refGen's language filter. The
 // runtime's separate target filter retains the original generated tab indices.
-function fieldPath(operation: Node, location: string[], lang: string) {
+export function fieldPath(operation: Node, location: string[], lang: string) {
   let node: unknown = operation
   return location.map(key => {
     if (Array.isArray(node)) {
@@ -236,8 +264,7 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
     parents.push(param)
     view = () => parameter(param, lang)
     if (param.in === 'query') {
-      samples = requestSamples(op, lang)
-        .flatMap(item => new URLSearchParams(String(item.query ?? '')).getAll(String(param.name)))
+      samples = requestSamples(op, lang).flatMap(item => querySamples(item, String(param.name)))
     }
   }
   if (kind === 'property') {
@@ -279,6 +306,8 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
     if (!visible(op, channel)) return
     const definition = parents.every(parent => visible(parent, channel)) ? view(channel) : undefined
     if (!definition && !samples.length) return
+    // The whole request section disappears with its last visible parameter unless it has a body.
+    if (kind === 'parameter' && !op.requestBody && !visibleParameters(op, lang, channel).length) return
     return { operation: use.method.toUpperCase() + ' ' + use.path, location: use.parameter ?? location, definition, examples: samples }
   }
   const gates = parents.map(mark)
