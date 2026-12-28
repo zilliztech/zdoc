@@ -69,6 +69,15 @@ pnpm --silent docs-tooling promotion inventory \
 
 先看待核实项、负责人和未归组范围，再核对各单元影响的指南和接口。删除格式参数可查看 JSON 的 `releaseUnits`、`unassigned` 和 `unassignedRest`。分组无效时，清单保留原生归属和各来源结果，并记录问题。修复后重新运行。报告含预览正文，请在本地核对，避免复制到公开 Issue 或评论。
 
+如果使用部分克隆，清单不会自动从远端补取缺失的 Git 对象。比如 REST 提示无法核实某种语言的生成记录时，可以联网读取同一个发布提交中的记录，再用原来的两个提交重跑。若文件确实不存在或工具提交仍不可用，保留待核实状态。
+
+```bash
+dev=$(git rev-parse origin/dev)
+for site in en zh-CN ja-JP; do
+  git show "$dev:generated/$site/manifests/rest-derivation.json" > /dev/null
+done
+```
+
 ## 提交写作 PR 前核对范围
 
 手写和 AI 辅助使用同一条命令。先提交本地改动，再比较整个分支。以下命令假设本地的 `origin/master` 已更新。
