@@ -1,11 +1,20 @@
-import { CLOUD_MANUALS } from '../cloud-docs/core/config.ts'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { CLOUD_MANUALS, parseCloudVariables } from '../cloud-docs/core/config.ts'
 import { targetForCloudManual } from '../cloud-docs/core/handoff/receipt.ts'
 import { sha256Hex, type CloudManual } from '../cloud-docs/core/types.ts'
 import { filterCodeVariants } from '../localized-docs/adapters/code-variant-filter.ts'
+import { maskCodeAndCommentsWithRanges } from '../localized-docs/core/ui-tags.ts'
+import { RealMd2md } from '../shared-docs/adapters/md2md.ts'
 import { markdownLines } from '../shared-docs/core/blocks.ts'
+import { GUIDES_CANONICAL_CONFIG_DIR } from '../shared-docs/core/guides-config.ts'
 import { filterContent } from '../shared-docs/core/transforms/filter.ts'
+import { isRepositoryPath } from '../shared-docs/core/yaml.ts'
 import type { TocGuidesControlPlaneView } from '../toc/core/control-plane.ts'
-import type { SidebarItem } from '../toc/core/types.ts'
+import type { SidebarItem, TocChannel } from '../toc/core/types.ts'
+import { decode, readGit } from './git-reader.ts'
+import { publishedFiles } from './guide-evidence.ts'
 import { guideSnapshot } from './sources.ts'
 import type { GuideSource, ScanIssue } from './types.ts'
 
@@ -35,7 +44,7 @@ const digest = (value: unknown) => sha256Hex(JSON.stringify(value))
 const product = (manual: CloudManual) => manual === 'guides' ? 'SaaS' : 'BYOC'
 const absent = { current: false, next: false }
 
-type Position = { parent: string; key: string; siblings: string[] }
+type Position = { parent: string; key: string; siblings: string[]; channel: TocChannel }
 
 // A page can be mounted under different parents on SaaS and BYOC. Use the compiled
 // sidebars for placement, ignoring line numbers and unrelated sibling insertions.
@@ -48,7 +57,8 @@ function placements(view: TocGuidesControlPlaneView) {
     for (const item of items) {
       if (item.key) {
         const id = sidebar + '/' + item.key
-        positions.set(id, [...(positions.get(id) ?? []), { parent, key: item.key, siblings }])
+        const channel = item.customProps?.channel ?? 'current'
+        positions.set(id, [...(positions.get(id) ?? []), { parent, key: item.key, siblings, channel }])
       }
       if (item.type === 'category') visit(sidebar, item.items, [...trail, item.key ?? item.label])
     }
@@ -57,15 +67,15 @@ function placements(view: TocGuidesControlPlaneView) {
   visit('guides-byoc', compiled.guidesByocSidebar, [])
   visit('releases', compiled.releasesSidebar, [])
   const extra = view.sections.find(section => section.isExtraSidebar)?.file
-  const mounts = new Map<string, { file: string; placement: string; positions: Position[] }[]>()
+  const mounts = new Map<string, { file: string; placement: string; positions: Position[]; channel: TocChannel }[]>()
   for (const binding of compiled.pageBindings) {
     if (binding.hidden) continue
-    const { pageId, manual, key, sectionFile, label, isCategoryIndex } = binding
+    const { pageId, manual, key, sectionFile, label, isCategoryIndex, channel } = binding
     const sidebar = sectionFile === extra ? 'releases' : manual
-    const places = positions.get(sidebar + '/' + key) ?? []
+    const places = (positions.get(sidebar + '/' + key) ?? []).filter(place => place.channel === channel)
     const placement = digest([key, label, isCategoryIndex, places.map(place => place.parent)])
     const id = pageId + '/' + manual
-    mounts.set(id, [...(mounts.get(id) ?? []), { file: 'toc/en/guides/' + sectionFile, placement, positions: places }])
+    mounts.set(id, [...(mounts.get(id) ?? []), { file: 'toc/en/guides/' + sectionFile, placement, positions: places, channel }])
   }
   return mounts
 }
@@ -79,16 +89,83 @@ function ranks(positions: Position[], peer: Position[]) {
   })
 }
 
+// Strip only prose comments. The same delimiters inside code are visible.
+function visibleLines(markdown: string) {
+  const text = markdown.replace(/\r\n?/g, '\n')
+  if (!/<!--|\{\s*\/|\S $/m.test(text)) return markdownLines(text).filter(line => line.trim())
+  const { proseCommentRanges, htmlCommentRanges, fenceRanges, masked } = maskCodeAndCommentsWithRanges(text)
+  const chars = text.split('')
+  for (const [start, end] of [...proseCommentRanges, ...htmlCommentRanges]) {
+    for (let i = start; i < end; i++) if (chars[i] !== '\n') chars[i] = ''
+  }
+  const code = new Set<number>()
+  for (const { start, end } of fenceRanges) {
+    for (let i = start; i <= end; i++) code.add(i)
+  }
+  const maskedLines = markdownLines(masked)
+  return markdownLines(chars.join('')).map((line, i) => {
+    // Projection can leave a separator before an inline preview. Preserve
+    // fenced and indented code, backslashes and Markdown's two-space breaks.
+    if (code.has(i) || (/^(?: {4}|\t)/.test(line) && !maskedLines[i].trim())) return line
+    return line.replace(/(?<=[^\s\\]) $/u, '')
+  }).filter(line => line.trim())
+}
+
+const config = GUIDES_CANONICAL_CONFIG_DIR.en + '/'
+const variablesFile = config + 'Variables.json'
+
+// md2md resolves nested fragments from disk. Supply only regular Git blobs
+// from this commit, in a private directory shared by this revision's views.
+function templates(root: string, sha: string, fragmentRoot: string, side: string, issues: ScanIssue[]) {
+  const listing = readGit(root, ['ls-tree', '-rz', '--name-only', sha, '--', variablesFile, config + 'fragments/'])
+  const paths = decode(listing).split('\0').filter(path => path === variablesFile ||
+    (path.startsWith(config + 'fragments/') && path.endsWith('.md') && isRepositoryPath(path)))
+  const files = publishedFiles(root, sha, paths)
+  const parsed = parseCloudVariables(files.get(variablesFile) ?? '{}')
+  if ('errors' in parsed || (paths.includes(variablesFile) && !files.has(variablesFile))) {
+    issues.push({ file: variablesFile, reason: side + ' 待核实，请检查英文指南变量配置的格式和文件类型' })
+  }
+  const variables = 'variables' in parsed ? parsed.variables : {}
+  for (const [file, text] of files) {
+    if (file === variablesFile) continue
+    const path = join(fragmentRoot, file.slice(config.length))
+    try {
+      mkdirSync(dirname(path), { recursive: true })
+      writeFileSync(path, text, { flag: 'wx' })
+    } catch {
+      // A filename collision or filesystem limit affects only its consumers.
+      files.delete(file)
+    }
+  }
+  const md2md = new RealMd2md()
+  return (content: string, sourceName: string) => {
+    let result: ReturnType<RealMd2md['preprocess']>
+    try {
+      result = md2md.preprocess({ content, sourceName, variables, fragmentRoot })
+    } catch {
+      return { issue: 'PREPROCESS_FAILED' }
+    }
+    if (!result.ok) {
+      // Error messages contain the original token and sometimes private values.
+      const { code, file, line } = result.errors[0]
+      const origin = file && files.has(config + file) ? config + file : sourceName
+      return { issue: code + ' · ' + origin + (line ? ' · ' + line : '') }
+    }
+    // Case-insensitive filesystems must not resolve a different Git path.
+    if (result.dependencies.fragments.some(dep => !files.has(config + dep.path))) return { issue: 'FRAGMENT_NOT_FOUND' }
+    return { lines: visibleLines(result.content) }
+  }
+}
+
 // Match the Cloud compiler's order: project Feature/NextChannel first, then
-// select this manual's prose and code variants. Never return projected text.
-function lines(markdown: string, file: string, manual: CloudManual) {
+// select this manual's prose and code variants before expanding templates.
+function productText(markdown: string, file: string, manual: CloudManual) {
   const target = targetForCloudManual(manual)
   const filtered = filterContent(markdownLines(markdown).map((text, i) => ({
     text, origin: { file, line: i + 1, kind: 'inline' as const },
   })), target)
   if ('errors' in filtered) throw new Error('Invalid product filters')
-  const text = filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target)
-  return markdownLines(text).filter(line => line.trim())
+  return filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target)
 }
 
 // A view consisting only of retained lines in their original order has no
@@ -124,36 +201,64 @@ function readRevision(root: string, sha: string, side: 'base' | 'head', issues: 
     issues.push({ file: catalog ? 'releases/features' : 'cloud-docs/guides', reason: side + ' 待核实，请检查源文件和特性声明' })
     return
   }
-  const { pages, scan, projections, view } = snapshot
+  const { pages, scan, projections, view, keyOwners } = snapshot
   for (const issue of scan.issues) issues.push({ file: issue.file, reason: side + ' 待核实 · ' + issue.reason })
   if (!view) return
   const sources = new Map(scan.sources.map(source => [source.page, source]))
   const mounts = placements(view)
+  const fragmentRoot = mkdtempSync(join(tmpdir(), 'guide-risk-'))
+  try {
+    const expand = templates(root, sha, fragmentRoot, side, issues)
+    const { targets, invalid } = compareInputs(scan.sources, projections, mounts, expand, side, issues)
+    return { pages, sources, targets, invalid, view, projections, keyOwners }
+  } catch {
+    issues.push({ file: config, reason: side + ' 待核实，无法读取英文指南变量和片段' })
+  } finally {
+    rmSync(fragmentRoot, { recursive: true, force: true })
+  }
+}
+
+function compareInputs(sources: GuideSource[], projections: ReturnType<typeof guideSnapshot>['projections'],
+  mounts: ReturnType<typeof placements>, expand: ReturnType<typeof templates>, side: string, issues: ScanIssue[]) {
   const targets = new Map<string, Target>()
   const invalid = new Set<string>()
-  for (const source of scan.sources) {
+  for (const source of sources) {
     const { page, file, sourceSha256, activeFeatures } = source
     const projection = projections.get(page)!
     for (const { manual, path, routeChannel = source.channel } of source.publish) {
       const key = page + '/' + manual
       const entries = mounts.get(key)!
       const visibility = { current: routeChannel !== 'next', next: routeChannel !== 'retire-in-next' }
-      const placement = digest([path, entries.map(entry => [entry.file, entry.placement])])
-      try {
-        const current = lines(projection.currentMarkdown, file, manual)
-        const next = projection.hasChannelDiff ? lines(projection.nextMarkdown, file, manual) : current
-        targets.set(key, {
-          visibility, current, next, placement, files: entries.map(entry => entry.file),
-          positions: entries.flatMap(entry => entry.positions),
-          revision: digest([page, sourceSha256, activeFeatures, placement, visibility]),
-        })
-      } catch {
-        invalid.add(key)
-        issues.push({ file, reason: side + ' · ' + product(manual) + ' 待核实，请检查正文和代码中的产品筛选标记' })
+      // For a paired route the page stays live on both deployments, but which
+      // parent serves which channel can change. A single gate has its own row.
+      const placement = digest([path, entries.map(entry => [entry.file, entry.placement, entries.length > 1 && entry.channel])])
+      function lines(markdown: string, channel: string) {
+        const scope = [side, product(manual), channel].join(' · ') + ' 待核实'
+        let text: string
+        try {
+          text = productText(markdown, file, manual)
+        } catch {
+          issues.push({ file, reason: scope + '，请检查正文和代码中的产品筛选标记' })
+          return
+        }
+        const result = expand(text, file)
+        if (result.issue) issues.push({ file, reason: scope + '，请检查变量或片段 · ' + result.issue })
+        return result.lines
       }
+      const current = lines(projection.currentMarkdown, projection.hasChannelDiff ? 'current' : 'current/next')
+      const next = projection.hasChannelDiff ? lines(projection.nextMarkdown, 'next') : current
+      if (!current || !next) {
+        invalid.add(key)
+        continue
+      }
+      targets.set(key, {
+        visibility, current, next, placement, files: entries.map(entry => entry.file),
+        positions: entries.flatMap(entry => entry.positions),
+        revision: digest([page, sourceSha256, activeFeatures, placement, visibility, current, next]),
+      })
     }
   }
-  return { pages, sources, targets, invalid, view, projections }
+  return { targets, invalid }
 }
 
 type Revision = NonNullable<ReturnType<typeof readRevision>>
@@ -163,12 +268,23 @@ type Revision = NonNullable<ReturnType<typeof readRevision>>
 function renames(base: Revision, head: Revision, issues: ScanIssue[]) {
   const removed = [...base.sources.values()].filter(row => !head.pages.has(row.page))
   const created = [...head.sources.values()].filter(row => !base.pages.has(row.page))
-  const matches = (a: GuideSource, b: GuideSource) => a.sourceSha256 === b.sourceSha256 ||
+  const stable = new Set<string>()
+  const ambiguous = new Set<string>()
+  for (const [key, prior] of base.keyOwners) {
+    const current = head.keyOwners.get(key)
+    if (!current) continue
+    if (prior.size === 1 && current.size === 1) {
+      stable.add([...prior][0] + '/' + [...current][0])
+    } else if (removed.some(row => prior.has(row.page))) {
+      for (const page of current) ambiguous.add(page)
+    }
+  }
+  const matches = (a: GuideSource, b: GuideSource) => stable.has(a.page + '/' + b.page) || a.sourceSha256 === b.sourceSha256 ||
     a.publish.some(old => b.publish.some(now => old.manual === now.manual && old.path === now.path))
   const pairs = new Map<string, string>()
   for (const now of created) {
     const prior = removed.filter(old => matches(old, now))
-    if (!prior.length) continue
+    if (!prior.length && !ambiguous.has(now.page)) continue
     if (prior.length === 1 && created.filter(row => matches(prior[0], row)).length === 1) {
       pairs.set(now.page, prior[0].page)
     } else {

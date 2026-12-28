@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { writeFileSync } from 'node:fs'
+import { symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { alpha, pending, released, repository } from '../../features/testing/release-fixture.ts'
@@ -272,4 +272,159 @@ it('does not accept a body-only gate, released feature or literal example as an 
       { page: 'partial', kind: 'new-page', status: 'review', current: true, next: true },
     ],
   })
+})
+
+it('counts exposed MDX and HTML comments as additions without hiding literal code or reporting private edits', () => {
+  const { root, commit } = repository()
+  const base = commit({
+    ...nav('exposed, html, private, example, literal, removed'),
+    ...page('exposed', '{/*\nNew step\n*/}'), ...page('html', '<!--\nNew step\n-->'),
+    ...page('private', '{/*\nPrivate note\n*/}'), ...page('example', '~~~jsx\n{/*\nold\n*/}\n~~~'),
+    ...page('literal', '`{/* old */}`'), ...page('removed', 'Keep\nDelete me'),
+  })
+  const head = commit({
+    ...page('exposed', 'New step'), ...page('html', 'New step'),
+    ...page('private', '{/*\nAnother private note\n*/}'), ...page('example', '~~~jsx\n{/*\nnew\n*/}\n~~~'),
+    ...page('literal', '`{/* new */}`'), ...page('removed', 'Keep'),
+  })
+  const result = guideRisk(root, base, head)
+  expect(result.issues).toEqual([])
+  expect(result.items.map(item => item.page)).toEqual(['example', 'exposed', 'html', 'literal'])
+  expect(result.items.every(item => item.kind === 'body' && item.current && item.next)).toBe(true)
+})
+
+it('tracks which simultaneous TOC mount serves each channel even if the product route stays live', () => {
+  const { root, commit } = repository()
+  const paired = (a: string, b: string) => nav(`{group: X, pages: [{page: paired, channel: ${a}}]},
+    {group: Y, pages: [{page: paired, channel: ${b}}]}, {page: other, channel: next}`)
+  const base = commit({ ...paired('next', 'retire-in-next'), ...page('paired'), ...page('other') })
+  const head = commit(paired('retire-in-next', 'next'))
+  expect(guideRisk(root, base, head)).toMatchObject({ issues: [], items: [
+    { page: 'paired', kind: 'moved', before: { current: true, next: true }, current: true, next: true },
+  ] })
+  const stable = commit({ [toc]: '# moved lines\n' + paired('retire-in-next', 'next')[toc] })
+  expect(guideRisk(root, head, stable)).toEqual({ items: [], issues: [] })
+})
+
+const variables = 'config/guides/en/Variables.json'
+const fragment = 'config/guides/en/fragments/part.md'
+const nested = 'config/guides/en/fragments/notes/nested.md'
+
+it('expands only referenced, pinned variables and nested fragments for each product and channel', () => {
+  const { root, commit, git } = repository()
+  const base = commit({
+    ...nav('direct, snippet, preview, stable'),
+    ...page('direct', 'Use {{var.NAME}}'), ...page('stable', 'Use {{var.other}}'),
+    ...page('snippet', '<include target="paas">\n{{fragments/part.md}}\n</include>', true),
+    ...page('preview', 'Test <NextChannel action="include">{{var.name}}</NextChannel>'),
+    [variables]: '{"name":"before","other":"unchanged"}',
+    [fragment]: 'Use {{fragments/notes/nested.md}}', [nested]: 'Old note',
+  })
+  const head = commit({ [variables]: '{"name":"confidential","other":"unchanged"}', [nested]: 'private-text' })
+  const changed = commit({ [variables]: '{"name":"another","other":"unchanged"}', [nested]: 'More text' })
+  const unused = commit({ [variables]: '{"name":"another","other":"unchanged","unused":3}',
+    'config/guides/en/fragments/unused.md': 'ignored' })
+  writeFileSync(join(root, variables), 'broken')
+  writeFileSync(join(root, nested), 'dirty')
+  const before = git(['status', '--porcelain'])
+  const result = guideRisk(root, base, head)
+  expect(result.issues).toEqual([])
+  expect(result.items).toMatchObject([
+    { page: 'direct', kind: 'body', current: true, next: true },
+    { page: 'preview', kind: 'body', current: false, next: true },
+    { page: 'snippet', kind: 'body', product: 'BYOC', current: true, next: true },
+  ])
+  const revised = guideRisk(root, base, changed)
+  for (const [i, row] of result.items.entries()) {
+    expect(revised.items[i].id).toBe(row.id)
+    expect(revised.items[i].fingerprint).not.toBe(row.fingerprint)
+  }
+  expect(guideRisk(root, base, unused)).toEqual(revised)
+  expect(guideRisk(root, changed, unused)).toEqual({ items: [], issues: [] })
+  expect(JSON.stringify(result)).not.toMatch(/confidential|private-text|dirty/i)
+  expect(git(['status', '--porcelain'])).toEqual(before)
+})
+
+it('isolates expansion failures by page, product and channel and never copies diagnostics containing template input', () => {
+  const { root, commit } = repository()
+  const base = commit({
+    ...nav('bad, good, missing'),
+    ...page('bad', '<include target="paas">\n<NextChannel action="include">{{fragments/part.md}}</NextChannel>\n</include>', true),
+    ...page('missing', '{{var.privateName}}'), ...page('good', '{{var.valid}}'),
+    [fragment]: 'Step', [variables]: '{"privateName":"before","valid":1}',
+  })
+  const head = commit({ [fragment]: '{{fragments/secret-file.md}}', [variables]: '{"valid":2}' })
+  const result = guideRisk(root, base, head)
+  expect(result.items).toMatchObject([{ page: 'good', current: true, next: true }])
+  expect(result.issues).toEqual(expect.arrayContaining([
+    { file: file('bad'), reason: expect.stringMatching(/head.*BYOC.*next.*待核实.*FRAGMENT_NOT_FOUND/) },
+    { file: file('missing'), reason: expect.stringMatching(/head.*待核实.*VAR_MISSING/) },
+  ]))
+  expect(JSON.stringify(result)).not.toMatch(/privateName|secret-file|Variable is missing|Fragment is missing/i)
+  const invalid = commit({ [variables]: '{"secret-value":' })
+  const failed = guideRisk(root, base, invalid)
+  expect(failed.issues).toContainEqual({ file: variables, reason: expect.stringContaining('待核实') })
+  expect(JSON.stringify(failed)).not.toContain('secret-value')
+})
+
+it('reports unavailable fragment inputs without reading symlinks or losing unrelated changes', () => {
+  const { root, commit } = repository()
+  const base = commit({
+    ...nav('symbolic, invalid, good'), ...page('symbolic'), ...page('invalid'), ...page('good', '{{fragments/part.md}}'),
+    [fragment]: 'Before',
+  })
+  symlinkSync('part.md', join(root, 'config/guides/en/fragments/link.md'))
+  const head = commit({
+    ...page('symbolic', '{{fragments/link.md}}'),
+    ...page('invalid', '{{fragments/' + 'private'.repeat(800) + '.md}}'),
+    [fragment]: 'After',
+  })
+  const result = guideRisk(root, base, head)
+  expect(result.items).toMatchObject([{ page: 'good', kind: 'body' }])
+  expect(result.issues.map(issue => issue.file).sort()).toEqual([file('invalid'), file('symbolic')])
+  expect(JSON.stringify(result)).not.toMatch(/private|guide-risk-|\/Users\//)
+})
+
+it('uses a unique authored TOC key across a slug, path and title rename but never guesses from labels alone', () => {
+  const { root, commit } = repository()
+  const base = commit({
+    ...nav('{page: old, key: stable-entry, label: Setup}, {page: obsolete, label: Same}'),
+    ...page('old', 'Step 1'), ...page('obsolete', 'Step 2'),
+  })
+  const head = commit({
+    ...nav('{page: renamed, key: stable-entry, label: Setup}, {page: separate, label: Same}'),
+    ...drop('old'), ...drop('obsolete'), ...page('renamed', 'Step 1'), ...page('separate', 'Step 2'),
+  })
+  const result = guideRisk(root, base, head)
+  expect(result.issues).toEqual([])
+  expect(result.items).toContainEqual(expect.objectContaining({ page: 'renamed', kind: 'renamed', previousPage: 'old' }))
+  expect(result.items.filter(item => item.kind === 'new-page').map(item => item.page)).toEqual(['separate'])
+  expect(result.items.some(item => item.page === 'old')).toBe(false)
+  const duplicate = commit({ ...nav('{page: renamed, key: stable-entry}, {page: separate, key: stable-entry}') })
+  const ambiguous = guideRisk(root, base, duplicate)
+  expect(ambiguous.items.filter(item => item.kind === 'renamed')).toEqual([])
+  expect(ambiguous.items.filter(item => item.kind === 'new-page').map(item => item.page)).toEqual(['renamed', 'separate'])
+  expect(ambiguous.issues).toContainEqual({ file: file('renamed'), reason: expect.stringContaining('改名关系待核实') })
+})
+
+it('ignores a single trailing prose space left by an inline preview, preserving hard breaks and code spaces', () => {
+  const { root, commit } = repository()
+  const base = commit({
+    ...nav('inline, feature, space, hard, code, indent'), [alpha]: pending,
+    ...page('inline', 'Existing'), ...page('feature', 'Existing'), ...page('space', 'Existing'),
+    ...page('hard', 'One\nTwo'), ...page('code', '~~~js\nrun()\n~~~'), ...page('indent', '    code'),
+  })
+  const head = commit({
+    ...page('inline', 'Existing <NextChannel action="include">Preview</NextChannel>'),
+    ...page('feature', 'Existing <Feature id="alpha">Preview</Feature>'),
+    ...page('space', 'Existing '), ...page('hard', 'One  \nTwo'),
+    ...page('code', '~~~js\nrun() \n~~~'), ...page('indent', '    code '),
+  })
+  expect(guideRisk(root, base, head)).toMatchObject({ issues: [], items: [
+    { page: 'code', current: true, next: true },
+    { page: 'feature', current: false, next: true },
+    { page: 'hard', current: true, next: true },
+    { page: 'indent', current: true, next: true },
+    { page: 'inline', current: false, next: true },
+  ] })
 })

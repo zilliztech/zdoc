@@ -39,6 +39,7 @@ it('runs a single advisory review on writing PRs with read-only credentials and 
   const w = workflow()
   expect(Object.keys(w.on)).toEqual(['pull_request'])
   expect(w.on.pull_request.branches).toEqual(['master'])
+  expect(w.on.pull_request.paths).toContain('config/guides/en/**')
   expect(w.permissions).toEqual({ contents: 'read' })
   expect(Object.keys(w.jobs)).toEqual(['review'])
   const job = w.jobs.review

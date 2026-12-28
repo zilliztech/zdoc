@@ -190,8 +190,16 @@ export function productRoutes(compiled: TocCompileResult) {
 // An inferred channel must not turn a native feature into a legacy gate.
 function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRoutes>) {
   const gates = new Map<string, Binding[]>()
+  // Only authored page keys can survive a slug and publish-path rename.
+  // Compiled bindings also contain automatically generated doc and group keys.
+  const keyOwners = new Map<string, Set<string>>()
   function visit(file: string, nodes: readonly TocNode[], scope?: readonly TocTarget[], parent?: Binding) {
     for (const node of nodes) {
+      if (node.kind === 'page' && node.key) {
+        const owners = keyOwners.get(node.key) ?? new Set<string>()
+        owners.add(node.page)
+        keyOwners.set(node.key, owners)
+      }
       if (node.kind === 'link' || (node.kind === 'page' && node.status === 'hidden')) continue
       const { line, channel } = node
       let gate = parent
@@ -215,7 +223,7 @@ function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRo
   if (releases) {
     visit(toc + releases.file, tree.extraSidebars.get(releases.file)?.pages ?? [], [releases.targets?.[0] ?? 'saas'])
   }
-  return gates
+  return { gates, keyOwners }
 }
 
 function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCatalog, issues: ScanIssue[]) {
@@ -296,7 +304,7 @@ export function guideSnapshot(root: string, master: string, includePages: Readon
   const compiled = compileToc({ tree, inventory }, [])
   const view = buildTocControlPlaneView({ tree, inventory, compiled, idFactory: createTocIdFactory() })
   const routes = productRoutes(compiled)
-  const gates = pageBindings(tree, routes)
+  const { gates, keyOwners } = pageBindings(tree, routes)
   for (const source of candidates) {
     const entry = view.pagesById.get(source.page)
     if (invalid.has(source.page) || entry?.hidden) continue
@@ -313,5 +321,5 @@ export function guideSnapshot(root: string, master: string, includePages: Readon
     source.bindings.unshift(...(gates.get(source.page) ?? []))
     if (source.bindings.length || includePages === 'all' || includePages.has(source.page)) sources.push(source)
   }
-  return { scan: result, pages, projections, view }
+  return { scan: result, pages, projections, view, keyOwners }
 }
