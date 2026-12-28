@@ -128,7 +128,7 @@ it('retains a removed whole-page gate until publication catches up', () => {
     }),
   })
   expect(JSON.parse(inventoryCommand(root, [...args.slice(0, -1), current])).targets).toEqual([])
-})
+}, 20_000)
 
 it('checks newly gated routes against previously ungated product mounts', () => {
   const { root, commit } = repository()

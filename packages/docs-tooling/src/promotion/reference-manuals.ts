@@ -15,7 +15,6 @@ import {
 import * as terraform from '../reference/terraform/terraformFragments.js'
 import * as terraformGen from '../reference/terraform/terraformGen.js'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
-import { parseChannelFrontmatter } from '../toc/adapters/shadow-inputs.ts'
 import { CHANNEL_DIRECTIVE_PATTERNS } from '../toc/core/validate-toc.ts'
 import { collect, type Candidate, type Evidence, type SourceResult } from './additional.ts'
 import { readFiles } from './git.ts'
@@ -317,9 +316,9 @@ function sourcePages(manual: Manual, files: Files, result: SourceResult, fill: R
   // This is the only master-owned Markdown page in the CLI output directory.
   if (manual === 'cli' && files.has(overview)) {
     const text = files.get(overview)!
-    const channel = parseChannelFrontmatter(text).channel ?? 'current'
+    const channel = outputBody(text)?.channel ?? 'invalid'
     const evidence = channel === 'current' ? [] : [overview + ' · channel: ' + channel]
-    const invalid = markers(text, false, overview, evidence)
+    const invalid = channel === 'invalid' ? 'CLI 概览页头或正文无效' : markers(text, false, overview, evidence)
     pages.push({ file: overview, label: 'Overview', output: 'Overview.md', englishOnly: true, evidence, invalid, render: () => text })
   }
   result.scanned = pages.length
@@ -327,16 +326,25 @@ function sourcePages(manual: Manual, files: Files, result: SourceResult, fill: R
 }
 
 function outputBody(text: string) {
-  const channel = parseChannelFrontmatter(text).channel ?? 'current'
+  const header = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^(?:---|\.\.\.)[ \t]*\r?$/mu.exec(text)
+  if (!header || header.index !== 0) return null
   const shell = stripEnShell(text)
-  if ('errors' in shell || !shell.body.trim() || (channel !== 'current' && channel !== 'next' && channel !== 'retire-in-next') ||
+  if ('errors' in shell || !shell.body.trim()) return null
+  let channel: unknown
+  try {
+    const meta = fields(load(header[1], { schema: JSON_SCHEMA }))
+    channel = Object.hasOwn(meta, 'channel') ? meta.channel : 'current'
+  } catch {
+    return null
+  }
+  if ((channel !== 'current' && channel !== 'next' && channel !== 'retire-in-next') ||
       validateChannelTags(shell.body, channel).length) return null
   return { channel, body: shell.body }
 }
 
 function retainedMarkers(text: string, file: string) {
   const evidence: string[] = []
-  if (!/NextChannel|-channel-|^channel:/mu.test(text)) return evidence
+  if (!/NextChannel|-channel-|channel/mu.test(text)) return evidence
   const output = outputBody(text)
   if (!output) return [file + ' · 无法核实旧通道标记']
   if (output.channel !== 'current') evidence.push(file + ' · ' + output.channel)
@@ -397,7 +405,15 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
         if (manual === 'cloud-sdk') translationScope = sdk.normalizeTranslationScope(fields(translation.overlay).scope)
         const japanese = manual === 'cloud-sdk' ? translationScope === 'full' : locales.includes('ja-JP')
         activeLanguages = japanese ? languages : ['en', 'zh-CN']
-        const declared = translation.publication_locales
+        let declared = translation.publication_locales
+        if (declared === undefined) {
+          // Older lanes derived the enabled languages directly. Only allow
+          // this fallback if the schema in that same commit predates the key.
+          const schema = json(pinned(reference + 'common/upstream/lane.schema.json') ?? '')
+          const properties = fields(fields(fields(schema.$defs).translation).properties)
+          if (!Object.hasOwn(properties, 'locales') || Object.hasOwn(properties, 'publication_locales')) throw new Error()
+          declared = activeLanguages.slice(1)
+        }
         if (!Array.isArray(declared) || declared.length !== activeLanguages.length - 1 ||
             activeLanguages.some(lang => lang !== 'en' && (!declared.includes(lang) || !locales.includes(lang)))) throw new Error()
       } catch {

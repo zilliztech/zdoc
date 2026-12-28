@@ -42,3 +42,18 @@ it.each([marked.replace('</NextChannel>', ''), marked.replace('CLI\n---', 'CLI\n
       expect(result.candidates[0].views[0].status).toBe('unverified')
     }
   })
+
+it('reads valid YAML comments and refuses malformed opening delimiters or non-string channels', () => {
+  const text = '---\nchannel: next # preview\n---\n\n# CLI\n'
+  const path = en + 'Overview.md'
+  const old = en + 'old.md'
+  expect(scan(text, { [path]: text }).candidates[0].views[0]).toMatchObject({
+    status: 'verified', current: '', next: '# CLI\n',
+  })
+  expect(scan(intro, { [old]: text }).candidates[0].views[0].status).toBe('waiting-sync')
+  for (const broken of [text.replace('---', '--'), text.replace('next', '[next]')]) {
+    for (const file of [path, old]) {
+      expect(scan(intro, { [file]: broken }).candidates[0].views[0].status).toBe('unverified')
+    }
+  }
+})
