@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-28",
   "description": "Known-issues ledger for the scheduled watchdog workflows. Holds the durable triage knowledge the daily ops digest compares against: fetch channels, steady-state baselines, known-issue classifications, and closed-incident history. Volatile daily numbers (for example the rest-upstream drift substantiveCount/diffDigest series) intentionally live in a local state file outside the repository; only rules, statuses, and thresholds belong here.",
   "statusSemantics": {
     "known-expected": "Appears in healthy runs; do not report unless it disappears or worsens.",
@@ -26,6 +26,16 @@
     "spaShellTrap": "Judge page liveness by <title>, not status codes alone; curl needs --compressed (responses are gzip-encoded). Unknown-path behavior differs per site — the en site returns a real HTTP 404 with a Page Not Found title — so verify per site before relying on the status code."
   },
   "watchdogs": [
+    {
+      "workflow": "channel-promotion-watchdog.yml",
+      "cadence": "weekly",
+      "schedule": "01:30 UTC Monday–Friday",
+      "fetch": "conclusion",
+      "fetchDetail": "Read the workflow summary for pinned inventory counts. Use the dedicated overview issue for fixed report links. Never copy private diffs into the digest.",
+      "steadyState": "Skipped until CHANNEL_PROMOTION_OVERVIEW_ENABLED is true. No weekend runs. Incomplete scans preserve the previous overview. A stale run skips the update.",
+      "knownIssues": [],
+      "history": []
+    },
     {
       "workflow": "broken-links-report.yml",
       "cadence": "daily",
