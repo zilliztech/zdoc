@@ -4,25 +4,25 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "create-struct-array",
-    "dev_commit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/schema/struct-array/create-struct-array.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/create-struct-array.json",
-    "file_sha256": "a4c4ed1690f4763065151ac0cbf00edd3685ab675b6ce201b75f59ced7e0f5f4",
+    "file_sha256": "7efc8c520a9b7088bab62cf01ba5e5d6064ed942564d2a7bab47af9a94559f39",
     "channels": {
-      "current_sha256": "a1c30659866714ff44aeb1fb6100e87aa75edae6d7b093260ffee450bd7be2e5",
-      "next_sha256": "a1c30659866714ff44aeb1fb6100e87aa75edae6d7b093260ffee450bd7be2e5"
+      "current_sha256": "28efb5d8840b51191f97be73ea3048c8558b91df15605090e90ae1c38eff2a88",
+      "next_sha256": "9dc23be80e78f4ef04a8771c792639853c9a75d459cf61db4bd81a34df483055"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "36ef5c691302685ebfb8675ebcba95282f30599a9a77aee4a44c9f4fbe8488a8",
+    "source_sha256": "b642a6fd17573ed11f3167b9c4e08fe3e85c895c48344b93d5b41e18d460339b",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-15T00:14:32.507Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "d23373e4ce4e8c2934ea1f2badfc9b44120bc2e076f9ca4f0a4aabe4370145cf",
+      "en_sha256": "0cc57d02f9184ca81bb036d5889912737477b6e1f225cf64db39dcb2e43cbf2d",
       "zh_sha256": "ce609716fd5e9a0c5ca79b52123c95291d03baefe5206e0333f547ab90c03c6e",
       "code_blocks": []
     },
@@ -34,7 +34,7 @@
     },
     {
       "anchor": "supported-subfield-data-types",
-      "en_sha256": "011cd8c43a3f1c79a063cb637bbd570dbdfcda634b978593be42e81320ec71fd",
+      "en_sha256": "de5884aa9eab5e46031eb3a69bb4ccd143e18fff1d608a27acdae6d989058063",
       "zh_sha256": "ad6ef1bcb7365293a966dab3f5f4bd4f17fe0e5aa39d0395514a9fee73b2e161",
       "code_blocks": []
     },
@@ -52,7 +52,7 @@
     },
     {
       "anchor": "add-a-scalar-array-subfield",
-      "en_sha256": "39759a1501462956e9288bc924969b78a09a1c884d6cc6bbdb8d276bb6d2f715",
+      "en_sha256": "4702b29f2ecb161d9fbb555ffe4ce98005539b5139d555d5f5a341ab9c864453",
       "zh_sha256": "53f8d740207067e8f86cbb42e5ab9addc779122bcdb535e7b798214571d727a3",
       "code_blocks": [
         {
@@ -64,13 +64,13 @@
     },
     {
       "anchor": "allow-null-values-in-struct-elements",
-      "en_sha256": "e3544d7e30f934758832030dc1fb26c55df0273b993ab41b56381b6497cc3b53",
-      "zh_sha256": "d4a6a61a23a5fc8eb91f59555b248a203f7a998aa81c1debeca39f848b998f31",
+      "en_sha256": "881477c52331a9755e8ceee3a0cc97b02e9a0812fc2dcbc64fc312ba801b347c",
+      "zh_sha256": "7eb512650f7aa6a95a7aac77fc221783f243aef03859ddf9f9f45ba8adeac833",
       "code_blocks": [
         {
           "lang": "python",
           "customized_for_zh": true,
-          "en_sha256": "3f0113c81a11961219ca2a01688ac2ea458f0469fb89a71bf4b393c92b1db931"
+          "en_sha256": "79c62ff64f823c8f80b189b4bef4a070275effd910e82ac7278eaf0d274689e5"
         },
         {
           "lang": "go",
@@ -85,6 +85,18 @@
       ]
     },
     {
+      "anchor": "enable-text-matching-on-a-varchar-subfield",
+      "en_sha256": "df7821116223f3ee14ebc38be8e19b3ca6ee203a5c6afd09cac31b6ec8abec78",
+      "zh_sha256": "6e0d7b5450eea4953675aa03d2f7e5e9e0da30d5c9eb2762a6ba38fe47c7863f",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "8f281bc745f542459ec2a34615b23474190a486e881a79a9ba0c8ba5c0deb761"
+        }
+      ]
+    },
+    {
       "anchor": "understand-structarray-field-paths",
       "en_sha256": "0f431cddf2135e2b9c5ae09b4d9341d722236b285cf33e32e0250856a0d5a01c",
       "zh_sha256": "d11d4d087c384a4f39b7902bea3fe8051c1720c7f73b2e8ab62f5c42c1fb8a50",
@@ -92,7 +104,7 @@
     },
     {
       "anchor": "make-a-structarray-field-nullable",
-      "en_sha256": "b4d70cd785e162a4f66a4aa1d8e8c69df3496f8ef2b036752df4fb3521a302e3",
+      "en_sha256": "8267908ecc9c3277945b75e1b29e5ac705af645f45a073c43b98494adc42eaa2",
       "zh_sha256": "77e3975d70c18342ea16a02270abe97b67fefa48998abfac87e1f3b66d8dc62e",
       "code_blocks": [
         {
@@ -104,8 +116,8 @@
     },
     {
       "anchor": "use-a-structarray-field-in-an-external-collection",
-      "en_sha256": "e8613c55350e8e04698894117ba589eedd1ebb4944167d80732f772ba6a20869",
-      "zh_sha256": "215515bf2f8f05c5a4a3a564c222db772dfe5e5671f6148cf211984895c5f2be",
+      "en_sha256": "789f19916ca781b31045b0464f92a373dc3a66a700c60282dabd33c98f23b8d3",
+      "zh_sha256": "271ec3df0a755a6ea829b833170594189fff215d0b4e8e7d8e31b4fea8119816",
       "code_blocks": [
         {
           "lang": "python",
@@ -133,13 +145,13 @@
     },
     {
       "anchor": "add-a-subfield-to-an-existing-structarray-field",
-      "en_sha256": "1581b66ba5cbee97d8fa739e540f55551e6fbf493c53309897af4d447c5d13b0",
+      "en_sha256": "85802eca49d352edc8a6cc7a72bcaa2bca929fe710ea0b1ded877f9b0fc652fc",
       "zh_sha256": "3f2d8b6685ee1c49ca7500825f0fbece745a8f015ca9d5a1401d125858da9f61",
       "code_blocks": []
     },
     {
       "anchor": "drop-a-subfield-from-a-structarray-field",
-      "en_sha256": "ecd180da805431a1658a3eca7aadd71326d6ca99dbc8120fe3ee89e27fadd0cc",
+      "en_sha256": "4f3df89afb5170a86306e01f6238d90be882ca0379be19bdfb97dc860101baa2",
       "zh_sha256": "60ef87152ca719f8d33fe4daa045a23cf11a81ee775fcc3de510494ecf5d6d01",
       "code_blocks": [
         {
@@ -151,7 +163,7 @@
     },
     {
       "anchor": "schema-rules",
-      "en_sha256": "f0d5356a7623a7d2b6dc643d1b5abf47c17b3e9793f08f6264d6e8d3ba39ac39",
+      "en_sha256": "8a1aace87fa6f0fa2f1569b158d43108f2f279f8e0b6a5283d4a0015518e60a9",
       "zh_sha256": "84b86104d7700f881e021ba57a8790aa267a6d61694f7b9ddca77f5383608fad",
       "code_blocks": []
     },
@@ -167,5 +179,29 @@
       "zh_sha256": "903aa6796a02ddc02fb6324e5e1cdf0c6da3264cab4adc6caa502a841c85ecbd",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "7efc8c520a9b7088bab62cf01ba5e5d6064ed942564d2a7bab47af9a94559f39"
+    },
+    "items": [
+      {
+        "id": "27f1385e54ab",
+        "section": "add-a-subfield-to-an-existing-structarray-field",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+          "sha256": "7efc8c520a9b7088bab62cf01ba5e5d6064ed942564d2a7bab47af9a94559f39"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "3f2d8b6685ee1c49ca7500825f0fbece745a8f015ca9d5a1401d125858da9f61",
+        "decision": {
+          "action": "fixed",
+          "note": "按英文快照补充 Next 原生 REST 的 elementNullable、默认值限制和行级可空性，修正按路径增删子字段的示例。"
+        }
+      }
+    ]
+  }
 }

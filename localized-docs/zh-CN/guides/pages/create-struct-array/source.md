@@ -39,7 +39,7 @@ description: "当一个 Entity 需要包含有序的结构化元素列表时，�
 
 </Admonition>
 
-此外，subfield 还可以允许元素级 null（element-level null）：标量或向量子字段设置 `nullable=True`，array 子字段设置 `element_nullable=True`，允许单个 Struct 元素中的该子字段为 null。详情参见下文「在 Struct 元素中允许 null 值」。
+此外，subfield 还可以允许元素级 null（element-level null）：标量或向量子字段设置 `nullable=True`，数组子字段设置 `nullable=True` 可允许整个内层数组为 null，设置 `element_nullable=True` 可允许内层数组中的元素为 null。详情参见下文「在 Struct 元素中允许 null 值」。
 
 ## 支持的 subfield 数据类型 \{#supported-subfield-data-types}
 
@@ -314,7 +314,7 @@ client.create_collection(
 
 元素级 null 遵循以下规则：
 
-- 行级 `nullable` 作用于整个 StructArray Field，只能在父 Field 上设置。元素级 null 则设置在 subfield 自身：标量或向量子字段设置 `nullable=True`，array 子字段设置 `element_nullable=True`。
+- 行级 `nullable` 作用于整个 StructArray Field，只能在父 Field 上设置。元素级 null 则设置在 subfield 自身：标量或向量子字段设置 `nullable=True`，数组子字段的 `nullable=True` 允许内层数组为 null，`element_nullable=True` 允许内层数组中的元素为 null。
 
 - Struct 元素本身不能为 null。若需表达 null，应将元素内相应 subfield 的值设为 null。
 
@@ -482,6 +482,33 @@ curl --request POST \
 
 关于特定版本支持、Nullable 行为和其他限制，请参阅 [StructArray 限制](./struct-array-limits)。
 
+<NextChannel action="include">
+
+## 在 VARCHAR 子字段上启用文本匹配\{#enable-text-matching-on-a-varchar-subfield}
+
+在兼容 Milvus v3.0.x 的集群上，`TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY` 可用于 `element_filter` 或 `MATCH_*` 表达式中的标量 `VARCHAR` 子字段。定义子字段时，请同时设置 `enable_analyzer=True` 和 `enable_match=True`：
+
+```python
+chunk_schema.add_field(
+    field_name="text",
+    datatype=DataType.VARCHAR,
+    max_length=65535,
+    enable_analyzer=True,
+    enable_match=True,
+    analyzer_params={"type": "english"},  # Optional; defaults to standard analyzer
+)
+```
+
+- 设置 `enable_match=True` 需要同时设置 `enable_analyzer=True`。
+
+- 文本匹配仅支持标量 `VARCHAR` 子字段，不支持嵌套数组子字段。
+
+- 请使用 `analyzer_params` 配置单个 Analyzer。`multi_analyzer_params` 不支持用于 `VARCHAR` 子字段。
+
+- 您也可以在添加到现有 Collection 的 `VARCHAR` 子字段上设置 Analyzer 标志。在添加该子字段之前已存在的 Struct 元素，在该子字段上会读取为 null 值，并且不会匹配任何文本谓词。有关添加子字段的流程，请参见 [向现有 StructArray 字段添加子字段](#add-a-subfield-to-an-existing-structarray-field)。
+
+</NextChannel>
+
 ## 理解 StructArray Field path \{#understand-structarray-field-paths}
 
 创建 StructArray Field 后，请使用 `structArray[subfield]` 路径语法引用它的 subfield。创建 Index、搜索 Vector subfield、输出 subfield 或构建 Scalar Filter 时都使用此语法。
@@ -515,7 +542,7 @@ Nullable StructArray Field 仅在 兼容 Milvus v3.0.x 的集群 中可用。对
 
 </Admonition>
 
-## 在 External Collection 中使用 StructArray 字段 | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+## 在 External Collection 中使用 StructArray 字段\{#use-a-structarray-field-in-an-external-collection}
 
 External Collection 可以包含 StructArray 字段，其元素从外部数据源中的 Struct 或 Struct 列表列读取。与 Managed Collection 不同，External Collection 中的 StructArray 字段通过 `external_field` 映射到源列，规则如下：
 
@@ -691,28 +718,26 @@ client.add_collection_struct_field(
 
 添加 StructArray Field 后，已有 Entity 会在该新 Field 的所有 subfield 上返回 `null`。
 
-此外，还可以通过 `add_collection_field()` 以子字段路径为现有 StructArray Field 添加单个子字段，或通过 `drop_collection_field()` 按路径删除单个子字段（StructArray Field 的最后一个子字段除外）。子字段增删在兼容 Milvus v3.0.x 的 Dedicated 集群上支持；湖检索型暂不支持子字段变更，此类集群可调用 `drop_collection_field()` 删除整个 StructArray Field，再用更新后的 Struct Schema 重新添加。
+此外，还可以通过 `add_collection_field()` 以子字段路径为现有 StructArray Field 添加单个子字段，或通过 `drop_collection_field()` 按路径删除单个子字段（StructArray Field 的最后一个子字段除外）。子字段增删在兼容 Milvus v3.0.x 的 Dedicated 集群上支持；湖检索型暂不支持子字段变更。删除整个字段会同时删除其数据和索引。
 
 ### 为现有 StructArray Field 添加子字段 \{#add-a-subfield-to-an-existing-structarray-field}
 
-可以向已持有数据的 StructArray Field 添加子字段：调用 `add_collection_field()` 并以子字段路径作为字段名（如 `chunks[lang]`），并为新增子字段设置 `nullable=True`（这也是元素级 null 能力的来源）。在 array 子字段上还需额外设置 `element_nullable=True`。新增子字段会继承 StructArray Field 的行级 `nullable` 设置和 `max_capacity`。完整步骤与规则参见[修改 Collection Schema](./add-fields-to-an-existing-collection)。
+调用 `add_collection_field()` 时，使用子字段路径（例如 `chunks[lang]`）指定字段名。新增子字段必须允许元素级 null，且不能设置默认值。在 PyMilvus 中设置 `nullable=True`。对于数组子字段，若要允许内层数组中的元素为 null，还需设置 `element_nullable=True`。行级可空性和 `max_capacity` 继承自父字段。对于已有数据，每个 Struct 元素的新增子字段均为 null，原本为 null 的父字段仍为 null。完整步骤与规则参见[修改 Collection Schema](./add-fields-to-an-existing-collection)。
+
+<NextChannel action="include">
+
+使用原生 REST API 添加子字段时，请设置 `elementNullable=true`，并省略子字段的 `nullable` 参数。
+
+</NextChannel>
 
 ### 删除 StructArray 子字段 \{#drop-a-subfield-from-a-structarray-field}
 
-通过 `drop_collection_field()` 传入子字段路径，即可删除现有 StructArray Field 中的单个子字段。Milvus 会将该子字段及其索引一并从 Schema 中移除。不能删除最后一个子字段、Collection 的最后一个向量字段或被 Function 使用的子字段。
+使用子字段路径 `chunks[lang]` 仅删除 `lang` 子字段及其数据和索引。传入 `chunks` 会删除整个 StructArray 字段。不能删除最后一个子字段、Collection 的最后一个向量字段或被 Function 使用的子字段。
 
 ```python
 client.drop_collection_field(
     collection_name="tech_articles",
-    field_name="chunks",
-)
-
-client.add_collection_struct_field(
-    collection_name="tech_articles",
-    field_name="chunks",
-    struct_schema=updated_chunk_schema,
-    max_capacity=1000,
-    nullable=True,
+    field_name="chunks[lang]",
 )
 ```
 
@@ -723,10 +748,10 @@ client.add_collection_struct_field(
 | Struct 用作 Array element type。 | 将 StructArray Field 创建为 `element_type=STRUCT` 的 Array Field。不要将 Struct 创建为顶层 Collection Field。 |
 | 所有元素共享一个 Schema。 | 同一个 StructArray Field 中的每个 Struct 元素都遵循为该 Field 定义的 Struct Schema。 |
 | `max_capacity` 是必需的。 | 它限制每个 Entity 可以在 StructArray Field 中存储多少个 Struct 元素。 |
-| 只能使用受支持的 subfield 类型。 | 使用 StructArray 支持的 Scalar 和 Vector subfield 类型。不要定义 JSON、Geometry、Text、Timestamptz、SparseFloatVector 或嵌套 Struct / Array subfield。 |
+| 只能使用受支持的子字段类型。 | 支持标量、标量数组和向量子字段。不支持 JSON、Geometry、Text、Timestamptz、SparseFloatVector 或嵌套 Struct。 |
 | Vector subfield 在 Search 前需要 Index。 | 运行 Vector Search 前，请在 `chunks[emb_list_vector]` 或 `chunks[emb]` 等 path 上创建 Index。 |
 | 一个 Vector subfield 只有一个 Index。 | 如果同时需要 EmbeddingList Search 和 Element-level Search，请创建两个独立的 Vector subfield。 |
-| 现有 StructArray subfield 是固定的。 | 创建 StructArray Field 后，不应期望继续向同一个 StructArray Field 添加更多 subfield。 |
+| 子字段变更受集群和版本限制。 | 在支持子字段变更的集群上，可以新增允许元素级 null 的子字段，或按路径删除子字段。不能事后把已有子字段改为允许元素级 null。 |
 | Struct 内部不支持 Function。 | 不要为 StructArray Field 或其 subfield 定义 Function。 |
 | Scalar subfield 应匹配过滤需求。 | 只有在后续需要过滤、分组或输出时，才添加 `section`、`quality_score` 或 `has_code` 等 Field。 |
 
@@ -736,7 +761,7 @@ client.add_collection_struct_field(
 
 - 忘记在 StructArray Field 上设置 `max_capacity`。
 
-- 定义不受支持的 subfield 类型，例如 JSON、Geometry、Text、Timestamptz、SparseFloatVector、嵌套 Array、嵌套 Struct 或 Array-of-Struct。
+- 定义不受支持的 subfield 类型，例如 JSON、Geometry、Text、Timestamptz、SparseFloatVector、嵌套 Struct 或 Array-of-Struct。
 
 - 将 `String` 用作 subfield 类型。请使用 `VARCHAR` 并设置 `max_length`。
 
@@ -746,13 +771,11 @@ client.add_collection_struct_field(
 
 - 将 Vector subfield 当作 `$[...]` Scalar predicate 输入。Vector subfield 用于 Vector Search，Scalar subfield 用于 Scalar predicate。
 
-- 假设 StructArray Field 创建后还能继续向现有 Field 添加新的 subfield。
-
 - 使用 `chunks.emb` 或 `chunks.emb_list_vector`，而不是必需的路径语法 `chunks[emb]` 或 `chunks[emb_list_vector]`。
 
 - 假设 Nullable StructArray 行为在所有目标版本中都可用。
 
-1. 假设所有集群都可以向现有 StructArray Field 添加新的 subfield，或新增的 subfield 不允许元素级 null。
+- 假设所有集群都可以向现有 StructArray Field 添加新的 subfield，或新增的 subfield 不允许元素级 null。
 
 ## 下一步 \{#next-steps}
 
