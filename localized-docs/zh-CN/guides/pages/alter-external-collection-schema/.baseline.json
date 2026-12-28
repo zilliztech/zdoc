@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "220bbb8ff7ebf42b420246e50e0cd7286e872fd9561d2edc0f2636388aaef1b6",
+    "source_sha256": "a6e68e02046ad6414d7be8f1d9423f8f189efc9d744b794a4cb330223d584f4c",
     "reviewed_pr": 1,
     "updated_at": "2026-12-28T00:12:22.622Z"
   },
@@ -377,8 +377,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "1f023014bf4d71b362b59b38780531a5b77e0940a3b909a4c0bc81fada3a0e35"
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "660e4f49157b03430b62ee98862a9bc61391b1677fd263a50a12508fb0d14fcb"
     },
     "items": [
       {
@@ -396,7 +396,11 @@
           "rule": "prose-loss",
           "scope": "changed"
         },
-        "zh_section_sha256": "080fb193016dd691df464ef307e94fb7b9b0b408c1510b9d135d8f7584685786"
+        "zh_section_sha256": "080fb193016dd691df464ef307e94fb7b9b0b408c1510b9d135d8f7584685786",
+        "decision": {
+          "action": "fixed",
+          "note": "恢复两套添加向量字段示例的渠道边界，保留一条共享建索引提示，复用完整的建索引代码。"
+        }
       }
     ]
   }

@@ -45,7 +45,17 @@ description: "创建 External Collection 后，外部数据源通常还会继续
 
 ## 添加字段\{#add-a-field}
 
+<NextChannel action="exclude">
+
 向 External Collection 添加字段之前，请确认该字段已经存在于外部数据源中。然后调用 `add_collection_field()`，将 `external_field` 设置为外部数据源中的字段名称，以便在 Zilliz Cloud 中公开该字段。将 `data_type` 设置为与外部数据源中该字段匹配的 Zilliz Cloud 数据类型。例如，如果映射字段存储双精度值，请使用 `DataType.DOUBLE`。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+以下示例假设外部数据源已包含对应列。您也可以先声明字段，在刷新前确认所有源文件均含有类型兼容的对应列。调用 `add_collection_field()`，将 `external_field` 设置为外部数据源中的字段名称，以便在 Zilliz Cloud 中公开该字段。将 `data_type` 设置为与外部数据源中该字段匹配的 Zilliz Cloud 数据类型。例如，如果映射字段存储双精度值，请使用 `DataType.DOUBLE`。
+
+</NextChannel>
 
 与 Managed Collection 不同，刷新 External Collection 后，新增字段的值会从外部数据源中读取。
 
@@ -432,7 +442,9 @@ await client.addCollectionField({
 </TabItem>
 </Tabs>
 
-如果计划在新增的向量字段上执行向量搜索，请在刷新 External Collection 之前为该字段创建索引。
+</NextChannel>
+
+<NextChannel action="include">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -543,9 +555,7 @@ await client.addCollectionField({
 
 </NextChannel>
 
-如果您计划对添加的向量字段执行向量搜索，请在刷新 External Collection 之前为该字段创建索引。
-
-<NextChannel action="exclude">
+如需对新增的顶层向量字段执行向量搜索，请在刷新 External Collection 前为该字段创建索引。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 
@@ -739,174 +749,7 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-</NextChannel>
-
 <NextChannel action="include">
-
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
-
-<TabItem value='python'>
-
-```python
-index_params = client.prepare_index_params()
-
-index_params.add_index(
-    field_name="image_embedding_v2",
-    index_type="AUTOINDEX",
-    metric_type="COSINE",
-)
-
-client.create_index(
-    collection_name="product_embeddings",
-    index_params=index_params,
-)
-```
-
-</TabItem>
-
-<TabItem value='java'>
-
-```java
-import io.milvus.v2.client.ConnectConfig;
-import io.milvus.v2.client.MilvusClientV2;
-import io.milvus.v2.common.IndexParam;
-import io.milvus.v2.service.index.request.CreateIndexReq;
-import java.util.Collections;
-import io.milvus.v2.service.utility.request.RefreshExternalCollectionReq;
-import io.milvus.v2.service.utility.response.RefreshExternalCollectionResp;
-
-ConnectConfig connectConfig = ConnectConfig.builder()
-        .uri("YOUR_CLUSTER_ENDPOINT")
-        .token("YOUR_CLUSTER_TOKEN")
-        .build();
-MilvusClientV2 client = new MilvusClientV2(connectConfig);
-
-IndexParam indexParam = IndexParam.builder()
-        .fieldName("image_embedding_v2")
-        .indexType(IndexParam.IndexType.AUTOINDEX)
-        .metricType(IndexParam.MetricType.COSINE)
-        .build();
-client.createIndex(CreateIndexReq.builder()
-        .collectionName("product_embeddings")
-        .indexParams(Collections.singletonList(indexParam))
-        .build());
-```
-
-</TabItem>
-
-<TabItem value='go'>
-
-```go
-import (
-    "context"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
-
-ctx := context.Background()
-client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "YOUR_CLUSTER_ENDPOINT",
-    APIKey:  "YOUR_CLUSTER_TOKEN",
-})
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-defer client.Close(ctx)
-
-_, err = client.CreateIndex(ctx, milvusclient.NewCreateIndexOption(
-    "product_embeddings", "image_embedding_v2",
-    index.NewAutoIndex(index.MetricType(entity.COSINE))))
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-```
-
-</TabItem>
-
-<TabItem value='rust'>
-
-```rust
-client.create_index(
-    sdk::request::index::CreateIndexRequest::builder()
-        .collection_name("product_embeddings")
-        .index_param(
-            sdk::IndexParam::new()
-                .field_name("image_embedding_v2")
-                .index_type(sdk::IndexType::AutoIndex)
-                .metric_type(sdk::MetricType::Cosine),
-        )
-        .build()?,
-).await?;
-```
-
-</TabItem>
-
-<TabItem value='c++'>
-
-```cpp
-#include 
-#include "milvus/MilvusClientV2.h"
-
-auto client = milvus::MilvusClientV2::Create();
-auto status = client->Connect(milvus::ConnectParam("YOUR_CLUSTER_ENDPOINT").WithToken("YOUR_CLUSTER_TOKEN"));
-if (!status.IsOk()) {
-    std::cout CreateIndex(milvus::CreateIndexRequest()
-                                 .WithCollectionName("product_embeddings")
-                                 .AddIndex(std::move(index_desc)));
-if (!status.IsOk()) {
-    std::cout RefreshExternalCollection(request, response);
-if (!status.IsOk()) {
-    std::cout << status.Message() << std::endl;
-}
-```
-
-</TabItem>
-
-<TabItem value='javascript'>
-
-```javascript
-await client.refreshExternalCollection({
-   collection_name: 'product_embeddings',
- });
-```
-
-</TabItem>
-
-<TabItem value='csharp'>
-
-```csharp
-RefreshExternalCollectionResp resp = await client.RefreshExternalCollectionAsync(
-    new RefreshExternalCollectionReq
-    {
-        CollectionName = "product_embeddings"
-    });
-```
-
-</TabItem>
-
-<TabItem value='bash'>
-
-```bash
-export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
-export TOKEN="YOUR_CLUSTER_TOKEN"
-
-curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/external_collection/refresh" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
--d '{
-    "collectionName": "product_embeddings"
-}' 
-```
-
-</TabItem>
-
-</Tabs>
 
 <Admonition type="info" icon="📘" title="说明">
 
@@ -965,7 +808,7 @@ client.add_collection_field(
 )
 ```
 
-添加子字段后，请按上文所述刷新 External Collection，然后释放并重新加载该 Collection。
+添加子字段后，请[刷新 External Collection](#refresh-the-external-collection)，然后释放并重新加载该 Collection。
 
 对于使用其他格式的 External Collection，子列可以随源刷新稍后到达：即使源尚未提供该列，Schema 变更也会成功。以下示例向由 Parquet 源支持的 External Collection 的现有 `metadata` StructArray 字段添加一个可空、类型为 `VARCHAR` 的 `tag` 子字段。
 
@@ -985,7 +828,7 @@ client.add_collection_field(
 
 请按以下步骤使新子字段可查询：
 
-1. 请按上文所述刷新 External Collection。在发布新修订版本之前，刷新会依据 StructArray Schema 验证每个源文件。如果某个源文件不包含该子列，或其数据类型与声明的子字段不兼容，刷新作业会失败并报告原因，先前的修订版本仍保持可用：现有子字段继续正常工作，您可以修复源数据后再次刷新。当某个保留 Segment 的源文件已包含该子列时，刷新只会更新该 Segment 的字段绑定。
+1. 请[刷新 External Collection](#refresh-the-external-collection)。在发布新修订版本之前，刷新会依据 StructArray Schema 验证每个源文件。如果某个源文件不包含该子列，或其数据类型与声明的子字段不兼容，刷新作业会失败并报告原因，先前的修订版本仍保持可用：现有子字段继续正常工作，您可以修复源数据后再次刷新。当某个保留 Segment 的源文件已包含该子列时，刷新只会更新该 Segment 的字段绑定。
 2. 如果该 Collection 已加载，请按上文所述释放并重新加载它，以使更新后的修订版本可见。
 
 <Admonition type="info" icon="📘" title="说明">
