@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { buildSingleFileEnglishDiff, extractChannelDiffSections } from '../localized-docs/core/pr-body.ts'
+import type { Evidence, SourceResult } from './additional.ts'
 import type { GuideOutput, GuideScan, GuideSource } from './types.ts'
 
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
@@ -10,13 +11,14 @@ function section(text: string) {
   return { text: lines.slice(0, 60).join('\n'), omitted: Math.max(0, lines.length - 60) }
 }
 
-function compareView(output: GuideOutput) {
-  const product = output.manual === 'guides' ? 'SaaS' : 'BYOC'
-  const view = { product, path: output.path }
+function compareView(output: GuideOutput | Evidence) {
+  const view = 'manual' in output
+    ? { product: output.manual === 'guides' ? 'SaaS' : 'BYOC', path: output.path }
+    : { product: output.product, language: output.language, path: output.path, operation: output.operation }
   if (output.status !== 'verified') return { ...view, status: output.status, reason: output.reason }
   const { current, next } = output
   const hashes = { currentSha256: digest(current), nextSha256: digest(next) }
-  const diff = buildSingleFileEnglishDiff(current, next, output.path)
+  const diff = buildSingleFileEnglishDiff(current, next, output.path ?? 'comparison')
   if (!diff) return { ...view, ...hashes, status: 'unchanged' as const }
   const change = !current ? 'added' : !next ? 'removed' : 'modified'
   const sections = change !== 'modified' ? [] : extractChannelDiffSections(current, next).map(s => ({
@@ -25,7 +27,17 @@ function compareView(output: GuideOutput) {
   return { ...view, ...hashes, status: 'changed' as const, change, diff, sections }
 }
 
-export function buildInventory(master: string, dev: string, scan: GuideScan, read: (source: GuideSource) => GuideOutput[]) {
+function additionalSource({ source, scanned, issues, candidates }: SourceResult) {
+  const items = [...candidates].sort((a, b) => compare(a.id, b.id)).map(({ views, ...candidate }) => ({
+    ...candidate, views: views.map(compareView),
+  }))
+  const comparable = items.filter(item => item.views.length &&
+    item.views.every(v => v.status === 'changed' || v.status === 'unchanged')).length
+  return { source, scanned, comparable, candidates: items, issues }
+}
+
+export function buildInventory(master: string, dev: string, scan: GuideScan,
+  read: (source: GuideSource) => GuideOutput[], additional: SourceResult[] = []) {
   const groups = new Map<string, string[]>()
   const unassigned: string[] = []
   const targets = [...scan.sources].sort((a, b) => compare(a.page, b.page)).map(source => {
@@ -43,11 +55,13 @@ export function buildInventory(master: string, dev: string, scan: GuideScan, rea
   })
   const features = [...groups.keys()].sort().map(id => ({ id, plannedVersion: null, targets: groups.get(id)! }))
   const issues = [...scan.issues].sort((a, b) => compare(a.file, b.file) || compare(a.reason, b.reason))
+  const sources = additional.map(additionalSource)
   return {
-    schemaVersion: 1, master, dev,
+    schemaVersion: 1, master, dev, sources,
     coverage: {
       englishCloudGuides: { pagesScanned: scan.pagesScanned, targets: targets.length, issues: issues.length },
-      unsupported: ['REST', '共享指南', '中文指南', 'CLI', 'Terraform', 'Cloud SDK', 'SDK 手册及其云端页面'],
+      unsupported: ['REST', '共享指南', '中文指南', 'CLI', 'Terraform', 'Cloud SDK', 'SDK 手册及其云端页面']
+        .filter(name => !sources.some(row => row.source === name)),
     },
     features, unassigned, targets, issues,
   }
@@ -72,7 +86,8 @@ function describe(view: View) {
 }
 
 function renderView(view: View, dev: string) {
-  const link = '[' + view.product + ' 输出](' + blob(dev, view.path) + ')'
+  const product = inline([view.product, view.language, view.operation].filter(Boolean).join(' · '))
+  const link = view.path ? '[' + product + ' 输出](' + blob(dev, view.path) + ')' : product
   if (view.status !== 'changed') {
     const reason = view.status === 'unchanged' ? '' : ' · <code>' + escapeHtml(view.reason) + '</code>'
     return [link + ' · ' + describe(view) + reason, '']
@@ -81,7 +96,7 @@ function renderView(view: View, dev: string) {
   // The report is local. Never interpret MDX, raw HTML or nested fences as report markup.
   const runs: string[] = diff.unifiedDiff.match(/`+/g) ?? []
   const fence = '`'.repeat(runs.reduce((size, run) => Math.max(size, run.length + 1), 3))
-  const title = view.product + ' · ' + describe(view) + '（+' + diff.addedLines + ' / -' + diff.removedLines + '）'
+  const title = product + ' · ' + describe(view) + '（+' + diff.addedLines + ' / -' + diff.removedLines + '）'
   const lines = [
     diff.totalLines <= 30 ? '<details open>' : '<details>',
     '<summary>' + title + '</summary>', '', link, '',
@@ -102,13 +117,21 @@ function renderView(view: View, dev: string) {
 export function renderMarkdown(report: Inventory) {
   const { master, dev, targets, coverage, features, unassigned, issues } = report
   const lines = [
-    '# 英文 Cloud 指南发布清单', '',
+    '# Cloud 文档发布清单', '',
     '本地核对 · 当前版与预览版 · 包含预览正文，请勿直接贴到公开评论。', '',
-    '扫描 ' + coverage.englishCloudGuides.pagesScanned + ' 页，列出 ' + targets.length + ' 个目标，' +
+    '英文 Cloud 指南扫描 ' + coverage.englishCloudGuides.pagesScanned + ' 页，列出 ' + targets.length + ' 个目标，' +
       features.length + ' 个特性，' + unassigned.length + ' 页含未归组内容。', '',
-    '尚未接入 · ' + coverage.unsupported.join('、'), '',
+    ...(coverage.unsupported.length ? ['尚未接入 · ' + coverage.unsupported.join('、'), ''] : []),
     '<details><summary>输入提交</summary>', '', '- master `' + master + '`', '- dev `' + dev + '`', '', '</details>', '',
   ]
+  if (report.sources.length) {
+    lines.push('| 其他来源 | 扫描数 | 未归组 | 全部页面可比较 | 来源问题 |', '| --- | ---: | ---: | ---: | ---: |')
+    for (const source of report.sources) {
+      const count = source.issues.length && !source.scanned ? '待核实' : String(source.candidates.length)
+      lines.push('| ' + [source.source, source.scanned, count, source.comparable, source.issues.length].join(' | ') + ' |')
+    }
+    lines.push('')
+  }
   if (issues.length) {
     lines.push('## 待核实的来源', '')
     for (const issue of issues) lines.push('- <code>' + escapeHtml(issue.file + ' · ' + issue.reason) + '</code>')
@@ -137,5 +160,48 @@ export function renderMarkdown(report: Inventory) {
     lines.push(['[源文件](' + blob(row.revision ?? master, row.file) + ')', ...links].join(' · '), '')
     for (const view of row.views) lines.push(...renderView(view, dev))
   }
+  for (const source of report.sources) lines.push(...renderSource(source, master, dev))
   return lines.join('\n')
+}
+
+// Source labels and binding details may contain raw markup, links or line breaks.
+function inline(text: string) {
+  return escapeHtml(text.replace(/[\r\n]/g, ' ')).replace(/[\x60\[\]*_|\\]/g, c => '&#' + c.charCodeAt(0) + ';')
+}
+
+function renderSource(source: Inventory['sources'][number], master: string, dev: string) {
+  const lines = ['## ' + inline(source.source) + ' · 未归组', '']
+  for (const issue of source.issues) lines.push('- <code>' + inline(issue.file + ' · ' + issue.reason) + '</code>')
+  if (source.issues.length) lines.push('')
+  if (!source.candidates.length && !source.issues.length) lines.push('暂无待提升内容。', '')
+  if (source.source === 'REST' && source.candidates.length) {
+    lines.push('下载范围按 dev 的 OpenAPI 片段在本地重建，未验证线上文件。', '')
+  }
+  for (const row of source.candidates) {
+    const states = [...new Set(row.views.map(describe))]
+    lines.push('<details><summary>' + inline(row.label) + ' · ' + (states.join('、') || '待核实') + '</summary>', '',
+      '[源文件](' + blob(row.revision ?? master, row.file) + ')', '')
+    for (const detail of row.evidence) lines.push('- <code>' + inline(detail) + '</code>')
+    lines.push('')
+    if (row.rest) {
+      lines.push('| 接口 | 定义位置 | 适用语言 |', '| --- | --- | --- |')
+      for (const use of row.rest.uses) {
+        const location = use.location.length ? use.location.join(' → ') : '整个接口'
+        lines.push('| ' + inline(use.method.toUpperCase() + ' ' + use.path) + ' | ' +
+          inline(location) + ' | ' + use.languages.join('、') + ' |')
+      }
+      lines.push('')
+    }
+    if (row.downloads?.length) {
+      const status = { absent: '未包含', present: '包含', 'waiting-sync': '等待同步', unverified: '待核实' }
+      lines.push('| 接口 | 当前版下载 · 本地重建 | 定义 |', '| --- | --- | --- |')
+      for (const item of row.downloads) {
+        lines.push('| ' + inline(item.operation) + ' | ' + inline(item.asset) + ' | ' + status[item.status] + ' |')
+      }
+      lines.push('')
+    }
+    for (const view of row.views) lines.push(...renderView(view, dev))
+    lines.push('</details>', '')
+  }
+  return lines
 }
