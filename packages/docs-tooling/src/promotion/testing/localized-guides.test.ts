@@ -2,11 +2,13 @@
 import { symlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
+import { cloudPublicationPath } from '../../cloud-docs/core/handoff/receipt.ts'
 import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
 import { repository } from '../../features/testing/release-fixture.ts'
 import { localizedReceiptPath, type LocalizedReceipt } from '../../localized-docs/core/handoff/receipt.ts'
 import { computeChannelDigests } from '../../localized-docs/core/sections.ts'
 import { sha256Hex, type BaselineJson } from '../../localized-docs/core/types.ts'
+import { sharedReceiptPath, type SharedReceipt } from '../../shared-docs/core/handoff/source-state.ts'
 import { scanLocalizedGuides } from '../localized-guides.ts'
 
 const dir = 'localized-docs/zh-CN/guides/pages/sample/'
@@ -19,6 +21,8 @@ const gate = '<NextChannel action="include">新增</NextChannel>\n'
 const code = '> ~~~js\n> // current-channel-next-line\n> old()\n> ~~~\n'
 const enPath = 'content/en/guides/tutorials/original.md'
 const enRecord = cloudReceiptPath('original')
+const enToc = 'toc/en/guides/access.yaml'
+const mixed = (page: string) => 'pages: [{page: ' + page + ', targets: [saas], channel: next}, {page: ' + page + ', targets: [paas]}]'
 const before = 'a'.repeat(40)
 
 function fixture({ source = plain + gate, channel = null, english }: {
@@ -64,21 +68,48 @@ function fixture({ source = plain + gate, channel = null, english }: {
     { ...receipt.output, manual: 'guides' },
     { manual: 'guides-byoc', path: byoc, sha256: sha256Hex(shell + plain) },
   ]
+  const enOutput = { manual: 'guides', path: enPath, sha256: sha256Hex(english ?? plain) }
+  const authority = {
+    schema_version: 1, locale: 'en', group: 'guides', master_commit: master, dev_baseline_commit: before,
+    cache_eligible: true, pages: [{ page_url: 'tutorials/original', page: 'original', record: enRecord,
+      status: 'published', outputs: [enOutput] }],
+  }
   const publish = (overrides: Record<string, string | null> = {}) => commit({
     [record]: JSON.stringify(receipt), [saas]: shell + source, [byoc]: shell + plain,
     ...(english && {
       [enPath]: english,
+      'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+      [enToc]: english.includes('channel: next') ? 'pages: [{page: original, channel: next}]' : 'pages: [original]',
+      'cloud-docs/guides/pages/original/page.yaml': 'schema_version: 1\npublish: [{manual: guides, path: tutorials/original}, {manual: guides-byoc, path: other/original}]',
+      [cloudPublicationPath()]: JSON.stringify(authority),
       [enRecord]: JSON.stringify({
         schema_version: 1, page_id: 'original', master_sha: before, dev_commit: before,
         channel: english.includes('channel: next') ? 'next' : null,
         source_sha256: sha256Hex(english), shared_config_sha256: sha256Hex('config'),
-        outputs: [{ manual: 'guides', path: enPath, sha256: sha256Hex(english), channels: baseline.en_baseline.channels }],
+        outputs: [{ ...enOutput, channels: baseline.en_baseline.channels }],
       }),
     }),
     ...overrides,
   })
   const scan = (dev: string, pin = master) => scanLocalizedGuides(root, pin, dev)
-  return { root, commit, git, scan, publish, receipt, baseline, master }
+  return { root, commit, git, scan, publish, receipt, baseline, master, authority }
+}
+
+function sharedFixture() {
+  const { scan, publish, commit, receipt, baseline } = fixture({ english: plain })
+  const config = 'schema_version: 1\nmode: incremental\nen_source: {manual: guides, shared_page: other}'
+  const { cloud_page: _, ...fields } = baseline.en_baseline
+  const manifest = sharedReceiptPath('guides', 'other')
+  const body = JSON.stringify({ ...baseline, en_baseline: { ...fields, shared_page: 'other', manifest_path: manifest } })
+  const pin = commit({
+    [dir + 'page.yaml']: config, [dir + '.baseline.json']: body,
+    'shared-docs/guides/pages/other/page.yaml': 'publish: [{manual: guides, path: tutorials/sample}]',
+  })
+  for (const file of receipt.inputs.source_files) {
+    if (file.path.endsWith('/page.yaml')) file.sha256 = sha256Hex(config)
+    if (file.path.endsWith('/.baseline.json')) file.sha256 = sha256Hex(body)
+  }
+  return { scan, publish, commit, receipt, pin, manifest }
 }
 
 it('scans Chinese-only gates from pinned inputs and keeps equivalent BYOC evidence', () => {
@@ -194,19 +225,7 @@ it('isolates missing, corrupt, misrouted or symlinked publication evidence to th
 })
 
 it('uses the linked shared source to resolve inherited paths and supports single-output receipts', () => {
-  const { scan, publish, commit, receipt, baseline } = fixture({ english: plain })
-  const config = 'schema_version: 1\nmode: incremental\nen_source: {manual: guides, shared_page: other}'
-  const { cloud_page: _, ...fields } = baseline.en_baseline
-  const manifest = 'generated/en/manifests/shared-pages/guides/other.json'
-  const body = JSON.stringify({ ...baseline, en_baseline: { ...fields, shared_page: 'other', manifest_path: manifest } })
-  const pin = commit({
-    [dir + 'page.yaml']: config, [dir + '.baseline.json']: body,
-    'shared-docs/guides/pages/other/page.yaml': 'publish: [{manual: guides, path: tutorials/sample}]',
-  })
-  for (const file of receipt.inputs.source_files) {
-    if (file.path.endsWith('/page.yaml')) file.sha256 = sha256Hex(config)
-    if (file.path.endsWith('/.baseline.json')) file.sha256 = sha256Hex(body)
-  }
+  const { scan, publish, commit, receipt, pin, manifest } = sharedFixture()
   delete receipt.outputs
   const dev = publish()
   const [item] = scan(dev, pin).candidates
@@ -262,4 +281,107 @@ it('finds a separate SaaS mount without requiring a localized body gate', () => 
   expect(scan(mixed, mixed).candidates).toMatchObject([{ views: [
     { product: 'SaaS', status: 'verified', current: '' }, { product: 'BYOC', status: 'verified', current: plain },
   ] }])
+})
+
+it('compares pinned product routes even when both receipts say current', () => {
+  const { scan, publish, commit } = fixture({ source: plain, english: plain })
+  const dev = publish({ [toc]: mixed('sample'), [enToc]: mixed('original') })
+  const master = commit({ [enToc]: 'pages: [original]' })
+  const [same] = scan(dev, master).candidates
+  expect(same.evidence.join(' ')).toContain('SaaS 中文整页 next，英文整页 next')
+  expect(same.evidence.join(' ')).not.toContain('中英文范围不同')
+  expect(scan(master, master).candidates[0].evidence.join(' ')).toContain('中英文范围不同')
+  const missing = commit({ [enToc]: null })
+  expect(scan(missing, master).candidates[0].evidence.join(' ')).not.toContain('中英文范围不同')
+})
+
+it('never compares a retained Cloud receipt against a fallback or contradictory batch claim', () => {
+  const { scan, publish, authority } = fixture({ english: plain })
+  const [row] = authority.pages
+  for (const pages of [[{ ...row, status: 'fallback' }], [row, row], [],
+    [{ ...row, outputs: [{ ...row.outputs[0], sha256: sha256Hex('other') }] }]]) {
+    const [item] = scan(publish({ [cloudPublicationPath()]: JSON.stringify({ ...authority, pages }) })).candidates
+    expect(item.evidence.join(' ')).toContain('待核实')
+    expect(item.evidence.join(' ')).not.toContain('中英文范围不同')
+    expect(item.views[0].status).toBe('verified')
+  }
+})
+
+it.each([gate, code])('keeps a removed Chinese body gate until the revised source is published', marker => {
+  const { scan, publish, commit, receipt, master } = fixture({ source: plain + marker })
+  receipt.inputs.master_commit = master
+  const dev = publish()
+  const pin = commit({ [dir + 'source.md']: plain })
+  const [old] = scan(dev, pin).candidates
+  expect(old).toMatchObject({ id: 'zh-CN/guides/sample', file: dir + 'source.md', revision: dev,
+    views: [{ status: 'waiting-sync', path: saas }, { status: 'waiting-sync', path: byoc }] })
+  expect(scan(pin, pin).candidates).toMatchObject([{ revision: master, views: [
+    { status: 'waiting-sync' }, { status: 'waiting-sync' },
+  ] }])
+  const missing = commit({ [saas]: null })
+  expect(scan(missing, pin).candidates[0].views[0].status).toBe('unverified')
+  receipt.inputs.source_files.find(file => file.path === dir + 'source.md')!.sha256 = sha256Hex(plain)
+  receipt.inputs.master_commit = pin
+  receipt.output.sha256 = receipt.outputs![0].sha256 = sha256Hex(plain)
+  expect(scan(publish({ [saas]: plain }), pin).candidates).toEqual([])
+})
+
+it('keeps a removed whole-page gate and a deleted page until dev stops publishing them', () => {
+  const { scan, publish, commit } = fixture({ source: plain, channel: 'next' })
+  const dev = publish()
+  for (const pin of [commit({ [toc]: 'pages: [sample]' }),
+    commit({ [toc]: 'pages: []', [dir + 'source.md']: null, [dir + 'page.yaml']: null })]) {
+    expect(scan(dev, pin).candidates).toMatchObject([{ revision: dev, file: toc, views: [
+      { status: 'waiting-sync', path: saas }, { status: 'waiting-sync', path: byoc },
+    ] }])
+  }
+})
+
+it('keeps a removed product-specific gate without marking its ungated sibling stale', () => {
+  const { scan, publish, commit } = fixture({ source: plain })
+  const dev = publish({ [toc]: mixed('sample') })
+  for (const section of ['pages: [sample]', 'pages: [{page: sample, targets: [paas]}]']) {
+    const pin = commit({ [toc]: section })
+    const result = scan(dev, pin)
+    expect(result.candidates).toMatchObject([{ revision: dev, file: toc, views: [
+      { status: 'waiting-sync', path: saas }, { status: 'verified', path: byoc, current: plain, next: plain },
+    ] }])
+    expect(scan(pin, pin).candidates).toEqual([])
+  }
+})
+
+it('excludes a shared English fallback by record ID without invalidating the localized product', () => {
+  const { scan, publish, commit, manifest, pin } = sharedFixture()
+  const authority = 'generated/en/manifests/shared-pages/guides/_publication.json'
+  const path = 'content/en/guides/tutorials/sample.md'
+  const output = '---\ntoken: shared-other\n---\n\n' + plain
+  const shared: SharedReceipt = {
+    schema_version: 1, page: 'other', token: 'shared-other', channel: null, notes: [],
+    inputs: {
+      milvus_docs: { repository: 'milvus-io/milvus-docs', current: before, next: before, files: [] },
+      zdoc: { repository: 'zilliztech/zdoc', commit: pin, files: [] },
+      dev: { commit: before, files: [] }, fetch: { navigation: sha256Hex('nav'), image_base_url: 'https://example.org' },
+      tools: { zdoc: pin, md2md: '1' }, images: [],
+    },
+    outputs: [{ manual: 'guides', path, sha256: sha256Hex(output) }],
+  }
+  const batch = { schema_version: 1, active: { pages: [{ page: 'other', record: 'rec1' }] } }
+  const dev = publish({ [enToc]: 'pages: [other]', [manifest]: JSON.stringify(shared),
+    [authority]: JSON.stringify(batch), [path]: output })
+  expect(scan(dev, pin).candidates[0].evidence.join(' ')).toContain('中英文范围不同')
+  const fallback = commit({ [authority]: JSON.stringify({
+    ...batch, fallbacks: [{ record: { record_id: 'rec1' }, outputs: [{ path, sha256: sha256Hex(output) }] }],
+  }) })
+  const [item] = scan(fallback, pin).candidates
+  expect(item.views[0].status).toBe('verified')
+  expect(item.evidence.join(' ')).toContain('回退')
+  expect(item.evidence.join(' ')).not.toContain('中英文范围不同')
+})
+
+it('can still locate the published marker when the older source commit is unavailable', () => {
+  const { publish, scan, commit } = fixture()
+  publish()
+  const updated = commit({ [dir + 'source.md']: plain })
+  expect(scan(updated, updated).candidates).toMatchObject([{ revision: updated, file: saas,
+    views: [{ status: 'waiting-sync' }, { status: 'waiting-sync' }] }])
 })
