@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import { sha256Hex } from '../cloud-docs/core/types.ts'
 import { outputs, project, type AssetCheck, type PageCheck } from './rest-risk-outputs.ts'
-import { changed, definition, locator, revision, route, type Position, type SourceUse } from './rest-risk-sources.ts'
+import { changed, definition, locator, object, revision, route, type Node, type Position, type SourceUse } from './rest-risk-sources.ts'
 import type { RestGate } from './rest-types.ts'
 import type { ScanIssue } from './types.ts'
 
@@ -31,11 +31,52 @@ function label(use: SourceUse) {
 }
 
 function examples(position: Position) {
-  return position.use.languages.map(language => {
+  return position.pageLanguages.map(language => {
     const view = project(position, language)
     if (view.status !== 'verified') return view.reason
     return [view.current, view.next].map(text => text && JSON.parse(text).examples)
   })
+}
+
+// A field hint accounts only for that field's part of a sample. Keep edits
+// to other values and to example metadata visible in mixed writing PRs.
+function omitField(value: unknown, path: string[]) {
+  const [edge, key, ...rest] = path
+  if (edge === 'items' && Array.isArray(value)) {
+    for (const item of value) omitField(item, path.slice(1))
+  } else if (edge === 'properties' && object(value) && Object.hasOwn(value, key)) {
+    if (rest.length) omitField(value[key], rest)
+    else delete value[key]
+  }
+}
+
+function remainingSamples(op: Node, changes: Use[]) {
+  const result: Record<string, unknown> = {}
+  function add(body: unknown, ...location: string[]) {
+    if (!object(body) || !object(body.content)) return
+    for (const [mime, media] of Object.entries(body.content)) {
+      if (!object(media) || !('example' in media || 'examples' in media)) continue
+      const prefix = [...location, 'content', mime, 'schema']
+      const copy = structuredClone({ example: media.example, examples: media.examples })
+      for (const use of changes) {
+        if (!prefix.every((key, i) => key === use.location[i])) continue
+        const path = use.location.slice(prefix.length)
+        omitField(copy.example, path)
+        if (object(copy.examples)) {
+          for (const sample of Object.values(copy.examples)) if (object(sample)) omitField(sample.value, path)
+        }
+      }
+      result[JSON.stringify(prefix)] = copy
+    }
+  }
+  add(op.requestBody, 'requestBody')
+  if (object(op.responses)) for (const [status, body] of Object.entries(op.responses)) add(body, 'responses', status)
+  return result
+}
+
+function bodyChanged(before: Node, after: Node, changes?: Use[]) {
+  if (isDeepStrictEqual(before.requestBody, after.requestBody) && isDeepStrictEqual(before.responses, after.responses)) return false
+  return !changes || !isDeepStrictEqual(remainingSamples(before, changes), remainingSamples(after, changes))
 }
 
 function advice(uses: Use[], views: PageCheck[], downloads: AssetCheck[], valid: boolean, kind: RestGate['kind'], gap: boolean) {
@@ -74,7 +115,7 @@ export function restRisk(root: string, base: string, head: string): { items: Res
   const operations = new Map<string, boolean>()
   // Attribute edits to their fields first. Keep an operation-level hint for
   // body text and examples that do not correspond to any declared property.
-  const nested = new Set<string>()
+  const nested = new Map<string, Use[]>()
   const sources = [...after.bySource].sort(([a], [b]) => Number(a.kind === 'operation') - Number(b.kind === 'operation'))
   for (const [gate, positions] of sources) {
     const uses: Use[] = positions.map(position => {
@@ -85,8 +126,7 @@ export function restRisk(root: string, base: string, head: string): { items: Res
         const key = route(use)
         if (!operations.has(key)) operations.set(key, !isDeepStrictEqual(prior.op, position.op))
         const edited = changed(prior, position) || operations.get(key) && (gate.kind === 'operation'
-          ? !nested.has(key) && (!isDeepStrictEqual(prior.op.requestBody, position.op.requestBody) ||
-            !isDeepStrictEqual(prior.op.responses, position.op.responses))
+          ? bodyChanged(prior.op, position.op, nested.get(key))
           : !isDeepStrictEqual(examples(prior), examples(position)))
         change = edited ? 'updated' : 'unchanged'
       }
@@ -94,7 +134,12 @@ export function restRisk(root: string, base: string, head: string): { items: Res
     })
     const affected = uses.filter(use => use.change !== 'unchanged')
     if (!affected.length) continue
-    for (const use of affected) if (use.location.length) nested.add(route(use))
+    for (const use of affected) {
+      if (!use.location.length) continue
+      const key = route(use)
+      if (!nested.has(key)) nested.set(key, [])
+      nested.get(key)!.push(use)
+    }
     const { file, pointer, kind } = gate
     const first = uses[0]
     const id = 'rest/' + (pointer.startsWith('/components/') ? file + '#' + pointer
@@ -102,7 +147,7 @@ export function restRisk(root: string, base: string, head: string): { items: Res
     // One review decision belongs to the effective definition and its consumers.
     // Unrelated commits and parameter list ordering do not broaden that scope.
     const scope = positions.map(position => [
-      locator(position.use), position.use.pathLevel, position.use.languages, position.current, position.next,
+      locator(position.use), position.use.pathLevel, position.use.languages, position.pageLanguages, position.current, position.next,
       position.required, position.inherited, position.valid, definition(position), examples(position),
       kind === 'operation' ? [position.op.requestBody, position.op.responses] : undefined,
     ]).sort(([a], [b]) => String(a).localeCompare(String(b), 'en'))

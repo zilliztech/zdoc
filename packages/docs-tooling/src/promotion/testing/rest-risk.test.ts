@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { repository } from '../../features/testing/release-fixture.ts'
 import { buildPublicSpec } from '../../reference/rest/specBundle.js'
+import { resolveRefs } from '../../reference/rest/specLoader.js'
 import { folder } from '../rest-provenance.ts'
 import { restRisk } from '../rest-risk.ts'
 
@@ -244,4 +245,164 @@ it('lists an added path-level parameter once across methods and respects operati
   }])
   expect(items[0].views.every(row => row.status === 'unverified' && row.reason.includes('路径级'))).toBe(true)
   expect(items[0].downloads.every(row => row.status === 'unverified' && !row.local?.definition)).toBe(true)
+})
+
+function evidence(post: object, pageFor = (_lang: string) => post, extra = {}) {
+  const { root, commit } = repository()
+  const input = (operation: object) => JSON.stringify({ ...JSON.parse(spec(operation)), ...extra })
+  return (original: object) => {
+    const base = commit({ [file]: input(original) })
+    const text = input(post)
+    const toolingSha = commit({ [file]: text })
+    const raw = JSON.parse(text)
+    const merged = { ...raw, paths: resolveRefs(raw.paths, raw) }
+    const artifacts: Record<string, string> = {}
+    for (const [i, lang] of locales.entries()) {
+      const locale = lang === 'en-US' ? 'en' : lang
+      artifacts[pages[i]] = page(resolveRefs(pageFor(lang), raw), lang)
+      artifacts['generated/' + locale + '/manifests/rest-derivation.json'] = JSON.stringify({
+        schemaVersion: 1, generatedAt: '2026-12-28T03:04:05.000Z', locale, toolingSha,
+        fragmentHashes: { 'api.json': createHash('sha256').update(text).digest('hex') },
+      })
+      artifacts[downloads[i]] = JSON.stringify(buildPublicSpec(merged, { target: 'zilliz', version: 'v2', lang }))
+    }
+    artifacts[downloads[3]] = artifacts[downloads[2]]
+    const complete = commit(artifacts)
+    return { review: (head = complete) => restRisk(root, base, head), artifacts, commit, toolingSha }
+  }
+}
+
+it('checks parameters published only in the static downloads even without any page language', () => {
+  const shared = { summary: op.summary, tags: op.tags, responses: {} }
+  const target = param('future', { 'x-include-target': ['milvus'] })
+  const { review, toolingSha } = evidence({ ...shared, parameters: [target] })(shared)
+  for (const result of [review(), review(toolingSha)]) {
+    expect(result.items.map(item => item.change)).toEqual(['added'])
+    const [item] = result.items
+    expect(item.status).toBe('review')
+    expect(item.uses[0].languages).toEqual([])
+    expect(item.downloads.map(d => d.local?.definition)).toEqual([true, true, true, true])
+    expect(item.views.every(v => !v.local?.current.definition)).toBe(true)
+  }
+  const oneLanguage = { ...op, 'x-include-langs': ['en-US'] }
+  const scoped = param('future', { 'x-include-langs': ['zh-CN'] })
+  const conflict = evidence({ ...oneLanguage, parameters: [scoped] }, () => oneLanguage)(oneLanguage)
+  expect(conflict.review().items[0]?.downloads.filter(d => d.actual?.definition)).toHaveLength(4)
+})
+
+it('checks separately targeted samples on pages where the definition was filtered out', () => {
+  const response = (properties: object, samples = {}) => ({ ...op, responses: {
+    200: body(schema(properties), { examples: samples }),
+  } })
+  const future = { ...field, 'x-include-langs': ['en-US'] }
+  const samples = { zh: { 'x-target-lang': 'zh-CN', value: { future: 'private-sample' } } }
+  const post = response({ future }, samples)
+  const { review, toolingSha } = evidence(post, lang => lang === 'en-US' ? post : response({}, samples))(response({}))
+  const [item] = review().items
+  expect(item.views.map(v => v.status)).toEqual(['matched', 'leak', 'matched'])
+  expect(item.views[1].actual?.current.example).toBe(true)
+  expect(item.status).toBe('review')
+  expect(review(toolingSha).items[0].reason).toContain('示例')
+  expect(JSON.stringify(item)).not.toContain('private-sample')
+  const safe = response({ future })
+  const clean = evidence(safe, lang => lang === 'en-US' ? safe : response({}))(response({}))
+  expect(clean.review().items[0].status).toBe('preview')
+  const stale = clean.commit({ [pages[1]]: page(response({}, samples), 'zh-CN') })
+  expect(clean.review(stale).items[0].views[1].status).toBe('leak')
+})
+
+const tabs = { 'x-base-urls': [{ key: 'cluster' }, { key: 'on-demand-compute' }] }
+const tab = (key: string) => ({ 'x-base-url-target': [key] })
+
+it('detects query samples rendered only after switching away from the first base URL', () => {
+  const existing = param('normal', tab('on-demand-compute'))
+  const old = { ...op, ...tabs, parameters: [existing], 'x-request-examples': [{ query: 'future=1' }] }
+  const { review, toolingSha } = evidence({ ...old, parameters: [existing, param('future', include)] })(old)
+  const [row] = review().items
+  expect(row.views.map(v => v.status)).toEqual(['leak', 'leak', 'leak'])
+  expect(row.views.every(v => v.local?.current.example && v.actual?.current.example)).toBe(true)
+  expect(review(toolingSha).items[0].status).toBe('review')
+})
+
+it('keeps direct schema property references together, including unchanged consumers and local wrapper gates', () => {
+  const ref = () => ({ $ref: '#/components/schemas/Common/properties/id' })
+  const components = { schemas: { Common: schema({ id: field }) } }
+  const old = { ...op, requestBody: body(schema({ id: ref() }), { example: { id: 'private-sample' } }) }
+  const post = { ...old, responses: { 200: body(schema({ id: ref(), local: { ...ref(), ...include } })) } }
+  const { review } = evidence(post, () => post, { components })(old)
+  const result = review()
+  expect(result.items).toHaveLength(2)
+  const row = result.items.find(item => item.pointer === '/components/schemas/Common/properties/id')
+  expect(row?.uses.map(use => [use.location[0], use.change])).toEqual([['requestBody', 'unchanged'], ['responses', 'added']])
+  expect(row?.views.map(v => v.status)).toEqual(['leak', 'leak', 'leak', 'matched', 'matched', 'matched'])
+  expect(row?.status).toBe('review')
+  expect(result.items.find(item => item.pointer.endsWith('/local'))?.uses).toHaveLength(1)
+  expect(JSON.stringify(result)).not.toContain('private-sample')
+})
+
+it('checks inherited path parameters in each final download, including references', () => {
+  const { review, artifacts, commit } = evidence({ ...op, parameters: [param('future', include)] })(op)
+  expect(review().items[0].status).toBe('preview')
+  const parsed = JSON.parse(artifacts[downloads[3]])
+  parsed.components = { parameters: { inherited: param('future', { required: true, example: 2 }) } }
+  parsed.paths[path].parameters = [{ $ref: '#/components/parameters/inherited' }]
+  const head = commit({ [downloads[3]]: JSON.stringify(parsed) })
+  const [item] = review(head).items
+  expect(item.downloads.map(d => d.status)).toEqual(['matched', 'matched', 'matched', 'leak'])
+  expect(item.downloads[3].actual).toEqual({ definition: true, required: true, example: true })
+  expect(item.status).toBe('review')
+})
+
+it('attributes same-name parameters to their own base URL before checking stripped downloads', () => {
+  const auth = (key: string, extra = {}) => param('Authorization', { in: 'header', ...tab(key), ...extra })
+  const existing = auth('cluster', { required: true })
+  const old = { ...op, ...tabs, parameters: [existing] }
+  const post = { ...old, parameters: [existing, auth('on-demand-compute', include)] }
+  const { review, artifacts, commit, toolingSha } = evidence(post)(old)
+  const result = review()
+  expect(result.items.map(r => r.change)).toEqual(['added'])
+  const [item] = result.items
+  expect(item.status).toBe('preview')
+  expect(item.views.every(v => v.actual?.next.definition && !v.actual.current.definition && !v.actual.next.required)).toBe(true)
+  expect(item.downloads.every(d => d.status === 'matched' && !d.local?.definition && !d.actual?.definition)).toBe(true)
+  expect(review(toolingSha).items[0].status).toBe('unverified')
+  const parsed = JSON.parse(artifacts[downloads[1]])
+  parsed.paths[path].post.parameters.push(param('Authorization', { in: 'header' }))
+  const stale = commit({ [downloads[1]]: JSON.stringify(parsed) })
+  expect(review(stale).items[0].downloads[1].status).toBe('leak')
+})
+
+it('keeps an independent body sample hint alongside a staged parameter or unrelated field', () => {
+  const old = { ...op, requestBody: body(schema({}), { example: { note: 'before-private' } }) }
+  const post = { ...op, parameters: [param('future', include)],
+    requestBody: body(schema({ staged: field }), { example: { note: 'after-private' } }) }
+  const result = evidence(post)(old).review()
+  expect(result.items.map(item => item.kind).sort()).toEqual(['operation', 'parameter', 'property'])
+  const hint = result.items.find(item => item.kind === 'operation')
+  expect(hint?.change).toBe('updated')
+  expect(hint?.status).toBe('review')
+  expect(JSON.stringify(result)).not.toContain('private')
+})
+
+it('attributes a public query sample only to the tab that renders its request section', () => {
+  const current = param('limit', tab('cluster'))
+  const staged = param('limit', { ...tab('on-demand-compute'), ...include })
+  const old = { ...op, ...tabs, parameters: [current], 'x-request-examples': [{ query: 'limit=1' }] }
+  const post = { ...old, parameters: [current, staged] }
+  const { review } = evidence(post)(old)
+  const result = review()
+  expect(result.items.map(item => item.status)).toEqual(['preview'])
+  expect(result.items[0].views.every(v => !v.actual?.current.example && v.actual?.next.example)).toBe(true)
+  const visibleOnBoth = { ...post, parameters: [...post.parameters, param('always')] }
+  const mixed = evidence(visibleOnBoth)(old).review()
+  const row = mixed.items.find(item => item.uses[0].baseUrls?.includes('on-demand-compute'))
+  expect(row?.views.map(v => v.status)).toEqual(['leak', 'leak', 'leak'])
+})
+
+it('does not match a page missing one of several intended base URL tabs', () => {
+  const scoped = param('future', { ...include, 'x-base-url-target': ['cluster', 'on-demand-compute'] })
+  const old = { ...op, ...tabs }
+  const post = { ...old, parameters: [scoped] }
+  const { review } = evidence(post, lang => lang === 'en-US' ? { ...post, 'x-base-urls': tabs['x-base-urls'].slice(0, 1) } : post)(old)
+  expect(review().items[0].views.map(v => v.status)).toEqual(['mismatch', 'matched', 'matched'])
 })

@@ -20,21 +20,8 @@ export function locator(use: SourceUse) {
   return JSON.stringify([use.method, use.path, ...position])
 }
 
-// M1 indexes only marked nodes. Give its walker a private index copy with a
-// marker at every candidate position. Never merge, project or infer visibility
-// from this copy. A parameter $ref must retain its native component pointer.
 function indexCopy(text: string) {
-  const mark = (node: unknown) => {
-    if (object(node)) node['x-next-channel'] = 'include'
-  }
-  const indexed = JSON.parse(text, (key, value) => {
-    if (key === 'properties' && object(value)) Object.values(value).forEach(mark)
-    if (key === 'parameters' && value && typeof value === 'object') {
-      for (const param of Object.values(value)) if (!at(param, '$ref')) mark(param)
-    }
-    if (/^(get|post|put|patch|delete|options|head|trace)$/i.test(key)) mark(value)
-    return value
-  })
+  const indexed = JSON.parse(text)
   // Let the same reference and locale walker enumerate path parameters for
   // every consumer. Restore native coordinates below; refGen itself does not
   // copy these entries into the operation's page payload.
@@ -62,6 +49,8 @@ const scoped = (node: Node) => {
 export interface Position {
   gate: Omit<RestGate, 'channel'> & { channel: RestGate['channel'] | undefined }
   use: SourceUse
+  /** The operation's pages can expose samples even when the field is filtered out. */
+  pageLanguages: string[]
   op: Node
   node: Node
   current: boolean
@@ -71,7 +60,7 @@ export interface Position {
   valid: boolean
 }
 
-function position(source: RestGate, use: SourceUse, op: Node, pathParams?: unknown[]): Position | undefined {
+function position(source: RestGate, use: SourceUse, op: Node, pageLanguages: string[], pathParams?: unknown[]): Position | undefined {
   const chain = [op]
   let node: unknown = op
   let required = false
@@ -98,7 +87,7 @@ function position(source: RestGate, use: SourceUse, op: Node, pathParams?: unkno
   const targets = use.parameter && chain[1]?.['x-base-url-target']
   const scopedUse = Array.isArray(targets) && targets.every(value => typeof value === 'string')
     ? { ...use, baseUrls: [...targets].sort() } : use
-  return { gate, use: scopedUse, op, node, current: !marks.includes('include'), next: !marks.includes('exclude'),
+  return { gate, use: scopedUse, pageLanguages, op, node, current: !marks.includes('include'), next: !marks.includes('exclude'),
     inherited: marks.slice(0, -1).includes('include'), required, valid }
 }
 
@@ -151,8 +140,12 @@ export function revision(root: string, sha: string, side: 'base' | 'head', issue
       }
     }
   }
-  const scan = scanRestSources(index)
+  const scan = scanRestSources(index, { writing: true })
   for (const issue of scan.issues) problem(issue.file, issue.reason)
+  const pageLanguages = new Map<string, string[]>()
+  for (const gate of scan.gates) {
+    if (gate.kind === 'operation') for (const use of gate.uses) pageLanguages.set(route(use), use.languages)
+  }
   const positions = new Map<string, Position>()
   const bySource = new Map<RestGate, Position[]>()
   const originals = new Map<string, RestGate>()
@@ -178,7 +171,7 @@ export function revision(root: string, sha: string, side: 'base' | 'head', issue
           source = { ...source, pointer: source.pointer.replace(from, '/parameters/' + inheritedIndex) }
         }
       }
-      const entry = op && position(source, use, op, pathParams)
+      const entry = op && position(source, use, op, pageLanguages.get(opKey) ?? use.languages, pathParams)
       const key = entry && locator(entry.use)
       if (!entry || positions.has(key)) {
         problem(source.file, opKey + ' · 定义缺失或位置重复，请核对 ' + source.pointer)
@@ -210,5 +203,6 @@ export function definition({ gate, node }: Position) {
 export function changed(before: Position, after: Position) {
   return before.required !== after.required || before.current !== after.current || before.next !== after.next ||
     before.use.pathLevel !== after.use.pathLevel ||
-    !isDeepStrictEqual(before.use.languages, after.use.languages) || !isDeepStrictEqual(definition(before), definition(after))
+    !isDeepStrictEqual(before.use.languages, after.use.languages) || !isDeepStrictEqual(before.pageLanguages, after.pageLanguages) ||
+    !isDeepStrictEqual(definition(before), definition(after))
 }

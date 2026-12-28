@@ -1,10 +1,11 @@
 import { isDeepStrictEqual } from 'node:util'
 import { assertNoDanglingLocalRefs } from '../reference/rest/componentGraph.js'
 import { buildPublicSpec } from '../reference/rest/specBundle.js'
+import { resolveRefs } from '../reference/rest/specLoader.js'
 import { readFiles } from './git.ts'
 import { fieldPath, indexRestPages, restPageEvidence } from './rest-outputs.ts'
 import { derivations } from './rest-provenance.ts'
-import { at, locator, object, operation, route, type Node, type Position } from './rest-risk-sources.ts'
+import { at, locator, object, operation, route, type Node, type Position, type SourceUse } from './rest-risk-sources.ts'
 import type { ScanIssue } from './types.ts'
 
 const pageRoots = [
@@ -39,7 +40,7 @@ export function project(position: Position, language: string) {
   const heading = String(language !== 'en-US' && localized || op.summary)
   const page = { language, method, endpoint, heading, specs: op, path: gate.file }
   const index = new Map([[JSON.stringify([language, method, endpoint]), [page]]])
-  return restPageEvidence(index, gate, use, language, op)
+  return restPageEvidence(index, gate, use, language, op, use)
 }
 
 function pageCheck(position: Position, language: string, pages: ReturnType<typeof indexRestPages>,
@@ -49,7 +50,7 @@ function pageCheck(position: Position, language: string, pages: ReturnType<typeo
   if (use.pathLevel) return { ...check, reason: '路径级参数无法由操作级页面投影验证，待核实' }
   const local = project(position, language)
   if (local.status === 'verified') check.local = { current: visibility(local.current), next: visibility(local.next) }
-  const actual = restPageEvidence(pages, gate, use, language, op)
+  const actual = restPageEvidence(pages, gate, use, language, op, use)
   if (actual.path) check.path = actual.path
   if (actual.status === 'verified') {
     check.actual = { current: visibility(actual.current), next: visibility(actual.next) }
@@ -66,11 +67,14 @@ function pageCheck(position: Position, language: string, pages: ReturnType<typeo
       if (output.status === 'verified') check.actual = { current: visibility(output.current), next: visibility(output.next) }
     }
   }
-  if (!position.current && check.actual && Object.values(check.actual.current).some(Boolean)) {
+  const applicable = use.languages.includes(language)
+  const current = applicable && position.current
+  const next = applicable && position.next
+  if (!current && check.actual && Object.values(check.actual.current).some(Boolean)) {
     const cause = check.actual.current.example ? '示例' : '定义'
     return { ...check, status: 'leak', reason: '当前版页面投影的' + cause + '仍包含待发项，请核对作者修订' }
   }
-  if (check.actual && (check.actual.current.definition !== position.current || check.actual.next.definition !== position.next)) {
+  if (check.actual && (check.actual.current.definition !== current || check.actual.next.definition !== next)) {
     return { ...check, status: 'mismatch', reason: '页面的两版可见范围与来源不一致' }
   }
   if (actual.status !== 'verified') {
@@ -82,7 +86,7 @@ function pageCheck(position: Position, language: string, pages: ReturnType<typeo
     check.status = 'matched'
     check.reason = '提交内页面的两版投影与片段一致'
   }
-  if (!position.current && check.local?.current.example) check.reason += '。本地推导的当前版示例含待发项'
+  if (!current && check.local?.current.example) check.reason += '。本地推导的当前版示例含待发项'
   return check
 }
 
@@ -102,11 +106,56 @@ function hasSample(node: unknown, path: string[]) {
   return [at(node, 'example'), at(node, 'default'), ...values].some(value => contains(value, path))
 }
 
+function parameters(value: unknown): Node[] {
+  if (value === undefined) return []
+  if (!Array.isArray(value) || !value.every(object)) throw new Error()
+  return value
+}
+
+function sameParameter(left: Node, right: Node) {
+  return left.in === right.in && left.name === right.name
+}
+
+// OpenAPI path parameters apply to every operation except where explicitly
+// overridden. Compare the effective operation, including inherited $refs.
+function downloadOperation(spec: Node, use: SourceUse) {
+  const op = operation(spec, use)
+  const inherited = at(at(spec.paths, use.path), 'parameters')
+  if (!op || inherited === undefined) return op
+  const own = parameters(op.parameters)
+  const path = parameters(resolveRefs(inherited, spec, new Set(), 0, { silentUnresolved: true }))
+  const extra = path.filter(p => !own.some(other => sameParameter(p, other)))
+  return extra.length ? { ...op, parameters: [...own, ...extra] } : op
+}
+
+// The bundler removes staged parameters before stripping x-base-url-target.
+// Map surviving same-name variants in source order. For a hidden variant,
+// account for the public siblings before attributing an extra occurrence.
+function downloadParameter(op: Node, position: Position, expected?: Node) {
+  const { use } = position
+  const matches = (value?: Node) => parameters(value?.parameters).filter(p =>
+    p.name === use.parameter?.name && p.in === use.parameter?.in)
+  const candidates = matches(op)
+  const variants = matches(position.op)
+  if (use.pathLevel || !variants.some(p => p['x-base-url-target'])) return candidates[0]
+  const source = parameters(position.op.parameters)[Number(use.location[1])]
+  const survivors = variants.filter(param => param['x-next-channel'] !== 'include')
+  const index = survivors.indexOf(source)
+  if (index >= 0) return candidates[index]
+  if (candidates.length <= survivors.length) return
+  const peers = matches(expected)
+  for (const peer of peers.slice(0, survivors.length)) {
+    const found = candidates.findIndex(p => isDeepStrictEqual(p, peer))
+    if (found >= 0) candidates.splice(found, 1)
+  }
+  return candidates[0]
+}
+
 // Static JSON has no runtime switch. Inspect the actual keys (even if a
 // surviving x-next-channel says otherwise), plus required and example data
 // independently of the definition. Follow the exact body, status and branch.
-function inspect(spec: Node, { use, gate }: Position): Projection {
-  const op = operation(spec, use)
+function inspect(op: Node | undefined, position: Position, expected?: Node): Projection {
+  const { use, gate } = position
   const result = { definition: !!op, required: false, example: false }
   if (!op || gate.kind === 'operation') return result
   let node: unknown = op
@@ -114,11 +163,7 @@ function inspect(spec: Node, { use, gate }: Position): Projection {
   for (let i = 0; i < path.length; i++) {
     const key = path[i]
     if (!i && key === 'parameters') {
-      const parameters = op.parameters ?? []
-      if (!Array.isArray(parameters)) throw new Error()
-      const matches = parameters.filter(p => p.name === use.parameter?.name && p.in === use.parameter?.in)
-      if (matches.length > 1) throw new Error()
-      node = matches[0]
+      node = downloadParameter(op, position, expected)
       result.required = at(node, 'required') === true
       i++
     } else {
@@ -145,9 +190,15 @@ function loadDownloads(root: string, head: string, spec: Node) {
       local.set(lang, buildPublicSpec(spec, { target: 'zilliz', version: 'v2', lang }))
     } catch { /* Report the affected paths separately below. */ }
   }
+  // Read the four paths together. If the Git reader rejects one blob,
+  // isolate that path without discarding the other three observations.
+  let files: Map<string, string> | undefined
+  try {
+    files = readFiles(root, head, assets.map(([, asset]) => asset))
+  } catch { /* Retry each independent read below. */ }
   for (const [, asset] of assets) {
     try {
-      const text = readFiles(root, head, [asset]).get(asset)
+      const text = (files ?? readFiles(root, head, [asset])).get(asset)
       if (!text) continue
       const parsed = JSON.parse(text)
       if (!object(parsed?.paths) || typeof parsed.openapi !== 'string') continue
@@ -161,8 +212,10 @@ function loadDownloads(root: string, head: string, spec: Node) {
     const expected = local.get(language)
     const found = actual.get(asset)
     try {
-      if (expected) check.local = inspect(expected, position)
-      if (found) check.actual = inspect(found, position)
+      const sourceOp = expected && downloadOperation(expected, position.use)
+      const actualOp = found && downloadOperation(found, position.use)
+      if (expected) check.local = inspect(sourceOp, position, sourceOp)
+      if (found) check.actual = inspect(actualOp, position, sourceOp)
       if (!position.current && check.actual && Object.values(check.actual).some(Boolean)) {
         const exposed = [check.actual.definition && '定义', check.actual.required && 'required', check.actual.example && '示例']
         return { ...check, status: 'leak', reason: '当前版下载含待发项 · ' + exposed.filter(Boolean).join('、') }
@@ -170,7 +223,7 @@ function loadDownloads(root: string, head: string, spec: Node) {
       if (position.use.pathLevel) return { ...check, reason: '路径级参数不在操作级下载生成范围内，待核实' }
       if (!expected || !found) {
         check.reason = !found ? '缺少下载 JSON 或引用无效，待核实' : '无法从片段重建下载，待核实'
-      } else if (!isDeepStrictEqual(operation(expected, position.use), operation(found, position.use))) {
+      } else if (!isDeepStrictEqual(sourceOp, actualOp)) {
         check.status = 'mismatch'
         check.reason = '下载中的接口、必填关系或示例与本地推导不一致'
       } else {
@@ -198,7 +251,7 @@ export function outputs(root: string, head: string, files: Map<string, string>, 
     const views: PageCheck[] = []
     const downloads: AssetCheck[] = []
     for (const position of positions) {
-      for (const language of position.use.languages) views.push(pageCheck(position, language, pages, proof(language)))
+      for (const language of position.pageLanguages) views.push(pageCheck(position, language, pages, proof(language)))
       // The v2 bundler selects by target and tag, not by page language.
       const tag = at(position.op.tags, '0')
       if (typeof tag === 'string' && (tag.includes('(V2)') || tag.includes('v2'))) {

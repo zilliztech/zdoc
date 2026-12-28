@@ -109,16 +109,17 @@ function options(node: Node, key: string, lang: string) {
   return list(node[key]).filter(item => includes(item['x-include-langs'], lang))
 }
 
-function parameter(node: Node, lang: string) {
+function parameter(node: Node, lang: string, writingOp?: Node) {
   if (!object(node.schema) || typeof node.schema.type !== 'string' || typeof node.name !== 'string' ||
-      !['header', 'path', 'query'].includes(String(node.in)) || node['x-base-url-target']) {
+      !['header', 'path', 'query'].includes(String(node.in)) || (!writingOp && node['x-base-url-target'])) {
     throw new Gap('无法核实该参数的位置、类型或基础 URL 限制')
   }
   const chosen = Object.values(fields(node.examples)).find(item => object(item) && applicable(item, lang))
   const example = localized(node, lang).example ?? fields(chosen).value ?? node.example
   const headerExample = node.in === 'header' && node.example !== example ? node.example : undefined
   return { name: node.name, in: node.in, description: description(node, lang), required: !!node.required,
-    type: node.schema.type, enum: node.schema.enum, example, headerExample }
+    type: node.schema.type, enum: node.schema.enum, example, headerExample,
+    ...(writingOp ? { baseUrls: baseKeys(writingOp, lang).filter(key => includes(node['x-base-url-target'], key)).sort() } : {}) }
 }
 
 // Project the fields rendered by RestSpecs. Lifecycle keys and other locales never appear in these views.
@@ -209,14 +210,30 @@ function querySamples(item: Node, name: string) {
   })
 }
 
-function visibleParameters(op: Node, lang: string, channel: Channel) {
-  const base = list(op['x-base-urls'])[0]?.key
-  return list(op.parameters).filter(param => applicable(param, lang) && visible(param, channel) &&
-    (!param['x-base-url-target'] || (typeof base === 'string' && includes(param['x-base-url-target'], base))))
+function baseKeys(op: Node, lang: string) {
+  return options(op, 'x-base-urls', lang).map(item => item.key).filter((key): key is string => typeof key === 'string')
 }
 
-function operationView(op: Node, lang: string, channel: Channel) {
-  const parameters = visibleParameters(op, lang, channel)
+function visibleParameters(op: Node, lang: string, channel: Channel, writing = false) {
+  const bases = writing ? baseKeys(op, lang) : [list(op['x-base-urls'])[0]?.key]
+  return list(op.parameters).filter(param => applicable(param, lang) && visible(param, channel) &&
+    (!param['x-base-url-target'] || bases.some(base => typeof base === 'string' && includes(param['x-base-url-target'], base))))
+}
+
+// A hidden query parameter may still occur in a manually written curl. Only
+// count tabs that render the request and have no public same-name parameter
+// of their own to account for that query.
+function exposesQuery(op: Node, lang: string, channel: Channel, name: string) {
+  const bases = baseKeys(op, lang)
+  const params = visibleParameters(op, lang, channel, true)
+  return (bases.length ? bases : ['']).some(key => {
+    const shown = params.filter(p => includes(p['x-base-url-target'], key))
+    return (op.requestBody || shown.length > 0) && !shown.some(p => p.in === 'query' && p.name === name)
+  })
+}
+
+function operationView(op: Node, lang: string, channel: Channel, writing = false) {
+  const parameters = visibleParameters(op, lang, channel, writing)
   const requests = parameters.length || op.requestBody ? requestSamples(op, lang) : []
   function body(node: unknown, request: boolean) {
     const media = jsonMedia(node)
@@ -226,7 +243,7 @@ function operationView(op: Node, lang: string, channel: Channel) {
   }
   const responses = Object.entries(fields(op.responses)).filter(([code]) => /^([1-5]\d\d|default)$/.test(code))
   return { summary: summary(op, lang), description: description(op, lang),
-    parameters: parameters.map(param => parameter(param, lang)),
+    parameters: parameters.map(param => parameter(param, lang, writing ? op : undefined)),
     requestBody: op.requestBody ? body(op.requestBody, true) : undefined,
     responses: Object.fromEntries(responses.map(([code, response]) => [code, body(response, false)])),
     requests: requests.map(item => ({
@@ -250,21 +267,37 @@ export function fieldPath(operation: Node, location: string[], lang: string) {
   })
 }
 
-function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, location: string[]) {
+type WritingScope = { baseUrls?: string[] }
+
+function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, location: string[], writing?: WritingScope) {
   if (!applicable(op, lang)) return
   const parents = [op]
+  let present = true
   let samples: unknown[] = []
-  let view: (channel: Channel) => Node = channel => operationView(op, lang, channel)
+  let view: (channel: Channel) => Node = channel => operationView(op, lang, channel, !!writing)
   if (kind === 'parameter') {
-    const matches = list(op.parameters).filter(param => applicable(param, lang) &&
-      param.name === use.parameter?.name && param.in === use.parameter?.in)
+    const matches = list(op.parameters).filter(param => {
+      if (!applicable(param, lang) || param.name !== use.parameter?.name || param.in !== use.parameter?.in) return false
+      if (!writing) return true
+      const targets = param['x-base-url-target']
+      if (targets === undefined) return !writing.baseUrls
+      if (!Array.isArray(targets) || !targets.every(key => typeof key === 'string')) throw new Gap('基础 URL 限制无效')
+      return isDeepStrictEqual([...targets].sort(), writing.baseUrls)
+    })
     if (matches.length > 1) throw new Gap('REST 参数名称和位置重复')
-    if (!matches.length) return
-    const [param] = matches
-    parents.push(param)
-    view = () => parameter(param, lang)
-    if (param.in === 'query') {
-      samples = requestSamples(op, lang).flatMap(item => querySamples(item, String(param.name)))
+    if (!matches.length && !writing) return
+    if (matches.length) {
+      const [param] = matches
+      const targets = writing?.baseUrls
+      if (targets && !baseKeys(op, lang).some(key => targets.includes(key))) {
+        throw new Gap('无法核实参数适用的基础 URL')
+      }
+      parents.push(param)
+      view = () => parameter(param, lang, writing ? op : undefined)
+    } else present = false
+    const query = use.parameter
+    if (query?.in === 'query') {
+      samples = requestSamples(op, lang).flatMap(item => querySamples(item, query.name))
     }
   }
   if (kind === 'property') {
@@ -296,7 +329,13 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
         node = options(node, key, lang)[index]
         branches.push(node?.['x-tab-label'] ?? node?.label ?? 'OPTION ' + (index + 1))
       } else throw new Gap('无法核实该 REST 组合或动态属性路径')
-      if (!node || !Object.keys(node).length || !applicable(node, lang)) return
+      if (!node || !Object.keys(node).length || !applicable(node, lang)) {
+        if (!writing) return
+        // refGen can remove the entire definition for this language. The
+        // example section still renders independently on the operation page.
+        present = false
+        break
+      }
     }
     view = channel => ({ branches, field: path.at(-1), required, definition: schemaView(node, lang, channel) })
     if (!request || !requestSamples(op, lang).length) samples = examples(media, request, lang, path)
@@ -304,13 +343,15 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
 
   function project(channel: Channel) {
     if (!visible(op, channel)) return
-    const definition = parents.every(parent => visible(parent, channel)) ? view(channel) : undefined
+    const definition = present && parents.every(parent => visible(parent, channel)) ? view(channel) : undefined
     if (!definition && !samples.length) return
+    if (writing && !definition && kind === 'parameter' && use.parameter?.in === 'query' &&
+        !exposesQuery(op, lang, channel, use.parameter.name)) return
     // The whole request section disappears with its last visible parameter unless it has a body.
-    if (kind === 'parameter' && !op.requestBody && !visibleParameters(op, lang, channel).length) return
+    if (kind === 'parameter' && !op.requestBody && !visibleParameters(op, lang, channel, !!writing).length) return
     return { operation: use.method.toUpperCase() + ' ' + use.path, location: use.parameter ?? location, definition, examples: samples }
   }
-  const gates = parents.map(mark)
+  const gates = present ? parents.map(mark) : [mark(op)]
   // Opposing gates conceal a definition in both views. Check its freshness
   // separately without including any of it in the visible diff.
   const hidden = gates.includes('include') && gates.includes('exclude')
@@ -319,7 +360,7 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
 }
 
 export function restPageEvidence(index: ReturnType<typeof indexRestPages>, gate: RestGate, use: RestUse,
-  language: string, operation: unknown): Evidence {
+  language: string, operation: unknown, writing?: WritingScope): Evidence {
   const base = { product: 'REST 页面', language }
   const pages = index.get(identity(language, use.method, use.path))
   if (!pages?.length) return { ...base, status: 'unverified', reason: '缺少对应语言、方法和路径的 REST 页面' }
@@ -328,13 +369,15 @@ export function restPageEvidence(index: ReturnType<typeof indexRestPages>, gate:
   const output = { ...base, path: page.path }
   if ('reason' in page) return { ...output, status: 'unverified', reason: page.reason }
   try {
-    if (!object(operation) || !use.languages.includes(language) || (gate.kind === 'parameter' && !use.parameter)) {
+    if (!object(operation) || (!writing && !use.languages.includes(language)) || (gate.kind === 'parameter' && !use.parameter)) {
       throw new Gap('无法核实 REST 来源或适用语言')
     }
     const location = fieldPath(operation, use.location, language)
-    const source = select(operation, gate.kind, use, language, location)
-    if (!source || source.gates.at(-1) !== gate.channel) throw new Gap('REST 来源位置与标记不一致')
-    const actual = select(page.specs, gate.kind, use, language, location)
+    const source = select(operation, gate.kind, use, language, location, writing)
+    if (!source || (use.languages.includes(language) && source.gates.at(-1) !== gate.channel)) {
+      throw new Gap('REST 来源位置与标记不一致')
+    }
+    const actual = select(page.specs, gate.kind, use, language, location, writing)
     const stale = (reason: string): Evidence => ({ ...output, status: 'waiting-sync', reason })
     if (!actual) return stale('REST 页面缺少该位置的适用定义')
     if (gate.kind === 'operation' && page.heading !== summary(operation, language)) return stale('REST 操作标题与来源不符')
