@@ -421,3 +421,15 @@ it('skips disabled Japanese Terraform inputs and retained outputs', () => {
   expect(tf.candidates).toHaveLength(1)
   expect(tf.candidates[0].views.map(view => view.language)).toEqual(['en', 'zh-CN'])
 })
+
+it('derives active languages only when the pinned lane schema predates publication_locales', () => {
+  const schema = meta + 'common/upstream/lane.schema.json'
+  const config = JSON.parse(lane('cloud-sdk', 'summaries'))
+  delete config.translation.publication_locales
+  const inputs = { [sdkLane]: JSON.stringify(config), [sdk + 'landing.json']: JSON.stringify(landing) }
+  for (const properties of [{ locales: {} }, { locales: {}, publication_locales: {} }]) {
+    const [, cloud] = scan({ ...inputs, [schema]: JSON.stringify({ $defs: { translation: { properties } } }) })
+    expect(cloud.issues.length).toBe('publication_locales' in properties ? 1 : 0)
+    expect(cloud.candidates[0].views.map(view => view.language)).toEqual(['en', 'zh-CN'])
+  }
+})
