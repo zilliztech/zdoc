@@ -65,6 +65,11 @@ it('packs large reports into bounded parts at item boundaries and links each cov
   expect(result.parts.every(text => Buffer.byteLength(text) <= 900 * 1024)).toBe(true)
   expect(result.parts.join('').match(/reference\/api-\d+\.json/g)).toHaveLength(8000)
   expect(result.parts.join('')).not.toContain('PRIVATE')
+  report.sources[0].issues.push({ file: 'api', reason: 'PRIVATE' })
+  const incomplete = overview(report, context)
+  expect(incomplete.complete).toBe(false)
+  expect(incomplete.summary).toContain('未上传分片')
+  expect(incomplete.summary).not.toContain('固定链接')
 })
 
 it('escapes path punctuation and excludes notifications from identifiers', () => {
@@ -91,4 +96,21 @@ it('uses separate summaries for groups that fit individually and preserves quali
   expect(pages.every(page => Buffer.byteLength(page) < 1024 * 1024)).toBe(true)
   expect(pages.join('')).toContain('class-0-2499/__call__.md')
   expect(pages.join('')).toContain('class-1-2499/__call__.md')
+})
+
+it('identifies a REST parameter by name and includes distinct parent fields without showing sample values', () => {
+  const r = example()
+  r.sources[0].candidates[0].rest = {
+    kind: 'property', file: 'api.json', pointer: '/api', channel: 'include',
+    uses: [
+      ...['job', 'worker'].map(key => ({
+        path: '/lookup', method: 'get', languages: ['en-US'], location: ['responses', '200', key, 'state'],
+      })),
+      { path: '/lookup', method: 'get', languages: ['en-US'], location: ['parameters', '0'],
+        parameter: { in: 'query', name: 'pageSize' } },
+    ],
+  }
+  const result = overview(r, context)
+  for (const key of ['job', 'worker', 'pageSize', 'query']) expect(result.body).toContain(key)
+  expect(result.body).not.toContain('PRIVATE')
 })

@@ -51,9 +51,11 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
     const title = 'page' in row ? row.page : row.rest ? file : row.id
     const labels = 'rest' in row && row.rest ? row.rest.uses.map(use => {
       const endpoint = use.method.toUpperCase() + ' ' + use.path
-      const field = use.location.at(-1)
+      const field = use.parameter
+        ? [use.parameter.in, use.parameter.name, ...use.location.slice(2)]
+        : use.location
       return /^[A-Z]+ \/[a-zA-Z0-9_./{}-]+$/u.test(endpoint)
-        ? '\x60' + endpoint + '\x60' + (field ? ' · ' + literal(field) : '') : literal(file)
+        ? '\x60' + endpoint + '\x60' + (field.length ? ' · ' + field.map(identifier).join(' → ') : '') : literal(file)
     }) : []
     const language = 'page' in row ? 'en' : ''
     const views = row.views.map(view => {
@@ -144,5 +146,7 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
     parts.push(chunk)
   }
   if (parts.length + pages.length > 64) throw new Error('Overview report capacity exceeded')
-  return { complete, parts, pages, body, summary: body + '\n各组明细见本次运行的分组摘要或总览中的固定链接。\n' }
+  const notice = complete ? '各组明细见本次运行的分组摘要或总览中的固定链接。'
+    : '明细过长且扫描不完整，未上传分片。请按以上提交在本地重新核对。'
+  return { complete, parts, pages, body, summary: body + '\n' + notice + '\n' }
 }
