@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2602",
-    "dev_commit": "19300de028e4f7a4897bd6f3af9e34f6b69ae95c",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2602.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2602.json",
-    "file_sha256": "d36f3fa48bbd1651c66505b36ae2ac33f1976ac8882c508ce8dd8f2b250bfe7f",
+    "file_sha256": "ec2f699ba5318dae6223b335c6c60cdb402b66e14f41f5cef372ec2085645f35",
     "channels": {
-      "current_sha256": "e2fea8ebfc27eb44d58845fce3a7637373a2f069a6d90dc3838b77f00bc78873",
-      "next_sha256": "e2fea8ebfc27eb44d58845fce3a7637373a2f069a6d90dc3838b77f00bc78873"
+      "current_sha256": "3b26241b5dc0a7103372851dd32e4b0c7b41939cca1b6199d9256a50a02ea06b",
+      "next_sha256": "3b26241b5dc0a7103372851dd32e4b0c7b41939cca1b6199d9256a50a02ea06b"
     }
   },
   "zh_reviewed": {
     "source_sha256": "23a11a016eec2a40c411d7b69b24c224bf4d49805b58c5c9bdb64db4f1f74ad0",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T00:11:51.231Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -32,5 +32,29 @@
       "zh_sha256": "c39181c2735c3acafc5515b5dcb108d6fba34c46fd0108291f9d2b4db3ef5bbd",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "ec2f699ba5318dae6223b335c6c60cdb402b66e14f41f5cef372ec2085645f35"
+    },
+    "items": [
+      {
+        "id": "9286033073e9",
+        "section": "sso-enforcement",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+          "sha256": "ec2f699ba5318dae6223b335c6c60cdb402b66e14f41f5cef372ec2085645f35"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "keep-local",
+          "note": "英文仅为已有的 SSO enforcement 标题补充锚点。原中文仅发布集群级权限控制，未找到中国区于 2026 年 2 月 9 日发布强制 SSO 的依据，保留中国区原有版本说明。"
+        }
+      }
+    ]
+  }
 }

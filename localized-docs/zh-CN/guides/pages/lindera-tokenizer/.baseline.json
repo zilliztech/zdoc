@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "lindera-tokenizer",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/lindera-tokenizer.json",
-    "file_sha256": "14b352729633720c831b372cbe20a7d15be735d52da0da02af84d04ec433c7c3",
+    "file_sha256": "d7965881956a3b20c6b9f81f45bc047509f940b7ef0de4fa8027d25e7c054fdf",
     "channels": {
       "current_sha256": "1b747d0ac625c5a7fdab6b51a9a6f32d9592b6760536482e4083108f69b4f061",
-      "next_sha256": "1b747d0ac625c5a7fdab6b51a9a6f32d9592b6760536482e4083108f69b4f061"
+      "next_sha256": "befbb79f20d405323ca2616b3a9a4171db25db45707f269bb85fd570877e7cfb"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1e792f9e9349b66d53bc9a578a210e4117c3cbc480981c35f41c0ed9e05084f7",
+    "source_sha256": "1304ab96517ef2dfaddef90b7ab44e8eb7f6aae7744e5d7187c078c479881155",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:56.182Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "configuration",
-      "en_sha256": "b217dd7c565c141bf2a501ddb491297e13d962694d1e5752d3c6487d83c088f2",
-      "zh_sha256": "5469bc1e5bbbbbaa925754e4c94ed182e8c159d74878b3ce9ff85edda7e93810",
+      "en_sha256": "57cf5ba08fe5ea836fe15f9e63520b18bef5b381457e36ca09943c620e6bfca6",
+      "zh_sha256": "51856af655ea147afd24e74a81416cf00a1a191e5af170012028685ba36dfaa3",
       "code_blocks": [
         {
           "lang": "python",
@@ -58,7 +58,7 @@
           "en_sha256": "a756e7e6cba88ec452c3712220fe9afeeec04a84c66aa6c24fb19747e2141e23"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "c9b8db9f06671c1faa2fa94ff82f9febc73070e180a540fce22d3ff96cf1b66f"
         },
@@ -76,6 +76,46 @@
           "lang": "bash",
           "customized_for_zh": true,
           "en_sha256": "5f0aa3061f3eabd8a8e4b6705fdc28234f03103c81cbd3ed81743c88fde9478b"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "911f5d565c00fb9e25707b10d86df4dd446692f1d137366e3aa17674c9a02a92"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "42a71003f095ad90c2e635a593e6c9490821a6b8932c97a180284a731e841fde"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "971fedd5e32371ab3120ed29823b6af66f1e9fbccb5e008915f9fdc3dbfc523c"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "ce7841ad81ab95ff4df408d07050848144e9df62098bcd4d98e9743a2ca6af36"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "9993072e23f8ea683868d28399757d4a586dc50e003eb73ffeb4edb9cff6f515"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "dc92198764b9f724f9ad03d78d6732c22811d000e8d9b04c6bb4b40da7cb476e"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "af3fb51a5e3cec399309cc02c5a8409734d0024e2d7e3563fb7a3ea1ffbc318b"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "155efdbeaf28ca9fa249c452de934c1c3f11e6701ef78e65337006b79f28427e"
         }
       ]
     },
