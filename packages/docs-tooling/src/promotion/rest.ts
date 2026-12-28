@@ -22,9 +22,14 @@ const assets = [
 ]
 type Spec = { paths: Record<string, Record<string, unknown>> }
 const route = (use: RestUse) => use.method.toUpperCase() + ' ' + use.path
-// A generated-only marker has no surviving fragment. Its JSON pointer
-// contains method, endpoint and field; translated filenames are not gates.
-const gateId = (gate: RestGate) => 'rest/' + (gate.file.endsWith('.mdx') ? 'generated' : gate.file) + '#' + gate.pointer
+// Generated parameter indices vary by locale. Keep opposite channels and
+// distinct parameter identities separate even when they occupy the same slot.
+function gateId(gate: RestGate) {
+  if (!gate.file.endsWith('.mdx')) return 'rest/' + gate.file + '#' + gate.pointer
+  const [use] = gate.uses
+  const position = use.parameter ? [use.parameter.in, use.parameter.name, ...use.location.slice(2)] : use.location
+  return 'rest/generated/' + JSON.stringify([use.method, use.path, gate.kind, gate.channel, position])
+}
 
 // Follow loadSpecifications' file order and local-first resolution without
 // checking out a revision or running any code from the supplied commits.

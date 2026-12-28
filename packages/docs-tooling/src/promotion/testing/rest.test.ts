@@ -104,6 +104,21 @@ it('reports an old generated marker after it disappears from both sets of fragme
   expect(grouped.candidates).toHaveLength(1)
   expect(grouped.candidates[0].views.map(v => v.language).sort()).toEqual(['en-US', 'ja-JP', 'zh-CN'])
   expect(grouped.candidates[0].views.every(v => v.status === 'waiting-sync')).toBe(true)
+  // The generator removes language-specific parameters before indexing a page.
+  const example = (lang: string, name: string, channel: string) => text
+    .replace('channel: next\n', '').replace('  channel: next\n', '').replace('lang="en-US"', 'lang="' + lang + '"')
+    .replace(JSON.stringify(demo), JSON.stringify({ summary: 'Demo', tags, responses: {}, parameters: [
+      { name, in: 'query', schema: { type: 'string' }, 'x-next-channel': channel },
+    ] }))
+  const different = commit({
+    [page]: example('en-US', 'future', 'include'),
+    [page.replace('content/en/', 'content/zh-CN/')]: example('zh-CN', 'legacy', 'exclude'),
+    [page.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/')]:
+      example('ja-JP', 'future', 'include'),
+  })
+  const separate = scanRest(root, master, different).candidates
+  expect(separate.map(c => [c.rest?.uses[0].parameter?.name, c.rest?.channel, c.views.length]))
+    .toEqual([['future', 'include', 2], ['legacy', 'exclude', 1]])
   const missing = commit({ [file]: null })
   expect(scanRest(root, master, missing).issues.length).toBeGreaterThan(0)
 })
