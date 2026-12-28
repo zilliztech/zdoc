@@ -23,6 +23,16 @@ Zilliz Cloud 提供了几个强大的 JSON 操作符，可帮助过滤和查询 
 
 - [`JSON_CONTAINS_ANY(identifier, expr)`](./json-filtering-operators#jsoncotainsany)：用于过滤出在指定 JSON 字段值中包含指定表达式中若干元素的所有 Entity。
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="说明">
+
+通用成员操作符 `in` 和 `not in` 也适用于 JSON 键。如果 Entity 的 JSON 字段中缺少某个键，则在 SQL 三值逻辑下，这两个操作符都会求值为 UNKNOWN，该 Entity 不会被返回——`metadata["k"] not in ["a", "b"]` 不会匹配 `metadata` 字段中缺少键 `k` 的 Entity。有关详细信息，请参阅 [可空字段](./nullable-fields)。
+
+</Admonition>
+
+</NextChannel>
+
 下面，我们将结合示例来了解如何在实际场景下使用这些操作符。
 
 ## JSON_CONTAINS\{#jsoncontains}
