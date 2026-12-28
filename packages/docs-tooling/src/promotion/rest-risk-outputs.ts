@@ -3,7 +3,7 @@ import { assertNoDanglingLocalRefs } from '../reference/rest/componentGraph.js'
 import { buildPublicSpec } from '../reference/rest/specBundle.js'
 import { resolveRefs } from '../reference/rest/specLoader.js'
 import { readFiles } from './git.ts'
-import { fieldPath, indexRestPages, restPageEvidence } from './rest-outputs.ts'
+import { indexRestPages, restPageEvidence } from './rest-outputs.ts'
 import { derivations } from './rest-provenance.ts'
 import { at, locator, object, operation, route, type Node, type Position, type SourceUse } from './rest-risk-sources.ts'
 import type { ScanIssue } from './types.ts'
@@ -52,21 +52,8 @@ function pageCheck(position: Position, language: string, pages: ReturnType<typeo
   if (local.status === 'verified') check.local = { current: visibility(local.current), next: visibility(local.next) }
   const actual = restPageEvidence(pages, gate, use, language, op, use)
   if (actual.path) check.path = actual.path
-  if (actual.status === 'verified') {
-    check.actual = { current: visibility(actual.current), next: visibility(actual.next) }
-  } else if (actual.status === 'waiting-sync') {
-    // A single stale example may expose a staged field even when the table
-    // still matches. Project the parsed page separately, never search MDX.
-    const page = pages.get(JSON.stringify([language, use.method, use.path]))?.[0]
-    if (page && 'specs' in page) {
-      const location = fieldPath(op, use.location, language)
-      const node = location.reduce<unknown>(at, page.specs)
-      const channel = at(node, 'x-next-channel')
-      const output = project({ ...position, op: page.specs, use: { ...use, location },
-        gate: { ...gate, channel: channel === 'include' || channel === 'exclude' ? channel : undefined } }, language)
-      if (output.status === 'verified') check.actual = { current: visibility(output.current), next: visibility(output.next) }
-    }
-  }
+  const observed = actual.status === 'verified' ? actual : actual.observed
+  if (observed) check.actual = { current: visibility(observed.current), next: visibility(observed.next) }
   const applicable = use.languages.includes(language)
   const current = applicable && position.current
   const next = applicable && position.next

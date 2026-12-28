@@ -109,12 +109,20 @@ function options(node: Node, key: string, lang: string) {
   return list(node[key]).filter(item => includes(item['x-include-langs'], lang))
 }
 
+// refGen filters arrays and properties by x-include-langs, but leaves
+// examples maps intact. RestSpecs selects their entries by x-target-lang.
+function namedExample(item: Node, lang: string, writing: boolean) {
+  if (!writing) return applicable(item, lang)
+  return includes(item['x-include-target'], 'zilliz') &&
+    (item['x-target-lang'] === undefined || item['x-target-lang'] === lang)
+}
+
 function parameter(node: Node, lang: string, writingOp?: Node) {
   if (!object(node.schema) || typeof node.schema.type !== 'string' || typeof node.name !== 'string' ||
       !['header', 'path', 'query'].includes(String(node.in)) || (!writingOp && node['x-base-url-target'])) {
     throw new Gap('无法核实该参数的位置、类型或基础 URL 限制')
   }
-  const chosen = Object.values(fields(node.examples)).find(item => object(item) && applicable(item, lang))
+  const chosen = Object.values(fields(node.examples)).find(item => object(item) && namedExample(item, lang, !!writingOp))
   const example = localized(node, lang).example ?? fields(chosen).value ?? node.example
   const headerExample = node.in === 'header' && node.example !== example ? node.example : undefined
   return { name: node.name, in: node.in, description: description(node, lang), required: !!node.required,
@@ -161,7 +169,7 @@ function sampleAt(value: unknown, path: string[]): unknown {
 }
 
 type Sample = { label: unknown; value: unknown; option?: number }
-function examples(media: Node, request: boolean, lang: string, path: string[] = []): Sample[] {
+function examples(media: Node, request: boolean, lang: string, path: string[], writing: boolean): Sample[] {
   if (request && media.example) {
     const value = sampleAt(media.example, path)
     return value === undefined ? [] : [{ label: 'example', value }]
@@ -170,13 +178,13 @@ function examples(media: Node, request: boolean, lang: string, path: string[] = 
   const choice = schema.anyOf ? 'anyOf' : 'oneOf'
   if (!path.length && schema[choice]) {
     return options(schema, choice, lang).flatMap((item, index) => applicable(item, lang)
-      ? examples(media, request, lang, [choice, String(index)]).map(sample => ({ option: index + 1, ...sample }))
+      ? examples(media, request, lang, [choice, String(index)], writing).map(sample => ({ option: index + 1, ...sample }))
       : [])
   }
   const branch = path[0] === 'oneOf' || path[0] === 'anyOf' ? Number(path[1]) : undefined
   const target = request ? 'x-target-request' : 'x-target-response'
   let entries = Object.entries(fields(media.examples)).filter(([, item]) =>
-    object(item) && applicable(item, lang) && includes(item[target], 'OPTION ' + ((branch ?? 0) + 1)))
+    object(item) && namedExample(item, lang, writing) && includes(item[target], 'OPTION ' + ((branch ?? 0) + 1)))
   if (!request && branch !== undefined) {
     const option = options(schema, path[0], lang)[branch]
     const label = String(option['x-tab-label'] ?? option.label ?? 'OPTION ' + (branch + 1)).trim().toLowerCase()
@@ -214,9 +222,14 @@ function baseKeys(op: Node, lang: string) {
   return options(op, 'x-base-urls', lang).map(item => item.key).filter((key): key is string => typeof key === 'string')
 }
 
+function parameterApplies(param: Node, lang: string, writing: boolean) {
+  return writing ? includes(param['x-include-langs'], lang) && includes(param['x-include-target'], 'zilliz')
+    : applicable(param, lang)
+}
+
 function visibleParameters(op: Node, lang: string, channel: Channel, writing = false) {
   const bases = writing ? baseKeys(op, lang) : [list(op['x-base-urls'])[0]?.key]
-  return list(op.parameters).filter(param => applicable(param, lang) && visible(param, channel) &&
+  return list(op.parameters).filter(param => parameterApplies(param, lang, writing) && visible(param, channel) &&
     (!param['x-base-url-target'] || bases.some(base => typeof base === 'string' && includes(param['x-base-url-target'], base))))
 }
 
@@ -239,7 +252,7 @@ function operationView(op: Node, lang: string, channel: Channel, writing = false
     const media = jsonMedia(node)
     return { description: request ? undefined : description(fields(node), lang),
       schema: object(media.schema) ? schemaView(media.schema, lang, channel) : undefined,
-      examples: request && requests.length ? [] : examples(media, request, lang) }
+      examples: request && requests.length ? [] : examples(media, request, lang, [], writing) }
   }
   const responses = Object.entries(fields(op.responses)).filter(([code]) => /^([1-5]\d\d|default)$/.test(code))
   return { summary: summary(op, lang), description: description(op, lang),
@@ -273,21 +286,26 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
   if (!applicable(op, lang)) return
   const parents = [op]
   let present = true
+  let currentPeers: Node[] = []
   let samples: unknown[] = []
   let view: (channel: Channel) => Node = channel => operationView(op, lang, channel, !!writing)
   if (kind === 'parameter') {
-    const matches = list(op.parameters).filter(param => {
-      if (!applicable(param, lang) || param.name !== use.parameter?.name || param.in !== use.parameter?.in) return false
+    const named = list(op.parameters).filter(param => parameterApplies(param, lang, !!writing) &&
+      param.name === use.parameter?.name && param.in === use.parameter?.in)
+    const matches = named.filter(param => {
       if (!writing) return true
       const targets = param['x-base-url-target']
       if (targets === undefined) return !writing.baseUrls
       if (!Array.isArray(targets) || !targets.every(key => typeof key === 'string')) throw new Gap('基础 URL 限制无效')
       return isDeepStrictEqual([...targets].sort(), writing.baseUrls)
     })
-    if (matches.length > 1) throw new Gap('REST 参数名称和位置重复')
+    // Keep the exact staged definition for provenance, even if a stale
+    // page also contains a public copy with precisely the same targets.
+    const exact = writing && matches.length > 1 ? matches.filter(param => mark(param) === 'include') : matches
+    if (matches.length > 1 && exact.length !== 1) throw new Gap('REST 参数名称和位置重复')
     if (!matches.length && !writing) return
     if (matches.length) {
-      const [param] = matches
+      const [param] = exact
       const targets = writing?.baseUrls
       if (targets && !baseKeys(op, lang).some(key => targets.includes(key))) {
         throw new Gap('无法核实参数适用的基础 URL')
@@ -295,6 +313,13 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
       parents.push(param)
       view = () => parameter(param, lang, writing ? op : undefined)
     } else present = false
+    // RestSpecs renders every parameter enabled on the selected tab. An
+    // unrestricted sibling also applies when there is no tab selector.
+    if (writing && use.languages.includes(lang)) {
+      const bases = baseKeys(op, lang).filter(key => !writing.baseUrls || writing.baseUrls.includes(key))
+      currentPeers = named.filter(param => visible(param, 'current') &&
+        ((!writing.baseUrls && !param['x-base-url-target']) || bases.some(key => includes(param['x-base-url-target'], key))))
+    }
     const query = use.parameter
     if (query?.in === 'query') {
       samples = requestSamples(op, lang).flatMap(item => querySamples(item, query.name))
@@ -338,12 +363,15 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
       }
     }
     view = channel => ({ branches, field: path.at(-1), required, definition: schemaView(node, lang, channel) })
-    if (!request || !requestSamples(op, lang).length) samples = examples(media, request, lang, path)
+    if (!request || !requestSamples(op, lang).length) samples = examples(media, request, lang, path, !!writing)
   }
 
   function project(channel: Channel) {
     if (!visible(op, channel)) return
-    const definition = present && parents.every(parent => visible(parent, channel)) ? view(channel) : undefined
+    let definition = present && parents.every(parent => visible(parent, channel)) ? view(channel) : undefined
+    if (!definition && channel === 'current' && currentPeers.length) {
+      definition = { required: currentPeers.some(param => param.required), parameters: currentPeers.map(p => parameter(p, lang, op)) }
+    }
     if (!definition && !samples.length) return
     if (writing && !definition && kind === 'parameter' && use.parameter?.in === 'query' &&
         !exposesQuery(op, lang, channel, use.parameter.name)) return
@@ -360,7 +388,7 @@ function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, lo
 }
 
 export function restPageEvidence(index: ReturnType<typeof indexRestPages>, gate: RestGate, use: RestUse,
-  language: string, operation: unknown, writing?: WritingScope): Evidence {
+  language: string, operation: unknown, writing?: WritingScope): Evidence & { observed?: { current: string; next: string } } {
   const base = { product: 'REST 页面', language }
   const pages = index.get(identity(language, use.method, use.path))
   if (!pages?.length) return { ...base, status: 'unverified', reason: '缺少对应语言、方法和路径的 REST 页面' }
@@ -378,14 +406,17 @@ export function restPageEvidence(index: ReturnType<typeof indexRestPages>, gate:
       throw new Gap('REST 来源位置与标记不一致')
     }
     const actual = select(page.specs, gate.kind, use, language, location, writing)
-    const stale = (reason: string): Evidence => ({ ...output, status: 'waiting-sync', reason })
+    // Preserve the actual projection for the writing check. Re-selecting a
+    // stale parameter by its source array index can pick a different tab.
+    const text = (value: unknown) => value ? JSON.stringify(value, null, 2) : ''
+    const stale = (reason: string) => ({ ...output, status: 'waiting-sync' as const, reason,
+      ...(writing && actual ? { observed: { current: text(actual.current), next: text(actual.next) } } : {}) })
     if (!actual) return stale('REST 页面缺少该位置的适用定义')
     if (gate.kind === 'operation' && page.heading !== summary(operation, language)) return stale('REST 操作标题与来源不符')
     if (!isDeepStrictEqual(source.gates, actual.gates)) return stale('REST 定义或上层通道与来源不符')
     if (!isDeepStrictEqual(source.current?.examples, actual.current?.examples) ||
         !isDeepStrictEqual(source.next?.examples, actual.next?.examples)) return stale('REST 相关示例与来源不符')
     if (!isDeepStrictEqual(source, actual)) return stale('REST 页面定义或必填项与来源不符')
-    const text = (value: unknown) => value ? JSON.stringify(value, null, 2) : ''
     return { ...output, status: 'verified', current: text(actual.current), next: text(actual.next) }
   } catch (error) {
     return { ...output, status: 'unverified', reason: error instanceof Gap ? error.message : '无法解析 REST 定义或示例' }
