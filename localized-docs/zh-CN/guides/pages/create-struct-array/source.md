@@ -482,6 +482,35 @@ curl --request POST \
 
 关于特定版本支持、Nullable 行为和其他限制，请参阅 [StructArray 限制](./struct-array-limits)。
 
+<NextChannel action="include">
+
+## 在 VARCHAR 子字段上启用文本匹配\{#enable-text-matching-on-a-varchar-subfield}
+
+在兼容 Milvus v3.0.x 的集群上，`TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY` 可用于 `element_filter` 或 `MATCH_*` 表达式中的标量 `VARCHAR` 子字段。定义子字段时，请同时设置 `enable_analyzer=True` 和 `enable_match=True`：
+
+```python
+chunk_schema.add_field(
+    field_name="text",
+    datatype=DataType.VARCHAR,
+    max_length=65535,
+    enable_analyzer=True,
+    enable_match=True,
+    analyzer_params={"type": "english"},  # Optional; defaults to standard analyzer
+)
+```
+
+- 设置 `enable_match=True` 需要同时设置 `enable_analyzer=True`。
+
+- 文本匹配仅支持标量 `VARCHAR` 子字段，不支持嵌套数组子字段。
+
+- 请使用 `analyzer_params` 配置单个 Analyzer。`multi_analyzer_params` 不支持用于 `VARCHAR` 子字段。
+
+- 您也可以在添加到现有 Collection 的 `VARCHAR` 子字段上设置 Analyzer 标志。在添加该子字段之前已存在的 Struct 元素，在该子字段上会读取为 null 值，并且不会匹配任何文本谓词。有关添加子字段的流程，请参见 [向现有 StructArray 字段添加子字段](#add-a-subfield-to-an-existing-structarray-field)。
+
+- 有关过滤语法和逐元素匹配语义，请参见 [VARCHAR 子字段上的文本匹配](./struct-array-filtering#text-matching-on-varchar-subfields)。
+
+</NextChannel>
+
 ## 理解 StructArray Field path \{#understand-structarray-field-paths}
 
 创建 StructArray Field 后，请使用 `structArray[subfield]` 路径语法引用它的 subfield。创建 Index、搜索 Vector subfield、输出 subfield 或构建 Scalar Filter 时都使用此语法。
@@ -515,7 +544,7 @@ Nullable StructArray Field 仅在 兼容 Milvus v3.0.x 的集群 中可用。对
 
 </Admonition>
 
-## 在 External Collection 中使用 StructArray 字段 | Milvus 3.0.7\{#use-a-structarray-field-in-an-external-collection}
+## 在 External Collection 中使用 StructArray 字段\{#use-a-structarray-field-in-an-external-collection}
 
 External Collection 可以包含 StructArray 字段，其元素从外部数据源中的 Struct 或 Struct 列表列读取。与 Managed Collection 不同，External Collection 中的 StructArray 字段通过 `external_field` 映射到源列，规则如下：
 
