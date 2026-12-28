@@ -5,6 +5,8 @@ import { fallbackRevision, readAuthority, readGuideOutputs } from './outputs.ts'
 import { collect, type SourceResult } from './additional.ts'
 import { scanLocalizedGuides } from './localized-guides.ts'
 import { scanSharedGuides } from './shared-guides.ts'
+import { scanReferenceManuals } from './reference-manuals.ts'
+import { scanSdkManuals } from './sdk-manuals.ts'
 import { scanRest } from './rest.ts'
 import { buildInventory, renderMarkdown } from './report.ts'
 import { scanGuides } from './sources.ts'
@@ -128,6 +130,8 @@ export function inventoryCommand(root: string, argv: string[]) {
     collect('REST', () => scanRest(root, master, dev)),
     collect('共享指南', () => scanSharedGuides(root, master, dev)),
     collect('中文指南', () => scanLocalizedGuides(root, master, dev)),
+    ...scanReferenceManuals(root, master, dev),
+    ...scanSdkManuals(root, master, dev),
   ])
   return format === 'markdown' ? renderMarkdown(report) : JSON.stringify(report, null, 2) + '\n'
 }
