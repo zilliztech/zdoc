@@ -571,12 +571,14 @@
     "volumes#delete_files": "明示的な引数を渡すか、`volume://<volume_name>/<path>` URI を指定します。ディレクトリが非常に大きい場合、サーバーはリクエストごとの時間予算を使い果たし、`truncated=True` を返すことがあります。その場合、この操作はプレフィックス配下のすべてのオブジェクトが削除されるまで同期バッチ削除呼び出しを繰り返します。",
     "volumes#download": "2 つの呼び出し形式がサポートされています: `download(volume_name, remote_path, dest)` および `download(\"volume://<volume_name>/<path>\", dest)`。",
     "volumes#upload": "`exact_path` を省略した場合、アップロードの動作は `zilliz volume cp` および `s3 cp` の末尾スラッシュの慣例に従います。単一ファイルを末尾 `/` のない空でないターゲット（例: `\"volume://vol/dir/file.parquet\"` または `remote_path=\"dir/file.parquet\"`）にアップロードすると、ファイルはその正確なオブジェクトキーに直接書き込まれます。逆に、空のターゲット、末尾が `/` のターゲット（`\"dir/\"`）、またはディレクトリのソースの場合、`remote_path` はディレクトリプレフィックスとして扱われます。推論された動作を上書きするには、`exact_path=True` または `exact_path=False` を設定してください。",
+    "auth": "AuthClient は `client.auth` で ID 確認ヘルパーを公開しています。`whoami` メソッドは呼び出し元の ID、API キーの種類、組織情報を報告します。",
     "ray#read_milvus": "サービスは、現在の権限と接続先クラスタの読み取り許可に基づいてスナップショットを解決します。クラスタはそのワークロード ID を使用して、解決されたファイルを読み取ります。件数やサンプルなど、シリアライズ可能な小さな結果を返してください。\n\n`ARRAY<STRUCT>`（`struct_array_fields`）を含むコレクションは現在サポートされていません。",
     "ray#start": "Ray をローカルにインストールする必要はありません。ダイレクト接続クラスターは、`stop()` で明示的に停止するまで実行状態を維持し、課金が発生します。最初の `ComputeProxy/Prepare` 呼び出し後にすぐ返すには、`wait=False` を渡します。",
     "ray#status": "呼び出し元にアクティブな Ray クラスターが存在しない場合、`ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)` を返します。Ray のインストールは不要です。",
     "ray#write_milvus": "クラスターは引数なしのデータセットファクトリを呼び出します。既存のコレクションに追加する場合はスキーマを省略し、新しいコレクションを復元する場合はシリアル化された Milvus CollectionSchema のバイト列を指定します。書き込みはサービススナップショットと Milvus の一括インポートを通じて実行されます。これは高頻度の小バッチストリーミング書き込みではなく、バッチ読み込みを想定しています。\n\nデータセットの列名と Arrow 型は、対象コレクションのスキーマと一致している必要があります。密な浮動小数点ベクトル列には Arrow の `float32` 要素を使用する必要があります（例: `pyarrow.FixedSizeListArray` または `pyarrow.list_(pyarrow.float32(), dim)`）。`ray.data.from_items` で作成された Python の `float` リストはデフォルトで `double` になり、暗黙的な縮小なしでは拒否されます。\n\nタイムアウトは操作の秒数をカバーします。タイムアウトした送信が完了する場合もあります。再試行する前に Milvus ジョブを確認してください。結果にはジョブ、行数、クリーンアップステータスが報告されます。",
     "spark#start": "PySpark をローカルにインストールする必要はありません。ダイレクト接続クラスターは、`stop()` で明示的に停止するまで実行状態を維持し、課金が発生します。最初の `ComputeProxy/Prepare` 呼び出し後にすぐ返すには、`wait=False` を渡します。",
-    "spark#status": "呼び出し元にアクティブな Spark クラスターが存在しない場合、`ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)` を返します。PySpark のインストールは不要です。"
+    "spark#status": "呼び出し元にアクティブな Spark クラスターが存在しない場合、`ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)` を返します。PySpark のインストールは不要です。",
+    "studio": "StudioClient は Zilliz Studio へのアクセスを確認し、組織全体の Spark および Ray アクセス要求を送信します。"
   },
   "paramDescriptions": {
     "acl#add_acl_group_role": {
@@ -3571,7 +3573,7 @@
     "notebooks#update_notebook_secret_binding": {
       "notebook_id": "Notebook の識別子。",
       "secret_id": "Notebook シークレット ID。",
-      "bound": "`bound` 引数。",
+      "bound": "Secret を Notebook にバインドするかどうか。バインドを解除するには `false` を渡します。",
       "project_id": "Zilliz Cloud プロジェクトの識別子。",
       "region_id": "クラウドリージョンの識別子（例：`aws-us-west-2`）。"
     },
@@ -3606,7 +3608,7 @@
       "root_certificates": "TLS 検証用の PEM エンコードされたルート証明書。"
     },
     "ray#write_milvus": {
-      "instance_id": "`instance_id` 引数。",
+      "instance_id": "宛先コレクションをホストする対象の Dedicated または Kite インスタンスの ID。",
       "collection_name": "コレクションの名前。",
       "dataset": "`dataset` 引数。",
       "db_name": "データベースの名前。",
@@ -3658,7 +3660,7 @@
       "idempotency_key": "リクエストの冪等性キー。"
     },
     "support#submit": {
-      "title": "`title` 引数。",
+      "title": "問題の短い概要。チケットのタイトルとして使用されます。",
       "description": "リソースのオプションの説明。",
       "email": "組織メンバーのメールアドレス。",
       "attachments": "`attachments` 引数。",
@@ -3666,14 +3668,14 @@
       "project_id": "Zilliz Cloud プロジェクトの識別子。",
       "region_id": "クラウドリージョンの識別子（例：`aws-us-west-2`）。",
       "source": "アップロードするローカルファイルまたはディレクトリ。",
-      "include_trace": "`include_trace` 引数。",
+      "include_trace": "チケットに診断トレースログを添付します。デフォルトは `true` です。",
       "dry_run": "`dry_run` 引数。"
     },
     "support#upload_attachment": {
-      "ticket_id": "`ticket_id` 引数。",
-      "file_path_or_bytes": "`file_path_or_bytes` 引数。",
-      "filename": "`filename` 引数。",
-      "content_type": "`content_type` 引数。"
+      "ticket_id": "ファイルを添付する既存チケットの ID。",
+      "file_path_or_bytes": "アップロードする添付ファイルのファイルパスまたは生バイト（最大 50 MiB）。",
+      "filename": "チケットに記録されるファイル名。デフォルトは `None` です。",
+      "content_type": "アップロード用に宣言される MIME タイプ。デフォルトは `None` です。"
     },
     "volumes#fs": {
       "volume_name": "ボリュームの名前。",

@@ -2873,6 +2873,16 @@
       "provenance": "reviewed",
       "sourceDocstringSha256": "7bfeb70eab55e64bd1f1b8608a1c2b6f092cdae4ce473d7dd5a01fec605cc976",
       "text": "Returns `ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`\nwhen no active Spark cluster exists for the caller. Does not require PySpark installed."
+    },
+    "auth": {
+      "provenance": "reviewed",
+      "sourceDocstringSha256": "d9276f0484a5147f75559f24e352f9a2c61f2e6fdf9965c3d0f7c3e8d390852f",
+      "text": "AuthClient exposes identity-inspection helpers at `client.auth`; its `whoami` method reports the caller's identity, API key type, and organization info."
+    },
+    "studio": {
+      "provenance": "reviewed",
+      "sourceDocstringSha256": "e605c27c094e90beaec75469b682aa14d72fbbbf063d26d54da8aeaf35109187",
+      "text": "StudioClient checks Zilliz Studio access and submits organization-wide Spark and Ray access requests."
     }
   },
   "paramDescriptions": {
@@ -14275,7 +14285,7 @@
       "bound": {
         "provenance": "reviewed",
         "sourceHash": "804e7617ba9bb117cebc09a2dd4161e1ffd4279de9c1ae67812056e5d09b1129",
-        "text": "The `bound` argument."
+        "text": "Whether to bind the Secret to the Notebook; pass `false` to unbind it."
       },
       "project_id": {
         "provenance": "reviewed",
@@ -14418,7 +14428,7 @@
       "instance_id": {
         "provenance": "reviewed",
         "sourceHash": "ffb58bb9531bdfda4d8696caae1af56dd912465b0dcba3f854381594d5f94fda",
-        "text": "The `instance_id` argument."
+        "text": "ID of the target Dedicated or Kite instance that hosts the destination collection."
       },
       "collection_name": {
         "provenance": "reviewed",
@@ -14622,7 +14632,7 @@
       "title": {
         "provenance": "reviewed",
         "sourceHash": "bf8f0ff2bddb4d22b2fc21a81dc436e66a54c6f9e9baf91f5ea249d872680765",
-        "text": "The `title` argument."
+        "text": "Short summary of the issue, used as the ticket title."
       },
       "description": {
         "provenance": "reviewed",
@@ -14662,7 +14672,7 @@
       "include_trace": {
         "provenance": "reviewed",
         "sourceHash": "7251888257a57e905e7b3104c9ce0255e32c6b61ea652a4e0f629abf74e85801",
-        "text": "The `include_trace` argument."
+        "text": "Attach diagnostic trace logs to the ticket; defaults to `true`."
       },
       "dry_run": {
         "provenance": "reviewed",
@@ -14674,22 +14684,22 @@
       "ticket_id": {
         "provenance": "reviewed",
         "sourceHash": "c1d472f9d3112b0597d6a0b9c654c0539ee02e4ea7a3d66c33cde346d2f55bb3",
-        "text": "The `ticket_id` argument."
+        "text": "ID of the existing ticket to attach the file to."
       },
       "file_path_or_bytes": {
         "provenance": "reviewed",
         "sourceHash": "b895513dfed448dc11095364388ac8adebd68d1dddf4396a603d8736ad5a3dcc",
-        "text": "The `file_path_or_bytes` argument."
+        "text": "File path or raw bytes of the attachment to upload (up to 50 MiB)."
       },
       "filename": {
         "provenance": "reviewed",
         "sourceHash": "2101799de6f3daf55bac6b9e02357731c55e162e0b0e5dd4b25787b42018bc66",
-        "text": "The `filename` argument."
+        "text": "File name recorded on the ticket; defaults to `None`."
       },
       "content_type": {
         "provenance": "reviewed",
         "sourceHash": "13a0d9a1db39c36b59e6440a915bcbdb3a11ee8f253bd7fe3713f599c6e3401a",
-        "text": "The `content_type` argument."
+        "text": "MIME type declared for the upload; defaults to `None`."
       }
     },
     "volumes#fs": {
