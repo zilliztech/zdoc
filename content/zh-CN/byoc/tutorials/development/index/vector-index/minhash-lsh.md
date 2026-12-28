@@ -1496,6 +1496,8 @@ curl --request POST \
 
 下表列出了在[构建索引](./minhash-lsh#build-index-parameters-and-create-collection)时可以在 `params` 中配置的参数。
 
+<NextChannel action="exclude">
+
 | **参数** | **说明** | **取值范围** | **调优建议** |
 | --- | --- | --- | --- |
 | `mh_element_bit_width` | MinHash 签名中每个哈希值的位宽。必须是 8 的倍数。 | 8、16、32、64 | 使用 32 在性能和精度之间取得平衡。对于大规模数据集，使用 64 可获得更高的精度。如需节省内存且可接受一定精度损失，可使用 16。 |
@@ -1504,9 +1506,68 @@ curl --request POST \
 | `with_raw_data` | 是否将原始 MinHash 签名与 LSH 哈希码一同存储以支持精排。 | true、false | 当对精度要求较高且能接受额外存储开销时，使用 true。当希望以轻微精度损失换取更低存储开销时，使用 false。 |
 | `mh_lsh_bloom_false_positive_prob` | 用于 LSH 桶优化的布隆过滤器的误判率。 | [0.001, 0.1] | 使用 0.01 在内存占用与精度之间取得平衡。较低的值（0.001）可减少误判，但会增加内存开销；较高的值（0.05）可节省内存，但可能降低精度。 |
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>参数</p></th>
+     <th><p>说明</p></th>
+     <th><p>取值范围</p></th>
+     <th><p>调优建议</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_element_bit_width</code></p></td>
+     <td><p>MinHash 签名中每个哈希值的位宽。必须是 8 的倍数。</p></td>
+     <td><p>8、16、32、64</p></td>
+     <td><p>使用 <code>32</code> 在性能和精度之间取得平衡。对于大规模数据集，使用 <code>64</code> 可获得更高的精度。如需节省内存且可接受一定精度损失，可使用 <code>16</code>。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_band</code></p></td>
+     <td><p>LSH 中划分 MinHash 签名所使用的 band 数量。用于控制召回率与性能之间的权衡。</p></td>
+     <td><p>[1, <em>signature_length</em>]</p></td>
+     <td><p>对于 128 维签名：建议从 32 个 band（每个 band 4 个值）开始；增加到 64 可提高召回率，减少到 16 可获得更好的性能。该值必须能整除签名长度。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_code_in_mem</code></p></td>
+     <td><p>是否将 LSH 哈希码存储在匿名内存中（<code>true</code>），还是使用内存映射（<code>false</code>）。</p></td>
+     <td><p>true、false</p></td>
+     <td><p>对于大规模数据集（>1M 个集合），使用 <code>false</code> 以减少内存占用。对于需要极致搜索速度的小规模数据集，使用 <code>true</code>。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>是否所有 LSH band 共享一个 Bloom Filter（<code>true</code>），而不是每个 band 使用独立的 Bloom Filter（<code>false</code>）。共享单个 Filter 可减少 Bloom Filter 的内存占用，减少量与 band 数量成正比。该设置在索引加载时生效。</p></td>
+     <td><p>true、false</p><p><strong>默认值</strong>：<code>false</code></p></td>
+     <td><p>对于具有大量 band 的大规模数据集，设置为 <code>true</code> 以减少 Bloom Filter 的内存占用。对于小规模数据集，保持默认值 <code>false</code> 可获得更低的查询开销。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_aligned_block_size</code></p></td>
+     <td><p>在写入索引文件时用于组织 LSH band 数据的块大小（以字节为单位）。该参数决定索引的磁盘数据格式。</p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>默认值</strong>：<code>4096</code></p></td>
+     <td><p>保持默认值 <code>4096</code>，这会将索引文件与 4 KB 存储页大小对齐。增大该值可能减少部分页读取，但索引文件会更大。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>with_raw_data</code></p></td>
+     <td><p>是否在 LSH 编码旁存储原始 MinHash 签名以进行精排。</p></td>
+     <td><p>true、false</p></td>
+     <td><p>当需要高精度且可接受存储成本时，使用 <code>true</code>。如需最大限度降低存储开销且可接受轻微的精度下降，使用 <code>false</code>。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_bloom_false_positive_prob</code></p></td>
+     <td><p>LSH 桶优化中所用 Bloom Filter 的误报率。</p></td>
+     <td><p>[0.0, 1.0]</p><p><strong>默认值</strong>：<code>0.01</code></p></td>
+     <td><p>使用 <code>0.01</code> 可在内存占用和精度之间取得平衡。使用更小的值（<code>0.001</code>）可降低误报率，但会增加内存占用。使用更大的值（<code>0.05</code>）可节省内存，但可能降低精度。</p></td>
+   </tr>
+</table>
+
+</NextChannel>
+
 ### 索引相关搜索参数\{#index-specific-search-params}
 
 下表列出了在[基于该索引执行搜索](./minhash-lsh#perform-similarity-search)时可在 `search_params.params` 中配置的参数。
+
+<NextChannel action="exclude">
 
 | **参数** | **说明** | **取值范围** | **调优建议** |
 | --- | --- | --- | --- |
@@ -1514,3 +1575,35 @@ curl --request POST \
 | `refine_k` | 在执行 Jaccard 精排前要检索的候选数量。仅在 mh_search_with_jaccard 为 true 时生效。 | [top_k, top_k &ast; 10] | 建议设为目标 top_k 的 2-5 倍，以兼顾召回率和性能。该值越大召回越好，但计算成本也越高。 |
 | `mh_lsh_batch_search` | 是否在多个查询并发执行时启用批量优化。 | true、false | 同时执行多个查询时使用 true 以获得更高的吞吐。单查询场景下使用 false 以降低内存开销。 |
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>参数</p></th>
+     <th><p>说明</p></th>
+     <th><p>取值范围</p></th>
+     <th><p>调优建议</p></th>
+   </tr>
+   <tr>
+     <td><p><code>mh_search_with_jaccard</code></p></td>
+     <td><p>是否对候选结果执行精确的 Jaccard 相似度计算以进行精排。</p></td>
+     <td><p>true、false</p></td>
+     <td><p>对于精度要求高的应用（如去重），使用 <code>true</code>。当可以接受一定精度损失以换取更快的近似搜索时，使用 <code>false</code>。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>refine_k</code></p></td>
+     <td><p>在执行 Jaccard 精排前要检索的候选数量。仅在 <code>mh_search_with_jaccard</code> 为 <code>true</code> 时生效。</p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>默认值</strong>：<code>1</code></p></td>
+     <td><p>建议设为目标 <em>top_k</em> 的 2-5 倍，以兼顾召回率和性能。该值越大召回越好，但计算成本也越高。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>mh_lsh_batch_search</code></p></td>
+     <td><p>是否在多个查询并发执行时启用批量优化。</p></td>
+     <td><p>true、false</p></td>
+     <td><p>当同时使用多个查询进行搜索时，使用 <code>true</code> 以获得更高的吞吐量。对于单查询场景，使用 <code>false</code> 以减少内存开销。</p></td>
+   </tr>
+</table>
+
+</NextChannel>

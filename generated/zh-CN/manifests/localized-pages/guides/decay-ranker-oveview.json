@@ -5,8 +5,8 @@
   "page": "decay-ranker-oveview",
   "page_url": "tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview",
   "inputs": {
-    "master_commit": "9b33a567e69ad340406b3fe665d26cd56f09256b",
-    "dev_commit": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
+    "master_commit": "f780abef523a692f55dedaf83f4147074f2eb859",
+    "dev_commit": "d4f22f4bb12ce7b7a933ab4e51a4265eec6f3995",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/decay-ranker-oveview/.baseline.json",
-        "sha256": "bcb58e0aa8fb8e9e457a227cbce16f0a1a359864eb256b2a8f82dabffba62040"
+        "sha256": "ce31438effb6a47e16d3ad9be2593a69d52c74cdbaf9cbf15baba4bf55d48cef"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/decay-ranker-oveview/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/decay-ranker-oveview/source.md",
-        "sha256": "135a2a3bea834866c0754d76b055692c07e7725699fbc2d03d2b4107969eb13d"
+        "sha256": "8f3cf0dff2e2880eb5f27c2f3384b31c0886f150854e1ff186896969edac8d5d"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
-    "sha256": "ca4d8b18982450e071264fe2e6d6d5d89f26f95aa95050a082379e6b079a33c1"
+    "sha256": "d72940f60961bb84a353263d7b4bd233789db29b9e9c7922213d4eb02aa93934"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
-      "sha256": "ca4d8b18982450e071264fe2e6d6d5d89f26f95aa95050a082379e6b079a33c1"
+      "sha256": "d72940f60961bb84a353263d7b4bd233789db29b9e9c7922213d4eb02aa93934"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview.md",
-      "sha256": "230542656cfc814246a4e408226b62c2960694f781189dd61c73b1c73b5e94c4"
+      "sha256": "065c60a27c0e55b73f59712fdd90e6b3649c5af5d15b56fe050c5543124d87b4"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52213996121",
+  "fetch_run_id": "52236726147",
   "reference_record_id": "toc13d641d260a302b1f4539ff7"
 }

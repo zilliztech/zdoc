@@ -5,8 +5,8 @@
   "page": "range-search",
   "page_url": "tutorials/development/search-and-query/range-search",
   "inputs": {
-    "master_commit": "9b33a567e69ad340406b3fe665d26cd56f09256b",
-    "dev_commit": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
+    "master_commit": "f780abef523a692f55dedaf83f4147074f2eb859",
+    "dev_commit": "d4f22f4bb12ce7b7a933ab4e51a4265eec6f3995",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/range-search/.baseline.json",
-        "sha256": "9dbb89d5831c5ee0576fdcb99de2003f6dff09457110f51ab1337ed799c3c022"
+        "sha256": "157c37a0128404276023dfb729f3c3d647b1ec81b9b6ba95a261459c56c6cb6e"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/range-search/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/range-search/source.md",
-        "sha256": "2e1ea9bcfe7f3870146ce7d64cace813606fc038cf890888a301dd526388c817"
+        "sha256": "7eaf2ccd7602ff9ac3d0d9f103d2984568e4679ef9dfb376b5b501603b4f2044"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/range-search.md",
-    "sha256": "683d0271e73cbedeb31654deaffbd750ee66665c49739735bc25cc0ee93cde1f"
+    "sha256": "a7625b9b9929ec9022e56ab8867e5e5d7bf40385448b84efb91b1059bba4f906"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/range-search.md",
-      "sha256": "683d0271e73cbedeb31654deaffbd750ee66665c49739735bc25cc0ee93cde1f"
+      "sha256": "a7625b9b9929ec9022e56ab8867e5e5d7bf40385448b84efb91b1059bba4f906"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/range-search.md",
-      "sha256": "de41781584bb3dd078d93d4da0a55362498b97cdee6e5c8ab692e987668bd896"
+      "sha256": "b2e4ae3b577a31fb05a900fa91fe38a76a13b90d5dcd178d38b4b0ee07f55def"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52213996121",
+  "fetch_run_id": "52236726147",
   "reference_record_id": "tocebd142dab6b93cd972041022"
 }

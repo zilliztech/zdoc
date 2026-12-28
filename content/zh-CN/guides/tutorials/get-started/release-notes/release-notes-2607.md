@@ -48,7 +48,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        ## BYOC 支持存储集成及外部 Volume\{#byoc-supports-storage-integrations-and-external-volumes}
+## BYOC 支持存储集成及外部 Volume\{#byoc-supports-storage-integrations-and-external-volumes}
 
         BYOC 现已支持存储集成和外部 Volume 功能。您现在可通过跨账号授权集成对象存储存储桶，并将其设置为外部 Volume。
 

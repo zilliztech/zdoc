@@ -1,37 +1,44 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "9b33a567e69ad340406b3fe665d26cd56f09256b",
-  "dev_baseline_sha": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
+  "last_published_master_sha": "f780abef523a692f55dedaf83f4147074f2eb859",
+  "dev_baseline_sha": "d4f22f4bb12ce7b7a933ab4e51a4265eec6f3995",
   "route": "mixed",
   "sites": {
     "en": {
-      "affected": true,
-      "published": true,
-      "rebuild_all": true,
+      "affected": false,
+      "published": false,
+      "rebuild_all": false,
       "toc_changed": false,
-      "needs_upstream_milvus_repo": true,
+      "needs_upstream_milvus_repo": false,
       "shared_pages": [],
-      "cloud_pages": [],
-      "toc_tree_sha256": "31267d1de0f93237ef9b4ac38a37cf697492101ecfd12cd673cf0035fd5da8e0",
-      "shared_skipped": false,
-      "shared_outcomes": {
-        "success": 134
-      },
-      "cloud_outcomes": {
-        "success": 303
-      }
+      "cloud_pages": []
     },
     "zh-CN": {
       "affected": true,
       "published": true,
-      "rebuild_all": true,
+      "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": [],
+      "localized_pages": [
+        "decay-ranker-oveview",
+        "filtered-search",
+        "jieba-tokenizer",
+        "json-filtering-operators",
+        "load-release-collections",
+        "minhash-lsh",
+        "range-search",
+        "release-notes-2508",
+        "release-notes-2601",
+        "release-notes-2605",
+        "release-notes-2606",
+        "release-notes-2607",
+        "standard-tokenizer"
+      ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "success": 367
+        "reused": 354,
+        "success": 13
       }
     }
   },
-  "updated_at": "2026-12-28T03:31:41.371Z"
+  "updated_at": "2026-12-28T06:27:42.341Z"
 }

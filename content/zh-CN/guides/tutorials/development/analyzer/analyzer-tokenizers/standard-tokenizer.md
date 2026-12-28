@@ -52,6 +52,23 @@ Zilliz Cloud 中的 `standard` 分词器将连续的 Unicode 字母和数字字�
 | `version①.¾` | `["version①", "¾"]` |
 | `Hello,World!` | `["Hello", "World"]` |
 
+<NextChannel action="include">
+
+### 可选的 UAX #29 分词\{#optional-uax-29-word-segmentation}
+
+`standard` 分词器在兼容 Milvus v3.0.x 的集群上接受一个 `uax29` 标志。该标志将 Token 边界切换为 [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/) 中定义的词边界。该标志默认禁用，因此未使用该标志的配置会保留上文描述的边界。
+
+| 配置 | 输入 | 输出 Token |
+| --- | --- | --- |
+| `{"tokenizer": "standard"}`（默认） | `dog's 32.3` | `["dog", "s", "32", "3"]` |
+| `{"tokenizer": {"type": "standard", "uax29": true}}` | `dog's 32.3` | `["dog's", "32.3"]` |
+
+UAX #29 模式会将缩写（`dog's`）和十进制数字（`32.3`）等序列保留为单个 Token。Token 边界决定 Token 位置，进而影响短语匹配和邻近匹配。字段创建后，Analyzer 设置即固定，因此请在导入数据前选择模式。`uax29` 必须为布尔值；任何其他值都会导致 Schema 校验失败。
+
+此参数适用于自定义 Analyzer 配置中的 `standard` 分词器。内置的 [`standard` Analyzer](./standard-analyzer) 始终使用默认边界。
+
+</NextChannel>
+
 ## 配置\{#configuration}
 
 要使用标准分词器配置分析器，请在 `analyzer_params` 中将 `tokenizer` 设置为 `standard`。 
@@ -138,9 +155,125 @@ analyzerParams='{
 </TabItem>
 </Tabs>
 
-标准分词器可以与一个或多个过滤器结合使用。例如，以下代码定义了一个使用 Standard 分词器和 Lowercase 过滤器的分析器：  
+<NextChannel action="include">
+
+上例使用了字符串简写形式，该形式始终使用默认边界。要启用 UAX #29 分词，请将分词器作为对象传入，将 `type` 设置为 `standard`，并将 `uax29` 设置为 `true`：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": True
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "standard");
+    put("uax29", true);
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":  "standard",
+        "uax29": true,
+    },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "standard"},
+        {"uax29", true}
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true,
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "standard",
+        ["uax29"] = true
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "standard",
+    "uax29": true
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
+
+`standard` 分词器可以与一个或多个过滤器结合使用。例如，以下代码定义了一个使用 `standard` 分词器和 `lowercase` 过滤器的 Analyzer：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
 <TabItem value='python'>
 
 ```python

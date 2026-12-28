@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "98bd6eee3f39bb3dcda2cb6a22894d45a1258d19919f7d96d232d8953477e01e",
+  "effective_sha256": "28936335a845d19398392f78dc1835fc468d4d93e9d6c27642c82c3e3e448582",
   "pages": [
     {
       "page": "access-control-overview",
@@ -483,7 +483,7 @@
       "page": "decay-ranker-oveview",
       "page_url": "tutorials/development/function/reranking-functions/decay-rankers/decay-ranker-oveview",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/decay-ranker-oveview.json",
-      "output_sha256": "ca4d8b18982450e071264fe2e6d6d5d89f26f95aa95050a082379e6b079a33c1"
+      "output_sha256": "d72940f60961bb84a353263d7b4bd233789db29b9e9c7922213d4eb02aa93934"
     },
     {
       "page": "decompounder-filter",
@@ -693,7 +693,7 @@
       "page": "filtered-search",
       "page_url": "tutorials/development/search-and-query/filtered-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/filtered-search.json",
-      "output_sha256": "0d3ea2a11a8a63262ac07ea25ea9f21d356a25e6925f72c9fe4e36c5c857d2b1"
+      "output_sha256": "738276b9c6ed75164e23dcc6b09eadedbdb1fc52b6882fd1cdd12aacc9c1f1b9"
     },
     {
       "page": "filtered-search-with-struct-arrays",
@@ -885,7 +885,7 @@
       "page": "jieba-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/jieba-tokenizer.json",
-      "output_sha256": "3cd37f92311d07afe82e41d2971bd9170c88cd3fe6787c6b6601fd9bb43edfb6"
+      "output_sha256": "9c072917bdbdff76b390948b83ba32042a73eff3e74b3f53cd5a467020dd5ebe"
     },
     {
       "page": "job-center",
@@ -903,7 +903,7 @@
       "page": "json-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/json-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-filtering-operators.json",
-      "output_sha256": "beb5f8f7f0f7ed6db636d4449072e366fa41ae4f9e0e1bdef0d1c2af29b4154a"
+      "output_sha256": "fbf251811209efba0525299ce927237c504d604ae698f341cebb2320c8d24fd9"
     },
     {
       "page": "json-indexing",
@@ -975,7 +975,7 @@
       "page": "load-release-collections",
       "page_url": "tutorials/development/collection/load-release-collections",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/load-release-collections.json",
-      "output_sha256": "b754dedca9947ac27ec55ac24f32f7d03d9045b69c8aacf479006a8a89655805"
+      "output_sha256": "fd81da4cbe6d9c82a008c1b7b229ee105eb07e7fe9b31580b67a5e71d367939c"
     },
     {
       "page": "lowercase-filter",
@@ -1203,7 +1203,7 @@
       "page": "minhash-lsh",
       "page_url": "tutorials/development/index/vector-index/minhash-lsh",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/minhash-lsh.json",
-      "output_sha256": "8c439de0613f9bdf0dadb702a1ade60c9dd956b6014124a38591df6929edc26b"
+      "output_sha256": "d25911a251314bdef0158653fdce531058d4b7326bbf83c9616530664cbabc0a"
     },
     {
       "page": "modify-collections",
@@ -1377,7 +1377,7 @@
       "page": "range-search",
       "page_url": "tutorials/development/search-and-query/range-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/range-search.json",
-      "output_sha256": "683d0271e73cbedeb31654deaffbd750ee66665c49739735bc25cc0ee93cde1f"
+      "output_sha256": "a7625b9b9929ec9022e56ab8867e5e5d7bf40385448b84efb91b1059bba4f906"
     },
     {
       "page": "range-search-with-struct-arrays",
@@ -1545,7 +1545,7 @@
       "page": "release-notes-2607",
       "page_url": "tutorials/get-started/release-notes/release-notes-2607",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2607.json",
-      "output_sha256": "6d1f6a2427182de301187e5c2cf944ca7784380e5074a75db229cabc638d4ae0"
+      "output_sha256": "1cba98e9d1dad40f65e646d0c30f023f0516396f66d86a34881447ba1b765fc7"
     },
     {
       "page": "release-notes-2609",
@@ -1797,7 +1797,7 @@
       "page": "standard-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/standard-tokenizer.json",
-      "output_sha256": "2504eb453dfe7f339813f8bc7394c53e465fa5e8e18e0871a9208c7e5d089204"
+      "output_sha256": "df8d8cd3c744e60578bcc7bd4e8a89340c5995557e585f9ecf87b2260f5e8879"
     },
     {
       "page": "stemmer-filter",
