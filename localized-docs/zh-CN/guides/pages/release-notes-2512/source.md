@@ -59,7 +59,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Volume GA（曾用名 Stage）{#volume-ga-formerly-stage}\{#volume-ga-formerly-stage}
+        ## Volume GA（曾用名 Stage）\{#volume-ga-formerly-stage}
 
         本次发布也带来了 **Stage** 特性的 GA，并将该特性正式命名为 **Volume**。作为托管在 Zilliz Cloud 上用于存储结构化表格及非结构化数据 Collection 的存储对象，Volume 将成为可扩展数据接入和 ETL 工作流的统一数据层。
 

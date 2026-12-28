@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "43d55a1f59daca710dc99114cd9dcc339d55e11fb78e5077affb50dd3e875ecb",
+    "source_sha256": "67eb96021e7e34fe50a815e2981af6f7d6f836a101f3d852a49e4222337607f5",
     "reviewed_pr": 1,
     "updated_at": "2026-12-28T00:12:22.622Z"
   },
@@ -41,7 +41,7 @@
     {
       "anchor": "volume-ga-formerly-stage",
       "en_sha256": "95de65f3652767636c211a6bb9729dc110d0183c021a90903d36babd5377be73",
-      "zh_sha256": "9d5023246e3b86879d1cc0456aabf3320e22bcc60093eb3aee6a07b7446bd076",
+      "zh_sha256": "e0b2328cd1086e38e4fcc1430f97af3218a3885ba97cfa7aa0299b97015fef7e",
       "code_blocks": []
     },
     {
