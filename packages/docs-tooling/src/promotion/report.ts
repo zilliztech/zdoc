@@ -125,14 +125,15 @@ export function renderMarkdown(report: Inventory) {
     lines.push('')
   }
   for (const group of features) {
-    const label = '[' + group.id + '](' + blob(master, 'releases/features/' + group.id + '.yaml') + ')'
+    const binding = group.targets.flatMap(id => byId.get(id)!.bindings).find(b => b.feature === group.id)
+    const label = '[' + group.id + '](' + blob(binding?.revision ?? master, 'releases/features/' + group.id + '.yaml') + ')'
     summary(label + ' · 未排期' + (group.targets.length > 1 ? ' · 共用开关' : ''), group.targets)
   }
   if (unassigned.length) summary('未归组', unassigned)
   for (const row of targets) {
     lines.push('### ' + row.page, '')
     const links = row.bindings.map(b => '[' + b.kind + (b.feature ? ' ' + b.feature : '') + '](' +
-      blob(master, b.file, b.line) + ')')
+      blob(b.revision ?? master, b.file, b.line) + ')')
     lines.push(['[源文件](' + blob(master, row.file) + ')', ...links].join(' · '), '')
     for (const view of row.views) lines.push(...renderView(view, dev))
   }

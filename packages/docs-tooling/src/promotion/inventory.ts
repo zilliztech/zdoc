@@ -1,8 +1,10 @@
 import { parseArgs } from 'node:util'
 import { pinned, readGit } from '../features/adapters/pilot.ts'
-import { readGuideOutputs } from './outputs.ts'
+import { cloudPublicationPath } from '../cloud-docs/core/handoff/receipt.ts'
+import { readAuthority, readGuideOutputs } from './outputs.ts'
 import { buildInventory, renderMarkdown } from './report.ts'
 import { scanGuides } from './sources.ts'
+import type { GuideScan, GuideSource, ScanIssue } from './types.ts'
 
 function options([action, ...args]: string[]) {
   const usage = new Error('Usage: promotion inventory --master <commit> --dev <commit> [--format json|markdown]')
@@ -23,6 +25,55 @@ function options([action, ...args]: string[]) {
   }
 }
 
+// A promotion can remove the final marker from master before dev has published
+// the change. Include the last published candidates when inspecting master.
+function guideInventory(root: string, master: string, dev: string) {
+  const authority = readAuthority(root, dev)
+  const published = authority?.master_commit
+  const issues: ScanIssue[] = []
+  let previous: GuideScan | undefined
+  if (!published) {
+    issues.push({ file: cloudPublicationPath(), reason: '缺少有效的英文发布记录，无法核对尚未同步的旧标记' })
+  } else if (published !== master) {
+    try {
+      previous = scanGuides(root, published)
+      if (previous.issues.length) {
+        issues.push({ file: cloudPublicationPath(), reason: '上次发布的部分来源无法核对' })
+      }
+    } catch {
+      issues.push({ file: cloudPublicationPath(), reason: '无法读取上次发布的源提交 ' + published })
+    }
+  }
+  const old = new Map<string, GuideSource>(previous?.sources.map(row => [row.page, row]))
+  const scan = scanGuides(root, master, new Set(old.keys()))
+  scan.issues.push(...issues)
+  for (const source of scan.sources) {
+    const before = old.get(source.page)
+    for (const binding of before?.bindings ?? []) {
+      const retained = source.bindings.some(b => b.kind === binding.kind && b.feature === binding.feature)
+      if (!retained) source.bindings.push({ ...binding, revision: published })
+    }
+  }
+  const found = new Set(scan.sources.map(row => row.page))
+  for (const missing of old.values()) {
+    if (found.has(missing.page)) continue
+    scan.issues.push({ file: missing.file, reason: '上次发布仍有通道标记，本次未找到可核对的页面' })
+  }
+  return buildInventory(master, dev, scan, source => {
+    const before = old.get(source.page)
+    const outputs = readGuideOutputs(root, dev, source, authority)
+    if (!before) return outputs
+    // The receipt can stay at "current" while one product route changes.
+    return outputs.map((view, index) => {
+      const prior = before.publish.find(target => target.manual === view.manual)
+      if (view.status === 'verified' && prior && prior.routeChannel !== source.publish[index].routeChannel) {
+        return { manual: view.manual, path: view.path, status: 'waiting-sync' as const, reason: '该产品的目录通道尚未同步' }
+      }
+      return view
+    })
+  })
+}
+
 export function inventoryCommand(root: string, argv: string[]) {
   const { master, dev, format } = options(argv)
   for (const [name, sha] of Object.entries({ master, dev })) {
@@ -33,7 +84,6 @@ export function inventoryCommand(root: string, argv: string[]) {
     }
     throw new Error('Expected an available ' + name + ' commit')
   }
-  const scan = scanGuides(root, master)
-  const report = buildInventory(master, dev, scan, source => readGuideOutputs(root, dev, source))
+  const report = guideInventory(root, master, dev)
   return format === 'markdown' ? renderMarkdown(report) : JSON.stringify(report, null, 2) + '\n'
 }

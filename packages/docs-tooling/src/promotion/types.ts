@@ -5,7 +5,8 @@ export interface GuideSource {
   page: string
   file: string
   sourceSha256: string
-  publish: CloudPublishTarget[]
+  /** Mixed product routes may differ from the channel on the shared receipt. */
+  publish: (CloudPublishTarget & { routeChannel?: CloudReleaseChannel })[]
   channel: CloudReleaseChannel
   /** Body declarations only, for comparison with the page receipt. */
   activeFeatures: { current: string[]; next: string[] }
@@ -14,6 +15,8 @@ export interface GuideSource {
     file: string
     feature?: string
     line?: number
+    /** Present only for a removed binding that still governs the published page. */
+    revision?: string
   }[]
 }
 

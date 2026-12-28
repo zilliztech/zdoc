@@ -4,8 +4,19 @@ import { spawnSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
-import { alpha, pending, repository, samplePage, samplePath } from '../../features/testing/release-fixture.ts'
+import { alpha, pending, released, repository, samplePage, samplePath } from '../../features/testing/release-fixture.ts'
 import { inventoryCommand } from '../inventory.ts'
+
+const record = 'generated/en/manifests/cloud-pages/guides/sample.json'
+const publication = 'generated/en/manifests/cloud-pages/guides/_publication.json'
+function authority(master: string, output: { manual: string; path: string; sha256: string }) {
+  return JSON.stringify({
+    schema_version: 1, locale: 'en', group: 'guides', master_commit: master, dev_baseline_commit: null,
+    cache_eligible: true, pages: [{
+      page_url: 'tutorials/sample', page: 'sample', status: 'published', record, outputs: [output],
+    }],
+  })
+}
 
 function sha(text: string) {
   return createHash('sha256').update(text).digest('hex')
@@ -48,8 +59,9 @@ it('runs the public command against pinned objects, keeping the checkout, refs a
   }
   const dev = commit({
     [output]: body,
-    'generated/en/manifests/cloud-pages/guides/sample.json': JSON.stringify(receipt),
+    [record]: JSON.stringify(receipt), [publication]: authority(master, receipt.outputs[0]),
   })
+  const promoted = commit({ [alpha]: released })
   writeFileSync(join(root, source), 'uncommitted change')
   writeFileSync(join(root, output), 'uncommitted output')
   const state = () => [git(['show-ref']), git(['status', '--porcelain']), git(['diff'])]
@@ -69,5 +81,45 @@ it('runs the public command against pinned objects, keeping the checkout, refs a
   const markdown = inventoryCommand(root, [...args, '--format', 'markdown'])
   expect(markdown).toContain('+Preview')
   expect(markdown).not.toContain('uncommitted')
+  const waiting = JSON.parse(inventoryCommand(root, ['inventory', '--master', promoted, '--dev', dev]))
+  expect(waiting.targets).toMatchObject([{ page: 'sample', views: [{ status: 'waiting-sync' }] }])
+  expect(waiting.features).toMatchObject([{ id: 'alpha' }])
   expect(state()).toEqual(before)
 }, 40_000)
+
+it('retains a removed whole-page gate until publication catches up', () => {
+  const { root, commit } = repository()
+  const toc = 'toc/en/guides/access.yaml'
+  const text = '# Sample\n\nText'
+  const published = commit({
+    ...samplePage, [samplePath + 'source.md']: text,
+    'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+    [toc]: 'pages: [{page: sample, channel: next}]',
+  })
+  const body = '---\nchannel: next\n---\n\n' + text
+  const output = { path: 'content/en/guides/tutorials/sample.md', manual: 'guides', sha256: sha(body) }
+  const dev = commit({
+    [output.path]: body, [publication]: authority(published, output),
+    [record]: JSON.stringify({
+      schema_version: 1, page_id: 'sample', master_sha: published, dev_commit: null, channel: 'next',
+      source_sha256: sha(text), shared_config_sha256: 'f'.repeat(64),
+      outputs: [{ ...output, channels: { current_sha256: sha(text), next_sha256: sha(text) } }],
+    }),
+  })
+  const master = commit({ [toc]: 'pages: [sample]' })
+  const args = ['inventory', '--master', master, '--dev', dev]
+  expect(JSON.parse(inventoryCommand(root, args)).targets).toMatchObject([
+    { page: 'sample', views: [{ status: 'waiting-sync' }], bindings: [{ kind: 'channel', revision: published }] },
+  ])
+  expect(inventoryCommand(root, [...args, '--format', 'markdown'])).toContain(published + '/' + toc)
+  const updated = { ...output, sha256: sha(text) }
+  const current = commit({
+    [output.path]: text, [publication]: authority(master, updated),
+    [record]: JSON.stringify({
+      schema_version: 1, page_id: 'sample', master_sha: master, dev_commit: null, channel: null,
+      source_sha256: sha(text), shared_config_sha256: 'f'.repeat(64),
+      outputs: [{ ...updated, channels: { current_sha256: sha(text), next_sha256: sha(text) } }],
+    }),
+  })
+  expect(JSON.parse(inventoryCommand(root, [...args.slice(0, -1), current])).targets).toEqual([])
+})

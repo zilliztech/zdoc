@@ -205,3 +205,111 @@ it('does not let an unrelated file or invalid directory erase other targets or l
   expect(result.issues).toHaveLength(2)
   expect(JSON.stringify(result)).not.toMatch(/Sensitive|secret/)
 })
+
+it('restricts publish targets to active compiled mounts for whole-page and body gates', () => {
+  const { root, commit } = repository()
+  const result = scanGuides(root, commit({
+    [alpha]: pending,
+    ...navigation(`  - {page: preview, targets: [saas], channel: next}
+  - {page: preview, targets: [paas], status: hidden}
+  - {group: BYOC, targets: [paas], pages: [body]}`),
+    ...page('preview', '', true), ...page('body', block('alpha'), true),
+  }))
+  expect(result.issues).toEqual([])
+  expect(result.sources.map(({ page, channel, publish }) => ({ page, channel, publish }))).toEqual([
+    { page: 'body', channel: null, publish: [{ manual: 'guides-byoc', path: 'other/body' }] },
+    { page: 'preview', channel: 'next', publish: [{ manual: 'guides', path: 'tutorials/preview' }] },
+  ])
+})
+
+it('retains product-specific page gates when the shared receipt channel is current', () => {
+  const { root, commit } = repository()
+  const result = scanGuides(root, commit({
+    ...navigation(`  - {page: added, targets: [saas], channel: next}
+  - {page: added, targets: [paas], channel: current}
+  - {page: swapped, targets: [paas], channel: retire-in-next}
+  - {page: swapped, targets: [saas], channel: next}`),
+    ...page('added', '', true), ...page('swapped', '', true),
+  }))
+  expect(result.issues).toEqual([])
+  expect(result.sources.map(({ page, channel, publish, bindings }) => ({ page, channel, publish, bindings }))).toEqual([
+    {
+      page: 'added', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2 }],
+      publish: [{ manual: 'guides', path: 'tutorials/added', routeChannel: 'next' },
+        { manual: 'guides-byoc', path: 'other/added' }],
+    },
+    {
+      page: 'swapped', channel: null,
+      bindings: [{ kind: 'channel', file: toc, line: 4 }, { kind: 'channel', file: toc, line: 5 }],
+      publish: [{ manual: 'guides', path: 'tutorials/swapped', routeChannel: 'next' },
+        { manual: 'guides-byoc', path: 'other/swapped', routeChannel: 'retire-in-next' }],
+    },
+  ])
+})
+
+it('distinguishes gated routes from navigation-only retirements, paired moves and shortcuts', () => {
+  const { root, commit } = repository()
+  const result = scanGuides(root, commit({
+    ...navigation(`  - {page: retiring, targets: [saas], channel: retire-in-next}
+  - {page: retiring, targets: [paas], channel: retire-in-next, nav_only: true}
+  - {page: moved, channel: retire-in-next}
+  - {page: moved, channel: next}
+  - {page: linked, channel: retire-in-next}
+  - {label: Moved, link: linked, targets: [saas], channel: next}
+  - {group: Hosted, targets: [saas], channel: next, pages: [mixed]}
+  - {group: Self, targets: [paas], channel: retire-in-next, pages: [mixed]}
+  - {page: mixed, targets: [paas], channel: next}`),
+    ...page('retiring', '', true), ...page('moved'), ...page('linked'), ...page('mixed', '', true),
+  }))
+  expect(result.issues).toEqual([])
+  expect(result.sources.map(({ page, channel, publish, bindings }) => ({ page, channel, publish, bindings }))).toEqual([
+    {
+      page: 'mixed', channel: null, bindings: [{ kind: 'channel', file: toc, line: 8 }],
+      publish: [{ manual: 'guides', path: 'tutorials/mixed', routeChannel: 'next' },
+        { manual: 'guides-byoc', path: 'other/mixed' }],
+    },
+    {
+      page: 'retiring', channel: 'retire-in-next', bindings: [{ kind: 'channel', file: toc, line: 2 }],
+      publish: [{ manual: 'guides', path: 'tutorials/retiring' },
+        { manual: 'guides-byoc', path: 'other/retiring', routeChannel: null }],
+    },
+  ])
+})
+
+it('optionally looks up requested active ungated pages without inventing bindings or reviving hidden pages', () => {
+  const { root, commit } = repository()
+  const master = commit({
+    [alpha]: released,
+    ...navigation(`  - {page: plain, targets: [paas]}
+  - {page: preview, channel: next}
+  - {page: hidden, status: hidden}
+  - other`),
+    ...page('plain', block('alpha'), true), ...page('preview'), ...page('hidden'), ...page('other'), ...page('orphan'),
+  })
+  const normal = scanGuides(root, master)
+  expect(normal.sources.map(item => item.page)).toEqual(['preview'])
+  const result = scanGuides(root, master, new Set(['plain', 'preview', 'hidden', 'missing', 'orphan']))
+  expect(result.issues).toEqual([])
+  expect(result.pagesScanned).toBe(normal.pagesScanned)
+  expect(result.sources.map(item => item.page)).toEqual(['plain', 'preview'])
+  expect(result.sources[0]).toMatchObject({
+    channel: null, bindings: [], activeFeatures: { current: ['alpha'], next: ['alpha'] },
+    publish: [{ manual: 'guides-byoc', path: 'other/plain' }],
+  })
+  expect(result.sources[1]).toEqual(normal.sources[0])
+})
+
+it('keeps a BYOC preview separate from a SaaS-only release sidebar move', () => {
+  const { root, commit } = repository()
+  const result = scanGuides(root, commit({
+    ...navigation('  - {page: release, targets: [paas], channel: next}'),
+    'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]\nextra_sidebars: {releasesSidebar: releases.yaml}',
+    'toc/en/guides/releases.yaml': 'pages: [{page: release, channel: retire-in-next, nav_only: true}]',
+    ...page('release', '', true),
+  }))
+  expect(result.issues).toEqual([])
+  expect(result.sources).toMatchObject([{
+    page: 'release', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2 }],
+    publish: [{ manual: 'guides' }, { manual: 'guides-byoc', routeChannel: 'next' }],
+  }])
+})

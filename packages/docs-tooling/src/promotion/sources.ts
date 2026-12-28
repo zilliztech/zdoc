@@ -1,6 +1,6 @@
 import { DEFAULT_CLOUD_BETA_VALUES } from '../cloud-docs/adapters/fs-reader.ts'
 import { parseCloudPageConfig } from '../cloud-docs/core/config.ts'
-import { sha256Hex } from '../cloud-docs/core/types.ts'
+import { sha256Hex, type CloudReleaseChannel } from '../cloud-docs/core/types.ts'
 import { decode, readGit, revision } from '../features/adapters/pilot.ts'
 import { parseFeatureBlocks } from '../features/parser.ts'
 import { projectFeatures } from '../features/project.ts'
@@ -10,10 +10,11 @@ import { maskCodeAndCommentsWithRanges, stripBlockquotePrefix } from '../localiz
 import { parseYaml } from '../shared-docs/core/yaml.ts'
 import { createTocIdFactory, parsePageYamlMeta } from '../toc/adapters/control-plane-blobs.ts'
 import { decodeGitBlobs } from '../toc/adapters/git-blobs.ts'
-import { compileToc } from '../toc/core/compile.ts'
+import { compileToc, intersectTargets } from '../toc/core/compile.ts'
 import { buildTocControlPlaneView } from '../toc/core/control-plane.ts'
 import { isSafeSectionFileName, isValidTocPageId, parseTocIndexYaml, parseTocSectionYaml } from '../toc/core/schema.ts'
-import type { TocNode, TocPageMetadata, TocSectionDocument, TocTreeDocument } from '../toc/core/types.ts'
+import { manualToTarget, TOC_TARGETS } from '../toc/core/types.ts'
+import type { TocCompileResult, TocNode, TocPageMetadata, TocSectionDocument, TocTarget, TocTreeDocument } from '../toc/core/types.ts'
 import { CHANNEL_DIRECTIVE_PATTERNS, validateToc } from '../toc/core/validate-toc.ts'
 import type { GuideScan, GuideSource, ScanIssue } from './types.ts'
 
@@ -169,11 +170,26 @@ function navigation(files: Map<string, string>, catalog: FeatureCatalog, issues:
   return { site: 'en', index, sections, extraSidebars, allYamlFiles } satisfies TocTreeDocument
 }
 
-// Compilation determines visibility. Keep the original binding separately so
-// an inferred channel never turns a native feature into an ungrouped legacy gate.
-function pageBindings(tree: TocTreeDocument) {
+// A shared receipt has one channel, but the compiler gates each product route
+// independently and keeps paired moves and navigation-only retirements live.
+function productRoutes(compiled: TocCompileResult) {
+  const next = new Set(compiled.expectedChannelRoutes.nextRoutes)
+  const retired = new Set(compiled.expectedChannelRoutes.retiredRoutes)
+  const routes = new Map<string, Partial<Record<TocTarget, CloudReleaseChannel>>>()
+  for (const { pageId, target, route, hidden } of compiled.pageBindings) {
+    if (hidden) continue
+    const products = routes.get(pageId) ?? {}
+    products[target] = next.has(route) ? 'next' : retired.has(route) ? 'retire-in-next' : null
+    routes.set(pageId, products)
+  }
+  return routes
+}
+
+// Trace each gated route to the author declaration, including inherited gates.
+// An inferred channel must not turn a native feature into a legacy gate.
+function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRoutes>) {
   const gates = new Map<string, Binding[]>()
-  function visit(file: string, nodes: readonly TocNode[], parent?: Binding) {
+  function visit(file: string, nodes: readonly TocNode[], scope?: readonly TocTarget[], parent?: Binding) {
     for (const node of nodes) {
       if (node.kind === 'link' || (node.kind === 'page' && node.status === 'hidden')) continue
       const { line, channel } = node
@@ -183,11 +199,21 @@ function pageBindings(tree: TocTreeDocument) {
       else if (node.kind === 'page' && node.retired_by) gate = { kind: 'retired_by', file, line, feature: node.retired_by }
       else if (channel) gate = { kind: 'channel', file, line }
       const page = node.kind === 'page' ? node.page : node.index
-      if (page && gate) gates.set(page, [...(gates.get(page) ?? []), gate])
-      if (node.kind === 'group') visit(file, node.pages, gate)
+      const targets = intersectTargets(scope, node.targets) ?? TOC_TARGETS
+      if (page && gate && targets.some(target => routes.get(page)?.[target])) {
+        gates.set(page, [...(gates.get(page) ?? []), gate])
+      }
+      if (node.kind === 'group') visit(file, node.pages, targets, gate)
     }
   }
-  for (const [file, section] of [...tree.sections, ...tree.extraSidebars]) visit(toc + file, section.pages)
+  for (const { file, targets } of tree.index.sections) {
+    visit(toc + file, tree.sections.get(file)?.pages ?? [], targets)
+  }
+  // compileToc mounts the releases sidebar for just one product.
+  const releases = tree.index.extra_sidebars?.releasesSidebar
+  if (releases) {
+    visit(toc + releases.file, tree.extraSidebars.get(releases.file)?.pages ?? [], [releases.targets?.[0] ?? 'saas'])
+  }
   return gates
 }
 
@@ -229,7 +255,7 @@ function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCat
   return { candidates, metadata }
 }
 
-export function scanGuides(root: string, master: string): GuideScan {
+export function scanGuides(root: string, master: string, includePages: ReadonlySet<string> = new Set()): GuideScan {
   let catalog: FeatureCatalog
   try {
     catalog = revision(root, master).catalog
@@ -261,7 +287,8 @@ export function scanGuides(root: string, master: string): GuideScan {
   }
   const compiled = compileToc({ tree, inventory }, [])
   const view = buildTocControlPlaneView({ tree, inventory, compiled, idFactory: createTocIdFactory() })
-  const gates = pageBindings(tree)
+  const routes = productRoutes(compiled)
+  const gates = pageBindings(tree, routes)
   for (const source of candidates) {
     const entry = view.pagesById.get(source.page)
     if (invalid.has(source.page) || entry?.hidden) continue
@@ -269,11 +296,14 @@ export function scanGuides(root: string, master: string): GuideScan {
       if (source.bindings.length) issues.push({ file: source.file, reason: 'No active TOC mount' })
       continue
     }
-    if (entry.channel !== 'current') {
-      source.channel = entry.channel
-      source.bindings.unshift(...(gates.get(source.page) ?? []))
-    }
-    if (source.bindings.length) sources.push(source)
+    source.channel = entry.channel === 'current' ? null : entry.channel
+    source.publish = source.publish.flatMap(target => {
+      const routeChannel = routes.get(source.page)?.[manualToTarget(target.manual)]
+      if (routeChannel === undefined) return [] // Not mounted for this manual.
+      return [routeChannel === source.channel ? target : { ...target, routeChannel }]
+    })
+    source.bindings.unshift(...(gates.get(source.page) ?? []))
+    if (source.bindings.length || includePages.has(source.page)) sources.push(source)
   }
   return result
 }
