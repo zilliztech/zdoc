@@ -5,6 +5,7 @@ import { renderPage as renderCli } from '../../reference/cli/cliGen.js'
 import { renderPage as renderSdk } from '../../reference/cloud-sdk/cloudSdkGen.js'
 import { renderPage as renderTerraform } from '../../reference/terraform/terraformGen.js'
 import { readFiles } from '../git.ts'
+import { buildInventory } from '../report.ts'
 import { scanReferenceManuals } from '../reference-manuals.ts'
 
 vi.mock('../git.ts', () => ({ readFiles: vi.fn() }))
@@ -86,7 +87,7 @@ it('retains separate commands, field pointers, localized prose and fenced direct
   expect(evidence).not.toMatch(/next-channel-start|NextChannel include/)
 })
 
-it('checks whole-page gates, localized rendering and full-page bytes before abbreviating additions', () => {
+it('passes the full added page to the report for its fingerprint and line counts', () => {
   const service = {
     ...landing, kind: 'service', mount: 'acl', file: 'services/acl.md', slug: '/cloud-sdk/services/acl',
     title: 'ACL', order: 1, plane: 'global', clientClass: 'AclClient', module: 'sdk.acl',
@@ -106,8 +107,13 @@ it('checks whole-page gates, localized rendering and full-page bytes before abbr
   expect(cloud).toMatchObject({ source: 'Cloud SDK', scanned: 2, issues: [] })
   expect(cloud.candidates.map(c => c.label)).toEqual(['index', 'acl'])
   expect(cloud.candidates[0].evidence.join(' ')).toContain('landing.json#L1 /nextChannel')
-  expect(cloud.candidates[0].views[0]).toMatchObject({ status: 'verified', current: '', next: '# Cloud SDK\n\nSDK manual' })
-  expect(cloud.candidates[0].evidence.join(' ')).toMatch(/SHA-256 [0-9a-f]{64}/u)
+  const body = pages[en + 'cloud-sdk/index.md'].split('---\n\n')[1]
+  expect(body.length).toBeGreaterThan(360)
+  expect(cloud.candidates[0].views[0]).toMatchObject({ status: 'verified', current: '', next: body })
+  const report = buildInventory(master, dev, { pagesScanned: 0, sources: [], issues: [] }, () => [], [cloud])
+  expect(report.sources[0].candidates[0].views[0]).toMatchObject({
+    nextSha256: sha256Hex(body), diff: { addedLines: body.split('\n').length, removedLines: 0 },
+  })
   expect(tf).toMatchObject({ source: 'Terraform', scanned: 1, issues: [] })
   expect(tf.candidates[0].views[1]).toMatchObject({ status: 'verified', current: '', next: expect.stringContaining('手册') })
   pages[en + 'cloud-sdk/index.md'] += '\nold appendix'
@@ -205,13 +211,18 @@ it('does not accept matching dev bytes from stale reviewed English or a missing 
 
 it('checks the preserved English overview and ignores generated leftovers in master', () => {
   const path = en + 'cli/cli/Overview.md'
-  const text = '---\nchannel: retire-in-next\n---\n\n# CLI overview\n'
+  const body = '# CLI overview\n\nStart here.\n\n' + 'An example\n'.repeat(100)
+  const text = '---\nchannel: retire-in-next\n---\n\n' + body
   const [result] = scan({
     [cli]: group({ ...command, examples: 'ordinary' }), [path]: text, [en + output]: text,
   }, { [path]: text })
   expect(result).toMatchObject({ scanned: 2, issues: [], candidates: [{
-    file: path, views: [{ language: 'en', status: 'verified', current: expect.stringContaining('CLI overview'), next: '' }],
+    file: path, views: [{ language: 'en', status: 'verified', current: body, next: '' }],
   }] })
+  const report = buildInventory(master, dev, { pagesScanned: 0, sources: [], issues: [] }, () => [], [result])
+  expect(report.sources[0].candidates[0].views[0]).toMatchObject({
+    currentSha256: sha256Hex(body), diff: { addedLines: 0, removedLines: body.split('\n').length },
+  })
 })
 
 it('keeps a directive that has disappeared from the source until the generated text catches up', () => {
@@ -223,4 +234,106 @@ it('keeps a directive that has disappeared from the source until the generated t
   ] }])
   const [fresh] = scan(inputs, { [en + output]: renderCli(promoted, 'en') })
   expect(fresh.candidates).toEqual([])
+})
+
+it('reports a missing Terraform example before selecting pages, even if it held the only gate', () => {
+  const file = 'examples/provider/provider.tf'
+  const page = { ...provider, nextChannel: undefined, example: { language: 'terraform', file } }
+  const inputs = { [terraform + 'provider.json']: JSON.stringify(page) }
+  const missing = scan(inputs)[2]
+  expect(missing).toMatchObject({ scanned: 1, candidates: [], issues: [
+    { file: terraform + file, reason: expect.stringContaining('示例') },
+  ] })
+  const ungated = scan({ ...inputs, [terraform + file]: 'provider "zillizcloud" {}' })[2]
+  expect(ungated).toMatchObject({ scanned: 1, candidates: [], issues: [] })
+})
+
+function sdkFixture() {
+  const identity = 'acl#add_acl_group_role'
+  const method = {
+    ...landing, kind: 'method', mount: 'acl', name: 'add_acl_group_role', file: 'services/acl/add_acl_group_role.md',
+    slug: '/cloud-sdk/services/acl/add_acl_group_role', order: 2, title: 'add_acl_group_role', signatureClass: 'AclClient',
+    example: 'client.acl.add_acl_group_role()', generated: true, docstring: 'Method details.', summary: 'Grant a role.',
+    params: [{ name: 'group_id', variadic: false, annotation: 'str', default: null, plumbing: false, description: 'SCIM group ID.' }],
+    http: null, restAnchor: null, iterVariant: null, pagination: null, returns: null,
+  }
+  const reviewed = (text: string) => ({ text, provenance: 'reviewed', sourceHash: sha256Hex(text) })
+  const english = {
+    schemaVersion: '1.0', locale: 'en', summaries: {
+      [landing.slug]: reviewed(landing.summary), [method.slug]: reviewed(method.summary),
+    },
+    docstrings: { [identity]: { text: 'Reviewed details.', provenance: 'reviewed', sourceDocstringSha256: sha256Hex(method.docstring) } },
+    paramDescriptions: { [identity]: { group_id: { ...reviewed(method.params[0].description), text: 'Reviewed group ID.' } } },
+  }
+  const transportParameters = 'Transport details.'
+  const inputs: Record<string, string> = {
+    [sdk + 'landing.json']: JSON.stringify(landing), [sdk + 'i18n/en.json']: JSON.stringify(english),
+    [sdk + 'fragments/transport-parameters.md']: transportParameters,
+  }
+  const pages: Record<string, string> = {}
+  const binding = (text: string) => ({ sourceHash: sha256Hex(text), sourceKind: 'reviewed_english', provenance: 'translated' })
+  for (const [locale, root] of [['en', en], ['zh-CN', zh], ['ja-JP', ja]]) {
+    const translations = {
+      locale, summaries: { [landing.slug]: 'Intro ' + locale, [method.slug]: 'Grant ' + locale },
+      docstrings: { [identity]: 'Details ' + locale }, paramDescriptions: { [identity]: { group_id: 'ID ' + locale } },
+      transportParameters: 'Transport ' + locale,
+    }
+    for (const page of [landing, method]) {
+      pages[root + 'cloud-sdk/' + page.file] = renderSdk(page, locale, translations, null, [landing, method],
+        { transportParameters }, english, 'full')
+    }
+    if (locale === 'en') continue
+    inputs[sdk + 'i18n/' + locale + '.json'] = JSON.stringify(translations)
+    inputs[sdk + 'i18n/' + locale + '.provenance.json'] = JSON.stringify({
+      schemaVersion: '1.0', locale, entries: {
+        ['summary:' + landing.slug]: binding(landing.summary), ['summary:' + method.slug]: binding(method.summary),
+        ['docstring:' + identity]: binding('Reviewed details.'), ['param:' + identity + '#group_id']: binding('Reviewed group ID.'),
+        transportParameters: binding(transportParameters),
+      },
+    })
+  }
+  function check() {
+    inputs[sdk + 'services/acl/add_acl_group_role.json'] = JSON.stringify(method)
+    const [, cloud] = scan(inputs, pages)
+    const intro = cloud.candidates.find(c => c.label === 'index')!
+    expect(intro.views.map(v => v.status)).toEqual(['verified', 'verified', 'verified'])
+    return cloud.candidates.find(c => c.label === identity)!.views
+  }
+  return { inputs, pages, method, check }
+}
+
+it.each(['group_id', 'docstring'])('rejects a stale English %s hidden by reviewed prose without losing other pages', field => {
+  const { method, check } = sdkFixture()
+  expect(check().every(v => v.status === 'verified')).toBe(true)
+  if (field === 'group_id') method.params[0].description += ' Updated.'
+  else method.docstring += ' Updated.'
+  const views = check()
+  expect(views.every(v => v.status === 'unverified' && v.reason.includes(field))).toBe(true)
+})
+
+it('isolates a missing or stale translation provenance entry to its own language and page', () => {
+  const { inputs, check } = sdkFixture()
+  const path = sdk + 'i18n/zh-CN.provenance.json'
+  const provenance = JSON.parse(inputs[path])
+  const key = 'param:acl#add_acl_group_role#group_id'
+  for (const hash of [sha256Hex('old'), 'invalid']) {
+    provenance.entries[key].sourceHash = hash
+    inputs[path] = JSON.stringify(provenance)
+    expect(check().map(v => v.status)).toEqual(['verified', 'unverified', 'verified'])
+  }
+  delete provenance.entries[key]
+  inputs[path] = JSON.stringify(provenance)
+  expect(check()).toMatchObject([
+    { status: 'verified' }, { status: 'unverified', reason: expect.stringContaining(key) }, { status: 'verified' },
+  ])
+})
+
+it('keeps other languages available when a pinned provenance object is unreadable', () => {
+  const { inputs, pages, check } = sdkFixture()
+  check()
+  const path = sdk + 'i18n/zh-CN.provenance.json'
+  const [, cloud] = scan(inputs, pages, path)
+  expect(cloud.issues).toMatchObject([{ file: path }])
+  expect(cloud.candidates).toHaveLength(2)
+  for (const item of cloud.candidates) expect(item.views.map(v => v.status)).toEqual(['verified', 'unverified', 'verified'])
 })

@@ -45,7 +45,9 @@ it('reports unavailable input separately from a scanned source with zero gates',
   const empty = commit()
   const noGates = commit({ [file]: spec({ summary: 'Public', tags, responses: {} }) })
   expect(scanRest(root, empty, empty).issues.length).toBeGreaterThan(0)
-  expect(scanRest(root, noGates, noGates)).toMatchObject({ candidates: [], issues: [], scanned: 1 })
+  const report = scanRest(root, noGates, noGates)
+  expect(report).toMatchObject({ candidates: [], scanned: 1 })
+  expect(report.issues).toContainEqual(expect.objectContaining({ reason: '缺少可核对的 REST 生成页面' }))
 })
 
 it('retains a removed REST marker while its dev sources still carry it', () => {
@@ -56,4 +58,67 @@ it('retains a removed REST marker while its dev sources still carry it', () => {
   expect(report.candidates).toMatchObject([{ revision: dev, rest: { kind: 'operation' } }])
   expect(report.candidates[0].views.every(v => v.status === 'waiting-sync')).toBe(true)
   expect(scanRest(root, master, master).candidates).toEqual([])
+})
+
+it('keeps a removed consumer without duplicating a shared parameter gate', () => {
+  const { root, commit } = repository()
+  const contents = (names: string[]) => JSON.stringify({
+    tags: [{ name: tags[0] }], components: { parameters: { Q: {
+      name: 'q', in: 'query', schema: { type: 'string' }, 'x-next-channel': 'include',
+    } } },
+    paths: Object.fromEntries(names.map(name => [name, { get: { tags, summary: 'Find', responses: {},
+      parameters: [{ $ref: '#/components/parameters/Q' }] } }])),
+  })
+  const dev = commit({ [file]: contents(['/x', '/y']) })
+  const master = commit({ [file]: contents(['/x']) })
+  const { candidates } = scanRest(root, master, dev)
+  expect(candidates).toHaveLength(1)
+  expect(candidates[0].rest?.uses.map(u => u.path)).toEqual(['/x', '/y'])
+  expect(candidates[0].views.filter(v => v.operation === 'GET /y').map(v => v.status))
+    .toEqual(['waiting-sync', 'waiting-sync', 'waiting-sync'])
+})
+
+it('reports an old generated marker after it disappears from both sets of fragments', () => {
+  const { root, commit } = repository()
+  const page = 'content/en/reference/api/restful/restful/v2/demo/demo-v2.mdx'
+  const text = [
+    '---', 'slug: /restful/demo-v2', 'title: "Demo (V2) | RESTful"', 'sidebar_label: "Demo (V2)"',
+    'channel: next', 'sidebar_custom_props:', '  badges: ["post"]', '  channel: next', '---', '# Demo (V2)',
+    "import RestSpecs from '@site/src/components/RestSpecs';",
+    '<RestSpecs specs={specs} endpoint={endpoint} method={method} target="zilliz" lang="en-US" />',
+    'export const specs = ' + JSON.stringify(demo), 'export const endpoint = "/v2/demo"', 'export const method = "post"',
+  ].join('\n')
+  const master = commit({ [file]: spec({ summary: 'Demo', tags, responses: {} }) })
+  const dev = commit({ [page]: text })
+  const report = scanRest(root, master, dev)
+  expect(report.candidates).toMatchObject([{ file: page, revision: dev, views: [{ language: 'en-US', status: 'waiting-sync' }] }])
+  const invalid = commit({ [page]: text.replace('channel: next', 'channel: current') })
+  expect(scanRest(root, master, invalid).issues).toContainEqual(expect.objectContaining({ file: page }))
+  const translated = commit({
+    [page]: text,
+    [page.replace('content/en/', 'content/zh-CN/')]: text.replace('lang="en-US"', 'lang="zh-CN"'),
+    [page.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/')]:
+      text.replace('lang="en-US"', 'lang="ja-JP"'),
+  })
+  const grouped = scanRest(root, master, translated)
+  expect(grouped.candidates).toHaveLength(1)
+  expect(grouped.candidates[0].views.map(v => v.language).sort()).toEqual(['en-US', 'ja-JP', 'zh-CN'])
+  expect(grouped.candidates[0].views.every(v => v.status === 'waiting-sync')).toBe(true)
+  // The generator removes language-specific parameters before indexing a page.
+  const example = (lang: string, name: string, channel: string) => text
+    .replace('channel: next\n', '').replace('  channel: next\n', '').replace('lang="en-US"', 'lang="' + lang + '"')
+    .replace(JSON.stringify(demo), JSON.stringify({ summary: 'Demo', tags, responses: {}, parameters: [
+      { name, in: 'query', schema: { type: 'string' }, 'x-next-channel': channel },
+    ] }))
+  const different = commit({
+    [page]: example('en-US', 'future', 'include'),
+    [page.replace('content/en/', 'content/zh-CN/')]: example('zh-CN', 'legacy', 'exclude'),
+    [page.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/')]:
+      example('ja-JP', 'future', 'include'),
+  })
+  const separate = scanRest(root, master, different).candidates
+  expect(separate.map(c => [c.rest?.uses[0].parameter?.name, c.rest?.channel, c.views.length]))
+    .toEqual([['future', 'include', 2], ['legacy', 'exclude', 1]])
+  const missing = commit({ [file]: null })
+  expect(scanRest(root, master, missing).issues.length).toBeGreaterThan(0)
 })

@@ -3,7 +3,7 @@ import { buildPublicSpec } from '../reference/rest/specBundle.js'
 import { mergeSpecification, resolveRefs } from '../reference/rest/specLoader.js'
 import type { Candidate, DownloadCheck, SourceResult } from './additional.ts'
 import { readFiles } from './git.ts'
-import { indexRestPages, restPageEvidence } from './rest-outputs.ts'
+import { fieldPath, generatedRestOperations, indexRestPages, restPageEvidence } from './rest-outputs.ts'
 import { derivations, folder, fragments } from './rest-provenance.ts'
 import { scanRestSources } from './rest-sources.ts'
 import type { RestGate, RestUse } from './rest-types.ts'
@@ -22,7 +22,14 @@ const assets = [
 ]
 type Spec = { paths: Record<string, Record<string, unknown>> }
 const route = (use: RestUse) => use.method.toUpperCase() + ' ' + use.path
-const gateId = (gate: RestGate) => 'rest/' + gate.file + '#' + gate.pointer
+// Generated parameter indices vary by locale. Keep opposite channels and
+// distinct parameter identities separate even when they occupy the same slot.
+function gateId(gate: RestGate) {
+  if (!gate.file.endsWith('.mdx')) return 'rest/' + gate.file + '#' + gate.pointer
+  const [use] = gate.uses
+  const position = use.parameter ? [use.parameter.in, use.parameter.name, ...use.location.slice(2)] : use.location
+  return 'rest/generated/' + JSON.stringify([use.method, use.path, gate.kind, gate.channel, position])
+}
 
 // Follow loadSpecifications' file order and local-first resolution without
 // checking out a revision or running any code from the supplied commits.
@@ -79,6 +86,64 @@ function location(use: RestUse) {
   return use.location.join(' → ')
 }
 
+// A shared source may lose just one consumer or locale. Reconcile by
+// operation and position, then keep the old uses under their original gate.
+function reconcile(gates: RestGate[], old: RestGate[], pages: ReturnType<typeof indexRestPages>,
+  selected: Spec | undefined, actual: Spec | undefined) {
+  const retained = new Set<RestUse>()
+  const byId = new Map(gates.map(gate => [gateId(gate), gate]))
+  const known = new Set<string>()
+  function identity(use: RestUse, language: string, spec?: Spec) {
+    const op = spec && operation(spec, use)
+    const path = op && typeof op === 'object'
+      ? fieldPath(op as Record<string, unknown>, use.location, language) : use.location
+    const position = use.parameter ? [use.parameter.in, use.parameter.name, ...path.slice(2)] : path
+    return JSON.stringify([use.method, use.path, language, position])
+  }
+  for (const gate of gates) {
+    for (const use of gate.uses) {
+      for (const lang of use.languages) known.add(identity(use, lang, selected))
+    }
+  }
+  function addMissing(gate: RestGate, spec?: Spec, locale?: string) {
+    for (const use of gate.uses) {
+      const languages = use.languages.filter(lang => {
+        if (locale && locale !== lang) return false
+        const key = identity(use, lang, spec)
+        if (known.has(key)) return false
+        known.add(key)
+        return true
+      })
+      if (!languages.length) continue
+      const key = gateId(gate)
+      if (!byId.has(key)) {
+        const entry = { ...gate, uses: [] }
+        gates.push(entry)
+        byId.set(key, entry)
+      }
+      const sibling = byId.get(key)!.uses.find(item =>
+        retained.has(item) && identity(item, '') === identity(use, ''))
+      if (sibling) {
+        sibling.languages.push(...languages)
+        continue
+      }
+      const prior = { ...use, languages }
+      retained.add(prior)
+      byId.get(key)!.uses.push(prior)
+    }
+  }
+  for (const gate of old) addMissing(gate, actual)
+  // If dev already contains new fragments, the generated MDX can still be
+  // the only evidence of a pending change. Scan only its parsed JSON payload.
+  for (const { file, operation: op, method, path, language } of generatedRestOperations(pages)) {
+    if (!JSON.stringify(op).includes('"x-next-channel"')) continue
+    const spec = { tags: [{ name: 'Output' }], paths: { [path]: { [method]: { ...op, tags: ['Output'] } } } }
+    const prior = scanRestSources(new Map([[file, JSON.stringify(spec)]]))
+    for (const gate of prior.gates) addMissing(gate, undefined, language)
+  }
+  return retained
+}
+
 export function scanRest(root: string, master: string, dev: string): SourceResult {
   const files = fragments(root, master)
   const { gates, issues } = scanRestSources(files)
@@ -90,14 +155,9 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
   } catch {
     issues.push({ file: folder, reason: '无法读取 dev 的 OpenAPI 片段' })
   }
-  // A promoted gate may disappear on master before the generated pages catch up.
-  const active = new Set(gates.map(gateId))
-  if (devFiles !== files) {
-    const prior = scanRestSources(devFiles)
-    for (const issue of prior.issues) issues.push({ ...issue, reason: 'dev · ' + issue.reason })
-    gates.push(...prior.gates.filter(gate => !active.has(gateId(gate))))
-  }
-  if (!gates.length) return result
+  if (!devFiles.size) issues.push({ file: folder, reason: '缺少 dev 的 OpenAPI 片段' })
+  const prior = devFiles === files ? { gates: [], issues: [] } : scanRestSources(devFiles)
+  for (const issue of prior.issues) issues.push({ ...issue, reason: 'dev · ' + issue.reason })
   const provenance = derivations(root, dev, devFiles)
 
   function loadSpec(sha: string) {
@@ -109,6 +169,29 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
   }
   const selected = loadSpec(master)
   const actual = master === dev ? selected : loadSpec(dev)
+  let pages = indexRestPages(new Map())
+  try {
+    const generated = readFiles(root, dev, pageRoots, path => path.endsWith('.mdx'))
+    pages = indexRestPages(generated)
+    const indexed = new Set(generatedRestOperations(pages).map(row => row.file))
+    for (const [file, text] of generated) {
+      if (indexed.has(file)) continue
+      if (text.includes('"x-next-channel"') || /^channel:\s*["']?(next|retire-in-next)/m.test(text)) {
+        issues.push({ file, reason: '生成页仍有通道标记，但无法核对其接口、页头或定义' })
+      }
+    }
+  } catch {
+    issues.push({ file: pageRoots.join(' · '), reason: '无法读取 REST 生成页面' })
+  }
+  const retained = reconcile(gates, prior.gates, pages, selected, actual)
+  if (!gates.length) {
+    for (const language of new Set(assets.map(([lang]) => lang))) {
+      const proof = provenance(language)
+      if (proof.status !== 'verified') issues.push({ file: proof.file, reason: proof.reason })
+    }
+    if (!pages.size) issues.push({ file: pageRoots.join(' · '), reason: '缺少可核对的 REST 生成页面' })
+    return result
+  }
   const downloads = new Map<string, Spec>()
   if (actual) {
     for (const lang of new Set(assets.map(([language]) => language))) {
@@ -119,30 +202,25 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
       }
     }
   }
-  let pages = indexRestPages(new Map())
-  try {
-    pages = indexRestPages(readFiles(root, dev, pageRoots, path => path.endsWith('.mdx')))
-  } catch {
-    issues.push({ file: pageRoots.join(' · '), reason: '无法读取 REST 生成页面' })
-  }
   for (const gate of gates) {
     const first = gate.uses[0]
-    const historical = !active.has(gateId(gate))
+    const historical = gate.uses.every(use => retained.has(use))
     const candidate: Candidate = {
       id: gateId(gate), file: gate.file, rest: gate, revision: historical ? dev : undefined,
       label: [route(first), location(first).trim()].filter(Boolean).join(' · '),
       evidence: [gate.pointer, 'x-next-channel · ' + gate.channel], views: [], downloads: [],
     }
     for (const use of gate.uses) {
+      const pending = retained.has(use)
       const op = operation(selected, use)
       const devOp = operation(actual, use)
       for (const language of use.languages) {
         const proof = provenance(language)
         const detail = proof.file + ' · ' + (proof.status === 'verified' ? proof.toolingSha : proof.reason)
         if (!candidate.evidence.includes(detail)) candidate.evidence.push(detail)
-        const view = restPageEvidence(pages, gate, use, language, historical ? devOp : op)
+        const view = restPageEvidence(pages, gate, use, language, pending ? devOp : op)
         const output = { product: view.product, path: view.path, language, operation: route(use) }
-        if (historical) {
+        if (pending) {
           candidate.views.push({ ...output, status: 'waiting-sync', reason: 'dev 仍保留旧标记，请核对变更或移除' })
         } else if (view.status === 'verified' && proof.status !== 'verified') {
           candidate.views.push({ ...output, status: proof.status, reason: proof.reason })
@@ -151,7 +229,7 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
         }
         const spec = downloads.get(language)
         let status: DownloadCheck['status'] = 'unverified'
-        if (historical || (op && actual && !isDeepStrictEqual(op, devOp))) status = 'waiting-sync'
+        if (pending || (op && actual && !isDeepStrictEqual(op, devOp))) status = 'waiting-sync'
         else if (spec && op) status = presence(spec, use)
         for (const [lang, asset] of assets) {
           if (lang === language) candidate.downloads!.push({ language, operation: route(use), asset, status })
