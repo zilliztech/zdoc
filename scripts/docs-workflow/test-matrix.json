@@ -2578,6 +2578,26 @@
       "reason": "Guard the release CLI import direction and scope, bind full and incremental reports to one input, and check the read-only Feature replay against the isolated publisher."
     },
     {
+      "id": "promotion-overview",
+      "paths": [
+        ".github/workflows/channel-promotion-watchdog.yml",
+        "scripts/docs-workflow/channel-promotion-watchdog.js",
+        "scripts/docs-workflow/channel-promotion-issue.js",
+        "scripts/docs-workflow/channel-promotion-reports.js"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/promotion/testing"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:workflow-policy",
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Check promotion overview permissions, report visibility, stable links and the isolated issue update contract."
+    },
+    {
       "id": "promotion-inventory",
       "paths": [
         "packages/docs-tooling/src/promotion/**"
