@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2ec5676cf3240f88a5c6817aef7db651c85bb89b8d3e08efd4636097ad7f0e4a",
+    "source_sha256": "b642a6fd17573ed11f3167b9c4e08fe3e85c895c48344b93d5b41e18d460339b",
     "reviewed_pr": 1,
     "updated_at": "2026-12-28T00:12:22.622Z"
   },
@@ -182,8 +182,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "3941b9eb6b9bdc604306cad91fc2481fcdae93c2",
-      "sha256": "a4c4ed1690f4763065151ac0cbf00edd3685ab675b6ce201b75f59ced7e0f5f4"
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "7efc8c520a9b7088bab62cf01ba5e5d6064ed942564d2a7bab47af9a94559f39"
     },
     "items": [
       {
@@ -196,7 +196,11 @@
           "sha256": "7efc8c520a9b7088bab62cf01ba5e5d6064ed942564d2a7bab47af9a94559f39"
         },
         "origin": "fallback",
-        "zh_section_sha256": "3f2d8b6685ee1c49ca7500825f0fbece745a8f015ca9d5a1401d125858da9f61"
+        "zh_section_sha256": "3f2d8b6685ee1c49ca7500825f0fbece745a8f015ca9d5a1401d125858da9f61",
+        "decision": {
+          "action": "fixed",
+          "note": "按英文快照补充 Next 原生 REST 的 elementNullable、默认值限制和行级可空性，修正按路径增删子字段的示例。"
+        }
       }
     ]
   }
