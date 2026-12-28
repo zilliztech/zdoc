@@ -161,6 +161,8 @@ export interface DraftEngineInput {
   newEn: VerifiedEnSnapshot
   baseEn: VerifiedEnSnapshot | null
   llmProvider: DraftLlmProvider
+  /** Only after deterministic skips, before any model or image work. */
+  beforeDraft?: () => Promise<void>
   contractSupport: LocaleContractSupport
   codeSyncRules?: readonly CodeSyncRule[]
   checkPythonSyntax?: PythonSyntaxCheck
@@ -990,6 +992,8 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       diagnostics: [],
     }
   }
+
+  await input.beforeDraft?.()
 
   // 5. 3-tier Code Sync (NEVER passes code to LLM)
   const codeTriplets: AlignedCodeTriplet[] = []
