@@ -5,7 +5,19 @@ description: "倒排索引（Inverted Index）是一种用于提高文本字段�
 
 # INVERTED
 
+<NextChannel action="exclude">
+
 `INVERTED` 将字段值映射到包含这些字段值的 Entity，以加速标量过滤。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+`INVERTED` 是一种通用标量索引，可将每个不同的字段值映射到包含该值的 Entity。在进行标量过滤时，它无需扫描每个 Entity，而是直接从这些值与 Entity 的映射中查找匹配的 Entity ID。
+
+使用 `INVERTED` 可加速对常见标量字段、包含大量不同值的高基数字段、`ARRAY` 元素以及带类型的 `JSON` 路径的过滤。本页面介绍支持的目标和过滤条件、内存注意事项以及索引创建。
+
+</NextChannel>
 
 ## 概述\{#overview}
 
