@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "filtered-search",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtered-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/filtered-search.json",
-    "file_sha256": "b46a1587a2d404632c0cfd1b688bcc79d937916b4b6a91ae33367db36ee1dd87",
+    "file_sha256": "3af79f28acb69bfc28d794f36587d88d53784fb351529ed022fd1d970e070dd7",
     "channels": {
       "current_sha256": "a9b0ee1e6ffd2777796bb8d1b4628aa414723aec05963bc33145a38502e2dcf6",
-      "next_sha256": "a9b0ee1e6ffd2777796bb8d1b4628aa414723aec05963bc33145a38502e2dcf6"
+      "next_sha256": "a1b9c136f6be4a49c689f9c7829d1d31a674907b901b6410217613d9607a380a"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "5dc096c37af853dea9f81f54982389368d5483c20345872c64c7744c2884ad78",
+    "source_sha256": "c6babe3e08b8e6421d5c53f000946d2cf6e00aedeb3ed388e81390e0876b8ef0",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:18.195Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "standard-filtering",
-      "en_sha256": "4a6fd951f8ee409a97eb201178b218f3132c663b851757d1894ecbe6c49974d7",
-      "zh_sha256": "b3a79f361afe28ce31376e9d68b7cae51d102dc9bf6ab09500caea5c78da8ff5",
+      "en_sha256": "8e36a52879e5918a92ce23bdb15f1749611774e6c7960b5a68d59839079533fe",
+      "zh_sha256": "3d9a423558ab3391769fb1670309e43411c12a215c0a7e0c928719e62d319136",
       "code_blocks": []
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "anchor": "search-with-standard-filtering",
-      "en_sha256": "985b72c39a9108bb8c30c5f833ed6f9b9e76672019d6b165c14e13526b54db12",
+      "en_sha256": "4eab671d892818a887431c6a4051856defc92c8ff6f361fb1d91171bc0f518ec",
       "zh_sha256": "c02e3aec77777a9cb3bd64f88b022989cba533090ef448c8625faa3ef42d3db9",
       "code_blocks": [
         {
@@ -115,7 +115,7 @@
     },
     {
       "anchor": "search-with-iterative-filtering",
-      "en_sha256": "25ef3cb1bbb6ef164d185fb1c109017b3e067167fe951c7c27c94aa1649795b6",
+      "en_sha256": "5c5c2422999290345fd2b3b24a3db0b66e18f72c6943c2fd77ba3bb3a2713ca1",
       "zh_sha256": "0d6f2c5a44e9f1f6f74756192b459b4b9c7ae54180bca418e8d0264813a5cdbe",
       "code_blocks": [
         {
