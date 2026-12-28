@@ -26,6 +26,8 @@ export interface GuideSource {
     /** Scope of this exact switch, including mounts outside the Cloud scan. */
     tocManuals?: CloudManual[]
     tocExternalPages?: string[]
+    /** Inherited links or paired placements not covered by a route gate. */
+    tocNavigationPeers?: string[]
     /** Present only for a removed binding that still governs the published page. */
     revision?: string
   }[]
