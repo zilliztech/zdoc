@@ -164,3 +164,80 @@ it('requires both English quotes to be present in the same passage before escala
   expect(conflict.review?.verdict).toBe('source-conflict')
   expect(unsupported.review?.verdict).toBe('uncertain')
 })
+
+describe('protected channel prose', () => {
+  const split = (current: string, next: string) =>
+    ['<NextChannel action="exclude">', current, '</NextChannel>',
+      '<NextChannel action="include">', next, '</NextChannel>'].join('\n\n')
+
+  it('checks the Next REST rule against shared Chinese without sending unchanged Current prose or code', async () => {
+    const enBefore = 'Set nullable in the SDK.'
+    const enAfter = split(enBefore, 'Set `elementNullable=true` in raw REST. Use `hidden()`.')
+    const review = vi.fn(async (units: readonly ReviewUnit[]) => ({ reviews: units.map(({ id }) => ({
+      id, verdict: 'missing', reason: '中文遗漏了原生接口的可空规则。', suggestion: '使用原生接口时应允许元素为空。',
+      evidence: ['in raw REST', '设置可空'],
+    })) }))
+    const input = { ...todo, kind: 'interstitial-zh' as const, enBefore, enAfter, zhCurrent: '设置可空。' }
+    const results = await reviewProtectedChanges([input], { review })
+    expect(review).toHaveBeenCalledOnce()
+    const units = review.mock.calls[0][0]
+    expect(units).toHaveLength(1)
+    expect(units[0]).toMatchObject({ channel: 'next', enBefore, zhCurrent: input.zhCurrent })
+    expect(units[0].enAfter).toContain('in raw REST')
+    expect(JSON.stringify(units)).not.toMatch(/NextChannel|hidden|\x60/)
+    expect(results.map(t => t.review)).toMatchObject([{ verdict: 'missing', reason: expect.stringContaining('Next') }])
+  })
+
+  it('pairs all three projections, keeping independent findings and the original batch bound', async () => {
+    const input = { ...todo, enBefore: split('Old A', 'Old B'), enAfter: split('New A', 'New B'),
+      zhCurrent: split('中文甲', '中文乙') }
+    const review = vi.fn(async (units: readonly ReviewUnit[]) => ({ reviews: units.map(({ id, enAfter }) => ({
+      id, verdict: enAfter === 'New A' ? 'aligned' : 'uncertain', reason: '请核实对应内容。',
+    })) }))
+    const results = await reviewProtectedChanges([input], { reviewBatchSize: 1, review })
+    expect(review.mock.calls.map(([u]) => u)).toMatchObject([
+      [{ channel: 'current', enBefore: 'Old A', enAfter: 'New A', zhCurrent: '中文甲' }],
+      [{ channel: 'next', enBefore: 'Old B', enAfter: 'New B', zhCurrent: '中文乙' }],
+    ])
+    expect(new Set(results.map(t => t.id)).size).toBe(2)
+    expect(results.map(t => t.review?.verdict)).toEqual(['aligned', 'uncertain'])
+  })
+
+  it('keeps hidden code masked even when removing the channel wrapper leaves only indented text', async () => {
+    const review = vi.fn()
+    const [result] = await reviewProtectedChanges([{
+      ...todo, enBefore: 'Old prose.', enAfter: split('Old prose.', '    hidden()'),
+    }], { review })
+    expect(review).not.toHaveBeenCalled()
+    expect(result.review).toMatchObject({ origin: 'fallback', reason: expect.stringContaining('Next') })
+  })
+
+  it('projects indented MDX and preserves a failed channel even when the other one aligns', async () => {
+    const indent = (s: string) => s.split('\n').map(line => '        ' + line).join('\n')
+    const input = { ...todo, enBefore: 'Old rule.', enAfter: indent(split('New rule.', 'Future rule.')) }
+    const review = vi.fn(async (units: readonly ReviewUnit[]) => {
+      if (units[0].channel === 'next') throw new Error('secret')
+      return { reviews: [{ id: units[0].id, verdict: 'aligned', reason: '中文规则已同步。' }] }
+    })
+    const results = await reviewProtectedChanges([input], { reviewBatchSize: 1, review })
+    expect(results.map(t => t.review?.verdict)).toEqual(['aligned', 'uncertain'])
+    expect(results[1].review?.reason).toContain('Next')
+    expect(results[1].review?.reason).not.toContain('secret')
+  })
+
+  it.each(['</NextChannel>', '<NextChannel action="include">', '<NextChannel action="bad">\n</NextChannel>',
+    split(split('a', 'b'), 'c'), 'inline <NextChannel action="include">future</NextChannel>'])(
+    'fails closed on broken or unsupported boundaries %s', async enAfter => {
+      const review = vi.fn()
+      const [result] = await reviewProtectedChanges([{ ...todo, enAfter }], { review })
+      expect(review).not.toHaveBeenCalled()
+      expect(result.review).toMatchObject({ origin: 'fallback', reason: expect.stringContaining('渠道') })
+    })
+
+  it('does not bypass raw input bounds by splitting the text into smaller views', async () => {
+    const review = vi.fn()
+    const [result] = await reviewProtectedChanges([{ ...todo, enAfter: split('x'.repeat(4100), 'y'.repeat(4100)) }], { review })
+    expect(review).not.toHaveBeenCalled()
+    expect(result.review?.verdict).toBe('uncertain')
+  })
+})
