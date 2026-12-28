@@ -267,7 +267,7 @@ curl --request POST \
    </tr>
 </table>
 
-默认情况下，`lindera` 分词器会在 `。`、`、`、换行符 (`\n`) 和制表符 (`\t`) 处将输入文本拆分为句子，然后分别分析每个句子。当默认边界不适合您的数据时（例如，为了将标点保留在字典条目内），请使用 `sentence_split_chars`。以下配置将日语句子边界仅更改为句号和感叹号：
+默认情况下，`lindera` 分词器会在 `。`、`、`、换行符 (`\n`) 和制表符 (`\t`) 处将输入文本拆分为句子，然后分别分析每个句子。当默认边界不适合您的数据时（例如，为了将标点保留在字典条目内），请使用 `sentence_split_chars`。以下配置将日语文本的分句符设置为句号、感叹号、问号和换行符：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 
