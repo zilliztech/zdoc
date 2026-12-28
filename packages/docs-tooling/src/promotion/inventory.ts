@@ -1,3 +1,4 @@
+import { readGroups } from './assignment.ts'
 import { parseArgs } from 'node:util'
 import { pinned, readGit } from './git-reader.ts'
 import { cloudPublicationPath } from '../cloud-docs/core/handoff/receipt.ts'
@@ -113,7 +114,7 @@ function guideInventory(root: string, master: string, dev: string, sources: Sour
       }
       return view
     })
-  }, sources)
+  }, sources, () => readGroups(root, master))
 }
 
 export function inventoryCommand(root: string, argv: string[]) {
