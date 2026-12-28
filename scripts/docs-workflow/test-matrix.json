@@ -2578,6 +2578,22 @@
       "reason": "Guard the release CLI import direction and scope, bind full and incremental reports to one input, and check the read-only Feature replay against the isolated publisher."
     },
     {
+      "id": "promotion-inventory",
+      "paths": [
+        "packages/docs-tooling/src/promotion/**"
+      ],
+      "focusedTests": [
+        "pnpm exec vitest run packages/docs-tooling/src/promotion/testing"
+      ],
+      "harnesses": [],
+      "gates": [
+        "pnpm test:typescript-runtime-boundary",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "Keep the read-only inventory pinned to Git inputs and distinguish per-product channel differences from incomplete publication evidence."
+    },
+    {
       "id": "guides-feature-release",
       "paths": [
         "packages/docs-tooling/src/features/**",
