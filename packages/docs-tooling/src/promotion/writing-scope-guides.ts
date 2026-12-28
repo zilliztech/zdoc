@@ -1,42 +1,16 @@
 import { isDeepStrictEqual } from 'node:util'
-import { targetForCloudManual } from '../cloud-docs/core/handoff/receipt.ts'
 import { sha256Hex, type CloudManual } from '../cloud-docs/core/types.ts'
 import { parseFeatureBlocks } from '../features/parser.ts'
 import type { FeatureCatalog } from '../features/schema.ts'
-import { filterCodeVariants } from '../localized-docs/adapters/code-variant-filter.ts'
 import { validateSourceShell } from '../localized-docs/core/assemble.ts'
-import { maskCodeAndComments, maskCodeAndCommentsWithRanges } from '../localized-docs/core/ui-tags.ts'
-import { markdownLines } from '../shared-docs/core/blocks.ts'
-import { filterContent } from '../shared-docs/core/transforms/filter.ts'
+import { maskCodeAndComments } from '../localized-docs/core/ui-tags.ts'
 import { readFiles } from './git.ts'
-import type { GuideRiskItem } from './guide-risk.ts'
+import { visibleProductText, type GuideRiskItem } from './guide-risk.ts'
 import { guideSnapshot } from './sources.ts'
 import type { GuideSource } from './types.ts'
 
 type Evidence = { whole: Set<CloudManual>; blocks: Map<CloudManual, string[]> }
 type Page = { id: string; source: GuideSource; switches: Map<string, Evidence>; verified: boolean }
-
-function product(text: string, file: string, manual: CloudManual) {
-  const target = targetForCloudManual(manual)
-  const filtered = filterContent(markdownLines(text).map((text, i) => ({
-    text, origin: { file, line: i + 1, kind: 'inline' as const },
-  })), target)
-  if ('errors' in filtered) throw new Error('Invalid product filter')
-  const markdown = filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target)
-  if (!/<!--|\{\s*\/|\S $/m.test(markdown)) return markdownLines(markdown).filter(line => line.trim()).join('\n')
-  // Match guideRisk's prose visibility without discarding literal examples in code.
-  const { proseCommentRanges, htmlCommentRanges, fenceRanges, masked } = maskCodeAndCommentsWithRanges(markdown)
-  const chars = markdown.split('')
-  for (const [start, end] of [...proseCommentRanges, ...htmlCommentRanges]) {
-    for (let i = start; i < end; i++) if (chars[i] !== '\n') chars[i] = ''
-  }
-  const maskedLines = markdownLines(masked)
-  return markdownLines(chars.join('')).map((line, i) => {
-    if (fenceRanges.some(({ start, end }) => start <= i && i <= end) ||
-      (/^(?: {4}|\t)/.test(line) && !maskedLines[i].trim())) return line
-    return line.replace(/(?<=[^\s\\]) $/u, '')
-  }).filter(line => line.trim()).join('\n')
-}
 
 function evidence(page: GuideSource, native: FeatureCatalog, text: string | undefined,
   projection: { currentMarkdown: string; nextMarkdown: string }) {
@@ -48,8 +22,8 @@ function evidence(page: GuideSource, native: FeatureCatalog, text: string | unde
   function block(key: string, before: string, after: string) {
     const { blocks } = gate(key)
     for (const { manual } of page.publish) {
-      const initial = product(before, page.file, manual)
-      const next = product(after, page.file, manual)
+      const initial = visibleProductText(before, page.file, manual)
+      const next = visibleProductText(after, page.file, manual)
       if (initial === next) continue
       if (!blocks.has(manual)) blocks.set(manual, [])
       blocks.get(manual)!.push(sha256Hex(JSON.stringify([initial, next])))

@@ -180,6 +180,11 @@ function productText(markdown: string, file: string, manual: CloudManual) {
   return filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target)
 }
 
+// Use the same visibility rules for a feature block in the ownership summary.
+export function visibleProductText(text: string, file: string, manual: CloudManual) {
+  return visibleLines(productText(text, file, manual)).join('\n')
+}
+
 // A view consisting only of retained lines in their original order has no
 // additions. Replacements (including typo fixes) stay advisory.
 function added(before: string[], after: string[]) {
