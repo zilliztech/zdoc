@@ -2600,7 +2600,8 @@
     {
       "id": "promotion-inventory",
       "paths": [
-        "packages/docs-tooling/src/promotion/**"
+        "packages/docs-tooling/src/promotion/**",
+        "config/promotion/**"
       ],
       "focusedTests": [
         "pnpm exec vitest run packages/docs-tooling/src/promotion/testing"

@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { sha256Hex } from '../../cloud-docs/core/types.ts'
 import { alpha, beta, pending, released, repository } from '../../features/testing/release-fixture.ts'
+import { assign } from '../assignment.ts'
+import { parseOwnership } from '../ownership.ts'
 import { scanGuides } from '../sources.ts'
 
 const toc = 'toc/en/guides/access.yaml'
@@ -18,6 +20,8 @@ const page = (id: string, body = '', both = false) => ({
     (both ? '  - {manual: guides-byoc, path: other/' + id + '}\n' : ''),
 })
 const block = (id: string) => '<Feature id="' + id + '">Private preview</Feature>'
+const channelGate = (line: number, tocNode: string, tocChannel = 'next', manual = 'guides') =>
+  ({ kind: 'channel', file: toc, line, tocNode, tocChannel, tocManuals: [manual] })
 
 it('scans one fixed commit, keeping every pending body binding and the full receipt feature lists', () => {
   const { root, commit, git } = repository()
@@ -77,8 +81,8 @@ it('uses the effective channel of visible mounts, including group indexes, overr
   expect(result.pagesScanned).toBe(9)
   expect(result.sources.map(({ page, channel, bindings }) => ({ page, channel, bindings }))).toEqual([
     { page: 'added', channel: 'next', bindings: [{ kind: 'feature', file: toc, feature: 'alpha', line: 2 }] },
-    { page: 'child', channel: 'next', bindings: [{ kind: 'channel', file: toc, line: 8 }] },
-    { page: 'landing', channel: 'next', bindings: [{ kind: 'channel', file: toc, line: 8 }] },
+    { page: 'child', channel: 'next', bindings: [channelGate(8, '/pages/6')] },
+    { page: 'landing', channel: 'next', bindings: [channelGate(8, '/pages/6')] },
     { page: 'old', channel: 'retire-in-next', bindings: [{ kind: 'retired_by', file: toc, feature: 'alpha', line: 3 }] },
   ])
   expect(result.sources[0].activeFeatures).toEqual({ current: [], next: [] })
@@ -234,13 +238,13 @@ it('retains product-specific page gates when the shared receipt channel is curre
   expect(result.issues).toEqual([])
   expect(result.sources.map(({ page, channel, publish, bindings }) => ({ page, channel, publish, bindings }))).toEqual([
     {
-      page: 'added', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2 }],
+      page: 'added', channel: null, bindings: [channelGate(2, '/pages/0')],
       publish: [{ manual: 'guides', path: 'tutorials/added', routeChannel: 'next' },
         { manual: 'guides-byoc', path: 'other/added' }],
     },
     {
       page: 'swapped', channel: null,
-      bindings: [{ kind: 'channel', file: toc, line: 4 }, { kind: 'channel', file: toc, line: 5 }],
+      bindings: [channelGate(4, '/pages/2', 'retire-in-next', 'guides-byoc'), channelGate(5, '/pages/3')],
       publish: [{ manual: 'guides', path: 'tutorials/swapped', routeChannel: 'next' },
         { manual: 'guides-byoc', path: 'other/swapped', routeChannel: 'retire-in-next' }],
     },
@@ -264,12 +268,12 @@ it('distinguishes gated routes from navigation-only retirements, paired moves an
   expect(result.issues).toEqual([])
   expect(result.sources.map(({ page, channel, publish, bindings }) => ({ page, channel, publish, bindings }))).toEqual([
     {
-      page: 'mixed', channel: null, bindings: [{ kind: 'channel', file: toc, line: 8 }],
+      page: 'mixed', channel: null, bindings: [channelGate(8, '/pages/6')],
       publish: [{ manual: 'guides', path: 'tutorials/mixed', routeChannel: 'next' },
         { manual: 'guides-byoc', path: 'other/mixed' }],
     },
     {
-      page: 'retiring', channel: 'retire-in-next', bindings: [{ kind: 'channel', file: toc, line: 2 }],
+      page: 'retiring', channel: 'retire-in-next', bindings: [channelGate(2, '/pages/0', 'retire-in-next')],
       publish: [{ manual: 'guides', path: 'tutorials/retiring' },
         { manual: 'guides-byoc', path: 'other/retiring', routeChannel: null }],
     },
@@ -309,7 +313,140 @@ it('keeps a BYOC preview separate from a SaaS-only release sidebar move', () => 
   }))
   expect(result.issues).toEqual([])
   expect(result.sources).toMatchObject([{
-    page: 'release', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2 }],
+    page: 'release', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2, tocNode: '/pages/0' }],
     publish: [{ manual: 'guides' }, { manual: 'guides-byoc', routeChannel: 'next' }],
   }])
+})
+
+it('keeps independent gates on a single YAML line distinct from an inherited group gate', () => {
+  const { root, commit } = repository()
+  const result = scanGuides(root, commit({
+    ...navigation('  [{page: one, channel: next}, {page: two, channel: next}, {group: Group, channel: next, pages: [three, four]}]'),
+    ...page('one'), ...page('two'), ...page('three'), ...page('four'),
+  }))
+  expect(result.issues).toEqual([])
+  const gate = (id: string) => result.sources.find(source => source.page === id)!.bindings[0]
+  expect(gate('one').line).toBe(gate('two').line)
+  expect(gate('one').tocNode).not.toBe(gate('two').tocNode)
+  expect(gate('three').tocNode).toBe(gate('four').tocNode)
+  expect(gate('three').tocNode).not.toBe(gate('two').tocNode)
+})
+
+function plan(scan: ReturnType<typeof scanGuides>, names: string[], linked = false) {
+  const declaration = {
+    schema_version: 1, id: 'demo', mode: 'standalone', summary: 'Demo',
+    bindings: names.map(page => ({ kind: 'toc-page', site: 'en', page, key: page })),
+    units: linked ? [{ id: 'all', bindings: names }] : [],
+  }
+  const groups = parseOwnership(new Map([['config/promotion/groups/demo.yaml', JSON.stringify(declaration)]]), new Map())
+  return assign(scan.sources.map(row => ({ id: 'en/cloud/' + row.page, bindings: row.bindings })), [], groups)
+}
+
+it('links a child next override to its parent without making the parent depend on the child', () => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation('  [{group: Demo, channel: next, pages: [{page: foo, channel: next}, bar]}]'),
+    ...page('foo'), ...page('bar'),
+  }))
+  expect(scan.issues).toEqual([])
+  expect(plan(scan, ['foo']).releaseUnits[0].unresolvedSwitches).toEqual([toc + '#/pages/0'])
+  expect(plan(scan, ['bar']).releaseUnits[0].unresolvedSwitches).toEqual([])
+  expect(plan(scan, ['foo', 'bar']).releaseUnits).toMatchObject([
+    { targets: ['en/cloud/foo'], dependsOn: ['demo/switch/toc/en/cloud/bar'] },
+    { targets: ['en/cloud/bar'], dependsOn: [] },
+  ])
+  expect(plan(scan, ['foo', 'bar'], true).releaseUnits).toMatchObject([{ dependsOn: [], unresolvedSwitches: [] }])
+})
+
+it('keeps every enclosing next switch, stops at current and tracks parents without a direct page', () => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation(`  - group: Outer
+    channel: next
+    pages:
+      - group: Mid
+        channel: next
+        pages: [{page: leaf, channel: next}, peer]
+      - group: Reset
+        channel: current
+        pages: [{page: independent, channel: next}]`),
+    ...page('leaf'), ...page('peer'), ...page('independent'),
+  }))
+  expect(scan.issues).toEqual([])
+  expect(plan(scan, ['leaf']).releaseUnits[0].unresolvedSwitches)
+    .toEqual([toc + '#/pages/0', toc + '#/pages/0/pages/0'])
+  expect(plan(scan, ['leaf', 'peer']).releaseUnits).toMatchObject([
+    { dependsOn: ['demo/switch/toc/en/cloud/peer'], unresolvedSwitches: [toc + '#/pages/0'] },
+    { dependsOn: [], unresolvedSwitches: [toc + '#/pages/0'] },
+  ])
+  expect(plan(scan, ['independent']).releaseUnits[0].unresolvedSwitches).toEqual([])
+})
+
+it('blocks a shared-guide sibling even outside the Cloud scan and confines the error to its actual switch', () => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation(`  - {group: Demo, channel: next, pages: [foo, shared]}
+  - {page: separate, channel: next}
+  - {group: Other, channel: next, pages: [bar, {page: stable, channel: current}, {page: invisible, status: hidden}]}
+  - {group: Mixed, channel: next, pages: [mixed, byoc-shared]}`),
+    ...page('foo'), ...page('bar'), ...page('separate'), ...page('mixed'),
+    'shared-docs/guides/pages/shared/page.yaml': 'publish: [{manual: guides, path: tutorials/shared}]',
+    'shared-docs/guides/pages/byoc-shared/page.yaml': 'publish: [{manual: guides-byoc, path: tutorials/byoc-shared}]',
+    'shared-docs/guides/pages/stable/page.yaml': 'publish: [{manual: guides, path: tutorials/stable}]',
+    'shared-docs/guides/pages/invisible/page.yaml': 'publish: [{manual: guides, path: tutorials/invisible}]',
+  }))
+  expect(scan.issues).toEqual([])
+  expect(scan.sources.map(row => row.page)).toEqual(['bar', 'foo', 'mixed', 'separate'])
+  expect(() => plan(scan, ['foo'])).toThrow(/demo.yaml.*bindings\[0\].*access.yaml.*shared/)
+  expect(() => plan(scan, ['mixed'])).toThrow(/demo.yaml.*bindings\[0\].*access.yaml.*en\/shared\/byoc-shared/)
+  expect(plan(scan, ['bar', 'separate']).releaseUnits).toMatchObject([{ unresolvedSwitches: [] }, { unresolvedSwitches: [] }])
+})
+
+it('requires one linked unit for all inherited Cloud mounts including a group index', () => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation('  - {group: Demo, index: landing, channel: next, pages: [foo, {group: Nested, pages: [bar]}]}'),
+    ...page('foo'), ...page('bar'), ...page('landing'),
+  }))
+  expect(scan.issues).toEqual([])
+  expect(() => plan(scan, ['foo', 'bar'], true)).toThrow(/landing/)
+  expect(() => plan(scan, ['foo', 'bar', 'landing'])).toThrow(/共用目录开关/)
+  expect(plan(scan, ['foo', 'bar', 'landing'], true).releaseUnits).toMatchObject([{
+    targets: ['en/cloud/bar', 'en/cloud/foo', 'en/cloud/landing'], unresolvedSwitches: [],
+  }])
+})
+
+it('does not turn a retirement or a cross-manual switch into a regular toc-page release', () => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation(`  - {page: gone, channel: retire-in-next}
+  - {group: Old, channel: retire-in-next, pages: [inherited, {page: nested, channel: next}]}
+  - {page: swapped, targets: [saas], channel: next}
+  - {page: swapped, targets: [paas], channel: retire-in-next}
+  - {page: both, channel: next}
+  - {page: hosted, targets: [saas], channel: next}
+  - {page: hosted, targets: [paas], channel: current}`),
+    ...page('gone'), ...page('inherited'), ...page('nested'), ...page('swapped', '', true),
+    ...page('both', '', true), ...page('hosted', '', true),
+  }))
+  expect(scan.issues).toEqual([])
+  for (const id of ['gone', 'inherited', 'nested', 'swapped']) {
+    expect(() => plan(scan, [id])).toThrow(/demo.yaml.*bindings\[0\].*retire-in-next/)
+  }
+  expect(() => plan(scan, ['both'])).toThrow(/demo.yaml.*bindings\[0\].*guides-byoc/)
+  expect(plan(scan, ['hosted']).releaseUnits[0].targets).toEqual(['en/cloud/hosted'])
+})
+
+it.each(['page: shared', 'link: shared, label: Shared'])('does not lose a paired BYOC peer on a shared gate (%s)', peer => {
+  const { root, commit } = repository()
+  const scan = scanGuides(root, commit({
+    ...navigation('  - {page: shared, targets: [paas], channel: retire-in-next}\n' +
+      '  - {group: Demo, channel: next, pages: [foo, {' + peer + ', targets: [paas]}]}\n' +
+      '  - {page: separate, channel: next}'),
+    ...page('foo'), ...page('separate'),
+    'shared-docs/guides/pages/shared/page.yaml': 'publish: [{manual: guides-byoc, path: tutorials/shared}]',
+  }))
+  expect(scan.issues).toEqual([])
+  expect(() => plan(scan, ['foo'])).toThrow(/access.yaml.*目录.*shared/)
+  expect(plan(scan, ['separate']).releaseUnits).toHaveLength(1)
 })

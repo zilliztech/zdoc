@@ -572,3 +572,9 @@ test('channel inventory watchdog and issue publisher run the same isolated tests
     assert.ok(result.commands.includes('pnpm test:workflow-policy'), file)
   }
 })
+
+test('group metadata under config/promotion selects inventory checks on master', () => {
+  const file = 'config/promotion/groups/example.yaml'
+  assert.equal(branchPolicy(file).targetBranch, 'master')
+  assert.ok(selectTests([file]).commands.includes('pnpm exec vitest run packages/docs-tooling/src/promotion/testing'))
+})

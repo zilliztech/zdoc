@@ -1,0 +1,70 @@
+# Cloud 文档的特性归属
+
+在 `config/promotion/groups/<id>.yaml` 中记录英文 Cloud 指南和 REST 待发布项的归属。普通纠错无需登记。这里的版本指 Cloud 计划版本。实际可见范围由原有的正文、目录和接口开关决定。
+
+## 复用已有特性
+
+先查 `releases/features/`。如果原生特性已覆盖所需内容且无需补充计划或负责人，可以省略分组文件。需要补充时，用同名文件和 `extend`。例如以下配置可以把两位作者负责的页面和参数列在同一特性下。
+
+```yaml
+schema_version: 1
+mode: extend
+id: example-search
+planned_version: "2027.01"
+owners: [guide-writer]
+bindings:
+  - kind: feature
+    key: body
+  - kind: toc-page
+    site: en
+    page: example-console
+    planned_version: null
+  - kind: reference
+    manual: rest
+    page: "post /v2/example/search"
+    segment: parameters/query/limit
+    owners: [api-writer]
+    key: limit
+```
+
+这是语法示例。将示例标识换成仓库内真实存在的特性、页面、接口和 GitHub 用户名。每个绑定可以填写 `source_pr` 记录来源 PR 编号。省略计划版本时继承特性计划，显式填写 `null` 表示未排期。
+
+- `feature` 对应本特性的原生开关。省略它时，清单仍会列出原生开关控制的全部待发布页面。
+- `toc-page` 对应英文目录中独立的页面通道。父目录统一控制多个页面时，应把这些页面放在同一个联动单元中。嵌套的预览开关仍需核对上层限制。涉及共享指南或其他手册的共用开关、退役标记和历史标记不能作为新页独立认领。
+- `reference` 使用小写 HTTP 方法、一个空格和完整路径。省略 `segment` 时匹配该接口所有待发布开关。若接口和部分参数各有独立开关，用 `segment: "$operation"` 单独认领接口的外层开关。只认领一个参数时写 `parameters/<位置>/<名称>`。请求或响应字段按解析后的接口内路径填写，例如 `responses/200/content/application~1json/schema/properties/status`。路径段中的 `~` 写成 `~0`，`/` 写成 `~1`。同一共享字段影响多个接口时只认领一次。
+
+## 登记没有原生声明的内容
+
+例如两篇页面和一个接口各有独立的预览标记，可以建立一个 `standalone` 分组。文件名与 `id` 保持一致。首次新增同名原生声明时，在同一 PR 内将说明和特性依赖迁入原生声明，把分组改成 `extend` 并移除分组里的 `summary` 与 `depends_on`。
+
+```yaml
+schema_version: 1
+mode: standalone
+id: example-project
+summary: 项目管理
+depends_on: []
+bindings:
+  - {kind: toc-page, site: en, page: example-project-overview, key: intro}
+  - {kind: toc-page, site: en, page: example-project-create, key: create}
+  - {kind: reference, manual: rest, page: "post /v2/example/projects", key: endpoint}
+units:
+  - {id: introduction, bindings: [intro]}
+  - {id: creation, bindings: [create, endpoint], depends_on: [introduction]}
+```
+
+一般可以省略 `units`，清单按实际开关划分发布单元。只有必须一起变更或需要声明依赖时才显式组合。组合中的绑定应有相同计划版本。每个绑定只能出现在一个单元里，共用开关不能拆分。无需给 Markdown 段落加编号。
+
+例如接口和参数都只在预览版展示，接口先上线，参数留待下一版。为两者分别设置绑定，参数所在单元会自动依赖接口所在单元。只认领参数时，报告用 `unresolvedSwitches` 列出尚未归组的上层开关。仅在历史发布记录中出现的引用可供核对，不能认领。
+
+## 核对结果
+
+将改动提交到本地分支后，指定包含待核对文件的源提交和一份可用的发布提交。命令只读取固定 Git 对象，工作区中的未提交修改不会生效。
+
+```bash
+pnpm --silent docs-tooling promotion inventory \
+  --master "$(git rev-parse HEAD)" \
+  --dev "$(git rev-parse origin/dev)" \
+  --format markdown
+```
+
+先看待核实项、负责人和未归组范围，再核对各单元影响的指南和接口。删除格式参数可查看 JSON 的 `releaseUnits`、`unassigned` 和 `unassignedRest`。分组无效时，清单保留原生归属和各来源结果，并记录问题。修复后重新运行。报告含预览正文，请在本地核对，避免复制到公开 Issue 或评论。

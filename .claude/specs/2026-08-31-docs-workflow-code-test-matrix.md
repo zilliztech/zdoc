@@ -391,7 +391,7 @@ The localized publication rules in `packages/docs-tooling/src/localized-docs/cor
 
 ### Read-only promotion inventory
 
-`promotion-inventory` maps `packages/docs-tooling/src/promotion/**` to `pnpm exec vitest run packages/docs-tooling/src/promotion/testing`. Test source bindings, product-specific output evidence, stable reports and read-only behavior on fixed Git commits. Run `pnpm test:typescript-runtime-boundary`, `pnpm test:workflow-matrix` and `git diff --check`. Changes to the command dispatcher also select its existing CLI tests.
+`promotion-inventory` maps `packages/docs-tooling/src/promotion/**` and `config/promotion/**` to `pnpm exec vitest run packages/docs-tooling/src/promotion/testing`. Test source bindings, product-specific output evidence, stable reports and read-only behavior on fixed Git commits. Run `pnpm test:typescript-runtime-boundary`, `pnpm test:workflow-matrix` and `git diff --check`. Changes to the command dispatcher also select its existing CLI tests.
 
 `promotion-overview` covers the channel promotion watchdog workflow and its `scripts/docs-workflow/channel-promotion-*.js` adapters. Use the same promotion test directory plus `pnpm test:workflow-policy`, runtime boundary, matrix and whitespace checks. Exercise duplicate, stale and incomplete runs against isolated fixtures. Verify that only the overview issue and approved report paths can be written and that restricted text is absent from summaries and logs.
 
