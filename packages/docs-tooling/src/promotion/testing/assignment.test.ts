@@ -6,7 +6,7 @@ import { parseOwnership } from '../ownership.ts'
 import type { RestUse, RestGate } from '../rest-types.ts'
 
 const toc = (page: string, line: number) => ({
-  id: 'en/cloud/' + page, bindings: [{ kind: 'channel' as const, file: 'toc/en/guides/basic.yaml', line }],
+  id: 'en/cloud/' + page, bindings: [{ kind: 'channel' as const, tocChannel: 'next' as const, file: 'toc/en/guides/basic.yaml', line }],
 })
 const native = { id: 'alpha', targets: ['a', 'b'] }
 const pages = [toc('intro', 2), toc('example', 3), ...native.targets.map(id => ({
@@ -197,4 +197,30 @@ it('does not let a new plan claim removed TOC or native switches awaiting public
   const mixed = assign([pages[0], pages[1], pages[2], old[3]], rest, parse())
   expect(mixed.releaseUnits.flatMap(unit => unit.targets)).not.toContain('b')
   expect(mixed.unassigned).toContain('b')
+})
+
+it('ignores old retirements while checking all current mounts for a toc-page claim', () => {
+  const next = toc('foo', 3)
+  const retired = { ...next.bindings[0], line: 2, tocChannel: 'retire-in-next' as const }
+  const config = groups({ id: 'demo', bindings: [{ kind: 'toc-page', site: 'en', page: 'foo' }] })
+  expect(() => assign([{ ...next, bindings: [retired, ...next.bindings] }], [], config))
+    .toThrow(/demo.yaml.*bindings\[0\].*retire-in-next/)
+  const old = { ...retired, revision: 'published' }
+  expect(assign([{ ...next, bindings: [old, ...next.bindings] }], [], config).releaseUnits)
+    .toMatchObject([{ targets: ['en/cloud/foo'], unresolvedSwitches: [] }])
+})
+
+it('checks cycles after linking the owning parent unit, using the YAML file as part of the switch identity', () => {
+  const parent = { ...toc('parent', 1).bindings[0], tocNode: '/pages/0' }
+  const child = { ...parent, tocNode: '/pages/0/pages/0', tocParents: [{ tocNode: parent.tocNode, channel: 'next' as const }] }
+  const bindings = ['parent', 'child'].map(page => ({ page, kind: 'toc-page', site: 'en', key: page }))
+  const config = groups({ id: 'demo', bindings, units: [
+    { id: 'top', bindings: ['parent'], depends_on: ['bottom'] }, { id: 'bottom', bindings: ['child'] },
+  ] })
+  const top = { id: 'en/cloud/parent', bindings: [parent] }
+  const bottom = { id: 'en/cloud/child', bindings: [child] }
+  expect(() => assign([top, bottom], [], config)).toThrow(/demo.yaml.*cycle.*top.*bottom.*top/)
+  const other = { ...top, bindings: [{ ...parent, file: 'toc/en/guides/other.yaml' }] }
+  expect(assign([other, bottom], [], config).releaseUnits[1].unresolvedSwitches)
+    .toEqual(['toc/en/guides/basic.yaml#/pages/0'])
 })

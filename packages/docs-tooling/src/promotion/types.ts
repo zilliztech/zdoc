@@ -19,6 +19,13 @@ export interface GuideSource {
     line?: number
     /** Structural path of the controlling YAML node within this revision. */
     tocNode?: string
+    /** Authored channel, independent of the combined product receipt. */
+    tocChannel?: 'next' | 'retire-in-next'
+    /** Enclosing declarations exposed by removing this node's channel. */
+    tocParents?: { tocNode: string; channel: 'next' | 'retire-in-next' }[]
+    /** Scope of this exact switch, including mounts outside the Cloud scan. */
+    tocManuals?: CloudManual[]
+    tocExternalPages?: string[]
     /** Present only for a removed binding that still governs the published page. */
     revision?: string
   }[]
