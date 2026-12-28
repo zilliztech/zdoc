@@ -3978,6 +3978,13 @@
       "section": "docstrings",
       "key": "volumes#upload"
     },
+    "docstring:auth": {
+      "sourceHash": "6a1f59edbf35f00e55cdf76b054c23f8d5cb71c9d49a0e2a1d878eb4631acd2e",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "auth"
+    },
     "docstring:ray#read_milvus": {
       "sourceHash": "41f5b750e0431358679f1d5b98901810ebb5c70c507d01a4633d87d4d20869bb",
       "provenance": "translated",
@@ -4019,6 +4026,13 @@
       "sourceKind": "reviewed_english",
       "section": "docstrings",
       "key": "spark#status"
+    },
+    "docstring:studio": {
+      "sourceHash": "da182263577c3b55b3b3378f306a98d61cc0ed3a8ef1683d8671d71ac5c00fba",
+      "provenance": "translated",
+      "sourceKind": "reviewed_english",
+      "section": "docstrings",
+      "key": "studio"
     },
     "param:acl#add_acl_group_role#group_id": {
       "sourceHash": "6a56296c155e4bdd4f2f893b2e31aae23c35e5dc4ad5eea2ffba5cb7fc7a23f9",
@@ -18728,7 +18742,7 @@
       "key": "notebooks#update_notebook_secret_binding#secret_id"
     },
     "param:notebooks#update_notebook_secret_binding#bound": {
-      "sourceHash": "804e7617ba9bb117cebc09a2dd4161e1ffd4279de9c1ae67812056e5d09b1129",
+      "sourceHash": "823db335be2a07b2a102e4b3b17f0b2af7043f6b517e69e34e4aace1ce138e33",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
@@ -18917,7 +18931,7 @@
       "key": "ray#status#root_certificates"
     },
     "param:ray#write_milvus#instance_id": {
-      "sourceHash": "ffb58bb9531bdfda4d8696caae1af56dd912465b0dcba3f854381594d5f94fda",
+      "sourceHash": "b59ab801967d06e27d8292c1f1691d0c1c9e7d8b4777d3db74fdfdc2f96ef1c9",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
@@ -19183,7 +19197,7 @@
       "key": "studio#request_access#idempotency_key"
     },
     "param:support#submit#title": {
-      "sourceHash": "bf8f0ff2bddb4d22b2fc21a81dc436e66a54c6f9e9baf91f5ea249d872680765",
+      "sourceHash": "50d9a9613b7b3bd8e7c95230b9288a9764f1b2f040f886d95db951a6c2715e3f",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
@@ -19239,7 +19253,7 @@
       "key": "support#submit#source"
     },
     "param:support#submit#include_trace": {
-      "sourceHash": "7251888257a57e905e7b3104c9ce0255e32c6b61ea652a4e0f629abf74e85801",
+      "sourceHash": "f29ceb703be1df58549fc9a1aea214113885ef029f943554131a818750bd2445",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
@@ -19253,28 +19267,28 @@
       "key": "support#submit#dry_run"
     },
     "param:support#upload_attachment#ticket_id": {
-      "sourceHash": "c1d472f9d3112b0597d6a0b9c654c0539ee02e4ea7a3d66c33cde346d2f55bb3",
+      "sourceHash": "b568917a4090ff5a179becc30c7f7ea4e6edbb03e6a1589820cf03fafd60548e",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "support#upload_attachment#ticket_id"
     },
     "param:support#upload_attachment#file_path_or_bytes": {
-      "sourceHash": "b895513dfed448dc11095364388ac8adebd68d1dddf4396a603d8736ad5a3dcc",
+      "sourceHash": "fe91cb600463ac07a8b8015cc8799cb4c70230ab61cf0f6ebd42ce38d2dc6ebe",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "support#upload_attachment#file_path_or_bytes"
     },
     "param:support#upload_attachment#filename": {
-      "sourceHash": "2101799de6f3daf55bac6b9e02357731c55e162e0b0e5dd4b25787b42018bc66",
+      "sourceHash": "d6d8240086f65b653b74d0089b2b2ffa8a2e46aa24e5fffe927b4c0fe9dd2b5b",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
       "key": "support#upload_attachment#filename"
     },
     "param:support#upload_attachment#content_type": {
-      "sourceHash": "13a0d9a1db39c36b59e6440a915bcbdb3a11ee8f253bd7fe3713f599c6e3401a",
+      "sourceHash": "718553042011d0613a4217285877dce4e19ccd7242bc3131624472e8ed22dee0",
       "provenance": "translated",
       "sourceKind": "reviewed_english",
       "section": "paramDescriptions",
