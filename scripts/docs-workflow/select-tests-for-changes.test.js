@@ -561,3 +561,14 @@ test('read-only promotion inventory maps its adapters and tests to the master to
     assert.ok(result.commands.includes('pnpm test:workflow-matrix'), input)
   }
 })
+
+test('channel inventory watchdog and issue publisher run the same isolated tests as the report', () => {
+  const gate = 'pnpm exec vitest run packages/docs-tooling/src/promotion/testing'
+  for (const file of ['.github/workflows/channel-promotion-watchdog.yml', 'scripts/docs-workflow/channel-promotion-watchdog.js',
+    'scripts/docs-workflow/channel-promotion-issue.js', 'scripts/docs-workflow/channel-promotion-reports.js']) {
+    const result = selectTests([file])
+    assert.equal(branchPolicy(file).targetBranch, 'master')
+    assert.ok(result.commands.includes(gate), file)
+    assert.ok(result.commands.includes('pnpm test:workflow-policy'), file)
+  }
+})

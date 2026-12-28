@@ -1,0 +1,117 @@
+name: Cloud promotion overview
+
+on:
+  schedule:
+    - cron: '30 1 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Refresh the overview Issue (requires CHANNEL_PROMOTION_OVERVIEW_ENABLED)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: channel-promotion-overview
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || vars.CHANNEL_PROMOTION_OVERVIEW_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      digest: ${{ steps.scan.outputs.digest }}
+      long: ${{ steps.scan.outputs.long }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: scan
+        run: node scripts/docs-workflow/channel-promotion-watchdog.js scan
+        env:
+          PUBLISH: ${{ vars.CHANNEL_PROMOTION_OVERVIEW_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish == true) }}
+      - uses: actions/upload-artifact@v6
+        if: steps.scan.outputs.digest != ''
+        with:
+          name: overview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/overview.json
+          if-no-files-found: error
+          retention-days: 1
+
+  reports:
+    needs: scan
+    if: >-
+      github.ref == 'refs/heads/master' && vars.CHANNEL_PROMOTION_OVERVIEW_ENABLED == 'true' &&
+      (github.event_name == 'schedule' || inputs.publish == true) &&
+      needs.scan.outputs.digest != '' && needs.scan.outputs.long == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    outputs:
+      sha: ${{ steps.reports.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: overview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - id: reports
+        run: node scripts/docs-workflow/channel-promotion-watchdog.js reports
+        env:
+          DIGEST: ${{ needs.scan.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+
+  issue:
+    needs: [scan, reports]
+    if: >-
+      github.ref == 'refs/heads/master' && vars.CHANNEL_PROMOTION_OVERVIEW_ENABLED == 'true' &&
+      (github.event_name == 'schedule' || inputs.publish == true) &&
+      !cancelled() && needs.scan.result == 'success' && needs.scan.outputs.digest != '' &&
+      ((needs.scan.outputs.long == 'true' && needs.reports.result == 'success') ||
+       (needs.scan.outputs.long == 'false' && needs.reports.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: overview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - run: node scripts/docs-workflow/channel-promotion-watchdog.js issue
+        env:
+          DIGEST: ${{ needs.scan.outputs.digest }}
+          REPORT_SHA: ${{ needs.reports.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
