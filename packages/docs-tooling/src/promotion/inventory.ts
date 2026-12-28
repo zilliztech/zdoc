@@ -2,6 +2,8 @@ import { parseArgs } from 'node:util'
 import { pinned, readGit } from './git-reader.ts'
 import { cloudPublicationPath } from '../cloud-docs/core/handoff/receipt.ts'
 import { fallbackRevision, readAuthority, readGuideOutputs } from './outputs.ts'
+import { collect, type SourceResult } from './additional.ts'
+import { scanRest } from './rest.ts'
 import { buildInventory, renderMarkdown } from './report.ts'
 import { scanGuides } from './sources.ts'
 import type { GuideSource, ScanIssue } from './types.ts'
@@ -27,7 +29,7 @@ function options([action, ...args]: string[]) {
 
 // A promotion can remove the final marker from master before dev has published
 // the change. Include the last published candidates when inspecting master.
-function guideInventory(root: string, master: string, dev: string) {
+function guideInventory(root: string, master: string, dev: string, sources: SourceResult[]) {
   const issues: ScanIssue[] = []
   const authority = readAuthority(root, dev, issues)
   const published = authority?.master_commit
@@ -66,7 +68,13 @@ function guideInventory(root: string, master: string, dev: string) {
     }
   }
   const gated = new Set([...old.values()].filter(row => row.bindings.length).map(row => row.page))
-  const scan = scanGuides(root, master, gated)
+  let scan
+  try {
+    scan = scanGuides(root, master, gated)
+  } catch {
+    issues.push({ file: 'cloud-docs/guides', reason: '英文指南扫描未完成，请核对源提交和特性声明' })
+    return buildInventory(master, dev, { pagesScanned: 0, sources: [], issues }, () => [], sources)
+  }
   scan.issues.push(...issues)
   for (const source of scan.sources) {
     const before = old.get(source.page)
@@ -101,7 +109,7 @@ function guideInventory(root: string, master: string, dev: string) {
       }
       return view
     })
-  })
+  }, sources)
 }
 
 export function inventoryCommand(root: string, argv: string[]) {
@@ -114,6 +122,8 @@ export function inventoryCommand(root: string, argv: string[]) {
     }
     throw new Error('Expected an available ' + name + ' commit')
   }
-  const report = guideInventory(root, master, dev)
+  const report = guideInventory(root, master, dev, [
+    collect('REST', () => scanRest(root, master, dev)),
+  ])
   return format === 'markdown' ? renderMarkdown(report) : JSON.stringify(report, null, 2) + '\n'
 }
