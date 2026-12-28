@@ -269,10 +269,9 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
     if (page.invalid) result.issues.push({ file: page.file, reason: page.invalid })
     return page.evidence.length
   })
-  if (!selected.length) return result
   const published = new Map<string, string>()
   for (const language of languages) {
-    const paths = selected.filter(page => !page.invalid && (language === 'en' || !page.englishOnly))
+    const paths = pages.filter(page => !page.invalid && (language === 'en' || !page.englishOnly))
       .map(page => roots[language] + '/' + page.output)
     // Isolate a bad blob without turning a missing pack into thousands of Git calls.
     let failures = 0
@@ -290,6 +289,25 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
       }
     }
     if (paths.length) readBatch(paths)
+  }
+  // Publication may still contain the last gate after its source marker
+  // has been removed. Check the projected outputs before reporting zero.
+  for (const page of pages) {
+    if (page.invalid || page.evidence.length) continue
+    for (const language of languages) {
+      const path = roots[language] + '/' + page.output
+      const text = published.get(path)
+      if (!text || !/NextChannel|-channel-|^channel:/mu.test(text)) continue
+      const channel = parseChannelFrontmatter(text).channel ?? 'current'
+      const shell = stripEnShell(text)
+      const evidence: string[] = []
+      if (channel !== 'current') evidence.push(path + ' · ' + channel)
+      if (!('errors' in shell)) markers(shell.body, false, path, evidence)
+      if (!evidence.length) continue
+      page.evidence.push('dev 仍保留旧通道标记', ...evidence)
+      selected.push(page)
+      break
+    }
   }
   for (const page of selected) {
     const { file, label, evidence } = page

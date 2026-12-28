@@ -213,3 +213,14 @@ it('checks the preserved English overview and ignores generated leftovers in mas
     file: path, views: [{ language: 'en', status: 'verified', current: expect.stringContaining('CLI overview'), next: '' }],
   }] })
 })
+
+it('keeps a directive that has disappeared from the source until the generated text catches up', () => {
+  const promoted = { ...command, examples: 'shared\npreview' }
+  const inputs = { [cli]: group(promoted) }
+  const [old] = scan(inputs, { [en + output]: renderCli(command, 'en') })
+  expect(old.candidates).toMatchObject([{ label: command.baseName, views: [
+    { status: 'waiting-sync' }, { status: 'unverified' }, { status: 'unverified' },
+  ] }])
+  const [fresh] = scan(inputs, { [en + output]: renderCli(promoted, 'en') })
+  expect(fresh.candidates).toEqual([])
+})
