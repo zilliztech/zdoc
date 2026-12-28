@@ -128,7 +128,7 @@ const variablesFile = config + 'Variables.json'
 
 // md2md resolves nested fragments from disk. Supply only regular Git blobs
 // from this commit, in a private directory shared by this revision's views.
-function templates(root: string, sha: string, fragmentRoot: string, side: string, issues: ScanIssue[]) {
+export function templates(root: string, sha: string, fragmentRoot: string, side: string, issues: ScanIssue[]) {
   const listing = readGit(root, ['ls-tree', '-rz', '--name-only', sha, '--', variablesFile, config + 'fragments/'])
   const paths = decode(listing).split('\0').filter(path => path === variablesFile ||
     (path.startsWith(config + 'fragments/') && path.endsWith('.md') && isRepositoryPath(path)))
@@ -165,19 +165,24 @@ function templates(root: string, sha: string, fragmentRoot: string, side: string
     }
     // Case-insensitive filesystems must not resolve a different Git path.
     if (result.dependencies.fragments.some(dep => !files.has(config + dep.path))) return { issue: 'FRAGMENT_NOT_FOUND' }
-    return { lines: visibleLines(result.content) }
+    return { lines: visibleLines(result.content), markdown: result.content }
   }
 }
 
 // Match the Cloud compiler's order: project Feature/NextChannel first, then
 // select this manual's prose and code variants before expanding templates.
-function productText(markdown: string, file: string, manual: CloudManual) {
+export function productText(markdown: string, file: string, manual: CloudManual) {
   const target = targetForCloudManual(manual)
   const filtered = filterContent(markdownLines(markdown).map((text, i) => ({
     text, origin: { file, line: i + 1, kind: 'inline' as const },
   })), target)
   if ('errors' in filtered) throw new Error('Invalid product filters')
   return filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target)
+}
+
+// Use the same visibility rules for a feature block in the ownership summary.
+export function visibleProductText(text: string, file: string, manual: CloudManual) {
+  return visibleLines(productText(text, file, manual)).join('\n')
 }
 
 // A view consisting only of retained lines in their original order has no

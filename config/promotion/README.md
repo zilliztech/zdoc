@@ -56,6 +56,22 @@ units:
 
 例如接口和参数都只在预览版展示，接口先上线，参数留待下一版。为两者分别设置绑定，参数所在单元会自动依赖接口所在单元。只认领参数时，报告用 `unresolvedSwitches` 列出尚未归组的上层开关。仅在历史发布记录中出现的引用可供核对，不能认领。
 
+## 试算英文指南的发布范围
+
+从清单 JSON 的 `releaseUnits` 中复制单元的 `id`，使用与清单相同的源提交试算。下面以一个原生特性为例，实际运行时换成该提交中仍处于预览阶段的单元。
+
+```bash
+pnpm --silent docs-tooling promotion preview-guides \
+  --master "$(git rev-parse HEAD)" \
+  --unit external-collection-structarray-projection/switch/feature/external-collection-structarray-projection \
+  --format markdown
+```
+
+- 重复传入 `--unit` 可一起试算多个单元。选择页面的一部分时，还可逐项传入 `--target en/cloud/<page>`，列出期望涉及的所有页面。共用开关如果还会带出其他页面，报告会标出超出选择的目标。
+- 对照每个产品的目录挂载、源码位置、当前版预计新增或移除的内容，展开查看文本差异。链接行号对应试算后的文本。若目标仍在预览版，先核对是否要一起发布，再调整选择并重新试算。
+- 目录变化可能同时显示快捷链接、影响共享指南，或让其他页面的链接失效。报告按 SaaS 和 BYOC 分开提示。移除页面时也核对仍然可见的指南是否指向它。长文本差异会标出省略的行数。
+- 命令只读取指定的 Git 提交。结果含预览正文，请留在本地。缺失的依赖不会自动补选。包含 REST 的联动单元需要另行核对。本次试算不涉及实际部署，也不保存发布决定。
+
 ## 核对结果
 
 将改动提交到本地分支后，指定包含待核对文件的源提交和一份可用的发布提交。命令只读取固定 Git 对象，工作区中的未提交修改不会生效。
@@ -68,3 +84,31 @@ pnpm --silent docs-tooling promotion inventory \
 ```
 
 先看待核实项、负责人和未归组范围，再核对各单元影响的指南和接口。删除格式参数可查看 JSON 的 `releaseUnits`、`unassigned` 和 `unassignedRest`。分组无效时，清单保留原生归属和各来源结果，并记录问题。修复后重新运行。报告含预览正文，请在本地核对，避免复制到公开 Issue 或评论。
+
+如果使用部分克隆，清单不会自动从远端补取缺失的 Git 对象。比如 REST 提示无法核实某种语言的生成记录时，可以联网读取同一个发布提交中的记录，再用原来的两个提交重跑。若文件确实不存在或工具提交仍不可用，保留待核实状态。
+
+```bash
+dev=$(git rev-parse origin/dev)
+for site in en zh-CN ja-JP; do
+  git show "${dev}:generated/$site/manifests/rest-derivation.json" > /dev/null
+done
+```
+
+## 提交写作 PR 前核对范围
+
+手写和 AI 辅助使用同一条命令。先提交本地改动，再比较整个分支。以下命令假设本地的 `origin/master` 已更新。
+
+```bash
+target=$(git rev-parse origin/master)
+pnpm --silent docs-tooling promotion review \
+  --base "$(git merge-base "$target" HEAD)" \
+  --target "$target" --head "$(git rev-parse HEAD)" \
+  --format markdown
+```
+
+- 先看本次涉及的特性、发布单元和未归组项。再看各产品的指南变化、接口引用、适用语言和下载路径。未改动的存量项默认折叠。正式发布前仍需核对实际产物。
+- 已登记的特性可以复用。发现同名声明、旧分支上的定义与目标分支不同，或存在未归组项时，先核对原文。作者确认后再提交关联。无需一次补齐历史归属。
+- 提交到 `master` 的写作 PR 会在 **Cloud writing review** 运行摘要里补充同仓库其他开放 PR 的声明路径，包含草稿。路径只提供线索。另一位作者正在登记同一特性时，可以先保留独立预览标记，等声明合入再补绑定。若对方关闭 PR 或改名，重新运行检查。
+- 本地命令默认不查询 GitHub。省略 `--target` 时以分支起点为准。缺少开放 PR 记录、查询不完整或记录过期时，报告会提示补查。去掉 `--format markdown` 可读取相同范围的 JSON，适合交给写作助手整理 PR 描述。
+
+将核对后的本次范围放在 PR 描述里。追加提交后更新说明。摘要不会替作者确认，也不会自动写入 PR 或修改文档。
