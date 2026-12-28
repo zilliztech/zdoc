@@ -293,6 +293,15 @@ test('site validation skips dev-owned site builds for master-rooted dispatched a
   }
 });
 
+test('pull requests exercise the read-only promotion inventory without live publication inputs', async () => {
+  const workflow = path.join(repositoryRoot, '.github/workflows/site-validation.yml');
+  const {tooling_checks} = yaml.load(await readFile(workflow, 'utf8')).jobs;
+  const step = tooling_checks.steps.find(step => step.run === 'pnpm exec vitest run packages/docs-tooling/src/promotion/testing');
+  assert.ok(step);
+  assert.equal(step.if, "github.event_name == 'pull_request' || github.event_name == 'pull_request_review'");
+  assert.equal(step['continue-on-error'], undefined);
+});
+
 test('pull requests run the post-sync Guides checks before merge', async () => {
   const workflows = path.join(repositoryRoot, '.github/workflows');
   const site = yaml.load(await readFile(path.join(workflows, 'site-validation.yml'), 'utf8')).jobs;

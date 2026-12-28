@@ -551,3 +551,13 @@ test('English UAT tools and their release inputs select the claim and observatio
       selected.commands.includes('pnpm test:replay:all'), file)
   }
 })
+
+test('read-only promotion inventory maps its adapters and tests to the master tooling gate', () => {
+  for (const file of ['inventory.ts', 'sources.ts', 'outputs.ts', 'report.ts', 'testing/inventory.test.ts']) {
+    const input = 'packages/docs-tooling/src/promotion/' + file
+    const result = selectTests([input])
+    assert.equal(branchPolicy(input).targetBranch, 'master')
+    assert.ok(result.commands.includes('pnpm exec vitest run packages/docs-tooling/src/promotion/testing'), input)
+    assert.ok(result.commands.includes('pnpm test:workflow-matrix'), input)
+  }
+})
