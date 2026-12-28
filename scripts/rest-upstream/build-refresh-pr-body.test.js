@@ -104,10 +104,24 @@ function assertBodyIntegrity(body) {
   assert.equal(h2Headings[1], '## How to adjudicate')
   assert.equal(h2Headings[2], '## Decisions required (adjudicate before merge)')
   assert.equal(h2Headings[3], '## Automatic stage reports (reference)')
-  assert.equal(body.includes('Editing this pull request body does nothing'), true, 'how-to states the inert-body rule')
-  assert.equal(body.includes('/adjudicate defer all'), true, 'how-to pre-fills the REST report-mode default')
-  assert.equal(body.includes('/adjudicate reject <id> reason="why"'), true, 'how-to lists the reject command')
-  assert.equal(body.includes('invalidates earlier replies'), true, 'how-to states the exact-head rule')
+
+  const howToSection = body.slice(
+    body.indexOf('## How to adjudicate'),
+    body.indexOf('## Decisions required (adjudicate before merge)'),
+  )
+  if (howToSection.includes('No adjudicable items in this candidate')) {
+    // An empty candidate has no command target: the how-to must report status and
+    // point at the review sections, and must not teach any adjudication command.
+    assert.equal(howToSection.includes('**Status:**'), true, 'empty how-to reports the status line')
+    assert.equal(howToSection.includes('```'), false, 'empty how-to has no copyable command fence')
+    assert.equal(howToSection.includes('<id>'), false, 'empty how-to lists no per-item commands')
+    assert.equal(howToSection.includes('accept all'), false, 'empty how-to lists no accept-all command')
+  } else {
+    assert.equal(body.includes('Editing this pull request body does nothing'), true, 'how-to states the inert-body rule')
+    assert.equal(body.includes('/adjudicate defer all'), true, 'how-to pre-fills the REST report-mode default')
+    assert.equal(body.includes('/adjudicate reject <id> reason="why"'), true, 'how-to lists the reject command')
+    assert.equal(body.includes('invalidates earlier replies'), true, 'how-to states the exact-head rule')
+  }
 
   const jumpMatches = [...body.matchAll(/\[Review\]\(#([^)]+)\)/gu)]
   for (const match of jumpMatches) {

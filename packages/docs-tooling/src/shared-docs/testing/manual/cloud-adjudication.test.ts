@@ -429,6 +429,19 @@ it('pre-fills accept in staging mode and defer in report mode, never reject', ()
   expect(withNotProposed).toContain('not** part of the "unreviewed" arithmetic')
 })
 
+it('leads an empty candidate with the notice instead of the command guide', () => {
+  const empty = renderAdjudicationTemplate(snapshotOf({ items: [] }))
+  expect(empty).toContain('## How to adjudicate')
+  expect(empty).toContain('**Status:** 0 changes')
+  expect(empty).toContain('No adjudicable cloud-content proposals in this candidate')
+  // Nothing below responds to commands, so the how-to must not teach any.
+  expect(empty).not.toContain('To land items')
+  expect(empty).not.toContain('accept all')
+  expect(empty).not.toContain('reject <id>')
+  expect(empty).not.toContain('Decision block')
+  expect(empty).not.toContain('Editing this pull request body does nothing')
+})
+
 it('renders an item metadata draft only when one is present, and keeps it out of the identity hash', () => {
   // PR-12: an L2 new-page metadata suggestion is display on the template (the accept applies it
   // through the shared applier) but never part of the proposal identity: adding or rewording a
