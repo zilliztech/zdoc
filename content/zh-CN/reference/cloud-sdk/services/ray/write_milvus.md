@@ -44,7 +44,7 @@ write_milvus(
 
     **[REQUIRED]**
 
-    `instance_id` 参数。
+    托管目标集合的 Dedicated 或 Kite 目标实例的 ID。
 - **collection_name** (*str*) -
 
     **[REQUIRED]**

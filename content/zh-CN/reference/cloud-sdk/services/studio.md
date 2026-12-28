@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 检查 Studio 访问权限，并明确申请组织范围的 Spark 和 Ray 访问权限。
 
+StudioClient 检查 Zilliz Studio 访问权限，并提交组织范围的 Spark 和 Ray 访问请求。
+
 ## 客户端\{#client}
 
 ```python

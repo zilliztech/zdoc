@@ -37,18 +37,18 @@ upload_attachment(
 
     **[REQUIRED]**
 
-    `ticket_id` 引数。
+    ファイルを添付する既存チケットの ID。
 - **file_path_or_bytes** (*str | os.PathLike[str] | bytes | bytearray | memoryview*) -
 
     **[REQUIRED]**
 
-    `file_path_or_bytes` 引数。
+    アップロードする添付ファイルのファイルパスまたは生バイト（最大 50 MiB）。
 - **filename** (*str | None*) -
 
-    `filename` 引数。
+    チケットに記録されるファイル名。デフォルトは `None` です。
 - **content_type** (*str | None*) -
 
-    `content_type` 引数。
+    アップロード用に宣言される MIME タイプ。デフォルトは `None` です。
 
 **TRANSPORT PARAMETERS:**
 

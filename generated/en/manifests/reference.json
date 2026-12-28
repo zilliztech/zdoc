@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2326e23131a5b91b1bc7033575c9f6d75bfafed3",
+  "sourceCommit": "425bdaa6ef8620c942835333a0997a4ddc9eb6a4",
   "records": [
     {
       "manual": "cli",
@@ -1015,7 +1015,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/auth.md",
-      "sourceHash": "c650ecc8a00d4045d1deb881f1d8ff292bce1505e8fb2f79f76574e5e04a95e6"
+      "sourceHash": "b08587ee701d79dcea08781e934c4d1efb0b39c0fd0e853fbb843683088e0212"
     },
     {
       "manual": "cloud-sdk",
@@ -2535,7 +2535,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/update_notebook_secret_binding.md",
-      "sourceHash": "0f95cc87b62d6eebfefa8d966585f296f71ed52e2758f58abe368a7ea936c559"
+      "sourceHash": "58470a18cdd761267445fb576578add8252ad94c49e1c29f27af164723e9d084"
     },
     {
       "manual": "cloud-sdk",
@@ -2875,7 +2875,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/write_milvus.md",
-      "sourceHash": "bb8fce6e35efbf9f288f661b1bd9b93ec370fbf49cfe4e6cf7408ed57fdee74d"
+      "sourceHash": "eb7b683f36fdaf0e99c4928701af53fdc479b8582c097fc99ff0937722a44de2"
     },
     {
       "manual": "cloud-sdk",
@@ -3200,7 +3200,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/studio.md",
-      "sourceHash": "f82f29406bd84302a4d8e4e74182321f5940bbaf52fb47cb353a802408bda2e0"
+      "sourceHash": "4d6bb0b9897edc8d4f0944ca361c60e808ee3d618ca08e403956cf02d44b6f5f"
     },
     {
       "manual": "cloud-sdk",
@@ -3220,12 +3220,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/support/submit.md",
-      "sourceHash": "ea573704c8ad8ba211494b0dfec7f43fded66c7c541b091f47ec8c3242455620"
+      "sourceHash": "aef17fb7a59fc83613288b236119c7dda72a44fcf31d0e6da32687a06b282abd"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/support/upload_attachment.md",
-      "sourceHash": "9bb078f5fb1c19f4845cdd954c398584f9c9191be4eba1c34d4ab4de5cc1c65e"
+      "sourceHash": "8d4f526b07ff07c9b3471d30f0ce4c7e2e811626b387b7d4ef8b201dff63470a"
     },
     {
       "manual": "cloud-sdk",

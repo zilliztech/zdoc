@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 挂载在 `client.auth` 下的身份信息检查辅助方法。
 
+AuthClient 在 `client.auth` 提供身份检查辅助方法；其 `whoami` 方法报告调用方身份、API 密钥类型和组织信息。
+
 ## 客户端\{#client}
 
 ```python

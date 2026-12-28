@@ -55,7 +55,7 @@ write_milvus(
 
     **[REQUIRED]**
 
-    The `instance_id` argument.
+    ID of the target Dedicated or Kite instance that hosts the destination collection.
 - **collection_name** (*str*) -
 
     **[REQUIRED]**

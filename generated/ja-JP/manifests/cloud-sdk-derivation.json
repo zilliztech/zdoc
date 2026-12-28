@@ -1,11 +1,11 @@
 {
   "fragmentHashes": {
     "fragments/transport-parameters.md": "167a545a49b052984eb343467c01495d0824933b28583a92c869e0387a36f4c8",
-    "i18n/en.json": "7d274bfa6567069a6f7ef786df4aa14c6bdeafa5fb8a73c3dd830b354bb36711",
-    "i18n/ja-JP.json": "809715508cd2e9b877153286806f1e653247723e1fa15fb35b52a34005116bdb",
-    "i18n/ja-JP.provenance.json": "9ed85c5c733487a371f5b1008a9fe7d6c38f4b2cfce3d6f5ec1faa0101cbe174",
-    "i18n/zh-CN.json": "c2fb788bbfa06c08f18f7e1c0bc13829545c5cd6458cf7f31ffd7ef2a7caa172",
-    "i18n/zh-CN.provenance.json": "2901e3359b79c06094c3e5e6bf7df5820118704bb827b49ecdfea4b5e6c23d97",
+    "i18n/en.json": "310466da437660f5bc6f9a7535eb82ccc0d9ca0c8a1fbbf8c23f79f44ae5d2d2",
+    "i18n/ja-JP.json": "9e27b3945f38dcf2a63ac10d4604caa78e8854f16430bb8089793b0c0f8bacea",
+    "i18n/ja-JP.provenance.json": "079bdff7a2a8458ba126bd8d5c16acced38a39ba87e339a4a7507c78ddb7ace7",
+    "i18n/zh-CN.json": "302510fc7fa1165eecdcfce46c2c96dd06a12c8c7332f46a60e28dc1de1d98d3",
+    "i18n/zh-CN.provenance.json": "ef4d8476b632ac236c85b4907fd04b74d61247fbc63c590301aab4693edc633b",
     "landing.json": "6166243057a4335e3c1bc1f003258c227f6f51d489d43f99d847c82bfc1ef0ce",
     "services/acl.json": "1d91ae0275295cdd6ec55a2ddb6885f27dd6b8265238a82f50d535d8d0c5ba53",
     "services/acl/add_acl_group_role.json": "835451e3f6fe4ba852a2c650128ab76c16e56d88014f2bf2ee75b80e0f4f22c6",
@@ -519,8 +519,8 @@
     "services/volumes/upload.json": "158af59c85a931aabb7d122e91849efd4f80dc6c7440dc835ba27d41a162e61a",
     "services/volumes/write_bytes.json": "4959ad078c6a1b213eabb4740c36f25041c976deff81d00bbe18646ce1810bc5"
   },
-  "generatedAt": "2026-12-28T05:29:49.752Z",
+  "generatedAt": "2026-12-28T06:07:35.134Z",
   "locale": "ja-JP",
   "schemaVersion": 1,
-  "toolingSha": "a3c6b5dec99d82c2fb58f70a6bf1d35c1ecb2446"
+  "toolingSha": "20e767e2e9234002cdfbd98e4857b03fa98db775"
 }

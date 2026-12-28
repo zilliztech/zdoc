@@ -43,7 +43,7 @@ submit(
 
     **[REQUIRED]**
 
-    `title` 引数。
+    問題の短い概要。チケットのタイトルとして使用されます。
 - **description** (*str*) -
 
     **[REQUIRED]**
@@ -69,7 +69,7 @@ submit(
     アップロードするローカルファイルまたはディレクトリ。
 - **include_trace** (*bool*) -
 
-    `include_trace` 引数。
+    チケットに診断トレースログを添付します。デフォルトは `true` です。
 - **dry_run** (*bool*) -
 
     `dry_run` 引数。

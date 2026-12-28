@@ -44,7 +44,7 @@ write_milvus(
 
     **[REQUIRED]**
 
-    `instance_id` 引数。
+    宛先コレクションをホストする対象の Dedicated または Kite インスタンスの ID。
 - **collection_name** (*str*) -
 
     **[REQUIRED]**

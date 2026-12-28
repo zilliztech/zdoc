@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Check Studio access and explicitly request organization-wide Spark and Ray access.
 
+StudioClient checks Zilliz Studio access and submits organization-wide Spark and Ray access requests.
+
 ## Client\{#client}
 
 ```python

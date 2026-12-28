@@ -571,12 +571,14 @@
     "volumes#delete_files": "可以传入显式参数，也可以提供 `volume://<volume_name>/<path>` URI。当目录非常大时，服务器可能耗尽每次请求的时间预算并返回 `truncated=True`；在这种情况下，该操作会重复执行同步批量删除调用，直到该前缀下的所有对象都被移除。",
     "volumes#download": "支持两种调用形式：`download(volume_name, remote_path, dest)` 和 `download(\"volume://<volume_name>/<path>\", dest)`。",
     "volumes#upload": "省略 `exact_path` 时，上传行为遵循 `zilliz volume cp` 和 `s3 cp` 的尾部斜杠约定。如果将单个文件上传到不带尾部 `/` 的非空目标（例如 `\"volume://vol/dir/file.parquet\"` 或 `remote_path=\"dir/file.parquet\"`），则该文件会直接写入该确切对象键。相反，空目标、以 `/` 结尾的目标（`\"dir/\"`）或目录源会将 `remote_path` 视为目录前缀。设置 `exact_path=True` 或 `exact_path=False` 以覆盖推断出的行为。",
+    "auth": "AuthClient 在 `client.auth` 提供身份检查辅助方法；其 `whoami` 方法报告调用方身份、API 密钥类型和组织信息。",
     "ray#read_milvus": "该服务使用您当前的权限和所连接集群的读取授权来解析快照。集群使用其工作负载身份读取解析后的文件。返回一个小型且可序列化的结果，例如计数或样本。\n\n当前不支持包含 `ARRAY<STRUCT>`（`struct_array_fields`）的集合。",
     "ray#start": "不要求本地安装 Ray。直连集群会保持运行并持续计费，直到通过 `stop()` 显式停止。传入 `wait=False` 可在初始 `ComputeProxy/Prepare` 调用后立即返回。",
     "ray#status": "当调用方没有活跃的 Ray 集群时，返回 `ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`。不要求安装 Ray。",
     "ray#write_milvus": "集群会调用无参数的数据集工厂。省略 schema 可追加到现有集合，或提供序列化的 Milvus CollectionSchema 字节以恢复新集合。写入通过服务快照和 Milvus 批量导入执行，适用于批量加载，而非高频小批量流式写入。\n\n数据集列名和 Arrow 类型必须与目标集合 schema 匹配。稠密浮点向量列必须使用 Arrow `float32` 元素（例如 `pyarrow.FixedSizeListArray` 或 `pyarrow.list_(pyarrow.float32(), dim)`）；通过 `ray.data.from_items` 创建的 Python `float` 列表默认为 `double`，会被拒绝，不会进行隐式收窄。\n\n超时以秒为单位覆盖该操作。超时的提交仍可能完成。重试前请检查 Milvus 作业。结果会报告作业、行数和清理状态。",
     "spark#start": "不要求本地安装 PySpark。直连集群会保持运行并持续计费，直到通过 `stop()` 显式停止。传入 `wait=False` 可在初始 `ComputeProxy/Prepare` 调用后立即返回。",
-    "spark#status": "当调用方没有活跃的 Spark 集群时，返回 `ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`。不要求安装 PySpark。"
+    "spark#status": "当调用方没有活跃的 Spark 集群时，返回 `ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`。不要求安装 PySpark。",
+    "studio": "StudioClient 检查 Zilliz Studio 访问权限，并提交组织范围的 Spark 和 Ray 访问请求。"
   },
   "paramDescriptions": {
     "acl#add_acl_group_role": {
@@ -3571,7 +3573,7 @@
     "notebooks#update_notebook_secret_binding": {
       "notebook_id": "Notebook 的标识符。",
       "secret_id": "Notebook 密钥 ID。",
-      "bound": "`bound` 参数。",
+      "bound": "是否将 Secret 绑定到 Notebook；传入 `false` 可解除绑定。",
       "project_id": "Zilliz Cloud 项目的标识符。",
       "region_id": "云区域的标识符（例如 `aws-us-west-2`）。"
     },
@@ -3606,7 +3608,7 @@
       "root_certificates": "用于 TLS 验证的 PEM 编码根证书。"
     },
     "ray#write_milvus": {
-      "instance_id": "`instance_id` 参数。",
+      "instance_id": "托管目标集合的 Dedicated 或 Kite 目标实例的 ID。",
       "collection_name": "集合的名称。",
       "dataset": "`dataset` 参数。",
       "db_name": "数据库的名称。",
@@ -3658,7 +3660,7 @@
       "idempotency_key": "用于该请求的幂等键。"
     },
     "support#submit": {
-      "title": "`title` 参数。",
+      "title": "问题的简短摘要，用作工单标题。",
       "description": "资源可选描述。",
       "email": "组织成员邮箱地址。",
       "attachments": "`attachments` 参数。",
@@ -3666,14 +3668,14 @@
       "project_id": "Zilliz Cloud 项目标识符。",
       "region_id": "云区域标识符（例如 `aws-us-west-2`）。",
       "source": "要上传的本地文件或目录。",
-      "include_trace": "`include_trace` 参数。",
+      "include_trace": "将诊断跟踪日志附加到工单；默认值为 `true`。",
       "dry_run": "`dry_run` 参数。"
     },
     "support#upload_attachment": {
-      "ticket_id": "`ticket_id` 参数。",
-      "file_path_or_bytes": "`file_path_or_bytes` 参数。",
-      "filename": "`filename` 参数。",
-      "content_type": "`content_type` 参数。"
+      "ticket_id": "要附加文件到的现有工单的 ID。",
+      "file_path_or_bytes": "要上传的附件的文件路径或原始字节（最大 50 MiB）。",
+      "filename": "记录在工单上的文件名；默认值为 `None`。",
+      "content_type": "为上传声明的 MIME 类型；默认值为 `None`。"
     },
     "volumes#fs": {
       "volume_name": "卷的名称。",
