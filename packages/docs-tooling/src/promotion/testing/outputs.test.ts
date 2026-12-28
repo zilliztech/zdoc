@@ -116,7 +116,8 @@ it('isolates missing, duplicate or contradictory publication output claims by ma
   const authority = publication(receipt)
   const [row] = authority.pages
   const [output, valid] = row.outputs
-  for (const claims of [[], [output, output], [{ ...output, path: 'content/en/byoc/wrong.md' }],
+  for (const claims of [[], [output, output], [{ ...output, sha256: 'invalid' }],
+    [output, { ...output, sha256: 'invalid' }], [{ ...output, path: 'content/en/byoc/wrong.md' }],
     [{ ...output, sha256: sha256Hex('different') }]]) {
     row.outputs = [valid, ...claims]
     const dev = publish({ [manifest]: JSON.stringify(authority) })
@@ -178,7 +179,8 @@ it('rejects missing, duplicate, malformed and misrouted claims for the affected 
   const [output, valid] = receipt.outputs
   const authority = JSON.stringify(publication(receipt))
   const wrong = 'content/en/byoc/secret.md'
-  for (const claims of [[], [output, output], [{ ...output, path: wrong }],
+  for (const claims of [[], [output, output], [{ ...output, sha256: 'invalid' }],
+    [output, { ...output, sha256: 'invalid' }], [{ ...output, path: wrong }],
     [{ ...output, channels: { ...output.channels, next_sha256: 'invalid' } }]]) {
     receipt.outputs = [valid, ...claims]
     const rows = readGuideOutputs(root, publish({ [wrong]: mdx(plain), [manifest]: authority }), source)

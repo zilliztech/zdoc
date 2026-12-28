@@ -255,7 +255,7 @@ function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCat
   return { candidates, metadata }
 }
 
-export function scanGuides(root: string, master: string, includePages: ReadonlySet<string> = new Set()): GuideScan {
+export function scanGuides(root: string, master: string, includePages: ReadonlySet<string> | 'all' = new Set()): GuideScan {
   let catalog: FeatureCatalog
   try {
     catalog = revision(root, master).catalog
@@ -303,7 +303,7 @@ export function scanGuides(root: string, master: string, includePages: ReadonlyS
       return [routeChannel === source.channel ? target : { ...target, routeChannel }]
     })
     source.bindings.unshift(...(gates.get(source.page) ?? []))
-    if (source.bindings.length || includePages.has(source.page)) sources.push(source)
+    if (source.bindings.length || includePages === 'all' || includePages.has(source.page)) sources.push(source)
   }
   return result
 }

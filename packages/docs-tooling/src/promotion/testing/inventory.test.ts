@@ -112,6 +112,12 @@ it('retains a removed whole-page gate until publication catches up', () => {
     { page: 'sample', views: [{ status: 'waiting-sync' }], bindings: [{ kind: 'channel', revision: published }] },
   ])
   expect(inventoryCommand(root, [...args, '--format', 'markdown'])).toContain(published + '/' + toc)
+  const fallback = JSON.parse(authority(master, output))
+  fallback.pages[0].status = 'fallback'
+  const retained = commit({ [publication]: JSON.stringify(fallback) })
+  expect(JSON.parse(inventoryCommand(root, [...args.slice(0, -1), retained])).targets).toMatchObject([
+    { page: 'sample', views: [{ status: 'unverified' }], bindings: [{ kind: 'channel', revision: published }] },
+  ])
   const updated = { ...output, sha256: sha(text) }
   const current = commit({
     [output.path]: text, [publication]: authority(master, updated),
@@ -122,4 +128,40 @@ it('retains a removed whole-page gate until publication catches up', () => {
     }),
   })
   expect(JSON.parse(inventoryCommand(root, [...args.slice(0, -1), current])).targets).toEqual([])
+})
+
+it('checks newly gated routes against previously ungated product mounts', () => {
+  const { root, commit } = repository()
+  const toc = 'toc/en/guides/access.yaml'
+  const text = '# Sample\n\nText'
+  const published = commit({
+    [samplePath + 'source.md']: text,
+    [samplePath + 'page.yaml']: 'schema_version: 1\npublish:\n' +
+      '  - {manual: guides, path: tutorials/sample}\n  - {manual: guides-byoc, path: other/sample}\n',
+    'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+    [toc]: 'pages: [sample]',
+  })
+  const body = '---\ntitle: Sample\n---\n\n' + text
+  const outputs = [
+    { manual: 'guides', path: 'content/en/guides/tutorials/sample.md', sha256: sha(body) },
+    { manual: 'guides-byoc', path: 'content/en/byoc/other/sample.md', sha256: sha(body) },
+  ]
+  const manifest = JSON.parse(authority(published, outputs[0]))
+  manifest.pages[0].outputs = outputs
+  const dev = commit({
+    [outputs[0].path]: body, [outputs[1].path]: body, [publication]: JSON.stringify(manifest),
+    [record]: JSON.stringify({
+      schema_version: 1, page_id: 'sample', master_sha: published, dev_commit: null, channel: null,
+      source_sha256: sha(text), shared_config_sha256: 'f'.repeat(64),
+      outputs: outputs.map(o => ({ ...o, channels: { current_sha256: sha(text), next_sha256: sha(text) } })),
+    }),
+  })
+  const master = commit({
+    [toc]: 'pages: [{page: sample, targets: [saas], channel: next}, {page: sample, targets: [paas]}]',
+  })
+  const report = JSON.parse(inventoryCommand(root, ['inventory', '--master', master, '--dev', dev]))
+  expect(report.issues).toEqual([])
+  expect(report.targets).toMatchObject([{ views: [
+    { product: 'SaaS', status: 'waiting-sync' }, { product: 'BYOC', status: 'unchanged' },
+  ] }])
 })

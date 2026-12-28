@@ -10,7 +10,8 @@ import { validateChannelTags } from '../localized-docs/core/assemble.ts'
 import { stripEnShell } from '../localized-docs/core/strip-en.ts'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
 import { parseYaml } from '../shared-docs/core/yaml.ts'
-import type { GuideOutput, GuideSource } from './types.ts'
+import { isValidTocPageId } from '../toc/core/schema.ts'
+import type { GuideOutput, GuideSource, ScanIssue } from './types.ts'
 
 function readBlob(root: string, dev: string, path: string) {
   const entry = decode(readGit(root, ['--literal-pathspecs', 'ls-tree', '-z', dev, '--', path]))
@@ -19,10 +20,59 @@ function readBlob(root: string, dev: string, path: string) {
   return readGit(root, ['cat-file', 'blob', match[1]])
 }
 
-export function readAuthority(root: string, dev: string): CloudPublicationAuthority | undefined {
+export function readAuthority(root: string, dev: string, issues?: ScanIssue[]): CloudPublicationAuthority | undefined {
   try {
     if (!pinned.test(dev) || readGit(root, ['cat-file', '-t', dev]).toString().trim() !== 'commit') return
-    return validateCloudPublicationAuthority(parseStrictJson(readBlob(root, dev, cloudPublicationPath())))
+    const doc = parseStrictJson(readBlob(root, dev, cloudPublicationPath()))
+    if (!doc || typeof doc !== 'object' || !('pages' in doc) || !Array.isArray(doc.pages)) return
+    // Preserve global validation, including duplicate URLs, when possible.
+    try {
+      return validateCloudPublicationAuthority(doc)
+    } catch {
+      const header = validateCloudPublicationAuthority({ ...doc, pages: [] })
+      issues?.push({ file: cloudPublicationPath(), reason: '发布清单中部分记录无效，仅核对可独立验证的产品' })
+      const urls = new Set<string>()
+      const duplicates = new Set<string>()
+      const invalidPages = new Set<string>()
+      for (const row of doc.pages) {
+        if (!row || typeof row.page !== 'string' || !Array.isArray(row.outputs)) {
+          invalidPages.add(row?.page)
+          continue
+        }
+        // Validate all claims for a manual together. Never keep the valid
+        // half of a contradictory pair or manufacture a missing claim.
+        const valid = (['guides', 'guides-byoc'] as const).flatMap(manual => {
+          const outputs = row.outputs.filter((o: { manual?: unknown } | null) => o?.manual === manual)
+          if (!outputs.length) return []
+          try {
+            return validateCloudPublicationAuthority({ ...doc, pages: [{ ...row, outputs }] }).pages
+          } catch {
+            return []
+          }
+        })
+        if (!valid.length) {
+          invalidPages.add(row.page)
+          continue
+        }
+        const url = valid[0].page_url
+        if (urls.has(url)) duplicates.add(url)
+        urls.add(url)
+        header.pages.push({ ...valid[0], outputs: valid.flatMap(page => page.outputs) })
+      }
+      header.pages = header.pages.filter(row => !duplicates.has(row.page_url) && !invalidPages.has(row.page))
+      return header
+    }
+  } catch {
+    return undefined
+  }
+}
+
+// A fallback keeps the prior page receipt, even when the batch SHA advances.
+export function fallbackRevision(root: string, dev: string, page: string) {
+  if (!isValidTocPageId(page) || !pinned.test(dev)) return
+  try {
+    const receipt = parseStrictJson(readBlob(root, dev, cloudReceiptPath(page)))
+    return validateCloudPageReceipt(receipt, page).master_sha
   } catch {
     return undefined
   }
