@@ -79,7 +79,8 @@ function scanBody(file: string, source: string, catalog: FeatureCatalog) {
   if (!body.trim()) throw new Error('EMPTY_SOURCE')
   const errors = validateChannelTags(body, undefined, { file })
   if (errors.length) throw new Error(errors[0].code)
-  const { featureIds } = projectFeatures(body, catalog, 'en')
+  const projection = projectFeatures(body, catalog, 'en')
+  const { featureIds } = projection
   const activeFeatures = { current: featureIds.filter(id => catalog.get(id)?.stage === 'current'), next: featureIds }
   const bindings: Binding[] = []
   const line = (offset: number) => bodyStart + body.slice(0, offset).split('\n').length
@@ -110,7 +111,7 @@ function scanBody(file: string, source: string, catalog: FeatureCatalog) {
     }
     bindings.sort((a, b) => a.line! - b.line!)
   }
-  return { bindings, activeFeatures, sourceSha256: sha256Hex(source) }
+  return { bindings, activeFeatures, sourceSha256: sha256Hex(source), projection }
 }
 
 // A broken release binding fails the whole section parser. Revalidate siblings
@@ -226,6 +227,7 @@ function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCat
     metadata.set(pageId, { pageId, owner: 'shared-docs', publish: parsePageYamlMeta(text).publish })
   }
   const candidates: GuideSource[] = []
+  const projections = new Map<string, ReturnType<typeof projectFeatures>>()
   for (const page of [...pages].sort()) {
     const config = cloud + page + '/page.yaml'
     const file = cloud + page + '/source.md'
@@ -244,7 +246,8 @@ function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCat
     if (metadata.has(page)) meta.ambiguousOwners = ['cloud-docs', 'shared-docs']
     metadata.set(page, meta)
     try {
-      const body = scanBody(file, files.get(file)!, catalog)
+      const { projection, ...body } = scanBody(file, files.get(file)!, catalog)
+      projections.set(page, projection)
       meta.hasNextChannel = Boolean(body.bindings.length || body.activeFeatures.next.length)
       candidates.push({ page, file, publish, channel: null, ...body })
     } catch (error) {
@@ -252,10 +255,15 @@ function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCat
       issues.push({ file, reason: reason || 'Invalid Cloud source' })
     }
   }
-  return { candidates, metadata }
+  return { candidates, metadata, projections }
 }
 
 export function scanGuides(root: string, master: string, includePages: ReadonlySet<string> | 'all' = new Set()): GuideScan {
+  return guideSnapshot(root, master, includePages).scan
+}
+
+/** Local comparison only. Keep projected Markdown out of the serializable inventory. */
+export function guideSnapshot(root: string, master: string, includePages: ReadonlySet<string> | 'all' = 'all') {
   let catalog: FeatureCatalog
   try {
     catalog = pinnedCatalog(root, master)
@@ -274,9 +282,9 @@ export function scanGuides(root: string, master: string, includePages: ReadonlyS
   const { pages, files } = inputs
   const result = { pagesScanned: pages.size, sources, issues }
   if (!pages.size) issues.push({ file: cloud, reason: 'Missing English Cloud Guides' })
-  const { candidates, metadata } = scanCloudPages(inputs, catalog, issues)
+  const { candidates, metadata, projections } = scanCloudPages(inputs, catalog, issues)
   const tree = navigation(files, catalog, issues)
-  if (!tree) return result
+  if (!tree) return { scan: result, pages, projections, view: undefined }
   const inventory = { site: 'en' as const, pages: metadata }
   const invalid = new Set<string>()
   for (const { file, line, code, page } of validateToc({ tree, inventory, checkOrphans: false }).errors) {
@@ -305,5 +313,5 @@ export function scanGuides(root: string, master: string, includePages: ReadonlyS
     source.bindings.unshift(...(gates.get(source.page) ?? []))
     if (source.bindings.length || includePages === 'all' || includePages.has(source.page)) sources.push(source)
   }
-  return result
+  return { scan: result, pages, projections, view }
 }
