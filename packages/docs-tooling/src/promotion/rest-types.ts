@@ -7,6 +7,8 @@ export interface RestUse {
   location: string[]
   parameter?: { name: string; in: string }
   languages: string[] // applicable page languages, en-US, zh-CN, ja-JP
+  /** Dev revision for a retained use. Only uses without a revision are claimable on master. */
+  revision?: string
 }
 
 export interface RestGate {

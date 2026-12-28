@@ -189,21 +189,22 @@ export function productRoutes(compiled: TocCompileResult) {
 // An inferred channel must not turn a native feature into a legacy gate.
 function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRoutes>) {
   const gates = new Map<string, Binding[]>()
-  function visit(file: string, nodes: readonly TocNode[], scope?: readonly TocTarget[], parent?: Binding) {
-    for (const node of nodes) {
+  function visit(file: string, nodes: readonly TocNode[], scope?: readonly TocTarget[], parent?: Binding, prefix = '') {
+    for (const [index, node] of nodes.entries()) {
+      const tocNode = prefix + '/pages/' + index
       if (node.kind === 'link' || (node.kind === 'page' && node.status === 'hidden')) continue
       const { line, channel } = node
       let gate = parent
       if (channel === 'current') gate = undefined
       else if (node.kind === 'page' && node.feature) gate = { kind: 'feature', file, line, feature: node.feature }
       else if (node.kind === 'page' && node.retired_by) gate = { kind: 'retired_by', file, line, feature: node.retired_by }
-      else if (channel) gate = { kind: 'channel', file, line }
+      else if (channel) gate = { kind: 'channel', file, line, tocNode }
       const page = node.kind === 'page' ? node.page : node.index
       const targets = intersectTargets(scope, node.targets) ?? TOC_TARGETS
       if (page && gate && targets.some(target => routes.get(page)?.[target])) {
         gates.set(page, [...(gates.get(page) ?? []), gate])
       }
-      if (node.kind === 'group') visit(file, node.pages, targets, gate)
+      if (node.kind === 'group') visit(file, node.pages, targets, gate, tocNode)
     }
   }
   for (const { file, targets } of tree.index.sections) {

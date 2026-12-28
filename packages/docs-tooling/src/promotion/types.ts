@@ -17,6 +17,8 @@ export interface GuideSource {
     file: string
     feature?: string
     line?: number
+    /** Structural path of the controlling YAML node within this revision. */
+    tocNode?: string
     /** Present only for a removed binding that still governs the published page. */
     revision?: string
   }[]

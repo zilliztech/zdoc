@@ -77,8 +77,8 @@ it('uses the effective channel of visible mounts, including group indexes, overr
   expect(result.pagesScanned).toBe(9)
   expect(result.sources.map(({ page, channel, bindings }) => ({ page, channel, bindings }))).toEqual([
     { page: 'added', channel: 'next', bindings: [{ kind: 'feature', file: toc, feature: 'alpha', line: 2 }] },
-    { page: 'child', channel: 'next', bindings: [{ kind: 'channel', file: toc, line: 8 }] },
-    { page: 'landing', channel: 'next', bindings: [{ kind: 'channel', file: toc, line: 8 }] },
+    { page: 'child', channel: 'next', bindings: [{ kind: 'channel', file: toc, line: 8, tocNode: '/pages/6' }] },
+    { page: 'landing', channel: 'next', bindings: [{ kind: 'channel', file: toc, line: 8, tocNode: '/pages/6' }] },
     { page: 'old', channel: 'retire-in-next', bindings: [{ kind: 'retired_by', file: toc, feature: 'alpha', line: 3 }] },
   ])
   expect(result.sources[0].activeFeatures).toEqual({ current: [], next: [] })
@@ -234,13 +234,13 @@ it('retains product-specific page gates when the shared receipt channel is curre
   expect(result.issues).toEqual([])
   expect(result.sources.map(({ page, channel, publish, bindings }) => ({ page, channel, publish, bindings }))).toEqual([
     {
-      page: 'added', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2 }],
+      page: 'added', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2, tocNode: '/pages/0' }],
       publish: [{ manual: 'guides', path: 'tutorials/added', routeChannel: 'next' },
         { manual: 'guides-byoc', path: 'other/added' }],
     },
     {
       page: 'swapped', channel: null,
-      bindings: [{ kind: 'channel', file: toc, line: 4 }, { kind: 'channel', file: toc, line: 5 }],
+      bindings: [{ kind: 'channel', file: toc, line: 4, tocNode: '/pages/2' }, { kind: 'channel', file: toc, line: 5, tocNode: '/pages/3' }],
       publish: [{ manual: 'guides', path: 'tutorials/swapped', routeChannel: 'next' },
         { manual: 'guides-byoc', path: 'other/swapped', routeChannel: 'retire-in-next' }],
     },
@@ -264,12 +264,12 @@ it('distinguishes gated routes from navigation-only retirements, paired moves an
   expect(result.issues).toEqual([])
   expect(result.sources.map(({ page, channel, publish, bindings }) => ({ page, channel, publish, bindings }))).toEqual([
     {
-      page: 'mixed', channel: null, bindings: [{ kind: 'channel', file: toc, line: 8 }],
+      page: 'mixed', channel: null, bindings: [{ kind: 'channel', file: toc, line: 8, tocNode: '/pages/6' }],
       publish: [{ manual: 'guides', path: 'tutorials/mixed', routeChannel: 'next' },
         { manual: 'guides-byoc', path: 'other/mixed' }],
     },
     {
-      page: 'retiring', channel: 'retire-in-next', bindings: [{ kind: 'channel', file: toc, line: 2 }],
+      page: 'retiring', channel: 'retire-in-next', bindings: [{ kind: 'channel', file: toc, line: 2, tocNode: '/pages/0' }],
       publish: [{ manual: 'guides', path: 'tutorials/retiring' },
         { manual: 'guides-byoc', path: 'other/retiring', routeChannel: null }],
     },
@@ -309,7 +309,21 @@ it('keeps a BYOC preview separate from a SaaS-only release sidebar move', () => 
   }))
   expect(result.issues).toEqual([])
   expect(result.sources).toMatchObject([{
-    page: 'release', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2 }],
+    page: 'release', channel: null, bindings: [{ kind: 'channel', file: toc, line: 2, tocNode: '/pages/0' }],
     publish: [{ manual: 'guides' }, { manual: 'guides-byoc', routeChannel: 'next' }],
   }])
+})
+
+it('keeps independent gates on a single YAML line distinct from an inherited group gate', () => {
+  const { root, commit } = repository()
+  const result = scanGuides(root, commit({
+    ...navigation('  [{page: one, channel: next}, {page: two, channel: next}, {group: Group, channel: next, pages: [three, four]}]'),
+    ...page('one'), ...page('two'), ...page('three'), ...page('four'),
+  }))
+  expect(result.issues).toEqual([])
+  const gate = (id: string) => result.sources.find(source => source.page === id)!.bindings[0]
+  expect(gate('one').line).toBe(gate('two').line)
+  expect(gate('one').tocNode).not.toBe(gate('two').tocNode)
+  expect(gate('three').tocNode).toBe(gate('four').tocNode)
+  expect(gate('three').tocNode).not.toBe(gate('two').tocNode)
 })

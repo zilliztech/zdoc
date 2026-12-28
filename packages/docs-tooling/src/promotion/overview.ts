@@ -96,7 +96,7 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
     if (!row) throw new Error('Unknown overview target')
     return row
   })
-  const grouped = new Map<string, Set<string>>()
+  const grouped = new Map<string, { title: string; ids: Set<string> }>()
   const assigned = new Set<string>()
   const units = [...report.releaseUnits].sort((a, b) => {
     if (a.plannedVersion === b.plannedVersion) return 0
@@ -105,16 +105,17 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
     return a.plannedVersion < b.plannedVersion ? -1 : 1
   })
   for (const unit of units) {
-    const version = unit.plannedVersion ? name(unit.plannedVersion) : '未排期'
-    const title = version + ' · ' + literal(unit.feature)
-    const ids = grouped.get(title) ?? new Set<string>()
+    const key = JSON.stringify([unit.plannedVersion, unit.feature])
+    const version = unit.plannedVersion ? identifier(unit.plannedVersion) : '未排期'
+    const title = version + ' · ' + identifier(unit.feature)
+    const ids = grouped.get(key)?.ids ?? new Set<string>()
     for (const id of unit.targets) {
       assigned.add(id)
       ids.add(id)
     }
-    grouped.set(title, ids)
+    grouped.set(key, { title, ids })
   }
-  for (const [title, ids] of grouped) groups.push({ title, items: resolve([...ids]) })
+  for (const { title, ids } of grouped.values()) groups.push({ title, items: resolve([...ids]) })
   if (!features.length) header.push('', '未排期 · 暂无已登记特性。')
   if (unassigned.length) groups.push({ title: '未归组 · 英文指南', items: resolve(unassigned) })
   for (const s of sources) {

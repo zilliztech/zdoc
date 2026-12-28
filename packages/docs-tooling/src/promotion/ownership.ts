@@ -34,6 +34,7 @@ export interface Group {
 
 const text = z.string().trim().min(1)
 const featureId = z.string().regex(FEATURE_ID)
+export const isReservedCommand = (id: string) => id === 'refresh' || id === 'undo'
 const login = z.string().max(39).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/i, 'Expected a GitHub login without @')
 const metadata = {
   planned_version: text.nullable().optional(),
@@ -64,7 +65,7 @@ const unit = z.strictObject({
 const common = {
   ...metadata,
   schema_version: z.literal(1),
-  id: featureId.refine(id => id !== 'refresh' && id !== 'undo', 'Reserved promotion command'),
+  id: featureId.refine(id => !isReservedCommand(id), 'Reserved promotion command'),
   units: z.array(unit).default([]),
 }
 const declaration = z.discriminatedUnion('mode', [
@@ -78,7 +79,7 @@ type Config = z.infer<typeof declaration>
 type Locate = (...path: (string | number)[]) => string
 type Dependencies = Map<string, { dependsOn: readonly string[]; at(index: number): string }>
 
-function checkDependencies(graph: Dependencies, kind: 'feature' | 'unit') {
+export function checkDependencies(graph: Dependencies, kind: 'feature' | 'unit') {
   const visiting = new Set<string>()
   const visited = new Set<string>()
   function visit(id: string) {
@@ -161,6 +162,7 @@ export function parseOwnership(
 ): Group[] {
   const graph: Dependencies = new Map()
   for (const [id, dependsOn] of native) {
+    if (isReservedCommand(id)) throw new Error(`releases/features/${id}.yaml: id: Reserved promotion command ${id}`)
     graph.set(id, { dependsOn, at: i => `releases/features/${id}.yaml:depends_on[${i}]` })
   }
   const groups: Group[] = []

@@ -178,6 +178,14 @@ export function renderMarkdown(report: Inventory) {
       unit.targets.length > 1 ? unit.switches.length === 1 ? '共用开关' : '联动发布' : '',
       unit.owners.join('、')].filter(Boolean).join(' · ')
     summary(label, unit.targets)
+    const dependencies = [
+      ['依赖特性', unit.featureDependencies],
+      ['依赖单元', unit.dependsOn],
+      ['上层开关尚未归组', unit.unresolvedSwitches],
+    ] as const
+    for (const [name, ids] of dependencies) {
+      if (ids.length) lines.push(name + ' · ' + ids.map(inline).join('、'), '')
+    }
   }
   if (report.unassignedRest.length) summary('未归组 · REST', report.unassignedRest)
   if (unassigned.length) summary('未归组', unassigned)

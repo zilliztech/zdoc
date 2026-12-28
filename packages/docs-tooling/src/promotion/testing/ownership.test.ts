@@ -119,6 +119,7 @@ units:
 
   it.each(['undo', 'refresh'])('reserves the command %s', id => {
     expect(() => parse({ ...studio, id }, id)).toThrow(/\.yaml:1.*id.*reserved/i)
+    expect(() => parseOwnership(new Map(), new Map([[id, []]]))).toThrow(`releases/features/${id}.yaml: id`)
   })
 
   it('forbids mismatched paths, missing native features and native redefinitions', () => {
@@ -148,6 +149,10 @@ units:
     expect(() => check(guide, { ...rest, key: 'guide' })).toThrow('bindings[1].key')
     expect(() => check(guide, { ...guide, key: 'second' })).toThrow('bindings[1]')
     const parameter = { ...rest, key: 'part', segment: 'parameters/0' }
+    const operation = { ...rest, key: 'operation', segment: '$operation' }
+    expect(check(operation, parameter).bindings).toMatchObject([operation, parameter])
+    expect(() => check(operation, rest)).toThrow('bindings[1]')
+    expect(() => check(operation, { ...operation, key: 'alias' })).toThrow('bindings[1]')
     expect(() => check(parameter, rest)).toThrow('bindings[1]')
     expect(() => check(rest, parameter)).toThrow('bindings[1]')
     expect(() => check(parameter, { ...parameter, key: 'other' })).toThrow('bindings[1]')
