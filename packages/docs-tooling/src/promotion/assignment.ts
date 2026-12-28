@@ -46,15 +46,32 @@ export function segment(use: RestUse) {
   return parts(use).map(s => s.replaceAll('~', '~0').replaceAll('/', '~1')).join('/')
 }
 
-function switches(feature: string, binding: Binding, pages: Page[], rest: RestSwitch[]): Switch[] {
+function switches(feature: string, binding: Binding, pages: Page[], rest: RestSwitch[], at: string): Switch[] {
   if (binding.kind === 'feature') {
     const targets = pages.filter(p => p.bindings.some(b => b.feature === feature)).map(p => p.id)
     return targets.length ? [{ id: 'feature/' + feature, targets }] : []
   }
   if (binding.kind === 'toc-page') {
     const id = 'en/cloud/' + binding.page
-    return pages.find(p => p.id === id)?.bindings.some(b => b.kind === 'channel')
-      ? [{ id: 'toc/' + id, targets: [id] }] : []
+    const gates = pages.find(p => p.id === id)?.bindings.filter(b => b.kind === 'channel') ?? []
+    for (const gate of gates) {
+      const retired = gate.tocParents?.find(parent => parent.channel === 'retire-in-next')
+      if (retired || gate.tocChannel === 'retire-in-next') {
+        const node = retired?.tocNode ?? gate.tocNode ?? gate.line
+        throw new Error(at + ' · ' + gate.file + '#' + node + ' · ' + id + ' 涉及 retire-in-next，不能作为 toc-page 发布')
+      }
+      if (gate.tocExternalPages?.length) {
+        throw new Error(at + ' · ' + gate.file + '#' + gate.tocNode + ' · ' + id +
+          ' 的共用目录开关还控制本次 Cloud 清单以外的页面，不能单独认领 · ' + gate.tocExternalPages.join(', '))
+      }
+    }
+    if (!gates.length || gates.some(gate => gate.tocChannel !== 'next')) return []
+    const manuals = distinct(gates.flatMap(gate => gate.tocManuals ?? []))
+    if (manuals.length > 1) {
+      const locations = gates.map(gate => gate.file + '#' + (gate.tocNode ?? gate.line))
+      throw new Error(at + ' · ' + locations.join(', ') + ' · ' + id + ' 跨手册共用目录开关 · ' + manuals.join(', '))
+    }
+    return [{ id: 'toc/' + id, targets: [id] }]
   }
   const matches = rest.filter(row => {
     if (binding.segment === '$operation' && row.kind !== 'operation') return false
@@ -63,6 +80,45 @@ function switches(feature: string, binding: Binding, pages: Page[], rest: RestSw
   })
   if (binding.segment !== undefined && matches.length !== 1) return []
   return matches.map(row => ({ id: row.id, targets: [row.id] }))
+}
+
+// Only direct inheritors share a switch. Removing a nested override exposes
+// its ancestors, so those switches are prerequisites, not co-owners.
+function linkTocDependencies(pages: Page[], claims: Map<string, Claim>, units: ReleaseUnit[]) {
+  const mounts = new Map<string, Set<string>>()
+  const parents = new Map<string, Set<string>>()
+  for (const page of pages) {
+    const claim = claims.get('toc/' + page.id)
+    for (const binding of page.bindings) {
+      if (binding.kind !== 'channel' || binding.tocChannel !== 'next') continue
+      const key = binding.file + '#' + (binding.tocNode ?? binding.line)
+      const mounted = mounts.get(key) ?? new Set<string>()
+      mounted.add(page.id)
+      mounts.set(key, mounted)
+      if (!claim || !binding.tocParents) continue
+      const required = parents.get(claim.unit) ?? new Set<string>()
+      for (const parent of binding.tocParents) required.add(binding.file + '#' + parent.tocNode)
+      parents.set(claim.unit, required)
+    }
+  }
+  const owners = new Map<string, string>()
+  for (const [mount, targets] of mounts) {
+    const ids = [...targets]
+    const assigned = ids.map(id => claims.get('toc/' + id))
+    const owner = assigned.find(Boolean)
+    if (!owner) continue
+    if (assigned.some(claim => claim?.unit !== owner.unit)) {
+      throw new Error(owner.file + ' · ' + mount + ' · 共用目录开关，需完整关联到同一单元 · ' + ids.join(', '))
+    }
+    owners.set(mount, owner.unit)
+  }
+  for (const unit of units) {
+    for (const parent of parents.get(unit.id) ?? []) {
+      const owner = owners.get(parent)
+      if (!owner) unit.unresolvedSwitches.push(parent)
+      else if (owner !== unit.id) unit.dependsOn.push(owner)
+    }
+  }
 }
 
 // A shared mark changes every live consumer. Use exact path components and
@@ -150,8 +206,8 @@ export function assign(input: Page[], rest: Reference[], groups: Group[]) {
     const targets: string[] = []
     const unitId = (name: string) => id + '/unit/' + name
     for (const [index, binding] of bindings.entries()) {
-      const matches = switches(id, binding, pages, currentRest)
       const at = file + ' · bindings[' + index + ']'
+      const matches = switches(id, binding, pages, currentRest, at)
       if (!matches.length) throw new Error(at + ' · 未找到唯一的待发布开关，请核对目录、接口或字段')
       const explicit = group?.bindings.includes(binding)
         ? group.units.find(u => u.bindings.includes(binding.key)) : undefined
@@ -180,25 +236,7 @@ export function assign(input: Page[], rest: Reference[], groups: Group[]) {
     if (targets.length) features.push({ id, plannedVersion, targets: distinct(targets) })
   }
 
-  // A channel inherited from a TOC section cannot be independently released
-  // per page. Require an explicit linked unit covering every affected page.
-  const mounts = new Map<string, string[]>()
-  for (const page of pages) {
-    for (const binding of page.bindings) {
-      if (binding.kind !== 'channel' || !(binding.tocNode || binding.line)) continue
-      const key = [binding.revision ?? '', binding.file, binding.tocNode ?? binding.line].join(':')
-      const mounted = mounts.get(key) ?? []
-      mounted.push(page.id)
-      mounts.set(key, mounted)
-    }
-  }
-  for (const [mount, targets] of mounts) {
-    const units = new Set(targets.map(id => claims.get('toc/' + id)?.unit))
-    if (units.size > 1) {
-      const owner = targets.map(id => claims.get('toc/' + id)).find(Boolean)
-      throw new Error(owner!.file + ' · ' + mount + ' · 共用目录开关，需完整关联到同一单元 · ' + targets.join(', '))
-    }
-  }
+  linkTocDependencies(pages, claims, releaseUnits)
   linkRestDependencies(currentRest, claims, releaseUnits)
   checkReleaseUnits(releaseUnits)
   const unassigned = pages.filter(page => !page.bindings.length ||
