@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: promotion-writing-review-${{ github.event.pull_request.number }}
@@ -28,6 +29,113 @@ jobs:
     timeout-minutes: 20
     continue-on-error: true
     steps:
+      - name: Look for definition paths in other open PRs
+        uses: actions/github-script@v8
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          script: |
+            const fs = require('node:fs')
+            const { join } = require('node:path')
+            const current = context.payload.pull_request?.number
+            const repository = (context.repo.owner + '/' + context.repo.repo).toLowerCase()
+            const sha = value => typeof value === 'string' && /^(?!0{40}$)[0-9a-f]{40}$/.test(value)
+            const positive = n => Number.isSafeInteger(n) && n > 0
+            let complete = positive(current)
+            const deadline = Date.now() + 120_000
+            async function* pages(list, limit) {
+              try {
+                for (let page = 1; page <= limit; page++) {
+                  const remaining = deadline - Date.now()
+                  if (remaining <= 0) break
+                  const request = { signal: AbortSignal.timeout(Math.min(10_000, remaining)) }
+                  const { data, headers, status = 200 } = await list({ ...context.repo, per_page: 100, page, request })
+                  if (Date.now() >= deadline || status !== 200 || !Array.isArray(data) || data.length > 100) break
+                  yield* data
+                  if (data.length < 100 && !/rel="next"/.test(headers?.link ?? '')) return
+                }
+              } catch {
+                // Do not log response bodies or errors that may contain PR text.
+              }
+              complete = false
+            }
+            async function openPulls() {
+              const result = new Map()
+              const seen = new Set()
+              const pulls = pages(args => github.rest.pulls.list({
+                ...args, state: 'open', base: 'master', sort: 'created', direction: 'desc',
+              }), 3)
+              for await (const pr of pulls) {
+                if (pr?.number === current || pr?.state === 'closed') continue
+                if (!positive(current) || !positive(pr?.number) || pr.state !== 'open' ||
+                    typeof pr.base?.repo?.full_name !== 'string' || typeof pr.head?.repo?.full_name !== 'string' ||
+                    !pr.base.ref || !pr.head.ref || typeof pr.head.ref !== 'string' || typeof pr.base.ref !== 'string' ||
+                    !sha(pr.head.sha) || !sha(pr.base.sha) || typeof pr.draft !== 'boolean' ||
+                    (pr.changed_files !== undefined && pr.changed_files !== 0 && !positive(pr.changed_files))) {
+                  complete = false
+                  continue
+                }
+                if (seen.has(pr.number)) {
+                  complete = false
+                  result.delete(pr.number)
+                  continue
+                }
+                seen.add(pr.number)
+                if (pr.base.ref !== 'master' || pr.base.repo.full_name.toLowerCase() !== repository ||
+                    pr.head.repo.full_name.toLowerCase() !== repository) continue
+                result.set(pr.number, {
+                  head: pr.head.sha, draft: pr.draft, ref: pr.head.ref, base: pr.base.sha, count: pr.changed_files,
+                })
+              }
+              return result
+            }
+            const before = await openPulls()
+            const paths = []
+            // Reserve the second list pass even if file pagination hits the API's 3,000-file cap.
+            let fileBudget = 100
+            scan: for (const [number, { head, draft, count }] of before) {
+              if (!fileBudget) {
+                complete = false
+                break
+              }
+              const files = pages(args => {
+                fileBudget--
+                return github.rest.pulls.listFiles({ ...args, pull_number: number })
+              }, Math.min(30, fileBudget))
+              const seen = new Set()
+              for await (const entry of files) {
+                if (typeof entry?.filename !== 'string' || !entry.filename || typeof entry.status !== 'string' ||
+                    seen.has(entry.filename)) {
+                  complete = false
+                  continue
+                }
+                const { status, filename: file } = entry
+                seen.add(file)
+                if (!['added', 'renamed', 'modified'].includes(status)) continue
+                const id = /^(?:releases\/features|config\/promotion\/groups)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.yaml$/.exec(file)?.[1]
+                if (!id || id === 'refresh' || id === 'undo' || id.length > 250) continue
+                if (paths.length === 1000) {
+                  complete = false
+                  break scan
+                }
+                paths.push({ id, file, number, draft, head })
+              }
+              if (count !== undefined && count !== seen.size) complete = false
+            }
+            // listFiles is not pinned to a commit. Retain only unchanged, still-open PRs.
+            const after = await openPulls()
+            if (before.size !== after.size) complete = false
+            for (const [number, first] of before) {
+              const last = after.get(number)
+              if (!last || first.head !== last.head || first.draft !== last.draft ||
+                  first.ref !== last.ref || first.base !== last.base || first.count !== last.count) {
+                complete = false
+                after.delete(number)
+              }
+            }
+            const candidates = paths.filter(item => after.has(item.number))
+            const output = join(process.env.RUNNER_TEMP, 'promotion-definitions.json')
+            fs.writeFileSync(output, JSON.stringify({ complete, candidates }), { flag: 'wx', mode: 0o600 })
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -48,7 +156,11 @@ jobs:
           [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$HEAD" =~ ^[0-9a-f]{40}$ ]]
           [[ "$(git rev-parse HEAD)" == "$HEAD" ]]
           base=$(git merge-base "$BASE" "$HEAD")
-          if ! pnpm --silent docs-tooling promotion review --base "$base" --head "$HEAD" --format markdown > "$RUNNER_TEMP/review.md" 2> "$RUNNER_TEMP/review.log"; then
+          args=(--base "$base" --head "$HEAD" --target "$BASE" --format markdown)
+          if [[ -f "$RUNNER_TEMP/promotion-definitions.json" && ! -L "$RUNNER_TEMP/promotion-definitions.json" ]]; then
+            args+=(--open-prs "$RUNNER_TEMP/promotion-definitions.json")
+          fi
+          if ! pnpm --silent docs-tooling promotion review "${args[@]}" > "$RUNNER_TEMP/review.md" 2> "$RUNNER_TEMP/review.log"; then
             echo '写作范围待核实。请在本地核对来源提交与工具版本。' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi

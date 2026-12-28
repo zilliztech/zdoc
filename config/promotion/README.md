@@ -68,3 +68,22 @@ pnpm --silent docs-tooling promotion inventory \
 ```
 
 先看待核实项、负责人和未归组范围，再核对各单元影响的指南和接口。删除格式参数可查看 JSON 的 `releaseUnits`、`unassigned` 和 `unassignedRest`。分组无效时，清单保留原生归属和各来源结果，并记录问题。修复后重新运行。报告含预览正文，请在本地核对，避免复制到公开 Issue 或评论。
+
+## 提交写作 PR 前核对范围
+
+手写和 AI 辅助使用同一条命令。先提交本地改动，再比较整个分支。以下命令假设本地的 `origin/master` 已更新。
+
+```bash
+target=$(git rev-parse origin/master)
+pnpm --silent docs-tooling promotion review \
+  --base "$(git merge-base "$target" HEAD)" \
+  --target "$target" --head "$(git rev-parse HEAD)" \
+  --format markdown
+```
+
+- 先看本次涉及的特性、发布单元和未归组项。再看各产品的指南变化、接口引用、适用语言和下载路径。未改动的存量项默认折叠。正式发布前仍需核对实际产物。
+- 已登记的特性可以复用。发现同名声明、旧分支上的定义与目标分支不同，或存在未归组项时，先核对原文。作者确认后再提交关联。无需一次补齐历史归属。
+- 提交到 `master` 的写作 PR 会在 **Cloud writing review** 运行摘要里补充同仓库其他开放 PR 的声明路径，包含草稿。路径只提供线索。另一位作者正在登记同一特性时，可以先保留独立预览标记，等声明合入再补绑定。若对方关闭 PR 或改名，重新运行检查。
+- 本地命令默认不查询 GitHub。省略 `--target` 时以分支起点为准。缺少开放 PR 记录、查询不完整或记录过期时，报告会提示补查。去掉 `--format markdown` 可读取相同范围的 JSON，适合交给写作助手整理 PR 描述。
+
+将核对后的本次范围放在 PR 描述里。追加提交后更新说明。摘要不会替作者确认，也不会自动写入 PR 或修改文档。
