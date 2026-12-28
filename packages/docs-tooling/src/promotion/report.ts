@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { buildSingleFileEnglishDiff, extractChannelDiffSections } from '../localized-docs/core/pr-body.ts'
+import { sdkNames } from './sdk-manuals.ts'
 import type { Evidence, SourceResult } from './additional.ts'
 import type { GuideOutput, GuideScan, GuideSource } from './types.ts'
 
@@ -33,7 +34,9 @@ function additionalSource({ source, scanned, issues, candidates }: SourceResult)
   }))
   const comparable = items.filter(item => item.views.length &&
     item.views.every(v => v.status === 'changed' || v.status === 'unchanged')).length
-  return { source, scanned, comparable, candidates: items, issues }
+  const unchanged = items.filter(item => item.views.length && item.views.every(v => v.status === 'unchanged')).length
+  return { source, scanned, comparable, changed: comparable - unchanged, unchanged, incomplete: items.length - comparable,
+    candidates: items, issues }
 }
 
 export function buildInventory(master: string, dev: string, scan: GuideScan,
@@ -60,7 +63,7 @@ export function buildInventory(master: string, dev: string, scan: GuideScan,
     schemaVersion: 1, master, dev, sources,
     coverage: {
       englishCloudGuides: { pagesScanned: scan.pagesScanned, targets: targets.length, issues: issues.length },
-      unsupported: ['REST', '共享指南', '中文指南', 'CLI', 'Terraform', 'Cloud SDK', 'SDK 手册及其云端页面']
+      unsupported: ['REST', '共享指南', '中文指南', 'CLI', 'Terraform', 'Cloud SDK', ...sdkNames]
         .filter(name => !sources.some(row => row.source === name)),
     },
     features, unassigned, targets, issues,
@@ -125,10 +128,12 @@ export function renderMarkdown(report: Inventory) {
     '<details><summary>输入提交</summary>', '', '- master `' + master + '`', '- dev `' + dev + '`', '', '</details>', '',
   ]
   if (report.sources.length) {
-    lines.push('| 其他来源 | 扫描数 | 未归组 | 全部页面可比较 | 来源问题 |', '| --- | ---: | ---: | ---: | ---: |')
+    lines.push('| 其他来源 | 扫描数 | 候选 | 可比较 | 有变化 | 无变化 | 待核对 | 来源问题 |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
     for (const source of report.sources) {
       const count = source.issues.length && !source.scanned ? '待核实' : String(source.candidates.length)
-      lines.push('| ' + [source.source, source.scanned, count, source.comparable, source.issues.length].join(' | ') + ' |')
+      lines.push('| ' + [source.source, source.scanned, count, source.comparable, source.changed, source.unchanged,
+        source.incomplete, source.issues.length].join(' | ') + ' |')
     }
     lines.push('')
   }
@@ -177,7 +182,10 @@ function renderSource(source: Inventory['sources'][number], master: string, dev:
   if (source.source === 'REST' && source.candidates.length) {
     lines.push('下载范围按 dev 的 OpenAPI 片段在本地重建，未验证线上文件。', '')
   }
+  const same = source.candidates.filter(row => row.views.length && row.views.every(v => v.status === 'unchanged'))
+  const unchanged = new Set(same)
   for (const row of source.candidates) {
+    if (unchanged.has(row)) continue
     const states = [...new Set(row.views.map(describe))]
     lines.push('<details><summary>' + inline(row.label) + ' · ' + (states.join('、') || '待核实') + '</summary>', '',
       '[源文件](' + blob(row.revision ?? master, row.file) + ')', '')
@@ -202,6 +210,15 @@ function renderSource(source: Inventory['sources'][number], master: string, dev:
     }
     for (const view of row.views) lines.push(...renderView(view, dev))
     lines.push('</details>', '')
+  }
+  if (same.length) {
+    lines.push('<details><summary>无可见变化 · ' + same.length + ' 项</summary>', '')
+    for (const row of same) {
+      lines.push('- [' + inline(row.label) + '](' + blob(row.revision ?? master, row.file) + ') · ' +
+        row.views.map(view => view.path ? '[' + inline(view.product + ' ' + view.language) +
+          '](' + blob(dev, view.path) + ')' : inline(view.product)).join('、'))
+    }
+    lines.push('', '</details>', '')
   }
   return lines
 }
