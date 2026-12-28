@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-28T06:55:56.883Z",
+  "generated_at": "2026-12-28T07:06:23.093Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -8442,7 +8442,7 @@
         "group": "guides",
         "page": "alter-external-collection-schema",
         "page_url": "tutorials/development/schema/alter-external-collection-schema",
-        "inputs_sha256": "db85ee75e1e710bf516b6bdc9a1dae6c8b52beca923776ebf73b3a19af25cf45",
+        "inputs_sha256": "9575ebf0705735499272110abd1ca437f771bc801dd0d7141dc35fdf5225eaee",
         "record": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json"
       }
     },
@@ -11732,7 +11732,7 @@
         "group": "guides",
         "page": "json-indexing",
         "page_url": "tutorials/development/schema/json-fields/json-indexing",
-        "inputs_sha256": "93c665277ba2a28a9868519894335d682475ff87a5493c3e775770fa20b7bac6",
+        "inputs_sha256": "518eac0014eabd19584a16817ef2df81ae3c642a6cbdae684f923725506666cd",
         "record": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json"
       }
     },
@@ -19685,7 +19685,7 @@
         "group": "guides",
         "page": "json-indexing",
         "page_url": "tutorials/development/schema/json-fields/json-indexing",
-        "inputs_sha256": "93c665277ba2a28a9868519894335d682475ff87a5493c3e775770fa20b7bac6",
+        "inputs_sha256": "518eac0014eabd19584a16817ef2df81ae3c642a6cbdae684f923725506666cd",
         "record": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json"
       }
     },
@@ -23331,7 +23331,7 @@
         "group": "guides",
         "page": "alter-external-collection-schema",
         "page_url": "tutorials/development/schema/alter-external-collection-schema",
-        "inputs_sha256": "db85ee75e1e710bf516b6bdc9a1dae6c8b52beca923776ebf73b3a19af25cf45",
+        "inputs_sha256": "9575ebf0705735499272110abd1ca437f771bc801dd0d7141dc35fdf5225eaee",
         "record": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json"
       }
     },

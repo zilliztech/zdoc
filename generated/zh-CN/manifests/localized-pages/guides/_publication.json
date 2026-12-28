@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "52c7d6bd3b3da1bb54d731aefe52abcc79f3e7ba59d941840cd34e09c96997c4",
+  "effective_sha256": "5d4aca309a1d10144cf250c7c461eed95b24bcf1d3687d7033fe1c82f2cafef3",
   "pages": [
     {
       "page": "access-control-overview",
@@ -69,7 +69,7 @@
       "page": "alter-external-collection-schema",
       "page_url": "tutorials/development/schema/alter-external-collection-schema",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/alter-external-collection-schema.json",
-      "output_sha256": "5146dd523d787e88524f1b1cd5fa73a1cabe20855b58ed3b9a4b61695766ef1d"
+      "output_sha256": "eb97cbfb2711d2b5c041df576e53c40e9aeff81bbefff5aba204e0bd837aaf9d"
     },
     {
       "page": "amazon-marketplace-cn",
@@ -909,7 +909,7 @@
       "page": "json-indexing",
       "page_url": "tutorials/development/schema/json-fields/json-indexing",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/json-indexing.json",
-      "output_sha256": "fff51bbdb692be1417db9368eacb87344874d91251e11bc2ce0b38491f1ad38e"
+      "output_sha256": "fcef137f2b6b8e03bd15a4746a289d8de878cb6c49fb9b468071679a8f81e3e5"
     },
     {
       "page": "json-shredding",

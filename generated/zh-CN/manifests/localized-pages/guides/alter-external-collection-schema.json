@@ -5,8 +5,8 @@
   "page": "alter-external-collection-schema",
   "page_url": "tutorials/development/schema/alter-external-collection-schema",
   "inputs": {
-    "master_commit": "9b33a567e69ad340406b3fe665d26cd56f09256b",
-    "dev_commit": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
+    "master_commit": "f984964a42a8ffe0d85da2e1982a46c90d6c3be8",
+    "dev_commit": "bc8f77ab040c7cbe88bccd8b6076f37b07247f09",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/alter-external-collection-schema/.baseline.json",
-        "sha256": "609b58cd0ac1d4eb1eb4da592e3bce75d37049ed14dc2e3cbe3ec4d3d8938f38"
+        "sha256": "88ed677e55938a413230580428b0645567e000acb34c94750d76da4a388170ee"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/alter-external-collection-schema/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/alter-external-collection-schema/source.md",
-        "sha256": "e88acbbe19f1ae1db2e06379d55bda60268bd62cbd93e2ec27637c8396895c20"
+        "sha256": "a6e68e02046ad6414d7be8f1d9423f8f189efc9d744b794a4cb330223d584f4c"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/alter-external-collection-schema.md",
-    "sha256": "5146dd523d787e88524f1b1cd5fa73a1cabe20855b58ed3b9a4b61695766ef1d"
+    "sha256": "eb97cbfb2711d2b5c041df576e53c40e9aeff81bbefff5aba204e0bd837aaf9d"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/alter-external-collection-schema.md",
-      "sha256": "5146dd523d787e88524f1b1cd5fa73a1cabe20855b58ed3b9a4b61695766ef1d"
+      "sha256": "eb97cbfb2711d2b5c041df576e53c40e9aeff81bbefff5aba204e0bd837aaf9d"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/alter-external-collection-schema.md",
-      "sha256": "1ac3d508dd5fa74c33f63de36d55274bd070e931dccc2d9086004df2ab97ea26"
+      "sha256": "7a8b67ad0ba7c92bb9dd282f548e4a860b780af2a0e362152a0cdc61452ccfd1"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52213996121",
+  "fetch_run_id": "52242311456",
   "reference_record_id": "toc762026bf480a25f6fe2df74a"
 }

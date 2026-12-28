@@ -1180,7 +1180,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/alter-external-collection-schema.md",
-      "sha256": "1ac3d508dd5fa74c33f63de36d55274bd070e931dccc2d9086004df2ab97ea26",
+      "sha256": "7a8b67ad0ba7c92bb9dd282f548e4a860b780af2a0e362152a0cdc61452ccfd1",
       "docToken": "zh-alter-external-collection-schema",
       "revisionId": null
     },
@@ -1204,7 +1204,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/json-fields/json-indexing.md",
-      "sha256": "cb76a1571856c2355b7dac078cdef726f4f060242bec3ade9e0a0f3af3e9f0fd",
+      "sha256": "86d4f484530b20e33e44570b154d5f5f2855ceb537a710dab8c946aad6a2c33d",
       "docToken": "zh-json-indexing",
       "revisionId": null
     },
@@ -2914,7 +2914,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/alter-external-collection-schema.md",
-      "sha256": "5146dd523d787e88524f1b1cd5fa73a1cabe20855b58ed3b9a4b61695766ef1d",
+      "sha256": "eb97cbfb2711d2b5c041df576e53c40e9aeff81bbefff5aba204e0bd837aaf9d",
       "docToken": "zh-alter-external-collection-schema",
       "revisionId": null
     },
@@ -2938,7 +2938,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/json-fields/json-indexing.md",
-      "sha256": "fff51bbdb692be1417db9368eacb87344874d91251e11bc2ce0b38491f1ad38e",
+      "sha256": "fcef137f2b6b8e03bd15a4746a289d8de878cb6c49fb9b468071679a8f81e3e5",
       "docToken": "zh-json-indexing",
       "revisionId": null
     },
