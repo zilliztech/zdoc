@@ -12,8 +12,8 @@ import { createTocIdFactory, parsePageYamlMeta } from '../toc/adapters/control-p
 import { decodeGitBlobs } from '../toc/adapters/git-blobs.ts'
 import { compileToc, intersectTargets } from '../toc/core/compile.ts'
 import { buildTocControlPlaneView } from '../toc/core/control-plane.ts'
-import { isSafeSectionFileName, isValidTocPageId, parseTocIndexYaml, parseTocSectionYaml } from '../toc/core/schema.ts'
-import { manualToTarget, TOC_TARGETS } from '../toc/core/types.ts'
+import { classifyTocLink, isSafeSectionFileName, isValidTocPageId, parseTocIndexYaml, parseTocSectionYaml } from '../toc/core/schema.ts'
+import { manualToTarget, targetToManual, TOC_TARGETS } from '../toc/core/types.ts'
 import type { TocCompileResult, TocNode, TocPageMetadata, TocSectionDocument, TocTarget, TocTreeDocument } from '../toc/core/types.ts'
 import { CHANNEL_DIRECTIVE_PATTERNS, validateToc } from '../toc/core/validate-toc.ts'
 import type { GuideScan, GuideSource, ScanIssue } from './types.ts'
@@ -193,26 +193,53 @@ function pageBindings(tree: TocTreeDocument, routes: ReturnType<typeof productRo
   // Only authored page keys can survive a slug and publish-path rename.
   // Compiled bindings also contain automatically generated doc and group keys.
   const keyOwners = new Map<string, Set<string>>()
-  function visit(file: string, nodes: readonly TocNode[], scope?: readonly TocTarget[], parent?: Binding) {
-    for (const node of nodes) {
+  function visit(file: string, nodes: readonly TocNode[], scope?: readonly TocTarget[], parent?: Binding, prefix = '') {
+    for (const [index, node] of nodes.entries()) {
+      const tocNode = prefix + '/pages/' + index
       if (node.kind === 'page' && node.key) {
         const owners = keyOwners.get(node.key) ?? new Set<string>()
         owners.add(node.page)
         keyOwners.set(node.key, owners)
       }
-      if (node.kind === 'link' || (node.kind === 'page' && node.status === 'hidden')) continue
+      const targets = intersectTargets(scope, node.targets) ?? TOC_TARGETS
+      // A shortcut inherits the group channel without a page binding. A
+      // paired move may preserve the route while changing its navigation.
+      if (node.kind === 'link') {
+        if (!node.channel && parent?.tocChannel === 'next' && targets.length) {
+          const link = classifyTocLink(node.link)
+          const name = link.kind === 'shortcut' && link.pageId ? link.pageId : tocNode
+          ;(parent.tocNavigationPeers ??= []).push(name)
+        }
+        continue
+      }
+      if (node.kind === 'page' && node.status === 'hidden') continue
       const { line, channel } = node
       let gate = parent
       if (channel === 'current') gate = undefined
       else if (node.kind === 'page' && node.feature) gate = { kind: 'feature', file, line, feature: node.feature }
       else if (node.kind === 'page' && node.retired_by) gate = { kind: 'retired_by', file, line, feature: node.retired_by }
-      else if (channel) gate = { kind: 'channel', file, line }
-      const page = node.kind === 'page' ? node.page : node.index
-      const targets = intersectTargets(scope, node.targets) ?? TOC_TARGETS
-      if (page && gate && targets.some(target => routes.get(page)?.[target])) {
-        gates.set(page, [...(gates.get(page) ?? []), gate])
+      else if (channel) {
+        gate = { kind: 'channel', file, line, tocNode, tocChannel: channel }
+        if (parent?.tocNode && parent.tocChannel) {
+          gate.tocParents = [...(parent.tocParents ?? []), { tocNode: parent.tocNode, channel: parent.tocChannel }]
+        }
       }
-      if (node.kind === 'group') visit(file, node.pages, targets, gate)
+      const page = node.kind === 'page' ? node.page : node.index
+      if (page && gate) {
+        if (gate.tocChannel === 'next' && targets.some(target => routes.get(page)?.[target] === null)) {
+          ;(gate.tocNavigationPeers ??= []).push(page)
+        }
+        const active = targets.filter(target => routes.get(page)?.[target])
+        if (active.length) {
+          // All inheriting mounts reference the same declaration. A child
+          // override has its own scope and only depends on this one.
+          if (gate.kind === 'channel') {
+            gate.tocManuals = [...new Set([...(gate.tocManuals ?? []), ...active.map(targetToManual)])]
+          }
+          gates.set(page, [...(gates.get(page) ?? []), gate])
+        }
+      }
+      if (node.kind === 'group') visit(file, node.pages, targets, gate, tocNode)
     }
   }
   for (const { file, targets } of tree.index.sections) {
@@ -320,6 +347,17 @@ export function guideSnapshot(root: string, master: string, includePages: Readon
     })
     source.bindings.unshift(...(gates.get(source.page) ?? []))
     if (source.bindings.length || includePages === 'all' || includePages.has(source.page)) sources.push(source)
+  }
+  // The TOC covers more than the Cloud inventory. Keep the missing peers on
+  // their shared switch so a claim cannot silently release a shared guide or
+  // a Cloud page omitted because its own inputs could not be verified.
+  const included = new Set(sources.map(source => source.page))
+  for (const [page, bindings] of gates) {
+    if (included.has(page)) continue
+    const target = (metadata.get(page)?.owner === 'shared-docs' ? 'en/shared/' : 'en/cloud/') + page
+    for (const binding of bindings) {
+      if (binding.kind === 'channel') (binding.tocExternalPages ??= []).push(target)
+    }
   }
   return { scan: result, pages, projections, view, keyOwners }
 }

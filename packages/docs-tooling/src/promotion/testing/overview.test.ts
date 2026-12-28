@@ -114,3 +114,13 @@ it('identifies a REST parameter by name and includes distinct parent fields with
   for (const key of ['job', 'worker', 'pageSize', 'query']) expect(result.body).toContain(key)
   expect(result.body).not.toContain('PRIVATE')
 })
+
+it('groups by the original plan and feature, independently of display escaping', () => {
+  const report = example()
+  const unit = report.releaseUnits[0]
+  report.releaseUnits = ['2027/01', '2027/02'].map(plannedVersion => ({ ...unit, plannedVersion }))
+  const result = overview(report, context)
+  expect(result.body).toContain('2027/01')
+  expect(result.body).toContain('2027/02')
+  expect(result.body.match(/alpha/g)).toHaveLength(2)
+})

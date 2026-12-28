@@ -1,3 +1,5 @@
+import { assign } from './assignment.ts'
+import { isReservedCommand, type Group } from './ownership.ts'
 import { createHash } from 'node:crypto'
 import { buildSingleFileEnglishDiff, extractChannelDiffSections } from '../localized-docs/core/pr-body.ts'
 import { sdkNames } from './sdk-manuals.ts'
@@ -40,25 +42,41 @@ function additionalSource({ source, scanned, issues, candidates }: SourceResult)
 }
 
 export function buildInventory(master: string, dev: string, scan: GuideScan,
-  read: (source: GuideSource) => GuideOutput[], additional: SourceResult[] = []) {
-  const groups = new Map<string, string[]>()
-  const unassigned: string[] = []
+  read: (source: GuideSource) => GuideOutput[], additional: SourceResult[] = [],
+  plans: () => Group[] = () => []) {
   const targets = [...scan.sources].sort((a, b) => compare(a.page, b.page)).map(source => {
     const id = 'en/cloud/' + source.page
     const features = [...new Set(source.bindings.flatMap(b => b.feature ? [b.feature] : []))].sort()
-    for (const key of features) {
-      const pages = groups.get(key) ?? []
-      pages.push(id)
-      groups.set(key, pages)
-    }
-    if (!features.length || source.bindings.some(b => !b.feature)) unassigned.push(id)
     const views = read(source).sort((a, b) => compare(a.manual, b.manual)).map(compareView)
     const { page, file, sourceSha256, revision, channel, bindings } = source
     return { id, site: 'en', source: 'cloud-guide', page, file, sourceSha256, revision, channel, bindings, features, views }
   })
-  const features = [...groups.keys()].sort().map(id => ({ id, plannedVersion: null, targets: groups.get(id)! }))
   const issues = [...scan.issues].sort((a, b) => compare(a.file, b.file) || compare(a.reason, b.reason))
   const sources = additional.map(additionalSource)
+  const rest = sources.find(s => s.source === 'REST')?.candidates ?? []
+  let plan
+  try {
+    plan = assign(targets, rest, plans())
+  } catch (error) {
+    // Preserve independently verified evidence but never publish an incomplete plan.
+    const reason = error instanceof Error && /^(config|releases)\//.test(error.message)
+      ? error.message : '无法核实归属配置或依赖，请检查固定提交中的分组文件'
+    issues.push({ file: 'config/promotion/groups', reason })
+    plan = assign(targets, rest, [])
+  }
+  const { features, unassigned, unassignedRest, releaseUnits } = plan
+  const active = new Set(features.map(f => f.id))
+  // Preserve old native attribution for the inventory until dev catches up.
+  // Do not attach a new owner, planned version or release unit to it.
+  for (const row of targets) {
+    for (const binding of row.bindings) {
+      if (!binding.revision || !binding.feature || active.has(binding.feature) || isReservedCommand(binding.feature)) continue
+      const feature = features.find(f => f.id === binding.feature)
+      if (!feature) features.push({ id: binding.feature, plannedVersion: null, targets: [row.id] })
+      else if (!feature.targets.includes(row.id)) feature.targets.push(row.id)
+    }
+  }
+  for (const row of targets) row.features = features.filter(f => f.targets.includes(row.id)).map(f => f.id)
   return {
     schemaVersion: 1, master, dev, sources,
     coverage: {
@@ -66,7 +84,7 @@ export function buildInventory(master: string, dev: string, scan: GuideScan,
       unsupported: ['REST', '共享指南', '中文指南', 'CLI', 'Terraform', 'Cloud SDK', ...sdkNames]
         .filter(name => !sources.some(row => row.source === name)),
     },
-    features, unassigned, targets, issues,
+    features, unassigned, unassignedRest, releaseUnits, targets, issues,
   }
 }
 
@@ -123,7 +141,9 @@ export function renderMarkdown(report: Inventory) {
     '# Cloud 文档发布清单', '',
     '本地核对 · 当前版与预览版 · 包含预览正文，请勿直接贴到公开评论。', '',
     '英文 Cloud 指南扫描 ' + coverage.englishCloudGuides.pagesScanned + ' 页，列出 ' + targets.length + ' 个目标，' +
-      features.length + ' 个特性，' + unassigned.length + ' 页含未归组内容。', '',
+      unassigned.length + ' 页含未归组内容。', '',
+    '共 ' + features.length + ' 个特性，' + report.releaseUnits.length + ' 个发布单元，' +
+      report.unassignedRest.length + ' 个 REST 开关未归组。', '',
     ...(coverage.unsupported.length ? ['尚未接入 · ' + coverage.unsupported.join('、'), ''] : []),
     '<details><summary>输入提交</summary>', '', '- master `' + master + '`', '- dev `' + dev + '`', '', '</details>', '',
   ]
@@ -143,20 +163,42 @@ export function renderMarkdown(report: Inventory) {
     lines.push('')
   }
   const byId = new Map(targets.map(row => [row.id, row]))
+  const rest = report.sources.find(s => s.source === 'REST')?.candidates ?? []
+  const api = new Map(rest.map(row => [row.id, row]))
   function summary(label: string, ids: string[]) {
     lines.push('## ' + label, '', '| 页面 | 产品与变化 |', '| --- | --- |')
     for (const id of ids) {
+      const endpoint = api.get(id)
+      if (endpoint) {
+        const url = blob(endpoint.revision ?? master, endpoint.file)
+        lines.push('| [' + inline(endpoint.label) + '](' + url + ') | ' +
+          endpoint.views.map(v => v.language + ' ' + describe(v)).join('、') + ' |')
+        continue
+      }
       const row = byId.get(id)!
       const states = row.views.map(v => v.product + ' ' + describe(v))
       lines.push('| [' + row.page + '](#' + row.page + ') | ' + states.join('、') + ' |')
     }
     lines.push('')
   }
-  for (const group of features) {
-    const binding = group.targets.flatMap(id => byId.get(id)!.bindings).find(b => b.feature === group.id)
-    const label = '[' + group.id + '](' + blob(binding?.revision ?? master, 'releases/features/' + group.id + '.yaml') + ')'
-    summary(label + ' · 未排期' + (group.targets.length > 1 ? ' · 共用开关' : ''), group.targets)
+  for (const unit of report.releaseUnits) {
+    const binding = unit.targets.flatMap(id => byId.get(id)?.bindings ?? []).find(b => b.feature === unit.feature)
+    const revision = unit.file.startsWith('releases/') ? binding?.revision ?? master : master
+    const link = '[' + unit.feature + '](' + blob(revision, unit.file) + ')'
+    const label = [link, inline(unit.plannedVersion ?? '未排期'),
+      unit.targets.length > 1 ? unit.switches.length === 1 ? '共用开关' : '联动发布' : '',
+      unit.owners.join('、')].filter(Boolean).join(' · ')
+    summary(label, unit.targets)
+    const dependencies = [
+      ['依赖特性', unit.featureDependencies],
+      ['依赖单元', unit.dependsOn],
+      ['上层开关尚未归组', unit.unresolvedSwitches],
+    ] as const
+    for (const [name, ids] of dependencies) {
+      if (ids.length) lines.push(name + ' · ' + ids.map(inline).join('、'), '')
+    }
   }
+  if (report.unassignedRest.length) summary('未归组 · REST', report.unassignedRest)
   if (unassigned.length) summary('未归组', unassigned)
   for (const row of targets) {
     lines.push('### ' + row.page, '')
@@ -175,7 +217,7 @@ function inline(text: string) {
 }
 
 function renderSource(source: Inventory['sources'][number], master: string, dev: string) {
-  const lines = ['## ' + inline(source.source) + ' · 未归组', '']
+  const lines = ['## ' + inline(source.source) + (source.source === 'REST' ? ' · 逐项核对' : ' · 未归组'), '']
   for (const issue of source.issues) lines.push('- <code>' + inline(issue.file + ' · ' + issue.reason) + '</code>')
   if (source.issues.length) lines.push('')
   if (!source.candidates.length && !source.issues.length) lines.push('暂无待提升内容。', '')
