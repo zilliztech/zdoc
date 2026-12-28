@@ -316,6 +316,11 @@ test('rejects include directives inside protected chat locations', () => {
 });
 
 test('limits generation without blocking cancellation or trusting a client entry label', () => {
+  const chinese = tokenizeNginx(fs.readFileSync('deploy/zh-CN/nginx.conf', 'utf8'));
+  const [chineseChat] = findExactLocations(chinese.blocks, '/api/chat');
+  assert.ok(chineseChat.statements.includes('proxy_set_header X-Chat-Entry docs'));
+  assert.ok(chineseChat.statements.includes('proxy_set_header X-Chat-Risk ""'));
+
   const parsed = tokenizeNginx(nginx);
   const [chat] = findExactLocations(parsed.blocks, '/api/chat');
   const [stop] = findExactLocations(parsed.blocks, '/api/chat/interrupt');
