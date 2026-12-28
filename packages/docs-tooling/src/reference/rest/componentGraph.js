@@ -134,6 +134,7 @@ function assertNoDanglingLocalRefs(spec) {
 }
 
 module.exports = {
+  resolveJsonPointer,
   collectReachableRefs,
   pruneUnreachableComponents,
   assertNoDanglingLocalRefs,

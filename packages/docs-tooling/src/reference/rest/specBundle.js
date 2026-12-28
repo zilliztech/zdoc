@@ -1,6 +1,7 @@
 'use strict';
 
 const {assertNoDanglingLocalRefs, pruneUnreachableComponents} = require('./componentGraph');
+const {projectCurrentDownload} = require('./currentDownload');
 
 // Pure merge/localize helpers shared by the legacy S3 compatibility upload and
 // the build-time static download asset. They must not depend on AWS or the
@@ -67,17 +68,18 @@ function localizeAndCleanSpec(spec, lang) {
 // Builds one self-contained, single-language public spec for a target/version.
 // `mergeSpecsByTargetAndVersion` drops `components`, so the recursive schema
 // references that survive `loadSpecifications` inlining must be reattached and
-// pruned to what the selected paths actually reach; the result is verified to
-// have no dangling local refs before localization strips the authoring keys.
+// pruned after channel selection. The same source also feeds the runtime
+// channel switch on REST pages, so only project the static download.
 function buildPublicSpec(specifications, {target, version, lang}) {
   const merged = mergeSpecsByTargetAndVersion(specifications)[target]?.[version];
   if (!merged) throw new Error(`REST_PUBLIC_SPEC_MISSING: ${target} ${version}`);
   const withComponents = specifications.components
     ? {...merged, components: specifications.components}
     : merged;
-  const {spec} = pruneUnreachableComponents(withComponents);
+  const current = projectCurrentDownload(withComponents);
+  const {spec} = pruneUnreachableComponents(localizeAndCleanSpec(current, lang));
   assertNoDanglingLocalRefs(spec);
-  return localizeAndCleanSpec(spec, lang);
+  return spec;
 }
 
 module.exports = {buildPublicSpec, localizeAndCleanSpec, mergeSpecsByTargetAndVersion};
