@@ -9,6 +9,29 @@ JSON 路径索引可加速对 [JSON 字段](./json-field-overview) 中选定 Key
 
 对于查询路径多样的文档，可以考虑使用 [JSON Shredding](./json-shredding)。
 
+<NextChannel action="include">
+
+## 旧版 JSON 扁平索引定义\{#legacy-json-flat-index-definitions}
+
+在 v3.0.x 之前的 Milvus 版本中，可以通过将 `json_cast_type` 设置为 `JSON` 且不设置 `json_path`（或使用子树路径）来为整个 JSON 字段构建单一扁平索引。兼容 Milvus v3.0.x 的集群不再构建此类物理索引，但仍保留旧定义可用：
+
+- 现有的 `json_cast_type=JSON` 定义仍然可见，并会原样保留，包括名称和参数。创建此类索引会成功，但会给出弃用提示；不过不会构建任何 Segment 级索引，查询时也不会加载任何此类索引。
+- 索引描述仍会将此类定义报告为 `Finished`，其中 `indexed_rows` 等于 `total_rows`，`pending_index_rows` 为 `0`。对于旧版扁平索引定义，完成仅表示该请求无需构建——这**不是**可加载索引产物存在的证据。
+- 对于仅由旧版扁平索引定义覆盖的路径上的过滤条件，会由下一个可用机制来响应：优先使用类型化 JSON 路径索引（如果存在），其次使用 JSON 键统计信息或 [JSON Shredding](./json-shredding)（如果已启用），否则扫描原始 JSON。
+
+如果您的 Collection 包含旧版 `json_cast_type=JSON` 定义，请迁移您实际用于过滤的路径：
+
+1. 列出 JSON 字段上的索引定义，并找出 `json_cast_type` 为 `JSON` 的条目。
+2. 收集您的查询过滤条件所使用的 JSON 路径，以及每个路径中存储的值类型。
+3. 按照 [创建索引之前](#before-you-create-an-index) 为这些路径创建强类型路径索引。使用与存储值匹配的类型转换；如果值需要在索引时转换，请使用 `STRING_TO_DOUBLE` 等类型转换函数。
+4. 验证每个新索引是否正常构建：`indexed_rows` 会不断增加，直到达到 `total_rows`，随后 `pending_index_rows` 恢复为 `0`。
+5. 当过滤条件涉及许多不同或不可预测的路径时，请评估 [JSON Shredding](./json-shredding)，而不是为每个路径维护一个索引。
+6. 可以选择删除没有任何路径依赖的旧版扁平索引定义。这会移除具有误导性的 `Finished` 报告，并且不会影响同一字段上的类型化路径索引。
+
+类型化路径索引（即本页中介绍的所有索引）会继续构建物理索引，并且不受此变更影响。请注意，回退执行不会重现旧版扁平索引在空字符串、重复键或异常数值等边缘情况下的所有结果，因此请在迁移后验证关键过滤条件。
+
+</NextChannel>
+
 <a id="index-type-overview"></a>
 <a id="Index-type-overview"></a>
 
@@ -106,7 +129,7 @@ JSON 特定操作具有以下附加行为：
 
 - 希望强制使用排序布局，而不是让 `AUTOINDEX` 自动选择。
 
-`STL_SORT` 不支持 `BOOL`、`ARRAY_*` 或 `JSON` Cast type。对于数组或整个对象索引，请使用 `INVERTED`。
+`STL_SORT` 不支持 `BOOL`、`ARRAY_*` 或 `JSON` Cast type。对于数组索引，请使用 `INVERTED`。
 
 详情请参见 [STL_SORT](./slt-sort-index-type)。
 
@@ -1351,6 +1374,8 @@ export stringToDoubleIndex='{
 
 有关转换和跳过值行为，请参见 [了解 cast 类型](#understand-cast-types)。
 
+<NextChannel action="exclude">
+
 ### 示例 6：为整个 JSON 对象建索引\{#example-4-index-entire-objects}
 
 设置 `json_cast_type="JSON"` 会为给定路径上的完整结构建索引。Zilliz Cloud 会将嵌套对象扁平化为路径，并自动推断每个值的类型。该路径下的所有 Key 都会变为可搜索。
@@ -1607,6 +1632,8 @@ export supplierIndex='{
 
 为整个对象建索引会增加索引大小。对于嵌套较深且查询模式多样的文档，可以考虑使用 JSON Shredding。
 
+</NextChannel>
+
 ### 应用索引\{#apply-the-index}
 
 添加所有索引参数后，将它们应用到 Collection：
@@ -1697,6 +1724,8 @@ await client.CreateIndexAsync(new CreateIndexReq
 
 <TabItem value='bash'>
 
+<NextChannel action="exclude">
+
 ```bash
 export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
 export TOKEN="YOUR_CLUSTER_TOKEN"
@@ -1719,6 +1748,33 @@ curl --request POST \
     \"indexParams\": $indexParams
   }"
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+export indexParams="[
+  $categoryIndex,
+  $emailIndex,
+  $priceIndex,
+  $inStockIndex,
+  $stringToDoubleIndex
+]"
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  --data "{
+    \"collectionName\": \"your_collection_name\",
+    \"indexParams\": $indexParams
+  }"
+```
+
+</NextChannel>
 
 </TabItem>
 </Tabs>
@@ -1847,7 +1903,17 @@ curl --request POST \
 }
 ```
 
+<NextChannel action="exclude">
+
 当 `state` 显示 `Finished` 后，该索引即可用于具有兼容过滤条件的查询。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+当 `state` 显示 `Finished` 后，该索引即可用于具有兼容过滤条件的查询。对于旧版 `json_cast_type=JSON` 定义，`Finished` 报告并不表示已构建物理索引；请参见 [旧版 JSON 扁平索引定义](#legacy-json-flat-index-definitions)。
+
+</NextChannel>
 
 对于 ``AUTOINDEX`` 条目，该响应中的 ``index_type`` 字段会显示为 ``AUTOINDEX``。该响应不会指明底层索引布局。有关选择规则，请参见 [AUTOINDEX 行为](./scalar-index-overview#autoindex-behavior)；[路径和类型转换要求](#index-requirements) 仍然适用。
 
@@ -1861,6 +1927,157 @@ curl --request POST \
 
 此示例更改了 ``metadata["category"]`` 的基数阈值。它需要基于基数的 ``AUTOINDEX``；使用前请检查 [索引要求](#index-requirements)。有关参数范围、布局选择和显式索引行为，请参见 [基数阈值](./scalar-index-overview#Cardinality-threshold)：
 
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+index_params.add_index(
+    field_name="metadata",
+    index_type="AUTOINDEX",
+    index_name="category_index",
+    params={
+        "json_path": 'metadata["category"]',
+        "json_cast_type": "VARCHAR",
+        # highlight-next-line
+        "bitmap_cardinality_limit": 200,  # use BITMAP for fewer than 200 distinct values
+    }
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.common.IndexParam;
+import java.util.HashMap;
+import java.util.Map;
+
+Map<String, Object> extraParams = new HashMap<>();
+extraParams.put("json_path", "metadata[\"category\"]");
+extraParams.put("json_cast_type", "VARCHAR");
+extraParams.put("bitmap_cardinality_limit", 200);
+indexParams.add(IndexParam.builder()
+        .fieldName("metadata")
+        .indexName("category_index")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .extraParams(extraParams)
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "github.com/milvus-io/milvus/client/v3/index"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+jsonIndex8 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `metadata["category"]`).
+    WithIndexName("category_index")
+opt8 := milvusclient.NewCreateIndexOption("your_collection_name", "metadata", jsonIndex8).
+    WithIndexName("category_index")
+opt8.WithExtraParam("bitmap_cardinality_limit", "200")
+indexOpts = append(indexOpts, opt8)
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+use std::collections::HashMap;
+
+index_params.push(
+    IndexParam::new()
+        .field_name("metadata")
+        .index_name("category_index")
+        .index_type(IndexType::AutoIndex)
+        .extra_params(HashMap::from([
+            ("json_path".to_string(), "metadata[\"category\"]".to_string()),
+            ("json_cast_type".to_string(), "VARCHAR".to_string()),
+            ("bitmap_cardinality_limit".to_string(), "200".to_string()),
+        ])),
+);
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <utility>
+#include "milvus/MilvusClientV2.h"
+
+milvus::IndexDesc category_limit_index("metadata", "category_index", milvus::IndexType::AUTOINDEX);
+category_limit_index.AddExtraParam("json_path", "metadata[\"category\"]");
+category_limit_index.AddExtraParam("json_cast_type", "VARCHAR");
+category_limit_index.AddExtraParam("bitmap_cardinality_limit", "200");
+index_params.push_back(std::move(category_limit_index));
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+indexParams.push({
+  collection_name: "your_collection_name",
+  field_name: "metadata",
+  index_name: "category_index",
+  index_type: "AUTOINDEX",
+  extra_params: {
+    json_path: 'metadata["category"]',
+    json_cast_type: "VARCHAR",
+    bitmap_cardinality_limit: 200,
+  },
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2.Types;
+
+indexParams.Add(new IndexParam("metadata", "category_index", IndexType.AutoIndex)
+{
+    ExtraParams =
+    {
+        ["json_path"] = "metadata[\"category\"]",
+        ["json_cast_type"] = "VARCHAR",
+        ["bitmap_cardinality_limit"] = "200" // use BITMAP for fewer than 200 distinct values
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export categoryLimitIndex='{
+  "fieldName": "metadata",
+  "indexName": "category_index",
+  "params": {
+    "index_type": "AUTOINDEX",
+    "json_path": "metadata[\\\"category\\\"]",
+    "json_cast_type": "VARCHAR",
+    "bitmap_cardinality_limit": 200
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
 用此定义替换示例 1，然后[应用索引](#apply-the-index)。
 
 </details>
@@ -1871,7 +2088,7 @@ curl --request POST \
 
 ### 可以在同一个 JSON Key 上创建多个索引吗？\{#can-I-create-multiple-indexes-on-the-same-JSON-key}
 
-不可以。Zilliz Cloud 对每个 `(field, json_path)` 组合最多允许创建一个索引，不区分 Cast type 或索引类型。您不能在同一路径上同时创建 `INVERTED` 和 `BITMAP` 索引，也不能在同一路径上使用不同 Cast type 创建两个索引。不过，您可以为整个 JSON 对象创建一个索引，并为该对象中的某个嵌套 Key 另外创建一个索引，因为它们属于不同路径。
+不可以。Zilliz Cloud 对每个 `(field, json_path)` 组合最多允许创建一个索引，不区分 Cast type 或索引类型。您不能在同一路径上同时创建 `INVERTED` 和 `BITMAP` 索引，也不能在同一路径上使用不同 Cast type 创建两个索引。同一 JSON 字段中的不同路径可以分别创建索引。
 
 ### 如何调整 AUTOINDEX 的 BITMAP 与 STL_SORT 分界阈值？\{#how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold}
 
