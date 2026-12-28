@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 ローカルの SparkSession を開かずに、呼び出し元の Spark クラスターを明示的に起動または確保します。
 
-ローカルに PySpark がインストールされている必要はありません。ダイレクト接続クラスターは稼働し続け、``stop()`` で明示的に停止するまで課金が発生します。初期の ``ComputeProxy/Prepare`` 呼び出し後にすぐ返すには、``wait=False`` を渡します。
+PySpark をローカルにインストールする必要はありません。ダイレクト接続クラスターは、`stop()` で明示的に停止するまで実行状態を維持し、課金が発生します。最初の `ComputeProxy/Prepare` 呼び出し後にすぐ返すには、`wait=False` を渡します。
 
 ## Request syntax\{#request-syntax}
 

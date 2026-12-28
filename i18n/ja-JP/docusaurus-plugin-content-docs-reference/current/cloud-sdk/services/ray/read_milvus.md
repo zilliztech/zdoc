@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "名前付きスナップショットを読み取り、接続済みの Ray クラスター上で ``transform(dataset)`` を実行します。 | Cloud"
+description: "名前付きスナップショットを読み取り、接続された Ray クラスター上で `transform(dataset)` を実行します。 | Cloud"
 sidebar_position: 498
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # read_milvus()
 
-名前付きスナップショットを読み取り、接続済みの Ray クラスター上で ``transform(dataset)`` を実行します。
+名前付きスナップショットを読み取り、接続された Ray クラスター上で `transform(dataset)` を実行します。
 
-サービスは、現在の権限と接続先クラスターの読み取り許可に基づいてスナップショットを解決します。クラスターはそのワークロード ID を使用して、解決されたファイルを読み取ります。件数やサンプルなど、小さいシリアライズ可能な結果を返してください。
+サービスは、現在の権限と接続先クラスタの読み取り許可に基づいてスナップショットを解決します。クラスタはそのワークロード ID を使用して、解決されたファイルを読み取ります。件数やサンプルなど、シリアライズ可能な小さな結果を返してください。
 
-``ARRAY<STRUCT>``（``struct_array_fields``）を含むコレクションは現在サポートされていません。
+`ARRAY<STRUCT>`（`struct_array_fields`）を含むコレクションは現在サポートされていません。
 
 ## Request syntax\{#request-syntax}
 

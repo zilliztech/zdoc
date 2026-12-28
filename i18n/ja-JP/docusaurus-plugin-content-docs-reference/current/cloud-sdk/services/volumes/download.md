@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 ボリュームから単一ファイルまたはディレクトリプレフィックスを再帰的にローカルディスクへダウンロードします。
 
-2 つの呼び出し形式がサポートされています: ``download(volume_name, remote_path, dest)`` と ``download("volume://<volume_name>/<path>", dest)``。
+2 つの呼び出し形式がサポートされています: `download(volume_name, remote_path, dest)` および `download("volume://<volume_name>/<path>", dest)`。
 
 ## Request syntax\{#request-syntax}
 

@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 クラスターを作成せずに、ComputeProxy/Status を介して現在の Spark クラスターのステータスを読み取ります。
 
-呼び出し元にアクティブな Spark クラスターが存在しない場合、``ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)`` を返します。PySpark がインストールされている必要はありません。
+呼び出し元にアクティブな Spark クラスターが存在しない場合、`ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)` を返します。PySpark のインストールは不要です。
 
 ## Request syntax\{#request-syntax}
 

@@ -9,7 +9,7 @@
   "order": 483,
   "clientClass": "VolumesClient",
   "summary": "Download a single volume file or recursive directory prefix to local disk.",
-  "docstring": "Accepts either ``download(volume_name, remote_path, dest)`` or\n``download(\"volume://<volume_name>/<path>\", dest)``.",
+  "docstring": "Accepts either `download(volume_name, remote_path, dest)` or\n`download(\"volume://<volume_name>/<path>\", dest)`.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.download(\n        \"incoming\",\n        \"samples/records.parquet\",\n        \"./records.parquet\",\n        overwrite=True,\n    )",
   "signatureClass": "VolumesClient",

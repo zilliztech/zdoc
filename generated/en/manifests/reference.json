@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "2ca1e1eda088d9883346ba99e0af241815cdfa92",
+  "sourceCommit": "2326e23131a5b91b1bc7033575c9f6d75bfafed3",
   "records": [
     {
       "manual": "cli",
@@ -1015,12 +1015,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/auth.md",
-      "sourceHash": "9b77ef90078f46f7d98e1e85ae8da5b14fe48b8899a1ba5c56fc578b6fd8c779"
+      "sourceHash": "c650ecc8a00d4045d1deb881f1d8ff292bce1505e8fb2f79f76574e5e04a95e6"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/auth/whoami.md",
-      "sourceHash": "e97b3586357ca78ded5aadde91f7b25c9b610c5db5f91f8d66af8ed72127cd27"
+      "sourceHash": "439ebf9e3bdcd04f96ab4222750f260a589482f8809e0da99628ef1452fbf6dd"
     },
     {
       "manual": "cloud-sdk",
@@ -1540,7 +1540,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/milvus/connect.md",
-      "sourceHash": "f899988f3eadd458b755fa0e53341154784d6c0267589eee6d9e470ec56a6ea5"
+      "sourceHash": "98b66525aefaaeb0942241f905f3a5ad02f5e6b10d65fd9cf9d40ac0fef15877"
     },
     {
       "manual": "cloud-sdk",
@@ -2090,7 +2090,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/clone.md",
-      "sourceHash": "ee651803872145eaf301fed9c4e309048b1ee9f5c99e41116585c9440977a418"
+      "sourceHash": "2e4c0d578012e32a5de1ede0514498f23ba558663b0962db91ea1fe7b101e7eb"
     },
     {
       "manual": "cloud-sdk",
@@ -2435,7 +2435,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/list_specs.md",
-      "sourceHash": "5908a7a897806908d5a0aee500dca340c8dd0fd566dbc2b2c9794d5d4e3a766d"
+      "sourceHash": "3a84962be9fbcfa474e76f90262eafba43e64d91072870756a7cf94effeb20da"
     },
     {
       "manual": "cloud-sdk",
@@ -2505,7 +2505,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/notebooks/set_spec.md",
-      "sourceHash": "516db55a2fd7eb2ba7b124558251833267fcf4b3d5a3141bdd30243c7dc468db"
+      "sourceHash": "12adb7a320c28ceb16dad3bcea561f9503d59bda47d1f194212f15b2a93568aa"
     },
     {
       "manual": "cloud-sdk",
@@ -2830,12 +2830,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/cluster.md",
-      "sourceHash": "edf41b560059b3d51061d51ed1833ef4329449b2a001aa09c7a5d9ac17291d3c"
+      "sourceHash": "6b0d6ee5bade5d96c0c884a0beb068211ee77f37d01eef5485dc40bce485b599"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/connect.md",
-      "sourceHash": "aa52ef74dabd8679bae7fae404d28260f0c823543f8eb391e34e792842646676"
+      "sourceHash": "268c253a91472ffeae89793730ae4666c21159eeca639d8ddf3bcd613a9dfd96"
     },
     {
       "manual": "cloud-sdk",
@@ -2845,12 +2845,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/read_milvus.md",
-      "sourceHash": "cb27ca253f9bf27f4f87fb5066089255917a49f59e07a998aa27822b25d50309"
+      "sourceHash": "96a88976afd8fd79597e74886e82dcc9c4ff33e477e92d5bd504c9f307c3f87c"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/run.md",
-      "sourceHash": "1ef6ea8ef05caaae0f6c3a42f4db38c41a8a43a951052a5fe3ca7fc6292e1ea9"
+      "sourceHash": "602a3da8005bcf685746c10caf83c319f3433e6a99f8d0477311d50af5e1002e"
     },
     {
       "manual": "cloud-sdk",
@@ -2860,22 +2860,22 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/start.md",
-      "sourceHash": "15773c834277975aab133ac4be7b5e4ef319f684a577ed8cf14a94c28ae8e6f9"
+      "sourceHash": "135a642c58ca150201ad37fccf3361e349a7f139d4f81df5aaafe3001edb8706"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/status.md",
-      "sourceHash": "3a1d7e402a8b7d4e3431da75a7a61f5778334ce5517259bb0eb77c2bdca4054f"
+      "sourceHash": "610b662ce34f6725b0f6904a575a0d4cd23c1c381bc9837ee37a6504442af649"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/stop.md",
-      "sourceHash": "e1a212d9b4270f9d60002b2d8e80a46b1a97a89cc8f27aa45a3d96b57f4bff52"
+      "sourceHash": "73b1a64e54803b5f8ebbedaa644dccc2413017c151170d7ad83ed03bab5e8346"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/ray/write_milvus.md",
-      "sourceHash": "d613cb30016c8f6352e81399edf87e8cd379011855ba996ccfba81ce0d23c09f"
+      "sourceHash": "bb8fce6e35efbf9f288f661b1bd9b93ec370fbf49cfe4e6cf7408ed57fdee74d"
     },
     {
       "manual": "cloud-sdk",
@@ -2995,12 +2995,12 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/cluster.md",
-      "sourceHash": "4d2c07925ddf54493dd096cef110e08f9a870e41e9dff5e70ad2e8181ce3d5b2"
+      "sourceHash": "5927a075788af2e5d379844340a3188fd68060e642f12de9186b2432a39b9033"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/connect.md",
-      "sourceHash": "685c2e209a8abee1523f822aed3dcb2b4c852a262896bfc98e6177d545de0835"
+      "sourceHash": "d188d4e641c7cdd6cdc02e003038f190968ee57202bf45b01185391aa91a474e"
     },
     {
       "manual": "cloud-sdk",
@@ -3120,7 +3120,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_jar.md",
-      "sourceHash": "0892d77186818f53f2a38f8eab04e280a9e52823b31f224ae26c58ddd1771cd7"
+      "sourceHash": "5144532af03c13c064f590710979a3ae4e5e97f24f356363e8c7b8c168e2c53f"
     },
     {
       "manual": "cloud-sdk",
@@ -3135,7 +3135,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/jobs/submit_pyspark.md",
-      "sourceHash": "3de6826255afcae547018bd30e8cd812533de7acff9139f3321e1df8ffd361d8"
+      "sourceHash": "6b8ae3c6d0266c5ccbf3d2a2dc0d53498d0af3b046d07339188d0144c33a5f75"
     },
     {
       "manual": "cloud-sdk",
@@ -3145,17 +3145,17 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/start.md",
-      "sourceHash": "093469ea9803424aadcfe1e39bed009322b61fa7b8fa64b1a961399de87f9038"
+      "sourceHash": "5a907614224eac0c0da7ce06139abd9c0f7ba2c3191298c844936167725a6075"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/status.md",
-      "sourceHash": "d4ef122622f1b4844751ad683606af610abd7cedd9dd180792924c48e17123a8"
+      "sourceHash": "d0ae66404eb1fed677d532a8f83ee47ddf8b5b7dc44afdd220d85f096c082dc9"
     },
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/spark/stop.md",
-      "sourceHash": "e44acd4265cabf4996c06fdc7b3760972d234413724ae0d34c2356ed512ee81b"
+      "sourceHash": "d1b4c9904c6b0545c2262a1e98234ccf630a7758817d436059afada3962feb11"
     },
     {
       "manual": "cloud-sdk",
@@ -3215,7 +3215,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/support.md",
-      "sourceHash": "0ef736185dc99a98041d48591347a77be00476f35b1a16de9810f9e99c05bfbb"
+      "sourceHash": "1ee62b33b5ea3878800a904189af2610d0570898ca7dea448eebe05742fb473b"
     },
     {
       "manual": "cloud-sdk",
@@ -3275,7 +3275,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/download.md",
-      "sourceHash": "9e1e65f200ca6149d367746bb6dd91624ab22f0c1c6570cfc04c59e04c23634d"
+      "sourceHash": "ccc7b9ebaf5fdbb03504d943d3ecc9da5d7fb7d3b7553efe9b46c20358e5c224"
     },
     {
       "manual": "cloud-sdk",
@@ -3335,7 +3335,7 @@
     {
       "manual": "cloud-sdk",
       "sourcePath": "content/en/reference/cloud-sdk/services/volumes/upload.md",
-      "sourceHash": "8013b14ffdc3e09e7ef4518ab6ac894437e26f5290834841dffd337ce41aedb2"
+      "sourceHash": "3a5542f45258272729a33aa295726bc2e6b419f14f3513c1c992f95da9d523d1"
     },
     {
       "manual": "cloud-sdk",

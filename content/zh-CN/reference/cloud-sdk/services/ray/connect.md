@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 使用 50ms 版本预检通过 ComputeProxy/Prepare 准备 Ray 集群，然后通过 ray.init() 建立连接。
 
-若要在固定集群大小上运行，请传入 worker_cu（1、2、4 或 8）以及 worker_count。如果未指定 head_cu，则默认为 worker_cu；省略这三个参数则使用服务默认值。退出 ``with client.ray.connect() as ray_ctx:`` 块只会断开本地 Ray Client 会话，并保持远程集群处于热状态。若要在退出时自动停止远程配套集群，请使用 ``client.ray.cluster()``。
+要使用固定的集群规模，请同时传入 worker_cu（1、2、4 或 8）和 worker_count。如果未指定 head_cu，则默认为 worker_cu；省略全部三个参数则使用服务默认值。离开 `with client.ray.connect() as ray_ctx:` 块仅断开本地 Ray Client 会话，并保持远程集群处于热状态。若要在退出时自动停止远程伴生集群，请使用 `client.ray.cluster()`。
 
 ## 请求语法\{#request-syntax}
 

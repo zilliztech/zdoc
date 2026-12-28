@@ -8,7 +8,7 @@
   "title": "list_files",
   "order": 487,
   "clientClass": "VolumesClient",
-  "summary": "List one page of files and directories in a volume (accepts explicit args or ``volume://`` URI).",
+  "summary": "List one page of files and directories in a volume (accepts explicit args or `volume://` URI).",
   "docstring": null,
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.list_files(\n        volume_name=\"incoming\",\n        prefix=\"samples/\",\n    )",

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "``client.support`` にマウントされた、手間のかからないSupport Portalチケット送信クライアントです。 | Cloud"
+description: "`client.support` にマウントされた、手間のかからない Support Portal チケット送信クライアント。 | Cloud"
 sidebar_position: 509
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # support
 
-``client.support`` にマウントされた、手間のかからないSupport Portalチケット送信クライアントです。
+`client.support` にマウントされた、手間のかからない Support Portal チケット送信クライアント。
 
 ## Client\{#client}
 

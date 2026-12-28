@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Prepare the cluster via ComputeProxy/Prepare and return a SparkSession connected to it.
 
-To run on a fixed cluster size, pass `executor_cu` (1, 2, 4, or 8) together with `executor_count`. When `driver_cu` is omitted, it defaults to `executor_cu`; omitting all three uses the service default. Exiting a ``with client.spark.connect() as spark:`` block closes only the local Spark session and keeps the warm remote cluster running. To stop the remote companion cluster automatically on exit, use ``client.spark.cluster()``.
+To run on a fixed cluster size, pass `executor_cu` (1, 2, 4, or 8) together with `executor_count`. When `driver_cu` is omitted, it defaults to `executor_cu`; omitting all three uses the service default. Exiting a `with client.spark.connect() as spark:` block closes only the local Spark session and keeps the warm remote cluster running. To stop the remote companion cluster automatically on exit, use `client.spark.cluster()`.
 
 ## Request syntax\{#request-syntax}
 

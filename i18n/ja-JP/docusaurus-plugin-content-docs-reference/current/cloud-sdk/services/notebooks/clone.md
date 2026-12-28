@@ -19,8 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 既存の Notebook からセル、コンピュート仕様、デフォルト環境をコピーして、新しい Notebook を作成します。
 
-デフォルトでは、クローンされた Notebook は元の Notebook と同じフォルダーに残ります。``folder_id`` を省略し、``to_root=False`` のままにしてください。
-代わりにクローンをプロジェクトルートに配置するには、``to_root=True`` を設定するか、``folder_id=""`` を渡します。
+デフォルトでは、クローンされた Notebook はコピー元 Notebook のフォルダーに残ります。`folder_id` を省略し、`to_root=False` のままにします。
+代わりにクローンをプロジェクトルートに配置するには、`to_root=True` を設定するか、`folder_id=""` を渡します。
 
 ## Request syntax\{#request-syntax}
 

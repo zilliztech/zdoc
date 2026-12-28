@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 オンラインクラスター、in07 クエリクラスター、またはプロジェクト Kite 用のネイティブ pymilvus.MilvusClient を構築します。
 
-``token`` が省略された場合、各 RPC ごとの gRPC ``ClientInterceptor`` がインストールされ、送信 RPC ごとにアクティブな API キーを更新します。これにより、サンドボックス認証情報の 30 分での期限切れを防ぎます。
+`token` を省略すると、送信 RPC ごとにアクティブな API キーを更新する、RPC 単位の gRPC `ClientInterceptor` がインストールされます。これにより、サンドボックスの認証情報が 30 分で期限切れになるのを防ぎます。
 
 ## Request syntax\{#request-syntax}
 

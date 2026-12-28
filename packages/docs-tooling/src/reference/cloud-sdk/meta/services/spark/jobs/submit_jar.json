@@ -8,7 +8,7 @@
   "title": "submit_jar",
   "order": 471,
   "clientClass": "SparkJobsClient",
-  "summary": "Submit a Spark JAR batch job from a ``volume://<volume>/<path>.jar`` URI or artifact mapping.",
+  "summary": "Submit a Spark JAR batch job from a `volume://<volume>/<path>.jar` URI or artifact mapping.",
   "docstring": null,
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.jobs.submit_jar(\n        \"volume://incoming/jobs/example.jar\",\n        \"com.example.MySparkJob\",\n        project_id=\"proj-xxxxxxxxxxxxxxxxxxxx\",\n        region_id=\"aws-us-west-2\",\n    )",

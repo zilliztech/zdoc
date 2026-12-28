@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return caller identity, API key type, and organization info from ``GET /v2/whoami``. | Cloud"
+description: "Return caller identity, API key type, and organization info from `GET /v2/whoami`. | Cloud"
 sidebar_position: 496
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # whoami()
 
-Return caller identity, API key type, and organization info from ``GET /v2/whoami``.
+Return caller identity, API key type, and organization info from `GET /v2/whoami`.
 
 ## Request syntax\{#request-syntax}
 

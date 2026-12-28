@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 クラスターを作成せずに、ComputeProxy/Status を介して現在の Ray クラスターのステータスを読み取ります。
 
-呼び出し元にアクティブな Ray クラスターが存在しない場合、``ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)`` を返します。Ray がインストールされている必要はありません。
+呼び出し元にアクティブな Ray クラスターが存在しない場合、`ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)` を返します。Ray のインストールは不要です。
 
 ## Request syntax\{#request-syntax}
 

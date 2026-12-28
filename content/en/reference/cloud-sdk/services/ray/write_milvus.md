@@ -26,10 +26,10 @@ and Milvus bulk import, which is intended for batch loads rather than
 high-frequency small-batch streaming writes.
 
 Dataset column names and Arrow types must match the target collection
-schema. Dense floating-point vector columns must use Arrow ``float32``
-elements (for example ``pyarrow.FixedSizeListArray`` or
-``pyarrow.list_(pyarrow.float32(), dim)``); Python ``float`` lists created
-via ``ray.data.from_items`` default to ``double`` and are rejected without
+schema. Dense floating-point vector columns must use Arrow `float32`
+elements (for example `pyarrow.FixedSizeListArray` or
+`pyarrow.list_(pyarrow.float32(), dim)`); Python `float` lists created
+via `ray.data.from_items` default to `double` and are rejected without
 implicit narrowing.
 
 The timeout covers the operation in seconds. A timed-out submission may

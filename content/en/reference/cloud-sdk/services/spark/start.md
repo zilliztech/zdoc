@@ -20,8 +20,8 @@ displayed_sidebar: cloudSdkSidebar
 Explicitly start or ensure the caller's Spark cluster without opening a local SparkSession.
 
 Does not require PySpark installed locally. Direct-connect clusters stay running and accrue
-billing until explicitly stopped via ``stop()``. Pass ``wait=False`` to return immediately
-after the initial ``ComputeProxy/Prepare`` call.
+billing until explicitly stopped via `stop()`. Pass `wait=False` to return immediately
+after the initial `ComputeProxy/Prepare` call.
 
 ## Request syntax\{#request-syntax}
 

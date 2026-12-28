@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Context manager that provides a connected SparkSession and invokes stop() when leaving the block.
 
-Use this context manager when a complete Spark phase should terminate the remote companion cluster as soon as the ``with`` block exits, stopping billing; for interactive exploration that keeps the warm remote cluster alive across cells, use ``connect()`` instead.
+Use this context manager when a complete Spark phase should terminate the remote companion cluster as soon as the `with` block exits, stopping billing; for interactive exploration that keeps the warm remote cluster alive across cells, use `connect()` instead.
 
 ## Request syntax\{#request-syntax}
 

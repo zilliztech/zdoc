@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 为在线集群、in07 查询集群或项目 Kite 构造原生 pymilvus.MilvusClient。
 
-省略 ``token`` 时，会安装一个按 RPC 生效的 gRPC ``ClientInterceptor``，以便在每次出站 RPC 时刷新当前 API key。这可防止沙箱凭证在 30 分钟后过期。
+省略 `token` 时，会安装一个逐 RPC 的 gRPC `ClientInterceptor`，以便在每次出站 RPC 时刷新当前有效的 API 密钥。这可防止 30 分钟的沙箱凭证过期。
 
 ## 请求语法\{#request-syntax}
 

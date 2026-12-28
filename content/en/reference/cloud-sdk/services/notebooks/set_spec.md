@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Attach or change a Notebook's compute spec; pass ``None`` to restore the free default tier. | Cloud"
+description: "Attach or change a Notebook's compute spec; pass `None` to restore the free default tier. | Cloud"
 sidebar_position: 260
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # set_spec()
 
-Attach or change a Notebook's compute spec; pass ``None`` to restore the free default tier.
+Attach or change a Notebook's compute spec; pass `None` to restore the free default tier.
 
 ## Request syntax\{#request-syntax}
 

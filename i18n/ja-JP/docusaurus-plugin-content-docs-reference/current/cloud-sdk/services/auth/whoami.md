@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "``GET /v2/whoami`` から呼び出し元の ID、API キーの種類、組織情報を返します。 | Cloud"
+description: "`GET /v2/whoami` から呼び出し元の ID、API キーの種類、および組織情報を返します。 | Cloud"
 sidebar_position: 496
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # whoami()
 
-``GET /v2/whoami`` から呼び出し元の ID、API キーの種類、組織情報を返します。
+`GET /v2/whoami` から呼び出し元の ID、API キーの種類、および組織情報を返します。
 
 ## Request syntax\{#request-syntax}
 

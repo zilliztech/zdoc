@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Construct a native pymilvus.MilvusClient for an online cluster, an in07 query cluster, or project Kite.
 
-When ``token`` is omitted, a per-RPC gRPC ``ClientInterceptor`` is installed to refresh the active API key on every outbound RPC. This prevents 30-minute sandbox credential expiration.
+When `token` is omitted, a per-RPC gRPC `ClientInterceptor` is installed to refresh the active API key on every outbound RPC. This prevents 30-minute sandbox credential expiration.
 
 ## Request syntax\{#request-syntax}
 

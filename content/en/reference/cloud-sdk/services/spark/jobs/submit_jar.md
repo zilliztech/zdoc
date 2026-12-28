@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Submit a Spark JAR batch job using either a ``volume://<volume>/<path>.jar`` URI or an artifact mapping. | Cloud"
+description: "Submit a Spark JAR batch job using either a `volume://<volume>/<path>.jar` URI or an artifact mapping. | Cloud"
 sidebar_position: 471
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_jar()
 
-Submit a Spark JAR batch job using either a ``volume://<volume>/<path>.jar`` URI or an artifact mapping.
+Submit a Spark JAR batch job using either a `volume://<volume>/<path>.jar` URI or an artifact mapping.
 
 ## Request syntax\{#request-syntax}
 

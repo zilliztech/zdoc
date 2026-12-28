@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 ローカルファイルまたはディレクトリを管理ボリュームにアップロードします。マルチパート転送とリトライをサポートします。
 
-``exact_path`` を省略した場合、アップロードの動作は ``zilliz volume cp`` および ``s3 cp`` の末尾スラッシュの規約に従います。単一のファイルが、末尾に ``/`` がない空でないターゲット（たとえば ``"volume://vol/dir/file.parquet"`` や ``remote_path="dir/file.parquet"``）にアップロードされると、ファイルはその正確なオブジェクトキーに直接書き込まれます。反対に、空のターゲット、``/`` で終わるターゲット（``"dir/"``）、またはディレクトリのソースでは、``remote_path`` がディレクトリプレフィックスとして扱われます。推論された動作を上書きするには、``exact_path=True`` または ``exact_path=False`` を設定します。
+`exact_path` を省略した場合、アップロードの動作は `zilliz volume cp` および `s3 cp` の末尾スラッシュの慣例に従います。単一ファイルを末尾 `/` のない空でないターゲット（例: `"volume://vol/dir/file.parquet"` または `remote_path="dir/file.parquet"`）にアップロードすると、ファイルはその正確なオブジェクトキーに直接書き込まれます。逆に、空のターゲット、末尾が `/` のターゲット（`"dir/"`）、またはディレクトリのソースの場合、`remote_path` はディレクトリプレフィックスとして扱われます。推論された動作を上書きするには、`exact_path=True` または `exact_path=False` を設定してください。
 
 ## Request syntax\{#request-syntax}
 

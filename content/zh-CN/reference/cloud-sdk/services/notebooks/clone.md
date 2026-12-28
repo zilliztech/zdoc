@@ -19,8 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 通过复制现有 Notebook 的单元格、计算规格和默认环境来创建新 Notebook。
 
-默认情况下，克隆的 Notebook 保留在源 Notebook 的文件夹中：省略 ``folder_id`` 并保持 ``to_root=False``。
-若要将克隆放到项目根目录，请设置 ``to_root=True`` 或传入 ``folder_id=""``。
+默认情况下，克隆的 Notebook 会保留在源 Notebook 的文件夹中：省略 `folder_id` 并保持 `to_root=False`。
+如果要将克隆放置到项目根目录，请设置 `to_root=True` 或传入 `folder_id=""`。
 
 ## 请求语法\{#request-syntax}
 

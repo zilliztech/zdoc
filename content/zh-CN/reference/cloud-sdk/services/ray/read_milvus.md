@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "读取指定名称的快照，并在已连接的 Ray 集群上运行 ``transform(dataset)``。 | Cloud"
+description: "读取指定名称的快照，并在已连接的 Ray 集群上运行 `transform(dataset)`。 | Cloud"
 sidebar_position: 498
 sidebar_custom_props:
   channel: next
@@ -17,11 +17,11 @@ displayed_sidebar: cloudSdkSidebar
 
 # read_milvus()
 
-读取指定名称的快照，并在已连接的 Ray 集群上运行 ``transform(dataset)``。
+读取指定名称的快照，并在已连接的 Ray 集群上运行 `transform(dataset)`。
 
-服务使用您当前的权限和已连接集群的读取授权来解析快照。集群使用其工作负载身份读取解析后的文件。请返回一个小的、可序列化的结果，例如计数或样本。
+该服务使用您当前的权限和所连接集群的读取授权来解析快照。集群使用其工作负载身份读取解析后的文件。返回一个小型且可序列化的结果，例如计数或样本。
 
-包含 ``ARRAY<STRUCT>``（``struct_array_fields``）的集合目前不受支持。
+当前不支持包含 `ARRAY<STRUCT>`（`struct_array_fields`）的集合。
 
 ## 请求语法\{#request-syntax}
 

@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Launch a PySpark batch job defined by a ``volume://<volume>/<path>.py`` URI or an artifact mapping. | Cloud"
+description: "Launch a PySpark batch job defined by a `volume://<volume>/<path>.py` URI or an artifact mapping. | Cloud"
 sidebar_position: 473
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_pyspark()
 
-Launch a PySpark batch job defined by a ``volume://<volume>/<path>.py`` URI or an artifact mapping.
+Launch a PySpark batch job defined by a `volume://<volume>/<path>.py` URI or an artifact mapping.
 
 ## Request syntax\{#request-syntax}
 

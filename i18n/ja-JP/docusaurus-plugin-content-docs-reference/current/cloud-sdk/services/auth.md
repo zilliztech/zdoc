@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "``client.auth`` にマウントされた ID 確認ヘルパー。 | Cloud"
+description: "`client.auth` にマウントされた ID 確認ヘルパー。 | Cloud"
 sidebar_position: 495
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # auth
 
-``client.auth`` にマウントされた ID 確認ヘルパー。
+`client.auth` にマウントされた ID 確認ヘルパー。
 
 ## Client\{#client}
 

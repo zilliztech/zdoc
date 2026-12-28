@@ -19,8 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Create a new Notebook by copying the cells, compute specification, and default environment from an existing Notebook.
 
-By default, the cloned Notebook remains in the source Notebook's folder: omit ``folder_id`` and leave ``to_root=False``.
-To place the clone in the project root instead, set ``to_root=True`` or pass ``folder_id=""``.
+By default, the cloned Notebook remains in the source Notebook's folder: omit `folder_id` and leave `to_root=False`.
+To place the clone in the project root instead, set `to_root=True` or pass `folder_id=""`.
 
 ## Request syntax\{#request-syntax}
 

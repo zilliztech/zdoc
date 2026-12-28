@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Download a single file or a directory prefix recursively from a volume to local disk.
 
-Two call forms are supported: ``download(volume_name, remote_path, dest)`` and ``download("volume://<volume_name>/<path>", dest)``.
+Two call forms are supported: `download(volume_name, remote_path, dest)` and `download("volume://<volume_name>/<path>", dest)`.
 
 ## Request syntax\{#request-syntax}
 

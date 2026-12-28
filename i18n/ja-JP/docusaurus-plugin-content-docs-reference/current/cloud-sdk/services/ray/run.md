@@ -19,8 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Python 関数をクラスター側の Ray ドライバータスクとして実行します。`num_cpus` は Ray ヘッド上でデフォルト `0` になります。
 
-アクティブなRayセッションが``connect()``を介してこのクライアントにより管理されている場合、``run()``はまず
-``ComputeProxy/Prepare``を介してクラスターの準備状況を確認し、クラスターがアイドル状態で回収または置換された場合は自動的に再接続するため、Ray Clientの24時間の再接続待機ループを回避します。
+アクティブな Ray セッションがこのクライアントによって `connect()` 経由で管理されている場合、`run()` はまず `ComputeProxy/Prepare` でクラスタの準備状況を確認し、クラスタがアイドル状態により回収または置換されていた場合は自動的に再接続するため、Ray Client の 24 時間の再接続待機ループを回避できます。
 
 ## Request syntax\{#request-syntax}
 

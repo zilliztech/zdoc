@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Return active compute specs available to Notebooks, or paid-only Job specs when ``job_only=True``. | Cloud"
+description: "Return active compute specs available to Notebooks, or paid-only Job specs when `job_only=True`. | Cloud"
 sidebar_position: 246
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_specs()
 
-Return active compute specs available to Notebooks, or paid-only Job specs when ``job_only=True``.
+Return active compute specs available to Notebooks, or paid-only Job specs when `job_only=True`.
 
 ## Request syntax\{#request-syntax}
 

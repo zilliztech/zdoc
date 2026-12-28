@@ -20,8 +20,8 @@ displayed_sidebar: cloudSdkSidebar
 Explicitly start or ensure the caller's Ray cluster without opening a local Ray Client session.
 
 Does not require Ray installed locally. Direct-connect clusters stay running and accrue
-billing until explicitly stopped via ``stop()``. Pass ``wait=False`` to return immediately
-after the initial ``ComputeProxy/Prepare`` call.
+billing until explicitly stopped via `stop()`. Pass `wait=False` to return immediately
+after the initial `ComputeProxy/Prepare` call.
 
 ## Request syntax\{#request-syntax}
 

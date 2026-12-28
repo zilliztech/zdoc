@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Prepare the Ray cluster through ComputeProxy/Prepare with a 50ms version pre-flight, then establish the connection via ray.init().
 
-To use a fixed cluster size, pass worker_cu (1, 2, 4, or 8) together with worker_count. If head_cu is not specified, it defaults to worker_cu; omit all three arguments to use the service default. Leaving a ``with client.ray.connect() as ray_ctx:`` block disconnects only the local Ray Client session and keeps the remote cluster warm. To stop the remote companion cluster automatically on exit, use ``client.ray.cluster()``.
+To use a fixed cluster size, pass worker_cu (1, 2, 4, or 8) together with worker_count. If head_cu is not specified, it defaults to worker_cu; omit all three arguments to use the service default. Leaving a `with client.ray.connect() as ray_ctx:` block disconnects only the local Ray Client session and keeps the remote cluster warm. To stop the remote companion cluster automatically on exit, use `client.ray.cluster()`.
 
 ## Request syntax\{#request-syntax}
 

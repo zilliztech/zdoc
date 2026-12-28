@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 将单个文件或目录前缀从 Volume 递归下载到本地磁盘。
 
-支持两种调用形式：``download(volume_name, remote_path, dest)`` 和 ``download("volume://<volume_name>/<path>", dest)``。
+支持两种调用形式：`download(volume_name, remote_path, dest)` 和 `download("volume://<volume_name>/<path>", dest)`。
 
 ## 请求语法\{#request-syntax}
 
