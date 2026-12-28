@@ -53,7 +53,7 @@ it('uses only the declared parameter, retains unrelated legacy inventory and det
   expect(git(['status', '--porcelain'])).toBe('')
 })
 
-it('does not bind to another draft before or after a rename or close, even if the branch is stale', () => {
+it('does not bind to another draft before or after a rename or close', () => {
   const { root, commit } = repository()
   const base = commit({ ...guide, ...api })
   const head = commit({ [page + 'source.md']: '# Demo\n\nUpdated' })
@@ -66,6 +66,13 @@ it('does not bind to another draft before or after a rename or close, even if th
   expect(renamed.units).toEqual([])
   expect(scopeSummary(renamed).join('\n')).not.toContain('search')
   expect(writingScope(root, base, head, base, open).units).toEqual([])
+})
+
+it('checks registrations on a stale branch against both open PRs and merged definitions', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, ...api })
+  const head = commit({ [page + 'source.md']: '# Demo\n\nUpdated' })
+  const draft = { id: 'search', file, draft: true, number: 512, head }
   const branch = commit({ [file]: plan })
   expect(writingScope(root, base, branch, base, open).catalog[0].state).toBe('new')
   expect(writingScope(root, base, branch, base, { complete: true, candidates: [draft] }).catalog[0].state).toBe('review')
@@ -101,4 +108,43 @@ it('separates unassigned edits from untouched inventory and does not suggest a c
   expect(scopeSummary(scope).join('\n').split('<details>')[0]).toContain('本次待确认 · 未归组')
   const target = commit({ [native]: 'id: search\nsummary: Internal\nstage: current' })
   expect(writingScope(root, base, head, target, open).catalog[0].state).toBe('review')
+})
+
+it('reports different feature IDs claiming the same switch since branching, but allows an intentional transfer', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, ...api })
+  const branch = commit({ [file]: plan })
+  const target = commit({ [file]: null, [other]: plan.replace('id: search', 'id: other') })
+  const conflict = writingScope(root, base, branch, target, open)
+  expect(conflict.issues.join()).toMatch(/目标分支.*认领/)
+  expect(conflict.catalog.map(row => row.state)).toEqual(['review', 'review'])
+  expect(scopeSummary(conflict).join('\n')).not.toContain('PRIVATE')
+  const transfer = commit({ [file]: plan, [other]: null })
+  expect(writingScope(root, target, transfer, target, open).issues).toEqual([])
+  const independent = commit({ [file]: null, [other]: plan.split('\n  -')[0].replace('id: search', 'id: other') + bind })
+  expect(writingScope(root, base, branch, independent, open).issues).toEqual([])
+})
+
+it('does not infer removals or new unassigned pages from an invalid catalog or assignment', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, ...api, [file]: plan })
+  for (const value of ['bad: PRIVATE', plan.replace('id: search', 'id: other').replace('demo', 'missing')]) {
+    const head = commit({ [other]: value })
+    const scope = writingScope(root, base, head, base, open)
+    expect(scope.issues.length).toBeGreaterThan(0)
+    expect(scope.removed).toEqual([])
+    expect(scope.pending).toEqual([])
+    expect(scope.unassigned.map(row => row.id)).not.toContain('en/cloud/demo')
+    expect(JSON.stringify(scope)).not.toContain('PRIVATE')
+    const repaired = writingScope(root, head, base, head, open)
+    expect(repaired.units).toEqual([])
+    expect(repaired.pending).toEqual([])
+  }
+})
+
+it('shows a change to an unscheduled plan without revealing arbitrary plan text', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, ...api, [file]: plan })
+  const head = commit({ [file]: plan.replace('"2027.01"', 'null') })
+  expect(scopeSummary(writingScope(root, base, head, base, open)).join('\n')).toContain('未排期')
 })
