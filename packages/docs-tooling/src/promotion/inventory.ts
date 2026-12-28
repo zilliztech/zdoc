@@ -1,3 +1,4 @@
+import { writingReview } from './writing.ts'
 import { parseArgs } from 'node:util'
 import { pinned, readGit } from './git-reader.ts'
 import { cloudPublicationPath } from '../cloud-docs/core/handoff/receipt.ts'
@@ -117,6 +118,7 @@ function guideInventory(root: string, master: string, dev: string, sources: Sour
 }
 
 export function inventoryCommand(root: string, argv: string[]) {
+  if (argv[0] === 'review') return writingReview(root, argv.slice(1))
   const { master, dev, format } = options(argv)
   for (const [name, sha] of Object.entries({ master, dev })) {
     try {
