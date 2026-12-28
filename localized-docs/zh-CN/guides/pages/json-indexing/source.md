@@ -129,7 +129,7 @@ JSON 特定操作具有以下附加行为：
 
 - 希望强制使用排序布局，而不是让 `AUTOINDEX` 自动选择。
 
-`STL_SORT` 不支持 `BOOL`、`ARRAY_*` 或 `JSON` Cast type。对于数组或整个对象索引，请使用 `INVERTED`。
+`STL_SORT` 不支持 `BOOL`、`ARRAY_*` 或 `JSON` Cast type。对于数组索引，请使用 `INVERTED`。
 
 详情请参见 [STL_SORT](./slt-sort-index-type)。
 
@@ -1374,6 +1374,8 @@ export stringToDoubleIndex='{
 
 有关转换和跳过值行为，请参见 [了解 cast 类型](#understand-cast-types)。
 
+<NextChannel action="exclude">
+
 ### 示例 6：为整个 JSON 对象建索引\{#example-4-index-entire-objects}
 
 设置 `json_cast_type="JSON"` 会为给定路径上的完整结构建索引。Zilliz Cloud 会将嵌套对象扁平化为路径，并自动推断每个值的类型。该路径下的所有 Key 都会变为可搜索。
@@ -1630,6 +1632,8 @@ export supplierIndex='{
 
 为整个对象建索引会增加索引大小。对于嵌套较深且查询模式多样的文档，可以考虑使用 JSON Shredding。
 
+</NextChannel>
+
 ### 应用索引\{#apply-the-index}
 
 添加所有索引参数后，将它们应用到 Collection：
@@ -1720,6 +1724,8 @@ await client.CreateIndexAsync(new CreateIndexReq
 
 <TabItem value='bash'>
 
+<NextChannel action="exclude">
+
 ```bash
 export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
 export TOKEN="YOUR_CLUSTER_TOKEN"
@@ -1742,6 +1748,33 @@ curl --request POST \
     \"indexParams\": $indexParams
   }"
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+export indexParams="[
+  $categoryIndex,
+  $emailIndex,
+  $priceIndex,
+  $inStockIndex,
+  $stringToDoubleIndex
+]"
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  --data "{
+    \"collectionName\": \"your_collection_name\",
+    \"indexParams\": $indexParams
+  }"
+```
+
+</NextChannel>
 
 </TabItem>
 </Tabs>
@@ -2055,7 +2088,7 @@ export categoryLimitIndex='{
 
 ### 可以在同一个 JSON Key 上创建多个索引吗？\{#can-I-create-multiple-indexes-on-the-same-JSON-key}
 
-不可以。Zilliz Cloud 对每个 `(field, json_path)` 组合最多允许创建一个索引，不区分 Cast type 或索引类型。您不能在同一路径上同时创建 `INVERTED` 和 `BITMAP` 索引，也不能在同一路径上使用不同 Cast type 创建两个索引。不过，您可以为整个 JSON 对象创建一个索引，并为该对象中的某个嵌套 Key 另外创建一个索引，因为它们属于不同路径。
+不可以。Zilliz Cloud 对每个 `(field, json_path)` 组合最多允许创建一个索引，不区分 Cast type 或索引类型。您不能在同一路径上同时创建 `INVERTED` 和 `BITMAP` 索引，也不能在同一路径上使用不同 Cast type 创建两个索引。同一 JSON 字段中的不同路径可以分别创建索引。
 
 ### 如何调整 AUTOINDEX 的 BITMAP 与 STL_SORT 分界阈值？\{#how-do-i-tune-autoindexs-bitmap-vs-stl_sort-threshold}
 
