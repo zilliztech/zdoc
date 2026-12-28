@@ -149,10 +149,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Summarize changes since the branch point
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          # Re-runs retain the event's old base SHA. Use the full checkout's current target.
+          if ! BASE=$(git rev-parse --verify 'refs/remotes/origin/master^{commit}'); then
+            echo '无法核对最新目标分支，请同步 master 后重试。' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$HEAD" =~ ^[0-9a-f]{40}$ ]]
           [[ "$(git rev-parse HEAD)" == "$HEAD" ]]
           base=$(git merge-base "$BASE" "$HEAD")

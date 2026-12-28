@@ -212,14 +212,18 @@ it('passes the target independently of the merge base, even if collection failed
     execFileSync('bash', ['--noprofile', '--norc', '-c', `
       git() {
         case "$1" in
-          rev-parse) echo "$HEAD" ;;
+          rev-parse)
+            if [[ "$2" == HEAD ]]; then echo "$HEAD"
+            elif [[ "$2" == --verify && "$3" == "refs/remotes/origin/master^{commit}" ]]; then echo "$CURRENT_MASTER"
+            else return 1
+            fi ;;
           merge-base) echo "$MERGE_BASE" ;;
           *) return 1 ;;
         esac
       }
       pnpm() { printf '%s\\n' "$@"; }
       ${script}
-    `], { env: { HEAD: head, BASE: target, MERGE_BASE: base, RUNNER_TEMP: dirname(file), GITHUB_STEP_SUMMARY: summary } })
+    `], { env: { HEAD: head, BASE: 'd'.repeat(40), CURRENT_MASTER: target, MERGE_BASE: base, RUNNER_TEMP: dirname(file), GITHUB_STEP_SUMMARY: summary } })
     return readFileSync(summary, 'utf8').trim().split('\n')
   }
   const expected = ['--silent', 'docs-tooling', 'promotion', 'review', '--base', base, '--head', head,
