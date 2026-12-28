@@ -108,3 +108,67 @@ it('keeps an unresolved upper gate in place without silently expanding a page se
   expect(report.changes).toEqual([])
   expect(report.issues.map((row: { code: string }) => row.code)).toContain('dependency')
 })
+
+const native = 'alpha/switch/feature/alpha'
+const one = units.split('  - {kind: toc-page, site: en, page: start')[0]
+
+it('accounts for shared pages affected by a Cloud feature even though it cannot preview their body', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('intro, {page: shared, feature: alpha}'),
+    ...page('intro', '<Feature id="alpha">A</Feature>'),
+    'shared-docs/guides/pages/shared/page.yaml': 'publish: [{manual: guides, path: tutorials/shared}]' })
+  const report = JSON.parse(inventoryCommand(root, [...select(master, native), '--target', 'en/cloud/intro']))
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'extra', target: 'en/shared/shared', manual: 'guides' }))
+})
+
+it('detects a shortcut newly exposed by a parent, even with a current child override', () => {
+  const { root, commit } = repository()
+  const master = commit({ ...nav('{group: Team, channel: next, pages: [intro, ' +
+    '{link: start, label: Start, targets: [saas], channel: current}]}, {page: start, channel: next}'),
+    ...page('intro', 'Intro'), ...page('start', 'Hidden'), [plan]: one })
+  const report = JSON.parse(inventoryCommand(root, select(master, 'demo/switch/toc/en/cloud/intro')))
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'link', target: '/docs/start' }))
+})
+
+it('checks existing sidebar shortcuts into changed anchors', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('intro, {link: "intro#step", label: Start, targets: [saas]}'),
+    ...page('intro', '<Feature id="alpha" action="remove">\n\n## Step\n\n</Feature>') })
+  const report = JSON.parse(inventoryCommand(root, select(master, native)))
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'link', target: '/docs/intro#step' }))
+})
+
+it('requires the native stage for native dependencies, not only a grouped page with that id', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, [beta]: pending.replace('alpha', 'beta') + 'depends_on: [alpha]\n',
+    ...nav('start, {page: intro, channel: next}'), ...page('intro', 'Guide'),
+    ...page('start', '<Feature id="beta">B</Feature>'),
+    'config/promotion/groups/alpha.yaml': one.replace('standalone', 'extend').replace('demo', 'alpha').replace('summary: Demo\n', '') })
+  const report = JSON.parse(inventoryCommand(root, select(master, 'alpha/switch/toc/en/cloud/intro', 'beta/switch/feature/beta')))
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'dependency', target: 'feature/alpha' }))
+})
+
+it('does not let one visible product hide an unresolved route gate in another', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('{page: intro, targets: [saas], channel: next}, {page: intro, targets: [paas]}'),
+    ...page('intro', '<Feature id="alpha">A</Feature>', true) })
+  const report = JSON.parse(inventoryCommand(root, select(master, native)))
+  expect(report.changes).toMatchObject([{ manual: 'guides-byoc' }])
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'dependency', target: 'en/cloud/intro', manual: 'guides' }))
+})
+
+it('compares retired pages with the hidden state and checks incoming links to them', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('intro, {page: old, retired_by: alpha}'),
+    ...page('intro', '[old](./old)'), ...page('old', 'Former text') })
+  const report = JSON.parse(inventoryCommand(root, select(master, native)))
+  expect(report.changes).toMatchObject([{ page: 'old', current: true, projected: false }])
+  expect(report.issues).toMatchObject([{ code: 'link', page: 'intro', target: '/docs/old' }])
+})
+
+it('labels truncated Markdown diffs', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('intro'),
+    ...page('intro', '<Feature id="alpha">\n\n' + 'line\n'.repeat(202) + 'LAST\n\n</Feature>') })
+  expect(inventoryCommand(root, [...select(master, native), '--format', 'markdown'])).toMatch(/已省略后续 \d+ 行/)
+})

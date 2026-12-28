@@ -1,6 +1,16 @@
 // @vitest-environment node
+import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { guideLinkIssues, type GuideLinkRoute } from '../guide-links.ts'
+import { createCloudCompileAdapters } from '../../cloud-docs/adapters/code-variant-filter.ts'
+import { DEFAULT_CLOUD_BETA_VALUES, readCloudGroup } from '../../cloud-docs/adapters/fs-reader.ts'
+import { createCloudPreprocessAdapter } from '../../cloud-docs/adapters/md2md.ts'
+import { compileCloudPage } from '../../cloud-docs/core/compile.ts'
+import { collectPageAnchors } from '../../cloud-docs/core/links.ts'
+import { projectCurrentNext } from '../../cloud-docs/core/project-channel.ts'
+import { projectFeatures } from '../../features/project.ts'
+import { parseFeatureCatalog } from '../../features/schema.ts'
+import { alpha, pending, released } from '../../features/testing/release-fixture.ts'
+import { guideAnchors, guideLinkIssues, type GuideLinkRoute } from '../guide-links.ts'
 
 function mount(page: string, before: string | null, after = before, manual: GuideLinkRoute['manual'] = 'guides'): GuideLinkRoute {
   return { page, manual, route: (manual === 'guides' ? '/docs/' : '/docs/byoc/') + page, path: 'tutorials/' + page, before, after }
@@ -62,6 +72,49 @@ it('rechecks surviving inbound links when a page or anchor disappears and ignore
   expect(guideLinkIssues(routes)).toMatchObject([
     { page: 'overview', line: 2, target: '/docs/target#step', reason: expect.stringContaining('锚点') },
     { page: 'overview', line: 3, target: '/docs/retiring', reason: expect.stringContaining('不可见') },
+  ])
+})
+
+it('reports the loss of a Cloud compatibility anchor when a feature removes the original HTML ID', async () => {
+  const root = fileURLToPath(new URL('../../cloud-docs/testing/fixtures', import.meta.url))
+  const group = await readCloudGroup({ root })
+  const adapters = createCloudCompileAdapters(createCloudPreprocessAdapter(group))
+  const sourceMdText = [
+    '# Old', '', 'Shared instructions.', '', '<Feature id="alpha" action="remove">', '<a id="Step"></a>', '</Feature>', '',
+  ].join('\n')
+  async function view(declaration: string) {
+    const features = parseFeatureCatalog(new Map([[alpha, declaration]]))
+    const result = await compileCloudPage({
+      pageId: 'old', pageYamlText: 'schema_version: 1\npublish: [{manual: guides, path: tutorials/old}]',
+      sourceMdText, features, adapters, variablesJsonText: group.variablesJsonText, betaValues: DEFAULT_CLOUD_BETA_VALUES,
+    })
+    if ('errors' in result) throw Error(result.errors.map(error => error.code).join(', '))
+    const compiled = projectCurrentNext(result.outputs[0].mdx).currentMarkdown
+    const body = projectFeatures(sourceMdText, features, 'en').currentMarkdown
+    return { body, anchors: collectPageAnchors(compiled) }
+  }
+  const before = await view(pending)
+  const after = await view(released)
+  expect(guideAnchors(before.body)).toEqual(before.anchors)
+  expect(guideAnchors(after.body)).toEqual(after.anchors)
+  for (const id of ['Step', 'step']) {
+    expect(before.anchors.has(id)).toBe(true)
+    expect(after.anchors.has(id)).toBe(false)
+  }
+  const intro = mount('intro', '[read](./old#step)')
+  expect(guideLinkIssues([intro, mount('old', before.body, after.body)])).toMatchObject([
+    { page: 'intro', line: 1, target: '/docs/old#step', reason: expect.stringContaining('锚点') },
+  ])
+})
+
+it('adds disclosure bookmarks without inventing inline aliases or moving the reported link', () => {
+  const body = [
+    '<details id="First-Step">', '<summary>Setup</summary>', '</details>',
+    '| Step |', '| --- |', '| <a id="In-Table"></a> |', '[ok](#first-step) [broken](#in-table)',
+  ].join('\n')
+  expect(guideAnchors(body)).toEqual(new Set(['First-Step', 'first-step', 'In-Table']))
+  expect(guideLinkIssues([mount('intro', null, body)])).toMatchObject([
+    { line: 7, target: '/docs/intro#in-table' },
   ])
 })
 

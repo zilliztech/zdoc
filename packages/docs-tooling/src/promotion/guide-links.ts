@@ -4,6 +4,7 @@ import { rewriteDocHref } from '../../../docs-ui/src/shared/links/rewriteDocLink
 import { collectPageAnchors, normalizeRoutePath, prepareMdxHeadingMarkdown } from '../cloud-docs/core/links.ts'
 import type { CloudManual } from '../cloud-docs/core/types.ts'
 import { isEscapedAt, maskCodeAndComments, scanJsxOpenTag } from '../localized-docs/core/ui-tags.ts'
+import { addLegacyCloudAnchors } from '../shared-docs/adapters/channel-heading-aliases.ts'
 import { maskMarkdownRanges } from '../shared-docs/core/links/anchors.ts'
 import { collectReferences } from '../shared-docs/core/links/references.ts'
 
@@ -45,6 +46,19 @@ function visibleMarkdown(markdown: string) {
     if (end >= 0) ranges.push([index, end + '</CodeBlock>'.length])
   }
   return maskMarkdownRanges(source, ranges)
+}
+
+/** Include the same legacy bookmarks as compileCloudPage. Keep the inserted
+ * lines out of the link scan so issue locations still refer to the projection. */
+export function guideAnchors(body: string): Set<string> {
+  const markdown = visibleMarkdown(body)
+  if (!markdown.includes('<')) return collectPageAnchors(markdown)
+  const inputLines = markdown.split('\n')
+  const adapted = addLegacyCloudAnchors({
+    markdown, components: [],
+    provenance: { inputLines, outputLines: inputLines.map((_, index) => index + 1) },
+  })
+  return collectPageAnchors(adapted.markdown)
 }
 
 // Give the shared Markdown scanner a static href for MDX link props. Preserve the
@@ -129,7 +143,7 @@ export function guideLinkIssues(routes: GuideLinkRoute[]): GuideLinkIssue[] {
     const body = page[side]
     if (body === null) return '目标页面在试算后的当前版不可见，请核对发布范围'
     if (!link.fragment) return
-    if (!anchors.has(body)) anchors.set(body, collectPageAnchors(visibleMarkdown(body)))
+    if (!anchors.has(body)) anchors.set(body, guideAnchors(body))
     if (!anchors.get(body)!.has(link.fragment)) return '当前版目标页面缺少该锚点，请核对对应章节'
   }
   for (const source of routes) {

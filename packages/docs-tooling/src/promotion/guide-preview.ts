@@ -6,6 +6,7 @@ import { buildSingleFileEnglishDiff } from '../localized-docs/core/pr-body.ts'
 import { assign, readGroups } from './assignment.ts'
 import { pinned, pinnedCatalog } from './git-reader.ts'
 import { guideLinkIssues, type GuideLinkRoute } from './guide-links.ts'
+import { navigationIssues } from './guide-navigation.ts'
 import { productText, templates } from './guide-risk.ts'
 import { fragments } from './rest-provenance.ts'
 import { scanRestSources } from './rest-sources.ts'
@@ -91,6 +92,8 @@ function selection(root: string, input: ReturnType<typeof options>, before: Snap
   const ids = new Set(selected.map(row => row.id))
   for (const unit of selected) {
     const parentUnits = unit.featureDependencies.flatMap(id => {
+      // A matching group does not by itself advance the native declaration.
+      if (catalog.get(id)?.stage === 'next' && !overlay.features.has(id)) return ['feature/' + id]
       const parents = units.filter(candidate => candidate.feature === id)
       if (parents.length) return parents.map(parent => parent.id)
       return catalog.get(id)?.stage === 'current' ? [] : ['feature/' + id]
@@ -153,16 +156,35 @@ function compare(root: string, master: string, before: Snapshot, after: Snapshot
       const right = b.get(id)
       const { page, manual, route, path } = (right ?? left)!
       const target = 'en/cloud/' + page
-      if (!left || !right || left.route !== right.route) {
+      // retired_by retains a hidden binding. An absent or malformed mount
+      // without that proof must not be reported as a removal.
+      const retired = left && !right && after.view?.compiled.pageBindings.some(binding =>
+        binding.hidden && binding.route === route && binding.manual === manual && binding.pageId === page)
+      if (!left || (!right && !retired) || (right && left.route !== right.route)) {
         issues.push({ code: 'mount', page, manual, target, reason: '目录挂载不一致或正文不完整，无法核对该产品。' })
         continue
       }
-      links.push({ page, manual, route, path, before: left.text, after: right.text })
-      if (left.text === right.text) continue
+      const projected = right?.text ?? null
+      links.push({ page, manual, route, path, before: left.text, after: projected })
+      if (left.text === null && projected === null && expected.has(target) && right) {
+        const original = before.projections.get(page)
+        const changed = after.projections.get(page)
+        const file = 'cloud-docs/guides/pages/' + page + '/source.md'
+        try {
+          if (original && changed &&
+              productText(original.currentMarkdown, file, manual) !== productText(changed.currentMarkdown, file, manual)) {
+            issues.push({ code: 'dependency', target, manual, reason: '该产品的正文有变化，但页面仍受目录开关限制。' })
+          }
+        } catch {
+          issues.push({ code: 'source', target, manual, reason: '无法核对该产品的预览正文。' })
+        }
+      }
+      if (left.text === projected) continue
       if (!expected.has(target)) issues.push({ code: 'extra', target, manual, reason: '未选页面也会变化。' })
-      const diff = buildSingleFileEnglishDiff(left.text ?? '', right.text ?? '', route)
-      changes.push({ page, manual, route, path, current: left.text !== null, projected: right.text !== null, diff })
+      const diff = buildSingleFileEnglishDiff(left.text ?? '', projected ?? '', route)
+      changes.push({ page, manual, route, path, current: left.text !== null, projected: projected !== null, diff })
     }
+    if (before.view && after.view) issues.push(...navigationIssues(before.view, after.view, links))
     for (const link of guideLinkIssues(links)) issues.push({ ...link, code: 'link' })
     for (const target of expected) {
       if (!changes.some(change => target === 'en/cloud/' + change.page)) {
@@ -212,7 +234,9 @@ export function previewGuides(root: string, args: string[]) {
     const diff = row.diff?.unifiedDiff ?? ''
     const fence = '\x60'.repeat(Math.max(3, ...Array.from(diff.matchAll(/\x60+/gu), m => m[0].length + 1)))
     lines.push('', '## ' + row.page + ' · ' + (row.manual === 'guides' ? 'SaaS' : 'BYOC'), '',
-      row.route, '', '<details><summary>当前版文本差异</summary>', '', fence + 'diff', diff, fence, '', '</details>')
+      row.route, '', '<details><summary>当前版文本差异</summary>', '', fence + 'diff', diff, fence, '')
+    if (row.diff?.omittedLines) lines.push('已省略后续 ' + row.diff.omittedLines + ' 行，请核对完整源码。', '')
+    lines.push('</details>')
   }
   return lines.join('\n') + '\n'
 }
