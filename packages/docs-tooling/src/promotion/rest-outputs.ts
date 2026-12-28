@@ -1,0 +1,321 @@
+import { isDeepStrictEqual } from 'node:util'
+import { JSON_SCHEMA, load } from 'js-yaml'
+import { resolveIncludeSpans } from '../reference/rest/includeSpans.js'
+import { resolveNextChannel } from '../reference/rest/refGen.js'
+import type { Evidence } from './additional.ts'
+import type { RestGate, RestUse } from './rest-types.ts'
+
+type Node = Record<string, unknown>
+type Page = { path: string } & ({ specs: Node; heading: string } | { reason: string })
+type Channel = 'current' | 'next'
+const roots = {
+  'content/en/reference/api/restful/restful/': 'en-US',
+  'content/zh-CN/reference/api/restful/restful/': 'zh-CN',
+  'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/api/restful/restful/': 'ja-JP',
+}
+const identity = (language: string, method: string, endpoint: string) => JSON.stringify([language, method, endpoint])
+const object = (value: unknown): value is Node => !!value && typeof value === 'object' && !Array.isArray(value)
+const fields = (value: unknown) => object(value) ? value : {}
+const localized = (node: Node, lang: string) => fields(fields(node['x-i18n'])[lang])
+const summary = (node: Node, lang: string) => (lang !== 'en-US' && localized(node, lang).summary) || node.summary
+const description = (node: Node, lang: string) =>
+  resolveIncludeSpans(localized(node, lang).description || node.description || '', 'zilliz').replaceAll('<br>', '<br/>')
+
+class Gap extends Error {}
+
+function mark(node: Node) {
+  const value = node['x-next-channel']
+  if (value !== undefined && value !== 'include' && value !== 'exclude') throw new Gap('REST 通道标记无效')
+  return value
+}
+
+// Read only the reference.mdx template. Never import, compile or evaluate a dev blob.
+function readPage(path: string, text: string, lang: string, method: string, endpoint: string): Page {
+  const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
+  if (!match) return { path, reason: 'REST 页面缺少 frontmatter' }
+  const [heading, component, render, data, url, verb, ...extra] = match[2].split('\n').filter(line => line.trim())
+  if (component !== "import RestSpecs from '@site/src/components/RestSpecs';" ||
+      render !== '<RestSpecs specs={specs} endpoint={endpoint} method={method} target="zilliz" lang="' + lang + '" />' ||
+      !data?.startsWith('export const specs = ') || url !== 'export const endpoint = "' + endpoint + '"' ||
+      verb !== 'export const method = "' + method + '"' || extra.length) {
+    return { path, reason: 'REST 页面语言、组件或导出格式无效' }
+  }
+  try {
+    const raw = data.slice('export const specs = '.length)
+    const specs: unknown = JSON.parse(raw)
+    // refGen emits compact JSON. A round trip also rejects duplicate keys.
+    if (!object(specs) || JSON.stringify(specs) !== raw || typeof specs.summary !== 'string') {
+      return { path, reason: 'REST 页面 specs 无效' }
+    }
+    const meta = fields(load(match[1], { schema: JSON_SCHEMA }))
+    const sidebar = fields(meta.sidebar_custom_props)
+    const channel = resolveNextChannel(mark(specs)) ?? undefined
+    if (meta.channel !== channel || sidebar.channel !== channel) {
+      return { path, reason: 'REST 页面、侧栏和操作通道不一致' }
+    }
+    const title = meta.sidebar_label
+    const version = path.includes('/v1/') ? 'V1' : 'V2'
+    if (typeof title !== 'string' || heading !== '# ' + title || !title.includes(version) ||
+        (meta.title !== title + ' | RESTful' && meta.title !== title + '| RESTful') ||
+        !isDeepStrictEqual(sidebar.badges, [method]) || meta.slug !== '/restful/' + path.split('/').at(-1)!.slice(0, -4)) {
+      return { path, reason: 'REST 页面标题、路径或方法与元数据不符' }
+    }
+    return { path, specs, heading: title.replace(/ *[(（]V[12][)）]$/, '') }
+  } catch {
+    return { path, reason: 'REST 页面 frontmatter 或 specs 无法解析' }
+  }
+}
+
+export function indexRestPages(files: ReadonlyMap<string, string>): ReadonlyMap<string, Page[]> {
+  const pages = new Map<string, Page[]>()
+  for (const [path, raw] of files) {
+    const lang = Object.entries(roots).find(([root]) => path.startsWith(root))?.[1]
+    if (!lang || !path.endsWith('.mdx')) continue
+    const text = raw.replaceAll('\r\n', '\n')
+    const method = /^export const method = "([a-z]+)"$/m.exec(text)?.[1]
+    const endpoint = /^export const endpoint = "(\/[^"\n]+)"$/m.exec(text)?.[1]
+    if (!method || !endpoint) continue
+    const key = identity(lang, method, endpoint)
+    const matches = pages.get(key) ?? []
+    matches.push(readPage(path, text, lang, method, endpoint))
+    pages.set(key, matches)
+  }
+  return pages
+}
+
+const includes = (scope: unknown, value: string) =>
+  scope === undefined || (Array.isArray(scope) ? scope.includes(value) : scope === value)
+const applicable = (node: Node, lang: string) =>
+  includes(node['x-include-langs'], lang) && includes(node['x-include-target'], 'zilliz') && includes(node['x-target-lang'], lang)
+const visible = (node: Node, channel: Channel) => mark(node) !== (channel === 'next' ? 'exclude' : 'include')
+
+function list(value: unknown): Node[] {
+  if (value === undefined) return []
+  if (!Array.isArray(value) || !value.every(object)) throw new Gap('REST 参数或分支列表无效')
+  return value
+}
+
+function options(node: Node, key: string, lang: string) {
+  return list(node[key]).filter(item => includes(item['x-include-langs'], lang))
+}
+
+function parameter(node: Node, lang: string) {
+  if (!object(node.schema) || typeof node.schema.type !== 'string' || typeof node.name !== 'string' ||
+      !['header', 'path', 'query'].includes(String(node.in)) || node['x-base-url-target']) {
+    throw new Gap('无法核实该参数的位置、类型或基础 URL 限制')
+  }
+  const chosen = Object.values(fields(node.examples)).find(item => object(item) && applicable(item, lang))
+  const example = localized(node, lang).example ?? fields(chosen).value ?? node.example
+  const headerExample = node.in === 'header' && node.example !== example ? node.example : undefined
+  return { name: node.name, in: node.in, description: description(node, lang), required: !!node.required,
+    type: node.schema.type, enum: node.schema.enum, example, headerExample }
+}
+
+// Project the fields rendered by RestSpecs. Lifecycle keys and other locales never appear in these views.
+function schemaView(node: Node, lang: string, channel: Channel): Node {
+  if (node.allOf || node.$ref) throw new Gap('无法核实组合或递归引用的字段展示')
+  const result: Node = { type: node.type, description: description(node, lang), label: node['x-tab-label'] ?? node.label }
+  if (node.type === 'object') {
+    const properties = Object.entries(fields(node.properties)).filter(([, prop]) =>
+      object(prop) && applicable(prop, lang) && visible(prop, channel))
+    result.properties = Object.fromEntries(properties.map(([name, prop]) => [name, schemaView(fields(prop), lang, channel)]))
+    result.required = properties.map(([name]) => name).filter(name => Array.isArray(node.required) && node.required.includes(name))
+  } else if (node.type === 'array') {
+    result.items = schemaView(fields(node.items), lang, channel)
+  } else if (node.oneOf || node.anyOf) {
+    const key = node.oneOf ? 'oneOf' : 'anyOf'
+    result[key] = list(node[key]).filter(option => applicable(option, lang)).map(option => schemaView(option, lang, channel))
+  } else {
+    if (!node.type) throw new Gap('缺少可展示的 REST 字段类型')
+    Object.assign(result, { format: node.format, enum: node.enum, minimum: node.minimum, maximum: node.maximum,
+      default: node.default, example: localized(node, lang).example || node.example })
+  }
+  return result
+}
+
+const jsonMedia = (body: unknown) => fields(fields(fields(body).content)['application/json'])
+
+// RestSpecs renders JSON samples separately from the channel-filtered schema.
+// Follow just this field's value through each array, never matching by leaf name.
+function sampleAt(value: unknown, path: string[]): unknown {
+  if (!path.length) return value
+  const [edge, name] = path
+  if (edge === 'items') {
+    if (!Array.isArray(value)) return
+    const items = value.map(item => sampleAt(item, path.slice(1)))
+    return items.some(item => item !== undefined) ? items : undefined
+  }
+  if (edge === 'properties') return object(value) && Object.hasOwn(value, name) ? sampleAt(value[name], path.slice(2)) : undefined
+  return sampleAt(value, path.slice(2))
+}
+
+type Sample = { label: unknown; value: unknown; option?: number }
+function examples(media: Node, request: boolean, lang: string, path: string[] = []): Sample[] {
+  if (request && media.example) {
+    const value = sampleAt(media.example, path)
+    return value === undefined ? [] : [{ label: 'example', value }]
+  }
+  const schema = fields(media.schema)
+  const choice = schema.anyOf ? 'anyOf' : 'oneOf'
+  if (!path.length && schema[choice]) {
+    return options(schema, choice, lang).flatMap((item, index) => applicable(item, lang)
+      ? examples(media, request, lang, [choice, String(index)]).map(sample => ({ option: index + 1, ...sample }))
+      : [])
+  }
+  const branch = path[0] === 'oneOf' || path[0] === 'anyOf' ? Number(path[1]) : undefined
+  const target = request ? 'x-target-request' : 'x-target-response'
+  let entries = Object.entries(fields(media.examples)).filter(([, item]) =>
+    object(item) && applicable(item, lang) && includes(item[target], 'OPTION ' + ((branch ?? 0) + 1)))
+  if (!request && branch !== undefined) {
+    const option = options(schema, path[0], lang)[branch]
+    const label = String(option['x-tab-label'] ?? option.label ?? 'OPTION ' + (branch + 1)).trim().toLowerCase()
+    const matching = entries.filter(([key, raw]) => {
+      const item = fields(raw)
+      return !item[target] && String(item.summary ?? item['x-tab-label'] ?? 'OPTION ' + key).trim().toLowerCase() === label
+    })
+    if (matching.length) entries = matching
+  }
+  const samples = entries.map(([key, raw]) => {
+    const item = fields(raw)
+    if (!Object.hasOwn(item, 'value')) throw new Gap('REST 示例缺少可核实的内联内容')
+    return { label: item.summary ?? item['x-tab-label'] ?? key, value: sampleAt(item.value, path) }
+  })
+  return samples.filter(sample => sample.value !== undefined)
+}
+
+function requestSamples(op: Node, lang: string) {
+  if (jsonMedia(op.requestBody).example) return []
+  return list(op['x-request-examples']).filter(item => applicable(item, lang))
+}
+
+function operationView(op: Node, lang: string, channel: Channel) {
+  function body(node: unknown, request: boolean) {
+    const media = jsonMedia(node)
+    return { description: request ? undefined : description(fields(node), lang),
+      schema: object(media.schema) ? schemaView(media.schema, lang, channel) : undefined,
+      examples: request && requestSamples(op, lang).length ? [] : examples(media, request, lang) }
+  }
+  const parameters = list(op.parameters).filter(param => applicable(param, lang) && visible(param, channel))
+  const responses = Object.entries(fields(op.responses)).filter(([code]) => /^([1-5]\d\d|default)$/.test(code))
+  return { summary: summary(op, lang), description: description(op, lang),
+    parameters: parameters.map(param => parameter(param, lang)),
+    requestBody: op.requestBody ? body(op.requestBody, true) : undefined,
+    responses: Object.fromEntries(responses.map(([code, response]) => [code, body(response, false)])),
+    requests: requestSamples(op, lang).map(item => ({
+      label: item.summary ?? item['x-tab-label'], query: item.query, exports: item.exports,
+    })) }
+}
+
+// Translate the source array positions through refGen's language filter. The
+// runtime's separate target filter retains the original generated tab indices.
+function fieldPath(operation: Node, location: string[], lang: string) {
+  let node: unknown = operation
+  return location.map(key => {
+    if (Array.isArray(node)) {
+      const index = Number(key)
+      const before = node.slice(0, index).filter(item => includes(fields(item)['x-include-langs'], lang))
+      node = node[index]
+      return String(before.length)
+    }
+    node = fields(node)[key]
+    return key
+  })
+}
+
+function select(op: Node, kind: RestGate['kind'], use: RestUse, lang: string, location: string[]) {
+  if (!applicable(op, lang)) return
+  const parents = [op]
+  let samples: unknown[] = []
+  let view: (channel: Channel) => Node = channel => operationView(op, lang, channel)
+  if (kind === 'parameter') {
+    const matches = list(op.parameters).filter(param => applicable(param, lang) &&
+      param.name === use.parameter?.name && param.in === use.parameter?.in)
+    if (matches.length > 1) throw new Gap('REST 参数名称和位置重复')
+    if (!matches.length) return
+    const [param] = matches
+    parents.push(param)
+    view = () => parameter(param, lang)
+    if (param.in === 'query') {
+      samples = requestSamples(op, lang)
+        .flatMap(item => new URLSearchParams(String(item.query ?? '')).getAll(String(param.name)))
+    }
+  }
+  if (kind === 'property') {
+    const request = location[0] === 'requestBody'
+    const start = request ? 1 : 2
+    if ((!request && (location[0] !== 'responses' || !/^([1-5]\d\d|default)$/.test(location[1]))) ||
+        location.slice(start, start + 3).join('/') !== 'content/application/json/schema') {
+      throw new Gap('RestSpecs 不展示该参数、状态码或媒体类型下的字段')
+    }
+    const media = jsonMedia(request ? op.requestBody : fields(op.responses)[location[1]])
+    const path = location.slice(start + 3)
+    const branches: unknown[] = []
+    let node = fields(media.schema)
+    let required = false
+    for (let i = 0; i < path.length; i++) {
+      const key = path[i]
+      if (key === 'properties') {
+        if (node.type !== 'object' && node.properties) throw new Gap('无法确认父对象的字段展示')
+        const name = path[++i]
+        required = Array.isArray(node.required) && node.required.includes(name)
+        node = fields(fields(node.properties)[name])
+        parents.push(node)
+      } else if (key === 'items') {
+        if (path[i - 2] !== 'properties') throw new Gap('无法核实顶层或多维数组元素的实际展示')
+        if (node.type !== 'array') return
+        node = fields(node.items)
+      } else if (key === 'anyOf' || key === 'oneOf') {
+        const index = Number(path[++i])
+        node = options(node, key, lang)[index]
+        branches.push(node?.['x-tab-label'] ?? node?.label ?? 'OPTION ' + (index + 1))
+      } else throw new Gap('无法核实该 REST 组合或动态属性路径')
+      if (!node || !Object.keys(node).length || !applicable(node, lang)) return
+    }
+    view = channel => ({ branches, field: path.at(-1), required, definition: schemaView(node, lang, channel) })
+    if (!request || !requestSamples(op, lang).length) samples = examples(media, request, lang, path)
+  }
+
+  function project(channel: Channel) {
+    if (!visible(op, channel)) return
+    const definition = parents.every(parent => visible(parent, channel)) ? view(channel) : undefined
+    if (!definition && !samples.length) return
+    return { operation: use.method.toUpperCase() + ' ' + use.path, location: use.parameter ?? location, definition, examples: samples }
+  }
+  const gates = parents.map(mark)
+  // Opposing gates conceal a definition in both views. Check its freshness
+  // separately without including any of it in the visible diff.
+  const hidden = gates.includes('include') && gates.includes('exclude')
+    ? view(gates.at(-1) === 'include' ? 'next' : 'current') : undefined
+  return { gates, hidden, current: project('current'), next: project('next') }
+}
+
+export function restPageEvidence(index: ReturnType<typeof indexRestPages>, gate: RestGate, use: RestUse,
+  language: string, operation: unknown): Evidence {
+  const base = { product: 'REST 页面', language }
+  const pages = index.get(identity(language, use.method, use.path))
+  if (!pages?.length) return { ...base, status: 'unverified', reason: '缺少对应语言、方法和路径的 REST 页面' }
+  if (pages.length !== 1) return { ...base, status: 'unverified', reason: '同一语言、方法和路径对应多个 REST 页面' }
+  const [page] = pages
+  const output = { ...base, path: page.path }
+  if ('reason' in page) return { ...output, status: 'unverified', reason: page.reason }
+  try {
+    if (!object(operation) || !use.languages.includes(language) || (gate.kind === 'parameter' && !use.parameter)) {
+      throw new Gap('无法核实 REST 来源或适用语言')
+    }
+    const location = fieldPath(operation, use.location, language)
+    const source = select(operation, gate.kind, use, language, location)
+    if (!source || source.gates.at(-1) !== gate.channel) throw new Gap('REST 来源位置与标记不一致')
+    const actual = select(page.specs, gate.kind, use, language, location)
+    const stale = (reason: string): Evidence => ({ ...output, status: 'waiting-sync', reason })
+    if (!actual) return stale('REST 页面缺少该位置的适用定义')
+    if (gate.kind === 'operation' && page.heading !== summary(operation, language)) return stale('REST 操作标题与来源不符')
+    if (!isDeepStrictEqual(source.gates, actual.gates)) return stale('REST 定义或上层通道与来源不符')
+    if (!isDeepStrictEqual(source.current?.examples, actual.current?.examples) ||
+        !isDeepStrictEqual(source.next?.examples, actual.next?.examples)) return stale('REST 相关示例与来源不符')
+    if (!isDeepStrictEqual(source, actual)) return stale('REST 页面定义或必填项与来源不符')
+    const text = (value: unknown) => value ? JSON.stringify(value, null, 2) : ''
+    return { ...output, status: 'verified', current: text(actual.current), next: text(actual.next) }
+  } catch (error) {
+    return { ...output, status: 'unverified', reason: error instanceof Gap ? error.message : '无法解析 REST 定义或示例' }
+  }
+}
