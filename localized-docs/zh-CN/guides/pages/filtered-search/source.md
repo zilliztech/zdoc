@@ -25,6 +25,20 @@ description: "近似最近邻（ANN） Search 可以根据指定的非结构化�
 
 - 返回 topK 个 Entity。
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="说明">
+
+从 Milvus 3.0.3 开始，您可以在普通向量字段的查询和搜索过滤条件中使用 `IS NULL` 和 `IS NOT NULL`，分别筛选出向量字段为 NULL 或非 NULL 的 Entity。
+
+要查找 `embedding` 字段为 NULL 的 Entity，请使用 `query()` 并指定过滤条件 `embedding IS NULL`。该过滤条件在 `search()` 中同样有效。但是，在 `embedding` 上使用该过滤条件进行搜索不会返回任何结果：没有 `embedding` 值的 Entity 不包含可与查询向量进行比较的向量。
+
+有关支持的类型、语法和示例，请参见 [IS NULL 和 IS NOT NULL 运算符](./basic-filtering-operators#is-null-and-is-not-null-operators)。
+
+</Admonition>
+
+</NextChannel>
+
 ### 迭代 Filtered Search\{#iterative-filtering}
 
 标准 Filtered Search 的标量过滤过程有效地将搜索限定在一个较小的范围。然而，过于复杂的过滤表达式可能会导致非常高的搜索延迟。在这种情况下，迭代 Filtered Search 可以作为一种替代方案，有助于减少标量过滤的工作量。

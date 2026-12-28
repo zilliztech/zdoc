@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2508",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2508.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2508.json",
-    "file_sha256": "74fe11d02006231dae8360217ba0f2fbd3ef99d5b99c793fdb547d95bb0b6b91",
+    "file_sha256": "bd5c83bebc2467a79b2ca10964b58058f1ccabbe06e09d70408e5c72b4ef7fd1",
     "channels": {
-      "current_sha256": "33f463848efa1bf59ae59408ff99c31b8ce10ddd0e5b4138346e6fc5d1c4e8c2",
-      "next_sha256": "33f463848efa1bf59ae59408ff99c31b8ce10ddd0e5b4138346e6fc5d1c4e8c2"
+      "current_sha256": "8b27d67f7a3077d6c6ef3087d0c734a150f0aab5575da16cb03b19f93b6d47d2",
+      "next_sha256": "8b27d67f7a3077d6c6ef3087d0c734a150f0aab5575da16cb03b19f93b6d47d2"
     }
   },
   "zh_reviewed": {
     "source_sha256": "e0598fa28e80a6d95dae6a30b0681b23fbf710575cfd16e14282b4197de1943e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T05:04:23.162Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,7 +28,7 @@
     },
     {
       "anchor": "autoscaling-upgrade",
-      "en_sha256": "1830756096d3684533e8d4bcb35e8cf54f73b5e0b9758074d8e2c2b28d694f6e",
+      "en_sha256": "790c823b6c83bcc1f1d04a353b2aa892f2e289d34485b2fbeda11f89bdd14d38",
       "zh_sha256": "29794c633fafc409dad6438ca728ab540e39fb2fe9c72a929dcbc15f49a01a4d",
       "code_blocks": []
     },
@@ -46,9 +46,29 @@
     },
     {
       "anchor": "deprecation-notice",
-      "en_sha256": "1c46e256a16a0cf1d40061abef87318cf8d8b442f8620f2fba3f9cc3239395c3",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "6a70f01b917f2d62a8efe609f509a1971e62c93921263142eb77832c6b50b58c",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+      "sha256": "74fe11d02006231dae8360217ba0f2fbd3ef99d5b99c793fdb547d95bb0b6b91"
+    },
+    "items": [
+      {
+        "id": "5083abf9562a",
+        "section": "support-aws-sydney-region",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+          "sha256": "bd5c83bebc2467a79b2ca10964b58058f1ccabbe06e09d70408e5c72b4ef7fd1"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }

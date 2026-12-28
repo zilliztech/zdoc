@@ -11,6 +11,18 @@ description: "对 Collection 执行 Load 操作是在 Collection 中进行 Searc
 
 在加载 Collection 时，Zilliz Cloud 会将所有向量列的索引文件和所有标量列的数据加载到内存，从而快速响应搜索和查询请求。在 Collection 加载后插入的数据会自动完成索引和加载。
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="说明">
+
+集群重启后，之前已加载的 Collection 会自动重新加载——您无需再次加载这些 Collection。重启前已释放的 Collection 将保持已释放状态，直到您显式加载它们。
+
+当 Collection 重新加载时，搜索和查询可能暂时不可用。请在恢复搜索和查询之前，使用 `get_load_state()` 确认 Collection 已 `Loaded`。
+
+</Admonition>
+
+</NextChannel>
+
 您可以参考如下代码 Load Collection。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
