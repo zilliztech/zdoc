@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "a7f516a72cf4383639b359277d2b9f36ace36cfb",
+  "sourceCommit": "2ca1e1eda088d9883346ba99e0af241815cdfa92",
   "records": [
     {
       "manual": "cli",
@@ -9005,7 +9005,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/cancel-batch-job-v2.mdx",
-      "sourceHash": "354a82597e29b9128fe476b249279abd091d55916911f9be91e500072212c0b9"
+      "sourceHash": "f51bb9860dbcfb708b1ab0bb0525e0a1d810a74491954044194ee64c04557d3d"
     },
     {
       "manual": "rest",
@@ -9030,7 +9030,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/create-knn-search-job-v2.mdx",
-      "sourceHash": "a0f2958e4ca28151a1c003f634802d18bec1e1e8ce9d7d2a5c88e4befebaa6c3"
+      "sourceHash": "5411426e7d086ffa2caffe77ddd3b44f3ee47f12a12aea30dfe8607c8b241d28"
     },
     {
       "manual": "rest",
@@ -9050,7 +9050,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/batch-job-v2/describe-batch-job-v2.mdx",
-      "sourceHash": "3983d66f09050d2855e61988757f05c09663dd23fc8929d4805019ce73623a66"
+      "sourceHash": "f9df26bd421b3cec68550f2c6a5390ad012feb2166d477fb19500442ccd34df3"
     },
     {
       "manual": "rest",
