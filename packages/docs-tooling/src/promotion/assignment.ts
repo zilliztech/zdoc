@@ -60,6 +60,10 @@ function switches(feature: string, binding: Binding, pages: Page[], rest: RestSw
         const node = retired?.tocNode ?? gate.tocNode ?? gate.line
         throw new Error(at + ' · ' + gate.file + '#' + node + ' · ' + id + ' 涉及 retire-in-next，不能作为 toc-page 发布')
       }
+      if (gate.tocNavigationPeers?.length) {
+        throw new Error(at + ' · ' + gate.file + '#' + gate.tocNode + ' · ' + id +
+          ' 的目录开关还会改变链接或成对挂载，需另行核对 · ' + distinct(gate.tocNavigationPeers).join(', '))
+      }
       if (gate.tocExternalPages?.length) {
         throw new Error(at + ' · ' + gate.file + '#' + gate.tocNode + ' · ' + id +
           ' 的共用目录开关还控制本次 Cloud 清单以外的页面，不能单独认领 · ' + gate.tocExternalPages.join(', '))
