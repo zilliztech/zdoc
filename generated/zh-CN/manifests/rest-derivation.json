@@ -31,7 +31,7 @@
     "29-on-demand-compute-v2.json": "e4f24317b5b6312ac3756dc41a0331a050f7521fa7e097244c8b09d44b5b8c84",
     "30-global-clusters.json": "9e7a8fde862ff53d87816025a8a303443acb5f7d7991b1f693a39b2678cff8a5",
     "31-storage-integration-v2.json": "3b2069acf409a5f03d2e93dc39af6828af4e0542e69cfd632c11055f423421f4",
-    "32-spark-job-v2.json": "5c0753cc6a8b8025b7fd2b6bda7fbee228786db6ec44de17b2866927a2e3b25d",
+    "32-spark-job-v2.json": "34280ce12cb17d9a7bfc3fb0820faab8b6b12947616f66d86e128b165040c8df",
     "33-on-demand-cluster-operations-v2.json": "f9e936df425dab8a6c1651de98d46aff6fc1e219acc8dd8e517562f5411e8cd1",
     "34-cloud-access-control-operations-v2.json": "bcb5a900abea99a2d58cf063a4637423b8b659ec366da96e33d9466e5d241e61",
     "35-cloud-api-key-operations-v2.json": "924f5feaeffb92481d5f33798b7a7c9149d9625b5f6beae21379adb44115274b",
@@ -43,8 +43,8 @@
     "41-customer-managed-encryption-keys-v2.json": "3692776839cad1e94df828ba2cd92497dc73a279ed0f4acf2265ee50595b095a",
     "42-studio-access.json": "948706cb50fea36e349eb3429901eaf71fd59b370c6ff03d40b9c9154229ea3d"
   },
-  "generatedAt": "2026-12-28T02:19:24.238Z",
+  "generatedAt": "2026-12-28T02:44:31.036Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
-  "toolingSha": "d19a3568764429b5d2ca018ab6c30ddc33488827"
+  "toolingSha": "1b181b5d4b3f6023e2cdbb6f51f663b4b9fff934"
 }
