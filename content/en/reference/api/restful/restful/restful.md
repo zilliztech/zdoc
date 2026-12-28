@@ -61,6 +61,6 @@ Zilliz Cloud uses the control plane to centralize the management of clusters and
 
 ## OpenAPI Specification
 
-Download the complete OpenAPI specification (V2):
+Download the OpenAPI specification (V2) for the current release of Zilliz Cloud.
 
 - [Zilliz Cloud OpenAPI specification (V2)](/openapi/zilliz-v2.json)
