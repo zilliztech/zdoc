@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { expect, it } from 'vitest'
 import { repository } from '../../features/testing/release-fixture.ts'
+import { assign } from '../assignment.ts'
+import { parseOwnership } from '../ownership.ts'
 import { scanRest } from '../rest.ts'
 
 const file = 'packages/docs-tooling/src/reference/rest/meta/openapi/01-demo.json'
@@ -10,6 +12,15 @@ const demo = { summary: 'Demo', tags, responses: {}, 'x-next-channel': 'include'
 const spec = (op: object) => JSON.stringify({
   openapi: '3.0.1', tags: [{ name: tags[0] }], info: { title: 'Demo', version: 'v2' }, paths: { [path]: { post: op } },
 })
+
+function claim(candidates: ReturnType<typeof scanRest>['candidates'], page: string, segment?: string) {
+  const group = {
+    schema_version: 1, mode: 'standalone', id: 'demo', summary: 'Demo',
+    bindings: [{ kind: 'reference', manual: 'rest', page, segment }],
+  }
+  const groups = parseOwnership(new Map([['config/promotion/groups/demo.yaml', JSON.stringify(group)]]), new Map())
+  return assign([], candidates, groups)
+}
 
 it('distinguishes reconstructed v2 downloads from missing language pages and changed dev source', () => {
   const { root, commit } = repository()
@@ -55,7 +66,8 @@ it('retains a removed REST marker while its dev sources still carry it', () => {
   const dev = commit({ [file]: spec(demo) })
   const master = commit({ [file]: spec({ summary: 'Demo', tags, responses: {} }) })
   const report = scanRest(root, master, dev)
-  expect(report.candidates).toMatchObject([{ revision: dev, rest: { kind: 'operation' } }])
+  expect(report.candidates).toMatchObject([{ revision: dev, rest: { kind: 'operation', uses: [{ revision: dev }] } }])
+  expect(() => claim(report.candidates, 'post /v2/demo')).toThrow(/demo.yaml.*bindings/)
   expect(report.candidates[0].views.every(v => v.status === 'waiting-sync')).toBe(true)
   expect(scanRest(root, master, master).candidates).toEqual([])
 })
@@ -74,8 +86,25 @@ it('keeps a removed consumer without duplicating a shared parameter gate', () =>
   const { candidates } = scanRest(root, master, dev)
   expect(candidates).toHaveLength(1)
   expect(candidates[0].rest?.uses.map(u => u.path)).toEqual(['/x', '/y'])
+  expect(candidates[0].rest?.uses.map(u => u.revision)).toEqual([undefined, dev])
+  expect(() => claim(candidates, 'get /y')).toThrow(/demo.yaml.*bindings/)
+  expect(claim(candidates, 'get /x').releaseUnits).toHaveLength(1)
   expect(candidates[0].views.filter(v => v.operation === 'GET /y').map(v => v.status))
     .toEqual(['waiting-sync', 'waiting-sync', 'waiting-sync'])
+})
+
+it('keeps evidence for a renamed parameter at the same pointer without allowing a claim by its old name', () => {
+  const { root, commit } = repository()
+  const contents = (name: string) => spec({ tags, summary: 'Find', responses: {}, parameters: [
+    { name, in: 'query', schema: { type: 'string' }, 'x-next-channel': 'include' },
+  ] })
+  const dev = commit({ [file]: contents('before') })
+  const master = commit({ [file]: contents('after') })
+  const { candidates } = scanRest(root, master, dev)
+  expect(candidates).toHaveLength(1)
+  expect(candidates[0].rest?.uses.map(u => [u.parameter?.name, u.revision])).toEqual([['after', undefined], ['before', dev]])
+  expect(() => claim(candidates, 'post /v2/demo', 'parameters/query/before')).toThrow(/demo.yaml.*bindings/)
+  expect(claim(candidates, 'post /v2/demo', 'parameters/query/after').releaseUnits).toHaveLength(1)
 })
 
 it('reports an old generated marker after it disappears from both sets of fragments', () => {
@@ -92,6 +121,8 @@ it('reports an old generated marker after it disappears from both sets of fragme
   const dev = commit({ [page]: text })
   const report = scanRest(root, master, dev)
   expect(report.candidates).toMatchObject([{ file: page, revision: dev, views: [{ language: 'en-US', status: 'waiting-sync' }] }])
+  expect(report.candidates[0].rest?.uses[0].revision).toBe(dev)
+  expect(() => claim(report.candidates, 'post /v2/demo', '$operation')).toThrow(/demo.yaml.*bindings/)
   const invalid = commit({ [page]: text.replace('channel: next', 'channel: current') })
   expect(scanRest(root, master, invalid).issues).toContainEqual(expect.objectContaining({ file: page }))
   const translated = commit({

@@ -38,6 +38,17 @@ it('counts pages once, preserves shared switches, and compares products independ
   expect(text).toContain('Chapter')
 })
 
+it('shows the distinction between unit dependencies and unclaimed parent switches', () => {
+  const report = scan([source], [view])
+  report.releaseUnits[0].dependsOn.push('alpha/parent')
+  report.releaseUnits[0].unresolvedSwitches.push('rest/unused')
+  const text = renderMarkdown(report)
+  expect(text).toContain('依赖单元')
+  expect(text).toContain('alpha/parent')
+  expect(text).toContain('上层开关尚未归组')
+  expect(text).toContain('rest/unused')
+})
+
 it('shows a feature once despite repeated bindings and shows every feature on a page', () => {
   const report = scan([{ ...source, bindings: [
     ...source.bindings, { ...source.bindings[0], line: 15 }, { ...source.bindings[0], feature: 'beta' },

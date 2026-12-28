@@ -89,8 +89,7 @@ function location(use: RestUse) {
 // A shared source may lose just one consumer or locale. Reconcile by
 // operation and position, then keep the old uses under their original gate.
 function reconcile(gates: RestGate[], old: RestGate[], pages: ReturnType<typeof indexRestPages>,
-  selected: Spec | undefined, actual: Spec | undefined) {
-  const retained = new Set<RestUse>()
+  selected: Spec | undefined, actual: Spec | undefined, dev: string) {
   const byId = new Map(gates.map(gate => [gateId(gate), gate]))
   const known = new Set<string>()
   function identity(use: RestUse, language: string, spec?: Spec) {
@@ -122,14 +121,12 @@ function reconcile(gates: RestGate[], old: RestGate[], pages: ReturnType<typeof 
         byId.set(key, entry)
       }
       const sibling = byId.get(key)!.uses.find(item =>
-        retained.has(item) && identity(item, '') === identity(use, ''))
+        item.revision === dev && identity(item, '') === identity(use, ''))
       if (sibling) {
         sibling.languages.push(...languages)
         continue
       }
-      const prior = { ...use, languages }
-      retained.add(prior)
-      byId.get(key)!.uses.push(prior)
+      byId.get(key)!.uses.push({ ...use, languages, revision: dev })
     }
   }
   for (const gate of old) addMissing(gate, actual)
@@ -141,7 +138,6 @@ function reconcile(gates: RestGate[], old: RestGate[], pages: ReturnType<typeof 
     const prior = scanRestSources(new Map([[file, JSON.stringify(spec)]]))
     for (const gate of prior.gates) addMissing(gate, undefined, language)
   }
-  return retained
 }
 
 export function scanRest(root: string, master: string, dev: string): SourceResult {
@@ -183,7 +179,7 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
   } catch {
     issues.push({ file: pageRoots.join(' · '), reason: '无法读取 REST 生成页面' })
   }
-  const retained = reconcile(gates, prior.gates, pages, selected, actual)
+  reconcile(gates, prior.gates, pages, selected, actual, dev)
   if (!gates.length) {
     for (const language of new Set(assets.map(([lang]) => lang))) {
       const proof = provenance(language)
@@ -204,14 +200,14 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
   }
   for (const gate of gates) {
     const first = gate.uses[0]
-    const historical = gate.uses.every(use => retained.has(use))
+    const historical = gate.uses.every(use => use.revision !== undefined)
     const candidate: Candidate = {
       id: gateId(gate), file: gate.file, rest: gate, revision: historical ? dev : undefined,
       label: [route(first), location(first).trim()].filter(Boolean).join(' · '),
       evidence: [gate.pointer, 'x-next-channel · ' + gate.channel], views: [], downloads: [],
     }
     for (const use of gate.uses) {
-      const pending = retained.has(use)
+      const pending = use.revision !== undefined
       const op = operation(selected, use)
       const devOp = operation(actual, use)
       for (const language of use.languages) {

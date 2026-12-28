@@ -90,20 +90,37 @@ export function overview(report: Inventory, { repository, runId, attempt }: Cont
   }
   if (coverage.unsupported.length) header.push('', '尚未覆盖 · ' + coverage.unsupported.map(name).join('、'))
   const groups: { title: string; items: Target[] }[] = []
-  const byId = new Map(targets.map(t => [t.id, t]))
+  const byId = new Map(rows.map(t => [t.id, t]))
   const resolve = (ids: string[]) => ids.map(id => {
     const row = byId.get(id)
     if (!row) throw new Error('Unknown overview target')
     return row
   })
-  for (const feature of features) {
-    const version = feature.plannedVersion ? name(feature.plannedVersion) : '未排期'
-    groups.push({ title: version + ' · ' + literal(feature.id), items: resolve(feature.targets) })
+  const grouped = new Map<string, { title: string; ids: Set<string> }>()
+  const assigned = new Set<string>()
+  const units = [...report.releaseUnits].sort((a, b) => {
+    if (a.plannedVersion === b.plannedVersion) return 0
+    if (!a.plannedVersion) return 1
+    if (!b.plannedVersion) return -1
+    return a.plannedVersion < b.plannedVersion ? -1 : 1
+  })
+  for (const unit of units) {
+    const key = JSON.stringify([unit.plannedVersion, unit.feature])
+    const version = unit.plannedVersion ? identifier(unit.plannedVersion) : '未排期'
+    const title = version + ' · ' + identifier(unit.feature)
+    const ids = grouped.get(key)?.ids ?? new Set<string>()
+    for (const id of unit.targets) {
+      assigned.add(id)
+      ids.add(id)
+    }
+    grouped.set(key, { title, ids })
   }
+  for (const { title, ids } of grouped.values()) groups.push({ title, items: resolve([...ids]) })
   if (!features.length) header.push('', '未排期 · 暂无已登记特性。')
   if (unassigned.length) groups.push({ title: '未归组 · 英文指南', items: resolve(unassigned) })
   for (const s of sources) {
-    if (s.candidates.length) groups.push({ title: '未归组 · ' + name(s.source), items: s.candidates })
+    const items = s.candidates.filter(row => !assigned.has(row.id))
+    if (items.length) groups.push({ title: '未归组 · ' + name(s.source), items })
   }
   let body = header.join('\n') + '\n'
   const sections: string[][] = []
