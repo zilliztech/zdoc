@@ -5,8 +5,8 @@
   "page": "json-indexing",
   "page_url": "tutorials/development/schema/json-fields/json-indexing",
   "inputs": {
-    "master_commit": "f984964a42a8ffe0d85da2e1982a46c90d6c3be8",
-    "dev_commit": "bc8f77ab040c7cbe88bccd8b6076f37b07247f09",
+    "master_commit": "7e2958c6ef5c560b01e2cf9287d79ad55ce08a99",
+    "dev_commit": "9f39fa76cb897683d165f122eec7e42901c42edd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52242311456",
+  "fetch_run_id": "52260609081",
   "reference_record_id": "tocb0ed03fa4d7a5d0ef81f34ec"
 }

@@ -5,8 +5,8 @@
   "page": "connect-to-global-cluster",
   "page_url": "tutorials/management/clusters/global-cluster/connect-to-global-cluster",
   "inputs": {
-    "master_commit": "9b33a567e69ad340406b3fe665d26cd56f09256b",
-    "dev_commit": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
+    "master_commit": "7e2958c6ef5c560b01e2cf9287d79ad55ce08a99",
+    "dev_commit": "9f39fa76cb897683d165f122eec7e42901c42edd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52213996121",
+  "fetch_run_id": "52260609081",
   "reference_record_id": "toc303dce82dbbc085358253f4b"
 }

@@ -5,8 +5,8 @@
   "page": "standard-tokenizer",
   "page_url": "tutorials/development/analyzer/analyzer-tokenizers/standard-tokenizer",
   "inputs": {
-    "master_commit": "f780abef523a692f55dedaf83f4147074f2eb859",
-    "dev_commit": "d4f22f4bb12ce7b7a933ab4e51a4265eec6f3995",
+    "master_commit": "7e2958c6ef5c560b01e2cf9287d79ad55ce08a99",
+    "dev_commit": "9f39fa76cb897683d165f122eec7e42901c42edd",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52236726147",
+  "fetch_run_id": "52260609081",
   "reference_record_id": "toc431a8c24f89fd644dbfabe7c"
 }
