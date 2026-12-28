@@ -28,3 +28,18 @@ it('localizes a contradictory publication digest to the primary localized output
   expect(check('guides').issue?.status).toBe('unverified')
   expect(check('guides-byoc').issue).toBeUndefined()
 })
+
+it('checks the primary publication digest when only BYOC is mounted', () => {
+  const { root, commit } = repository()
+  const dir = 'generated/zh-CN/manifests/localized-pages/guides/'
+  const receipt = dir + 'byoc-intro.json'
+  const output = { path: 'content/zh-CN/byoc/tutorials/byoc-intro.md', sha256: 'a'.repeat(64) }
+  const dev = commit({
+    [receipt]: JSON.stringify({ output, outputs: [{ manual: 'guides-byoc', ...output }] }),
+    [dir + '_publication.json']: JSON.stringify({
+      schema_version: 1, pages: [{ page: 'byoc-intro', receipt, output_sha256: 'b'.repeat(64) }],
+    }),
+  })
+  const check = guideScopes(root, dev, 'zh-CN', new Map(), () => new Map())('byoc-intro', 'current', [])
+  expect(check('guides-byoc').issue?.status).toBe('unverified')
+})

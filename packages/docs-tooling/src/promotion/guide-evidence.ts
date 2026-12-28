@@ -51,13 +51,17 @@ export function publication(root: string, dev: string, site: 'en' | 'zh-CN'): (p
       if (site !== 'zh-CN') return
       if (claim.receipt !== dir + page + '.json') return '中文发布清单中的回执路径不符'
       // The localized authority pins the primary output only.
-      if (manual === 'guides') {
-        try {
-          const raw = parseStrictJson(Buffer.from(receipts.get(claim.receipt) ?? '')) as { output?: { sha256?: string } }
-          if (!claim.output_sha256 || claim.output_sha256 !== raw.output?.sha256) return '中文发布清单与主产品回执摘要不符'
-        } catch {
-          return '无法核对中文主产品回执'
+      try {
+        const raw = parseStrictJson(Buffer.from(receipts.get(claim.receipt) ?? '')) as {
+          output?: { sha256?: string; path?: string }
         }
+        // A BYOC-only page uses its BYOC file as the primary output too.
+        const primary = raw.output?.path?.startsWith('content/zh-CN/byoc/') ? 'guides-byoc' : 'guides'
+        if (manual === primary && (!claim.output_sha256 || claim.output_sha256 !== raw.output?.sha256)) {
+          return '中文发布清单与主产品回执摘要不符'
+        }
+      } catch {
+        return '无法核对中文主产品回执'
       }
     }
   } catch {
