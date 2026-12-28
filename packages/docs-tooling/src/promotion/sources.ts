@@ -1,7 +1,7 @@
 import { DEFAULT_CLOUD_BETA_VALUES } from '../cloud-docs/adapters/fs-reader.ts'
 import { parseCloudPageConfig } from '../cloud-docs/core/config.ts'
 import { sha256Hex, type CloudReleaseChannel } from '../cloud-docs/core/types.ts'
-import { decode, readGit, revision } from '../features/adapters/pilot.ts'
+import { decode, pinnedCatalog, readGit } from './git-reader.ts'
 import { parseFeatureBlocks } from '../features/parser.ts'
 import { projectFeatures } from '../features/project.ts'
 import type { FeatureCatalog } from '../features/schema.ts'
@@ -258,7 +258,7 @@ function scanCloudPages(inputs: ReturnType<typeof snapshot>, catalog: FeatureCat
 export function scanGuides(root: string, master: string, includePages: ReadonlySet<string> | 'all' = new Set()): GuideScan {
   let catalog: FeatureCatalog
   try {
-    catalog = revision(root, master).catalog
+    catalog = pinnedCatalog(root, master)
   } catch (error) {
     if (error instanceof Error && error.message.startsWith('FEATURE_')) throw new Error('Invalid pinned feature catalog')
     throw new Error('Expected an exact master commit')

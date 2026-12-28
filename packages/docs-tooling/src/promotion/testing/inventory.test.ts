@@ -165,3 +165,68 @@ it('checks newly gated routes against previously ungated product mounts', () => 
     { product: 'SaaS', status: 'waiting-sync' }, { product: 'BYOC', status: 'unchanged' },
   ] }])
 })
+
+it('retains dropped product routes and isolates fallback evidence by manual', () => {
+  const { root, commit } = repository()
+  const toc = 'toc/en/guides/access.yaml'
+  const text = '# Sample\n\nText'
+  const published = commit({
+    [samplePath + 'source.md']: text,
+    [samplePath + 'page.yaml']: 'schema_version: 1\npublish:\n' +
+      '  - {manual: guides, path: tutorials/sample}\n  - {manual: guides-byoc, path: other/sample}\n',
+    'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+    [toc]: 'pages: [{page: sample, targets: [saas], channel: next}, {page: sample, targets: [paas]}]',
+  })
+  const body = '---\ntitle: Sample\n---\n\n' + text
+  const outputs = [
+    { manual: 'guides', path: 'content/en/guides/tutorials/sample.md', sha256: sha(body) },
+    { manual: 'guides-byoc', path: 'content/en/byoc/other/sample.md', sha256: sha(body) },
+  ]
+  const manifest = JSON.parse(authority(published, outputs[0]))
+  manifest.pages[0].outputs = outputs
+  const receipt = {
+    schema_version: 1, page_id: 'sample', master_sha: published, dev_commit: null, channel: null,
+    source_sha256: sha(text), shared_config_sha256: 'f'.repeat(64),
+    outputs: outputs.map(o => ({ ...o, channels: { current_sha256: sha(text), next_sha256: sha(text) } })),
+  }
+  const dev = commit({
+    [outputs[0].path]: body, [outputs[1].path]: body, [publication]: JSON.stringify(manifest),
+    [record]: JSON.stringify(receipt),
+  })
+  const master = commit({ [toc]: 'pages: [{page: sample, targets: [paas]}]' })
+  const read = (sha: string) => JSON.parse(inventoryCommand(root, ['inventory', '--master', master, '--dev', sha]))
+  expect(read(dev).targets).toMatchObject([{ views: [
+    { product: 'SaaS', status: 'waiting-sync' }, { product: 'BYOC', status: 'unchanged' },
+  ] }])
+  manifest.pages[0].status = 'fallback'
+  manifest.master_commit = master
+  receipt.outputs[1].sha256 = 'invalid'
+  const fallback = commit({ [publication]: JSON.stringify(manifest), [record]: JSON.stringify(receipt) })
+  expect(read(fallback).targets).toMatchObject([{ bindings: [{ revision: published }], views: [
+    { product: 'SaaS', status: 'unverified' }, { product: 'BYOC', status: 'unverified' },
+  ] }])
+})
+
+it('keeps a retired feature grouped until the new TOC reaches dev', () => {
+  const { root, commit } = repository()
+  const text = '# Sample\n\nText'
+  const published = commit({
+    ...samplePage, [samplePath + 'source.md']: text, [alpha]: pending,
+    'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+    'toc/en/guides/access.yaml': 'pages: [{page: sample, retired_by: alpha}]',
+  })
+  const body = '---\nchannel: retire-in-next\n---\n\n' + text
+  const output = { path: 'content/en/guides/tutorials/sample.md', manual: 'guides', sha256: sha(body) }
+  const dev = commit({
+    [output.path]: body, [publication]: authority(published, output),
+    [record]: JSON.stringify({
+      schema_version: 1, page_id: 'sample', master_sha: published, dev_commit: null, channel: 'retire-in-next',
+      source_sha256: sha(text), shared_config_sha256: 'f'.repeat(64),
+      outputs: [{ ...output, channels: { current_sha256: sha(text), next_sha256: sha(text) } }],
+    }),
+  })
+  const master = commit({ [alpha]: released })
+  const report = JSON.parse(inventoryCommand(root, ['inventory', '--master', master, '--dev', dev]))
+  expect(report.features).toMatchObject([{ id: 'alpha', targets: ['en/cloud/sample'] }])
+  expect(report.targets).toMatchObject([{ bindings: [{ revision: published }], views: [{ status: 'waiting-sync' }] }])
+})

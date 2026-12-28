@@ -5,7 +5,7 @@ import {
 } from '../cloud-docs/core/handoff/receipt.ts'
 import { projectCurrentNext } from '../cloud-docs/core/project-channel.ts'
 import { sha256Hex, type CloudManual, type CloudPageReceipt, type CloudReleaseChannel } from '../cloud-docs/core/types.ts'
-import { decode, pinned, readGit } from '../features/adapters/pilot.ts'
+import { decode, pinned, readGit } from './git-reader.ts'
 import { validateChannelTags } from '../localized-docs/core/assemble.ts'
 import { stripEnShell } from '../localized-docs/core/strip-en.ts'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
@@ -72,7 +72,15 @@ export function fallbackRevision(root: string, dev: string, page: string) {
   if (!isValidTocPageId(page) || !pinned.test(dev)) return
   try {
     const receipt = parseStrictJson(readBlob(root, dev, cloudReceiptPath(page)))
-    return validateCloudPageReceipt(receipt, page).master_sha
+    for (const manual of ['guides', 'guides-byoc'] as const) {
+      try {
+        // master_sha is shared. A malformed sibling claim does not invalidate
+        // the provenance of another product whose receipt still verifies.
+        return productReceipt(receipt, page, manual).master_sha
+      } catch {
+        continue
+      }
+    }
   } catch {
     return undefined
   }

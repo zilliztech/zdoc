@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util'
-import { pinned, readGit } from '../features/adapters/pilot.ts'
+import { pinned, readGit } from './git-reader.ts'
 import { cloudPublicationPath } from '../cloud-docs/core/handoff/receipt.ts'
 import { fallbackRevision, readAuthority, readGuideOutputs } from './outputs.ts'
 import { buildInventory, renderMarkdown } from './report.ts'
@@ -78,11 +78,16 @@ function guideInventory(root: string, master: string, dev: string) {
   const found = new Set(scan.sources.map(row => row.page))
   for (const missing of old.values()) {
     if (!gated.has(missing.page) || found.has(missing.page)) continue
-    scan.issues.push({ file: missing.file, reason: '上次发布仍有通道标记，本次未找到可核对的页面' })
+    const revision = revisions.get(missing.page) ?? published
+    scan.sources.push({ ...missing, revision, bindings: missing.bindings.map(binding => ({ ...binding, revision })) })
   }
   return buildInventory(master, dev, scan, source => {
     const before = old.get(source.page)
-    const outputs = readGuideOutputs(root, dev, source, authority)
+    // Keep removed routes visible until the new table of contents is published.
+    const active = source.revision ? [] : source.publish
+    const removed = (before?.publish ?? []).filter(route =>
+      !active.some(current => current.manual === route.manual))
+    const outputs = readGuideOutputs(root, dev, { ...source, publish: [...active, ...removed] }, authority)
     if (published === master) return outputs
     // The receipt can stay at "current" while one product route changes.
     return outputs.map((view, index) => {
@@ -91,7 +96,7 @@ function guideInventory(root: string, master: string, dev: string) {
       if (!prior) {
         return { manual: view.manual, path: view.path, status: 'unverified' as const, reason: '无法核对已发布的产品目录通道' }
       }
-      if (prior.routeChannel !== source.publish[index].routeChannel) {
+      if (!active[index] || prior.routeChannel !== active[index].routeChannel) {
         return { manual: view.manual, path: view.path, status: 'waiting-sync' as const, reason: '该产品的目录通道尚未同步' }
       }
       return view

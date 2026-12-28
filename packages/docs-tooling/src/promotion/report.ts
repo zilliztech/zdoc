@@ -38,8 +38,8 @@ export function buildInventory(master: string, dev: string, scan: GuideScan, rea
     }
     if (!features.length || source.bindings.some(b => !b.feature)) unassigned.push(id)
     const views = read(source).sort((a, b) => compare(a.manual, b.manual)).map(compareView)
-    const { page, file, sourceSha256, channel, bindings } = source
-    return { id, site: 'en', source: 'cloud-guide', page, file, sourceSha256, channel, bindings, features, views }
+    const { page, file, sourceSha256, revision, channel, bindings } = source
+    return { id, site: 'en', source: 'cloud-guide', page, file, sourceSha256, revision, channel, bindings, features, views }
   })
   const features = [...groups.keys()].sort().map(id => ({ id, plannedVersion: null, targets: groups.get(id)! }))
   const issues = [...scan.issues].sort((a, b) => compare(a.file, b.file) || compare(a.reason, b.reason))
@@ -134,7 +134,7 @@ export function renderMarkdown(report: Inventory) {
     lines.push('### ' + row.page, '')
     const links = row.bindings.map(b => '[' + b.kind + (b.feature ? ' ' + b.feature : '') + '](' +
       blob(b.revision ?? master, b.file, b.line) + ')')
-    lines.push(['[源文件](' + blob(master, row.file) + ')', ...links].join(' · '), '')
+    lines.push(['[源文件](' + blob(row.revision ?? master, row.file) + ')', ...links].join(' · '), '')
     for (const view of row.views) lines.push(...renderView(view, dev))
   }
   return lines.join('\n')

@@ -5,6 +5,8 @@ export interface GuideSource {
   page: string
   file: string
   sourceSha256: string
+  /** Historical source for a target no longer mounted on master. */
+  revision?: string
   /** Mixed product routes may differ from the channel on the shared receipt. */
   publish: (CloudPublishTarget & { routeChannel?: CloudReleaseChannel })[]
   channel: CloudReleaseChannel
