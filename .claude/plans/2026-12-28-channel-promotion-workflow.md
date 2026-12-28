@@ -2,16 +2,17 @@
 
 - 日期：2026-12-28
 - 基线：`origin/master` @ `1b181b5d4b`，`origin/dev` @ `0eb4aa8aae`
-- 状态：待讨论。本文只做规划，未修改代码或工作流。
+- 状态：已纳入 PR #2892 的评审意见。本文只做规划，未修改代码或工作流。
 
 ## 1. 目标与已确认的决定
 
 目标流程：
 
 1. 写作时默认把新内容放进 next，并归属到一个特性。
-2. 每日 watchdog 按特性汇总所有待提升内容，分配 `promotion_id`，附上命令说明。
-3. 白名单用户回复 `/promote <id>`，系统生成或更新提升 PR。
-4. 白名单用户 Approve 后，人工合入。
+2. 每日 watchdog 按特性汇总所有待提升内容，展示 current 与 next 的实际差异，分配 `promotion_id`，附上命令说明。
+3. 白名单用户回复 `/promote <id>`，系统生成或更新提升 PR，并可在 PR 中调整发布范围。
+4. PR 展示提升前后 current 视图的变化。白名单用户 Approve 后，人工合入。
+5. 合入后追踪 dev 上的发布结果，确认目标内容已正确生成。
 
 已确认：
 
@@ -24,6 +25,7 @@
 - 不自动合入，不触发 Jenkins 部署。
 - 不改 `content/`、`generated/`、`i18n/` 等 dev 所有的产物。
 - 不改变运行时的 current / next 双视图机制。
+- 发布追踪只到 dev 产物验证成功为止，不覆盖 Jenkins UAT 和生产部署状态。
 
 ## 2. 现状
 
@@ -53,6 +55,10 @@
 | 中文解包 | `localized-docs/core/handoff/promote.ts` 的 `promoteLocalizedSource` | 按整页处理；目前只在构建预览和回放中使用，不会写回源文件 |
 | 评论命令执行器 | `shared-docs-proposals-adjudicate.yml`、`cloud-only-upstream-adjudicate.yml` | 只接受 PR 评论 |
 | 审批门禁 | `write-review-approval.yml` | 已是 master 必需检查；目前接受任意有写权限的审批人 |
+| 通道视图拆分 | `cloud-docs/core/project-channel.ts` 的 `projectCurrentNext` | 只处理 Markdown 中的 `<NextChannel>` 和代码通道指令 |
+| Feature 与旧标记清单 | `features/adapters/audit.ts` 的 `auditRelease` | 只覆盖英文 Guides |
+| 同步候选预演 | `scripts/docs-workflow/rehearse-sync-candidate.js` | 目前只在 `pull_request` 事件触发的 `site-validation` 中运行 |
+| Guides 发布状态 | dev 上的 `generated/guides-publish-state.json` | 只覆盖 Guides |
 | 校验派发 | `scripts/docs-workflow/dispatch-pr-validation.js` | 只派发 `site-validation`、`shared-docs-validate`、`write-review-approval` |
 
 ### 2.3 影响设计的约束
@@ -60,6 +66,7 @@
 - `releases/` 下任何改动都会让中英文 Guides 全量重建（`toc/core/incremental-plan.ts`）。修改 `features/`、`toc/`、`shared-docs/`、`cloud-docs/`、`localized-docs/` 等编译器目录也会触发全量重建。
 - TOC 页面条目只能使用 `channel`、`feature`、`retired_by` 之一。分组和链接条目只支持 `channel`。
 - 中文源文件禁止 `<Feature>`；共享 Guides 没有 feature 语法。
+- 同一英文页面不能混用 `<Feature>` 和 `<NextChannel>`。`<NextChannel>` 只能带 `action` 属性，且不能嵌套。
 - 修改中文 `source.md` 必须同步更新 `.baseline.json` 的 `zh_reviewed.source_sha256`，否则 `localized-docs-validate` 失败。`sync_policy: bilingual_sync` 目前没有被任何流程消费。
 - 5 个带标记的中文页面中，`manage-external-collections-console`、`quick-start-to-external-data-lake-search`、`single-vector-search` 的 baseline 里英文 current 和 next 摘要相同，说明这些中文标记没有对应的英文通道差异。
 - 共享 Guides 提升把版本号相同的页面判为 `unnecessary`，并拒绝手写 `<NextChannel>`、代码通道指令、整页 channel 和 variant。
@@ -74,18 +81,32 @@
 每日 watchdog ──► 扫描 master 全部来源 ──► 对照 dev 发布结果
             │
             ▼
-固定 GitHub issue：按特性分类的清单 + promotion_id + 命令说明
-            │  /promote <id>
+固定 GitHub issue：按特性分类的清单 + 差异报告链接 + promotion_id + 命令说明
+            │  /promote <id> [only=... | exclude=...]
             ▼
-执行器：鉴权 → 校验快照 → 生成补丁 → 验证 → 新建或更新提升 PR
+执行器：鉴权 → 校验快照 → 确定范围 → 检查依赖 → 生成补丁 → 验证 → 新建或更新提升 PR
             │
             ▼
-白名单用户 Approve 当前 head ──► 人工合入 master ──► 现有 master→dev 同步
+PR：变更报告 + 预览 ──► 白名单用户 Approve 当前 head ──► 人工合入 master
+            │
+            ▼
+现有 master→dev 同步 ──► watchdog 确认 dev 产物
 ```
 
 核心取舍：**保留各来源现有的标记方式，在上面加一层提升分组。** 这样第一阶段不用改编译器，也不会因为整理分组触发全量重建。
 
 ## 4. 提升分组与 promotion_id
+
+概念：
+
+| 概念 | 作用 |
+|---|---|
+| Feature 分组 | 描述哪些内容属于同一个产品特性 |
+| Release Unit | 一次提升中不能再拆开的最小单位 |
+| Binding | 定位具体要修改的页面、段落、接口或字段 |
+| Promotion Selection | 记录本次提升 PR 实际选中的 Release Unit |
+
+写作时只确定内容属于哪个特性。发布时默认选中该特性下所有待提升单元，也可以临时只选或排除部分单元。
 
 ### 4.1 分组文件
 
@@ -96,13 +117,24 @@ schema_version: 1
 id: zilliz-studio
 summary: Zilliz Studio 与 Notebook
 depends_on: []
+units:
+  - id: basic
+    bindings:
+      - {kind: toc-page, site: en, page: what-is-zilliz-studio}
+      - {kind: toc-page, site: en, page: quick-start-to-zilliz-studio}
+      - {kind: toc-page, site: en, page: zilliz-studio-key-concepts}
+  - id: notebooks
+    depends_on: [basic]
+    bindings:
+      - {kind: toc-page, site: en, page: create-and-manage-notebooks}
+      - {kind: toc-page, site: en, page: write-and-run-code}
+  - id: studio-access
+    bindings:
+      - {kind: reference, manual: rest, page: "get /v2/projects/{projectId}/studio/access"}
+      - {kind: reference, manual: rest, page: "post /v2/projects/{projectId}/studio/compute-access-requests"}
 bindings:
-  - kind: toc-page
-    site: en
-    page: what-is-zilliz-studio
-  - kind: reference
-    manual: rest
-    page: get /v2/projects/{projectId}/studio/access
+  - {kind: toc-page, site: en, page: zilliz-studio-gallery}
+history: []
 ```
 
 规则：
@@ -110,8 +142,27 @@ bindings:
 - `id` 使用与 feature ID 相同的格式 `^[a-z0-9]+(?:-[a-z0-9]+)*$`，并与文件名一致。
 - 如果存在同名的 `releases/features/<id>.yaml`，该 feature 的正文块和 TOC 绑定自动并入这个分组，分组文件只补充其他来源。
 - 只有原生 feature 的特性不需要分组文件，`promotion_id` 就是 feature ID。
-- 一个绑定目标只能属于一个分组。同一页面上的不同段落可以分属不同分组。
-- 分组状态由内容推导：仍有待提升绑定即为待提升。提升 PR 同时删除已完成的绑定，分组清空后删除该文件。
+- 一个绑定目标只能属于一个分组和一个单元。同一页面上的不同段落可以分属不同单元。
+- `units` 是可选的。直接写在 `bindings` 下的内容由适配器自动划分单元。
+- 分组状态由内容推导。提升 PR 把已提升的单元移入 `history`，记录单元、绑定和提升日期。对应的 PR 编号在合入后由 watchdog 从提交历史中查出。
+- 全部分组内容提升后保留分组文件作为发布记录，清单只在最近一段时间内展示已完成的分组。
+
+#### Release Unit
+
+自动划分的默认单元：
+
+| 来源 | 默认单元 |
+|---|---|
+| 原生 feature | 整个 feature，因为它只有一个 `stage` |
+| TOC | 一个页面 |
+| 共享 Guides | 一个页面 |
+| 中文 Guides | 一个段落 |
+| Reference | 一个页面或一个段落，各语言版本跟随英文 |
+
+- 显式单元可以跨 Guides、Reference 和语言组合多个绑定，例如 CMEK 的 6 个 REST 接口和 3 篇 KMS Guides 中的正文块（#2369）。
+- 单元内部不能再拆。需要拆分时修改分组配置。
+- 自动单元的 ID 由绑定目标生成，例如 `toc-en-zilliz-studio-gallery`。
+- `depends_on` 可以引用同组单元，也可以用 `<分组>/<单元>` 引用其他分组的单元。分组级依赖要求依赖分组中被实际依赖的单元已发布或被选中。
 
 ### 4.2 绑定类型
 
@@ -164,7 +215,8 @@ bindings:
 
 - 段落所在的页面仍在 next 时，必须先提升页面或一起提升。
 - 中文和日文版本跟随同一个单元一起提升。
-- 部分提升后，未选中的单元留在原分组。整页绑定被部分提升时，改写为剩余段落的绑定。
+- 部分提升后，未选中的单元留在原分组。
+- 自动划分时，整页绑定按页面上的待提升段落拆成多个单元。
 
 ## 5. 写作默认值
 
@@ -299,7 +351,7 @@ bindings:
 
 - 定时：工作日北京时间 09:30（`30 1 * * 1-5`），在早上的共享 Guides 更新和中文翻译之后。
 - 支持 `workflow_dispatch` 手动刷新。
-- 权限：`contents: read`、`issues: write`。不写代码，不进入 `docs-production-dev` 队列。
+- 权限：`contents: read`、`issues: write`、`actions: read`。只有在需要写报告分支时，才由单独的写入步骤使用 `contents: write`，且只允许写 `channel-promotion-reports`。不进入 `docs-production-dev` 队列。
 - 登记到 `scripts/docs-workflow/watchdog-known-issues.json` 的 `watchdogs` 列表，纳入每日运维摘要。
 
 ### 6.2 扫描
@@ -308,11 +360,14 @@ bindings:
 
 1. 从固定的 master 提交读取各类来源，复用现有解析器（feature catalog、TOC、shared-docs lock 和 page config、localized-docs 通道标签校验）。
 2. 从固定的 dev 提交读取发布结果：front matter `channel`、`<NextChannel>`、代码通道指令、REST 页面内嵌的 `x-next-channel`，以及 `generated/en/manifests/cloud-pages` 和 `shared-pages` 回执。
-3. 按分组聚合，生成每个分组的状态和指纹。
+3. 对每个待提升单元计算 current 与 next 的内容差异。Markdown 用 `projectCurrentNext` 拆分，整页 `channel: next` 视为新增页面，REST 按 5.4 的投影比较。
+4. 按分组和 Release Unit 聚合，生成状态、进度和指纹。
 
 如果分组涉及的源文件在 master 和 dev 上不一致，标记为等待同步，该分组暂不可提升。
 
-### 6.3 分组状态
+### 6.3 状态
+
+单元和分组的状态：
 
 | 状态 | 含义 |
 |---|---|
@@ -322,36 +377,67 @@ bindings:
 | `in-pr` | 已在打开的提升 PR 中 |
 | `unassigned` | 未归入任何分组 |
 
+分组另外显示进度，例如 `6/10`。部分单元已提升时显示为部分提升。这只是清单上的进度，不新增运行时通道。
+
+每次提升操作的状态：
+
+| 状态 | 含义 |
+|---|---|
+| `in-pr` | 提升 PR 打开中 |
+| `pending-publication` | 已合入 master，等待 dev 产物确认 |
+| `publication-failed` | dev 生成或验证失败 |
+| `verified-on-dev` | 已确认目标内容在 dev 上正确生成 |
+
 ### 6.4 issue 内容
 
 维护一个固定标题的 issue：`[channel-promotion] 待提升特性清单`，标签 `channel-promotion`。
 
 - 顶部：master 和 dev 提交、各状态数量、与上次相比的新增和消失项。
-- 主体：每个分组一行，列出 `promotion_id`、特性说明、涉及页面数、语言、状态。
-- 折叠详情：每个分组的页面和段落清单，以及阻塞原因。reference 内容按手册归类。
+- 汇总表：每个分组一行，列出 `promotion_id`、特性说明、Guides 和 Reference 数量、语言、手册、SaaS / BYOC 范围、进度、状态和差异报告链接。
+- 折叠详情：每个分组的 Release Unit、阻塞原因和处理建议。
+- 最近的提升操作及其 dev 发布状态。
 - 命令说明和可复制的命令。
-- 异常提醒：中英文通道不一致、无差异的共享 Guides 版本、失效绑定。
+- 异常提醒：中英文通道不一致、失效绑定。
+
+共享 Guides 和 SDK 手册的版本差异分为三类：有实际可见变化、仅版本或元数据变化、无法可靠计算差异。没有可见变化的页面单独列出，不计入待提升内容。
 
 每天原地更新 issue 正文。只有清单发生变化时才追加一条简短评论，避免每天打扰。
 
-### 6.5 快照
+### 6.5 差异报告
 
-每次运行上传 `promotion-inventory.json` 作为 artifact，记录 master 提交、dev 提交和每个分组的指纹。指纹由分组文件和所有绑定目标的内容计算：TOC 只取目标页面的条目，REST 只取目标节点，避免无关改动让指纹失效。issue 正文里用隐藏注释记录这次运行的 ID。artifact 过期后，执行器要求先刷新清单。
+所有报告都要能直接在浏览器中打开，不使用需要下载的 artifact。
+
+- 默认写入 GitHub Actions 的运行摘要页。每个特性一个摘要步骤，issue 中的链接打开该运行的摘要页。
+- 单个特性超过摘要页容量（每步 1 MiB）时，把报告写成 Markdown 文件，存入专用分支 `channel-promotion-reports`。链接指向固定提交。
+- 现有工作流只监听 `master` 和 `dev` 的推送，写报告分支不会触发它们。
+
+报告内容：
+
+- 报告对应的 master、dev 提交，PR 报告还要写明 PR head。
+- 按单元列出页面、变化类型（新增、修改、删除）和适用范围。
+- 每个页面一个折叠区块，用 `diff` 代码块展示正文差异。
+- REST 参数等结构化变化用表格列出前后的值。
+
+仓库是公开的，报告内容与 next 内容一样公开可见。
+
+### 6.6 快照
+
+每次运行生成 `promotion-inventory.json`，记录 master 提交、dev 提交和每个单元的指纹。这份快照只供执行器读取，可以继续作为 artifact 保存。指纹由分组文件和绑定目标的内容计算：TOC 只取目标页面的条目，REST 只取目标节点，避免无关改动让指纹失效。issue 正文里用隐藏注释记录这次运行的 ID。artifact 过期后，执行器要求先刷新清单。
 
 ## 7. 命令执行器
 
 ### 7.1 命令
 
 ```text
-/promote <id>[,<id>...]                 生成或追加提升
-/promote <id> page=<页面>               只提升组内的一个页面
-/promote <id> page=<页面> segment=<段落> 只提升组内的一个段落
+/promote <id>[,<id>...]                 提升分组内所有待提升单元
+/promote <id> only=<单元>[,<单元>...]    只提升指定单元
+/promote <id> exclude=<单元>[,<单元>...] 排除指定单元
 /promote <id>[,<id>...] dry-run=true    只预览，不写入
 /promote undo <id>                      从当前提升 PR 中移除该分组
 /promote refresh                        立即刷新清单
 ```
 
-`page` 和 `segment` 只能配合单个分组使用。同名页面出现在多本手册时，用 `<manual>:<页面>` 区分。含空格的值加引号。原生 feature 只有一个 `stage`，不支持部分提升。
+`only` 和 `exclude` 只能配合单个分组使用，二者不能同时出现。在已有提升 PR 中再次对同一分组执行命令，会替换该分组的选择范围。
 
 兼容 `/promot` 作为别名。`undo` 和 `refresh` 保留为命令字，不能作为分组 ID。不提供 `all`，避免一次误发全部内容。
 
@@ -368,13 +454,14 @@ bindings:
 
 ### 7.3 执行步骤
 
-1. 解析命令。未知 ID、重复 ID、未知参数都会拒绝整条命令。
+1. 解析命令。未知 ID、未知单元、重复 ID、未知参数都会拒绝整条命令。
 2. 读取快照 artifact，确认它来自 master 上的 watchdog 运行。
-3. 在当前 master 上重新计算所选分组的指纹。指纹变化则拒绝，并提示 `/promote refresh`。
-4. 检查依赖：依赖的分组必须已发布，或在同一条命令、同一个提升 PR 中。多个原生 feature 一起提升时，按依赖顺序校验整份 catalog。
-5. 对每个绑定调用对应的提升适配器，生成补丁。
-6. 在隔离目录应用补丁并验证。
-7. 写入提升 PR。
+3. 确定本次选中的单元。在当前 master 上重新计算这些单元的指纹，指纹变化则拒绝，并提示 `/promote refresh`。
+4. 检查依赖，见 7.6。
+5. 对每个选中的单元调用对应的提升适配器，生成补丁。
+6. 处理指向未发布页面的链接，见 7.7。
+7. 在隔离目录应用补丁并验证。
+8. 写入提升 PR，生成变更报告和预览。
 
 ### 7.4 提升 PR
 
@@ -382,9 +469,9 @@ bindings:
 - 标签：`channel-promotion`、`awaiting-adjudication`。
 - 以草稿 PR 创建，作者为 `github-actions[bot]`，这样白名单里的发起人也能 Approve。
 - 全局只有一个打开的提升 PR。写入阶段使用固定并发组 `channel-promotion`，并像现有发布工作流一样设置 `queue: max`，避免连续命令被丢弃。
-- PR 正文列出已包含的分组、改动文件、验证结果和后续命令。
+- PR 正文列出已选单元、暂缓单元、改动文件、依赖检查、验证结果、变更报告链接和后续命令。
 
-每个执行器提交都在提交说明里记录完整的选择列表（分组及其中选中的页面、段落）和评论 ID。更新已有 PR 时，执行器读取这份列表，加上新的选择，在 PR 原来的 master 基线上重新生成完整结果，再追加一个快进提交。如果 PR 上有人工提交，或者已选分组涉及的文件在 master 上已经变化，就停止并说明原因。
+每个执行器提交都在提交说明里记录完整的选择列表（分组、单元及其绑定）和评论 ID。分组之后新增的内容不会自动加入，执行器只提示有新增内容，等待用户确认。更新已有 PR 时，执行器读取这份列表，应用新的选择，在 PR 原来的 master 基线上重新生成完整结果，再追加一个快进提交。如果 PR 上有人工提交，或者已选分组涉及的文件在 master 上已经变化，就停止并说明原因。
 
 ### 7.5 写入方式
 
@@ -395,6 +482,42 @@ bindings:
 - 写入后运行 `dispatch-pr-validation.js --execute`，并以 PR 分支为 ref 补派 `cloud-docs-validate`、`localized-docs-validate`、`toc-validate`。
 - 同一条评论重复投递时不重复执行。
 
+### 7.6 依赖检查
+
+- 显式依赖：被依赖的单元必须已发布，或在本次选择中。多个原生 feature 一起提升时，按依赖顺序校验整份 catalog。
+- 结构依赖：段落所在页面仍在 next 时，页面必须一起提升。REST 参数所在接口同理。
+- 检查失败时列出具体依赖关系和阻塞原因，并给出追加依赖单元的命令。执行器不会自动扩大发布范围。
+
+### 7.7 指向未发布页面的链接
+
+提升后的 current 内容如果链接到仍在 next 的页面，执行器在同一个 PR 中给这段内容加上 `<NextChannel action="include">`。例如只提升 Studio Overview 时，Overview 中指向 Quickstart 的两处链接都会这样处理。
+
+```md
+<NextChannel action="include">Follow [Quickstart: Explore Zilliz Studio](./quick-start-to-zilliz-studio) to run a built-in image example, inspect embeddings, remove near-duplicate photos, and test a different query image. </NextChannel>If you already have prepared data, start with [Import Data](./import-data).
+```
+
+- 包住包含链接的整句话，避免 current 上留下残句。
+- 列表项或表格行里的链接，包住整项或整行。
+- 小节内容全部被隐藏时，连同小节标题一起隐藏。
+- 检查本次提升后处于 current 的受影响页面。其他早已发布的页面如果链接到未发布页面，在清单中作为异常提醒。
+- 新加的标签作为绑定加入目标页面所在的单元。以后提升目标页面时自动去掉。
+- 英文页面已有 `<Feature>` 时改用 `<Feature>`，绑定到目标页面的 feature。目标页面没有 feature，或链接位于另一个 `<Feature>` 块内时，转为人工处理。
+- 中文页面按 8.5 同步更新 baseline。
+- 共享 Guides 和 reference 页面的正文由上游或片段生成，不自动插入标签，报告出来由人工处理。
+- 无法可靠切分句子时也转为人工处理。
+- 存在需要人工处理的链接时，本次提升被阻止，并列出这些链接。
+- 变更报告列出每一处自动添加的标签。
+
+### 7.8 变更报告与预览
+
+清单比较 current 和 next，PR 报告比较提升前和提升后的 current。
+
+- 用提升前后的源文件分别生成受影响页面。Guides 复用 `cloud-docs`、`shared-docs`、`localized-docs` 的构建命令，reference 复用各手册的生成器。
+- 报告列出选中和暂缓的单元、受影响页面、语言和产品范围、每页差异、依赖检查和验证结果。
+- 报告绑定 PR 的 head 提交。选择范围或补丁变化后重新生成。
+- P3 同时生成受影响页面提升前后的截图，存入 `channel-promotion-reports` 分支，在报告中直接显示。
+- 可直接浏览的预览站点放到后续阶段，需要另行解决托管和访问控制。
+
 ## 8. 各来源的提升适配器
 
 每个适配器实现三个接口：`scan`（发现待提升项）、`plan`（生成补丁）、`verify`（验证结果）。
@@ -403,7 +526,7 @@ bindings:
 
 - 复用 `features/adapters/release.ts` 中只改 `stage` 一行的 `prepare` 逻辑，导出一个不经过 `pilotPages` 试点限制的入口。原有 `planRelease` 保持不变。
 - 用 `reportSources` 生成影响说明。
-- 验证：提升后的 current 视图等于提升前的 next 视图，其他待发布 feature 不变。
+- 验证：按 8.8 的规则检查，同一页面上其他待发布 feature 保持在 next。
 
 ### 8.2 TOC
 
@@ -418,7 +541,7 @@ bindings:
 - 扩展 `classifyPromotion`：版本号相同但仍有带 `channel` 的 transform 时，也视为可提升。
 - 手写 `<NextChannel>` 通过 `shared-guide-block` 处理。同页还有版本提升时，先解包手写块，再在解包后的树上运行版本提升，两者进入同一个 PR。
 - 存在打开的 `shared-docs-promote/guides-*` PR 时阻塞。
-- 一页只能属于一个分组。页面内含多个特性时，在清单中注明。
+- 一页只能属于一个单元。页面内含多个特性时，在清单中注明。
 
 ### 8.4 SDK 手册
 
@@ -459,7 +582,9 @@ bindings:
 ### 8.8 通用验证
 
 - 补丁只能修改适配器声明的路径。
-- 对受影响的页面比较提升前后的视图：提升后的 next 视图应与提升前相同，提升后的 current 视图只增加所选分组的内容。
+- 提升前后的 next 视图保持一致。
+- current 视图只发生本次选中单元预期的新增、修改和删除，以及 7.7 中自动隐藏的链接内容。
+- 未选中的内容及其发布状态不受影响。
 - 重新扫描补丁后的树，确认所选单元已清空，其余单元的指纹不变。
 
 ## 9. 审批与合入
@@ -472,7 +597,18 @@ bindings:
 - 任何有写权限的用户提出 Request changes 都阻断，不受先后顺序影响。现有实现遇到 Approve 会提前返回，这里对提升 PR 收紧。
 - 新提交使旧审批失效。
 
-合入由人工完成。合入后走现有的 master→dev 同步，下一次 watchdog 会把这些分组从清单中移除。
+合入由人工完成。合入后走现有的 master→dev 同步。
+
+### 9.1 dev 发布追踪
+
+watchdog 对最近合入的提升 PR 检查 dev 产物：
+
+- Guides：`generated/guides-publish-state.json` 的 `last_published_master_sha` 已包含该 PR 的合入提交。
+- REST、CLI、Terraform、Cloud SDK：`generated/<site>/manifests/<手册>-derivation.json` 的 `toolingSha` 已包含该 PR 的合入提交。
+- SDK 手册：`generated/en/manifests/shared-manuals/<手册>.json` 已反映提升后的配置。
+- 逐个检查目标页面，确认 dev 上的 current 视图与 PR 报告中的提升后视图一致。
+- 同步或发布工作流失败时标记 `publication-failed`，附上失败原因和运行链接。恢复成功后改为 `verified-on-dev`。
+- `scripts/docs-workflow/guides-publication-timing.js` 只用于展示耗时，不作为发布证据。
 
 分组配置的校验放在 `site-validation.yml` 中，覆盖 `config/promotion/` 和各来源路径的改动。
 
@@ -481,18 +617,32 @@ bindings:
 | 阶段 | 内容 | 交付 |
 |---|---|---|
 | P0 前置处理 | 处理中文 `use-collection-from-a-dedicated-cluster-as-data-source` 未加标记的段落；确认 `current-promotion` 工作树中的改动如何处理 | 独立内容 PR |
-| P1 只读清单 | 全部来源的扫描器、`promotion inventory` 命令、每日 watchdog 和清单 issue | 1–2 个 PR |
-| P2 分组 | 分组文件 schema 与校验；把存量内容归入分组 | 1 个工具 PR + 1 个配置 PR |
-| P3 命令与 PR | 执行器、写入、审批门禁和部分提升；先接入 Feature、TOC、现有 REST 标记和 CLI 代码指令 | 2 个 PR |
+| P1 只读清单 | 全部来源的扫描器、current 与 next 差异、`promotion inventory` 命令、每日 watchdog、清单 issue 和差异报告 | 2–3 个 PR |
+| P2 分组 | 分组、Release Unit、依赖和提升记录的 schema 与校验；把存量内容归入分组 | 1–2 个工具 PR + 1 个配置 PR |
+| P3 命令与 PR | 执行器、`only` / `exclude`、依赖检查、链接处理、变更报告、截图预览、审批门禁和 dev 追踪；先接入 Feature、TOC、现有 REST 标记和 CLI 代码指令 | 4–5 个 PR |
 | P4 写作默认值 | 写作助手更新和新页面检查 | 1 个 PR |
 | P5 REST 暂存 | `x-next-channel` 替换写法、描述标签、运行时投影、刷新写入和下载输出 | 3 个 PR |
 | P6 CLI、Terraform、Cloud SDK | `channelSegments`、生成器输出、一致性检查和刷新流程 | 3 个 PR |
 | P7 共享 Guides 与中文 | 接入 UAT 证据，扩展共享 Guides 提升，中文按块提升 | 2 个 PR |
 | P8 SDK 手册 | 整本提升，再做分页和分段提升 | 2 个 PR |
+| P9 预览站点 | 可直接浏览的提升前后页面预览 | 另行评估 |
 
 每个阶段都更新 `scripts/docs-workflow/test-matrix.json` 和对应说明，新工作流加入 `scripts/validate-workflow-policy.js`，并在 `runbook/channel-promotion.md` 中记录操作方法。
 
 P3 上线时用仓库变量 `CHANNEL_PROMOTION_WRITE_ENABLED` 控制写入。先只开放预览，确认结果后再打开写入。尚未接入的绑定类型在清单中显示为 `blocked`。
+
+### 10.1 验收场景
+
+| 场景 | 预期结果 | 阶段 |
+|---|---|---|
+| 共享 Guides 版本不同但发布内容相同 | 清单标识为无实际内容差异 | P1 |
+| 同一页面有多个待发布 feature | 能查看全部差异，并只提升其中一个 | P3 |
+| StructArray Projection 跨两个英文页面 | 识别共用 `stage` 的影响范围和 SaaS / BYOC 差异 | P1、P3 |
+| Zilliz Studio 跨 Guides 和 REST | 可以整体提升，也可以排除部分单元 | P3 |
+| 只提升 Studio Overview，不提升 Quickstart | 指向 Quickstart 的内容被加上 `<NextChannel>`，提升 Quickstart 时自动去掉 | P3 |
+| 修改提升 PR 的发布范围 | 变更报告、预览和验证结果随之更新 | P3 |
+| 同一特性分两次提升 | 清单保留已完成和剩余内容，不重复提升 | P3 |
+| 提升 PR 合入后 dev 生成失败 | 清单显示失败状态，恢复后标记完成 | P3 |
 
 ## 11. 决定与建议
 
@@ -500,6 +650,10 @@ P3 上线时用仓库变量 `CHANNEL_PROMOTION_WRITE_ENABLED` 控制写入。先
 
 - REST 新增接口和参数默认进入 next，已有参数的修改分 current 和 next 两个版本，统一使用 `x-next-channel`，见 5.4。
 - 所有 reference 手册纳入分组提升，支持按页面和按段落提升，见 4.4。
+- 引入可选的 Release Unit，发布时用 `only` 和 `exclude` 调整范围。
+- 清单和 PR 提供可直接打开的差异报告。
+- 指向未发布页面的链接自动加上 `<NextChannel>`。
+- 保留提升记录，并追踪到 dev 产物验证成功。
 
 以下是建议方案，尚未最终确认：
 
