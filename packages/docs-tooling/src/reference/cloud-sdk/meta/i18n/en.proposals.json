@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "en",
+  "proposals": {
+    "summaries": {
+      "/cloud-sdk/services/ray/write_milvus": {
+        "provenance": "agent_proposed",
+        "sourceHash": "4b7acb77ae5d5fc8a17c6f75835dedf784c24074a414f384f5f29d4de04f2e53",
+        "text": "Bulk-load a Ray Data dataset into a managed Dedicated or Kite collection."
+      },
+      "/cloud-sdk/services/spark/start": {
+        "provenance": "agent_proposed",
+        "sourceHash": "6dedcacf9e5eca045e5729a78cae97de54f1d80743c7c41f9c522dcf09769d5f",
+        "text": "Explicitly start the caller's Spark cluster or verify that it is available, without creating a local SparkSession."
+      }
+    },
+    "docstrings": {
+      "auth": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "61fceb8af66baf2604dce1e54631a482bb6e7841b09ae37cad0fff782e5e422a",
+        "text": "Inspect identity through the ``AuthClient`` exposed at ``client.auth`` in the ``zilliz_sdk.data.auth`` module."
+      },
+      "ray#write_milvus": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "ff43153000f6daf9e4687a29feee66f435d8e151fe82bfb948e4aba4171f2326",
+        "text": "The cluster invokes the zero-argument dataset factory. To append to an existing collection, omit schema; to restore a new collection, provide serialized Milvus CollectionSchema bytes. Writes use a service snapshot and Milvus bulk import, which suits batch loads rather than high-frequency small-batch streaming writes.\n\nColumn names and Arrow types in the dataset must match the target collection schema. Dense floating-point vector columns require Arrow ``float32`` elements, such as ``pyarrow.FixedSizeListArray`` or ``pyarrow.list_(pyarrow.float32(), dim)``. Python ``float`` lists created through ``ray.data.from_items`` default to ``double`` and are rejected without implicit narrowing.\n\nThe timeout applies to the whole operation and is measured in seconds. A submission that times out may still finish; check the Milvus job before retrying. The returned result reports the job, row count, and cleanup status."
+      },
+      "studio": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "e605c27c094e90beaec75469b682aa14d72fbbbf063d26d54da8aeaf35109187",
+        "text": "Studio access can be checked through this service, which also supports explicit requests for organization-wide Spark and Ray access."
+      }
+    },
+    "paramDescriptions": {
+      "ray#status": {
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Seconds to wait before the gRPC calls time out."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Explicitly supplied gRPC endpoint for the status call."
+        }
+      },
+      "ray#write_milvus": {
+        "collection_name": {
+          "provenance": "agent_proposed",
+          "sourceHash": "63285ceeb8e4101f941319530661d3cd619953c6f7249e0935a38a68fe47df0d",
+          "text": "Target collection that receives the dataset."
+        },
+        "dataset": {
+          "provenance": "agent_proposed",
+          "sourceHash": "743a45dae95917c8aec34e8c28ce9300b40a33367c3293d3cb31937dc528334c",
+          "text": "Zero-argument factory that returns the Ray Data Dataset to write; the cluster invokes it to obtain the `dataset`."
+        },
+        "db_name": {
+          "provenance": "agent_proposed",
+          "sourceHash": "56afe5180305f1429e272b57e94767717c0ac4d9c9fd217fdb38223c4e9be181",
+          "text": "Database containing the target collection."
+        },
+        "instance_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ffb58bb9531bdfda4d8696caae1af56dd912465b0dcba3f854381594d5f94fda",
+          "text": "Identifier of the managed instance that contains the target collection, supplied as `instance_id`."
+        },
+        "schema": {
+          "provenance": "agent_proposed",
+          "sourceHash": "abe96bdfff70e28a96bd5442711105e9bb903c2e1d50ef656983f35314ea8fcb",
+          "text": "Serialized Milvus CollectionSchema bytes for creating a new collection; omit when appending to an existing one."
+        }
+      },
+      "spark.jobs#submit_knn_search": {
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Extra keyword arguments passed through to the underlying client or operation."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, such as `aws-us-west-2`."
+        }
+      },
+      "studio#access": {
+        "capability": {
+          "provenance": "agent_proposed",
+          "sourceHash": "271c8127db116b9f9fab28c33656fd9dc10ba24427dbe5fdaec6025a43c84374",
+          "text": "Capability to check, such as the model capabilities `EMBEDDING`, `RERANK`, or `LLM`."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        }
+      },
+      "support#submit": {
+        "include_trace": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7251888257a57e905e7b3104c9ce0255e32c6b61ea652a4e0f629abf74e85801",
+          "text": "When enabled, `include_trace` includes trace information with the support ticket submission."
+        },
+        "title": {
+          "provenance": "agent_proposed",
+          "sourceHash": "bf8f0ff2bddb4d22b2fc21a81dc436e66a54c6f9e9baf91f5ea249d872680765",
+          "text": "Required title of the support ticket, passed as `title`."
+        }
+      },
+      "support#upload_attachment": {
+        "content_type": {
+          "provenance": "agent_proposed",
+          "sourceHash": "13a0d9a1db39c36b59e6440a915bcbdb3a11ee8f253bd7fe3713f599c6e3401a",
+          "text": "Optional content type for the uploaded attachment, passed as `content_type`."
+        },
+        "file_path_or_bytes": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b895513dfed448dc11095364388ac8adebd68d1dddf4396a603d8736ad5a3dcc",
+          "text": "The `file_path_or_bytes` attachment content, supplied as a filesystem path or a bytes-like object (`str | os.PathLike[str] | bytes | bytearray | memoryview`)."
+        },
+        "filename": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2101799de6f3daf55bac6b9e02357731c55e162e0b0e5dd4b25787b42018bc66",
+          "text": "The optional `filename` for the uploaded attachment (`str | None`, default `null`)."
+        },
+        "ticket_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c1d472f9d3112b0597d6a0b9c654c0539ee02e4ea7a3d66c33cde346d2f55bb3",
+          "text": "The `ticket_id` of the existing ticket that receives the uploaded attachment."
+        }
+      }
+    }
+  }
+}
