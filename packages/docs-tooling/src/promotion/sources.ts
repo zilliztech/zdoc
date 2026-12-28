@@ -172,7 +172,7 @@ function navigation(files: Map<string, string>, catalog: FeatureCatalog, issues:
 
 // A shared receipt has one channel, but the compiler gates each product route
 // independently and keeps paired moves and navigation-only retirements live.
-function productRoutes(compiled: TocCompileResult) {
+export function productRoutes(compiled: TocCompileResult) {
   const next = new Set(compiled.expectedChannelRoutes.nextRoutes)
   const retired = new Set(compiled.expectedChannelRoutes.retiredRoutes)
   const routes = new Map<string, Partial<Record<TocTarget, CloudReleaseChannel>>>()
