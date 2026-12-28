@@ -10,7 +10,7 @@ const { loadTypeScript } = require('../lib/load-typescript')
 const { compareReports, steps } = require('./replay-feature-guides-compare')
 const { verifyReferenceHistory } = require('./replay-feature-guides')
 const root = path.resolve(__dirname, '../..')
-const { FEATURE_RELEASE_TOOL_PATHS, SHARED_DOCS_TOOL_PATHS, planGuidesIncrementalPublish } = loadTypeScript(
+const { FEATURE_RELEASE_TOOL_PATHS, SHARED_DOCS_TOOL_PATHS, REFERENCE_REVIEW_COMPANIONS, planGuidesIncrementalPublish } = loadTypeScript(
   path.join(root, 'packages/docs-tooling/src/toc/core/incremental-plan.ts'))
 const tools = new Set(FEATURE_RELEASE_TOOL_PATHS)
 const review = 'packages/docs-tooling/src/shared-docs/core/cloud-adjudication.ts'
@@ -220,6 +220,15 @@ test('the planner and engine exempt exactly the same two files already outside t
     assert.equal(isNonGuidesFetchProfilePath(file, 'blob'), true, file)
     assert.equal(planGuidesIncrementalPublish({ changedPaths: [file] }).route, 'tooling-only')
     assert.deepEqual(engine.productionEngineFiles([{ path: file }]), [])
+  }
+  for (const file of REFERENCE_REVIEW_COMPANIONS) {
+    assert.equal(isNonGuidesFetchProfilePath(file, 'blob'), true, file)
+    assert.equal(planGuidesIncrementalPublish({ changedPaths: [review, file] }).route, 'tooling-only', file)
+  }
+  for (const file of ['scripts/rest-upstream/build-refresh-pr-body.js',
+    'packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.js']) {
+    assert.equal(isNonGuidesFetchProfilePath(file, 'blob'), false, file)
+    assert.equal(planGuidesIncrementalPublish({ changedPaths: [review, file] }).en.rebuildAll, true, file)
   }
   const neighbor = 'packages/docs-tooling/src/shared-docs/core/cloud-next.ts'
   assert.equal(isNonGuidesFetchProfilePath(neighbor, 'blob'), true)
