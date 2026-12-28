@@ -14,8 +14,9 @@ function fixtureRoot() {
   fs.writeFileSync(path.join(root, '01-widget-v2.json'), JSON.stringify({
     openapi: '3.0.1',
     info: {title: 'API', version: '1'},
-    tags: [{name: 'Widgets (V2)'}, {name: 'Legacy'}, {name: 'Milvus Only', 'x-include-target': ['milvus']}],
+    tags: [{name: 'Widgets (V2)'}, {name: 'Preview (V2)'}, {name: 'Legacy'}, {name: 'Milvus Only', 'x-include-target': ['milvus']}],
     paths: {
+      '/v2/preview': {post: {tags: ['Preview (V2)'], 'x-next-channel': 'include'}},
       '/v2/widgets': {
         get: {
           tags: ['Widgets (V2)'],
@@ -37,7 +38,10 @@ function fixtureRoot() {
     },
     components: {
       schemas: {
-        Widget: {type: 'object', properties: {child: {$ref: '#/components/schemas/Widget'}}},
+        Widget: {type: 'object', properties: {
+          child: {$ref: '#/components/schemas/Widget'},
+          previewOnly: {type: 'string', 'x-next-channel': 'include', 'x-include-target': ['zilliz']},
+        }},
         Unused: {type: 'string'},
       },
     },
@@ -92,6 +96,19 @@ test('emits only the primary spec for the Chinese site', () => {
     assert.doesNotMatch(artifacts[0].bytes, /"x-[a-z]/);
   } finally {
     fs.rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('all four served files contain only current operations, tags and fields', t => {
+  const fragmentRoot = fixtureRoot();
+  t.after(() => fs.rmSync(fragmentRoot, {recursive: true, force: true}));
+  const artifacts = ['en', 'zh-CN'].flatMap(site => buildOpenApiStaticAssets({site, fragmentRoot}));
+  assert.equal(artifacts.length, 4);
+  for (const {bytes, lang} of artifacts) {
+    const spec = JSON.parse(bytes);
+    assert.deepEqual(Object.keys(spec.paths), ['/v2/widgets'], lang);
+    assert.deepEqual(spec.tags.map(tag => tag.name), ['Widgets (V2)'], lang);
+    assert.doesNotMatch(bytes, /previewOnly|x-next-channel/, lang);
   }
 });
 

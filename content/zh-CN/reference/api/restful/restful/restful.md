@@ -90,7 +90,7 @@ curl --request GET \
 {/* openapi-downloads:start */}
 ## OpenAPI 规范
 
-下载 Zilliz Cloud 的 OpenAPI 规范（V2）：
+下载 Zilliz Cloud 当前已发布版本的 OpenAPI 规范（V2）。
 
 - [Zilliz Cloud OpenAPI 规范（V2）](/openapi/zilliz-v2.json)
 {/* openapi-downloads:end */}

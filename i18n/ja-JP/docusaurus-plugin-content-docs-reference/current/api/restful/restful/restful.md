@@ -62,7 +62,7 @@ Zilliz Cloud では、control plane を使用して clusters と関連リソー�
 {/* openapi-downloads:start */}
 ## OpenAPI 仕様
 
-Zilliz Cloud の OpenAPI 仕様（V2）は次のリンクからダウンロードできます。
+Zilliz Cloud で現在公開中のバージョンの OpenAPI 仕様（V2）をダウンロードできます。
 
 - [Zilliz Cloud OpenAPI 仕様（V2）](/openapi/zilliz-v2-ja-JP.json)
 {/* openapi-downloads:end */}
