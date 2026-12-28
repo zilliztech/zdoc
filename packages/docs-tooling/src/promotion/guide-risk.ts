@@ -64,7 +64,7 @@ function placements(view: TocGuidesControlPlaneView) {
         const channel = item.customProps?.channel ?? 'current'
         if (item.type === 'link') {
           const route = sidebar + ':' + item.href.split('#')[0]
-          const link = { parent, key: item.key, siblings, channel, label: item.label }
+          const link: Position & { label: string } = { parent, key: item.key, siblings, channel, label: item.label }
           links.set(route, [...(links.get(route) ?? []), link])
         }
         positions.set(id, [...(positions.get(id) ?? []), { parent, key: item.key, siblings, channel }])
