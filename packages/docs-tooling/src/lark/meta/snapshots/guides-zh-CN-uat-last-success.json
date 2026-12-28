@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-28T07:06:23.093Z",
+  "generated_at": "2026-12-28T07:17:24.481Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -5171,7 +5171,7 @@
         "group": "guides",
         "page": "lindera-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer",
-        "inputs_sha256": "dfd9b402c7f899f0aed2ff015a07a96dfd284435ac0d7e908fbaa32235ec411f",
+        "inputs_sha256": "0aa3ac2796cd0af1c30cce691c3f3dc99dae4a7e336e304e90e17b2695ef702a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/lindera-tokenizer.json"
       }
     },
@@ -13127,7 +13127,7 @@
         "group": "guides",
         "page": "release-notes-2602",
         "page_url": "tutorials/get-started/release-notes/release-notes-2602",
-        "inputs_sha256": "b708470f28b7f76ff04ccc4304f8646ae0eee42f7a7a803bb25879ebf155ffc5",
+        "inputs_sha256": "d8145c17a58e1957f74d1e5d92cd5b2dba7f706e405b5449ff2773e2064cf41a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2602.json",
         "publish": [
           {
@@ -20957,7 +20957,7 @@
         "group": "guides",
         "page": "lindera-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer",
-        "inputs_sha256": "dfd9b402c7f899f0aed2ff015a07a96dfd284435ac0d7e908fbaa32235ec411f",
+        "inputs_sha256": "0aa3ac2796cd0af1c30cce691c3f3dc99dae4a7e336e304e90e17b2695ef702a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/lindera-tokenizer.json"
       }
     },
@@ -28272,7 +28272,7 @@
         "group": "guides",
         "page": "release-notes-2602",
         "page_url": "tutorials/get-started/release-notes/release-notes-2602",
-        "inputs_sha256": "b708470f28b7f76ff04ccc4304f8646ae0eee42f7a7a803bb25879ebf155ffc5",
+        "inputs_sha256": "d8145c17a58e1957f74d1e5d92cd5b2dba7f706e405b5449ff2773e2064cf41a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2602.json",
         "publish": [
           {

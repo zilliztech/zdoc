@@ -236,6 +236,8 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 <table>
    <tr>
      <th><p>参数名称</p></th>
@@ -254,6 +256,180 @@ curl --request POST \
      <td><p>分词后应用的分词器级别过滤器列表。每个过滤器是一个包含以下字段的对象：</p><ul><li><p><code>kind</code>：过滤器类型。支持的值：</p><ul><li><p><code>korean_stop_tags</code>：移除匹配指定韩语词性标签的 token。</p></li><li><p><code>japanese_stop_tags</code>：移除匹配指定日语词性标签的 token。</p></li></ul></li><li><p><code>tags</code>：要过滤的词性标签列表。可用的标签取决于 <code>kind</code> 的值：</p><ul><li><p>对于 <code>korean_stop_tags</code>：使用准确的标签代码（如 <code>JKS</code>、<code>JKO</code>、<code>SF</code>）。韩语标签需要精确匹配。基于世宗标注体系的完整标签列表请参见 <a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera 韩语 stop tags 源码</a>。</p></li><li><p>对于 <code>japanese_stop_tags</code>：对于 <code>japanese_stop_tags</code>：使用准确的标签代码（如 <code>助詞,格助詞</code>、<code>助詞,係助詞</code>、<code>助動詞</code>）。日语标签需要精确匹配。完整的标签列表（IPADIC）请参见<a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">日语词性标签参考</a>。</p></li></ul></li></ul></td>
    </tr>
 </table>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>参数名称</p></th>
+     <th><p>参数描述</p></th>
+   </tr>
+   <tr>
+     <td><p><code>type</code></p></td>
+     <td><p>分词器类型。该值固定为 <code>"lindera"</code>。</p></td>
+   </tr>
+   <tr>
+     <td><p><code>dict_kind</code></p></td>
+     <td><p>用于定义词汇的字典。取值范围如下：</p><ul><li><p><code>ko-dic</code>：韩语 - 韩语词形学字典 (<a href="https://bitbucket.org/eunjeon/mecab-ko-dic">MeCab Ko-dic</a>)</p></li><li><p><code>ipadic</code>：日语 - 标准词形学字典 (<a href="https://taku910.github.io/mecab/">MeCab IPADIC</a>)</p></li><li><p><code>ipadic-neologd</code>：日语 - 新词字典（扩展版）- 包含新词和专有名词 (<a href="https://github.com/neologd/mecab-ipadic-neologd">IPADIC NEologd</a>)</p></li><li><p><code>unidic</code>：日语 UniDic（扩展版）- 学术标准字典，包含详细的语言学信息 (<a href="https://clrd.ninjal.ac.jp/unidic/">UniDic</a>)</p></li><li><p><code>cc-cedict</code>：中文普通话（繁体/简体）- 社区维护的中英字典 (<a href="https://cc-cedict.org/wiki/">CC-CEDICT</a>)</p></li></ul></td>
+   </tr>
+   <tr>
+     <td><p><code>filter</code></p></td>
+     <td><p>分词器级别的过滤器列表，在分词后应用。每个过滤器都是一个对象，包含：</p><ul><li><p><code>kind</code>：过滤器类型。支持的值：</p><ul><li><p><code>korean_stop_tags</code>：删除匹配指定韩语 POS 标签的 token。</p></li><li><p><code>japanese_stop_tags</code>：删除匹配指定日语 POS 标签的 token。</p></li></ul></li><li><p><code>tags</code>：要过滤掉的 POS 标签列表。可用标签取决于 <code>kind</code>：</p><ul><li><p>对于 <code>korean_stop_tags</code>：使用精确的标签代码（例如，<code>JKS</code>、<code>JKO</code>、<code>SF</code>）。韩语标签需要精确匹配。有关基于 Sejong 标签集的完整列表，请参阅 <a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera 韩语停用标签来源</a>。</p></li><li><p>对于 <code>japanese_stop_tags</code>：使用精确的标签代码（例如，<code>助詞,格助詞</code>、<code>助詞,係助詞</code>、<code>助動詞</code>）。日语标签需要精确匹配。有关完整列表（IPADIC），请参阅 <a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">日语 POS 标签参考</a>。</p></li></ul></li></ul></td>
+   </tr>
+   <tr>
+     <td><p><code>sentence_split_chars</code></p></td>
+     <td><p>一个可选的单字符列表，用于在词形分析前将输入文本拆分为句子。每个条目都是一个单字符字符串，例如 <code>["。", "！"]</code>。分隔符会保留，因此 token 偏移量与输入保持一致。如果省略，则应用默认集合 <code>["。", "、", "\n", "\t"]</code>。从此列表中移除某个字符后，包含该字符的字典条目可以作为单个 token 匹配，而不会被拆分。值必须是单字符字符串数组；多字符字符串会被拒绝。</p></td>
+   </tr>
+</table>
+
+默认情况下，`lindera` 分词器会在 `。`、`、`、换行符 (`\n`) 和制表符 (`\t`) 处将输入文本拆分为句子，然后分别分析每个句子。当默认边界不适合您的数据时（例如，为了将标点保留在字典条目内），请使用 `sentence_split_chars`。以下配置将日语文本的分句符设置为句号、感叹号、问号和换行符：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        # highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        # highlight-end
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+  analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+      put("type", "lindera");
+      put("dict_kind", "ipadic");
+      // highlight-start
+      put("sentence_split_chars", Arrays.asList("。", "！", "？", "\n"));
+      // highlight-end
+  }});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]interface{}{
+      "tokenizer": map[string]interface{}{
+          "type":      "lindera",
+          "dict_kind": "ipadic",
+          // highlight-start
+          "sentence_split_chars": []string{"。", "！", "？", "\n"},
+          // highlight-end
+      },
+  }
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use serde_json::json;
+
+let analyzer_params = json!({
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        // highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        // highlight-end
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "lindera"},
+        {"dict_kind", "ipadic"},
+        // highlight-start
+        {"sentence_split_chars", {"。", "！", "？", "\n"}},
+        // highlight-end
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        // highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        // highlight-end
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using System.Collections.Generic;
+
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "lindera",
+        ["dict_kind"] = "ipadic",
+        ["sentence_split_chars"] = new List<object> { "。", "！", "？", "\n" }
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "analyzerParams": "{\"tokenizer\":{\"type\":\"lindera\",\"dict_kind\":\"ipadic\",\"sentence_split_chars\":[\"。\",\"！\",\"？\",\"\\n\"]}}",
+    "text": ["東京スカイツリーの最寄り駅はとうきょうスカイツリー駅です。"]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="说明">
+
+`sentence_split_chars` 中的每个条目都必须是一个仅包含一个字符的字符串。在创建 Analyzer 时，非数组值、非字符串条目或多字符字符串都会被拒绝，并返回验证错误。
+
+</Admonition>
+
+</NextChannel>
 
 在定义了 `analyzer_params` 后，您可以在定义 Collection Schema 时将其应用到 VARCHAR 类型的字段上。Zilliz Cloud 将会根据 Analyzer 的设置对该字段的内容进行分词和过滤。更多详情，可参考[使用示例](./analyzer-overview)。
 

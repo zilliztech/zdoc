@@ -760,7 +760,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
-      "sha256": "b735413d506cf22ec5f375893a3f00e80c5b25ef7696fbe2460db2a5036ad1ac",
+      "sha256": "25d882e2cd8f26dd3caa2c953638ef45cb7ac1756e2212526b23635e659890be",
       "docToken": "zh-lindera-tokenizer",
       "revisionId": null
     },
@@ -2428,7 +2428,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer.md",
-      "sha256": "ab7eb939251f08cb4653481343164ee853f07d53a9a6baa3699bf33e12792651",
+      "sha256": "5c44945c7aa81c1721701ee55d58a9b1a57ea3dd71042e02320b3381ba15d367",
       "docToken": "zh-lindera-tokenizer",
       "revisionId": null
     },

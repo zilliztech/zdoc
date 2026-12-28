@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "f984964a42a8ffe0d85da2e1982a46c90d6c3be8",
-  "dev_baseline_sha": "bc8f77ab040c7cbe88bccd8b6076f37b07247f09",
+  "last_published_master_sha": "9bd9389f0d4b0848dc6eb5bebf0c2cdee1adea05",
+  "dev_baseline_sha": "de24e3a44ab5c4570a7237fd3433895f6e06ce1d",
   "route": "guides-only",
   "sites": {
     "en": {
@@ -19,8 +19,8 @@
       "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "alter-external-collection-schema",
-        "json-indexing"
+        "lindera-tokenizer",
+        "release-notes-2602"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
@@ -29,5 +29,5 @@
       }
     }
   },
-  "updated_at": "2026-12-28T07:08:13.918Z"
+  "updated_at": "2026-12-28T07:19:01.356Z"
 }

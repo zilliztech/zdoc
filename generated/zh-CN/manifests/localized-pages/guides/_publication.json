@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "5d4aca309a1d10144cf250c7c461eed95b24bcf1d3687d7033fe1c82f2cafef3",
+  "effective_sha256": "52e811d1bbac3e407e6842e170afeabdadf20d3e39db8911c1f4532cd36d6f44",
   "pages": [
     {
       "page": "access-control-overview",
@@ -963,7 +963,7 @@
       "page": "lindera-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/lindera-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/lindera-tokenizer.json",
-      "output_sha256": "ab7eb939251f08cb4653481343164ee853f07d53a9a6baa3699bf33e12792651"
+      "output_sha256": "5c44945c7aa81c1721701ee55d58a9b1a57ea3dd71042e02320b3381ba15d367"
     },
     {
       "page": "linear-decay",
