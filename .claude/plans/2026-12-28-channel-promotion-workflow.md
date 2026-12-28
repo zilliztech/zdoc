@@ -56,6 +56,7 @@
 | 评论命令执行器 | `shared-docs-proposals-adjudicate.yml`、`cloud-only-upstream-adjudicate.yml` | 只接受 PR 评论 |
 | 审批门禁 | `write-review-approval.yml` | 已是 master 必需检查；目前接受任意有写权限的审批人 |
 | 通道视图拆分 | `cloud-docs/core/project-channel.ts` 的 `projectCurrentNext` | 只处理 Markdown 中的 `<NextChannel>` 和代码通道指令 |
+| 差异展示 | `localized-docs/core/pr-body.ts` 的 `extractChannelDiffSections`、`buildSingleFileEnglishDiff` | 为单页中文翻译 PR 编写，渲染文案固定在 `renderPrBody` 中 |
 | Feature 与旧标记清单 | `features/adapters/audit.ts` 的 `auditRelease` | 只覆盖英文 Guides |
 | 同步候选预演 | `scripts/docs-workflow/rehearse-sync-candidate.js` | 目前只在 `pull_request` 事件触发的 `site-validation` 中运行 |
 | Guides 发布状态 | dev 上的 `generated/guides-publish-state.json` | 只覆盖 Guides |
@@ -87,7 +88,7 @@
 执行器：鉴权 → 校验快照 → 确定范围 → 检查依赖 → 生成补丁 → 验证 → 新建或更新提升 PR
             │
             ▼
-PR：变更报告 + 预览 ──► 白名单用户 Approve 当前 head ──► 人工合入 master
+PR 正文：变更报告与小节对照 ──► 白名单用户 Approve 当前 head ──► 人工合入 master
             │
             ▼
 现有 master→dev 同步 ──► watchdog 确认 dev 产物
@@ -411,12 +412,37 @@ bindings:
 - 单个特性超过摘要页容量（每步 1 MiB）时，把报告写成 Markdown 文件，存入专用分支 `channel-promotion-reports`。链接指向固定提交。
 - 现有工作流只监听 `master` 和 `dev` 的推送，写报告分支不会触发它们。
 
-报告内容：
+展示方式参照中文翻译审校 PR（例如 #2867），这类 PR 的正文由 `localized-docs/core/pr-body.ts` 生成。报告依次包含：
 
-- 报告对应的 master、dev 提交，PR 报告还要写明 PR head。
-- 按单元列出页面、变化类型（新增、修改、删除）和适用范围。
-- 每个页面一个折叠区块，用 `diff` 代码块展示正文差异。
-- REST 参数等结构化变化用表格列出前后的值。
+1. **结论和入口**：涉及的单元数量和需要确认的事项数量，附上受影响页面的源文件链接。
+2. **需要确认的事项**：阻塞原因、自动添加的 `<NextChannel>`、未分组的提升项等。每项链接到源文件对应行，展开后可以查看依据。
+3. **来源和自动检查**：折叠显示 master 和 dev 提交，PR 报告还要写明 PR head，以及依赖检查和验证结果。
+4. **变更摘要**：表格列出页面、小节、所属单元、变化类型（新增、修改、删除）和适用范围。
+5. **逐行 diff**：每页一个折叠的 `diff` 代码块，标题标出增删行数。30 行以内默认展开，超过 200 行时截断。
+6. **小节对照**：按页面分组，只列出有差异的小节。每节折叠，展开后上下显示两个版本的渲染内容。
+
+```markdown
+<details>
+<summary>展开对照差异小节：限制 (`#limits`)（Prod vs UAT）</summary>
+
+**Prod（当前版）**
+
+……
+
+**UAT（下一版）**
+
+……
+
+</details>
+```
+
+- 某一侧没有这个小节时，显示“（此小节无内容）”。小节超过 60 行时截断，并链接到完整内容。
+- 整页新增或整页删除时，用一个折叠区块展示整页内容。
+- 同一页面有多个待发布 feature 时，对照只体现当前分组或当前选中单元的变化，其他待发布内容在两侧都保持 current 的状态。
+- REST 生成页面的正文只有 `<RestSpecs>` 组件，参数等结构化变化用表格列出前后的值，接口和参数描述按两个版本对照。
+- `<Tabs>`、`<Admonition>` 等 MDX 组件在 GitHub 上会显示成原始标签，展示时把标签名转成普通文字。相对链接和图片改成指向固定提交的完整地址。
+
+实现上复用 `pr-body.ts` 导出的 `extractChannelDiffSections` 和 `buildSingleFileEnglishDiff`。前者比较任意两份 Markdown，清单和 PR 报告都能使用。通道视图取自生成后的页面正文（去掉 front matter），用 `projectCurrentNext` 拆分；需要直接读取带 `<Feature>` 的源文件时用 `projectFeatures`。渲染代码放在 `packages/docs-tooling/src/promotion/`，不修改 `localized-docs/`，避免触发全量重建。
 
 仓库是公开的，报告内容与 next 内容一样公开可见。
 
@@ -461,7 +487,7 @@ bindings:
 5. 对每个选中的单元调用对应的提升适配器，生成补丁。
 6. 处理指向未发布页面的链接，见 7.7。
 7. 在隔离目录应用补丁并验证。
-8. 写入提升 PR，生成变更报告和预览。
+8. 写入提升 PR，生成变更报告。`dry-run=true` 时把同一份报告写入这次运行的摘要页。
 
 ### 7.4 提升 PR
 
@@ -469,7 +495,7 @@ bindings:
 - 标签：`channel-promotion`、`awaiting-adjudication`。
 - 以草稿 PR 创建，作者为 `github-actions[bot]`，这样白名单里的发起人也能 Approve。
 - 全局只有一个打开的提升 PR。写入阶段使用固定并发组 `channel-promotion`，并像现有发布工作流一样设置 `queue: max`，避免连续命令被丢弃。
-- PR 正文列出已选单元、暂缓单元、改动文件、依赖检查、验证结果、变更报告链接和后续命令。
+- PR 正文直接展示 7.8 的变更报告，并列出已选单元、暂缓单元、改动文件和后续命令。
 
 每个执行器提交都在提交说明里记录完整的选择列表（分组、单元及其绑定）和评论 ID。分组之后新增的内容不会自动加入，执行器只提示有新增内容，等待用户确认。更新已有 PR 时，执行器读取这份列表，应用新的选择，在 PR 原来的 master 基线上重新生成完整结果，再追加一个快进提交。如果 PR 上有人工提交，或者已选分组涉及的文件在 master 上已经变化，就停止并说明原因。
 
@@ -508,15 +534,15 @@ bindings:
 - 存在需要人工处理的链接时，本次提升被阻止，并列出这些链接。
 - 变更报告列出每一处自动添加的标签。
 
-### 7.8 变更报告与预览
+### 7.8 变更报告
 
 清单比较 current 和 next，PR 报告比较提升前和提升后的 current。
 
 - 用提升前后的源文件分别生成受影响页面。Guides 复用 `cloud-docs`、`shared-docs`、`localized-docs` 的构建命令，reference 复用各手册的生成器。
-- 报告列出选中和暂缓的单元、受影响页面、语言和产品范围、每页差异、依赖检查和验证结果。
+- 报告沿用 6.5 的格式，小节对照的两侧分别标为“提升前（当前版）”和“提升后”。报告还列出选中和暂缓的单元、受影响页面、语言和产品范围。
+- 报告直接写进 PR 正文。超过 PR 正文 65536 个字符的上限时，正文保留结论、需要确认的事项和变更摘要，完整报告写入 `channel-promotion-reports` 分支，并在正文中附上固定提交的链接。
 - 报告绑定 PR 的 head 提交。选择范围或补丁变化后重新生成。
-- P3 同时生成受影响页面提升前后的截图，存入 `channel-promotion-reports` 分支，在报告中直接显示。
-- 可直接浏览的预览站点放到后续阶段，需要另行解决托管和访问控制。
+- 不生成页面截图。完整的页面效果由 P9 的预览站点提供，需要另行解决托管和访问控制。
 
 ## 8. 各来源的提升适配器
 
@@ -606,7 +632,7 @@ watchdog 对最近合入的提升 PR 检查 dev 产物：
 - Guides：`generated/guides-publish-state.json` 的 `last_published_master_sha` 已包含该 PR 的合入提交。
 - REST、CLI、Terraform、Cloud SDK：`generated/<site>/manifests/<手册>-derivation.json` 的 `toolingSha` 已包含该 PR 的合入提交。
 - SDK 手册：`generated/en/manifests/shared-manuals/<手册>.json` 已反映提升后的配置。
-- 逐个检查目标页面，确认 dev 上的 current 视图与 PR 报告中的提升后视图一致。
+- 逐个检查目标页面，确认 dev 上的 current 视图与 PR 合入提交生成的提升后视图一致。
 - 同步或发布工作流失败时标记 `publication-failed`，附上失败原因和运行链接。恢复成功后改为 `verified-on-dev`。
 - `scripts/docs-workflow/guides-publication-timing.js` 只用于展示耗时，不作为发布证据。
 
@@ -619,7 +645,7 @@ watchdog 对最近合入的提升 PR 检查 dev 产物：
 | P0 前置处理 | 处理中文 `use-collection-from-a-dedicated-cluster-as-data-source` 未加标记的段落；确认 `current-promotion` 工作树中的改动如何处理 | 独立内容 PR |
 | P1 只读清单 | 全部来源的扫描器、current 与 next 差异、`promotion inventory` 命令、每日 watchdog、清单 issue 和差异报告 | 2–3 个 PR |
 | P2 分组 | 分组、Release Unit、依赖和提升记录的 schema 与校验；把存量内容归入分组 | 1–2 个工具 PR + 1 个配置 PR |
-| P3 命令与 PR | 执行器、`only` / `exclude`、依赖检查、链接处理、变更报告、截图预览、审批门禁和 dev 追踪；先接入 Feature、TOC、现有 REST 标记和 CLI 代码指令 | 4–5 个 PR |
+| P3 命令与 PR | 执行器、`only` / `exclude`、依赖检查、链接处理、变更报告、审批门禁和 dev 追踪；先接入 Feature、TOC、现有 REST 标记和 CLI 代码指令 | 4–5 个 PR |
 | P4 写作默认值 | 写作助手更新和新页面检查 | 1 个 PR |
 | P5 REST 暂存 | `x-next-channel` 替换写法、描述标签、运行时投影、刷新写入和下载输出 | 3 个 PR |
 | P6 CLI、Terraform、Cloud SDK | `channelSegments`、生成器输出、一致性检查和刷新流程 | 3 个 PR |
@@ -640,7 +666,7 @@ P3 上线时用仓库变量 `CHANNEL_PROMOTION_WRITE_ENABLED` 控制写入。先
 | StructArray Projection 跨两个英文页面 | 识别共用 `stage` 的影响范围和 SaaS / BYOC 差异 | P1、P3 |
 | Zilliz Studio 跨 Guides 和 REST | 可以整体提升，也可以排除部分单元 | P3 |
 | 只提升 Studio Overview，不提升 Quickstart | 指向 Quickstart 的内容被加上 `<NextChannel>`，提升 Quickstart 时自动去掉 | P3 |
-| 修改提升 PR 的发布范围 | 变更报告、预览和验证结果随之更新 | P3 |
+| 修改提升 PR 的发布范围 | 变更报告、小节对照和验证结果随之更新 | P3 |
 | 同一特性分两次提升 | 清单保留已完成和剩余内容，不重复提升 | P3 |
 | 提升 PR 合入后 dev 生成失败 | 清单显示失败状态，恢复后标记完成 | P3 |
 
@@ -651,7 +677,7 @@ P3 上线时用仓库变量 `CHANNEL_PROMOTION_WRITE_ENABLED` 控制写入。先
 - REST 新增接口和参数默认进入 next，已有参数的修改分 current 和 next 两个版本，统一使用 `x-next-channel`，见 5.4。
 - 所有 reference 手册纳入分组提升，支持按页面和按段落提升，见 4.4。
 - 引入可选的 Release Unit，发布时用 `only` 和 `exclude` 调整范围。
-- 清单和 PR 提供可直接打开的差异报告。
+- 清单和 PR 提供可直接打开的差异报告，展示方式参照 #2867，见 6.5 和 7.8。
 - 指向未发布页面的链接自动加上 `<NextChannel>`。
 - 保留提升记录，并追踪到 dev 产物验证成功。
 
