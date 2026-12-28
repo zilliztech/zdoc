@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "jieba-tokenizer",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/jieba-tokenizer.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/jieba-tokenizer.json",
-    "file_sha256": "2d33f113d3cb77760d8bcbec28a7314ce5d8f2ecd5adfa8f945ea7c7dc3eb4ba",
+    "file_sha256": "4c59c423f170d053487a7674e290ea929eae2f87acc9767cfa7ebfd0c75a0c88",
     "channels": {
       "current_sha256": "8fe761cc595521fc92e8936981c6b9edb66f023a61b67e643dcc8e1a6fdf95dc",
-      "next_sha256": "8fe761cc595521fc92e8936981c6b9edb66f023a61b67e643dcc8e1a6fdf95dc"
+      "next_sha256": "0732abdbb0046e338ab6dbac3e8c9f4015212b0249955c65df6352de43f0951c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1d8b9ad3c9925cf9002fc5b6cbd93c3e2efc0cef1ef08759e10df8902ae067fa",
+    "source_sha256": "fba4768d46b4e73f093175b2d6a49bcfdbea750ffaddf4ed1b81f0acd9dc5d5f",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-21T04:04:16.084Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -121,8 +121,8 @@
     },
     {
       "anchor": "custom-configuration",
-      "en_sha256": "b93221e890253aa951b0e1e1c2ed1e3a78916a433fc92ea3b70f2f22893630c0",
-      "zh_sha256": "1da1699b6a30f22f9c5a0b2047280a6d906e45c81a99c8d796b325135f1238e7",
+      "en_sha256": "e22fec213a4e471ac24c7d3f8c63b4d09166f05f335a8487e76fa4054eaa83d0",
+      "zh_sha256": "091bc0caebe53050be9a9b10ba6bc88d9871f26c27a233a5ece781ab96da0740",
       "code_blocks": [
         {
           "lang": "python",
@@ -145,7 +145,7 @@
           "en_sha256": "5c0c12c5bfcd9e5f2dac0cb6d7bb6d1d404f048e2327c6a4248da889bba5d850"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "e84ddfb0017fee59b6a3369ec9af75eb92d1116afd142435c26ffdcc16498927"
         },
@@ -221,7 +221,7 @@
     },
     {
       "anchor": "verification-using-run_analyzer",
-      "en_sha256": "cf3da6de1e82e43f513b487ca8803ba88ff65392144437742079c415cef0143b",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "37d6fb706c5d97ae9ded63da01d0303e645096c7d220073a1a73ddef07a67028",
       "code_blocks": [
         {
