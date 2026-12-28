@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "minhash-lsh",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/index/vector-index/minhash-lsh.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/minhash-lsh.json",
-    "file_sha256": "fdc54e5552ac4bfd17b675624292d12e3515c3acc5bdf8eabf62f72981dd1e8c",
+    "file_sha256": "64be7912180f900c859a73b3b00360e7dbbf5a3f839bc658ee43483b188d5d5f",
     "channels": {
       "current_sha256": "5b82e21f3d7bb23a825e1b315c98aeea30c66d144c7048774afd00fe7cac02f1",
-      "next_sha256": "5b82e21f3d7bb23a825e1b315c98aeea30c66d144c7048774afd00fe7cac02f1"
+      "next_sha256": "3dc1100b1f2a2f57ad89aff7ab2eaa0538739f9aa2100457b82236bffc6797a3"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "d17001e4e194909fbc82d0d3a2b1d205427a0ddc4731d9670e2aad912b6ce898",
+    "source_sha256": "913c3ccb325d37e9ba36225f755ece6db742ffafe0c57395fe5cb65dc9bf79ac",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:13.696Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -459,14 +459,14 @@
     },
     {
       "anchor": "index-building-params",
-      "en_sha256": "254025bf15c6c2a0bb37e1d4cc779f24440568eb7590124e3650b39ce81552d5",
-      "zh_sha256": "f4997c9cc5f9c035adc6a3edd9ef213a71a5afd11ce77485ebb92d38631c4f8e",
+      "en_sha256": "490a2795d2796ef74c9f9614ff21511ae3fc171494350de48191b252ddd8b491",
+      "zh_sha256": "d2049e5e3d0204d0405d3ad3bde817720972bd9a8af92bfb18162654f36b4ee4",
       "code_blocks": []
     },
     {
       "anchor": "index-specific-search-params",
-      "en_sha256": "8247d861ece7f14fafdeeb72f60d899c1d10c168fe8b32b41471184a0b2d7a35",
-      "zh_sha256": "ae7967fdf2be093a32a7211117e127901130e0af29c4e8a54d3e54fa00b80762",
+      "en_sha256": "67702a21a200df0fc123a4371778a6580d4e375d39a076df73306cc9e9477c5f",
+      "zh_sha256": "ec0b83a72301100f977f6bab614b66747c6ffdb8ed97c3578a6c2c4625e64efe",
       "code_blocks": []
     }
   ]
