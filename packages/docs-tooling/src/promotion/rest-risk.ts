@@ -52,11 +52,37 @@ function omitField(value: unknown, path: string[]) {
 
 function remainingSamples(op: Node, changes: Use[]) {
   const result: Record<string, unknown> = {}
+  // A property hint already includes its own examples. Schema roots, array
+  // items and combinator branches have no separate entry in the source scan.
+  function schemaSamples(node: unknown, path: string[], property = false) {
+    if (!object(node)) return
+    if (!property) {
+      if ('example' in node || 'examples' in node) {
+        result[JSON.stringify(path)] = [node.example, node.examples]
+      }
+      const translations = node['x-i18n']
+      if (object(translations)) for (const [lang, text] of Object.entries(translations)) {
+        if (object(text) && 'example' in text) result[JSON.stringify([...path, 'x-i18n', lang])] = text.example
+      }
+    }
+    if (object(node.properties)) for (const [key, child] of Object.entries(node.properties)) {
+      schemaSamples(child, [...path, 'properties', key], true)
+    }
+    for (const key of ['items', 'additionalProperties', 'not']) {
+      if (node[key]) schemaSamples(node[key], [...path, key])
+    }
+    for (const key of ['allOf', 'oneOf', 'anyOf']) {
+      const branches = node[key]
+      if (Array.isArray(branches)) branches.forEach((child, i) => schemaSamples(child, [...path, key, String(i)]))
+    }
+  }
   function add(body: unknown, ...location: string[]) {
     if (!object(body) || !object(body.content)) return
     for (const [mime, media] of Object.entries(body.content)) {
-      if (!object(media) || !('example' in media || 'examples' in media)) continue
+      if (!object(media)) continue
       const prefix = [...location, 'content', mime, 'schema']
+      schemaSamples(media.schema, prefix)
+      if (!('example' in media || 'examples' in media)) continue
       const copy = structuredClone({ example: media.example, examples: media.examples })
       for (const use of changes) {
         if (!prefix.every((key, i) => key === use.location[i])) continue
@@ -66,7 +92,7 @@ function remainingSamples(op: Node, changes: Use[]) {
           for (const sample of Object.values(copy.examples)) if (object(sample)) omitField(sample.value, path)
         }
       }
-      result[JSON.stringify(prefix)] = copy
+      result[JSON.stringify([...location, 'content', mime])] = copy
     }
   }
   add(op.requestBody, 'requestBody')
@@ -85,11 +111,14 @@ function advice(uses: Use[], views: PageCheck[], downloads: AssetCheck[], valid:
   const uncertain = gap || [...views, ...downloads].some(check => check.status === 'unverified')
   const mismatch = [...views, ...downloads].some(check => check.status === 'leak' || check.status === 'mismatch')
   const sample = views.some(view => !view.local?.current.definition && view.local?.current.example)
-  const hazard = !valid || exposed || sample || mismatch
+  const staged = new Set(uses.filter(use => !use.current).map(locator))
+  const overlap = kind === 'parameter' && views.some(view => staged.has(view.locator) && view.local?.current.definition)
+  const hazard = !valid || exposed || sample || overlap || mismatch
   const status: RestRiskItem['status'] = hazard || !added.length ? 'review' : uncertain ? 'unverified' : 'preview'
   const reason = [added.length ? '新增 REST 定义或引用' : '已有定义、必填关系或示例变更，仅提示',
     exposed && '预览限制未生效', !valid && '字段标记缺少 Zilliz 专用范围',
-    sample && '当前版页面示例可能提前公开', mismatch && '产物与预期不符', uncertain && '来源或产物证据不足，待核实',
+    sample && '当前版页面示例可能提前公开', overlap && '当前版同名参数的基础 URL 范围重叠',
+    mismatch && '产物与预期不符', uncertain && '来源或产物证据不足，待核实',
     status === 'preview' && '提交内页面投影及适用下载符合预览限制'].filter(Boolean).join('。')
   let fix = '请核对全部引用方与必填关系，保留作者修订的示例，冲突或示例含义变化交作者确认。'
   if (!added.length) fix += '已上线纠错可共用定义，未上线行为请保留现有定义并另列待办。'

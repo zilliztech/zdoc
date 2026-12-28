@@ -406,3 +406,74 @@ it('does not match a page missing one of several intended base URL tabs', () => 
   const { review } = evidence(post, lang => lang === 'en-US' ? { ...post, 'x-base-urls': tabs['x-base-urls'].slice(0, 1) } : post)(old)
   expect(review().items[0].views.map(v => v.status)).toEqual(['mismatch', 'matched', 'matched'])
 })
+
+it('uses the runtime language filter on named examples and the generator filter on arrays', () => {
+  const sample = { 'x-include-langs': ['zh-CN'], value: { future: 'private-example' } }
+  const media = body(schema({ future: field }), { examples: { demo: sample } })
+  const old = { ...op, 'x-include-langs': ['en-US'] }
+  const post = { ...old, requestBody: media, responses: { 200: media },
+    parameters: [param('normal'), param('future', include)],
+    'x-request-examples': [{ 'x-include-langs': ['zh-CN'], query: 'future=2' }] }
+  const { review, toolingSha } = evidence(post, () => ({ ...post, 'x-request-examples': [] }))(old)
+  const result = review()
+  const fields = result.items.filter(item => item.kind === 'property')
+  expect(fields).toHaveLength(2)
+  for (const item of fields) {
+    expect(item.status).toBe('review')
+    expect(item.views).toMatchObject([{ language: 'en-US', status: 'leak',
+      local: { current: { example: true } }, actual: { current: { example: true } } }])
+  }
+  expect(result.items.find(item => item.uses[0].parameter?.name === 'future')?.status).toBe('preview')
+  expect(review(toolingSha).items.filter(item => item.kind === 'property').every(item => item.reason.includes('示例'))).toBe(true)
+  expect(JSON.stringify(result)).not.toContain('private-example')
+})
+
+it('detects overlapping public parameters on a stale page even when the exact staged variant is present', () => {
+  const old = { ...op, ...tabs, 'x-base-urls': [...tabs['x-base-urls'], { key: 'extra' }] }
+  const staged = param('future', { ...include, 'x-base-url-target': ['cluster', 'on-demand-compute'] })
+  const post = { ...old, parameters: [staged] }
+  const peers = [
+    { 'x-base-url-target': ['on-demand-compute', 'cluster'] },
+    {},
+    { 'x-base-url-target': ['extra', 'on-demand-compute'] },
+  ]
+  const { review, commit } = evidence(post, lang => ({ ...post, parameters: [
+    param('future', { ...peers[locales.indexOf(lang)], required: true }), staged,
+  ] }))(old)
+  const [item] = review().items
+  expect(item.status).toBe('review')
+  expect(item.views.map(v => v.status)).toEqual(['leak', 'leak', 'leak'])
+  expect(item.views.every(v => !v.local?.current.definition && v.actual?.current.definition && v.actual.current.required)).toBe(true)
+  const safe = { ...post, parameters: [staged, param('future', tab('extra')),
+    param('future', { in: 'header' }), param('future', { 'x-include-target': ['milvus'] })] }
+  const clean = commit(Object.fromEntries(locales.map((lang, i) => [pages[i], page(safe, lang)])))
+  expect(review(clean).items[0].status).toBe('preview')
+})
+
+it('checks an unrestricted staged parameter against public siblings even without committed pages', () => {
+  const old = { ...op, ...tabs, parameters: [param('future', tab('on-demand-compute'))] }
+  const post = { ...old, parameters: [...old.parameters, param('future', include)] }
+  const { review, toolingSha } = evidence(post)(old)
+  for (const result of [review(), review(toolingSha)]) {
+    const item = result.items.find(row => row.change === 'added')!
+    expect(item.status).toBe('review')
+    expect(item.views.every(v => v.local?.current.definition)).toBe(true)
+    expect(item.reason).toContain('当前版')
+  }
+})
+
+it('keeps independent primitive and nested schema example edits alongside staged parameters and fields', () => {
+  const post = (value: string, added = false) => ({
+    ...op, parameters: added ? [param('sortBy', include)] : [],
+    requestBody: body(schema(added ? { future: field } : {})),
+    responses: { 200: body({ type: 'string', example: value }) },
+  })
+  const mixed = evidence(post('after-private', true))(post('before-private')).review()
+  expect(mixed.items.map(item => item.kind).sort()).toEqual(['operation', 'parameter', 'property'])
+  expect(mixed.items.find(item => item.kind === 'operation')).toMatchObject({ change: 'updated', status: 'review' })
+  expect(JSON.stringify(mixed)).not.toContain('private')
+  const nested = (value: string, added = false) => ({ ...op, parameters: added ? [param('sortBy', include)] : [],
+    requestBody: body({ oneOf: [{ type: 'string', 'x-i18n': { 'zh-CN': { example: value } } }] }) })
+  expect(evidence(nested('after', true))(nested('before')).review().items.map(i => i.kind).sort()).toEqual(['operation', 'parameter'])
+  expect(evidence(post('same', true))(post('same')).review().items.map(i => i.kind).sort()).toEqual(['parameter', 'property'])
+})
