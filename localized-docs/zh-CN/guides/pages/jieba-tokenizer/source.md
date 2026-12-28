@@ -370,6 +370,8 @@ export analyzerParams='{
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 <table>
    <tr>
      <th><p>参数名称</p></th>
@@ -398,7 +400,50 @@ export analyzerParams='{
    </tr>
 </table>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<table>
+   <tr>
+     <th><p>参数名称</p></th>
+     <th><p>参数描述</p></th>
+     <th><p>默认值</p></th>
+   </tr>
+   <tr>
+     <td><p><code>type</code></p></td>
+     <td><p>分词器类型，在使用 jieba 分词器时，该值为 <code>"jieba"</code>。</p></td>
+     <td><p><code>"jieba"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>dict</code></p></td>
+     <td><p>Analyzer 在分析文本时可以参考的词汇表，以字典的形式提供。内置的字典包括：</p><ul><li><p><code>"_default_"</code>：加载引擎内置的简体中文词典。详情请参见 <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">dict.txt</a>。</p></li><li><p><code>"_extend_default_"</code>：加载 <code>"_default_"</code> 中的所有内容，并额外补充繁体中文词典。详情请参见 <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">dict.txt.big</a>。</p><p>您还可以将内置词典与任意数量的自定义词典混用。示例：<code>["_default_", "结巴分词器"]</code>。</p></li></ul></td>
+     <td><p><code>["_default_"]</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>mode</code></p></td>
+     <td><p>分词模式。可选值：</p><ul><li><p><code>"exact"</code>：尝试以最精确的方式对句子进行分词，非常适合文本分析。</p></li><li><p><code>"search"</code>：在精确模式的基础上进一步切分长词以提高召回率，适合搜索引擎分词。</p><p>更多信息请参见 <a href="https://github.com/fxsjy/jieba">Jieba GitHub 项目</a>。</p></li></ul></td>
+     <td><p><code>"search"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>hmm</code></p></td>
+     <td><p>布尔标志，指示是否启用隐马尔可夫模型（HMM），用于对词典中未收录的词语进行概率分词。</p></td>
+     <td><p><code>true</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>position_mode</code></p></td>
+     <td><p>在兼容 Milvus v3.0.x 的集群上可用。控制 Token 位置的计算方式，这会影响短语匹配和邻近匹配。可选值：</p><ul><li><p><code>"char"</code>：按 Unicode 字符计数位置；每个 Token 占据与其字符数相同的位置数。</p></li><li><p><code>"token"</code>：按生成的 Token 计数位置；每个 Token 占据一个位置。要求 <code>mode</code> 为 <code>"exact"</code>：search 模式会生成重叠的 Token，无法表达基于 Token 的位置，因此将 <code>"token"</code> 与 <code>"search"</code> 组合会在 Schema 校验时失败。</p></li></ul></td>
+     <td><p><code>"char"</code></p></td>
+   </tr>
+</table>
+
+在 `"char"` 模式（默认）下，每个 Token 的位置是其在输入中的字符偏移量；在 `"token"` 模式下，位置是连续的 Token 索引。Analyzer 设置在创建字段时即固定，因此请在导入数据之前选择相应模式。
+
+</NextChannel>
+
 在定义了 `analyzer_params` 后，您可以在定义 Collection Schema 时将其应用到 VARCHAR 类型的字段上。Zilliz Cloud 将会根据 Analyzer 的设置对该字段的内容进行分词和过滤。更多详情，可参考[使用示例](./analyzer-overview)。
+
+{/* This section is published to both Cloud manuals, so the heading stays product-neutral. */}
 
 ## 使用示例\{#examples}
 

@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "range-search",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/search-and-query/range-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/range-search.json",
-    "file_sha256": "5d4232b5f59be97f0385a6168f87b09f63e99a98e979f79ab4b7ddb332bbd26b",
+    "file_sha256": "28d05cd55ff8d2f5d49558613b1375742dbee8d98036dc17fc5779189cf159d1",
     "channels": {
       "current_sha256": "6e9c49620e7d392f31fe2462812358f8fb60270156c039444d4eb71a292ff9a7",
-      "next_sha256": "6e9c49620e7d392f31fe2462812358f8fb60270156c039444d4eb71a292ff9a7"
+      "next_sha256": "b451ac790d150332fe332532d93b790ee2ac9f286bf30cfa6f1f070fb30bed52"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2e1ea9bcfe7f3870146ce7d64cace813606fc038cf890888a301dd526388c817",
+    "source_sha256": "7eaf2ccd7602ff9ac3d0d9f103d2984568e4679ef9dfb376b5b501603b4f2044",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:35.534Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "examples",
-      "en_sha256": "70fcc9dd64ff88f28e5acd9c0253751be64bb5169c6cf9cd050b1038d29b39cc",
-      "zh_sha256": "3ccd853c57d5858bff0e621615a77c58729f22a69eb44b1ecd4df7dc8de29249",
+      "en_sha256": "4e1482d6ec0d48ac7b10a20bcda78c4526cadafcc7fdb40a602a40d055195781",
+      "zh_sha256": "1d1b51c1673f3de9175727b65e9c5c6ed87c714ed971daad9512e06370e50594",
       "code_blocks": [
         {
           "lang": "python",
@@ -58,7 +58,7 @@
           "en_sha256": "dbd58d756a2f80a6ba8418016d0bce931535e951e8c042e036d6975828f60ab0"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "6e674da527d7ea9f8829556da354132b0577c6cb07bf01888a0d0d2861b1f160"
         },
@@ -81,8 +81,73 @@
           "lang": "shell",
           "customized_for_zh": false,
           "en_sha256": "c94c5847e85e2d204874871f5126e71855335e4d7d6c966953bde4bac95e7cd5"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "4e481abc16530f9c96a2a450ccb8c8d163f9e12fd0b4bb5319583b706dcb599d"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "64e442fd16bedd6459ec804616203e815d1d81e9d547c3181f4fdbf4ee475fab"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "4b761cc2b34e57bfdfaa78382d2bf9ed0a976acadb325ede60fc78646b312c28"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "dbd58d756a2f80a6ba8418016d0bce931535e951e8c042e036d6975828f60ab0"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "6e674da527d7ea9f8829556da354132b0577c6cb07bf01888a0d0d2861b1f160"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "b2dcf4b37ad7cc264a6c664f59ab32ac0168e21d414fe965a7921c04d302b5ec"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "c182c678133325dd9080b34ac516d45e80718121785be4a9960024b375ac37a6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "287e415c39294cce8144f30ee2ebf9313ae67e9284b0def47efe0f094733935e"
+        },
+        {
+          "lang": "shell",
+          "customized_for_zh": false,
+          "en_sha256": "c94c5847e85e2d204874871f5126e71855335e4d7d6c966953bde4bac95e7cd5"
         }
       ]
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+      "sha256": "5d4232b5f59be97f0385a6168f87b09f63e99a98e979f79ab4b7ddb332bbd26b"
+    },
+    "items": [
+      {
+        "id": "d8d3512dee98",
+        "section": "examples",
+        "verdict": "uncertain",
+        "reason": "缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+          "sha256": "28d05cd55ff8d2f5d49558613b1375742dbee8d98036dc17fc5779189cf159d1"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "1d1b51c1673f3de9175727b65e9c5c6ed87c714ed971daad9512e06370e50594"
+      }
+    ]
+  }
 }

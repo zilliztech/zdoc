@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "load-release-collections",
-    "dev_commit": "3aa195ab15ecbfbeda3fce24c5669741ea99c475",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/collection/load-release-collections.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/load-release-collections.json",
-    "file_sha256": "21e06c2d477bb27c6792758d7b2e4cc56aa7cef49b4559501c7615150f05c97d",
+    "file_sha256": "ea5958dfceec76f0325e9ec43a048b05c2865e13188bc9b18983ed6c23108bdb",
     "channels": {
       "current_sha256": "96bc275a19a4022c56d40dbbee3fb276294f37f07cf76c54d0369a862181c070",
-      "next_sha256": "96bc275a19a4022c56d40dbbee3fb276294f37f07cf76c54d0369a862181c070"
+      "next_sha256": "809f592605d63c2015871edda2de75c8d84d072dff688a60002bf77d5d210093"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "fae7164ff3001e880c64ce518be11d9861e1cddf3363dbfbe704201edfacd76c",
+    "source_sha256": "a86c090231f83243e08e68140facd33f037149cf762505e6685c2fe569765dea",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T01:53:17.593Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "load-collection",
-      "en_sha256": "7f76ca8ea0cd89875f8b68eb9fb663ca976f75d3d4be51f6543fb0291491aea4",
-      "zh_sha256": "4a57ac28fe348a3bfa664cf92222ae2a0a311ff2b02b0a2c44e288c2fc1a1a8b",
+      "en_sha256": "937d0ee29559424183acb546124c6bcebb52b9ac1edcc474a4998b0569221920",
+      "zh_sha256": "49922f48320d35c27c9c26dc97cff0a621c69c64c2ab873e440996a321702b0a",
       "code_blocks": [
         {
           "lang": "python",
@@ -52,7 +52,7 @@
           "en_sha256": "175fd100cea8a55e6503687b2f5cbd20325f6d399f11727a8033f5d03e1af86d"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "cc14d394522efcef448f6e45ca9e2ffdbd0824d580194900b0b312f0f9b0a4cc"
         },
@@ -122,7 +122,7 @@
     },
     {
       "anchor": "release-collection",
-      "en_sha256": "2e82c35975e26a8ee9bee394dec1a9f0ab46ffa52a262e4d000200d92ccfb91e",
+      "en_sha256": "0803fd44670e5c723ffe31bd7b69ed5a7b66265f0bc5b5a71b8c2c32910bb5ef",
       "zh_sha256": "0ad68f7b4384579c3236a5a686e40ea5ce7a6144e6b2617a5a008973f526ce98",
       "code_blocks": [
         {

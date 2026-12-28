@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2605",
-    "dev_commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2605.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2605.json",
-    "file_sha256": "1c52780aa01972941ddbb4722acbccdc70e2e67a8f31f2cf9a1b70ba4cb9f7c8",
+    "file_sha256": "14afc1aa94f45b4ee8754937b6dd7f44a88fad22fd9df11d4e2bb918b3bec812",
     "channels": {
-      "current_sha256": "91dff20f71c846921d0e6f6f810cd113de6f017b5ea84c966913aa55e52f7afb",
-      "next_sha256": "91dff20f71c846921d0e6f6f810cd113de6f017b5ea84c966913aa55e52f7afb"
+      "current_sha256": "2330c876e1b4c2366815db946575b9714ed35e22c26a3cbdc2b91f5974414262",
+      "next_sha256": "2330c876e1b4c2366815db946575b9714ed35e22c26a3cbdc2b91f5974414262"
     }
   },
   "zh_reviewed": {
     "source_sha256": "f6e9285eba76ba0ee5738107a870dec60dd38b4cbe08da5ec7f2ebd6aa5baf6b",
     "reviewed_pr": 2704,
-    "updated_at": "2026-12-24T01:10:17.171Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -62,5 +62,25 @@
       "zh_sha256": "7d832ce1b5f067195ec0a8c39c0a71b3483a867a07c40ce132adaca58444f553",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
+      "sha256": "1c52780aa01972941ddbb4722acbccdc70e2e67a8f31f2cf9a1b70ba4cb9f7c8"
+    },
+    "items": [
+      {
+        "id": "06ab29e81765",
+        "section": "byoc-multi-dataplane-support",
+        "verdict": "uncertain",
+        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "observed_en": {
+          "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+          "sha256": "14afc1aa94f45b4ee8754937b6dd7f44a88fad22fd9df11d4e2bb918b3bec812"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }
