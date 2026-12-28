@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 ComputeProxy/Prepare 准备集群，并返回连接到该集群的 SparkSession。
 
-若要在固定集群大小上运行，请传入 `executor_cu`（1、2、4 或 8）以及 `executor_count`。省略 `driver_cu` 时，其默认值为 `executor_cu`；省略这三个参数则使用服务默认值。退出 ``with client.spark.connect() as spark:`` 块只会关闭本地 Spark 会话，并保持热状态的远程集群继续运行。若要在退出时自动停止远程配套集群，请使用 ``client.spark.cluster()``。
+要在固定集群规模上运行，请同时传入 `executor_cu`（1、2、4 或 8）和 `executor_count`。省略 `driver_cu` 时，它默认为 `executor_cu`；全部三个参数都省略则使用服务默认值。退出 `with client.spark.connect() as spark:` 块仅关闭本地 Spark 会话，并保持热远程集群继续运行。若要在退出时自动停止远程伴生集群，请使用 `client.spark.cluster()`。
 
 ## 请求语法\{#request-syntax}
 

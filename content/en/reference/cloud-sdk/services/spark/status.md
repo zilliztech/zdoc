@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Read the current Spark cluster status via ComputeProxy/Status without creating a cluster.
 
-Returns ``ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)``
+Returns `ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)`
 when no active Spark cluster exists for the caller. Does not require PySpark installed.
 
 ## Request syntax\{#request-syntax}

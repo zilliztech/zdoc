@@ -613,6 +613,42 @@ test('runRefresh: --apply prunes overlay and provenance keys for pages the relea
     }
 })
 
+test('the bootstrap seeds RST inline literals as MDX single-backtick code spans and leaves fences untouched', async () => {
+    const fixture = setupFixture()
+    try {
+        const next = readJson(path.join(fixture.root, 'next-skeleton.json'))
+        const acl = requireService(next, 'acl')
+        const method = requireMethod(acl, 'list_widget_links')
+        method.docstring = [
+            'List ``widget_links`` entries for the caller.',
+            '',
+            'Pass ``client.acl`` credentials when available:',
+            '',
+            '```',
+            'keep `` fenced',
+            '```',
+        ].join('\n')
+        fs.writeFileSync(path.join(fixture.root, 'next-skeleton.json'), `${JSON.stringify(next, null, 2)}\n`)
+        const staged = path.join(fixture.root, 'staged-meta-rst')
+        const {bootstrapFromSkeleton} = await import(pathToFileURL(path.join(LANE_ROOT, 'scripts', 'bootstrap-from-skeleton.mjs')).href)
+        bootstrapFromSkeleton({skeleton: path.join(fixture.root, 'next-skeleton.json'), restMeta: REST_META, verifiedAt: NOW.toISOString(), out: staged, nextChannel: 'include'})
+        const seeded = readJson(path.join(staged, 'services', 'acl', 'list_widget_links.json'))
+        assert.equal(seeded.summary, 'List `widget_links` entries for the caller.')
+        assert.equal(
+            seeded.docstring,
+            [
+                'Pass `client.acl` credentials when available:',
+                '',
+                '```',
+                'keep `` fenced',
+                '```',
+            ].join('\n'),
+        )
+    } finally {
+        fs.rmSync(fixture.root, {recursive: true, force: true})
+    }
+})
+
 test('installMetaTree installs fragments, then the shared files, then the skeleton, and the lock last', async () => {
     const fixture = setupFixture()
     try {

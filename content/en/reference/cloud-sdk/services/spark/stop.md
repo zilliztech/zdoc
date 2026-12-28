@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Immediately stop the remote companion Spark cluster and close the local SparkSession.
 
-The call is idempotent: if no active Spark companion cluster is running, it returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``. Afterward, calling ``connect()`` starts a fresh cluster, allowing a new CU size to be chosen if desired.
+The call is idempotent: if no active Spark companion cluster is running, it returns `StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)`. Afterward, calling `connect()` starts a fresh cluster, allowing a new CU size to be chosen if desired.
 
 ## Request syntax\{#request-syntax}
 

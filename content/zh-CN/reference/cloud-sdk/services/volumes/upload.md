@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 将本地文件或目录上传到托管卷，支持分片传输和重试。
 
-省略 ``exact_path`` 时，上传行为遵循 ``zilliz volume cp`` 和 ``s3 cp`` 的尾斜杠约定。如果将单个文件上传到非空且不以 ``/`` 结尾的目标（例如 ``"volume://vol/dir/file.parquet"`` 或 ``remote_path="dir/file.parquet"``），该文件会被直接写入该确切对象键。相反，空目标、以 ``/`` 结尾的目标（``"dir/"``）或目录源会将 ``remote_path`` 视为目录前缀。设置 ``exact_path=True`` 或 ``exact_path=False`` 可覆盖推断出的行为。
+省略 `exact_path` 时，上传行为遵循 `zilliz volume cp` 和 `s3 cp` 的尾部斜杠约定。如果将单个文件上传到不带尾部 `/` 的非空目标（例如 `"volume://vol/dir/file.parquet"` 或 `remote_path="dir/file.parquet"`），则该文件会直接写入该确切对象键。相反，空目标、以 `/` 结尾的目标（`"dir/"`）或目录源会将 `remote_path` 视为目录前缀。设置 `exact_path=True` 或 `exact_path=False` 以覆盖推断出的行为。
 
 ## 请求语法\{#request-syntax}
 

@@ -19,11 +19,11 @@ displayed_sidebar: cloudSdkSidebar
 
 将 Ray Data 数据集写入托管的 Dedicated 或 Kite 集合。
 
-集群会调用无参数的数据集工厂。省略 schema 以追加到现有集合，或提供序列化的 Milvus CollectionSchema 字节来恢复新集合。写入通过服务快照和 Milvus 批量导入执行，该方式适用于批量加载，而不是高频小批量流式写入。
+集群会调用无参数的数据集工厂。省略 schema 可追加到现有集合，或提供序列化的 Milvus CollectionSchema 字节以恢复新集合。写入通过服务快照和 Milvus 批量导入执行，适用于批量加载，而非高频小批量流式写入。
 
-数据集列名和 Arrow 类型必须与目标集合 schema 匹配。稠密浮点向量列必须使用 Arrow ``float32`` 元素（例如 ``pyarrow.FixedSizeListArray`` 或 ``pyarrow.list_(pyarrow.float32(), dim)``）；通过 ``ray.data.from_items`` 创建的 Python ``float`` 列表默认是 ``double``，会被拒绝，而不会进行隐式收窄。
+数据集列名和 Arrow 类型必须与目标集合 schema 匹配。稠密浮点向量列必须使用 Arrow `float32` 元素（例如 `pyarrow.FixedSizeListArray` 或 `pyarrow.list_(pyarrow.float32(), dim)`）；通过 `ray.data.from_items` 创建的 Python `float` 列表默认为 `double`，会被拒绝，不会进行隐式收窄。
 
-超时以秒为单位覆盖该操作。已超时的提交仍可能完成。重试前请检查 Milvus 作业。结果会报告作业、行数和清理状态。
+超时以秒为单位覆盖该操作。超时的提交仍可能完成。重试前请检查 Milvus 作业。结果会报告作业、行数和清理状态。
 
 ## 请求语法\{#request-syntax}
 

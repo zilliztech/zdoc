@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 リモートのコンパニオン Spark クラスターを直ちに停止し、ローカルの SparkSession を閉じます。
 
-この呼び出しは冪等です。アクティブな Spark コンパニオンクラスターが実行されていない場合、``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)`` を返します。その後 ``connect()`` を呼び出すと新しいクラスターが起動し、必要に応じて新しい CU サイズを選択できます。
+この呼び出しは冪等です。アクティブな Spark コンパニオンクラスタが実行されていない場合、`StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)` を返します。その後 `connect()` を呼び出すと新しいクラスタが起動するため、必要に応じて新しい CU サイズを選択できます。
 
 ## Request syntax\{#request-syntax}
 

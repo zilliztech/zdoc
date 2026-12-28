@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 ComputeProxy/Prepare を介してクラスターを準備し、それに接続された SparkSession を返します。
 
-固定のクラスターサイズで実行するには、`executor_cu`（1、2、4、または 8）を `executor_count` と一緒に指定します。`driver_cu` を省略した場合、デフォルトは `executor_cu` です。3 つすべてを省略するとサービスのデフォルトが使用されます。``with client.spark.connect() as spark:`` ブロックを終了すると、ローカルの Spark セッションのみが閉じられ、ウォーム状態のリモートクラスターは実行されたままになります。終了時にリモートコンパニオンクラスターを自動的に停止するには、``client.spark.cluster()`` を使用します。
+クラスタサイズを固定して実行する場合は、`executor_cu`（1、2、4、または 8）を `executor_count` とともに渡します。`driver_cu` を省略するとデフォルトは `executor_cu` になります。3 つすべてを省略するとサービスデフォルトが使用されます。`with client.spark.connect() as spark:` ブロックを抜けると、ローカルの Spark セッションのみが閉じられ、ウォームなリモートクラスタは稼働したまま維持されます。終了時にリモートのコンパニオンクラスタを自動的に停止するには、`client.spark.cluster()` を使用してください。
 
 ## Request syntax\{#request-syntax}
 

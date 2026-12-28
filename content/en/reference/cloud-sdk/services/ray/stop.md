@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Immediately stop the remote companion Ray cluster and close the local Ray Client session.
 
-The operation is idempotent: when no Ray companion cluster is active, it returns ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``. A later call to ``connect()`` starts a fresh cluster, allowing a different CU size to be selected if desired.
+The operation is idempotent: when no Ray companion cluster is active, it returns `StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)`. A later call to `connect()` starts a fresh cluster, allowing a different CU size to be selected if desired.
 
 ## Request syntax\{#request-syntax}
 

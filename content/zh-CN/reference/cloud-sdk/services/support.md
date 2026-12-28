@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "零摩擦的 Support Portal 工单提交客户端，挂载于 ``client.support``。 | Cloud"
+description: "挂载于 `client.support` 的零门槛 Support Portal 工单提交客户端。 | Cloud"
 sidebar_position: 509
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # support
 
-零摩擦的 Support Portal 工单提交客户端，挂载于 ``client.support``。
+挂载于 `client.support` 的零门槛 Support Portal 工单提交客户端。
 
 ## 客户端\{#client}
 

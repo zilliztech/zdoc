@@ -9,7 +9,7 @@
   "order": 177,
   "clientClass": "NotebooksClient",
   "summary": "Clone an existing Notebook's cells, compute spec, and default environment into a new Notebook.",
-  "docstring": "Omit ``folder_id`` (and leave ``to_root=False``) to keep the source Notebook's folder.\nPass ``to_root=True`` (or ``folder_id=\"\"``) to clone into the project root.",
+  "docstring": "Omit `folder_id` (and leave `to_root=False`) to keep the source Notebook's folder.\nPass `to_root=True` (or `folder_id=\"\"`) to clone into the project root.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.clone(\n        notebook_id=\"nb-xxxxxxxx\",\n        name=\"my-resource\",\n    )",
   "signatureClass": "NotebooksClient",

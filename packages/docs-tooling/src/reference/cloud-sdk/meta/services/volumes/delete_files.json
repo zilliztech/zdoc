@@ -9,7 +9,7 @@
   "order": 479,
   "clientClass": "VolumesClient",
   "summary": "Synchronously delete a file or directory prefix inside a managed volume.",
-  "docstring": "Accepts explicit args or a ``volume://<volume_name>/<path>`` URI. For very large directories\nwhere the server hits its per-request time budget and returns ``truncated=True``, repeats the\nsynchronous batch delete call until all objects under the prefix are removed.",
+  "docstring": "Accepts explicit args or a `volume://<volume_name>/<path>` URI. For very large directories\nwhere the server hits its per-request time budget and returns `truncated=True`, repeats the\nsynchronous batch delete call until all objects under the prefix are removed.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.delete_files(\n        volume_name=\"incoming\",\n        prefix=\"samples/\",\n        dir=True,\n    )",
   "signatureClass": "VolumesClient",

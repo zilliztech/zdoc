@@ -9,7 +9,7 @@
   "order": 18,
   "clientClass": "NotebooksClient",
   "summary": "Clone a Notebook.",
-  "docstring": "Omit ``folder_id`` (and leave ``to_root=False``) to keep the source Notebook's folder.",
+  "docstring": "Omit `folder_id` (and leave `to_root=False`) to keep the source Notebook's folder.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.clone(\n        notebook_id=\"nb-xxxxxxxx\",\n        name=\"my-resource\",\n    )",
   "signatureClass": "NotebooksClient",

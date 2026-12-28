@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "``volume://<volume>/<path>.jar`` URI またはアーティファクトマッピングを使用して、Spark JAR バッチジョブを送信します。 | Cloud"
+description: "`volume://<volume>/<path>.jar` URI またはアーティファクトマッピングのいずれかを使用して、Spark JAR バッチジョブを送信します。 | Cloud"
 sidebar_position: 471
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_jar()
 
-``volume://<volume>/<path>.jar`` URI またはアーティファクトマッピングを使用して、Spark JAR バッチジョブを送信します。
+`volume://<volume>/<path>.jar` URI またはアーティファクトマッピングのいずれかを使用して、Spark JAR バッチジョブを送信します。
 
 ## Request syntax\{#request-syntax}
 

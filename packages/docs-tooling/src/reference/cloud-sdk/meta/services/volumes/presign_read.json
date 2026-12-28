@@ -8,7 +8,7 @@
   "title": "presign_read",
   "order": 491,
   "clientClass": "VolumesClient",
-  "summary": "Request a presigned read URL for a Volume file or ``volume://`` URI and return a PresignedReadObject.",
+  "summary": "Request a presigned read URL for a Volume file or `volume://` URI and return a PresignedReadObject.",
   "docstring": null,
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    obj = client.volumes.presign_read(\n        \"incoming\",\n        \"samples/records.parquet\",\n        expire_seconds=600,\n    )\n    data = obj.read_bytes()",

@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Context manager that connects to Ray and invokes stop() when the context exits.
 
-Choose this when a complete Ray phase should terminate the remote companion cluster as soon as the ``with`` block exits, which stops billing. To explore interactively while keeping the remote cluster warm across cells, use ``connect()`` instead.
+Choose this when a complete Ray phase should terminate the remote companion cluster as soon as the `with` block exits, which stops billing. To explore interactively while keeping the remote cluster warm across cells, use `connect()` instead.
 
 ## Request syntax\{#request-syntax}
 

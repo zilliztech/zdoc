@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 リモートのコンパニオン Ray クラスターを即座に停止し、ローカルの Ray Client セッションを閉じます。
 
-この操作は冪等です。Ray コンパニオンクラスターがアクティブでない場合、``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)`` を返します。後で ``connect()`` を呼び出すと新しいクラスターが起動し、必要に応じて別の CU サイズを選択できます。
+この操作は冪等です。アクティブな Ray コンパニオンクラスタがない場合、`StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)` を返します。その後 `connect()` を呼び出すと新しいクラスタが起動するため、必要に応じて別の CU サイズを選択できます。
 
 ## Request syntax\{#request-syntax}
 

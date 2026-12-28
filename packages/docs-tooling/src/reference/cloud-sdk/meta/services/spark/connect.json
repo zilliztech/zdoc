@@ -9,7 +9,7 @@
   "order": 444,
   "clientClass": "SparkDataClient",
   "summary": "Prepare the cluster via ComputeProxy/Prepare and return a connected SparkSession.",
-  "docstring": "To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.\ndriver_cu defaults to executor_cu. Omit all three to use the service default.\nExiting a ``with client.spark.connect() as spark:`` block only closes the local Spark\nsession (preserving the warm remote cluster); use ``client.spark.cluster()`` to stop\nthe remote companion cluster automatically on exit.",
+  "docstring": "To select a fixed cluster size, supply executor_cu (1, 2, 4, or 8) and executor_count.\ndriver_cu defaults to executor_cu. Omit all three to use the service default.\nExiting a `with client.spark.connect() as spark:` block only closes the local Spark\nsession (preserving the warm remote cluster); use `client.spark.cluster()` to stop\nthe remote companion cluster automatically on exit.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    # Requires the [spark] extra: pip install \"zilliz-sdk[spark]\"\n    spark = client.spark.connect(\n        executor_cu=2,\n        executor_count=2,\n    )\n    spark.read.parquet(\"volume://incoming/docs.parquet\").show()",
   "signatureClass": "SparkDataClient",

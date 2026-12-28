@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 Read the current Ray cluster status via ComputeProxy/Status without creating a cluster.
 
-Returns ``ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)``
+Returns `ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)`
 when no active Ray cluster exists for the caller. Does not require Ray installed.
 
 ## Request syntax\{#request-syntax}

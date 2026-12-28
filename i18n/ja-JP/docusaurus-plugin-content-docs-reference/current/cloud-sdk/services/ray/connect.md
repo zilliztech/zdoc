@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 50ms のバージョンプリフライト付きで ComputeProxy/Prepare を通じて Ray クラスターを準備し、その後 ray.init() を介して接続を確立します。
 
-固定クラスターサイズを使用するには、worker_cu（1、2、4、または 8）を worker_count と一緒に渡します。head_cu を指定しない場合、デフォルトは worker_cu になります。サービスデフォルトを使用するには、3 つの引数をすべて省略します。``with client.ray.connect() as ray_ctx:`` ブロックを抜けると、ローカルの Ray Client セッションのみが切断され、リモートクラスターはウォームな状態に保たれます。終了時にリモートのコンパニオンクラスターを自動的に停止するには、``client.ray.cluster()`` を使用します。
+クラスタサイズを固定する場合は、worker_cu（1、2、4、または 8）を worker_count とともに渡します。head_cu を指定しない場合、デフォルトは worker_cu になります。サービスデフォルトを使用するには 3 つの引数をすべて省略してください。`with client.ray.connect() as ray_ctx:` ブロックを抜けると、ローカルの Ray Client セッションのみが切断され、リモートクラスタはウォームな状態のまま維持されます。終了時にリモートのコンパニオンクラスタを自動的に停止するには、`client.ray.cluster()` を使用してください。
 
 ## Request syntax\{#request-syntax}
 

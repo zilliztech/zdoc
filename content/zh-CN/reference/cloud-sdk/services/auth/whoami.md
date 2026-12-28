@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "从 ``GET /v2/whoami`` 返回调用方身份、API 密钥类型和组织信息。 | Cloud"
+description: "返回来自 `GET /v2/whoami` 的调用方身份、API 密钥类型和组织信息。 | Cloud"
 sidebar_position: 496
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # whoami()
 
-从 ``GET /v2/whoami`` 返回调用方身份、API 密钥类型和组织信息。
+返回来自 `GET /v2/whoami` 的调用方身份、API 密钥类型和组织信息。
 
 ## 请求语法\{#request-syntax}
 

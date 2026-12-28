@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 通过 ComputeProxy/Status 读取当前 Spark 集群状态，而不创建集群。
 
-当调用方没有活跃的 Spark 集群时，返回 ``ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)``。不需要安装 PySpark。
+当调用方没有活跃的 Spark 集群时，返回 `ClusterStatus(state="STATUS_STATE_NOT_FOUND", exists=False, running=False, ...)`。不要求安装 PySpark。
 
 ## 请求语法\{#request-syntax}
 

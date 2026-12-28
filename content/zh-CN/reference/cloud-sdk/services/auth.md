@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "挂载在 ``client.auth`` 的身份检查辅助函数。 | Cloud"
+description: "挂载在 `client.auth` 下的身份信息检查辅助方法。 | Cloud"
 sidebar_position: 495
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # auth
 
-挂载在 ``client.auth`` 的身份检查辅助函数。
+挂载在 `client.auth` 下的身份信息检查辅助方法。
 
 ## 客户端\{#client}
 

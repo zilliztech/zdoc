@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 立即停止远程配套 Spark 集群并关闭本地 SparkSession。
 
-该调用是幂等的：如果没有正在运行的活动 Spark 配套集群，它返回 ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``。之后调用 ``connect()`` 会启动一个新集群，从而可按需选择新的 CU 大小。
+该调用是幂等的：如果没有活动的 Spark 伴生集群在运行，它返回 `StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)`。之后调用 `connect()` 会启动一个新集群，从而允许根据需要选择新的 CU 大小。
 
 ## 请求语法\{#request-syntax}
 

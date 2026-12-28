@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "ノートブックのコンピューティング仕様をアタッチまたは変更します。無料のデフォルト階層に戻すには ``None`` を渡します。 | Cloud"
+description: "Notebook にコンピュートスペックをアタッチするか変更します。無料のデフォルト階層に戻すには `None` を渡します。 | Cloud"
 sidebar_position: 260
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # set_spec()
 
-ノートブックのコンピューティング仕様をアタッチまたは変更します。無料のデフォルト階層に戻すには ``None`` を渡します。
+Notebook にコンピュートスペックをアタッチするか変更します。無料のデフォルト階層に戻すには `None` を渡します。
 
 ## Request syntax\{#request-syntax}
 

@@ -19,8 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 显式启动或确保调用方的 Spark 集群，而不打开本地 SparkSession。
 
-不需要在本地安装 PySpark。直连集群会保持运行并持续产生
-费用，直到通过 ``stop()`` 显式停止。传入 ``wait=False`` 可在初始 ``ComputeProxy/Prepare`` 调用后立即返回。
+不要求本地安装 PySpark。直连集群会保持运行并持续计费，直到通过 `stop()` 显式停止。传入 `wait=False` 可在初始 `ComputeProxy/Prepare` 调用后立即返回。
 
 ## 请求语法\{#request-syntax}
 

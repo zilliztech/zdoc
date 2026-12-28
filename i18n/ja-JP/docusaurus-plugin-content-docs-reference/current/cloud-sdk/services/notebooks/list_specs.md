@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Notebooks で利用可能なアクティブなコンピュート仕様を返します。``job_only=True`` の場合は有料の Job 仕様のみを返します。 | Cloud"
+description: "Notebooks で利用可能なアクティブなコンピュートスペック、または `job_only=True` の場合は有料の Job スペックのみを返します。 | Cloud"
 sidebar_position: 246
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # list_specs()
 
-Notebooks で利用可能なアクティブなコンピュート仕様を返します。``job_only=True`` の場合は有料の Job 仕様のみを返します。
+Notebooks で利用可能なアクティブなコンピュートスペック、または `job_only=True` の場合は有料の Job スペックのみを返します。
 
 ## Request syntax\{#request-syntax}
 

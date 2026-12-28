@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 立即停止远程配套 Ray 集群并关闭本地 Ray Client 会话。
 
-该操作是幂等的：当没有活动的 Ray 配套集群时，它返回 ``StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)``。之后调用 ``connect()`` 会启动一个新集群，从而可按需选择不同的 CU 大小。
+该操作是幂等的：当没有活动的 Ray 伴生集群时，它返回 `StopStatus(state="STOP_STATE_NOT_FOUND", stopped=False, ...)`。之后调用 `connect()` 会启动一个新集群，从而允许根据需要选择不同的 CU 大小。
 
 ## 请求语法\{#request-syntax}
 

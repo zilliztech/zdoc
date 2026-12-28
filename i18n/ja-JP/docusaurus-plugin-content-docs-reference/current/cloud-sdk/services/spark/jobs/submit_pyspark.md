@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "``volume://<volume>/<path>.py`` URI またはアーティファクトマッピングで定義された PySpark バッチジョブを起動します。 | Cloud"
+description: "`volume://<volume>/<path>.py` URI またはアーティファクトマッピングで定義された PySpark バッチジョブを起動します。 | Cloud"
 sidebar_position: 473
 sidebar_custom_props:
   channel: next
@@ -17,7 +17,7 @@ displayed_sidebar: cloudSdkSidebar
 
 # submit_pyspark()
 
-``volume://<volume>/<path>.py`` URI またはアーティファクトマッピングで定義された PySpark バッチジョブを起動します。
+`volume://<volume>/<path>.py` URI またはアーティファクトマッピングで定義された PySpark バッチジョブを起動します。
 
 ## Request syntax\{#request-syntax}
 

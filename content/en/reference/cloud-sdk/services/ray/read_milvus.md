@@ -8,7 +8,7 @@ added_since: false
 last_modified: false
 deprecate_since: false
 channel: next
-description: "Read a named snapshot and run ``transform(dataset)`` on the connected Ray cluster. | Cloud"
+description: "Read a named snapshot and run `transform(dataset)` on the connected Ray cluster. | Cloud"
 sidebar_position: 498
 sidebar_custom_props:
   channel: next
@@ -17,13 +17,13 @@ displayed_sidebar: cloudSdkSidebar
 
 # read_milvus()
 
-Read a named snapshot and run ``transform(dataset)`` on the connected Ray cluster.
+Read a named snapshot and run `transform(dataset)` on the connected Ray cluster.
 
 The service resolves the snapshot using your current permissions and the
 connected cluster's read grant. The cluster reads the resolved file with its
 workload identity. Return a small, serializable result such as a count or sample.
 
-Collections containing ``ARRAY<STRUCT>`` (``struct_array_fields``) are not
+Collections containing `ARRAY<STRUCT>` (`struct_array_fields`) are not
 currently supported.
 
 ## Request syntax\{#request-syntax}

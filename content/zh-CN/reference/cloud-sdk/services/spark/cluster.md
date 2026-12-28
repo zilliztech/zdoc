@@ -19,7 +19,7 @@ displayed_sidebar: cloudSdkSidebar
 
 上下文管理器，提供已连接的 SparkSession，并在离开代码块时调用 stop()。
 
-当完整的 Spark 阶段应在 ``with`` 块退出后立即终止远程配套集群以停止计费时，请使用此上下文管理器；若要进行跨单元格保持远程集群热状态的交互式探索，请改用 ``connect()``。
+当完整的 Spark 阶段应在 `with` 块退出时立即终止远程伴生集群（从而停止计费）时，请使用此上下文管理器；若要进行交互式探索并在跨单元格时保持热远程集群存活，请改用 `connect()`。
 
 ## 请求语法\{#request-syntax}
 

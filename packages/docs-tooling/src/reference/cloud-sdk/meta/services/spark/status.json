@@ -9,7 +9,7 @@
   "order": 503,
   "clientClass": "SparkDataClient",
   "summary": "Read the current Spark cluster status via ComputeProxy/Status without creating a cluster.",
-  "docstring": "Returns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``\nwhen no active Spark cluster exists for the caller. Does not require PySpark installed.",
+  "docstring": "Returns `ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`\nwhen no active Spark cluster exists for the caller. Does not require PySpark installed.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.status()",
   "signatureClass": "SparkDataClient",

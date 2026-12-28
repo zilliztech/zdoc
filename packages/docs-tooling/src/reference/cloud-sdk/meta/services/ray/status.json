@@ -9,7 +9,7 @@
   "order": 500,
   "clientClass": "RayDataClient",
   "summary": "Read the current Ray cluster status via ComputeProxy/Status without creating a cluster.",
-  "docstring": "Returns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``\nwhen no active Ray cluster exists for the caller. Does not require Ray installed.",
+  "docstring": "Returns `ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)`\nwhen no active Ray cluster exists for the caller. Does not require Ray installed.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.ray.status()",
   "signatureClass": "RayDataClient",
