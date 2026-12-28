@@ -74,7 +74,7 @@ pnpm --silent docs-tooling promotion inventory \
 ```bash
 dev=$(git rev-parse origin/dev)
 for site in en zh-CN ja-JP; do
-  git show "$dev:generated/$site/manifests/rest-derivation.json" > /dev/null
+  git show "${dev}:generated/$site/manifests/rest-derivation.json" > /dev/null
 done
 ```
 
