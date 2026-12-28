@@ -30,6 +30,8 @@ it('reviews the entire branch, even if the last commit only makes a correction',
   expect(result).toMatchObject({ base, head, guides: { issues: [] } })
   expect(result.guides.items.map((r: { kind: string }) => r.kind).sort()).toEqual(['body', 'new-page'])
   const summary = inventoryCommand(root, [...args, '--format', 'markdown'])
+  expect(result.scope).toMatchObject({ target: base, open: { complete: false, candidates: [] } })
+  expect(summary).toContain('特性归属')
   expect(result.rest.items).toHaveLength(2)
   expect(summary).toContain('POST /v2/demo')
   expect(summary).toContain('offset')
@@ -40,7 +42,7 @@ it('reviews the entire branch, even if the last commit only makes a correction',
   expect(summary).toContain('channel: next')
   expect(summary).not.toMatch(/CONFIDENTIAL|@team|correction|typo|PRIVATE|BAD/)
   expect(git(['status', '--porcelain'])).toEqual('')
-  for (const invalid of [['--approve'], ['--base', base], ['--format', 'html'], ['--write']]) {
+  for (const invalid of [['--approve'], ['--target', 'master'], ['--open-prs', ''], ['--base', base], ['--format', 'html'], ['--write']]) {
     expect(() => inventoryCommand(root, [...args, ...invalid])).toThrow()
   }
   expect(() => inventoryCommand(root, ['review', '--base', 'master', '--head', head])).toThrow()
@@ -52,15 +54,18 @@ it('runs a single advisory review on writing PRs with read-only credentials and 
   expect(w.on.pull_request.branches).toEqual(['master'])
   expect(w.on.pull_request.paths).toContain('packages/docs-tooling/src/reference/rest/meta/openapi/**')
   expect(w.on.pull_request.paths).toContain('config/guides/en/**')
-  expect(w.permissions).toEqual({ contents: 'read' })
+  expect(w.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' })
   expect(Object.keys(w.jobs)).toEqual(['review'])
   const job = w.jobs.review
   expect(job['continue-on-error']).toBe(true)
-  expect(job.steps[0].with).toMatchObject({ ref: '$' + '{{ github.event.pull_request.head.sha }}',
+  expect(job.steps[0].uses).toBe('actions/github-script@v8')
+  expect(job.steps[1].with).toMatchObject({ ref: '$' + '{{ github.event.pull_request.head.sha }}',
     'persist-credentials': false, 'fetch-depth': 0 })
   const script = job.steps.at(-1).run
   expect(script).toContain('git merge-base')
   expect(script).toContain('promotion review')
+  expect(script).toContain('--target "$BASE"')
+  expect(script).toContain('--open-prs')
   expect(script).toContain('GITHUB_STEP_SUMMARY')
   expect(script).not.toContain('$' + '{{')
   expect(JSON.stringify(w)).not.toMatch(/secrets\.|github.token|issues:|pull_request_target|upload-artifact|: write/)

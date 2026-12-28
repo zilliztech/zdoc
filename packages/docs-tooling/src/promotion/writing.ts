@@ -2,19 +2,24 @@ import { parseArgs } from 'node:util'
 import { pinned } from './git-reader.ts'
 import { restRisk } from './rest-risk.ts'
 import { locator, route } from './rest-risk-sources.ts'
+import { readOpenDefinitions } from './open-definitions.ts'
+import { scopeSummary, writingScope } from './writing-scope.ts'
 import { guideRisk } from './guide-risk.ts'
 
 function options(args: string[]) {
-  const usage = new Error('Usage: promotion review --base <merge-base> --head <commit> [--format json|markdown]')
+  const usage = new Error('Usage: promotion review --base <merge-base> --head <commit> [--target <commit>] [--open-prs <file>] [--format json|markdown]')
   try {
     const { tokens, values } = parseArgs({
-      args, tokens: true, options: { base: { type: 'string' }, head: { type: 'string' }, format: { type: 'string' } },
+      args, tokens: true, options: {
+        base: { type: 'string' }, head: { type: 'string' }, format: { type: 'string' },
+        target: { type: 'string' }, 'open-prs': { type: 'string' },
+      },
     })
-    const { base, head, format = 'json' } = values
+    const { base, head, target = base, 'open-prs': file, format = 'json' } = values
     const flags = tokens.filter(t => t.kind === 'option').map(t => t.name)
     if (new Set(flags).size !== tokens.length || !base || !head || !pinned.test(base) || !pinned.test(head) ||
-        !['json', 'markdown'].includes(format)) throw usage
-    return { base, head, format }
+        !target || !pinned.test(target) || file === '' || !['json', 'markdown'].includes(format)) throw usage
+    return { base, head, format, file, target }
   } catch {
     throw usage
   }
@@ -76,16 +81,18 @@ function restSummary(rest: ReturnType<typeof restRisk>) {
 }
 
 export function writingReview(root: string, args: string[]) {
-  const { base, head, format } = options(args)
+  const { base, head, format, file, target } = options(args)
   const guides = guideRisk(root, base, head)
   const rest = restRisk(root, base, head)
-  const report = { schemaVersion: 1, base, head, guides, rest }
+  const scope = writingScope(root, base, head, target, readOpenDefinitions(file), guides.items, rest.items)
+  const report = { schemaVersion: 1, base, head, guides, rest, scope }
   if (format === 'json') return JSON.stringify(report, null, 2) + '\n'
   const lines = [
     '# Cloud 写作范围核对', '',
     '仅提示 · 按本次分支的全部改动核对提前公开的风险。结果来自源码投影，尚未核实部署产物。', '',
     '比较起点 \x60' + base + '\x60 · 分支提交 \x60' + head + '\x60', '',
-    ...guideSummary(guides, head), '', ...restSummary(rest),
+    '目标分支 \x60' + target + '\x60', '',
+    ...scopeSummary(scope), '', ...guideSummary(guides, head), '', ...restSummary(rest),
   ]
   let bytes = 0
   const result: string[] = []
