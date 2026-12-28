@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Studioアクセスを確認し、組織全体のSparkおよびRayアクセスを明示的にリクエストします。
 
+StudioClient は Zilliz Studio へのアクセスを確認し、組織全体の Spark および Ray アクセス要求を送信します。
+
 ## Client\{#client}
 
 ```python

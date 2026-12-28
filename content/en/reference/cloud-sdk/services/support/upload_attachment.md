@@ -37,18 +37,18 @@ upload_attachment(
 
     **[REQUIRED]**
 
-    The `ticket_id` argument.
+    ID of the existing ticket to attach the file to.
 - **file_path_or_bytes** (*str | os.PathLike[str] | bytes | bytearray | memoryview*) -
 
     **[REQUIRED]**
 
-    The `file_path_or_bytes` argument.
+    File path or raw bytes of the attachment to upload (up to 50 MiB).
 - **filename** (*str | None*) -
 
-    The `filename` argument.
+    File name recorded on the ticket; defaults to `None`.
 - **content_type** (*str | None*) -
 
-    The `content_type` argument.
+    MIME type declared for the upload; defaults to `None`.
 
 **TRANSPORT PARAMETERS:**
 

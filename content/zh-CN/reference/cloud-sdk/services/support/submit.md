@@ -43,7 +43,7 @@ submit(
 
     **[REQUIRED]**
 
-    `title` 参数。
+    问题的简短摘要，用作工单标题。
 - **description** (*str*) -
 
     **[REQUIRED]**
@@ -69,7 +69,7 @@ submit(
     要上传的本地文件或目录。
 - **include_trace** (*bool*) -
 
-    `include_trace` 参数。
+    将诊断跟踪日志附加到工单；默认值为 `true`。
 - **dry_run** (*bool*) -
 
     `dry_run` 参数。

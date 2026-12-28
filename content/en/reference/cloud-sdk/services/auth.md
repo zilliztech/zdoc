@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 Identity inspection helpers mounted at `client.auth`.
 
+AuthClient exposes identity-inspection helpers at `client.auth`; its `whoami` method reports the caller's identity, API key type, and organization info.
+
 ## Client\{#client}
 
 ```python

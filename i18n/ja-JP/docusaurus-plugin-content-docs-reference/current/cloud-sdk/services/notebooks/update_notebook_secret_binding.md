@@ -54,7 +54,7 @@ update_notebook_secret_binding(
 
     **[REQUIRED]**
 
-    `bound` 引数。
+    Secret を Notebook にバインドするかどうか。バインドを解除するには `false` を渡します。
 - **project_id** (*str | None*) -
 
     Zilliz Cloud プロジェクトの識別子。

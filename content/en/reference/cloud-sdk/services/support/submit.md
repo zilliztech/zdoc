@@ -43,7 +43,7 @@ submit(
 
     **[REQUIRED]**
 
-    The `title` argument.
+    Short summary of the issue, used as the ticket title.
 - **description** (*str*) -
 
     **[REQUIRED]**
@@ -69,7 +69,7 @@ submit(
     Local file or directory to upload.
 - **include_trace** (*bool*) -
 
-    The `include_trace` argument.
+    Attach diagnostic trace logs to the ticket; defaults to `true`.
 - **dry_run** (*bool*) -
 
     The `dry_run` argument.

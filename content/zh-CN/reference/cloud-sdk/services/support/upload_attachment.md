@@ -37,18 +37,18 @@ upload_attachment(
 
     **[REQUIRED]**
 
-    `ticket_id` 参数。
+    要附加文件到的现有工单的 ID。
 - **file_path_or_bytes** (*str | os.PathLike[str] | bytes | bytearray | memoryview*) -
 
     **[REQUIRED]**
 
-    `file_path_or_bytes` 参数。
+    要上传的附件的文件路径或原始字节（最大 50 MiB）。
 - **filename** (*str | None*) -
 
-    `filename` 参数。
+    记录在工单上的文件名；默认值为 `None`。
 - **content_type** (*str | None*) -
 
-    `content_type` 参数。
+    为上传声明的 MIME 类型；默认值为 `None`。
 
 **传输层参数:**
 

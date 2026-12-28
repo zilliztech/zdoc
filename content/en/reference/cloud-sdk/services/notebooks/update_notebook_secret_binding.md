@@ -54,7 +54,7 @@ update_notebook_secret_binding(
 
     **[REQUIRED]**
 
-    The `bound` argument.
+    Whether to bind the Secret to the Notebook; pass `false` to unbind it.
 - **project_id** (*str | None*) -
 
     Identifier of the Zilliz Cloud project.

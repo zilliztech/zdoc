@@ -19,6 +19,8 @@ displayed_sidebar: cloudSdkSidebar
 
 `client.auth` にマウントされた ID 確認ヘルパー。
 
+AuthClient は `client.auth` で ID 確認ヘルパーを公開しています。`whoami` メソッドは呼び出し元の ID、API キーの種類、組織情報を報告します。
+
 ## Client\{#client}
 
 ```python

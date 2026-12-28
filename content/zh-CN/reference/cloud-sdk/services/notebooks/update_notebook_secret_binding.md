@@ -54,7 +54,7 @@ update_notebook_secret_binding(
 
     **[REQUIRED]**
 
-    `bound` 参数。
+    是否将 Secret 绑定到 Notebook；传入 `false` 可解除绑定。
 - **project_id** (*str | None*) -
 
     Zilliz Cloud 项目的标识符。
