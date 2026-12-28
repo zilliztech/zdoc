@@ -1,0 +1,53 @@
+name: Cloud writing review
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'cloud-docs/guides/**'
+      - 'toc/en/guides/**'
+      - 'releases/features/**'
+      - 'config/promotion/**'
+      - 'packages/docs-tooling/src/promotion/**'
+      - '.github/workflows/promotion-writing-review.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promotion-writing-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Writing review (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Summarize changes since the branch point
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$HEAD" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$HEAD" ]]
+          base=$(git merge-base "$BASE" "$HEAD")
+          if ! pnpm --silent docs-tooling promotion review --base "$base" --head "$HEAD" --format markdown > "$RUNNER_TEMP/review.md" 2> "$RUNNER_TEMP/review.log"; then
+            echo '写作范围待核实。请在本地核对来源提交与工具版本。' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
