@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, it } from 'vitest'
-import { repository, samplePage } from '../../features/testing/release-fixture.ts'
+import { alpha, pending, repository, samplePage, samplePath } from '../../features/testing/release-fixture.ts'
+import { guideRisk } from '../guide-risk.ts'
 import { folder } from '../rest-provenance.ts'
 import { restRisk } from '../rest-risk.ts'
 import { writingScope } from '../writing-scope.ts'
@@ -20,7 +21,7 @@ const param = (name: string) => ({ in: 'query', name, schema: { type: 'integer' 
 const spec = (post: object, extra = {}) => JSON.stringify({
   openapi: '3.0.1', tags: [{ name: 'Demo (V2)' }], paths: { '/demo': { post } }, ...extra,
 })
-const bind = (segment: string, id = 'search') => JSON.stringify({
+const bind = (segment?: string, id = 'search') => JSON.stringify({
   schema_version: 1, mode: 'standalone', id, summary: 'PRIVATE',
   bindings: [{ kind: 'reference', manual: 'rest', page: 'post /demo', segment }],
 })
@@ -88,4 +89,120 @@ it('retains verified REST ownership when an unrelated guide cannot be projected'
   expect(scope.issues.length).toBeGreaterThan(0)
   expect(scope.units.map(unit => unit.feature)).toEqual(['search'])
   expect(JSON.stringify(scope)).not.toContain('PRIVATE')
+})
+
+it('checks a whole operation against a switch introduced on the other branch in either direction', () => {
+  const { root, commit, git } = repository()
+  const base = commit({ ...guide, [file]: spec({ ...op, ...inc }) })
+  const whole = commit({ [group]: bind() })
+  const operation = commit({ [group]: bind('$operation') })
+  git(['switch', '-qc', 'parameter', base])
+  const parameter = commit({ [file]: spec({ ...op, ...inc, parameters: [{ ...inc, ...param('limit') }] }),
+    'config/promotion/groups/limit.yaml': bind('parameters/query/limit', 'limit') })
+  for (const [head, target] of [[whole, parameter], [parameter, whole]]) {
+    const scope = writingScope(root, base, head, target, open)
+    expect(scope.issues.join()).toMatch(/目标分支.*认领/)
+    expect(scope.catalog.map(row => row.state)).toEqual(['review', 'review'])
+  }
+  expect(writingScope(root, base, parameter, operation, open).issues).toEqual([])
+  expect(writingScope(root, base, operation, parameter, open).issues).toEqual([])
+}, 15_000)
+
+it('notices widening an operation-only claim even if the branch still has just one switch', () => {
+  const { root, commit, git } = repository()
+  const base = commit({ ...guide, [file]: spec({ ...op, ...inc }), [group]: bind('$operation') })
+  const whole = commit({ [group]: bind() })
+  git(['switch', '-qc', 'parameter', base])
+  const parameter = commit({ [file]: spec({ ...op, ...inc, parameters: [{ ...inc, ...param('limit') }] }),
+    'config/promotion/groups/limit.yaml': bind('parameters/query/limit', 'limit') })
+  expect(writingScope(root, base, whole, parameter, open).issues.join()).toMatch(/目标分支.*认领/)
+  expect(writingScope(root, base, parameter, whole, open).issues.join()).toMatch(/目标分支.*认领/)
+})
+
+const auth = (key: string) => ({
+  ...inc, in: 'header', name: 'Authorization', 'x-base-url-target': [key], schema: { type: 'string' },
+})
+const headers = (...parameters: object[]) => spec({ ...op, parameters,
+  'x-base-urls': [{ key: 'cluster' }, { key: 'on-demand-compute' }] })
+const cluster = auth('cluster')
+const compute = auth('on-demand-compute')
+
+it('distinguishes same-name preview headers by base URL without losing unrelated guide changes', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, ...samplePage, [alpha]: pending, [file]: headers(cluster, compute), [group]: bind() })
+  function review(head: string) {
+    return writingScope(root, base, head, base, open, guideRisk(root, base, head).items, restRisk(root, base, head).items)
+  }
+  const edit = { [samplePath + 'source.md']: samplePage[samplePath + 'source.md'].replace('Preview', 'Updated') }
+  const head = commit({ ...edit, [file]: headers(compute, { ...cluster, description: 'PRIVATE' }) })
+  const scope = review(head)
+  expect(scope.units).toMatchObject([{ feature: 'alpha' }, { feature: 'search',
+    switches: ['rest/' + file + '#/paths/~1demo/post/parameters/1'] }])
+  expect(scope.units[1].items[0].labels[0]).toContain('cluster')
+  expect(scope).toMatchObject({ issues: [], pending: [], removed: [] })
+  expect(JSON.stringify(scope)).not.toContain('PRIVATE')
+  const guideOnly = commit({ [file]: headers(cluster, compute) })
+  expect(review(guideOnly)).toMatchObject({ issues: [], units: [{ feature: 'alpha' }], pending: [], removed: [] })
+}, 15_000)
+
+it('preserves the two assigned header identities across reordering and removal', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, [file]: headers(cluster, compute), [group]: bind() })
+  const reorder = commit({ [file]: headers(compute, cluster) })
+  const result = writingScope(root, base, reorder, base, open, [], restRisk(root, base, reorder).items)
+  expect(result).toMatchObject({ issues: [], units: [], pending: [], removed: [] })
+  const fewer = writingScope(root, base, commit({ [file]: headers(compute) }), base, open)
+  expect(fewer).toMatchObject({ issues: [], units: [], pending: [],
+    removed: [{ switches: ['rest/' + file + '#/paths/~1demo/post/parameters/0'] }] })
+})
+
+it('keeps independent plan changes when two REST switches really do share a comparison identity', () => {
+  const { root, commit } = repository()
+  const other = folder + 'other.json'
+  const base = commit({ ...guide, ...samplePage, [alpha]: pending, [file]: headers(cluster, cluster), [group]: bind(),
+    [other]: spec({ ...op, ...inc }).replace('/demo', '/other') })
+  const head = commit({ [alpha]: pending.replace('Sample', 'Updated'),
+    'config/promotion/groups/other.yaml': bind('$operation', 'other').replace('/demo', '/other') })
+  const scope = writingScope(root, base, head, base, open)
+  expect(scope.issues.length).toBeGreaterThan(0)
+  expect(scope.units.map(unit => unit.feature)).toEqual(['alpha', 'other'])
+  expect(scope.removed).toEqual([])
+  expect(scope.pending).toEqual([])
+})
+
+it('tracks scoped headers before assignment, including the transition from one header to two', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...guide, [file]: headers(cluster) })
+  const head = commit({ [file]: headers(compute, cluster) })
+  const result = writingScope(root, base, head, base, open)
+  expect(result.issues).toEqual([])
+  expect(result.pending).toMatchObject([{ id: 'rest/' + file + '#/paths/~1demo/post/parameters/0' }])
+  expect(result.pending[0].labels[0]).toContain('on-demand-compute')
+  const reordered = commit({ [file]: headers(cluster, compute) })
+  expect(writingScope(root, head, reordered, head, open)).toMatchObject({ issues: [], pending: [], units: [], removed: [] })
+})
+
+it('does not move a duplicate warning onto an unrelated parameter that takes its old array slot', () => {
+  const { root, commit } = repository()
+  const limit = { ...param('limit'), ...inc }
+  const base = commit({ ...guide, [file]: headers(cluster, cluster, limit) })
+  const head = commit({ [file]: headers(limit, cluster, cluster), [group]: bind('parameters/query/limit') })
+  const scope = writingScope(root, base, head, base, open)
+  expect(scope.issues.length).toBeGreaterThan(0)
+  expect(scope.units).toMatchObject([{ feature: 'search', items: [{ labels: ['POST /demo parameters/query/limit'] }] }])
+  const released = writingScope(root, head, base, head, open)
+  expect(released.removed).toHaveLength(1)
+  expect(released.pending).toMatchObject([{ labels: ['POST /demo parameters/query/limit'] }])
+})
+
+it('retains independent guide claims when malformed parameter data prevents resolving base URLs', () => {
+  const { root, commit } = repository()
+  const invalid = spec({}, { paths: { '/demo': {
+    parameters: [param('shared')], post: { ...op, parameters: [null, cluster] },
+  } } })
+  const base = commit({ ...guide, ...samplePage, [alpha]: pending, [file]: invalid, [group]: bind() })
+  const head = commit({ [alpha]: pending.replace('Sample', 'Revised') })
+  const result = writingScope(root, base, head, base, open)
+  expect(result.issues.length).toBeGreaterThan(0)
+  expect(result.units.map(unit => unit.feature)).toEqual(['alpha'])
 })

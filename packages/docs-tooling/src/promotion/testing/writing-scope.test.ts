@@ -77,10 +77,27 @@ it('checks registrations on a stale branch against both open PRs and merged defi
   expect(writingScope(root, base, branch, base, open).catalog[0].state).toBe('new')
   expect(writingScope(root, base, branch, base, { complete: true, candidates: [draft] }).catalog[0].state).toBe('review')
   const upstream = commit({ [file]: null, [native]: 'id: search\nsummary: PRIVATE\nstage: next' })
-  expect(writingScope(root, base, branch, upstream, open).catalog[0].state).toBe('review')
+  const conflict = writingScope(root, base, branch, upstream, open)
+  expect(conflict.catalog[0].state).toBe('review')
+  const summary = scopeSummary(conflict).join('\n')
+  expect(summary).toContain('/blob/' + branch + '/' + file)
+  expect(summary).toContain('/blob/' + upstream + '/' + native)
   const merged = writingScope(root, base, head, upstream, open)
   expect(merged.catalog).toMatchObject([{ id: 'search', file: native, state: 'available' }])
   expect(merged.units).toEqual([])
+})
+
+it('links an available declaration to the target commit even when the branch also has a copy', () => {
+  const { root, commit, git } = repository()
+  const base = commit({ ...guide, ...api, [file]: plan })
+  const target = commit({ [page + 'source.md']: '# Demo\n\nUpdated\n' })
+  git(['switch', '-qc', 'writing', base])
+  const head = commit()
+  const scope = writingScope(root, base, head, target, open)
+  expect(scope.catalog).toMatchObject([{ id: 'search', state: 'available', revision: target, file }])
+  const summary = scopeSummary(scope).join('\n')
+  expect(summary).toContain('/blob/' + target + '/' + file)
+  expect(summary).not.toContain('/blob/' + head + '/')
 })
 
 it('records conflicts without asserting author approval or exposing raw diagnostics', () => {

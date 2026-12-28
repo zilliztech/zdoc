@@ -5,7 +5,7 @@ import { parseFeatureBlocks } from '../features/parser.ts'
 import type { FeatureCatalog } from '../features/schema.ts'
 import { filterCodeVariants } from '../localized-docs/adapters/code-variant-filter.ts'
 import { validateSourceShell } from '../localized-docs/core/assemble.ts'
-import { maskCodeAndComments } from '../localized-docs/core/ui-tags.ts'
+import { maskCodeAndComments, maskCodeAndCommentsWithRanges } from '../localized-docs/core/ui-tags.ts'
 import { markdownLines } from '../shared-docs/core/blocks.ts'
 import { filterContent } from '../shared-docs/core/transforms/filter.ts'
 import { readFiles } from './git.ts'
@@ -14,7 +14,7 @@ import { guideSnapshot } from './sources.ts'
 import type { GuideSource } from './types.ts'
 
 type Evidence = { whole: Set<CloudManual>; blocks: Map<CloudManual, string[]> }
-type Page = { id: string; source: GuideSource; switches: Map<string, Evidence> }
+type Page = { id: string; source: GuideSource; switches: Map<string, Evidence>; verified: boolean }
 
 function product(text: string, file: string, manual: CloudManual) {
   const target = targetForCloudManual(manual)
@@ -22,7 +22,20 @@ function product(text: string, file: string, manual: CloudManual) {
     text, origin: { file, line: i + 1, kind: 'inline' as const },
   })), target)
   if ('errors' in filtered) throw new Error('Invalid product filter')
-  return filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target).trim()
+  const markdown = filterCodeVariants(filtered.lines.map(line => line.text).join('\n'), target)
+  if (!/<!--|\{\s*\/|\S $/m.test(markdown)) return markdownLines(markdown).filter(line => line.trim()).join('\n')
+  // Match guideRisk's prose visibility without discarding literal examples in code.
+  const { proseCommentRanges, htmlCommentRanges, fenceRanges, masked } = maskCodeAndCommentsWithRanges(markdown)
+  const chars = markdown.split('')
+  for (const [start, end] of [...proseCommentRanges, ...htmlCommentRanges]) {
+    for (let i = start; i < end; i++) if (chars[i] !== '\n') chars[i] = ''
+  }
+  const maskedLines = markdownLines(masked)
+  return markdownLines(chars.join('')).map((line, i) => {
+    if (fenceRanges.some(({ start, end }) => start <= i && i <= end) ||
+      (/^(?: {4}|\t)/.test(line) && !maskedLines[i].trim())) return line
+    return line.replace(/(?<=[^\s\\]) $/u, '')
+  }).filter(line => line.trim()).join('\n')
 }
 
 function evidence(page: GuideSource, native: FeatureCatalog, text: string | undefined,
@@ -82,16 +95,18 @@ export function guideSwitches(root: string, sha: string, native: FeatureCatalog,
   for (const page of scan.sources) {
     const id = 'en/cloud/' + page.page
     let switches = new Map<string, Evidence>()
+    let verified = false
     try {
       switches = evidence(page, native, files.get(page.file), projections.get(page.page)!)
-      if ([...switches.values()].some(gate => !gate.whole.size && !gate.blocks.size)) uncertain = true
+      verified = [...switches.values()].every(gate => gate.whole.size || gate.blocks.size)
     } catch {
-      uncertain = true
+      // A rejected projection says nothing about switches on other pages.
     }
-    pages.set(id, { id, source: page, switches })
+    if (!verified) uncertain = true
+    pages.set(id, { id, source: page, switches, verified })
   }
   if (uncertain) issues.push(source + '的部分指南开关无法确认适用产品，请核对目录挂载和正文筛选条件。')
-  return pages
+  return { pages, complete: !scan.issues.length }
 }
 
 export function guideItem({ id, source, switches }: Page, selected: string[]) {

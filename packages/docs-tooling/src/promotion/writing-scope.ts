@@ -30,25 +30,26 @@ function catalog(root: string, sha: string, issues: string[], source: string): C
 }
 
 function snapshot(root: string, { sha, groups, source, native, valid }: Catalog, issues: string[], risks: RestRiskItem[] = []) {
-  let guides: ReturnType<typeof guideSwitches> = new Map()
+  let guides: ReturnType<typeof guideSwitches>['pages'] = new Map()
+  let guidesComplete = false
   let rest: ReturnType<typeof restSwitches>
-  const start = issues.length
   try {
-    guides = guideSwitches(root, sha, native, issues, source)
+    const scan = guideSwitches(root, sha, native, issues, source)
+    guides = scan.pages
+    guidesComplete = scan.complete
   } catch {
     issues.push(source + '的指南开关待核实。')
   }
-  const guidesComplete = issues.length === start
-  const restStart = issues.length
+  let restComplete = false
   try {
     const scan = scanRestSources(fragments(root, sha))
     if (scan.issues.length) issues.push(source + '的接口来源不完整。')
-    rest = restSwitches(scan.gates, risks, issues)
+    rest = restSwitches(root, sha, scan.gates, risks, issues)
+    restComplete = !scan.issues.length
   } catch {
     issues.push(source + '的接口开关待核实。')
-    rest = restSwitches([], [], issues)
+    rest = restSwitches(root, sha, [], [], issues)
   }
-  const restComplete = issues.length === restStart
   const pages = [...guides.values()].map(({ id, source }) => ({ id, bindings: source.bindings }))
   let plan: ReturnType<typeof assign>
   try {
@@ -58,15 +59,22 @@ function snapshot(root: string, { sha, groups, source, native, valid }: Catalog,
     issues.push(source + '的分组无法匹配有效开关，请在本地清单核对认领冲突和依赖。')
     plan = assign(pages, rest.refs, [])
   }
-  const verified = (id: string) => valid && (id.startsWith('rest/') ? restComplete : guidesComplete)
+  const verified = (id: string) => valid && (id.startsWith('rest/')
+    ? restComplete && !rest.unverified.has(id) : guides.get(id)?.verified ?? guidesComplete)
   const references = new Map(rest.refs.map(({ id, rest: gate }) => [id, {
     id, file: gate.file,
-    labels: gate.uses.map(use => use.method.toUpperCase() + ' ' + use.path + ' ' + segment(use)).sort(),
+    labels: gate.uses.map(use => [use.method.toUpperCase(), use.path, segment(use), ...(use.baseUrls ?? [])].join(' ')).sort(),
     audiences: [...new Set(gate.uses.flatMap(use => use.languages))],
   }]))
   const identities = rest.identities
   const key = (id: string) => identities.get(id) ?? id
   const claims = new Map<string, string>()
+  const whole = new Map<string, string>()
+  for (const group of groups.values()) {
+    for (const binding of group.bindings) {
+      if (binding.kind === 'reference' && binding.segment === undefined) whole.set(binding.page, group.id)
+    }
+  }
   const units = plan.releaseUnits.map(unit => {
     for (const gate of unit.switches) claims.set(key(gate), unit.feature)
     const prefix = unit.feature + '/switch/'
@@ -84,7 +92,7 @@ function snapshot(root: string, { sha, groups, source, native, valid }: Catalog,
     }),
     ...plan.unassignedRest.map(id => references.get(id)!),
   ]
-  return { guides, key, claims, changed: rest.changed, units, unassigned, unclaimed, valid, verified }
+  return { guides, key, claims, whole, rest, units, unassigned, unclaimed, valid, verified }
 }
 
 // Keep real switch IDs in the local report. Compare all references to them,
@@ -106,6 +114,24 @@ function collisions(before: Snapshot, after: Snapshot, target: Snapshot, issues:
     conflicts.add(owner)
     conflicts.add(feature)
   }
+  // An omitted segment covers even switches that exist only on the other
+  // branch. Check every consumer of a shared source, in both directions.
+  function overlaps(wide: Snapshot, other: Snapshot) {
+    for (const { id, rest } of other.rest.refs) {
+      const gate = other.key(id)
+      const feature = other.claims.get(gate)
+      if (!feature || feature === before.claims.get(gate)) continue
+      for (const use of rest.uses) {
+        const page = use.method + ' ' + use.path
+        const owner = wide.whole.get(page)
+        if (!owner || owner === feature || owner === before.whole.get(page)) continue
+        conflicts.add(owner)
+        conflicts.add(feature)
+      }
+    }
+  }
+  overlaps(after, target)
+  overlaps(target, after)
   if (conflicts.size) issues.push('目标分支与本分支有不同特性认领同一开关，请核对双方的绑定。')
   return conflicts
 }
@@ -121,29 +147,37 @@ export function writingScope(root: string, base: string, head: string, target: s
   const before = snapshot(root, start, issues)
   const after = branch === start && !rest.length ? before : snapshot(root, branch, issues, rest)
   const changed = changedGuides(before.guides, after.guides, guides, issues)
-  for (const gate of after.changed) changed.add(gate)
+  for (const gate of after.rest.changed) changed.add(gate)
 
-  const comparableTarget = (id: string) => before.verified(id) && after.verified(id)
+  const comparableTarget = (key: string) => before.verified(key) && after.verified(key)
   const old = new Map(before.units.map(unit => [before.key(unit.id), comparable(unit, before)]))
   const units = after.units.filter(unit => {
     if (!after.valid) return false
     if (unit.switches.some(gate => changed.has(gate))) return true
-    if (!unit.targets.every(comparableTarget)) return false
+    if (!unit.targets.every(id => comparableTarget(after.key(id)))) return false
     const prior = start.groups.get(unit.feature)
     const next = branch.groups.get(unit.feature)
     return !isDeepStrictEqual(comparable(unit, after), old.get(after.key(unit.id))) ||
       prior?.summary !== next?.summary || prior?.declaration?.summary !== next?.declaration?.summary
   })
   const retained = new Set(after.units.map(unit => after.key(unit.id)))
-  const removed = before.units.filter(unit => unit.targets.every(comparableTarget) && !retained.has(before.key(unit.id)))
+  const removed = before.units.filter(unit => unit.targets.every(id => comparableTarget(before.key(id))) &&
+    !retained.has(before.key(unit.id)))
   const existing = new Set(before.unassigned.map(item => before.key(item.id)))
   // An invalid catalog/plan is not evidence that all prior assignments vanished.
-  const unassigned = after.unassigned.filter(item => after.valid || existing.has(after.key(item.id)))
+  const unassigned = after.valid ? after.unassigned : after.unassigned.flatMap(item => {
+    if (!existing.has(after.key(item.id))) return []
+    const page = after.guides.get(item.id)
+    if (!page) return [item]
+    const prior = before.unclaimed.get(item.id) ?? []
+    const retained = after.unclaimed.get(item.id)!.filter(gate => prior.includes(gate))
+    return retained.length ? [guideItem(page, retained)] : []
+  })
   const pending = unassigned.flatMap(item => {
     if (!after.valid) return []
     const page = after.guides.get(item.id)
     if (!page) {
-      const added = comparableTarget(item.id) && !existing.has(after.key(item.id))
+      const added = comparableTarget(after.key(item.id)) && !existing.has(after.key(item.id))
       return changed.has(item.id) || added ? [item] : []
     }
     const prior = before.unclaimed.get(item.id) ?? []
@@ -153,7 +187,8 @@ export function writingScope(root: string, base: string, head: string, target: s
   })
 
   const needsTarget = upstream !== branch && upstream !== start && upstream.valid &&
-    [...after.claims].some(([gate, owner]) => before.claims.get(gate) !== owner) && !isDeepStrictEqual(start.groups, upstream.groups)
+    (!isDeepStrictEqual(before.whole, after.whole) || [...after.claims].some(([gate, owner]) => before.claims.get(gate) !== owner)) &&
+    !isDeepStrictEqual(start.groups, upstream.groups)
   const targetPlan = needsTarget ? snapshot(root, upstream, issues) : before
   const incomplete = issues.length > 0
   const conflicts = collisions(before, after, targetPlan, issues)
@@ -163,7 +198,6 @@ export function writingScope(root: string, base: string, head: string, target: s
     const prior = start.groups.get(id)
     const next = branch.groups.get(id)
     const current = upstream.groups.get(id)
-    const group = next ?? current ?? prior!
     let state: State
     if (incomplete || conflicts.has(id)) state = 'review'
     else if (!next) state = prior ? 'removed' : 'available'
@@ -171,8 +205,9 @@ export function writingScope(root: string, base: string, head: string, target: s
     else if (!current || !isDeepStrictEqual(current, prior)) state = 'review'
     else if (!isDeepStrictEqual(prior, next) || involved.has(id)) state = 'reuse'
     else state = 'available'
+    const group = state === 'available' ? current! : next ?? current ?? prior!
     return { id, state, file: group.file, mode: group.mode, plannedVersion: group.plannedVersion,
-      revision: next ? head : current ? target : base, upstreamFile: current?.file }
+      revision: group === current ? target : next ? head : base, upstreamFile: current?.file }
   })
   return { target, catalog: definitions, open, units, removed, pending, unassigned, issues }
 }
@@ -198,8 +233,10 @@ export function scopeSummary(scope: ReturnType<typeof writingScope>) {
     '请作者确认后再提交关联，普通维护无需建特性。', '']
   for (const issue of scope.issues) lines.push('- 待核实 · ' + issue)
   for (const row of scope.catalog) {
+    const comparison = row.state === 'review' && row.upstreamFile && row.revision !== scope.target
+      ? ' · [目标分支声明](' + root + 'blob/' + scope.target + '/' + row.upstreamFile + ')' : ''
     lines.push('- ' + status[row.state] + ' · [' + row.id + '](' + root + 'blob/' + row.revision + '/' + row.file +
-      ') · ' + version(row.plannedVersion))
+      ') · ' + version(row.plannedVersion) + comparison)
   }
   for (const candidate of scope.open.candidates) {
     lines.push('- 待确认 · [' + candidate.id + ' #' + candidate.number + (candidate.draft ? ' 草稿' : '') +
