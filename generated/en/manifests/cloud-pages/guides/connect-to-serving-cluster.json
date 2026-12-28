@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "connect-to-serving-cluster",
-  "master_sha": "d19a3568764429b5d2ca018ab6c30ddc33488827",
-  "dev_commit": "c099835bfd85d7581052d1fe01ccf2e517f8a932",
+  "master_sha": "9b33a567e69ad340406b3fe665d26cd56f09256b",
+  "dev_commit": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
   "channel": null,
   "source_sha256": "e349bd02fa8e0d706f419e1ff85c86773bacd8a0bb52ed10fc7a94bd40f17d3d",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",

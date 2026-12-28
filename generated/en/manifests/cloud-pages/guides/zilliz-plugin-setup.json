@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "zilliz-plugin-setup",
-  "master_sha": "d19a3568764429b5d2ca018ab6c30ddc33488827",
-  "dev_commit": "c099835bfd85d7581052d1fe01ccf2e517f8a932",
+  "master_sha": "9b33a567e69ad340406b3fe665d26cd56f09256b",
+  "dev_commit": "ad8efbd7f7b3302c02d32005b1e605f7b0079023",
   "channel": null,
   "source_sha256": "c4dbcce7d247bf2a5f083e75d2079f3e2d5fa3f1d483f47603a1c3a00208b2b3",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
