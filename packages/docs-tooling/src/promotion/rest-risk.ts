@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import { sha256Hex } from '../cloud-docs/core/types.ts'
 import { outputs, project, type AssetCheck, type PageCheck } from './rest-risk-outputs.ts'
-import { changed, locator, revision, route, type Position, type SourceUse } from './rest-risk-sources.ts'
+import { changed, definition, locator, revision, route, type Position, type SourceUse } from './rest-risk-sources.ts'
 import type { RestGate } from './rest-types.ts'
 import type { ScanIssue } from './types.ts'
 
@@ -99,7 +99,14 @@ export function restRisk(root: string, base: string, head: string): { items: Res
     const first = uses[0]
     const id = 'rest/' + (pointer.startsWith('/components/') ? file + '#' + pointer
       : locator(first.pathLevel ? { ...first, method: '*' } : first))
-    const fingerprint = sha256Hex(JSON.stringify([id, base, head, uses]))
+    // One review decision belongs to the effective definition and its consumers.
+    // Unrelated commits and parameter list ordering do not broaden that scope.
+    const scope = positions.map(position => [
+      locator(position.use), position.use.pathLevel, position.use.languages, position.current, position.next,
+      position.required, position.inherited, position.valid, definition(position), examples(position),
+      kind === 'operation' ? [position.op.requestBody, position.op.responses] : undefined,
+    ]).sort(([a], [b]) => String(a).localeCompare(String(b), 'en'))
+    const fingerprint = sha256Hex(JSON.stringify([id, scope]))
     check ??= outputs(root, head, after.files, after.spec, issues)
     const { views, downloads } = check(positions)
     const change = affected.some(use => use.change === 'added') ? 'added' : 'updated'

@@ -15,7 +15,7 @@ export function at(node: unknown, key: string): unknown {
 export const route = (use: RestUse) => use.method.toUpperCase() + ' ' + use.path
 export type SourceUse = RestUse & { baseUrls?: string[]; pathLevel?: true }
 export function locator(use: SourceUse) {
-  const position = use.parameter ? ['parameters', use.parameter.in, use.parameter.name, ...use.location.slice(2)] : use.location
+  const position = use.parameter ? ['parameters', use.parameter.in, use.parameter.name, ...use.location.slice(2)] : [...use.location]
   if (use.baseUrls) position.push('x-base-url-target', ...use.baseUrls)
   return JSON.stringify([use.method, use.path, ...position])
 }
@@ -200,7 +200,7 @@ export function revision(root: string, sha: string, side: 'base' | 'head', issue
 
 // Adding a child does not rewrite each enclosing schema. Required membership
 // is compared on the individual field, including changes to the parent list.
-function definition({ gate, node }: Position) {
+export function definition({ gate, node }: Position) {
   if (gate.kind === 'parameter') return node
   const omit = gate.kind === 'operation' ? ['parameters', 'requestBody', 'responses']
     : ['properties', 'required', 'oneOf', 'anyOf', 'allOf', 'items', 'additionalProperties']

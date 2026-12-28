@@ -46,6 +46,7 @@ it('starts with unmarked additions even when channels agree, and reads only pinn
   const base = commit({ [file]: spec({ ...op, parameters: [old] }) })
   const head = commit({ [file]: spec({ ...op, parameters: [add, old] }) })
   const later = commit({ [file]: spec({ ...op, parameters: [old, { ...add, description: 'author-private' }] }) })
+  const unrelated = commit({ [file]: spec({ ...op, parameters: [{ ...old, description: 'typo' }, add] }) })
   writeFileSync(join(root, file), 'unfinished edit')
   const state = () => [git(['show-ref']), git(['status', '--porcelain']), git(['diff'])]
   const initial = state()
@@ -61,6 +62,7 @@ it('starts with unmarked additions even when channels agree, and reads only pinn
   expect(item.views.map(view => view.local?.current.required)).toEqual([true, true, true])
   expect(item.downloads.map(row => row.asset)).toEqual(downloads)
   expect(item.downloads.every(row => row.local?.definition && row.status === 'unverified')).toBe(true)
+  expect(restRisk(root, base, unrelated).items.find(row => row.id === item.id)?.fingerprint).toBe(item.fingerprint)
   const revised = restRisk(root, base, later)
   expect(revised.items[0].id).toBe(item.id)
   expect(revised.items[0].fingerprint).not.toBe(item.fingerprint)
