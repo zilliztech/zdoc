@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "en",
+  "proposals": {
+    "summaries": {
+      "/cloud-sdk/services/auth": {
+        "provenance": "agent_proposed",
+        "sourceHash": "61fceb8af66baf2604dce1e54631a482bb6e7841b09ae37cad0fff782e5e422a",
+        "text": "Identity inspection helpers exposed at ``client.auth``."
+      },
+      "/cloud-sdk/services/auth/whoami": {
+        "provenance": "agent_proposed",
+        "sourceHash": "8c761924a9915ad5a4e6102dd28c5bd13e5e6b56a54a08019b9822dddcb2198c",
+        "text": "Return the caller's identity, API key type, and organization details from ``GET /v2/whoami``."
+      },
+      "/cloud-sdk/services/notebooks/update_notebook_secret_binding": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ab8380e9c6d921af2692f6840be5ab9186eb87f79d673554cb8a7cd7dec62c90",
+        "text": "Bind or unbind a single Secret while leaving other Notebook bindings unchanged (PATCH /v2/notebooks/{notebookId}/secrets)."
+      },
+      "/cloud-sdk/services/ray/read_milvus": {
+        "provenance": "agent_proposed",
+        "sourceHash": "00455a1ee682b7041364e5099c833fb12f593a3ff8d7b37fa25a67dbbb29e337",
+        "text": "Read the named snapshot and apply ``transform(dataset)`` on the connected Ray cluster."
+      },
+      "/cloud-sdk/services/ray/run": {
+        "provenance": "agent_proposed",
+        "sourceHash": "83ec7616c79fc9613cb06eec1a04a78c5ddffd68810e29fc058737588b9943ec",
+        "text": "Run a Python function as a cluster-side Ray driver task; `num_cpus` defaults to `0` on the Ray head."
+      },
+      "/cloud-sdk/services/ray/start": {
+        "provenance": "agent_proposed",
+        "sourceHash": "2d1ea2b2d894246bc0ba73a3f6537d4b23f241473607e5d6062ad150813928d9",
+        "text": "Ensure the caller's Ray cluster is running and return its PrepareStatus, without opening a local Ray Client session."
+      },
+      "/cloud-sdk/services/ray/status": {
+        "provenance": "agent_proposed",
+        "sourceHash": "79e646f766786cd932fad2f6427559fc2c3e2a7379e60a0139a4cd7cc4198e77",
+        "text": "Retrieves the current Ray cluster status through ComputeProxy/Status without creating a cluster."
+      },
+      "/cloud-sdk/services/spark/jobs/create_knn_search_job": {
+        "provenance": "agent_proposed",
+        "sourceHash": "bcac4c7fcbf690d04329b35478551f7b402a794f78c5678ef002cc5c29fab048",
+        "text": "Creates a KNN search job via a POST request to /v2/projects/{projectId}/jobs/knnSearch."
+      },
+      "/cloud-sdk/services/spark/jobs/submit_knn_search": {
+        "provenance": "agent_proposed",
+        "sourceHash": "ed612d05243586076fd803f9a65301fcda975bcd08313ec00adc1f7336b9f99b",
+        "text": "Launch a batch KNN Search job to compute exact top-K neighbors."
+      },
+      "/cloud-sdk/services/spark/status": {
+        "provenance": "agent_proposed",
+        "sourceHash": "cae2f5bb9d99406f98fd5b45fd60e1679578a6af8919b755d905aa42c1cd5aa7",
+        "text": "Fetch the caller's current Spark cluster status via ComputeProxy/Status; no cluster is created."
+      },
+      "/cloud-sdk/services/studio": {
+        "provenance": "agent_proposed",
+        "sourceHash": "e605c27c094e90beaec75469b682aa14d72fbbbf063d26d54da8aeaf35109187",
+        "text": "Verify Studio access and explicitly request organization-wide access to Spark and Ray."
+      },
+      "/cloud-sdk/services/studio/access": {
+        "provenance": "agent_proposed",
+        "sourceHash": "cca1ebc7c9c35b5be0b26a62cb63e778b402c6638e570013ee929ea998168911",
+        "text": "Determine eligibility for SPARK_RAY or MODEL; access is established only when the decision is allowed."
+      },
+      "/cloud-sdk/services/studio/request_access": {
+        "provenance": "agent_proposed",
+        "sourceHash": "12d586f0811029b7cb0cc831ab80c2f5c0b55580235e1d34a782869d683e4754",
+        "text": "Send a Spark and Ray request and reuse the same idempotency key when retrying a submission."
+      },
+      "/cloud-sdk/services/support": {
+        "provenance": "agent_proposed",
+        "sourceHash": "38c2a2760f15643ce1094855f19fa1e64aff5d0307fbb2c8957a6c904ea6282f",
+        "text": "Support Portal ticket submission client exposed at ``client.support``."
+      },
+      "/cloud-sdk/services/support/submit": {
+        "provenance": "agent_proposed",
+        "sourceHash": "1678dc5b83d88dbd5bc835d512f9ddfe1acafb2a594ec672d412c70d89dd47a8",
+        "text": "Submit an authenticated or anonymous Zilliz Cloud support ticket with secrets redacted."
+      },
+      "/cloud-sdk/services/support/upload_attachment": {
+        "provenance": "agent_proposed",
+        "sourceHash": "5eff71dd00814b66dc1f8e977b8e4ab7c0028a269bad37fc424b6f5d955190a3",
+        "text": "Attach one file (up to 50 MiB) to an existing support ticket using the 3-step direct upload flow."
+      },
+      "/cloud-sdk/services/volumes/fs": {
+        "provenance": "agent_proposed",
+        "sourceHash": "21cdc155327435013cfe48feb1f344520fdbb2fcecafe57d4bd2cc0d82465ce9",
+        "text": "Build an fsspec-compatible filesystem rooted at a Volume or Volume URI."
+      },
+      "/cloud-sdk/services/volumes/write_bytes": {
+        "provenance": "agent_proposed",
+        "sourceHash": "eb41abe6ce38bb1ff468c9485bc279e09897fa045ee535cbffe0073fb9c5731d",
+        "text": "Overwrite one object using the managed Volume upload path."
+      }
+    },
+    "docstrings": {
+      "ray#read_milvus": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "a8770870f8e0fd87d4e898c08473dba181b7ff921704cfb2f4cb574812408840",
+        "text": "The service resolves the snapshot using your current permissions together with the connected cluster's read grant. The cluster reads the resolved file under its workload identity. Return a small, serializable result, such as a count or sample.\n\nCollections that contain ``ARRAY<STRUCT>`` (``struct_array_fields``) are not currently supported."
+      },
+      "ray#run": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "fff1d491ed16fc7a243c14bea7da5a975ff0fd23b36f5ed9b4126febb6a00d39",
+        "text": "When the client manages the active Ray session through ``connect()``, ``run()`` first checks cluster readiness via ``ComputeProxy/Prepare`` and reconnects automatically if the cluster was idle-reclaimed or replaced. This avoids Ray Client's 24h reconnect wait loop."
+      },
+      "ray#start": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "2a12a4b95bca6adf9c328a33e2743e0b7ad599ed93e2831d8b147f37d9b38ac9",
+        "text": "Ray does not need to be installed locally. Direct-connect clusters remain running and continue to accrue billing until you explicitly stop them via ``stop()``. To return immediately after the initial ``ComputeProxy/Prepare`` call, pass ``wait=False``."
+      },
+      "ray#status": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "66900c78c99e3218e4bd7935249ac8c1d1f02c44e570e7d47f52ada47750fc5b",
+        "text": "When no active Ray cluster exists for the caller, this returns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``. Ray does not need to be installed locally."
+      },
+      "spark#start": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "9b82822414020bfdbcdb61fbe55f57c26054a67a7c410a56dbf13f10a2c879af",
+        "text": "This method works without a local PySpark installation. Direct-connect clusters remain running and continue to accrue billing until you explicitly stop them with ``stop()``. Set ``wait=False`` to return as soon as the initial ``ComputeProxy/Prepare`` call completes."
+      },
+      "spark#status": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "fff054b2a2045ddc666e42fc03f609defb612a66f5dc2d6bd8190537b4ecc3ee",
+        "text": "When the caller has no active Spark cluster, returns ``ClusterStatus(state=\"STATUS_STATE_NOT_FOUND\", exists=False, running=False, ...)``.\n\nPySpark does not need to be installed."
+      },
+      "support": {
+        "provenance": "agent_proposed",
+        "sourceDocstringSha256": "38c2a2760f15643ce1094855f19fa1e64aff5d0307fbb2c8957a6c904ea6282f",
+        "text": "Support Portal ticket submission client exposed at ``client.support``. It is implemented by `SupportClient` in the `zilliz_sdk.data.support` module."
+      }
+    },
+    "paramDescriptions": {
+      "notebooks#update_notebook_secret_binding": {
+        "bound": {
+          "provenance": "agent_proposed",
+          "sourceHash": "804e7617ba9bb117cebc09a2dd4161e1ffd4279de9c1ae67812056e5d09b1129",
+          "text": "Whether the `bound` flag binds or unbinds the Secret for the Notebook."
+        },
+        "notebook_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c4a3383b6bddedc66d66925061d118e3a1a0c1c93ef495677906703aba2c153c",
+          "text": "Identifier of the Notebook whose Secret binding is updated."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Zilliz Cloud project identifier."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Cloud region identifier, for example `aws-us-west-2`."
+        },
+        "secret_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b42c4e45893da53d952cfa16539f5ba3529c731ad51fe1c59cfe5d5ff84deb17",
+          "text": "Identifier of the Notebook secret."
+        }
+      },
+      "ray#cluster": {
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Boolean `use_gpu` flag for the Ray cluster; defaults to `false`."
+        }
+      },
+      "ray#connect": {
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Boolean `use_gpu` flag for the Ray connection; defaults to `false`."
+        }
+      },
+      "ray#prepare": {
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Boolean `use_gpu` flag for the prepare operation; defaults to `false`."
+        },
+        "wait": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+          "text": "When `true` (the default), wait for the prepare operation to reach a terminal state; when `false`, return without waiting."
+        }
+      },
+      "ray#read_milvus": {
+        "collection_name": {
+          "provenance": "agent_proposed",
+          "sourceHash": "63285ceeb8e4101f941319530661d3cd619953c6f7249e0935a38a68fe47df0d",
+          "text": "Collection name."
+        },
+        "columns": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3c19fc6b1cc01ad9683df617e563602b2f40d00938c18e4df8d79ec6f8f8e9f6",
+          "text": "Optional list supplied as the `columns` argument."
+        },
+        "db_name": {
+          "provenance": "agent_proposed",
+          "sourceHash": "56afe5180305f1429e272b57e94767717c0ac4d9c9fd217fdb38223c4e9be181",
+          "text": "Database name."
+        },
+        "filter": {
+          "provenance": "agent_proposed",
+          "sourceHash": "5a3075908188a7ee55f708c120900500609bea46b855bd378c7ac4e5723c0fe9",
+          "text": "Optional scalar boolean filter expression."
+        },
+        "instance_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ffb58bb9531bdfda4d8696caae1af56dd912465b0dcba3f854381594d5f94fda",
+          "text": "String value supplied for the `instance_id` argument."
+        },
+        "snapshot_name": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2def6e4c1ecd912618c73f113c8df9bf537c4cf0ac91498ccdacb6db2e8add56",
+          "text": "Name of the snapshot to read."
+        },
+        "transform": {
+          "provenance": "agent_proposed",
+          "sourceHash": "f0f30f1240e9a6ef9a53391f2055aa059f9ada173fcd275c674bd726555d7a3e",
+          "text": "Callable invoked with the dataset as `transform(dataset)`; the `transform` callable should return a small, serializable result."
+        }
+      },
+      "ray#run": {
+        "fn": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3753625e9a413100ab9e652ba04ab4d6f111ae8ceb8b9269075adae2a7b0b8bc",
+          "text": "Python callable executed as a Ray driver task on the cluster."
+        },
+        "kwargs": {
+          "provenance": "agent_proposed",
+          "sourceHash": "769fecfc55d2d2c01a860de6697302961d4104e24a11dc2a3650f37446a88617",
+          "text": "Additional keyword arguments passed through to the underlying client or operation."
+        },
+        "num_cpus": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b29285cfbff8ab91e49943f7df4bcdd74f4009f3cc8c7636723ac46d7414692a",
+          "text": "Number of CPUs reserved for the Ray driver task, defaulting to `0` on the Ray head."
+        }
+      },
+      "ray#start": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Optional sequence of extra gRPC channel options, supplied as `(name, value)` pairs."
+        },
+        "head_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "e5ec02fd8b58102783b9d1ac0e01c9e45f0731c684fc1922aeb8c6575b2e271f",
+          "text": "Compute units allocated to the Ray head, if specified."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether the gRPC channel should be insecure (plaintext)."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Cap on transient `UNAVAILABLE` retries while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Callback that receives each `PrepareStatus` update, when provided."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "Optional PEM-encoded root certificates used for TLS verification."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "Specifies an explicit endpoint for the gRPC target."
+        },
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Boolean flag for `use_gpu`, defaulting to `false`."
+        },
+        "wait": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+          "text": "Blocks until the operation reaches a terminal state."
+        },
+        "worker_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2b82424ce158d45087c186c454993dca3d690b53dda9a4ac3e7b1f372347b321",
+          "text": "Count of Ray workers for the cluster."
+        },
+        "worker_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "73cbd98e3ded953300ce08d72e91e8ef37c304a286f2b79220659d6999c6ad72",
+          "text": "Compute units to allocate for Ray workers."
+        }
+      },
+      "ray#status": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Extra gRPC channel options, each supplied as a `(name, value)` pair."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to use a plaintext, insecure gRPC channel."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "Root certificates in PEM encoding that verify TLS connections."
+        }
+      },
+      "spark.jobs#create_knn_search_job": {
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Optional text describing the resource."
+        },
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "A key that makes the request idempotent."
+        },
+        "input": {
+          "provenance": "agent_proposed",
+          "sourceHash": "c81262d6d7bd6966645fba0ea6df92f8d4fa1c1fbf21ef7065b7a1fea16f681d",
+          "text": "Reference to the input data resource for this job."
+        },
+        "output": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9864fbab9badbff529363ad94f431bfca5975deb41272cea65dab2385f8ba464",
+          "text": "Reference to the output data resource for this job."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "The Zilliz Cloud project identifier."
+        },
+        "query": {
+          "provenance": "agent_proposed",
+          "sourceHash": "2a1601a9aeb412f7e87ad26ae3cd5bd910422060cd6c71b33c54ee56c1791675",
+          "text": "Mapping value for the `query` argument."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "The cloud region identifier (for example, `aws-us-west-2`)."
+        },
+        "resource_size": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a4cf172afc81341bd4798ce8b2361d0c3a5d2cf0f377e8ca92abd88c30c8ddf0",
+          "text": "The resource size to use for the job."
+        },
+        "timeout_seconds": {
+          "provenance": "agent_proposed",
+          "sourceHash": "88fbc17f0eb1979029f1a0dcfc9e83804b15c821c35dc4e8f194c93d30cc5985",
+          "text": "The job timeout value, expressed in seconds."
+        }
+      },
+      "spark#cluster": {
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Boolean `use_gpu` flag for the Spark cluster; defaults to `false`."
+        }
+      },
+      "spark#connect": {
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Whether to enable `use_gpu` for the Spark cluster prepared by this call."
+        }
+      },
+      "spark#prepare": {
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Whether to enable `use_gpu` when preparing the Spark cluster."
+        },
+        "wait": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+          "text": "Whether to wait for the prepare operation to reach a terminal state before returning."
+        }
+      },
+      "spark#start": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Optional `(name, value)` pairs supplying additional gRPC channel options."
+        },
+        "driver_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "be97c25d9d07e7c63dfad3e24b23fbc7726b4fe9f71e989694fa53a7eb342a8b",
+          "text": "Compute units allocated to the driver."
+        },
+        "executor_count": {
+          "provenance": "agent_proposed",
+          "sourceHash": "a0205572e6fe5676f439c8137d509d87c42aa6ef830d1540dd42957a275cf8d8",
+          "text": "Count of Spark executors."
+        },
+        "executor_cu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3612b72330f18cafbbf459ecc3bd079aaabd02bae94e4f3b9c5ccc1e837eb181",
+          "text": "Compute units allocated to an executor."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Controls whether to use an insecure (plaintext) gRPC channel."
+        },
+        "max_transient_unavailable": {
+          "provenance": "agent_proposed",
+          "sourceHash": "3730b9138c7add75b8d4d64884f580fe7a13ba55f0510bc9efb4efb9b5546da4",
+          "text": "Maximum number of retries for transient `UNAVAILABLE` errors while waiting for the cluster."
+        },
+        "on_stage": {
+          "provenance": "agent_proposed",
+          "sourceHash": "51ed8f85df5821eac33a6efc6cbc7ed1b2129d520352c8bbc0fb9d7b1487420b",
+          "text": "Optional callback called with each `PrepareStatus` update."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used for TLS verification."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout, in seconds, applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "gRPC target endpoint provided explicitly."
+        },
+        "use_gpu": {
+          "provenance": "agent_proposed",
+          "sourceHash": "0808b90c81610a1110816f6c90423fe2c34e0d7059d99c93b3d2d73bc84ba975",
+          "text": "Boolean flag controlling whether the `use_gpu` option is enabled; defaults to `false`."
+        },
+        "wait": {
+          "provenance": "agent_proposed",
+          "sourceHash": "7e0e234f3e0b4877057b48c5c9c285700b894c76991974a36a1f690734278888",
+          "text": "Whether to block until the operation reaches a terminal state; defaults to `true`."
+        }
+      },
+      "spark#status": {
+        "channel_options": {
+          "provenance": "agent_proposed",
+          "sourceHash": "acc16d6fb40ea58d5b62d17a482fba152f71b845ded142196fd98a31827481bf",
+          "text": "Additional gRPC channel options provided as `(name, value)` pairs."
+        },
+        "insecure": {
+          "provenance": "agent_proposed",
+          "sourceHash": "45c87d0d0661660d2421e5ab000caf2c98d6097c9146d90bf2688783fa576c69",
+          "text": "Whether to use an insecure, plaintext gRPC channel."
+        },
+        "root_certificates": {
+          "provenance": "agent_proposed",
+          "sourceHash": "30bf8453e34216b7affe13df644bdcf2de841f908dcf96df47f2a667ca686b75",
+          "text": "PEM-encoded root certificates used for TLS verification."
+        },
+        "rpc_timeout": {
+          "provenance": "agent_proposed",
+          "sourceHash": "28bf896f5275a3b1bd176bd2d61888b5cb9543897a2d8fa1eee01d4b2a4b317e",
+          "text": "Timeout in seconds applied to gRPC calls."
+        },
+        "target": {
+          "provenance": "agent_proposed",
+          "sourceHash": "b6ca5b19c8e11c192bf0b9f46c44a3aa88d4f292dd9e712ad41bd88d6d81177e",
+          "text": "gRPC target endpoint provided explicitly."
+        }
+      },
+      "studio#request_access": {
+        "idempotency_key": {
+          "provenance": "agent_proposed",
+          "sourceHash": "797a1682f7d887856ff0a3caf355ee4168f6b3b35e8c32723fab48fd55363df5",
+          "text": "Key that makes repeated submissions idempotent; reuse the same key when retrying."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project used for the request."
+        }
+      },
+      "support#submit": {
+        "attachments": {
+          "provenance": "agent_proposed",
+          "sourceHash": "49d3975100624cc153875a2b114f789c084dac6061f27631b9b92c031d0fcc52",
+          "text": "Optional attachment inputs to include with the support ticket, supplied through `attachments`."
+        },
+        "cluster_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "e8625549e2dd0568c83d539ae762cfdc235ba094dcec51dc6502a45b89f4db58",
+          "text": "Identifier of the cluster associated with the ticket."
+        },
+        "description": {
+          "provenance": "agent_proposed",
+          "sourceHash": "9aee0277a9409769f979142d603d9e57072b0cf3929427cfb916ada5af30cc4f",
+          "text": "Description of the support ticket."
+        },
+        "dry_run": {
+          "provenance": "agent_proposed",
+          "sourceHash": "fe841d41587c46d4cc6c6f5adc03683ca423cc52eecd8059de8dd1f3c98da102",
+          "text": "Whether to run the ticket submission in `dry_run` mode."
+        },
+        "email": {
+          "provenance": "agent_proposed",
+          "sourceHash": "ca9ec5ab461ba43655508d66efccc074da327db0ebd958c6d9efb7357a8873ad",
+          "text": "Organization member email address provided for the support ticket."
+        },
+        "project_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "05429a3c3201a95a756654b60a51c6ef467daa47de52d7d9dac49359cc2d5980",
+          "text": "Identifier of the Zilliz Cloud project the ticket relates to."
+        },
+        "region_id": {
+          "provenance": "agent_proposed",
+          "sourceHash": "74a159a370c56a248c596ca7bb4ce1c0722ca6bc2901767f3c9ee151dcce6fe7",
+          "text": "Identifier of the cloud region, for example `aws-us-west-2`."
+        },
+        "source": {
+          "provenance": "agent_proposed",
+          "sourceHash": "1ac6243a4d51fb12a9103590df6511023c2df21180f3cd837e67a0b4b77a4d9e",
+          "text": "Local path to a file or directory to upload."
+        }
+      },
+      "volumes#fs": {
+        "concurrency": {
+          "provenance": "agent_proposed",
+          "sourceHash": "07659fc77d9e6adfa9bd83d57281b8424557d5c80b159289464c5309035430b6",
+          "text": "Maximum number of upload parts that may run concurrently."
+        },
+        "volume_name": {
+          "provenance": "agent_proposed",
+          "sourceHash": "fb0fe7c11810da20db079c1ef8390944838263c32002d92014b76d0a165667cc",
+          "text": "The name of the Volume."
+        }
+      },
+      "volumes#write_bytes": {
+        "data": {
+          "provenance": "agent_proposed",
+          "sourceHash": "5b58dcd191579520b2ec2fde7ad1cb2bfdd86e00b64389e9d44707fbf0a71ddc",
+          "text": "The bytes to write, provided as `data`."
+        },
+        "uri": {
+          "provenance": "agent_proposed",
+          "sourceHash": "e5f3f42e598b03e752198e2c21b1af0026bdc0aeff293981751e29e011ebdeb2",
+          "text": "The `uri` identifying the object to overwrite."
+        }
+      }
+    }
+  }
+}
