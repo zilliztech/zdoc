@@ -206,3 +206,39 @@ it('retains independent guide claims when malformed parameter data prevents reso
   expect(result.issues.length).toBeGreaterThan(0)
   expect(result.units.map(unit => unit.feature)).toEqual(['alpha'])
 })
+
+it('uses the declared segment to detect parallel claims when a base URL changes', () => {
+  const { root, commit, git } = repository()
+  const segment = 'parameters/header/Authorization'
+  const base = commit({ ...guide, [file]: headers(cluster) })
+  const first = commit({ [group]: bind(segment) })
+  git(['switch', '-qc', 'moved', base])
+  const second = commit({ [file]: headers(compute), 'config/promotion/groups/access.yaml': bind(segment, 'access') })
+  for (const [head, target] of [[first, second], [second, first]]) {
+    expect(writingScope(root, base, head, target, open).issues.join()).toMatch(/目标分支.*认领/)
+  }
+})
+
+it('detects a new consumer of an already owned parameter on the other branch', () => {
+  const { root, commit, git } = repository()
+  const ref = { $ref: '#/components/parameters/Limit' }
+  const body = (included: boolean) => spec(op, {
+    components: { parameters: { Limit: { ...inc, ...param('limit') } } },
+    paths: {
+      '/demo': { post: { ...op, ...inc, parameters: included ? [ref] : [] } },
+      '/two': { get: { ...op, parameters: [ref] } },
+    },
+  })
+  const base = commit({ ...guide, [file]: body(false),
+    'config/promotion/groups/limit.yaml': bind('parameters/query/limit', 'limit').replace('post /demo', 'get /two') })
+  const first = commit({ [group]: bind() })
+  const specific = commit({ [group]: bind('$operation') })
+  git(['switch', '-qc', 'new-consumer', base])
+  const second = commit({ [file]: body(true) })
+  for (const [head, target] of [[first, second], [second, first]]) {
+    expect(writingScope(root, base, head, target, open).issues.join()).toMatch(/目标分支.*认领/)
+  }
+  for (const [head, target] of [[specific, second], [second, specific]]) {
+    expect(writingScope(root, base, head, target, open).issues).toEqual([])
+  }
+}, 15_000)

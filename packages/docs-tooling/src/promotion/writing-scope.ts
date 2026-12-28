@@ -29,6 +29,10 @@ function catalog(root: string, sha: string, issues: string[], source: string): C
   }
 }
 
+// Ownership addresses an operation or a segment. It does not include the
+// base URLs used to compare individual parameter projections.
+const selector = (page: string, part?: string) => JSON.stringify([page, part])
+
 function snapshot(root: string, { sha, groups, source, native, valid }: Catalog, issues: string[], risks: RestRiskItem[] = []) {
   let guides: ReturnType<typeof guideSwitches>['pages'] = new Map()
   let guidesComplete = false
@@ -69,10 +73,10 @@ function snapshot(root: string, { sha, groups, source, native, valid }: Catalog,
   const identities = rest.identities
   const key = (id: string) => identities.get(id) ?? id
   const claims = new Map<string, string>()
-  const whole = new Map<string, string>()
+  const bindings = new Map<string, string>()
   for (const group of groups.values()) {
     for (const binding of group.bindings) {
-      if (binding.kind === 'reference' && binding.segment === undefined) whole.set(binding.page, group.id)
+      if (binding.kind === 'reference') bindings.set(selector(binding.page, binding.segment), group.id)
     }
   }
   const units = plan.releaseUnits.map(unit => {
@@ -92,7 +96,11 @@ function snapshot(root: string, { sha, groups, source, native, valid }: Catalog,
     }),
     ...plan.unassignedRest.map(id => references.get(id)!),
   ]
-  return { guides, key, claims, whole, rest, units, unassigned, unclaimed, valid, verified }
+  const consumers = new Map<string, Set<string>>()
+  for (const { id, rest: gate } of rest.refs) {
+    consumers.set(key(id), new Set(gate.uses.map(use => selector(use.method + ' ' + use.path, segment(use)))))
+  }
+  return { guides, key, claims, bindings, consumers, rest, units, unassigned, unclaimed, valid, verified }
 }
 
 // Keep real switch IDs in the local report. Compare all references to them,
@@ -114,19 +122,23 @@ function collisions(before: Snapshot, after: Snapshot, target: Snapshot, issues:
     conflicts.add(owner)
     conflicts.add(feature)
   }
-  // An omitted segment covers even switches that exist only on the other
-  // branch. Check every consumer of a shared source, in both directions.
-  function overlaps(wide: Snapshot, other: Snapshot) {
+  // A new consumer may extend an existing claim without changing its owner.
+  // Match both kinds of declared binding against the other side's new uses.
+  function overlaps(declared: Snapshot, other: Snapshot) {
     for (const { id, rest } of other.rest.refs) {
       const gate = other.key(id)
       const feature = other.claims.get(gate)
-      if (!feature || feature === before.claims.get(gate)) continue
+      if (!feature) continue
       for (const use of rest.uses) {
         const page = use.method + ' ' + use.path
-        const owner = wide.whole.get(page)
-        if (!owner || owner === feature || owner === before.whole.get(page)) continue
-        conflicts.add(owner)
-        conflicts.add(feature)
+        const part = selector(page, segment(use))
+        if (feature === before.claims.get(gate) && before.consumers.get(gate)?.has(part)) continue
+        for (const binding of [selector(page), part]) {
+          const owner = declared.bindings.get(binding)
+          if (!owner || owner === feature || owner === before.bindings.get(binding)) continue
+          conflicts.add(owner)
+          conflicts.add(feature)
+        }
       }
     }
   }
@@ -187,8 +199,7 @@ export function writingScope(root: string, base: string, head: string, target: s
   })
 
   const needsTarget = upstream !== branch && upstream !== start && upstream.valid &&
-    (!isDeepStrictEqual(before.whole, after.whole) || [...after.claims].some(([gate, owner]) => before.claims.get(gate) !== owner)) &&
-    !isDeepStrictEqual(start.groups, upstream.groups)
+    (!isDeepStrictEqual(start.groups, upstream.groups) || !isDeepStrictEqual(start.groups, branch.groups))
   const targetPlan = needsTarget ? snapshot(root, upstream, issues) : before
   const incomplete = issues.length > 0
   const conflicts = collisions(before, after, targetPlan, issues)
