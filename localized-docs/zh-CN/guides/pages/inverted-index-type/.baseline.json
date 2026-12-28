@@ -4,26 +4,26 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "inverted-index-type",
-    "dev_commit": "73d6a16ed12b1ee4f13bf760bedae0b3cd8543e3",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/inverted-index-type.json",
-    "file_sha256": "99142046c48385029a7ead1c2028202807bf79717abd526b193901a294801bdc",
+    "file_sha256": "9ffbc4c0974b63c9825336f033eb2a376876a064dc538031e3dca2d877411ead",
     "channels": {
       "current_sha256": "97ff0167514b6e05c8bfd4f3a16e87d1688e9ade8a42a8ac1d8ea8269ff33dcb",
-      "next_sha256": "5dad22764722fb1f0d77f999fad37befdf6d0d6bc8e00a9c28ac22fa6f05bb94"
+      "next_sha256": "9c62f3ab9d54f2b296ef7921b92c94b8fc83abe5300e49b1ec6f8b9d99eae392"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "77142bb56d455cea2ee26c0cd11344f802c020ba5295bb9e2dd74acf0e0ff877",
+    "source_sha256": "f6a20108f67ce9c3d92a28760f14bf10a8a1a563e58913e0caba59fc635b72aa",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-17T07:52:43.555Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "8f3865d25bfbf647def75ddd6b625ae9c4811999ff9b42d9a70795c3c4cdd42a",
-      "zh_sha256": "2793fe6b08da2ada2a3ca6c273fbfa58de80b1067c91b69a2eb47f7704286de8",
+      "en_sha256": "7d2a6f85d20848ac589d8be1f4f7c36232fb30424fad2ac5b94009b9e1922344",
+      "zh_sha256": "0dac41d4db74d1e87445f9756d4bb6e710ca440fa0e43bb5a080a8efbb54ff8e",
       "code_blocks": []
     },
     {
