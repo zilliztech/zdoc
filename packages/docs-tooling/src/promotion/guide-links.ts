@@ -127,17 +127,23 @@ function destination(source: GuideLinkRoute, url: string, files: Map<string, str
   }
 }
 
+export type RetiredRoute = Pick<GuideLinkRoute, 'manual' | 'route' | 'path'>
+
 /** Compare projected current views only. A surviving source can lose its target
  * even when the source itself was outside the selection. */
-export function guideLinkIssues(routes: GuideLinkRoute[]): GuideLinkIssue[] {
+export function guideLinkIssues(routes: GuideLinkRoute[], retired: RetiredRoute[] = []): GuideLinkIssue[] {
   const pages = new Map(routes.map(page => [normalizeRoutePath(page.route), page]))
-  const files = new Map(routes.map(page => [fileKey(page.manual, page.path), normalizeRoutePath(page.route)]))
+  const files = new Map([...routes, ...retired].map(page => [fileKey(page.manual, page.path), normalizeRoutePath(page.route)]))
+  const removed = new Set(retired.map(page => normalizeRoutePath(page.route)))
   const anchors = new Map<string, Set<string>>()
   const issues: GuideLinkIssue[] = []
   const changedTargets = new Set(routes.filter(page => page.before !== null && page.before !== page.after)
     .map(page => normalizeRoutePath(page.route)))
+  for (const route of removed) changedTargets.add(route)
   function reason(link: Destination, side: 'before' | 'after') {
     if ('reason' in link) return link.reason
+    // A shared mount proves removal of the route, even without its source.
+    if (removed.has(link.route)) return side === 'before' ? undefined : '该链接指向将退役的页面，请核对发布范围'
     const page = pages.get(link.route)
     if (!page) return '目标路由待核实，当前指南目录中没有对应页面'
     const body = page[side]

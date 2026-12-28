@@ -172,3 +172,35 @@ it('labels truncated Markdown diffs', () => {
     ...page('intro', '<Feature id="alpha">\n\n' + 'line\n'.repeat(202) + 'LAST\n\n</Feature>') })
   expect(inventoryCommand(root, [...select(master, native), '--format', 'markdown'])).toMatch(/已省略后续 \d+ 行/)
 })
+
+it('checks guide and navigation links into a retired shared route without projecting its body', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending, ...nav('intro, {page: old, retired_by: alpha}, ' +
+    '{link: /docs/old, label: Old, targets: [saas]}'),
+    ...page('intro', '[old](./old)\n\n<Feature id="alpha">Update</Feature>'),
+    'shared-docs/guides/pages/old/page.yaml': 'publish: [{manual: guides, path: tutorials/old}]' })
+  const report = JSON.parse(inventoryCommand(root, select(master, native)))
+  expect(report.changes).toMatchObject([{ page: 'intro' }])
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'extra', target: 'en/shared/old' }))
+  expect(report.issues.filter((issue: { code: string }) => issue.code === 'link')).toHaveLength(2)
+  expect(report.issues).toContainEqual(expect.objectContaining({ code: 'link', page: 'intro', target: '/docs/old' }))
+})
+
+it('distinguishes a reachable route from a still-hidden parent category for each product', () => {
+  const { root, commit } = repository()
+  const master = commit({ [alpha]: pending,
+    ...nav('{group: Pending, channel: next, targets: [saas], pages: [{page: intro, feature: alpha}]}, ' +
+      '{page: intro, feature: alpha, targets: [paas]}'), ...page('intro', 'Guide', true) })
+  const report = JSON.parse(inventoryCommand(root, select(master, native)))
+  expect(report.changes).toHaveLength(2)
+  expect(report.issues).toMatchObject([{ code: 'dependency', target: 'en/cloud/intro', manual: 'guides' }])
+})
+
+it.each(['intro#first%2Dstep', '/docs/intro?tab=en#first-step', '/docs/intro/#first-step'])(
+  'resolves a shortcut using its effective route and decoded fragment %s', link => {
+    const { root, commit } = repository()
+    const master = commit({ [alpha]: pending, ...nav('intro, {link: "' + link + '", label: Start, targets: [saas]}'),
+      ...page('intro', '<Feature id="alpha" action="remove">\n\n## First Step\n\n</Feature>') })
+    const report = JSON.parse(inventoryCommand(root, select(master, native)))
+    expect(report.issues).toContainEqual(expect.objectContaining({ code: 'link', target: '/docs/intro#first-step' }))
+  })

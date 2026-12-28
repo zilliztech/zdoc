@@ -184,8 +184,9 @@ function compare(root: string, master: string, before: Snapshot, after: Snapshot
       const diff = buildSingleFileEnglishDiff(left.text ?? '', projected ?? '', route)
       changes.push({ page, manual, route, path, current: left.text !== null, projected: projected !== null, diff })
     }
-    if (before.view && after.view) issues.push(...navigationIssues(before.view, after.view, links))
-    for (const link of guideLinkIssues(links)) issues.push({ ...link, code: 'link' })
+    const nav = before.view && after.view && navigationIssues(before.view, after.view, links)
+    if (nav) issues.push(...nav.issues)
+    for (const link of guideLinkIssues(links, nav?.retired)) issues.push({ ...link, code: 'link' })
     for (const target of expected) {
       if (!changes.some(change => target === 'en/cloud/' + change.page)) {
         issues.push({ code: 'unchanged', target, reason: '未观察到当前版文本变化，请核对目录限制和依赖。' })
