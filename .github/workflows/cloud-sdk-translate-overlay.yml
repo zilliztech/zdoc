@@ -20,7 +20,9 @@ name: Cloud-sdk overlay translation
 # files + the sync contract) stays a separate human-approved PR.
 #
 # `target_ref` retargets the run at an open cloud-sdk refresh PR branch
-# (`cloud-sdk-upstream-refresh/<slug>-<hex>`): the run checks that branch out,
+# any branch with an open PR against master — a `cloud-sdk-upstream-refresh/`
+# branch, or e.g. a content PR whose normalized meta tree needs its zh/ja
+# keys re-translated in place): the run checks that branch out,
 # translates the pending keys seeded by the refresh (English review happens on
 # the PR first — seed/agent_proposed English never translates), commits the
 # same path-scoped i18n delivery and pushes it back onto the refresh branch
@@ -57,7 +59,7 @@ on:
         default: '3200'
         type: string
       target_ref:
-        description: 'Optional open cloud-sdk refresh PR branch (cloud-sdk-upstream-refresh/<slug>-<hex>) to translate in place; empty translates the committed master tree into a standalone Draft PR'
+        description: 'Optional open PR branch (against master) to translate in place; empty translates the committed master tree into a standalone Draft PR'
         required: false
         default: ''
         type: string
@@ -115,10 +117,15 @@ jobs:
           echo "budget_usd=$BUDGET_USD_INPUT" >> "$GITHUB_OUTPUT"
           echo "max_items=$MAX_ITEMS_INPUT" >> "$GITHUB_OUTPUT"
 
-      # Empty keeps the standalone master mode. A non-empty value must be a
-      # refresh branch (`cloud-sdk-upstream-refresh/<slug>-<7-40 hex>`, the
-      # dispatch engine's branch shape); anything else is rejected before any
-      # checkout or model call. The script stays free of `${{` expressions.
+      # Empty keeps the standalone master mode. A non-empty value names any
+      # branch with an open PR against master (the dedicated guard step below
+      # fails closed when there is none): a `cloud-sdk-upstream-refresh/`
+      # branch, or any other open PR branch whose meta tree needs an in-place
+      # translation — the open-PR guard plus the path-scoped, no-force
+      # delivery are the safety boundary. The value must be a plain
+      # single-line ref (no whitespace, no '..'); anything else is rejected
+      # before any checkout or model call. The script stays free of `${{`
+      # expressions.
       - name: Resolve the overlay target ref
         id: overlay_target
         env:
@@ -131,25 +138,13 @@ jobs:
             exit 0
           fi
           case "$ref" in
-            cloud-sdk-upstream-refresh/*) ;;
+            *[!A-Za-z0-9._/-]*|*..*|"")
+              echo '::error::target_ref must be a plain branch ref (letters, digits, dot, slash, underscore, dash; no whitespace or "..")' >&2
+              exit 1;;
             *)
-              echo '::error::target_ref must be empty or a cloud-sdk-upstream-refresh/<slug>-<hex> branch' >&2
-              exit 1;;
+              echo "target_ref=$ref" >> "$GITHUB_OUTPUT"
+              echo 'target_mode=branch' >> "$GITHUB_OUTPUT";;
           esac
-          slug="${ref#cloud-sdk-upstream-refresh/}"
-          suffix="${slug##*-}"
-          case "$suffix" in
-            *[!0-9a-f]*|'')
-              echo '::error::target_ref must end in -<7-40 hex> (the refresh branch shape)' >&2
-              exit 1;;
-          esac
-          len=${#suffix}
-          if [ "$len" -lt 7 ] || [ "$len" -gt 40 ]; then
-            echo '::error::target_ref must end in -<7-40 hex> (the refresh branch shape)' >&2
-            exit 1
-          fi
-          echo "target_ref=$ref" >> "$GITHUB_OUTPUT"
-          echo 'target_mode=branch' >> "$GITHUB_OUTPUT"
 
       - name: Check out the overlay base
         uses: actions/checkout@v5
