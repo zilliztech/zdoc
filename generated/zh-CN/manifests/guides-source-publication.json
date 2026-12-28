@@ -1096,7 +1096,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "sha256": "2eb3e9f66ba561d2739b6e24e555c977f430066cbda555eb9e671a11b20a33ad",
+      "sha256": "dcd6d0a3554d8a8e36d68a177dbe1c0829043465aac1b677d3b9a05295d9e796",
       "docToken": "zh-inverted-index-type",
       "revisionId": null
     },
@@ -1246,7 +1246,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/struct-array/create-struct-array.md",
-      "sha256": "9b9ed095adc097083cc2fe66b8174061240261f2ee2ce7c61a4b1214baa42bda",
+      "sha256": "9043aa373ee565b7c35af2d0788e941efe4bb3260677184e65050ac1fabe6dd2",
       "docToken": "zh-create-struct-array",
       "revisionId": null
     },
@@ -2830,7 +2830,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/index/scalar-index/inverted-index-type.md",
-      "sha256": "0fb0159ca879e5e97d483b405cfe03075328a443da8f1295c6f97b4506d0b3f3",
+      "sha256": "441837c79de27dd70f77fe17446add7bfc83441c5dd2d5b94f1809c97f435b2b",
       "docToken": "zh-inverted-index-type",
       "revisionId": null
     },
@@ -2980,7 +2980,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/create-struct-array.md",
-      "sha256": "a3f8444729a001dbde4c727ba42eb0bc4da056e4c30f48f855c70eedbf8ff213",
+      "sha256": "604f0ab17c7baa4062c193cccf0d5da7d1cf97bfb4778f80bc99c6971a44d64a",
       "docToken": "zh-create-struct-array",
       "revisionId": null
     },

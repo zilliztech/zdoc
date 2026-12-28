@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "28936335a845d19398392f78dc1835fc468d4d93e9d6c27642c82c3e3e448582",
+  "effective_sha256": "52c7d6bd3b3da1bb54d731aefe52abcc79f3e7ba59d941840cd34e09c96997c4",
   "pages": [
     {
       "page": "access-control-overview",
@@ -393,7 +393,7 @@
       "page": "create-struct-array",
       "page_url": "tutorials/development/schema/struct-array/create-struct-array",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json",
-      "output_sha256": "a3f8444729a001dbde4c727ba42eb0bc4da056e4c30f48f855c70eedbf8ff213"
+      "output_sha256": "604f0ab17c7baa4062c193cccf0d5da7d1cf97bfb4778f80bc99c6971a44d64a"
     },
     {
       "page": "cron-expression",
@@ -879,7 +879,7 @@
       "page": "inverted-index-type",
       "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json",
-      "output_sha256": "0fb0159ca879e5e97d483b405cfe03075328a443da8f1295c6f97b4506d0b3f3"
+      "output_sha256": "441837c79de27dd70f77fe17446add7bfc83441c5dd2d5b94f1809c97f435b2b"
     },
     {
       "page": "jieba-tokenizer",

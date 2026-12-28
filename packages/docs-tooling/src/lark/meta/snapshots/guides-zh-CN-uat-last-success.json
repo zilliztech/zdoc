@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-28T06:25:38.414Z",
+  "generated_at": "2026-12-28T06:55:56.883Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -7087,7 +7087,7 @@
         "group": "guides",
         "page": "release-notes-2610",
         "page_url": "tutorials/get-started/release-notes/release-notes-2610",
-        "inputs_sha256": "f8fb8245cc143a646d042c2c379b9ef9b71f2f52880e07c44da1c134c54cbfcb",
+        "inputs_sha256": "ffacba79b452f1eb36ea77df8990eeeeb612dfe0a561bd5efd80a79964cfd8a2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2610.json",
         "publish": [
           {
@@ -8763,7 +8763,7 @@
         "group": "guides",
         "page": "create-struct-array",
         "page_url": "tutorials/development/schema/struct-array/create-struct-array",
-        "inputs_sha256": "5bb6af2620993d17059d8cb0d3b2d5de3059611cc77028eb8f11f21ab2089114",
+        "inputs_sha256": "101ec1643bc7f68265de72e3af8cb04baa811deda61c9768a200761ceed990fc",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json"
       }
     },
@@ -13777,7 +13777,7 @@
         "group": "guides",
         "page": "release-notes-2512",
         "page_url": "tutorials/get-started/release-notes/release-notes-2512",
-        "inputs_sha256": "0cc8a54707d7f49f7ef872e0fd14f9f9c055d42df177c260c0365adcbfaabf65",
+        "inputs_sha256": "b64847cea17b6fb0c166d61804ef9de64d78080191f9df426811db17f1efb7f4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2512.json",
         "publish": [
           {
@@ -15136,7 +15136,7 @@
         "group": "guides",
         "page": "inverted-index-type",
         "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
-        "inputs_sha256": "25816a6c7a40ba72ee42b14d4b2295bcc8064874e6a3c2d9101d01c2cd614f00",
+        "inputs_sha256": "3a575c9bd437fceccfc3378af468d43731b82e91f04746912d3ee4a09d96e659",
         "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       }
     },
@@ -15512,7 +15512,7 @@
         "group": "guides",
         "page": "release-notes-2511",
         "page_url": "tutorials/get-started/release-notes/release-notes-2511",
-        "inputs_sha256": "cb66058bb8320666a942451a2b8e6344b3c4769e05893bd32009503ea232af6f",
+        "inputs_sha256": "bf7af922f8f546b5a1f5545dfbf5326394f509654c8454030d7fb0b525825732",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2511.json",
         "publish": [
           {
@@ -19551,7 +19551,7 @@
         "group": "guides",
         "page": "create-struct-array",
         "page_url": "tutorials/development/schema/struct-array/create-struct-array",
-        "inputs_sha256": "5bb6af2620993d17059d8cb0d3b2d5de3059611cc77028eb8f11f21ab2089114",
+        "inputs_sha256": "101ec1643bc7f68265de72e3af8cb04baa811deda61c9768a200761ceed990fc",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-struct-array.json"
       }
     },
@@ -20030,7 +20030,7 @@
         "group": "guides",
         "page": "inverted-index-type",
         "page_url": "tutorials/development/index/scalar-index/inverted-index-type",
-        "inputs_sha256": "25816a6c7a40ba72ee42b14d4b2295bcc8064874e6a3c2d9101d01c2cd614f00",
+        "inputs_sha256": "3a575c9bd437fceccfc3378af468d43731b82e91f04746912d3ee4a09d96e659",
         "record": "generated/zh-CN/manifests/localized-pages/guides/inverted-index-type.json"
       }
     },
@@ -28056,7 +28056,7 @@
         "group": "guides",
         "page": "release-notes-2610",
         "page_url": "tutorials/get-started/release-notes/release-notes-2610",
-        "inputs_sha256": "f8fb8245cc143a646d042c2c379b9ef9b71f2f52880e07c44da1c134c54cbfcb",
+        "inputs_sha256": "ffacba79b452f1eb36ea77df8990eeeeb612dfe0a561bd5efd80a79964cfd8a2",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2610.json",
         "publish": [
           {
@@ -28344,7 +28344,7 @@
         "group": "guides",
         "page": "release-notes-2512",
         "page_url": "tutorials/get-started/release-notes/release-notes-2512",
-        "inputs_sha256": "0cc8a54707d7f49f7ef872e0fd14f9f9c055d42df177c260c0365adcbfaabf65",
+        "inputs_sha256": "b64847cea17b6fb0c166d61804ef9de64d78080191f9df426811db17f1efb7f4",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2512.json",
         "publish": [
           {
@@ -28380,7 +28380,7 @@
         "group": "guides",
         "page": "release-notes-2511",
         "page_url": "tutorials/get-started/release-notes/release-notes-2511",
-        "inputs_sha256": "cb66058bb8320666a942451a2b8e6344b3c4769e05893bd32009503ea232af6f",
+        "inputs_sha256": "bf7af922f8f546b5a1f5545dfbf5326394f509654c8454030d7fb0b525825732",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2511.json",
         "publish": [
           {
