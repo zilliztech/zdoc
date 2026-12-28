@@ -271,5 +271,5 @@ curl --request POST \
 
 ## 使用限制\{#limits}
 
-- 目前，倒排索引（`INVERTED`）支持 INT8、INT16、INT32、INT64、FLOAT、DOUBLE、BOOL、VARCHAR 和 ARRAY 数据类型，但不支持 JSON 数据类型。
+- 目前，倒排索引（`INVERTED`）支持 INT8、INT16、INT32、INT64、FLOAT、DOUBLE、BOOL、VARCHAR 和 ARRAY 数据类型。对于 JSON 字段，请使用 `json_path` 和 `json_cast_type` 指定要建立倒排索引的路径及其值类型。
 
