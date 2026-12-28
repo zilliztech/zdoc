@@ -1737,6 +1737,20 @@ export function renderAdjudicationTemplate(snapshot: AdjudicationSnapshot): stri
     `${advisory.length} advisory finding${advisory.length === 1 ? '' : 's'}`,
     `${snapshot.not_proposed.length} page${snapshot.not_proposed.length === 1 ? '' : 's'} not proposed`,
   ].join(' · ')
+
+  if (items.length === 0 && manualItems.length === 0 && advisory.length === 0) {
+    // Lead with the notice: an empty candidate has no command target, so the
+    // how-to must not teach adjudication commands the executor cannot act on.
+    return [
+      '## How to adjudicate',
+      '',
+      `**Status:** ${status}.`,
+      '',
+      '**No adjudicable cloud-content proposals in this candidate.** `/adjudicate` commands have no target on this pull request; this round\'s review-needed findings are summarized in the sections above.',
+      '',
+    ].join('\n')
+  }
+
   const defaultCommand = `${ADJUDICATION_COMMAND_PREFIX} ${defaultAction === 'accept' ? 'accept all' : 'defer all'}`
 
   const lines: string[] = ['## How to adjudicate', '']
