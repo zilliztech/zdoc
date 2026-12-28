@@ -1,18 +1,19 @@
 import { createRequire } from 'node:module'
 import { Ajv2020 } from 'ajv/dist/2020.js'
+import { JSON_SCHEMA, load } from 'js-yaml'
 import { projectCurrentNext } from '../cloud-docs/core/project-channel.ts'
 import { validateChannelTags } from '../localized-docs/core/assemble.ts'
 import { stripEnShell } from '../localized-docs/core/strip-en.ts'
 import { maskCodeAndCommentsWithRanges, stripBlockquotePrefix } from '../localized-docs/core/ui-tags.ts'
 import * as cli from '../reference/cli/cliFragments.js'
-import { renderPage as renderCli } from '../reference/cli/cliGen.js'
+import { renderBody as cliBody } from '../reference/cli/cliGen.js'
 import * as sdk from '../reference/cloud-sdk/cloudSdkFragments.js'
-import { renderPage as renderSdk } from '../reference/cloud-sdk/cloudSdkGen.js'
+import * as sdkGen from '../reference/cloud-sdk/cloudSdkGen.js'
 import {
   docstringKey, evaluateCloudSdkP3bCompleteness, paramKey, summaryKey, TRANSPORT_KEY,
 } from '../reference/cloud-sdk/cloudSdkTranslationContract.js'
 import * as terraform from '../reference/terraform/terraformFragments.js'
-import { renderPage as renderTerraform } from '../reference/terraform/terraformGen.js'
+import * as terraformGen from '../reference/terraform/terraformGen.js'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
 import { parseChannelFrontmatter } from '../toc/adapters/shadow-inputs.ts'
 import { CHANNEL_DIRECTIVE_PATTERNS } from '../toc/core/validate-toc.ts'
@@ -89,7 +90,33 @@ function markers(value: string, code: boolean, location: string, evidence: strin
   return validateChannelTags(body)[0]?.code
 }
 
-function cliPage(file: string, raw: string, group: Fields, command: Fields, index: number): Page {
+class GenerationGap extends Error {}
+
+// The producers' renderPage functions load page.md from the checkout. Reuse
+// their pure body renderers and substitute only the committed template's
+// scalar fields and channel blocks. Never evaluate candidate template code.
+function pageRenderer(manual: Manual, template?: string, invalid?: string) {
+  return (page: Fields, header: Fields, summary: string, body: string) => {
+    if (invalid) throw new GenerationGap(invalid)
+    if (!template?.includes('{{body}}')) throw new GenerationGap('固定提交中的页面模板缺失或无效')
+    const first = summary.split(/\n{2,}/u)[0].trim()
+    const values: Fields = {
+      ...fields(page.lifecycle), slug: page.slug, order: page.order, summary, body,
+      title: header.h1 + ' | Cloud', ...header,
+      description: (manual === 'cli' ? first : first.replace(/\s+/gu, ' ')) + ' | Cloud',
+    }
+    return template
+      .replace(/\n\{%- if nextChannel %\}((?:[^{]|\{\{nextChannel\}\})*)\n\{%- endif %\}/gu, (_, block) => header.nextChannel ? block : '')
+      .replace(/\{\{(\w+)\}\}|\{[{%#]/gu, (_, key) => {
+        if (!key || !Object.hasOwn(values, key) || values[key] == null) throw new GenerationGap('页面模板含不支持的语法或字段')
+        const text = String(values[key])
+        return ['title', 'sidebarLabel', 'description'].includes(key) ? text.replace(/["\\]/gu, '\\$&') : text
+      })
+  }
+}
+type Renderer = ReturnType<typeof pageRenderer>
+
+function cliPage(file: string, raw: string, group: Fields, command: Fields, index: number, fill: Renderer): Page {
   const pointer = '/commands/' + index
   const evidence: string[] = []
   let invalid: string | undefined
@@ -124,12 +151,12 @@ function cliPage(file: string, raw: string, group: Fields, command: Fields, inde
     file, pointer, output: cli.filePathFor(command), label: String(command.baseName), evidence, invalid,
     render(language) {
       cli.assertI18nCompleteness(command, file)
-      return renderCli(command, language)
+      const localized = { ...command, ...fields(fields(command['x-i18n'])[language]) }
+      const { title, sidebarLabel, h1, summary } = localized
+      return fill(command, { title, sidebarLabel, h1 }, String(summary), cliBody(command, language))
     },
   }
 }
-
-class GenerationGap extends Error {}
 
 // Scope the shared overlay and its provenance to exactly the fields a page
 // consumes. A broken field on one method must not invalidate every client.
@@ -139,7 +166,7 @@ function pick(value: unknown, keys: string[]) {
 }
 
 function sdkPage(page: Fields, language: Language, pages: Fields[], transportParameters: string,
-  document: (name: string) => Fields | null) {
+  document: (name: string) => Fields | null, fill: Renderer, translationScope: string) {
   const slug = String(page.slug)
   const identity = sdk.pageIdentity(page)
   const method = page.kind === 'method'
@@ -176,7 +203,10 @@ function sdkPage(page: Fields, language: Language, pages: Fields[], transportPar
   }
   if (method && !transportParameters) throw new GenerationGap('缺少传输参数说明')
   const translations = language === 'en' ? null : overlay(language)
-  if (language !== 'en') {
+  if (language !== 'en' && translationScope === 'summaries') {
+    const summary = fields(translations?.summaries)[slug]
+    if (typeof summary !== 'string' || !summary.trim()) throw new GenerationGap('缺少摘要译文 · ' + slug)
+  } else if (language !== 'en') {
     const keys = [summaryKey(slug), slug, docstringKey(identity)]
     if (method) keys.push(TRANSPORT_KEY, ...[...params.keys()].map(name => paramKey(identity, name)))
     function provenance(locale: Language) {
@@ -190,17 +220,23 @@ function sdkPage(page: Fields, language: Language, pages: Fields[], transportPar
     // Explicit nulls and a string prevent all three filesystem fallbacks
     // in collectCloudSdkP3bFields, including when a sidecar is absent.
     const inputs = {
-      translationScope: 'full', pages: [page], locale: language, translations, provenance: provenance(language),
+      translationScope, pages: [page], locale: language, translations, provenance: provenance(language),
       englishOverlay: english, englishProvenance: provenance('en'), transportParameters,
     }
     const { pending } = evaluateCloudSdkP3bCompleteness(inputs)
     const gap = pending.find((item: { key: string }) => method || item.key !== TRANSPORT_KEY)
     if (gap) throw new GenerationGap('译文或来源凭据未通过校验 · ' + gap.key + ' · ' + (gap.detail ?? gap.reason))
   }
-  return renderSdk(page, language, translations, null, pages, { transportParameters }, english, 'full')
+  const prose = sdk.resolvePageProse(page, language, { translations, englishOverlay: english, translationScope })
+  const h1 = sdkGen.titleFor(page, language)
+  const body = page.kind === 'landing' ? sdkGen.renderLandingBody(pages, language)
+    : page.kind === 'service' ? sdkGen.renderHubBody(page, pages, language, prose)
+      : sdkGen.renderMethodPage(page, language, translations, { transportParameters }, { prose, translationScope })
+  return fill(page, { h1, sidebarLabel: h1, beta: true, addedSince: false, nextChannel: sdk.resolveNextChannel(page) },
+    sdkGen.mdxSafeText(prose.summary), body)
 }
 
-function sourcePages(manual: Manual, files: Files, result: SourceResult) {
+function sourcePages(manual: Manual, files: Files, result: SourceResult, fill: Renderer, translationScope: string) {
   const meta = reference + manual + '/meta/'
   const { fragment, valid } = manuals[manual]
   const pages: Page[] = []
@@ -224,7 +260,7 @@ function sourcePages(manual: Manual, files: Files, result: SourceResult) {
       const data = json(raw)
       if (manual === 'cli') {
         if (!Array.isArray(data.commands) || !data.commands.length) throw new Error()
-        data.commands.forEach((command, i) => pages.push(cliPage(file, raw, data, fields(command), i)))
+        data.commands.forEach((command, i) => pages.push(cliPage(file, raw, data, fields(command), i, fill)))
         continue
       }
       const cloud = manual === 'cloud-sdk'
@@ -258,7 +294,7 @@ function sourcePages(manual: Manual, files: Files, result: SourceResult) {
         render(language) {
           if (cloud) {
             const transport = files.get(meta + 'fragments/transport-parameters.md')?.trim() ?? ''
-            return sdkPage(data, language, fragments, transport, document)
+            return sdkPage(data, language, fragments, transport, document, fill, translationScope)
           }
           if (example && !exampleCode) throw new GenerationGap('缺少示例 · ' + example)
           const translations = language === 'en' ? null : document(language)
@@ -266,7 +302,11 @@ function sourcePages(manual: Manual, files: Files, result: SourceResult) {
             if (translations?.locale !== language) throw new GenerationGap('译文缺失或语言不符')
             terraform.assertTranslationsComplete([data], translations, language)
           }
-          return renderTerraform({ ...data, exampleCode }, language, translations)
+          const summary = terraformGen.mdxSafeText(terraform.pageSummary(data, language, translations))
+          const body = terraformGen.renderBody({ ...data, exampleCode }, language, translations)
+          return fill(data, {
+            h1: terraformGen.titleFor(data, language), sidebarLabel: data.name, nextChannel: terraform.resolveNextChannel(data),
+          }, summary, body)
         },
       })
     } catch {
@@ -286,6 +326,24 @@ function sourcePages(manual: Manual, files: Files, result: SourceResult) {
   return pages
 }
 
+function outputBody(text: string) {
+  const channel = parseChannelFrontmatter(text).channel ?? 'current'
+  const shell = stripEnShell(text)
+  if ('errors' in shell || !shell.body.trim() || (channel !== 'current' && channel !== 'next' && channel !== 'retire-in-next') ||
+      validateChannelTags(shell.body, channel).length) return null
+  return { channel, body: shell.body }
+}
+
+function retainedMarkers(text: string, file: string) {
+  const evidence: string[] = []
+  if (!/NextChannel|-channel-|^channel:/mu.test(text)) return evidence
+  const output = outputBody(text)
+  if (!output) return [file + ' · 无法核实旧通道标记']
+  if (output.channel !== 'current') evidence.push(file + ' · ' + output.channel)
+  markers(output.body, false, file, evidence)
+  return evidence
+}
+
 // The report computes hashes and line counts before shortening a diff for display.
 function compare(page: Page, language: Language, path: string, published?: string): Evidence {
   const target = { product: 'Cloud', language, path }
@@ -299,14 +357,11 @@ function compare(page: Page, language: Language, path: string, published?: strin
     return unknown('无法从固定的源片段、示例和译文生成该语言页面' + detail)
   }
   if (!published?.trim()) return unknown('dev 生成页面缺失或无法读取')
+  const output = outputBody(published)
+  if (!output) return unknown('生成页面的正文或通道标记无效')
   if (expected !== published) return { ...target, status: 'waiting-sync', reason: 'dev 页面与所选片段的生成结果不同' }
-  const channel = parseChannelFrontmatter(published).channel ?? 'current'
-  const shell = stripEnShell(published)
-  if ('errors' in shell || !shell.body.trim() || (channel !== 'current' && channel !== 'next' && channel !== 'retire-in-next') ||
-      validateChannelTags(shell.body, channel).length) {
-    return unknown('生成页面的正文或通道标记无效')
-  }
-  const { currentMarkdown, nextMarkdown } = projectCurrentNext(shell.body)
+  const { channel, body } = output
+  const { currentMarkdown, nextMarkdown } = projectCurrentNext(body)
   return { ...target, status: 'verified', current: channel === 'next' ? '' : currentMarkdown,
     next: channel === 'retire-in-next' ? '' : nextMarkdown }
 }
@@ -316,30 +371,57 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
   const result: SourceResult = { source, scanned: 0, candidates: [], issues: [] }
   const meta = reference + manual + '/meta/'
   let pages: Page[]
+  let activeLanguages: readonly Language[] = languages
   try {
     const files = readFiles(root, master, manual === 'cli' ? [meta + 'commands/', overview] : [meta], file => {
       const path = file.slice(meta.length)
       if (manual === 'cloud-sdk') return fragment.test(path) || path === 'fragments/transport-parameters.md'
-      return file === overview || fragment.test(path) || /^i18n\/(?:zh-CN|ja-JP)\.json$/u.test(path) ||
-        path.startsWith('examples/') && path.endsWith('.tf')
+      return file === overview || fragment.test(path) || path.startsWith('examples/') && path.endsWith('.tf')
     })
-    if (manual === 'cloud-sdk') {
+    const pinned = (file: string) => readFiles(root, master, [file]).get(file)
+    const templateFile = reference + manual + '/templates/page.md'
+    let template: string | undefined
+    try { template = pinned(templateFile) } catch {
+      result.issues.push({ file: templateFile, reason: '无法读取固定提交中的页面模板' })
+    }
+    let translationScope = 'summaries'
+    let invalid: string | undefined
+    if (manual !== 'cli') {
+      const file = reference + manual + '/lane.yaml'
+      try {
+        const lane = fields(load(pinned(file) ?? '', { schema: JSON_SCHEMA }))
+        const translation = fields(lane.translation)
+        const locales = translation.locales
+        if (lane.id !== manual || !Array.isArray(locales)) throw new Error()
+        // Match localizedRestTargets and check that sync owns the same locales.
+        if (manual === 'cloud-sdk') translationScope = sdk.normalizeTranslationScope(fields(translation.overlay).scope)
+        const japanese = manual === 'cloud-sdk' ? translationScope === 'full' : locales.includes('ja-JP')
+        activeLanguages = japanese ? languages : ['en', 'zh-CN']
+        const declared = translation.publication_locales
+        if (!Array.isArray(declared) || declared.length !== activeLanguages.length - 1 ||
+            activeLanguages.some(lang => lang !== 'en' && (!declared.includes(lang) || !locales.includes(lang)))) throw new Error()
+      } catch {
+        invalid = '固定提交中的翻译或发布语言配置缺失、无效或不一致'
+        result.issues.push({ file, reason: invalid })
+        activeLanguages = ['en', 'zh-CN']
+      }
       // Isolate unreadable Git objects by locale. Keep a read error distinct
       // from an absent optional English sidecar, which the producer accepts.
-      for (const language of languages) {
-        for (const suffix of ['.json', '.provenance.json']) {
+      for (const language of activeLanguages) {
+        if (manual === 'terraform' && language === 'en') continue
+        for (const suffix of translationScope === 'full' ? ['.json', '.provenance.json'] : ['.json']) {
           const file = meta + 'i18n/' + language + suffix
           try {
-            const raw = readFiles(root, master, [file]).get(file)
+            const raw = pinned(file)
             if (raw !== undefined) files.set(file, raw)
           } catch {
-            result.issues.push({ file, reason: '无法读取 Cloud SDK 固定提交中的语言文件' })
+            result.issues.push({ file, reason: '无法读取 ' + source + ' 固定提交中的语言文件' })
             files.set(file, '')
           }
         }
       }
     }
-    pages = sourcePages(manual, files, result)
+    pages = sourcePages(manual, files, result, pageRenderer(manual, template, invalid), translationScope)
   } catch {
     result.issues.push({ file: meta, reason: '无法读取固定提交中的手册来源' })
     return result
@@ -355,8 +437,9 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
     if (page.invalid) result.issues.push({ file: page.file, reason: page.invalid })
     return page.evidence.length
   })
+  const retained = new Map<string, Candidate>()
   const published = new Map<string, string>()
-  for (const language of languages) {
+  for (const language of activeLanguages) {
     const paths = pages.filter(page => !page.invalid && (language === 'en' || !page.englishOnly))
       .map(page => roots[language] + '/' + page.output)
     // Isolate a bad blob without turning a missing pack into thousands of Git calls.
@@ -375,20 +458,40 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
       }
     }
     if (paths.length) readBatch(paths)
+    // A rename or deletion may leave no source page pointing at the old path.
+    // Enumerate that locale independently without rereading known outputs.
+    const prefix = roots[language] + '/'
+    const known = new Set(paths)
+    try {
+      const old = readFiles(root, dev, [prefix], file => !known.has(file) && /[.]mdx?$/u.test(file))
+      for (const [file, text] of old) {
+        const evidence = retainedMarkers(text, file)
+        if (!evidence.length) continue
+        const label = file.slice(prefix.length)
+        const id = manual + '/' + label
+        const row: Candidate = retained.get(id) ?? {
+          id, file, revision: dev, label, evidence: ['仅 dev 保留旧页面 · 首期只读，暂不支持提升'], views: [],
+        }
+        row.evidence.push(...evidence)
+        const target = { product: 'Cloud', language, path: file }
+        row.views.push(outputBody(text)
+          ? { ...target, status: 'waiting-sync', reason: '来源已移除或改名，dev 仍保留原页面' }
+          : { ...target, status: 'unverified', reason: '无法核实旧页面的正文或通道标记' })
+        retained.set(id, row)
+      }
+    } catch {
+      result.issues.push({ file: prefix, reason: '无法核实 dev 是否保留未同步的旧页面' })
+    }
   }
+  result.candidates.push(...retained.values())
   // Publication may still contain the last gate after its source marker
   // has been removed. Check the projected outputs before reporting zero.
   for (const page of pages) {
     if (page.invalid || page.evidence.length) continue
-    for (const language of languages) {
+    for (const language of activeLanguages) {
       const path = roots[language] + '/' + page.output
       const text = published.get(path)
-      if (!text || !/NextChannel|-channel-|^channel:/mu.test(text)) continue
-      const channel = parseChannelFrontmatter(text).channel ?? 'current'
-      const shell = stripEnShell(text)
-      const evidence: string[] = []
-      if (channel !== 'current') evidence.push(path + ' · ' + channel)
-      if (!('errors' in shell)) markers(shell.body, false, path, evidence)
+      const evidence = text ? retainedMarkers(text, path) : []
       if (!evidence.length) continue
       page.evidence.push('dev 仍保留旧通道标记', ...evidence)
       selected.push(page)
@@ -400,7 +503,7 @@ function scan(root: string, master: string, dev: string, manual: Manual): Source
     const id = manual + '/' + (page.invalid ? file + '#' + (page.pointer ?? '/nextChannel') : page.output)
     const candidate: Candidate = { id, file, label, evidence, views: [] }
     evidence.push('首期只读，暂不支持提升')
-    for (const language of languages) {
+    for (const language of activeLanguages) {
       if (page.englishOnly && language !== 'en') continue
       const path = roots[language] + '/' + page.output
       candidate.views.push(compare(page, language, path, published.get(path)))

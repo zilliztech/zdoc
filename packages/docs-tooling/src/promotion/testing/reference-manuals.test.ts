@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { readFileSync } from 'node:fs'
 import { expect, it, vi } from 'vitest'
 import { sha256Hex } from '../../cloud-docs/core/types.ts'
 import { renderPage as renderCli } from '../../reference/cli/cliGen.js'
@@ -21,10 +22,21 @@ const zh = 'content/zh-CN/reference/'
 const ja = 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/'
 const output = 'cli/cli/DataOperations/DataOperations-Refresh/Refresh-trigger.md'
 
+const sdkLane = meta + 'cloud-sdk/lane.yaml'
+const tfLane = meta + 'terraform/lane.yaml'
+const templates = Object.fromEntries(['cli', 'cloud-sdk', 'terraform'].map(manual => {
+  const path = manual + '/templates/page.md'
+  return [meta + path, readFileSync(new URL('../../reference/' + path, import.meta.url), 'utf8')]
+}))
+const lane = (id: string, scope = 'full', locales = ['zh-CN', 'ja-JP']) => JSON.stringify({
+  id, translation: { locales, publication_locales: scope === 'summaries' ? ['zh-CN'] : locales, overlay: { scope } },
+})
+
 function scan(inputs: Record<string, string>, pages: Record<string, string> = {}, unreadable?: string) {
+  const pinned = { ...templates, [sdkLane]: lane('cloud-sdk'), [tfLane]: lane('terraform'), ...inputs }
   vi.mocked(readFiles).mockImplementation((root, sha, paths, include = () => true) => {
     if (unreadable && paths.some(path => path.startsWith(unreadable))) throw new Error('unavailable')
-    const files = sha === master ? inputs : sha === dev ? pages : {}
+    const files = sha === master ? pinned : sha === dev ? pages : {}
     return new Map(Object.entries(files).filter(([file]) =>
       paths.some(path => path.endsWith('/') ? file.startsWith(path) : file === path) && include(file)))
   })
@@ -336,4 +348,76 @@ it('keeps other languages available when a pinned provenance object is unreadabl
   expect(cloud.issues).toMatchObject([{ file: path }])
   expect(cloud.candidates).toHaveLength(2)
   for (const item of cloud.candidates) expect(item.views.map(v => v.status)).toEqual(['verified', 'unverified', 'verified'])
+})
+
+it('renders the three pinned templates independently of the generator filesystem loaders', () => {
+  const suffix = '\n\nPinned appendix.'
+  const inputs = {
+    [cli]: group(command), [sdk + 'landing.json']: JSON.stringify(landing), [terraform + 'provider.json']: JSON.stringify(provider),
+    ...Object.fromEntries(Object.entries(templates).map(([file, text]) => [file, text + suffix])),
+  }
+  const pages = {
+    [en + output]: renderCli(command, 'en'),
+    [en + 'cloud-sdk/index.md']: renderSdk(landing, 'en', null, null, [landing], {}),
+    [en + 'terraform/index.md']: renderTerraform(provider, 'en', null),
+  }
+  const first = () => scan(inputs, pages).map(result => result.candidates[0].views[0])
+  expect(first().map(view => view.status)).toEqual(['waiting-sync', 'waiting-sync', 'waiting-sync'])
+  for (const path of Object.keys(pages)) pages[path] += suffix
+  for (const view of first()) expect(view).toMatchObject({ status: 'verified', next: expect.stringContaining('Pinned appendix.') })
+})
+
+it('keeps the finding but never executes a pinned template or falls back to disk', () => {
+  const file = meta + 'cli/templates/page.md'
+  const pages = { [en + output]: renderCli(command, 'en') }
+  for (const template of ['', templates[file] + '{% include "other.md" %}', templates[file] + '{{ 1 + 1 }}']) {
+    const [result] = scan({ [cli]: group(command), [file]: template }, pages)
+    expect(result.candidates[0].views[0]).toMatchObject({ status: 'unverified', reason: expect.stringContaining('模板') })
+  }
+  const [unreadable] = scan({ [cli]: group(command) }, pages, file)
+  expect(unreadable.candidates[0].views[0].status).toBe('unverified')
+})
+
+it('uses summary-only Cloud SDK prose without provenance or Japanese publication on historical pins', () => {
+  const { inputs, pages, method } = sdkFixture()
+  inputs[sdkLane] = lane('cloud-sdk', 'summaries')
+  inputs[sdk + 'services/acl/add_acl_group_role.json'] = JSON.stringify(method)
+  const path = sdk + 'i18n/zh-CN.json'
+  const translations = { locale: 'zh-CN', summaries: { [landing.slug]: 'Intro zh-CN', [method.slug]: '授予角色' } }
+  inputs[path] = JSON.stringify(translations)
+  const transportParameters = inputs[sdk + 'fragments/transport-parameters.md']
+  pages[zh + 'cloud-sdk/' + method.file] = renderSdk(method, 'zh-CN', translations, null, [landing, method],
+    { transportParameters }, null, 'summaries')
+  const run = () => scan(inputs, pages, sdk + 'i18n/zh-CN.provenance.json')[1]
+  const cloud = run()
+  expect(cloud.issues).toEqual([])
+  expect(cloud.candidates).toHaveLength(2)
+  for (const page of cloud.candidates) expect(page.views).toMatchObject([
+    { language: 'en', status: 'verified' }, { language: 'zh-CN', status: 'verified' },
+  ])
+  const methodView = () => run().candidates.find(c => c.label.includes('#'))!.views[1]
+  expect(methodView()).toMatchObject({ next: expect.stringContaining('Method details.') })
+  translations.summaries[method.slug] = ' '
+  inputs[path] = JSON.stringify(translations)
+  expect(methodView().status).toBe('unverified')
+})
+
+it.each(['', lane('cloud-sdk', 'unknown'), lane('cloud-sdk', 'full', ['zh-CN'])])(
+  'reports missing, invalid or conflicting Cloud SDK publication settings without losing the source (%#)', config => {
+    const [, cloud] = scan({ [sdkLane]: config, [sdk + 'landing.json']: JSON.stringify(landing) }, {
+      [en + 'cloud-sdk/index.md']: renderSdk(landing, 'en', null, null, [landing], {}),
+    })
+    expect(cloud.issues).toMatchObject([{ file: sdkLane }])
+    expect(cloud.candidates).toHaveLength(1)
+    expect(cloud.candidates[0].views[0].status).toBe('unverified')
+  })
+
+it('skips disabled Japanese Terraform inputs and retained outputs', () => {
+  const [, , tf] = scan({
+    [tfLane]: lane('terraform', 'full', ['zh-CN']), [terraform + 'provider.json']: JSON.stringify(provider),
+  }, { [ja + 'terraform/previous.md']: renderTerraform(provider, 'ja-JP', { summaries: { '/terraform': '旧版' } }) },
+  terraform + 'i18n/ja-JP.json')
+  expect(tf.issues).toEqual([])
+  expect(tf.candidates).toHaveLength(1)
+  expect(tf.candidates[0].views.map(view => view.language)).toEqual(['en', 'zh-CN'])
 })
