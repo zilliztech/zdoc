@@ -35,6 +35,7 @@ export interface GuideRiskItem extends Visibility {
   status: 'review' | 'preview'
   /** Page visibility at base. For body rows current/next describe additions in each view. */
   before: Visibility
+  incomplete?: (keyof Visibility)[]
   reason: string
   fix: string
 }
@@ -51,6 +52,9 @@ type Position = { parent: string; key: string; siblings: string[]; channel: TocC
 function placements(view: TocGuidesControlPlaneView) {
   const { compiled } = view
   const positions = new Map<string, Position[]>()
+  // A shortcut to an existing route has no compiled page binding. Keep
+  // its location together with that route, including navigation-only moves.
+  const links = new Map<string, (Position & { label: string })[]>()
   function visit(sidebar: string, items: SidebarItem[], trail: string[]) {
     const siblings = items.flatMap(item => item.key ? [item.key] : [])
     const parent = digest(trail)
@@ -58,6 +62,11 @@ function placements(view: TocGuidesControlPlaneView) {
       if (item.key) {
         const id = sidebar + '/' + item.key
         const channel = item.customProps?.channel ?? 'current'
+        if (item.type === 'link') {
+          const route = sidebar + ':' + item.href.split('#')[0]
+          const link = { parent, key: item.key, siblings, channel, label: item.label }
+          links.set(route, [...(links.get(route) ?? []), link])
+        }
         positions.set(id, [...(positions.get(id) ?? []), { parent, key: item.key, siblings, channel }])
       }
       if (item.type === 'category') visit(sidebar, item.items, [...trail, item.key ?? item.label])
@@ -73,7 +82,10 @@ function placements(view: TocGuidesControlPlaneView) {
     const { pageId, manual, key, sectionFile, label, isCategoryIndex, channel } = binding
     const sidebar = sectionFile === extra ? 'releases' : manual
     const places = (positions.get(sidebar + '/' + key) ?? []).filter(place => place.channel === channel)
-    const placement = digest([key, label, isCategoryIndex, places.map(place => place.parent)])
+    const shortcuts = links.get(sidebar + ':' + binding.route) ?? []
+    const placement = digest([key, label, isCategoryIndex, places.map(place => place.parent),
+      shortcuts.map(link => [link.key, link.label, link.parent, link.channel])])
+    places.push(...shortcuts.filter(link => link.key !== key))
     const id = pageId + '/' + manual
     mounts.set(id, [...(mounts.get(id) ?? []), { file: 'toc/en/guides/' + sectionFile, placement, positions: places, channel }])
   }
@@ -181,8 +193,8 @@ function added(before: string[], after: string[]) {
 
 type Target = {
   visibility: Visibility
-  current: string[]
-  next: string[]
+  current?: string[]
+  next?: string[]
   placement: string
   positions: Position[]
   files: string[]
@@ -209,8 +221,8 @@ function readRevision(root: string, sha: string, side: 'base' | 'head', issues: 
   const fragmentRoot = mkdtempSync(join(tmpdir(), 'guide-risk-'))
   try {
     const expand = templates(root, sha, fragmentRoot, side, issues)
-    const { targets, invalid } = compareInputs(scan.sources, projections, mounts, expand, side, issues)
-    return { pages, sources, targets, invalid, view, projections, keyOwners }
+    const targets = compareInputs(scan.sources, projections, mounts, expand, side, issues)
+    return { pages, sources, targets, view, projections, keyOwners }
   } catch {
     issues.push({ file: config, reason: side + ' 待核实，无法读取英文指南变量和片段' })
   } finally {
@@ -221,7 +233,6 @@ function readRevision(root: string, sha: string, side: 'base' | 'head', issues: 
 function compareInputs(sources: GuideSource[], projections: ReturnType<typeof guideSnapshot>['projections'],
   mounts: ReturnType<typeof placements>, expand: ReturnType<typeof templates>, side: string, issues: ScanIssue[]) {
   const targets = new Map<string, Target>()
-  const invalid = new Set<string>()
   for (const source of sources) {
     const { page, file, sourceSha256, activeFeatures } = source
     const projection = projections.get(page)!
@@ -247,10 +258,6 @@ function compareInputs(sources: GuideSource[], projections: ReturnType<typeof gu
       }
       const current = lines(projection.currentMarkdown, projection.hasChannelDiff ? 'current' : 'current/next')
       const next = projection.hasChannelDiff ? lines(projection.nextMarkdown, 'next') : current
-      if (!current || !next) {
-        invalid.add(key)
-        continue
-      }
       targets.set(key, {
         visibility, current, next, placement, files: entries.map(entry => entry.file),
         positions: entries.flatMap(entry => entry.positions),
@@ -258,7 +265,7 @@ function compareInputs(sources: GuideSource[], projections: ReturnType<typeof gu
       })
     }
   }
-  return { targets, invalid }
+  return targets
 }
 
 type Revision = NonNullable<ReturnType<typeof readRevision>>
@@ -350,20 +357,28 @@ export function guideRisk(root: string, base: string, head: string): { items: Gu
     for (const manual of CLOUD_MANUALS) {
       const oldKey = prior + '/' + manual
       const key = page + '/' + manual
-      if (old.invalid.has(oldKey) || now.invalid.has(key)) continue
       const a = old.targets.get(oldKey)
       const b = now.targets.get(key)
       if (!a && !b) continue
+      // A broken new or removed page has no trustworthy body evidence.
+      // A retained page still has independent placement/visibility evidence.
+      if (!a && !b?.current && !b?.next || !b && !a?.current && !a?.next) continue
       const before = a?.visibility ?? absent
       const after = b?.visibility ?? absent
       function report(kind: Kind, visibility = after, order?: number[][]) {
         const id = 'en/cloud/' + key + '/' + kind
+        const incomplete = (['current', 'next'] as const).filter(channel =>
+          (a && !a[channel]) || (b && !b[channel]))
+        const hint = advice(kind, visibility)
+        if (kind === 'body' && incomplete.length) {
+          hint.reason = (visibility.current ? '当前版' : '预览版') + ' · ' + reasons.body + '，另一版待核实'
+        }
         items.push({
           id, fingerprint: digest([id, a?.revision, b?.revision, order]), site: 'en', product: product(manual), manual,
           page, ...(prior === page ? {} : { previousPage: prior }), file: sourceFile(page),
           tocFiles: [...new Set([...(a?.files ?? []), ...(b?.files ?? [])])].sort(),
-          kind, status: !visibility.current && visibility.next ? 'preview' : 'review',
-          before, ...visibility, ...advice(kind, visibility),
+          kind, status: !incomplete.length && !visibility.current && visibility.next ? 'preview' : 'review',
+          before, ...visibility, ...hint, ...(incomplete.length ? { incomplete } : {}),
         })
       }
       if (!a) report(existed ? 'product-added' : 'new-page')
@@ -377,8 +392,8 @@ export function guideRisk(root: string, base: string, head: string): { items: Gu
           if (from.some((rank, i) => rank !== to[i])) report('moved', after, [from, to])
         }
         if (before.current !== after.current || before.next !== after.next) report('visibility')
-        const current = after.current && added(a.current, b.current)
-        const next = after.next && added(a.next, b.next)
+        const current = after.current && !!a.current && !!b.current && added(a.current, b.current)
+        const next = after.next && !!a.next && !!b.next && added(a.next, b.next)
         if (current || next) report('body', { current, next })
       }
     }

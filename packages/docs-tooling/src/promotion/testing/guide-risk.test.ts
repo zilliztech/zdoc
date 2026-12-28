@@ -428,3 +428,28 @@ it('ignores a single trailing prose space left by an inline preview, preserving 
     { page: 'inline', current: false, next: true },
   ] })
 })
+
+it('tracks a page retained by a link in another section, including link-only placement changes', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...nav('{group: Old, pages: [demo]}'), ...page('demo') })
+  const move = (group: string) => nav('{group: Old, pages: [{page: demo, channel: retire-in-next}]}, ' +
+    '{group: ' + group + ', pages: [{link: demo, label: Demo, targets: [saas], channel: next}]}')
+  const head = commit(move('New'))
+  const third = commit(move('Elsewhere'))
+  for (const [from, to] of [[base, head], [head, third]]) {
+    expect(guideRisk(root, from, to)).toMatchObject({ issues: [], items: [
+      { page: 'demo', kind: 'moved', current: true, next: true },
+    ] })
+  }
+})
+
+it('retains current-side exposure and placement evidence after a preview-specific template failure', () => {
+  const { root, commit } = repository()
+  const base = commit({ ...nav('demo'), ...page('demo') })
+  const head = commit({ ...nav('{group: Other, pages: [demo]}'),
+    ...page('demo', 'Some text\n\nNew step\n\n<NextChannel action="include">{{var.secret}}</NextChannel>') })
+  const result = guideRisk(root, base, head)
+  expect(result.issues).toContainEqual({ file: file('demo'), reason: expect.stringMatching(/next.*VAR_MISSING/) })
+  expect(result.items).toMatchObject([{ kind: 'moved' }, { kind: 'body', current: true, next: false, incomplete: ['next'] }])
+  expect(JSON.stringify(result)).not.toMatch(/secret|New step/)
+})
