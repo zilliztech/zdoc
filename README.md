@@ -358,8 +358,14 @@ jobs and progress notifications have separate bindings, so keep their secrets.
    the only possible Chinese impact, the publisher compares the last published
    master and the selected master. It skips Chinese work only if all changed
    page configurations are valid, retain their publish targets and differ at
-   most in metadata. Missing evidence keeps Chinese validation enabled. English and
-   Chinese publication commits share a single forward push. Successful writes
+   most in metadata. Missing evidence keeps Chinese validation enabled.
+
+   A manual adjudication change accompanied only by known Reference review
+   files still goes through tooling sync. It can skip Guides publication, so
+   the previous Guides watermark stays in place. Unknown companions retain
+   the English refresh.
+
+   English and Chinese publication commits share a single forward push. Successful writes
    retain `publication.json` inside `guides-git-publication-<run_id>-<run_attempt>`.
    Match the workflow, run, artifact digest and dev ancestry. Require a non-null
    `en_commit_sha` for English Shared evidence. A shadow, skipped or state-only

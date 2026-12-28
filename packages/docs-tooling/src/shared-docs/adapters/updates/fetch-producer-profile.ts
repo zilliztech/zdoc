@@ -89,6 +89,10 @@ const NON_GUIDES_FETCH_EXACT = new Set([
   'deploy/contracts/path-filters.json',
   'scripts/lib/cloud-adjudication-state.js',
   'scripts/docs-workflow/test-matrix.json',
+  // Reference-only tests accompanying a manual adjudication change. Keep
+  // the executors, publication tests and all other unknown inputs bound.
+  'packages/docs-tooling/src/reference/terraform/upstream/terraformUpstreamRefresh.test.js',
+  'scripts/rest-upstream/build-refresh-pr-body.test.js',
   'packages/docs-tooling/src/shared-docs/README.md',
   'packages/docs-tooling/src/shared-docs/AGENTS.md',
   'packages/docs-tooling/src/shared-docs/core/code-tokens.ts',
