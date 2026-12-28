@@ -356,9 +356,11 @@ jobs and progress notifications have separate bindings, so keep their secrets.
 
    An English `page.yaml` edit can move a Chinese page with a different ID. When this is
    the only possible Chinese impact, the publisher compares the last published
-   master and the selected master. It skips Chinese work only if all changed
-   page configurations are valid, retain their publish targets and differ at
-   most in metadata. Missing evidence keeps Chinese validation enabled.
+   master and the selected master. Metadata-only edits with unchanged publish
+   targets can skip Chinese work. New single-manual Cloud Guides with source
+   and English TOC changes can also skip it when every Chinese page configuration
+   is readable and none shares a new page ID or points to it via
+   `en_source.cloud_page`. Missing evidence keeps Chinese validation enabled.
 
    A manual adjudication change accompanied only by known Reference review
    files still goes through tooling sync. It can skip Guides publication, so
