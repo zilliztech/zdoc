@@ -1,0 +1,229 @@
+// @vitest-environment node
+import { symlinkSync } from 'node:fs'
+import { join } from 'node:path'
+import { expect, it } from 'vitest'
+import { sha256Hex } from '../../cloud-docs/core/types.ts'
+import { repository } from '../../features/testing/release-fixture.ts'
+import { sharedReceiptPath, type SharedReceipt } from '../../shared-docs/core/handoff/source-state.ts'
+import { scanSharedGuides } from '../shared-guides.ts'
+
+const dir = 'shared-docs/guides/pages/sample/'
+const source = 'site/en/sample.md'
+const record = sharedReceiptPath('guides', 'sample')
+const saas = 'content/en/guides/tutorials/sample.md'
+const byoc = 'content/en/byoc/tutorials/sample.md'
+const current = 'a'.repeat(40)
+const plain = '# Sample\n'
+const gate = '<NextChannel action="include">Preview</NextChannel>'
+const toc = 'toc/en/guides/access.yaml'
+
+function fixture({ next = 'b'.repeat(40), transform = '', content = '', channel = null }: {
+  next?: string; transform?: string; content?: string; channel?: SharedReceipt['channel']
+} = {}) {
+  const { root, commit } = repository()
+  const files = {
+    'shared-docs/guides/source.yaml': 'schema_version: 1\nrepository: https://github.com/milvus-io/milvus-docs\ntrack: main\n',
+    'shared-docs/guides/links.yaml': '{}',
+    'shared-docs/guides/presentation/cloud-sdk-tabs.yaml': '{}',
+    'config/guides/en/Variables.json': '{}',
+    'config/guides/en/product-names.yaml': '{}',
+    [dir + 'lock.yaml']: JSON.stringify({ schema_version: 1, current, next }),
+    [dir + 'page.yaml']: JSON.stringify({
+      schema_version: 1, source: { file: source },
+      publish: [{ manual: 'guides', path: 'tutorials/sample' }, { manual: 'guides-byoc', path: 'tutorials/sample' }],
+      transforms: [{ operation: 'replace', target: { block: 'note' }, content: { file: 'note.md' },
+        ...(transform && { channel: transform }) }],
+    }),
+    [dir + 'note.md']: content || 'Note',
+  }
+  const master = commit({
+    ...files, 'toc/en/guides/index.yaml': 'sections: [{group: Access, file: access.yaml}]',
+    [toc]: channel ? 'pages: [{group: Group, channel: ' + channel + ', pages: [sample]}]' : 'pages: [sample]',
+  })
+  const receipt: SharedReceipt = {
+    schema_version: 1, page: 'sample', token: 'shared-sample', channel, notes: [],
+    inputs: {
+      milvus_docs: { repository: 'milvus-io/milvus-docs', current, next,
+        files: [{ path: source, current: sha256Hex('old'), next: sha256Hex(next === current ? 'old' : 'new') }] },
+      zdoc: { repository: 'zilliztech/zdoc', commit: master,
+        files: Object.entries(files).map(([path, text]) => ({ path, sha256: sha256Hex(text) })) },
+      dev: { commit: master, files: [] }, fetch: { navigation: sha256Hex('nav'), image_base_url: 'https://example.org' },
+      tools: { zdoc: master, md2md: '1' }, images: [],
+    },
+    outputs: [],
+  }
+  function publish(body = plain, overrides: Record<string, string | null> = {}) {
+    const shell = '---\ntoken: shared-sample\n' + (channel ? 'channel: ' + channel + '\n' : '') + '---\n\n'
+    receipt.outputs = [
+      { manual: 'guides', path: saas, sha256: sha256Hex(shell + body) },
+      { manual: 'guides-byoc', path: byoc, sha256: sha256Hex(shell + plain) },
+    ]
+    return commit({ [saas]: shell + body, [byoc]: shell + plain, [record]: JSON.stringify(receipt), ...overrides })
+  }
+  const scan = (dev: string, pin = master) => scanSharedGuides(root, pin, dev)
+  return { root, commit, receipt, publish, scan }
+}
+
+it('compares the published views despite different upstream versions and unrelated changes to the overlay', () => {
+  const { commit, receipt, publish, scan } = fixture()
+  receipt.inputs.zdoc.files.push({ path: dir.replace('sample', 'other') + 'note.md', sha256: sha256Hex('other') })
+  const dev = publish()
+  const unrelated = commit({ 'other.txt': 'new' })
+  commit({ [dir + 'lock.yaml']: 'broken', [saas]: 'changed', [record]: null })
+  const result = scan(dev, unrelated)
+  expect(result).toMatchObject({ source: '共享指南', scanned: 1, issues: [], candidates: [
+    { id: 'en/shared/sample', views: [
+      { language: 'en', product: 'SaaS', path: saas, status: 'verified', current: plain, next: plain },
+      { language: 'en', product: 'BYOC', path: byoc, status: 'verified', current: plain, next: plain },
+    ] },
+  ] })
+  expect(result.candidates[0].evidence.join(' ')).toContain(current)
+  expect(scan(dev)).toEqual(result)
+})
+
+it.each(['current', 'next'])('finds %s-only transforms with equal locks and preserves product differences', transform => {
+  const { publish, scan } = fixture({ next: current, transform })
+  const [item] = scan(publish(plain + gate + '\n')).candidates
+  expect(item.evidence.join(' ')).toContain('channel: ' + transform)
+  expect(item.views).toMatchObject([
+    { status: 'verified', current: plain, next: plain + 'Preview\n' },
+    { status: 'verified', current: plain, next: plain },
+  ])
+})
+
+it('detects handwritten tags and fenced directives, excluding examples, comments and ordinary overlays', () => {
+  const examples = '<!-- ' + gate + ' -->\n`' + gate + '`\n~~~md\n' + gate + '\n~~~'
+  const ignored = fixture({ next: current, content: examples })
+  expect(ignored.scan(ignored.publish())).toMatchObject({ scanned: 1, issues: [], candidates: [] })
+  for (const content of [gate, '~~~js\n// current-channel-next-line\nold()\n~~~']) {
+    const { scan, publish } = fixture({ next: current, content })
+    const [item] = scan(publish(plain + content + '\n')).candidates
+    expect(item.file).toBe(dir + 'note.md')
+    expect(item.evidence.join(' ')).toContain(content === gate ? 'NextChannel' : 'current-channel-next-line')
+    expect(item.views[0]).toMatchObject({ status: 'verified' })
+    if (item.views[0].status === 'verified') expect(item.views[0].current).not.toBe(item.views[0].next)
+  }
+})
+
+it.each(['next', 'retire-in-next'] as const)('uses an inherited whole-page %s gate', channel => {
+  const { scan, publish } = fixture({ next: current, channel })
+  const [item] = scan(publish()).candidates
+  expect(item.evidence.join(' ')).toContain(toc)
+  expect(item.views[0]).toMatchObject({ current: channel === 'next' ? '' : plain, next: channel === 'next' ? plain : '' })
+})
+
+it('keeps both target paths unverified when the receipt or either upstream source digest is missing', () => {
+  const { receipt, publish, scan } = fixture()
+  const upstream = receipt.inputs.milvus_docs
+  const check = (dev: string) => expect(scan(dev).candidates[0].views).toMatchObject([
+    { status: 'unverified', path: saas, reason: expect.any(String) }, { status: 'unverified', path: byoc },
+  ])
+  publish()
+  check(publish(plain, { [record]: null }))
+  upstream.files[0].next = null
+  check(publish())
+  upstream.files = []
+  check(publish())
+})
+
+it('distinguishes a changed overlay or lock from incomplete local proof', () => {
+  const { commit, receipt, publish, scan } = fixture()
+  const dev = publish()
+  const changed = commit({ [dir + 'note.md']: 'Edited' })
+  expect(scan(dev, changed).candidates[0].views.map(v => v.status)).toEqual(['waiting-sync', 'waiting-sync'])
+  receipt.inputs.milvus_docs.next = 'c'.repeat(40)
+  expect(scan(publish()).candidates[0].views[0]).toMatchObject({ status: 'waiting-sync', path: saas })
+  receipt.inputs.milvus_docs.next = 'b'.repeat(40)
+  receipt.inputs.zdoc.files = receipt.inputs.zdoc.files.filter(f => f.path !== dir + 'page.yaml')
+  expect(scan(publish()).candidates[0].views[0].status).toBe('unverified')
+})
+
+it('isolates missing, forged, malformed and misrouted BYOC evidence', () => {
+  const { root, commit, receipt, publish, scan } = fixture()
+  const check = (dev: string) => {
+    const { views } = scan(dev).candidates[0]
+    expect(views).toMatchObject([{ status: 'verified' }, { status: 'unverified', path: byoc }])
+    expect(JSON.stringify(views)).not.toContain('secret')
+  }
+  check(publish(plain, { [byoc]: 'secret' }))
+  check(commit({ [byoc]: null }))
+  symlinkSync('secret', join(root, byoc))
+  check(commit())
+  commit({ [byoc]: null })
+  for (const body of ['---\ntoken: shared-sample\n---\n<NextChannel action="include">secret',
+    '---\ntoken: shared-sample\nchannel: next\n---\nsecret', '---\ntoken: shared-other\n---\nsecret']) {
+    receipt.outputs[1].sha256 = sha256Hex(body)
+    check(commit({ [record]: JSON.stringify(receipt), [byoc]: body }))
+  }
+  publish()
+  receipt.outputs[1].path = 'content/en/byoc/secret.md'
+  check(commit({ [record]: JSON.stringify(receipt) }))
+  publish()
+  receipt.outputs.push(receipt.outputs[1])
+  check(commit({ [record]: JSON.stringify(receipt) }))
+})
+
+it('checks shared settings, missing overlay files, malformed source markers and changed TOC state', () => {
+  const { scan, publish, commit } = fixture()
+  const dev = publish()
+  const status = (files: Record<string, string | null>) => scan(dev, commit(files)).candidates[0].views[0].status
+  expect(status({ [toc]: 'pages: [{page: sample, channel: next}]' })).toBe('waiting-sync')
+  expect(status({ [toc]: 'pages: [sample]', 'config/guides/en/Variables.json': '{"name": "new"}' })).toBe('waiting-sync')
+  expect(status({ [dir + 'note.md']: '<NextChannel action="include">' })).toBe('unverified')
+  expect(status({ [dir + 'note.md']: null })).toBe('unverified')
+  expect(status({ [dir + 'note.md']: 'Note', 'shared-docs/guides/links.yaml': null })).toBe('unverified')
+})
+
+it('rejects inconsistent pinned evidence even when both versions have the same upstream commit', () => {
+  const { receipt, publish, scan, commit } = fixture({ next: current, transform: 'next' })
+  const sourceProof = receipt.inputs.milvus_docs.files[0]
+  sourceProof.next = sha256Hex('wrong')
+  expect(scan(publish()).candidates[0].views[0].status).toBe('unverified')
+  sourceProof.next = sourceProof.current
+  const dev = publish()
+  const bad = scan(dev, commit({ [dir + 'lock.yaml']: 'not a lock' }))
+  expect(bad.issues).toContainEqual({ file: dir + 'lock.yaml', reason: 'LOCK_INVALID' })
+  expect(bad.candidates[0].views[0].status).toBe('unverified')
+  const duplicateKey = '{"page":"sample",' + JSON.stringify(receipt).slice(1)
+  expect(scan(commit({ [record]: duplicateKey })).candidates[0].views[0].status).toBe('unverified')
+})
+
+it('checks a permanent navigation record and each render target without trusting a valid-looking sibling', () => {
+  const { receipt, publish, scan } = fixture()
+  const nav = { record_id: 'rec1', table_id: 'table1', slug: 'sample', source_kind: 'shared-page',
+    shared_page: { group: 'guides', page: 'sample' } }
+  const fetch = receipt.inputs.fetch
+  fetch.navigation = { navigationRecords: [nav], tableDigests: {} }
+  fetch.render_targets = { schema_version: 1, targets: ['guides', 'guides-byoc'].map(manual => ({
+    manual, path: 'tutorials/sample', extension: '.md', channel: 'current',
+    navigation: { sidebar_label: 'Example', sidebar_position: 1 },
+  })) }
+  const statuses = () => scan(publish()).candidates[0].views.map(v => v.status)
+  expect(statuses()).toEqual(['verified', 'verified'])
+  fetch.render_targets.targets[1].path = 'tutorials/other'
+  expect(statuses()).toEqual(['verified', 'unverified'])
+  nav.shared_page.page = 'other'
+  expect(statuses()).toEqual(['unverified', 'unverified'])
+})
+
+it('does not treat an old shared receipt retained by a fallback as a fresh comparison', () => {
+  const { scan, publish, commit } = fixture()
+  publish()
+  const dev = commit({ 'generated/en/manifests/shared-pages/guides/_publication.json': JSON.stringify({
+    schema_version: 1, active: { pages: [{ page: 'sample' }] }, fallbacks: [{ page: 'sample' }],
+  }) })
+  expect(scan(dev).candidates[0].views.map(v => v.status)).toEqual(['unverified', 'unverified'])
+})
+
+it('discovers a product-specific whole-page gate even with identical locks', () => {
+  const { scan, publish, commit } = fixture({ next: current })
+  const scoped = { [toc]: 'pages: [{page: sample, targets: [saas], channel: next}, {page: sample, targets: [paas]}]' }
+  const dev = publish()
+  const mixed = commit(scoped)
+  expect(scan(dev, mixed).candidates).toMatchObject([{ views: [
+    { product: 'SaaS', status: 'waiting-sync' }, { product: 'BYOC', status: 'verified' },
+  ] }])
+  expect(scan(mixed, mixed).candidates).toMatchObject([{ views: [
+    { product: 'SaaS', status: 'verified', current: '' }, { product: 'BYOC', status: 'verified', current: plain },
+  ] }])
+})
