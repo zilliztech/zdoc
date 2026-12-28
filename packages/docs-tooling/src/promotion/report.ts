@@ -1,5 +1,5 @@
 import { assign } from './assignment.ts'
-import type { Group } from './ownership.ts'
+import { isReservedCommand, type Group } from './ownership.ts'
 import { createHash } from 'node:crypto'
 import { buildSingleFileEnglishDiff, extractChannelDiffSections } from '../localized-docs/core/pr-body.ts'
 import { sdkNames } from './sdk-manuals.ts'
@@ -65,6 +65,17 @@ export function buildInventory(master: string, dev: string, scan: GuideScan,
     plan = assign(targets, rest, [])
   }
   const { features, unassigned, unassignedRest, releaseUnits } = plan
+  const active = new Set(features.map(f => f.id))
+  // Preserve old native attribution for the inventory until dev catches up.
+  // Do not attach a new owner, planned version or release unit to it.
+  for (const row of targets) {
+    for (const binding of row.bindings) {
+      if (!binding.revision || !binding.feature || active.has(binding.feature) || isReservedCommand(binding.feature)) continue
+      const feature = features.find(f => f.id === binding.feature)
+      if (!feature) features.push({ id: binding.feature, plannedVersion: null, targets: [row.id] })
+      else if (!feature.targets.includes(row.id)) feature.targets.push(row.id)
+    }
+  }
   for (const row of targets) row.features = features.filter(f => f.targets.includes(row.id)).map(f => f.id)
   return {
     schemaVersion: 1, master, dev, sources,

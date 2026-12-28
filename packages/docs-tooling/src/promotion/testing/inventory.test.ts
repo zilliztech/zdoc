@@ -228,5 +228,6 @@ it('keeps a retired feature grouped until the new TOC reaches dev', () => {
   const master = commit({ [alpha]: released })
   const report = JSON.parse(inventoryCommand(root, ['inventory', '--master', master, '--dev', dev]))
   expect(report.features).toMatchObject([{ id: 'alpha', targets: ['en/cloud/sample'] }])
+  expect(report.releaseUnits).toEqual([])
   expect(report.targets).toMatchObject([{ bindings: [{ revision: published }], views: [{ status: 'waiting-sync' }] }])
 })

@@ -189,3 +189,12 @@ it('detects a feature prerequisite that contradicts the operation required by it
   )
   expect(() => assign([], [search, ...rest], config)).toThrow(/\.yaml.*cycle.*endpoint.*field.*endpoint/i)
 })
+
+it('does not let a new plan claim removed TOC or native switches awaiting publication', () => {
+  const old = pages.map(page => ({ ...page, bindings: page.bindings.map(b => ({ ...b, revision: 'published' })) }))
+  expect(() => assign(old, rest, parse())).toThrow(/alpha.yaml.*bindings/)
+  expect(assign(old, rest, []).releaseUnits).toEqual([])
+  const mixed = assign([pages[0], pages[1], pages[2], old[3]], rest, parse())
+  expect(mixed.releaseUnits.flatMap(unit => unit.targets)).not.toContain('b')
+  expect(mixed.unassigned).toContain('b')
+})

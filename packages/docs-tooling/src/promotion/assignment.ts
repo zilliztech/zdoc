@@ -125,7 +125,9 @@ function checkReleaseUnits(units: ReleaseUnit[]) {
   })), 'unit')
 }
 
-export function assign(pages: Page[], rest: Reference[], groups: Group[]) {
+export function assign(input: Page[], rest: Reference[], groups: Group[]) {
+  // Retained bindings describe a historical output, never a live switch.
+  const pages = input.map(page => ({ ...page, bindings: page.bindings.filter(b => b.revision === undefined) }))
   // The report retries with an empty plan on invalid configuration. Never
   // synthesize a forbidden native declaration from its page references.
   const native = distinct(pages.flatMap(p => p.bindings.flatMap(b =>
