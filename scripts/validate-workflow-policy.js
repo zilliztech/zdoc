@@ -799,8 +799,8 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
   }
 
   // 4. Timeouts & checkout hygiene
-  if (jobs.schedule?.['timeout-minutes'] !== 45 || jobs.daily_digest?.['timeout-minutes'] !== 10) {
-    fail('must keep bounded job timeouts (schedule: 45, daily_digest: 10)')
+  if (jobs.schedule?.['timeout-minutes'] !== 100 || jobs.daily_digest?.['timeout-minutes'] !== 10) {
+    fail('must keep bounded job timeouts (schedule: 100, daily_digest: 10)')
   }
   const checkouts = allSteps.filter(item => String(item.uses || '').startsWith('actions/checkout@'))
   if (checkouts.length < 2 || checkouts.some(item => item.uses !== 'actions/checkout@v5' || item.with?.['persist-credentials'] !== false)) {
@@ -862,6 +862,17 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
       !scanRun.includes('--validation-workflow localized-docs-validate.yml') ||
       scanRun.includes('--no-dispatch-validate')) {
     fail('must invoke localized-docs schedule targeting master with credential fallbacks, Aliyun OSS mirroring env, manual dedup state, and localized-docs-validate.yml dispatch enabled')
+  }
+
+  const incompleteStep = step('daily_digest', 'Fail incomplete scan after reporting')
+  if (!/^\s*--scan-budget-minutes 80\s*$/m.test(scanRun) ||
+      !scanRun.includes('timeout --kill-after=30s 90m pnpm docs-tooling "${args[@]}" || scan_status=$?') ||
+      !scanRun.includes('scan-progress.json') ||
+      jobs.schedule?.outputs?.incomplete !== "${{ steps.scan.outputs.incomplete }}" ||
+      incompleteStep?.['continue-on-error'] === true ||
+      incompleteStep?.if !== "${{ needs.schedule.outputs.incomplete == 'true' }}" ||
+      !run('daily_digest', 'Fail incomplete scan after reporting').includes('exit 1')) {
+    fail('must bound the scan and report incomplete progress before failing')
   }
 
   const digestSerialized = JSON.stringify(jobs.daily_digest || {})

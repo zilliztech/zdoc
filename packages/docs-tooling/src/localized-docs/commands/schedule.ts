@@ -90,6 +90,7 @@ export interface ScheduleOptions {
   localeContractRoot?: string
   sharedConfig?: string
   now?: string
+  scanBudgetMinutes?: number
   validationWorkflow?: string
   dispatchValidate?: boolean
 }
@@ -113,6 +114,7 @@ export interface ScheduleCommandDeps {
   enSnapshotReader?: (
     request: HistoricalEnReadRequest,
   ) => Promise<{ snapshot: VerifiedEnSnapshot } | { errors: LocalizedDocsError[] }>
+  monotonicMs?: () => number
   now?: () => Date
 }
 
@@ -157,6 +159,7 @@ export function parseScheduleArgs(argv: string[]): ScheduleOptions {
   let updateManualBaselines = false
   let styleGuide: string | undefined
   let localeContractRoot: string | undefined
+  let scanBudgetMinutes: number | undefined
   let now: string | undefined
   let validationWorkflow: string | undefined
   let dispatchValidate = true
@@ -245,6 +248,14 @@ export function parseScheduleArgs(argv: string[]): ScheduleOptions {
         localeContractRoot = readFlagValue(argv, i, '--locale-contract-root')
         i += 1
         break
+      case '--scan-budget-minutes': {
+        if (scanBudgetMinutes !== undefined) throw new Error('Duplicate option: --scan-budget-minutes')
+        const value = readFlagValue(argv, i, arg)
+        if (!/^[1-9][0-9]*$/.test(value)) throw new Error('--scan-budget-minutes requires a positive integer')
+        scanBudgetMinutes = Number(value)
+        i += 1
+        break
+      }
       case '--now':
         if (now !== undefined) throw new Error('Duplicate option: --now')
         now = readFlagValue(argv, i, '--now')
@@ -284,6 +295,7 @@ export function parseScheduleArgs(argv: string[]): ScheduleOptions {
     updateManualBaselines,
     ...(styleGuide !== undefined ? { styleGuide } : {}),
     ...(localeContractRoot !== undefined ? { localeContractRoot } : {}),
+    ...(scanBudgetMinutes !== undefined ? { scanBudgetMinutes } : {}),
     ...(now !== undefined ? { now } : {}),
     ...(validationWorkflow !== undefined ? { validationWorkflow } : {}),
     dispatchValidate,
@@ -554,6 +566,8 @@ function deriveRootRepoRelative(repositoryRoot: string, realRoot: string): strin
   return 'localized-docs/zh-CN/guides'
 }
 
+class BranchPreflightError extends Error {}
+
 export async function runSchedule(
   options: ScheduleOptions,
   deps: ScheduleCommandDeps = {},
@@ -562,10 +576,17 @@ export async function runSchedule(
   const writeError = deps.writeError ?? (text => process.stderr.write(text))
   const repositoryRoot = resolve(deps.repositoryRoot ?? process.cwd())
 
+  const monotonicMs = deps.monotonicMs ?? (() => performance.now())
+  const startMs = monotonicMs()
+
   // 1. Validate scalar CLI options (exit 2 on invalid arguments)
   let llmProvider: DraftLlmProvider
   let nowIso: string
   try {
+    if (options.scanBudgetMinutes !== undefined &&
+        (!Number.isSafeInteger(options.scanBudgetMinutes) || options.scanBudgetMinutes < 1 || !options.out)) {
+      throw new Error('--scan-budget-minutes requires a positive integer and --out')
+    }
     if (options.page !== undefined) {
       const idCheck = validatePageId(options.page, { page: options.page })
       if ('errors' in idCheck) {
@@ -614,18 +635,28 @@ export async function runSchedule(
     validation_dispatches: [],
   }
 
-  const emitOutputs = async (resolvedOut: string | undefined): Promise<void> => {
-    const digest = renderDailyDigestCardNote(summary, { alwaysNotify })
+  const renderOutputs = (state: ScheduleRunSummary) => {
+    const digest = renderDailyDigestCardNote(state, { alwaysNotify })
     const summaryFile: ScheduleSummaryFile = {
-      ...summary,
+      ...state,
       should_notify: digest.shouldNotify,
       digest_counts: digest.counts,
     }
-    if (resolvedOut) {
-      await writeScheduleOutputsAtomic(resolvedOut, {
-        'schedule-summary.json': `${JSON.stringify(summaryFile, null, 2)}\n`,
-        'digest-note.md': digest.markdown,
-      })
+    return { summary: summaryFile, markdown: digest.markdown }
+  }
+
+  let progressPath: string | undefined
+  const emitOutputs = async (resolvedOut: string | undefined): Promise<void> => {
+    if (!resolvedOut) return
+    const result = renderOutputs(summary)
+    const json = `${JSON.stringify(result.summary, null, 2)}\n`
+    if (progressPath) {
+      // Keep the last complete checkpoint until both final files are durable.
+      await writeRegularFileAtomic(join(resolvedOut, 'digest-note.md'), result.markdown)
+      await writeRegularFileAtomic(join(resolvedOut, 'schedule-summary.json'), json)
+      await rm(progressPath)
+    } else {
+      await writeScheduleOutputsAtomic(resolvedOut, { 'schedule-summary.json': json, 'digest-note.md': result.markdown })
     }
   }
 
@@ -785,6 +816,25 @@ export async function runSchedule(
 
     // 4. Process each page serially (one rolling branch per page)
     for (const page of group.pages) {
+      if (options.scanBudgetMinutes !== undefined && resolvedOut) {
+        const remaining = group.pages.slice(summary.scanned_pages).map(p => p.pageId)
+        if (monotonicMs() - startMs >= options.scanBudgetMinutes * 60_000) {
+          summary.incomplete = { reason: 'deadline', unstarted: remaining }
+          write(`Scan budget reached. ${remaining.length} pages unstarted, beginning with ${page.pageId}.\n`)
+          break
+        }
+        // Only completed pages count. An interrupted remote write has unknown outcome.
+        const checkpoint = JSON.stringify(renderOutputs({
+          ...summary,
+          incomplete: { reason: 'interrupted', in_flight: page.pageId, unstarted: remaining.slice(1) },
+        }))
+        if (!progressPath) {
+          await writeScheduleOutputsAtomic(resolvedOut, { 'scan-progress.json': checkpoint })
+          progressPath = join(resolvedOut, 'scan-progress.json')
+        } else {
+          await writeRegularFileAtomic(progressPath, checkpoint)
+        }
+      }
       summary.scanned_pages += 1
       const pageErrors = errorsByPage.get(page.pageId) ?? []
       const baselineDiagnostics: LocalizedDocsError[] = [...pageErrors]
@@ -1082,6 +1132,14 @@ export async function runSchedule(
           newEn: newEn!,
           baseEn: usePrBranchCurZh ? prBaseEn : masterBaseEn,
           llmProvider,
+          beforeDraft: async () => {
+            if (dryRun || decision.action !== 'open-pr') return
+            try {
+              await githubAdapter.preflightNewBranch?.({ repo, headBranch: decision.branch })
+            } catch (error) {
+              throw new BranchPreflightError(error instanceof Error ? error.message : String(error))
+            }
+          },
           checkPythonSyntax,
           contractSupport,
           imageMirror,
@@ -1090,13 +1148,14 @@ export async function runSchedule(
         })
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error)
+        const reason = error instanceof BranchPreflightError ? 'pr-delivery-failed' : 'llm-request-failed'
         summary.blocked.push({
           pageId: page.pageId,
-          reason: 'llm-request-failed',
+          reason,
           message,
           ...(activePr ? { prNumber: activePr.number, prUrl: activePr.url } : {}),
         })
-        write(`[${page.pageId}] llm-request-failed: ${message}\n`)
+        write(`[${page.pageId}] ${reason}: ${message}\n`)
         continue
       }
 

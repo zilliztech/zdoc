@@ -3919,6 +3919,60 @@ test('localized-docs PR validation workflow policy rejects permission, queue, tr
   }
 })
 
+test('weekday Guides scan reports an interrupted writer once and fails closed without a checkpoint', () => {
+  const workflow = yaml.load(fs.readFileSync('.github/workflows/translate-zh-guides.yml', 'utf8'))
+  const scan = workflow.jobs.schedule.steps.find(item => item.id === 'scan')
+  const fail = workflow.jobs.daily_digest.steps.at(-1)
+  assert.equal(fail.if, "${{ needs.schedule.outputs.incomplete == 'true' }}")
+  assert.equal(spawnSync('bash', ['-c', fail.run]).status, 1)
+  for (const mode of ['timeout', 'dry', 'missing']) {
+    const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'zh-guides-timeout-'))
+    try {
+      const out = path.join(dir, 'zh-guides-schedule')
+      const summary = {
+        scanned_pages: 1, blocked: [], should_notify: true, manual_notified_updates: [{}],
+        incomplete: { reason: 'interrupted', in_flight: 'pending', unstarted: ['next'] },
+      }
+      const stub = `
+        timeout() {
+          echo called >> "$RUNNER_TEMP/calls"
+          mkdir -p "$out_dir"
+          echo '{}' > "$manual_state_file"
+          if [[ "$MODE" != missing ]]; then
+            printf '%s' "$CHECKPOINT" > "$out_dir/scan-progress.json"
+          fi
+          return 124
+        }
+      `
+      const result = spawnSync('bash', ['-c', stub + scan.run], {
+        cwd: dir, encoding: 'utf8',
+        env: {
+          PATH: process.env.PATH, MODE: mode, RUNNER_TEMP: dir, GITHUB_OUTPUT: path.join(dir, 'outputs'),
+          GITHUB_STEP_SUMMARY: path.join(dir, 'summary'), TARGET_PAGE: mode === 'missing' ? 'alpha' : '', DRY_RUN: String(mode === 'dry'),
+          DEV_COMMIT: 'a'.repeat(40), GITHUB_REPOSITORY: 'owner/repo', DRAFT_PROVIDER: 'fake',
+          CHECKPOINT: JSON.stringify({ summary, markdown: 'Check pending before retry' }),
+        },
+      })
+      assert.equal(fs.readFileSync(path.join(dir, 'calls'), 'utf8'), 'called\n')
+      if (mode === 'missing') {
+        assert.equal(result.status, 1)
+        assert.match(result.stderr, /without a recoverable checkpoint/)
+        assert.match(fs.readFileSync(path.join(dir, 'summary'), 'utf8'), /workflow_dispatch[\s\S]*- alpha/)
+        assert.ok(!fs.existsSync(path.join(dir, 'outputs')))
+        continue
+      }
+      assert.equal(result.status, mode === 'dry' ? 1 : 0, result.stderr)
+      assert.match(fs.readFileSync(path.join(dir, 'outputs'), 'utf8'), /incomplete=true\nshould_notify=true\ncard_status=fail\n.*\nhas_manual_state_update=false/)
+      assert.match(fs.readFileSync(path.join(dir, 'summary'), 'utf8'), /pending[\s\S]*workflow_dispatch[\s\S]*- next/)
+      assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, 'schedule-summary.json'), 'utf8')), summary)
+      assert.equal(fs.readFileSync(path.join(out, 'digest-note.md'), 'utf8'), 'Check pending before retry')
+      assert.ok(!fs.existsSync(path.join(out, 'manual-notify-state.json')))
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  }
+})
+
 test('translate-zh-guides workflow policy rejects queue, permission, kill-switch, secret-leak, push, interpolation, and dispatch mutations', () => {
   const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'translate-zh-guides-policy-'))
   const file = 'translate-zh-guides.yml'
@@ -3930,6 +3984,12 @@ test('translate-zh-guides workflow policy rejects queue, permission, kill-switch
   }
   const step = (workflow, job, name) => workflow.jobs[job].steps.find(item => item.name === name)
   const fixtures = [
+    [objectMutation(w => { w.jobs.schedule['timeout-minutes'] = 45 }), 'must keep bounded job timeouts'],
+    [s => s.replace('--scan-budget-minutes 80', '--scan-budget-minutes 90'), 'must bound the scan'],
+    [s => s.replace('90m pnpm', '95m pnpm'), 'must bound the scan'],
+    [s => s.replace('scan-progress.json', 'missing.json'), 'must bound the scan'],
+    [objectMutation(w => { delete w.jobs.schedule.outputs.incomplete }), 'must bound the scan'],
+    [objectMutation(w => { w.jobs.daily_digest.steps.at(-1)['continue-on-error'] = true }), 'must bound the scan'],
     [objectMutation(w => { w.concurrency.group = 'docs-production-dev' }), 'only production dev queue owners may use docs-production-dev'],
     [objectMutation(w => { w.concurrency['cancel-in-progress'] = true }), 'independent concurrency group translate-zh-guides'],
     [objectMutation(w => { w.concurrency.queue = 'max' }), 'independent concurrency group translate-zh-guides'],

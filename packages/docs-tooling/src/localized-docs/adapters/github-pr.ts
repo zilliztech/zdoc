@@ -64,6 +64,8 @@ export interface GitHubPrAdapter {
     filePath: string
   }): Promise<string | null>
 
+  preflightNewBranch?(input: { repo: string; headBranch: string }): Promise<void>
+
   pushBranchFiles(input: {
     repo: string
     baseBranch: string
@@ -200,6 +202,32 @@ export function createGitHubCliPrAdapter(options: GitHubCliPrAdapterOptions): Gi
     isDraft: Boolean(raw.isDraft),
   })
 
+  // Check before paid work, then resolve afresh at push time to catch concurrent changes.
+  const resolveBranchStart = async (repo: string, headBranch: string, expectedHeadSha?: string | null) => {
+    assertValidRepo(repo)
+    assertSafeTranslationBranch(headBranch)
+    const remoteUrl = `https://github.com/${repo}.git`
+    const baseSha = (await runGit(repoRoot, ['rev-parse', 'HEAD'])).trim()
+    if (!isCommit(baseSha)) throw new Error(`Failed to resolve immutable base SHA: ${baseSha}`)
+    const remote = (await runGit(repoRoot, ['ls-remote', '--heads', remoteUrl, `refs/heads/${headBranch}`], true)).trim()
+    const head = remote ? remote.split(/\s+/)[0] : null
+    if (expectedHeadSha && head !== expectedHeadSha) {
+      throw new Error(`Remote head mismatch for ${headBranch}: expected ${expectedHeadSha}, found ${head ?? 'absent'}`)
+    }
+    if (head) {
+      if (!isCommit(head)) throw new Error(`Invalid remote head for ${headBranch}`)
+      await runGit(repoRoot, ['fetch', '--no-tags', remoteUrl, head], true)
+      if (!expectedHeadSha) {
+        try {
+          await runGit(repoRoot, ['merge-base', '--is-ancestor', head, baseSha])
+        } catch {
+          throw new Error(`Stale unmerged remote branch ${headBranch} (${head}) exists without an open PR; inspect the branch before opening a new rolling PR`)
+        }
+      }
+    }
+    return { remoteUrl, baseSha, startRef: expectedHeadSha || baseSha }
+  }
+
   return {
     async findOpenPrByBranch({ repo, headBranch, baseBranch }) {
       assertValidRepo(repo)
@@ -286,6 +314,10 @@ export function createGitHubCliPrAdapter(options: GitHubCliPrAdapterOptions): Gi
       }
     },
 
+    async preflightNewBranch({ repo, headBranch }) {
+      await resolveBranchStart(repo, headBranch)
+    },
+
     async pushBranchFiles({ repo, baseBranch, headBranch, expectedHeadSha, commitMessage, files }) {
       assertValidRepo(repo)
       assertSafeTranslationBranch(headBranch)
@@ -303,50 +335,10 @@ export function createGitHubCliPrAdapter(options: GitHubCliPrAdapterOptions): Gi
         }
       }
 
-      const remoteUrl = `https://github.com/${repo}.git`
-      const baseSha = (await runGit(repoRoot, ['rev-parse', 'HEAD'])).trim()
-      if (!isCommit(baseSha)) {
-        throw new Error(`Failed to resolve immutable base SHA: ${baseSha}`)
-      }
-
-      const lsRemote = (
-        await runGit(repoRoot, ['ls-remote', '--heads', remoteUrl, `refs/heads/${headBranch}`], true)
-      ).trim()
-      const remoteHeadSha = lsRemote ? lsRemote.split(/\s+/)[0] : null
-
-      if (expectedHeadSha) {
-        if (!remoteHeadSha || remoteHeadSha !== expectedHeadSha) {
-          throw new Error(
-            `Remote head mismatch for ${headBranch}: expected ${expectedHeadSha}, found ${remoteHeadSha ?? 'absent'}`,
-          )
-        }
-      }
-
+      const { remoteUrl, baseSha, startRef } = await resolveBranchStart(repo, headBranch, expectedHeadSha)
       const worktreeDir = await mkdtemp(join(tmpdir(), 'localized-docs-schedule-wt-'))
       let worktreeAdded = false
       try {
-        let startRef = baseSha
-        if (remoteHeadSha && isCommit(remoteHeadSha)) {
-          await runGit(repoRoot, ['fetch', '--no-tags', remoteUrl, remoteHeadSha], true)
-          if (expectedHeadSha) {
-            startRef = remoteHeadSha
-          } else {
-            let isAncestor = false
-            try {
-              await runGit(repoRoot, ['merge-base', '--is-ancestor', remoteHeadSha, baseSha])
-              isAncestor = true
-            } catch {
-              isAncestor = false
-            }
-            if (!isAncestor) {
-              throw new Error(
-                `Stale unmerged remote branch ${headBranch} (${remoteHeadSha}) exists without an open PR; delete or merge it before opening a new rolling PR`,
-              )
-            }
-            // Previously merged branch can fast-forward cleanly from current master (baseSha) without force-push.
-            startRef = baseSha
-          }
-        }
         await runGit(repoRoot, ['worktree', 'add', '--detach', worktreeDir, startRef])
         worktreeAdded = true
 

@@ -36,12 +36,14 @@ jobs:
   schedule:
     name: schedule-zh-guides
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 80 min to start pages, 10 min for the active page, 10 min for setup and reporting.
+    timeout-minutes: 100
     permissions:
       contents: write
       pull-requests: write
       actions: write
     outputs:
+      incomplete: ${{ steps.scan.outputs.incomplete }}
       should_notify: ${{ steps.scan.outputs.should_notify }}
       card_status: ${{ steps.scan.outputs.card_status }}
       artifact_name: ${{ steps.scan.outputs.artifact_name }}
@@ -151,6 +153,7 @@ jobs:
             --provider "$DRAFT_PROVIDER"
             --manual-state-file "$manual_state_file"
             --validation-workflow localized-docs-validate.yml
+            --scan-budget-minutes 80
             --out "$out_dir"
           )
           if [[ -n "$TARGET_PAGE" ]]; then
@@ -159,19 +162,51 @@ jobs:
           if [[ "$DRY_RUN" == true ]]; then
             args+=(--dry-run)
           fi
-          pnpm docs-tooling "${args[@]}"
-          node <<'NODE'
+          # Bound a stuck subprocess without starting another writer or retrying a paid request.
+          scan_status=0
+          timeout --kill-after=30s 90m pnpm docs-tooling "${args[@]}" || scan_status=$?
+          SCAN_STATUS="$scan_status" node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
           const outDir = path.join(process.env.RUNNER_TEMP, 'zh-guides-schedule');
           const summaryPath = path.join(outDir, 'schedule-summary.json');
           const manualStatePath = path.join(process.env.RUNNER_TEMP, 'zh-guides-manual-state', 'state.json');
+          const interrupted = process.env.SCAN_STATUS !== '0';
+          if (interrupted) {
+            const progressPath = path.join(outDir, 'scan-progress.json');
+            if (!fs.existsSync(progressPath) || fs.existsSync(summaryPath)) {
+              const pages = 'localized-docs/zh-CN/guides/pages';
+              const selected = process.env.TARGET_PAGE ? [process.env.TARGET_PAGE] :
+                fs.readdirSync(pages, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+                'No reliable progress record. Verify the logs, branches and PRs before any single-page workflow_dispatch.',
+                'Pages to reconcile', ...selected.map(id => '- ' + id), '',
+              ].join('\n'));
+              throw new Error(`Scan exited ${process.env.SCAN_STATUS} without a recoverable checkpoint`);
+            }
+            const { summary, markdown } = JSON.parse(fs.readFileSync(progressPath, 'utf8'));
+            if (summary.incomplete?.reason !== 'interrupted') throw new Error('Invalid scan checkpoint');
+            fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2) + '\n');
+            fs.writeFileSync(path.join(outDir, 'digest-note.md'), markdown);
+          }
           const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
+          const incomplete = Boolean(summary.incomplete);
+          if (incomplete) {
+            const { reason, in_flight, unstarted } = summary.incomplete;
+            const message = `Incomplete scan (${reason}, exit ${process.env.SCAN_STATUS}): ${summary.scanned_pages} completed, ${unstarted.length} unstarted. Unknown outcome: ${in_flight || 'none'}.`;
+            console.error(`::error::${message}`);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+              message, 'Inspect branch, PR and validation state before retrying an uncertain page.',
+              'Use workflow_dispatch with one page at a time (dry_run=true and provider=fake for preview).',
+              '', 'Unstarted pages', ...unstarted.map(id => '- ' + id), '',
+            ].join('\n'));
+          }
           const shouldNotify = summary.should_notify === true ? 'true' : 'false';
           const blockedCount = Array.isArray(summary.blocked) ? summary.blocked.length : 0;
-          const cardStatus = blockedCount === 0 ? 'success' : 'fail';
+          const cardStatus = !incomplete && blockedCount === 0 ? 'success' : 'fail';
           const artifactName = `zh-guides-schedule-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`;
           const hasManualUpdates =
+            !interrupted &&
             process.env.DRY_RUN !== 'true' &&
             Array.isArray(summary.manual_notified_updates) &&
             summary.manual_notified_updates.length > 0 &&
@@ -181,8 +216,9 @@ jobs:
           }
           fs.appendFileSync(
             process.env.GITHUB_OUTPUT,
-            `should_notify=${shouldNotify}\ncard_status=${cardStatus}\nartifact_name=${artifactName}\nhas_manual_state_update=${hasManualUpdates ? 'true' : 'false'}\n`,
+            `incomplete=${incomplete}\nshould_notify=${shouldNotify}\ncard_status=${cardStatus}\nartifact_name=${artifactName}\nhas_manual_state_update=${hasManualUpdates ? 'true' : 'false'}\n`,
           );
+          if (incomplete && process.env.DRY_RUN === 'true') process.exitCode = 1;
           NODE
 
       - name: Upload schedule summary and digest artifact
@@ -283,3 +319,9 @@ jobs:
         with:
           path: ${{ runner.temp }}/zh-guides-manual-state
           key: zh-guides-manual-notify-state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Fail incomplete scan after reporting
+        if: ${{ needs.schedule.outputs.incomplete == 'true' }}
+        run: |
+          echo '::error::Review the unfinished pages in the schedule summary before targeted recovery.'
+          exit 1
