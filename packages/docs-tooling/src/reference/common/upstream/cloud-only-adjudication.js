@@ -293,8 +293,21 @@ function statusLine(lane, items) {
 function renderHowToAdjudicate(snapshot) {
   const items = snapshot?.items ?? []
   const lane = snapshot?.lane
-  const defaultCommand = defaultAdjudicateCommand(lane)
   const lines = ['## How to adjudicate', '']
+
+  if (items.length === 0) {
+    // Lead with the notice: an empty candidate has no command target, so the
+    // how-to must not teach adjudication commands the executor cannot act on.
+    lines.push(
+      `**Status:** ${statusLine(lane, items)}.`,
+      '',
+      '**No adjudicable items in this candidate.** `/adjudicate` commands have no target on this pull request. Decisions that need a human this round are summarized in the review sections above; they move through pull-request review or fragment pull requests, not adjudication comments.',
+      '',
+    )
+    return `${lines.join('\n')}`
+  }
+
+  const defaultCommand = defaultAdjudicateCommand(lane)
 
   if (lane === 'rest') {
     lines.push(
@@ -347,10 +360,6 @@ function renderHowToAdjudicate(snapshot) {
     '',
   )
 
-  if (items.length === 0) {
-    lines.push('No adjudicable items in this candidate.', '')
-    return `${lines.join('\n')}`
-  }
   for (const item of items) {
     lines.push(`### \`${item.id}\` · \`${item.natural_key}\` · \`${item.mode}\``)
     lines.push(`- Summary: ${sanitizeInline(item.summary) || item.natural_key}`, '')

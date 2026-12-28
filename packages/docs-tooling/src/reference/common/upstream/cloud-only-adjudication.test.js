@@ -110,6 +110,27 @@ test('hashed ids are stable and the how-to section lists them', () => {
   assert.match(markdown, /post \/v2\/clusters\/knnSearch/)
 })
 
+test('an empty candidate leads with the notice instead of the command guide', () => {
+  const markdown = renderHowToAdjudicate(buildSnapshot({
+    lane: 'rest',
+    source: 'zilliz-cloud-control-plane',
+    headSha: 'a'.repeat(40),
+    baseSha: 'b'.repeat(40),
+    items: [],
+  }))
+  assert.match(markdown, /## How to adjudicate/)
+  assert.match(markdown, /\*\*Status:\*\* 0 new operations\./)
+  assert.match(markdown, /No adjudicable items in this candidate/)
+  // Nothing below responds to commands, so the how-to must not teach any.
+  assert.doesNotMatch(markdown, /To land one item/)
+  assert.doesNotMatch(markdown, /Publish nothing new/)
+  assert.doesNotMatch(markdown, /\/adjudicate accept <id>/)
+  assert.doesNotMatch(markdown, /accept all/)
+  assert.doesNotMatch(markdown, /Ids are stable/)
+  assert.doesNotMatch(markdown, /Editing this pull request body does nothing/)
+  assert.doesNotMatch(markdown, /```/)
+})
+
 test('the how-to section surfaces status, copyable defaults and the inert-body rule', () => {
   const rest = renderHowToAdjudicate(restSnapshot())
   assert.match(rest, /\*\*Status:\*\* 2 new operations\./)

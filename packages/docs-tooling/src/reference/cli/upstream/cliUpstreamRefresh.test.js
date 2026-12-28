@@ -406,9 +406,10 @@ test('the report markdown carries the counts and the review checklist', async ()
     assert.match(markdown, /new upstream commands: 1 visible/)
     assert.match(markdown, /Review checklist/)
     assert.match(markdown, /## How to adjudicate/)
-    assert.match(markdown, /\/adjudicate accept all/)
-    assert.match(markdown, /Editing this pull request body does nothing/)
-    assert.match(markdown, /invalidates earlier replies/)
+    // The candidate seeds no commands here, so the how-to announces the empty
+    // lane instead of teaching commands that would have no target.
+    assert.match(markdown, /No adjudicable items in this candidate/)
+    assert.doesNotMatch(markdown, /\/adjudicate accept all/)
 })
 
 // Characterisation of the GitHub access itself (2026-12-06), ahead of sharing
