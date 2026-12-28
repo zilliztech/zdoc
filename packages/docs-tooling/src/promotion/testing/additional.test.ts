@@ -45,3 +45,16 @@ it('counts a gate once, provides compact views and distinguishes reconstructed d
   expect(text).not.toContain('/undefined')
   expect(JSON.stringify(report)).not.toContain('"next":"New"')
 })
+
+it('keeps lock-only pages visible outside the pending count and reports missing SDKs individually', () => {
+  const page = { id: 'en/sdk/go/list', label: 'List', file: 'lock.yaml', evidence: ['仅版本不同'] }
+  const report = make([{ source: 'Go SDK', scanned: 3, issues: [], candidates: [
+    { ...page, views: [{ product: 'Go SDK', language: 'en', status: 'verified', current: 'Old', next: 'Old' }] },
+    { ...page, id: 'en/sdk/go/get', views: [{ product: 'Go SDK', language: 'en', status: 'verified', current: 'A', next: 'B' }] },
+    { ...page, id: 'en/sdk/go/put', views: [{ product: 'Go SDK', language: 'en', status: 'unverified', reason: '缺少文件' }] },
+  ] }])
+  expect(report.coverage.unsupported).not.toContain('Go SDK')
+  expect(report.coverage.unsupported).toContain('C++ SDK')
+  expect(report.sources[0]).toMatchObject({ comparable: 2, changed: 1, unchanged: 1, incomplete: 1 })
+  expect(renderMarkdown(report)).toContain('无可见变化 · 1 项')
+})
