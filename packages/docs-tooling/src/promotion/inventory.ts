@@ -1,3 +1,4 @@
+import { previewGuides } from './guide-preview.ts'
 import { readGroups } from './assignment.ts'
 import { writingReview } from './writing.ts'
 import { parseArgs } from 'node:util'
@@ -119,6 +120,7 @@ function guideInventory(root: string, master: string, dev: string, sources: Sour
 }
 
 export function inventoryCommand(root: string, argv: string[]) {
+  if (argv[0] === 'preview-guides') return previewGuides(root, argv.slice(1))
   if (argv[0] === 'review') return writingReview(root, argv.slice(1))
   const { master, dev, format } = options(argv)
   for (const [name, sha] of Object.entries({ master, dev })) {

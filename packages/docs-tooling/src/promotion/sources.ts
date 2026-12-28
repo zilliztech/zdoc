@@ -297,11 +297,34 @@ export function scanGuides(root: string, master: string, includePages: ReadonlyS
   return guideSnapshot(root, master, includePages).scan
 }
 
+export type GuideSelection = { features: Set<string>; nodes: Set<string> }
+
+// Work on a fresh parse. Deleting an explicit channel reveals its inherited
+// parent, exactly as removing the corresponding YAML key would.
+function applySelection(tree: TocTreeDocument, nodes: Set<string>) {
+  function visit(file: string, list: readonly TocNode[], prefix = '') {
+    for (const [index, node] of list.entries()) {
+      const path = prefix + '/pages/' + index
+      if (node.channel === 'next' && nodes.has(file + '#' + path)) delete node.channel
+      if (node.kind === 'group') visit(file, node.pages, path)
+    }
+  }
+  for (const [file, section] of [...tree.sections, ...tree.extraSidebars]) visit(toc + file, section.pages)
+}
+
 /** Local comparison only. Keep projected Markdown out of the serializable inventory. */
-export function guideSnapshot(root: string, master: string, includePages: ReadonlySet<string> | 'all' = 'all') {
+export function guideSnapshot(root: string, master: string, includePages: ReadonlySet<string> | 'all' = 'all',
+  selection?: GuideSelection) {
   let catalog: FeatureCatalog
   try {
     catalog = pinnedCatalog(root, master)
+    if (selection?.features.size) {
+      const promoted = new Map(catalog)
+      for (const [id, feature] of catalog) {
+        if (selection.features.has(id)) promoted.set(id, { ...feature, stage: 'current' })
+      }
+      catalog = promoted
+    }
   } catch (error) {
     if (error instanceof Error && error.message.startsWith('FEATURE_')) throw new Error('Invalid pinned feature catalog')
     throw new Error('Expected an exact master commit')
@@ -320,6 +343,7 @@ export function guideSnapshot(root: string, master: string, includePages: Readon
   const { candidates, metadata, projections } = scanCloudPages(inputs, catalog, issues)
   const tree = navigation(files, catalog, issues)
   if (!tree) return { scan: result, pages, projections, view: undefined }
+  if (selection) applySelection(tree, selection.nodes)
   const inventory = { site: 'en' as const, pages: metadata }
   const invalid = new Set<string>()
   for (const { file, line, code, page } of validateToc({ tree, inventory, checkOrphans: false }).errors) {
