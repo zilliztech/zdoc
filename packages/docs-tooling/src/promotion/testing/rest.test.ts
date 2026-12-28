@@ -92,6 +92,18 @@ it('reports an old generated marker after it disappears from both sets of fragme
   const dev = commit({ [page]: text })
   const report = scanRest(root, master, dev)
   expect(report.candidates).toMatchObject([{ file: page, revision: dev, views: [{ language: 'en-US', status: 'waiting-sync' }] }])
+  const invalid = commit({ [page]: text.replace('channel: next', 'channel: current') })
+  expect(scanRest(root, master, invalid).issues).toContainEqual(expect.objectContaining({ file: page }))
+  const translated = commit({
+    [page]: text,
+    [page.replace('content/en/', 'content/zh-CN/')]: text.replace('lang="en-US"', 'lang="zh-CN"'),
+    [page.replace('content/en/reference/', 'i18n/ja-JP/docusaurus-plugin-content-docs-reference/current/')]:
+      text.replace('lang="en-US"', 'lang="ja-JP"'),
+  })
+  const grouped = scanRest(root, master, translated)
+  expect(grouped.candidates).toHaveLength(1)
+  expect(grouped.candidates[0].views.map(v => v.language).sort()).toEqual(['en-US', 'ja-JP', 'zh-CN'])
+  expect(grouped.candidates[0].views.every(v => v.status === 'waiting-sync')).toBe(true)
   const missing = commit({ [file]: null })
   expect(scanRest(root, master, missing).issues.length).toBeGreaterThan(0)
 })

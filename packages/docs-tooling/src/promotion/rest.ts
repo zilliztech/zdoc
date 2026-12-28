@@ -22,7 +22,9 @@ const assets = [
 ]
 type Spec = { paths: Record<string, Record<string, unknown>> }
 const route = (use: RestUse) => use.method.toUpperCase() + ' ' + use.path
-const gateId = (gate: RestGate) => 'rest/' + gate.file + '#' + gate.pointer
+// A generated-only marker has no surviving fragment. Its JSON pointer
+// contains method, endpoint and field; translated filenames are not gates.
+const gateId = (gate: RestGate) => 'rest/' + (gate.file.endsWith('.mdx') ? 'generated' : gate.file) + '#' + gate.pointer
 
 // Follow loadSpecifications' file order and local-first resolution without
 // checking out a revision or running any code from the supplied commits.
@@ -114,6 +116,12 @@ function reconcile(gates: RestGate[], old: RestGate[], pages: ReturnType<typeof 
         gates.push(entry)
         byId.set(key, entry)
       }
+      const sibling = byId.get(key)!.uses.find(item =>
+        retained.has(item) && identity(item, '') === identity(use, ''))
+      if (sibling) {
+        sibling.languages.push(...languages)
+        continue
+      }
       const prior = { ...use, languages }
       retained.add(prior)
       byId.get(key)!.uses.push(prior)
@@ -158,7 +166,15 @@ export function scanRest(root: string, master: string, dev: string): SourceResul
   const actual = master === dev ? selected : loadSpec(dev)
   let pages = indexRestPages(new Map())
   try {
-    pages = indexRestPages(readFiles(root, dev, pageRoots, path => path.endsWith('.mdx')))
+    const generated = readFiles(root, dev, pageRoots, path => path.endsWith('.mdx'))
+    pages = indexRestPages(generated)
+    const indexed = new Set(generatedRestOperations(pages).map(row => row.file))
+    for (const [file, text] of generated) {
+      if (indexed.has(file)) continue
+      if (text.includes('"x-next-channel"') || /^channel:\s*["']?(next|retire-in-next)/m.test(text)) {
+        issues.push({ file, reason: '生成页仍有通道标记，但无法核对其接口、页头或定义' })
+      }
+    }
   } catch {
     issues.push({ file: pageRoots.join(' · '), reason: '无法读取 REST 生成页面' })
   }
