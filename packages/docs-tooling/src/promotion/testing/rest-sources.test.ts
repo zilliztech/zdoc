@@ -178,3 +178,10 @@ it('resolves path items and keeps each endpoint using the shared operation', () 
     }],
   })
 })
+
+it('limits a gated property to the language of its containing response branch', () => {
+  const response = body({ anyOf: [{ properties: {} },
+    { 'x-target-lang': 'en-US', properties: { code: include } }] })
+  const scan = scanRestSources(new Map([[api, spec({ '/x': { get: { ...operation, responses: { 200: response } } } })]]))
+  expect(scan.gates).toMatchObject([{ uses: [{ languages: ['en-US'] }] }])
+})

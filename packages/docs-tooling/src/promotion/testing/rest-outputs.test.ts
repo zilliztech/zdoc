@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it } from 'vitest'
-import { indexRestPages, restPageEvidence } from '../rest-outputs.ts'
+import { generatedRestOperations, indexRestPages, restPageEvidence } from '../rest-outputs.ts'
 import type { RestGate, RestUse } from '../rest-types.ts'
 
 const roots = {
@@ -198,7 +198,60 @@ it('keeps a query sample visible only for its own parameter and checks it indepe
   const location = ['parameters', '0']
   const result = evidence(source, mdx(op('other=888&limit=13')), location)
   if (result.status !== 'verified') throw new Error(result.reason)
-  expect(result.current).toContain('13')
-  expect(result.current).not.toMatch(/777|888/)
+  expect(result.current).toBe('')
+  expect(result.next).toContain('13')
+  expect(result.next).not.toMatch(/777|888/)
   expect(evidence(source, mdx(op('limit=14')), location).status).toBe('waiting-sync')
+})
+
+it('checks the export referenced by a query value without comparing unrelated variables or language variants', () => {
+  const parameter = { name: 'regionId', in: 'query' }
+  const consumer = { ...use, parameter, location: ['parameters', '0'] }
+  const gate: RestGate = { file: 'demo.json', pointer: '', kind: 'parameter', channel: 'include', uses: [consumer] }
+  const op = (region: string, other: string) => ({
+    ...operation, parameters: [{ ...include, ...parameter, schema: { type: 'string' } }],
+    'x-request-examples': [
+      { query: 'regionId=${REGION_ID}&backupId=${BACKUP_ID}', exports: { REGION_ID: region, BACKUP_ID: other } },
+      { query: 'regionId=${REGION_ID}', exports: { REGION_ID: other }, 'x-target-lang': 'ja-JP' },
+    ],
+  })
+  const source = op('gcp-us-west1', 'unrelated')
+  const run = (output: object) =>
+    restPageEvidence(indexRestPages(new Map([[en, mdx(output)]])), gate, consumer, 'en-US', source)
+  const result = run(op('gcp-us-west1', 'changed'))
+  if (result.status !== 'verified') throw new Error(result.reason)
+  expect(result.current).toBe('')
+  expect(result.next).toContain('gcp-us-west1')
+  expect(result.next).not.toMatch(/BACKUP_ID|unrelated|changed/)
+  expect(run(op('gcp-us-west2', 'unrelated')).status).toBe('waiting-sync')
+})
+
+it('shows the request example when a body or another visible parameter keeps the section open', () => {
+  const param = { ...include, name: 'limit', in: 'query', schema: { type: 'integer' } }
+  const other = { name: 'token', in: 'header', schema: { type: 'string' } }
+  const source = { ...operation, parameters: [param], 'x-request-examples': [{ query: 'limit=13' }] }
+  const run = (extra: object) => evidence({ ...source, ...extra }, undefined, ['parameters', '0'])
+  const shown = { status: 'verified', current: expect.stringContaining('13') }
+  expect(run({ requestBody: media(object({})) })).toMatchObject(shown)
+  expect(run({ parameters: [param, other] })).toMatchObject(shown)
+  expect(run({ parameters: [param, { ...other, 'x-include-langs': ['ja-JP'] }] }))
+    .toMatchObject({ status: 'verified', current: '' })
+  const retiring = { ...source, parameters: [{ ...param, ...exclude }] }
+  expect(evidence(retiring, undefined, ['parameters', '0'], 'exclude')).toMatchObject({ status: 'verified', next: '' })
+  const gatedOp = { ...retiring, ...include }
+  expect(evidence(gatedOp)).toMatchObject({ status: 'verified', next: expect.not.stringContaining('limit=13') })
+})
+
+it('enumerates only parsed operation payloads with their language, route and source file', () => {
+  const old = { ...operation, ...exclude, tags: ['Demo (V2)'] }
+  const index = indexRestPages(new Map([
+    [page('ja-JP'), mdx(old, 'ja-JP', 'get', '/v2/old')], [en, mdx(operation)],
+    [page('zh-CN'), mdx(old, 'zh-CN').replace('specs = {', 'specs = doSomething() || {')],
+    [en.replace('/demo/', '/invalid/'), mdx(old).replace('channel: retire-in-next', 'channel: next')],
+  ]))
+  expect(generatedRestOperations(index)).toEqual(expect.arrayContaining([
+    { language: 'ja-JP', method: 'get', path: '/v2/old', file: page('ja-JP'), operation: old },
+    { language: 'en-US', method: 'post', path: use.path, file: en, operation },
+  ]))
+  expect(generatedRestOperations(index)).toHaveLength(2)
 })
