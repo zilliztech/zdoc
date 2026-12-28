@@ -1008,6 +1008,14 @@ async function main(): Promise<void> {
   try {
     const argv = process.argv.slice(2);
     const repositoryRoot = path.resolve(process.cwd());
+    if (argv[0] === 'promotion') {
+      const {loadTypeScript} = requireFromDocsTooling('../../../scripts/lib/load-typescript.js') as {
+        loadTypeScript: (file: string) => typeof import('./promotion/inventory.ts');
+      };
+      const {inventoryCommand} = loadTypeScript(requireFromDocsTooling.resolve('./promotion/inventory.ts'));
+      process.stdout.write(inventoryCommand(repositoryRoot, argv.slice(1)));
+      return;
+    }
     if (argv[0] === 'feature-release') {
       // Preserve operator settings before any legacy adapter can load checkout
       // dotenv values. Keep the Jenkins token out of Git and GitHub children.
