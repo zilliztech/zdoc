@@ -15,6 +15,10 @@ description: "(placeholder)"
 
     <div>
 
+## Business Critical 计划可用性\{#business-critical-plan-availability}
+
+Zilliz Cloud 现推出 **Business Critical** 计划，该计划面向对安全性、合规性和可用性有最高要求的组织。除我们现有的 HIPAA 和 SOC 2 Type II 就绪能力外，该计划还提供 Global Cluster、带自动故障转移的多区域复制以及时间点恢复（PITR）等高级功能，从而在全球范围内提供更强的数据保护、合规一致性和运营弹性。如需了解更多信息，或评估此计划是否适合您的环境，请[联系我们](https://zilliz.com/contact-sales)。
+
         ## Milvus  v2.6.x 新特性加入 Zilliz Cloud\{#milvus-v26x-new-features}
 
         - **Geometry 类型支持**：存储和查询如 POINT、LINESTRING 或 POLYGON 等复杂的空间形状来进行地理信息检索，适用于地理围栏、路由导航和地图类应用。更多内容，可参考[Geometry 类型](./use-geometry-field)。

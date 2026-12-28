@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "release-notes-2511",
-    "dev_commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
+    "dev_commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
     "en_path": "content/en/guides/tutorials/get-started/release-notes/release-notes-2511.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/release-notes-2511.json",
-    "file_sha256": "19ebbad69f2d0e740645c4173974603af222c06d1243c426c882a8d5a1712149",
+    "file_sha256": "e5a37631a6f9b1f4e860cbb7c2d27a875d7452550a18a22250827b11a11949e7",
     "channels": {
-      "current_sha256": "453414118ceca953cc155a38c56938bf9b97abee9cea8da18cc8163a13332362",
-      "next_sha256": "453414118ceca953cc155a38c56938bf9b97abee9cea8da18cc8163a13332362"
+      "current_sha256": "0d562557e0dd81bf4a23c2967d24660abde08a47275891606a705f4a5f69e7ff",
+      "next_sha256": "0d562557e0dd81bf4a23c2967d24660abde08a47275891606a705f4a5f69e7ff"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0bb0ccff70d1baabaf9017a057b4fb7819975c80d0b4f149bc0c55ca03b44829",
+    "source_sha256": "a9853add27f5aae61bd1014a48fc32d7a567f6f137f4565a1bd704dd9c21f441",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-16T04:59:54.552Z"
+    "updated_at": "2026-12-28T00:12:22.622Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -27,9 +27,15 @@
       "code_blocks": []
     },
     {
+      "anchor": "business-critical-plan-availability",
+      "en_sha256": "8b72b00aa55059aff709cea39feaac91f67c43a5e453fd511d9db279ac5c2f51",
+      "zh_sha256": "f09671a6ba9249db591a84b981cdc7b696a91c3635c69cb4b9afaa707e01ed53",
+      "code_blocks": []
+    },
+    {
       "anchor": "milvus-v26x-new-features",
       "en_sha256": "683f75e811c7ecdebe3c753bb012406612378099d7621c07bf7e1f449363c74a",
-      "zh_sha256": "16cd31723ddc9377ecef26f26543f914be7e5c77e5b6366bf2abdf19a01a790f",
+      "zh_sha256": "b9b1fccb45ad196ff186beed7ea166114db91a661478d46bc730cc3c631f7a64",
       "code_blocks": []
     },
     {
