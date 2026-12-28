@@ -9,7 +9,7 @@
   "order": 494,
   "clientClass": "VolumesClient",
   "summary": "Upload a local file or directory into a managed volume with multipart and retry support.",
-  "docstring": "Follows ``zilliz volume cp`` / ``s3 cp`` trailing-slash semantics when ``exact_path`` is omitted:\nuploading a single file to a non-empty target without a trailing ``/`` (for example\n``\"volume://vol/dir/file.parquet\"`` or ``remote_path=\"dir/file.parquet\"``) writes directly to that\nexact object key, whereas an empty target, a trailing ``/`` (``\"dir/\"``), or a directory source\ntreats ``remote_path`` as a target directory prefix. Pass ``exact_path=True`` or ``exact_path=False``\nexplicitly to override this inference.",
+  "docstring": "Follows `zilliz volume cp` / `s3 cp` trailing-slash semantics when `exact_path` is omitted:\nuploading a single file to a non-empty target without a trailing `/` (for example\n`\"volume://vol/dir/file.parquet\"` or `remote_path=\"dir/file.parquet\"`) writes directly to that\nexact object key, whereas an empty target, a trailing `/` (`\"dir/\"`), or a directory source\ntreats `remote_path` as a target directory prefix. Pass `exact_path=True` or `exact_path=False`\nexplicitly to override this inference.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.volumes.upload(\n        \"incoming\",\n        \"./local_datasets\",\n        remote_path=\"datasets/v1\",\n        policy=\"skip-if-same-size\",\n        concurrency=5,\n    )",
   "signatureClass": "VolumesClient",

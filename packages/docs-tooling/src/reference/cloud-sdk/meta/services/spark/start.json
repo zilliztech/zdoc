@@ -9,7 +9,7 @@
   "order": 502,
   "clientClass": "SparkDataClient",
   "summary": "Explicitly start or ensure the caller's Spark cluster without opening a local SparkSession.",
-  "docstring": "Does not require PySpark installed locally. Direct-connect clusters stay running and accrue\nbilling until explicitly stopped via ``stop()``. Pass ``wait=False`` to return immediately\nafter the initial ``ComputeProxy/Prepare`` call.",
+  "docstring": "Does not require PySpark installed locally. Direct-connect clusters stay running and accrue\nbilling until explicitly stopped via `stop()`. Pass `wait=False` to return immediately\nafter the initial `ComputeProxy/Prepare` call.",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.spark.start(wait=True)",
   "signatureClass": "SparkDataClient",

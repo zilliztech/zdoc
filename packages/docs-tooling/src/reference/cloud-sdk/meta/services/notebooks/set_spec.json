@@ -8,7 +8,7 @@
   "title": "set_spec",
   "order": 260,
   "clientClass": "NotebooksClient",
-  "summary": "Bind or switch a Notebook's compute spec (pass ``None`` to reset to the free default tier).",
+  "summary": "Bind or switch a Notebook's compute spec (pass `None` to reset to the free default tier).",
   "docstring": null,
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    result = client.notebooks.set_spec(notebook_id=\"nb-xxxxxxxx\")",

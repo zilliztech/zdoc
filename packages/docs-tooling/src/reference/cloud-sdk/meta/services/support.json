@@ -9,6 +9,6 @@
   "plane": "data",
   "clientClass": "SupportClient",
   "module": "zilliz_sdk.data.support",
-  "summary": "Zero-friction Support Portal ticket submission client mounted at ``client.support``.",
+  "summary": "Zero-friction Support Portal ticket submission client mounted at `client.support`.",
   "nextChannel": "include"
 }

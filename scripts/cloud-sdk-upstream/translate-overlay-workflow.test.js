@@ -160,10 +160,10 @@ test('the optional target_ref input defaults to the standalone master mode', () 
     assert.equal(inputs.target_ref.type, 'string')
     assert.equal(inputs.target_ref.required, false)
     assert.equal(inputs.target_ref.default, '')
-    assert.match(inputs.target_ref.description, /cloud-sdk-upstream-refresh\/<slug>-<hex>/)
+    assert.match(inputs.target_ref.description, /open PR branch \(against master\)/)
 })
 
-test('the target resolver defaults to master and only accepts refresh-branch shapes', () => {
+test('the target resolver defaults to master and only accepts plain branch refs', () => {
     const job = overlay.jobs['translate-overlay']
     const resolver = stepNamed(job, 'Resolve the overlay target ref')
     assert.equal(resolver.id, 'overlay_target')
@@ -173,12 +173,10 @@ test('the target resolver defaults to master and only accepts refresh-branch sha
     assert.match(run, /target_ref=master/)
     assert.match(run, /target_mode=master/)
     assert.match(run, /target_mode=branch/)
-    assert.match(run, /cloud-sdk-upstream-refresh\/\*\)/)
-    assert.match(run, /-\[0-9a-f\]|end in -<7-40 hex>/)
-    assert.match(run, /-gt 40/)
-    assert.match(run, /-lt 7/)
-    // The resolver must reject bare master and foreign prefixes.
-    assert.match(run, /must be empty or a cloud-sdk-upstream-refresh/)
+    // Any plain branch ref is accepted (the open-PR guard is the safety
+    // boundary); whitespace, '..' traversal and other characters fail closed.
+    assert.match(run, /\*\[!A-Za-z0-9\._\/-\]\*\|\*\.\.\*|''/)
+    assert.match(run, /must be a plain branch ref/)
 })
 
 test('the checkout rides the resolved target ref, not a hardcoded branch', () => {

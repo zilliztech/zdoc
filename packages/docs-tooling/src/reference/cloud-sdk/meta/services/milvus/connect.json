@@ -9,7 +9,7 @@
   "order": 306,
   "clientClass": "MilvusDataClient",
   "summary": "Create a native pymilvus.MilvusClient for an online cluster, in07 query cluster, or project Kite.",
-  "docstring": "When ``token`` is omitted, installs a per-RPC gRPC ``ClientInterceptor`` that refreshes the active\nAPI key on every outbound RPC (preventing 30-minute sandbox credential expiration).",
+  "docstring": "When `token` is omitted, installs a per-RPC gRPC `ClientInterceptor` that refreshes the active\nAPI key on every outbound RPC (preventing 30-minute sandbox credential expiration).",
   "nextChannel": "include",
   "example": "from zilliz_sdk import ZillizCloudClient\n\nwith ZillizCloudClient() as client:\n    # Requires the [milvus] extra: pip install \"zilliz-sdk[milvus]\"\n    mc = client.milvus.connect(\n        \"in01-xxxxxxxxxxxxxxxxxxxx\",\n        db_name=\"default\",\n    )\n    print(mc.list_collections())",
   "signatureClass": "MilvusDataClient",

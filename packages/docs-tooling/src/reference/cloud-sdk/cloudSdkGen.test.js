@@ -177,7 +177,7 @@ test('multi-line docstrings render their body as intro prose', t => {
   const {root} = generateInto()
   // The notebooks clone docstring is one of the upstream multi-line ones.
   const page = fs.readFileSync(path.join(root, 'content/en/reference/cloud-sdk/services/notebooks/clone.md'), 'utf8')
-  assert.match(page, /Omit ``folder_id`` \(and leave ``to_root=False``\) to keep the source Notebook's folder\./)
+  assert.match(page, /Omit `folder_id` \(and leave `to_root=False`\) to keep the source Notebook's folder\./)
 })
 
 test('parameter annotations with pipes render verbatim outside tables', () => {
