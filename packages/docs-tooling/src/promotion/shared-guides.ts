@@ -19,6 +19,7 @@ import type { Evidence, SourceResult } from './additional.ts'
 import { guideScopes, publishedFiles, type Scope } from './guide-evidence.ts'
 import { productRoutes } from './sources.ts'
 import { readFiles } from './git.ts'
+import { pinned } from './git-reader.ts'
 
 const group = 'shared-docs/guides/'
 const pages = group + 'pages/'
@@ -72,10 +73,10 @@ interface Page {
   page: string
   lock?: PageLock
   source: string
-  channel: string
+  channel: Scope['channel']
   inputs: Map<string, string>
-  targets: { manual: string; path: string; scope: Scope }[]
-  file: string
+  targets: { manual: string; path: string }[]
+  file?: string
   evidence: string[]
   invalid?: string
 }
@@ -117,13 +118,9 @@ function productReceipt(raw: SharedReceipt, page: string, manual: string) {
   return validateSharedReceipt({ ...raw, inputs, outputs }, { group: 'guides', page })
 }
 
-function views(item: Page, dev: Map<string, string>): Evidence[] {
-  const record = sharedReceiptPath('guides', item.page)
-  let raw: SharedReceipt | undefined
-  try {
-    raw = parseStrictJson(Buffer.from(dev.get(record) ?? '')) as SharedReceipt
-  } catch { /* Keep the configured product paths when evidence is missing. */ }
-  return item.targets.map(({ manual, path, scope }): Evidence => {
+function views(item: Page, dev: Map<string, string>, raw: SharedReceipt | undefined, scopeFor: (manual: string) => Scope): Evidence[] {
+  return item.targets.map(({ manual, path }): Evidence => {
+    const scope = scopeFor(manual)
     const target = { product: manual === 'guides' ? 'SaaS' : 'BYOC', language: 'en', path }
     const unverified = (reason: string): Evidence => ({ ...target, status: 'unverified', reason })
     if (item.invalid) return unverified(item.invalid)
@@ -156,9 +153,8 @@ function views(item: Page, dev: Map<string, string>): Evidence[] {
   })
 }
 
-export function scanSharedGuides(root: string, master: string, dev: string): SourceResult {
-  const result: SourceResult = { source: '共享指南', scanned: 0, candidates: [], issues: [] }
-  const files = readFiles(root, master, [group, 'config/guides/en/', toc, features, cloud], path =>
+function snapshot(root: string, sha: string, issues: SourceResult['issues']) {
+  const files = readFiles(root, sha, [group, 'config/guides/en/', toc, features, cloud], path =>
     globalInput(path) || path.startsWith(pages) || path.startsWith(toc) ||
     (path.startsWith(features) && path.endsWith('.yaml')) || path.endsWith('/page.yaml'))
   const globals = new Map<string, string>()
@@ -168,31 +164,28 @@ export function scanSharedGuides(root: string, master: string, dev: string): Sou
     if (!path.startsWith(pages)) continue
     const page = path.slice(pages.length).split('/')[0]
     if (!isValidTocPageId(page) || page === 'active') {
-      result.issues.push({ file: pages, reason: '共享指南页面 ID 无效' })
+      issues.push({ file: pages, reason: '共享指南页面 ID 无效' })
       continue
     }
     const entries = byPage.get(page) ?? new Map<string, string>()
     entries.set(path, text)
     byPage.set(page, entries)
   }
-  result.scanned = byPage.size
-  if (!byPage.size) result.issues.push({ file: pages, reason: '缺少共享指南源文件' })
+  if (!byPage.size) issues.push({ file: pages, reason: '缺少共享指南源文件' })
   const source = parseSourceConfig(files.get(group + 'source.yaml') ?? '')
   const validSource = 'config' in source && source.config.repository === 'https://github.com/milvus-io/milvus-docs'
-  if (!validSource) result.issues.push({ file: group + 'source.yaml', reason: '共享指南上游配置缺失或无效' })
+  if (!validSource) issues.push({ file: group + 'source.yaml', reason: '共享指南上游配置缺失或无效' })
   const sharedConfig = resolvePinnedGuidesPathsFromTree('en', globals.keys())
   const missing = [...common, sharedConfig.variablesPath, sharedConfig.productNamesPath!].filter(file => !globals.has(file))
-  for (const file of missing) result.issues.push({ file, reason: '缺少共享指南配置' })
+  for (const file of missing) issues.push({ file, reason: '缺少共享指南配置' })
   let mounts: ReturnType<typeof navigation> | undefined
   try {
     mounts = navigation(files)
   } catch {
-    result.issues.push({ file: toc, reason: '英文指南目录缺失或无效' })
+    issues.push({ file: toc, reason: '英文指南目录缺失或无效' })
   }
 
-  const scopes = guideScopes(root, dev, 'en', mounts?.routes, () => navigation(readFiles(root, dev,
-    [pages, toc, features, cloud], path => path.startsWith(toc) || path.startsWith(features) || path.endsWith('/page.yaml'))).routes)
-  const selected: Page[] = []
+  const rows = new Map<string, Page>()
   for (const page of [...byPage.keys()].sort()) {
     const dir = pages + page + '/'
     const entries = byPage.get(page)!
@@ -202,9 +195,9 @@ export function scanSharedGuides(root: string, master: string, dev: string): Sou
       manuals: ['guides', 'guides-byoc'], betaValues: DEFAULT_CLOUD_BETA_VALUES,
     })
     const locked = parseLock(entries.get(lockFile))
-    if ('errors' in locked) result.issues.push({ file: lockFile, reason: locked.errors[0].code })
+    if ('errors' in locked) issues.push({ file: lockFile, reason: locked.errors[0].code })
     if ('errors' in parsed) {
-      result.issues.push({ file: config, reason: parsed.errors[0].code })
+      issues.push({ file: config, reason: parsed.errors[0].code })
       continue
     }
     const lock = 'lock' in locked ? locked.lock : undefined
@@ -237,25 +230,103 @@ export function scanSharedGuides(root: string, master: string, dev: string): Sou
       evidence.push(...bindings)
       if (reason) {
         invalid = reason
-        result.issues.push({ file: text === undefined ? config : path, reason })
+        issues.push({ file: text === undefined ? config : path, reason })
       }
     }
-    const scope = scopes(page, mount?.channel ?? 'current', evidence)
     const targets = (mount?.publish ?? parsed.config.publish).map(({ manual, path }) =>
-      ({ manual, path: devOutputPathForTarget(manual as CloudManual, path), scope: scope(manual) }))
-    if (!file && mount && evidence.length) file = toc + mount.sectionFile
-    if (!file) continue
-    if (lock && lock.current === lock.next) evidence.push(lockFile + ' current = next = ' + lock.current)
+      ({ manual, path: devOutputPathForTarget(manual as CloudManual, path) }))
+    if (mount && Object.values(mounts?.routes.get(page) ?? {}).some(Boolean)) file ??= toc + mount.sectionFile
+    if (file && lock && lock.current === lock.next) evidence.push(lockFile + ' current = next = ' + lock.current)
     const inputs = new Map(globals)
     for (const [path, text] of entries) inputs.set(path, sha256Hex(text))
-    selected.push({ page, lock, source: parsed.config.source.file, channel: mount?.channel ?? 'current',
+    rows.set(page, { page, lock, source: parsed.config.source.file, channel: mount?.channel ?? 'current',
       inputs, targets, file, evidence, invalid })
   }
 
-  const paths = selected.flatMap(item => [sharedReceiptPath('guides', item.page),
-    ...item.targets.flatMap(({ path }) => [path, path + 'x'])])
-  const published = publishedFiles(root, dev, paths)
-  result.candidates = selected.map(item => ({ id: 'en/shared/' + item.page, label: item.page,
-    file: item.file, evidence: item.evidence, views: views(item, published) }))
+  return { rows, routes: mounts?.routes, scanned: byPage.size }
+}
+
+export function scanSharedGuides(root: string, master: string, dev: string): SourceResult {
+  const issues: SourceResult['issues'] = []
+  const current = snapshot(root, master, issues)
+  const result: SourceResult = { source: '共享指南', scanned: current.scanned, candidates: [], issues }
+  const history = new Map<string, ReturnType<typeof snapshot>>([[master, current]])
+  function at(sha: string) {
+    if (!history.has(sha)) {
+      try {
+        history.set(sha, snapshot(root, sha, []))
+      } catch {
+        issues.push({ file: pages, reason: '无法读取上次发布的来源 ' + sha })
+        history.set(sha, { rows: new Map(), routes: undefined, scanned: 0 })
+      }
+    }
+    return history.get(sha)!
+  }
+
+  const previous = at(dev)
+  const scopes = guideScopes(root, dev, 'en', current.routes, () => previous.routes ?? new Map())
+  const ids = [...new Set([...current.rows.keys(), ...previous.rows.keys()])].sort()
+  // Shared receipts embed the full batch. Limit live data while inspecting
+  // pages with no remaining master marker as well as current candidates.
+  for (let offset = 0; offset < ids.length; offset += 12) {
+    const batch = ids.slice(offset, offset + 12)
+    const paths = batch.flatMap(page => [
+      sharedReceiptPath('guides', page),
+      ...[current, previous].flatMap(s => s.rows.get(page)?.targets.flatMap(({ path }) => [path, path + 'x']) ?? []),
+    ])
+    const published = publishedFiles(root, dev, [...new Set(paths)])
+    for (const page of batch) {
+      const source = current.rows.get(page)
+      const prior = previous.rows.get(page)
+      const item = source ?? prior!
+      const record = sharedReceiptPath('guides', page)
+      let raw: SharedReceipt | undefined
+      try {
+        raw = parseStrictJson(Buffer.from(published.get(record) ?? '')) as SharedReceipt
+      } catch { /* Keep the configured product paths when evidence is missing. */ }
+
+      let binding = source?.file ? source : prior
+      let revision = source?.file ? undefined : dev
+      // Tooling sync can advance the dev overlay before the actual publication.
+      // Only inspect an older receipt pin for a change to this page's own inputs.
+      if (!binding?.file && raw?.page === page) {
+        const overlay = raw.inputs?.zdoc
+        const dir = pages + page + '/'
+        if (typeof overlay?.commit === 'string' && pinned.test(overlay.commit) && Array.isArray(overlay.files) &&
+            (raw.channel || overlay.files.some(f => typeof f?.path === 'string' && f.path.startsWith(dir) &&
+              item.inputs.get(f.path) !== f.sha256))) {
+          const original = at(overlay.commit).rows.get(page)
+          if (original?.file) {
+            revision = overlay.commit
+            binding = original
+          }
+        }
+        // The receipt can be the only remaining evidence of a lock or whole-page gate.
+        if (!binding?.file) {
+          const upstream = raw.inputs?.milvus_docs
+          const evidence: string[] = []
+          if (typeof upstream?.current === 'string' && typeof upstream.next === 'string' &&
+              pinned.test(upstream.current) && pinned.test(upstream.next) && upstream.current !== upstream.next) {
+            evidence.push(record + ' ' + upstream.current + ' → ' + upstream.next)
+          }
+          if (raw.channel === 'next' || raw.channel === 'retire-in-next') evidence.push(record + ' channel: ' + raw.channel)
+          if (evidence.length) binding = { ...item, file: record, evidence }
+        }
+      }
+      if (!binding?.file) continue
+      const evidence = [...binding.evidence]
+      if (revision && binding.file.startsWith(toc)) {
+        for (const [product, channel] of Object.entries(at(revision).routes?.get(page) ?? {})) {
+          if (channel) evidence.push('上次目录 · ' + (product === 'saas' ? 'SaaS' : 'BYOC') + ' · ' + channel)
+        }
+      }
+      const scope = scopes(page, item.channel, evidence)
+      const removed = prior?.targets.filter(old => !item.targets.some(t => t.manual === old.manual)) ?? []
+      const products = views({ ...item, targets: [...item.targets, ...removed] }, published, raw, scope)
+      if (revision && products.every(view => view.status === 'verified')) continue
+      result.candidates.push({ id: 'en/shared/' + page, label: page, file: binding.file,
+        ...(revision && { revision }), evidence, views: products })
+    }
+  }
   return result
 }

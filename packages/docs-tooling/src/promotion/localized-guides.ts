@@ -1,5 +1,5 @@
 import { projectCurrentNext } from '../cloud-docs/core/project-channel.ts'
-import { cloudReceiptPath, validateCloudPageReceipt } from '../cloud-docs/core/receipt.ts'
+import { cloudReceiptPath, devOutputPathForTarget, validateCloudPageReceipt } from '../cloud-docs/core/receipt.ts'
 import { validateChannelTags, validateSourceShell } from '../localized-docs/core/assemble.ts'
 import { parseBaselineJson, validateBaselineConsistency } from '../localized-docs/core/baseline.ts'
 import { parseLocalizedPageConfig, validatePageId } from '../localized-docs/core/config.ts'
@@ -16,10 +16,12 @@ import { buildTocTreeFromYamlBlobs, createTocIdFactory, parsePageYamlMeta } from
 import { parseChannelFrontmatter } from '../toc/adapters/shadow-inputs.ts'
 import { compileToc } from '../toc/core/compile.ts'
 import { buildTocControlPlaneView } from '../toc/core/control-plane.ts'
-import type { TocPageMetadata } from '../toc/core/types.ts'
+import { manualToTarget, type TocPageMetadata, type TocSite } from '../toc/core/types.ts'
 import { CHANNEL_DIRECTIVE_PATTERNS, validateToc } from '../toc/core/validate-toc.ts'
 import type { Candidate, Evidence, SourceResult } from './additional.ts'
-import { guideScopes, publishedFiles, type Scope } from './guide-evidence.ts'
+import { guideScopes, publication, publishedFiles, type Scope } from './guide-evidence.ts'
+import { readAuthority } from './outputs.ts'
+import type { ScanIssue } from './types.ts'
 import { productRoutes } from './sources.ts'
 import { readFiles } from './git.ts'
 
@@ -27,22 +29,24 @@ const group = 'localized-docs/zh-CN/guides/'
 const pages = group + 'pages/'
 const toc = 'toc/zh-CN/guides/'
 const features = 'releases/features/'
+const enToc = 'toc/en/guides/'
 const product = (manual: ManualId) => manual === 'guides' ? 'SaaS' : 'BYOC'
 const common = (path: string) => isCanonicalSharedConfigRelPath('zh-CN', path) || isLegacySharedConfigRelPath('zh-CN', path)
 const json = (text: string | undefined) => parseStrictJson(Buffer.from(text ?? ''))
 
-function navigation(files: Map<string, string>, metadata: Map<string, TocPageMetadata>, result: SourceResult) {
+function navigation(files: Map<string, string>, metadata: Map<string, TocPageMetadata>, site: TocSite, issues: ScanIssue[]) {
+  const directory = site === 'en' ? enToc : toc
   const blobs = new Map<string, Buffer>()
   const catalog = new Map<string, string>()
   for (const [path, text] of files) {
-    if (path.startsWith(toc)) blobs.set(path.slice(toc.length), Buffer.from(text))
+    if (path.startsWith(directory)) blobs.set(path.slice(directory.length), Buffer.from(text))
     if (path.startsWith(features)) catalog.set(path, text)
   }
-  const { tree } = buildTocTreeFromYamlBlobs('zh-CN', blobs, 'master', catalog)
-  const inventory = { site: 'zh-CN' as const, pages: metadata }
+  const { tree } = buildTocTreeFromYamlBlobs(site, blobs, 'pinned commit', catalog)
+  const inventory = { site, pages: metadata }
   const invalid = new Set<string>()
   for (const { code, file, page, line } of validateToc({ tree, inventory, checkOrphans: false }).errors) {
-    result.issues.push({ file: toc + (file ?? 'index.yaml'), reason: code + (line ? ' L' + line : '') })
+    issues.push({ file: directory + (file ?? 'index.yaml'), reason: code + (line ? ' L' + line : '') })
     if (page && code !== 'TOC_LINK_TARGET_UNRESOLVED') invalid.add(page)
   }
   const compiled = compileToc({ tree, inventory }, [])
@@ -106,15 +110,51 @@ function projection(files: Map<string, string>, output: { path: string; sha256: 
   return { current, next, scope }
 }
 
-function linkedReceipt(en: BaselineEnBaseline, files: Map<string, string>) {
+// English and Chinese slugs can differ. Resolve only the explicitly linked page
+// against the published English TOC, never against the proposed master routes.
+function englishContext(root: string, dev: string, files: Map<string, string>) {
+  const metadata = new Map<string, TocPageMetadata>()
+  for (const [path, text] of files) {
+    const match = /^(cloud-docs|shared-docs)\/guides\/pages\/([^/]+)\/page\.yaml$/u.exec(path)
+    if (!match) continue
+    const pageId = match[2]
+    const owner = match[1] === 'cloud-docs' ? 'cloud-docs' : 'shared-docs'
+    const entry: TocPageMetadata = { pageId, owner, publish: parsePageYamlMeta(text).publish }
+    if (metadata.has(pageId)) entry.ambiguousOwners = ['cloud-docs', 'shared-docs']
+    metadata.set(pageId, entry)
+  }
+  try {
+    return { ...navigation(files, metadata, 'en', []), cloud: readAuthority(root, dev), shared: publication(root, dev, 'en') }
+  } catch {
+    return undefined
+  }
+}
+
+function linkedReceipt(en: BaselineEnBaseline, files: Map<string, string>, context: ReturnType<typeof englishContext>) {
+  const page = en.cloud_page ?? en.shared_page!
+  const mount = context?.mounts.get(page)
+  const routes = context?.routes.get(page)
+  if (!context || !mount || mount.hidden || !routes || context.invalid.has(page)) return
+  if (mount.owner !== (en.cloud_page ? 'cloud-docs' : 'shared-docs')) return
+  const rows = context.cloud?.pages.filter(row => row.page === page) ?? []
+  const claim = rows[0]
+  if (en.cloud_page && (rows.length !== 1 || claim.record !== en.manifest_path)) return
+  const reason = en.shared_page ? context.shared(page) : claim.status === 'fallback' ? '本次发布回退到旧版本' : undefined
+  if (reason) return { reason, outputs: [], channel: mount.channel, routes }
   try {
     const raw = json(files.get(en.manifest_path))
-    const receipt = en.cloud_page ? validateCloudPageReceipt(raw, en.cloud_page)
-      : validateSharedReceipt(raw, { group: 'guides', page: en.shared_page! })
-    const outputs = receipt.outputs.filter(output =>
-      (output.manual === 'guides' && output.path.startsWith('content/en/guides/')) ||
-      (output.manual === 'guides-byoc' && output.path.startsWith('content/en/byoc/')))
-    return { outputs, channel: receipt.channel }
+    const receipt = en.cloud_page ? validateCloudPageReceipt(raw, page) : validateSharedReceipt(raw, { group: 'guides', page })
+    if ((receipt.channel ?? 'current') !== mount.channel) return
+    const outputs = receipt.outputs.filter(output => {
+      const target = mount.publish.find(item => item.manual === output.manual)
+      if (!target) return false
+      const path = devOutputPathForTarget(target.manual, target.path)
+      if (output.path !== path && output.path !== path + 'x') return false
+      if (en.shared_page) return true
+      const claims = claim.outputs.filter(item => item.manual === output.manual)
+      return claims.length === 1 && claims[0].path === output.path && claims[0].sha256 === output.sha256
+    })
+    return { outputs, channel: mount.channel, routes }
   } catch {
     return undefined
   }
@@ -125,13 +165,14 @@ function compareEnglish(files: Map<string, string>, en: BaselineEnBaseline, rece
   const { current_sha256, next_sha256 } = en.channels
   evidence.push(en.manifest_path, '英文基线（' + product(en.manual) + '）正文' +
     (current_sha256 === next_sha256 ? '无通道差异' : '有通道差异'))
-  if (!receipt) {
-    evidence.push('英文发布回执缺失或无效，范围待核实')
+  if (!receipt || receipt.reason) {
+    evidence.push('英文发布范围待核实（' + (receipt?.reason ?? '清单、回执或目录缺失或无效') + '）')
     return
   }
   for (const [manual, zh] of scopes) {
     const output = receipt.outputs.find(item => item.manual === manual)
-    const view = output && projection(files, output, receipt.channel ?? 'current')
+    const route = receipt.routes[manualToTarget(manual)]
+    const view = output && route !== undefined && projection(files, output, receipt.channel, route ?? 'current')
     if (!view) {
       evidence.push(product(manual) + ' 英文发布范围待核实')
       continue
@@ -202,29 +243,27 @@ function readViews(item: SelectedPage, files: Map<string, string>, english: Retu
   if (baseline) compareEnglish(enFiles, baseline, english, scopes, candidate.evidence)
 }
 
-export function scanLocalizedGuides(root: string, master: string, dev: string): SourceResult {
-  const result: SourceResult = { source: '中文指南', scanned: 0, candidates: [], issues: [] }
-  const files = readFiles(root, master, [group, 'config/guides/zh-CN/', toc, features,
+function snapshot(root: string, revision: string, issues: ScanIssue[]) {
+  const files = readFiles(root, revision, [group, 'config/guides/zh-CN/', toc, enToc, features,
     'cloud-docs/guides/pages/', 'shared-docs/guides/pages/'], path =>
-    path.startsWith(pages) || common(path) || path.startsWith(toc) || path.startsWith(features) || path.endsWith('/page.yaml'))
+    path.startsWith(pages) || common(path) || path.startsWith(toc) || path.startsWith(enToc) || path.startsWith(features) || path.endsWith('/page.yaml'))
   const globals = new Map<string, string>()
   const ids = new Set<string>()
   for (const [path, text] of files) {
     if (common(path)) globals.set(path, sha256Hex(text))
     if (!path.startsWith(pages)) continue
     const page = path.slice(pages.length).split('/')[0]
-    if ('errors' in validatePageId(page)) result.issues.push({ file: pages, reason: '中文页面 ID 无效' })
+    if ('errors' in validatePageId(page)) issues.push({ file: pages, reason: '中文页面 ID 无效' })
     else ids.add(page)
   }
-  result.scanned = ids.size
-  if (!ids.size) result.issues.push({ file: pages, reason: '缺少中文指南源文件' })
+  if (!ids.size) issues.push({ file: pages, reason: '缺少中文指南源文件' })
   const metadata = new Map<string, TocPageMetadata>()
   const configs = new Map<string, PageConfig>()
   for (const page of [...ids].sort()) {
     const file = pages + page + '/page.yaml'
     const parsed = parseLocalizedPageConfig(page, files.get(file) ?? '')
     if ('errors' in parsed) {
-      result.issues.push({ file, reason: parsed.errors[0].code })
+      issues.push({ file, reason: parsed.errors[0].code })
       continue
     }
     const { config } = parsed
@@ -238,74 +277,146 @@ export function scanLocalizedGuides(root: string, master: string, dev: string): 
       for (const target of publish) normalizeLocalizedPageUrl(target.path)
       metadata.set(page, { pageId: page, owner: 'localized-docs', publish })
     } catch {
-      result.issues.push({ file, reason: '无法解析中文发布路径或关联英文页' })
+      issues.push({ file, reason: '无法解析中文发布路径或关联英文页' })
     }
   }
   let nav: ReturnType<typeof navigation> | undefined
   try {
-    nav = navigation(files, metadata, result)
+    nav = navigation(files, metadata, 'zh-CN', issues)
   } catch {
-    result.issues.push({ file: toc, reason: '中文指南目录缺失或无效' })
+    issues.push({ file: toc, reason: '中文指南目录缺失或无效' })
   }
-  const scopes = guideScopes(root, dev, 'zh-CN', nav?.routes, () =>
-    navigation(readFiles(root, dev, [toc, features]), metadata, { ...result, issues: [] }).routes)
+  return { files, configs, metadata, nav, globals, scanned: ids.size }
+}
+
+type Snapshot = ReturnType<typeof snapshot>
+
+function bodyGates(file: string, source: string, channel: ReleaseChannel, evidence: string[]) {
+  if (!source.trim()) return '缺少中文正文'
+  if (!/NextChannel|-channel-|<\/?(?:Feature|Current|Next)/u.test(source) && channel === 'current') return
+  const shell = validateSourceShell(source)
+  if ('errors' in shell) return shell.errors[0].code
+  for (const { line, name } of markers(shell.bodyText)) {
+    evidence.push(file + '#L' + (line + shell.bodyStart) + ' ' + name)
+  }
+  return unresolvedFeature(shell.bodyText) ? 'SOURCE_SHELL_FORBIDDEN' : validateChannelTags(shell.bodyText, channel)[0]?.code
+}
+
+// A tooling sync can update dev source files before the localized writer
+// publishes their output. Only follow an older receipt to a digest-matched blob.
+function retainedGate(root: string, dev: string, previous: Snapshot, page: string, record?: string) {
+  const mount = previous.nav?.mounts.get(page)
+  if (!mount || mount.hidden) return
+  const evidence: string[] = []
+  for (const { manual } of mount.publish) {
+    const route = previous.nav?.routes.get(page)?.[manualToTarget(manual)]
+    if (route) evidence.push(toc + mount.sectionFile + ' · ' + product(manual) + ' · ' + route)
+  }
+  if (evidence.length) return { file: toc + mount.sectionFile, revision: dev, evidence, mount }
+  const file = pages + page + '/source.md'
+  const source = previous.files.get(file) ?? ''
+  bodyGates(file, source, mount.channel, evidence)
+  if (evidence.length) return { file, revision: dev, evidence, mount }
+  if (!record) return
+  try {
+    const receipt = validateLocalizedReceipt(json(record), { page })
+    if (receipt.channel) {
+      return { file: localizedReceiptPath('zh-CN', 'guides', page), revision: dev, mount,
+        evidence: ['中文发布回执 channel: ' + receipt.channel] }
+    }
+    const hash = receipt.inputs.source_files.find(entry => entry.path === file)?.sha256
+    if (!hash || hash === sha256Hex(source)) return
+    const revision = receipt.inputs.master_commit
+    const prior = publishedFiles(root, revision, [file]).get(file)
+    if (prior && sha256Hex(prior) === hash) {
+      bodyGates(file, prior, 'current', evidence)
+      if (evidence.length) return { file, revision, evidence, mount }
+      return
+    }
+    // A shallow clone may not contain the original source commit. A matching
+    // published document can still prove that a gate survives on dev.
+    const outputs = receipt.outputs ?? [receipt.output]
+    const documents = publishedFiles(root, dev, outputs.map(output => output.path))
+    for (const { path, sha256 } of outputs) {
+      const text = documents.get(path)
+      if (!text || sha256Hex(text) !== sha256) continue
+      const shell = stripEnShell(text)
+      if ('errors' in shell || !markers(shell.body).length) continue
+      return { file: path, revision: dev, mount, evidence: [path + ' 仍有中文通道标记'] }
+    }
+  } catch { /* A malformed receipt cannot establish an older source binding. */ }
+}
+
+export function scanLocalizedGuides(root: string, master: string, dev: string): SourceResult {
+  const result: SourceResult = { source: '中文指南', scanned: 0, candidates: [], issues: [] }
+  const current = snapshot(root, master, result.issues)
+  const previous = master === dev ? current : snapshot(root, dev, [])
+  result.scanned = current.scanned
+  const scopes = guideScopes(root, dev, 'zh-CN', current.nav?.routes, () => previous.nav?.routes ?? new Map())
+  const ids = [...new Set([...current.configs.keys(), ...previous.configs.keys()])].sort()
+  const records = publishedFiles(root, dev, ids.map(page => localizedReceiptPath('zh-CN', 'guides', page)))
   const selected: SelectedPage[] = []
-  for (const [page, config] of configs) {
-    const mount = nav?.mounts.get(page)
-    if (mount?.hidden) continue
-    const channel = mount?.channel ?? 'current'
+  for (const page of ids) {
+    const mount = current.nav?.mounts.get(page)
+    const active = current.configs.has(page) && !mount?.hidden
+    const input = active ? current : previous
+    const config = input.configs.get(page)
+    if (!config) continue
+    const channel = active ? mount?.channel ?? 'current' : 'current'
     const dir = pages + page + '/'
     const file = dir + 'source.md'
-    const source = files.get(file) ?? ''
+    const source = input.files.get(file) ?? ''
     const evidence: string[] = []
     if (mount && channel !== 'current') evidence.push(toc + mount.sectionFile + ' channel: ' + channel)
-    let invalid: string | undefined
-    if (!source.trim()) invalid = '缺少中文正文'
-    else if (/NextChannel|-channel-|<\/?(?:Feature|Current|Next)/u.test(source) || evidence.length) {
-      const shell = validateSourceShell(source)
-      if ('errors' in shell) invalid = shell.errors[0].code
-      else {
-        invalid = unresolvedFeature(shell.bodyText) ? 'SOURCE_SHELL_FORBIDDEN' : validateChannelTags(shell.bodyText, channel)[0]?.code
-        for (const { line, name } of markers(shell.bodyText)) {
-          evidence.push(file + '#L' + (line + shell.bodyStart) + ' ' + name)
-        }
-      }
-    }
+    let invalid = active ? bodyGates(file, source, channel, evidence) : undefined
     if (invalid) result.issues.push({ file, reason: invalid })
     const scope = scopes(page, channel, evidence)
     // Never use a compiler fallback doc ID for a missing inherited path.
-    const declared = metadata.get(page)?.publish
-    const targets = declared ? (mount?.publish ?? declared).map(({ manual, path }) => ({
+    const declared = current.metadata.get(page)?.publish
+    const target = ({ manual, path }: { manual: ManualId; path: string }) => ({
       manual, scope: scope(manual), path: 'content/zh-CN/' + (manual === 'guides' ? 'guides/' : 'byoc/') + path + '.md',
-    })) : localizedPublishManuals(page, config).map(manual => ({ manual, scope: scope(manual) }))
+    })
+    let targets = active && declared ? (mount?.publish ?? declared).map(target)
+      : localizedPublishManuals(page, config).map(manual => ({ manual, scope: scope(manual) }))
+    const retained = evidence.length ? undefined : retainedGate(root, dev, previous, page,
+      records.get(localizedReceiptPath('zh-CN', 'guides', page)))
+    if (retained) {
+      evidence.push(...retained.evidence)
+      targets = retained.mount.publish.map(target)
+    }
     if (!evidence.length) continue
-    if (!mount || nav?.invalid.has(page)) invalid = '中文目录挂载无法核实'
-    const inputs = new Map(globals)
+    if (!current.nav || (!mount && !retained) || current.nav.invalid.has(page) ||
+        (retained && previous.nav?.invalid.has(page))) invalid = '中文目录挂载无法核实'
+    const inputs = new Map(input.globals)
     for (const name of ['source.md', 'page.yaml', '.baseline.json']) {
-      const text = files.get(dir + name)
+      const text = input.files.get(dir + name)
       if (text !== undefined) inputs.set(dir + name, sha256Hex(text))
     }
     let baseline: BaselineEnBaseline | undefined
     try {
-      baseline = readBaseline(files.get(dir + '.baseline.json'), page, config, source)
+      baseline = readBaseline(input.files.get(dir + '.baseline.json'), page, config, source)
       if (!baseline) evidence.push('中文独立页面（zh_only）')
     } catch {
       invalid = '中文基线缺失、无效或与来源不符'
       result.issues.push({ file: dir + '.baseline.json', reason: invalid })
     }
-    const candidate = { id: 'zh-CN/guides/' + page, label: page, file, evidence, views: [] }
+    const candidate: Candidate = { id: 'zh-CN/guides/' + page, label: page, file: retained?.file ?? file, evidence, views: [] }
+    if (retained) candidate.revision = retained.revision
     selected.push({ page, channel, targets, inputs, baseline, candidate, invalid })
   }
-  const paths = selected.flatMap(({ page, targets, baseline }) => [
-    localizedReceiptPath('zh-CN', 'guides', page), ...targets.flatMap(({ path }) => path ? [path, path + 'x'] : []),
+  const paths = selected.flatMap(({ targets, baseline }) => [
+    ...targets.flatMap(({ path }) => path ? [path, path + 'x'] : []),
     ...(baseline ? [baseline.manifest_path] : []),
   ])
   const published = publishedFiles(root, dev, [...new Set(paths)])
-  const english = selected.map(item => item.baseline && linkedReceipt(item.baseline, published))
+  for (const [path, text] of records) published.set(path, text)
+  const context = selected.some(item => item.baseline) ? englishContext(root, dev, previous.files) : undefined
+  const english = selected.map(item => item.baseline && linkedReceipt(item.baseline, published, context))
   const enPaths = english.flatMap(receipt => receipt?.outputs.map(output => output.path) ?? [])
   const enFiles = publishedFiles(root, dev, [...new Set(enPaths)])
   for (const [index, item] of selected.entries()) {
     readViews(item, published, english[index], enFiles)
+    if (item.candidate.revision && item.candidate.views.every(view => view.status === 'verified')) continue
     result.candidates.push(item.candidate)
   }
   return result

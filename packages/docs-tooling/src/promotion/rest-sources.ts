@@ -26,8 +26,9 @@ function indexMarks(value: unknown, file: string, pointer = '') {
 function visibleLanguages(node: Node, inherited: string[]) {
   const targets = node['x-include-target']
   if (targets && !(Array.isArray(targets) ? targets.includes('zilliz') : targets === 'zilliz')) return []
-  const langs = node['x-include-langs']
-  return langs ? inherited.filter(lang => Array.isArray(langs) ? langs.includes(lang) : lang === langs) : inherited
+  const filters = [node['x-include-langs'], node['x-target-lang']]
+  return inherited.filter(lang => filters.every(scope =>
+    !scope || (Array.isArray(scope) ? scope.includes(lang) : scope === lang)))
 }
 
 export function scanRestSources(files: ReadonlyMap<string, string>): RestScan {

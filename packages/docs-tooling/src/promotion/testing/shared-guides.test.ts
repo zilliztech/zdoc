@@ -61,7 +61,7 @@ function fixture({ next = 'b'.repeat(40), transform = '', content = '', channel 
     return commit({ [saas]: shell + body, [byoc]: shell + plain, [record]: JSON.stringify(receipt), ...overrides })
   }
   const scan = (dev: string, pin = master) => scanSharedGuides(root, pin, dev)
-  return { root, commit, receipt, publish, scan }
+  return { root, commit, receipt, publish, scan, files, master }
 }
 
 it('compares the published views despite different upstream versions and unrelated changes to the overlay', () => {
@@ -207,12 +207,17 @@ it('checks a permanent navigation record and each render target without trusting
 })
 
 it('does not treat an old shared receipt retained by a fallback as a fresh comparison', () => {
-  const { scan, publish, commit } = fixture()
+  const { scan, publish, commit, receipt } = fixture()
   publish()
+  const id = 'recSample12345'
+  const outputs = receipt.outputs.map(({ path, sha256 }) => ({ path, sha256 }))
   const dev = commit({ 'generated/en/manifests/shared-pages/guides/_publication.json': JSON.stringify({
-    schema_version: 1, active: { pages: [{ page: 'sample' }] }, fallbacks: [{ page: 'sample' }],
+    schema_version: 1, active: { pages: [{ page: 'sample', record: id }] },
+    fallbacks: [{ record: { record_id: id }, outputs }],
   }) })
-  expect(scan(dev).candidates[0].views.map(v => v.status)).toEqual(['unverified', 'unverified'])
+  for (const view of scan(dev).candidates[0].views) {
+    expect(view).toMatchObject({ status: 'unverified', reason: expect.stringContaining('回退') })
+  }
 })
 
 it('discovers a product-specific whole-page gate even with identical locks', () => {
@@ -226,4 +231,70 @@ it('discovers a product-specific whole-page gate even with identical locks', () 
   expect(scan(mixed, mixed).candidates).toMatchObject([{ views: [
     { product: 'SaaS', status: 'verified', current: '' }, { product: 'BYOC', status: 'verified', current: plain },
   ] }])
+})
+
+it.each(['lock', 'transform', 'handwritten', 'code'] as const)(
+  'retains the last %s gate until the dev receipt catches up, even without a visible difference', kind => {
+    const content = kind === 'handwritten' ? gate : kind === 'code' ? '~~~js\n// next-channel-next-line\npreview()\n~~~' : ''
+    const { scan, publish, commit, receipt, files, master } = fixture({
+      next: kind === 'lock' ? 'b'.repeat(40) : current, transform: kind === 'transform' ? 'current' : '', content,
+    })
+    const dev = publish()
+    const file = dir + (kind === 'lock' ? 'lock.yaml' : kind === 'transform' ? 'page.yaml' : 'note.md')
+    const updated = kind === 'lock' ? JSON.stringify({ schema_version: 1, current, next: current })
+      : kind === 'transform' ? files[file].replace(',"channel":"current"', '') : 'Public'
+    const pin = commit({ [file]: updated })
+    for (const revision of [dev, pin]) {
+      const { candidates } = scan(revision, pin)
+      expect(candidates).toMatchObject([{ id: 'en/shared/sample', file, views: [
+        { product: 'SaaS', status: 'waiting-sync', path: saas }, { product: 'BYOC', status: 'waiting-sync', path: byoc },
+      ] }])
+      expect(candidates[0].revision).toBe(revision === dev ? dev : master)
+      expect(JSON.stringify(candidates)).not.toContain('preview()')
+    }
+    receipt.inputs.zdoc.commit = receipt.inputs.tools.zdoc = pin
+    receipt.inputs.zdoc.files.find(entry => entry.path === file)!.sha256 = sha256Hex(updated)
+    receipt.inputs.milvus_docs.next = current
+    receipt.inputs.milvus_docs.files[0].next = receipt.inputs.milvus_docs.files[0].current
+    expect(scan(publish(), pin)).toMatchObject({ candidates: [], issues: [] })
+  },
+)
+
+it('retains a removed SaaS-only gate or route independently until the dev TOC catches up', () => {
+  const { publish, scan, commit } = fixture({ next: current })
+  const dev = publish(plain, {
+    [toc]: 'pages: [{page: sample, targets: [saas], channel: next}, {page: sample, targets: [paas]}]',
+  })
+  for (const pages of ['[sample]', '[{page: sample, targets: [paas]}]']) {
+    const pin = commit({ [toc]: 'pages: ' + pages })
+    const { candidates } = scan(dev, pin)
+    expect(candidates).toMatchObject([{ revision: dev, file: toc }])
+    expect(candidates[0].evidence.join(' ')).toContain('SaaS · next')
+    expect(candidates[0].views).toEqual(expect.arrayContaining([
+      expect.objectContaining({ product: 'SaaS', status: 'waiting-sync', path: saas }),
+      expect.objectContaining({ product: 'BYOC', status: 'verified', current: plain, next: plain }),
+    ]))
+    expect(scan(pin, pin).candidates).toEqual([])
+  }
+})
+
+it('keeps an old whole-page gate visible when its page has been removed from master', () => {
+  const { publish, scan, commit } = fixture({ channel: 'retire-in-next', next: current })
+  const dev = publish()
+  const pin = commit({ [toc]: 'pages: []', [dir + 'page.yaml']: null, [dir + 'lock.yaml']: null, [dir + 'note.md']: null })
+  expect(scan(dev, pin).candidates).toMatchObject([{ revision: dev, file: toc, views: [
+    { status: 'waiting-sync', path: saas }, { status: 'waiting-sync', path: byoc },
+  ] }])
+})
+
+it('retains unequal upstream pins reported by dev when the local overlays are already equal', () => {
+  const { publish, scan, receipt } = fixture({ next: current })
+  receipt.inputs.milvus_docs.next = 'c'.repeat(40)
+  const dev = publish()
+  const [candidate] = scan(dev).candidates
+  expect(candidate).toMatchObject({ revision: dev, file: record, views: [
+    { status: 'waiting-sync', path: saas }, { status: 'waiting-sync', path: byoc },
+  ] })
+  receipt.inputs.milvus_docs.next = current
+  expect(scan(publish()).candidates).toHaveLength(0)
 })
