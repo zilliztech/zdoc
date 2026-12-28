@@ -2,7 +2,9 @@
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import type { ReviewUnit } from '../core/semantic-review.ts'
+import * as diffEngine from '../core/diff.ts'
 import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
 import { runDraft } from '../commands/draft.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
@@ -98,6 +100,85 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     if (result.status !== 'drafted') throw new Error(JSON.stringify(result))
     return { result, units, body: renderPrBody(buildPrBodyInputFromDraftResult(result)) }
   }
+
+  const tab = (call: string) => ['<Tabs>', '<TabItem value="python">', '```python\n' + call + '\n```', '</TabItem>', '</Tabs>'].join('\n\n')
+  const split = (a: string, b: string) => ['<NextChannel action="exclude">', tab(a), '</NextChannel>',
+    '<NextChannel action="include">', tab(b), '</NextChannel>'].join('\n\n')
+  const oldExamples = ['# Demo', tab('add(1)'), 'Tip', tab('index(1)')].join('\n\n') + '\n'
+  const localExamples = oldExamples.replace('Tip', '人工提示').replace('index(1)', 'index(local)')
+  const newExamples = ['# Demo', split('add(1)', 'add(2)'), 'Tip', split('index(1)', 'index(2)')].join('\n\n') + '\n'
+
+  it('keeps consecutive channel-split Tabs with their own examples and a single shared Chinese tip', async () => {
+    const { result, units } = await draftChange(oldExamples, newExamples, localExamples)
+    const text = result.candidateSourceMd
+    expect(text.match(/人工提示/g)).toHaveLength(1)
+    for (const channel of ['current', 'next'] as const) {
+      const view = projectChannelPreview(text, channel)
+      expect(view.match(/(?:index|add)\(\w+\)/g)).toEqual(channel === 'current'
+        ? ['add(1)', 'index(local)'] : ['add(2)', 'index(2)'])
+      expect(view).toContain('人工提示')
+    }
+    expect(units).toEqual([])
+  })
+
+  it.each(['missing switch', 'swapped code'])('blocks a balanced candidate with a damaged plan (%s)', async fault => {
+    const original = diffEngine.computeThreeWayDiff
+    const spy = vi.spyOn(diffEngine, 'computeThreeWayDiff').mockImplementationOnce(input => {
+      const diff = original(input)
+      const blocks = diff.sections[0].blocks
+      if (fault === 'missing switch') {
+        const boundary = blocks.findIndex(b => b.kind === 'channel-close')
+        blocks.splice(boundary, 2)
+      } else {
+        const first = blocks.findIndex(b => b.kind === 'code')
+        const second = blocks.findIndex(b => b.kind === 'code' && b.channel === 'next')
+        const saved = blocks[first]
+        blocks[first] = blocks[second]
+        blocks[second] = saved
+      }
+      return diff
+    })
+    try {
+      await expect(draftChange(oldExamples, newExamples, localExamples)).rejects.toThrow(/CODE_CHANNEL_MISMATCH/)
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('reviews only the changed Next REST rule when the localized section omits SDK tabs', async () => {
+    const head = '# Add a field\n\nUse a path.\n\n'
+    const rule = 'Set `nullable=True` in the SDK.'
+    const before = head + tab('add()') + '\n\n' + rule + '\n'
+    const after = head + split('add()', 'addNext()') + '\n\n' + [
+      '<NextChannel action="exclude">', rule, '</NextChannel>',
+      '<NextChannel action="include">', 'Allow element-level null with `elementNullable=true` in raw REST.', '</NextChannel>',
+    ].join('\n\n') + '\n'
+    const sourceMdText = '# 添加字段\n\n按路径设置可空。\n'
+    const baseEn = makeEnSnapshot(before)
+    const review = vi.fn(async (units: readonly ReviewUnit[]) => ({
+      reviews: units.map(({ id }) => ({ id, verdict: 'missing', evidence: ['in raw REST', '设置可空'],
+        reason: '中文缺少原生接口的可空规则。', suggestion: '原生接口需要允许元素为空。' })),
+    }))
+    const result = await executeDraftEngine({
+      pageId: 'delete-entities', pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true,
+        baseline: makeBaseline('delete-entities', baseEn, sourceMdText), lifecycleState: 'ready' },
+      baseEn, newEn: makeEnSnapshot(after, 'delete-entities', '2'.repeat(40)),
+      llmProvider: { name: 'offline', review, draft: async () => { throw new Error('unexpected draft') } },
+      contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+    })
+    expect(result.status).toBe('drafted')
+    if (result.status !== 'drafted') return
+    expect(result.candidateSourceMd).toBe(sourceMdText)
+    expect(review.mock.calls).toMatchObject([[[{
+      channel: 'next', enAfter: expect.stringContaining('in raw REST'), zhCurrent: '按路径设置可空。',
+    }]]])
+    expect(JSON.stringify(review.mock.calls)).not.toMatch(/addNext|NextChannel|elementNullable/)
+    expect(result.todos[0].enAfter).toContain('elementNullable=true')
+    expect(result.updatedBaseline.review_state?.items).toMatchObject([{
+      origin: 'model', verdict: 'missing', reason: expect.stringContaining('Next'),
+    }])
+  })
 
   it('requires confirmation before replacing two Chinese paragraphs with a single revised English block', async () => {
     const before = '# Match\n\n## Enable\\{#enable}\n\nSupports strings. Set both parameters.\n\n### Set flags\\{#set-flags}\n\nUse a string.\n'

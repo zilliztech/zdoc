@@ -285,6 +285,14 @@ function anchorKey(block: BlockUnit): string {
   return block.kind
 }
 
+// Removing code and JSX from review excerpts must not turn channel-only
+// prose into shared text. A gap may start inside an existing wrapper.
+function scopedProse(blocks: BlockUnit[]): string {
+  return blocks.map(b => b.channel === 'shared' ? b.raw :
+    `<NextChannel action="${b.channel === 'next' ? 'include' : 'exclude'}">\n\n${b.raw}\n\n</NextChannel>`
+  ).join('\n\n')
+}
+
 function clipContext(text: string | undefined, maxChars = 400): string | undefined {
   if (!text) return undefined
   const trimmed = text.trim()
@@ -558,7 +566,17 @@ function pairThreeWayAnchors(
     .map((b, idx) => ({ b, idx }))
     .filter(item => isStructuralAnchorKind(item.b.kind))
 
-  const baseNewHunks = alignByWeightedScore(baseAnchors, newAnchors, (a, b) =>
+  // When a shared example is split into Current and Next, identical Tabs
+  // wrappers can match the start of a different example before its code
+  // matches. Pin the whole unchanged Current skeleton, including the wrappers.
+  const current = newAnchors.filter(({ b }) =>
+    b.channel !== 'next' && b.kind !== 'channel-open' && b.kind !== 'channel-close')
+  const currentIsBase = current.some(({ b }) => b.kind === 'code' && b.channel === 'current') &&
+    newAnchors.some(({ b }) => b.kind === 'code' && b.channel === 'next') &&
+    current.length === baseAnchors.length &&
+    baseAnchors.every(({ b }, i) => b.channel === 'shared' && b.sha256 === current[i].b.sha256)
+  const targets = currentIsBase ? current : newAnchors
+  const baseNewHunks = alignByWeightedScore(baseAnchors, targets, (a, b) =>
     scoreStructuralAnchorPair({
       baseBlock: a.b,
       otherBlock: b.b,
@@ -568,7 +586,7 @@ function pairThreeWayAnchors(
   const baseToNew = new Map<number, number>()
   for (const hunk of baseNewHunks) {
     if (hunk.kind === 'common' && hunk.baseIdx !== undefined && hunk.newIdx !== undefined) {
-      baseToNew.set(baseAnchors[hunk.baseIdx].idx, newAnchors[hunk.newIdx].idx)
+      baseToNew.set(baseAnchors[hunk.baseIdx].idx, targets[hunk.newIdx].idx)
     }
   }
 
@@ -1136,9 +1154,9 @@ function alignSectionBlocks(options: {
                   title: '人工修订与英文通道边界变更重叠，已保留中文原文待合并',
                   details:
                     '该小节存在人工修订，且英文将其移入 <NextChannel action="include">。为避免从现网（Prod）隐藏人工稿，已原样保留当前中文原文，请主审确认合并。',
-                  enBefore: baseBlocks[bi].raw,
+                  enBefore: scopedProse([baseBlocks[bi]]),
                   enAfter: gapNewAll.map(item => item.raw).join('\n\n'),
-                  zhCurrent: zb.raw,
+                  zhCurrent: scopedProse([zb]),
                 })
               } else {
                 pushEmitted({
@@ -1207,12 +1225,9 @@ function alignSectionBlocks(options: {
               title: '确认中文独有提示在新通道（UAT/NEXT）中的摆放位置',
               details:
                 '中文在原段落之间包含独有提示，而英文新增了 NEXT 通道改写。工具已在当前版（Prod）逐字保留原中文及提示，请确认该提示在 NEXT 候选稿中的位置。',
-              enBefore: gapBaseProse.map(b => b.raw).join('\n\n'),
-              enAfter: gapNewAll
-                .filter(nb => nb.channel === 'next' && !isStructuralAnchorKind(nb.kind))
-                .map(nb => nb.raw)
-                .join('\n\n'),
-              zhCurrent: gapZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n'),
+              enBefore: scopedProse(gapBaseProse),
+              enAfter: scopedProse(gapNewAll.filter(nb => !isNonProseGapKind(nb.kind))),
+              zhCurrent: scopedProse(gapZhProseIndices.map(zi => zhBlocks[zi])),
             })
           }
         } else {
@@ -1308,11 +1323,11 @@ function alignSectionBlocks(options: {
                   details: omitAddedChannelTags
                     ? '该小节存在人工修订，且对应英文段落同时发生变化并调整了 <NextChannel> 边界。为避免覆盖人工稿或影响现网可见性，已原样保留当前中文原文，请主审确认合并。'
                     : '该小节存在人工修订，且对应英文段落同时发生变化。为避免覆盖人工稿，已保留当前中文原文，请主审确认合并。',
-                  enBefore: bb.raw,
+                  enBefore: scopedProse([bb]),
                   enAfter: omitAddedChannelTags
                     ? effectiveGapNewIndices.map(idx => newBlocks[idx].raw).join('\n\n')
-                    : nb.raw,
-                  zhCurrent: zb.raw,
+                    : scopedProse([nb]),
+                  zhCurrent: scopedProse([zb]),
                 })
               } else {
                 pushEmitted({
@@ -1596,9 +1611,11 @@ function alignSectionBlocks(options: {
               const filteredEnAfterBlocks = midNewAllIndices
                 .map(ni => newBlocks[ni])
                 .filter(nb => nb.kind !== 'code' && nb.kind !== 'html-comment' && !isTabsWrapperTag(nb))
-              const rawEnBefore = midBaseProseIndices.map(bi => baseBlocks[bi].raw).join('\n\n')
-              const rawEnAfter = filteredEnAfterBlocks.map(nb => nb.raw).join('\n\n')
-              const rawZhCurrent = midZhProseIndices.map(zi => zhBlocks[zi].raw).join('\n\n')
+              const rawEnBefore = scopedProse(midBaseProseIndices.map(bi => baseBlocks[bi]))
+              const rawEnAfter = filteredEnAfterBlocks.some(b => b.kind === 'channel-open' || b.kind === 'channel-close')
+                ? filteredEnAfterBlocks.map(nb => nb.raw).join('\n\n')
+                : scopedProse(filteredEnAfterBlocks)
+              const rawZhCurrent = scopedProse(midZhProseIndices.map(zi => zhBlocks[zi]))
 
               todos.push({
                 id: `${reasonKind}:${firstBlockId}`,

@@ -1,4 +1,6 @@
 import * as z from 'zod'
+import { validateChannelTags } from './assemble.ts'
+import { projectChannelText } from './sections.ts'
 import { upgradeButton } from './content-rules.ts'
 import type { ContentCheck } from './review-policy.ts'
 import type { ReviewTodo } from './diff.ts'
@@ -16,7 +18,10 @@ export interface SemanticReview {
   origin: 'rule' | 'model' | 'fallback'
 }
 
+type ReviewChannel = 'current' | 'next'
+
 export interface ReviewUnit {
+  channel?: ReviewChannel
   id: string
   enBefore: string
   enAfter: string
@@ -125,13 +130,23 @@ const response = z.strictObject({
   }).refine(r => (r.verdict === 'partial' || r.verdict === 'missing') === Boolean(r.suggestion))),
 })
 
-function reviewText(raw: string | undefined): string | undefined {
-  if (!raw || raw.length > 8000 || raw.trimEnd().endsWith('…') || /`{3}|~{3}|<pre\b|<code\b/i.test(raw)) return
+function unsafePassage(raw: string): boolean {
+  return raw.length > 8000 || raw.trimEnd().endsWith('…') || /`{3}|~{3}|<pre\b|<code\b/i.test(raw)
+}
+
+function removeCommonMargin(raw: string): string {
   // MDX components commonly indent every paragraph. Strip only the common
   // margin. Trimming just the first line makes the rest look like code.
   const lines = raw.split(/\r?\n/)
   const margin = Math.min(...lines.filter(line => line.trim()).map(line => line.search(/\S/)))
-  const prose = lines.map(line => line.slice(margin)).join('\n')
+  return lines.map(line => line.slice(margin)).join('\n')
+}
+
+function reviewText(raw: string | undefined, channel?: ReviewChannel): string | undefined {
+  if (!raw || unsafePassage(raw)) return
+  // Remove the common margin only once, before channel projection. Taking
+  // a second margin from a code-only projection could expose indented code.
+  const prose = channel ? raw : removeCommonMargin(raw)
   const text = maskCodeAndComments(prose)
     .replace(/^(?: {4}|\t)(?![ \t]*(?:[-+*]|\d+[.)])\s).*$/gm, '')
     .replace(/<br\s*\/?>/gi, '\n')
@@ -165,13 +180,54 @@ function reviewCustomCode(todo: ReviewTodo): SemanticReview {
   return uncertain('核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。')
 }
 
+const protectedKinds = new Set(['manual-zh-conflict', 'interstitial-zh', 'ambiguous-merge', 'ambiguous-split'])
+
+interface ReviewView {
+  todo: ReviewTodo
+  channel?: ReviewChannel
+  fallback?: string
+}
+
+function reviewViews(todo: ReviewTodo): ReviewView[] {
+  if (todo.autoApplied || todo.review?.origin === 'rule' || !protectedKinds.has(todo.kind)) return [{ todo }]
+  const { enBefore = '', enAfter = '', zhCurrent = '' } = todo
+  const raw = [enBefore, enAfter, zhCurrent]
+  const marker = /<\/?NextChannel\b/
+  if (!raw.some(s => marker.test(s))) return [{ todo }]
+  // Enforce the original input limits before splitting. A broken fragment
+  // cannot establish which channel owns the text on either side of it.
+  const invalid = { todo, fallback: '渠道边界或审校范围无法安全确认，请分别核对 Current 和 Next 原文。' }
+  if (raw.some(unsafePassage)) return [invalid]
+  const passages = raw.map(removeCommonMargin)
+  if (!passages.some(s => marker.test(maskCodeAndComments(s)))) return [{ todo }]
+  if (passages.some(s => validateChannelTags(s).length)) return [invalid]
+
+  const views: ReviewView[] = []
+  for (const channel of ['current', 'next'] as const) {
+    const [before, after, zh] = passages.map(s => projectChannelText(s, channel))
+    if ([before, after, zh].some(s => marker.test(maskCodeAndComments(s)))) return [invalid]
+    if (before === after) continue
+    const scoped = { ...todo, id: todo.id + ':' + channel }
+    // Show the original boundaries to the maintainer if a projection is
+    // empty. Never fill missing evidence with text from the other channel.
+    if (!before || !after || !zh) {
+      views.push({ channel, todo: scoped, fallback: '缺少对应渠道的原文或译文，请核对新增、删除和保留范围。' })
+    } else {
+      views.push({ channel, todo: { ...scoped, enBefore: before, enAfter: after, zhCurrent: zh } })
+    }
+  }
+  return views.length ? views : [{ todo }]
+}
+
 export async function reviewProtectedChanges(todos: ReviewTodo[], provider: ReviewProvider, enBody = ''): Promise<ReviewTodo[]> {
   const page = /decimal places/i.test(enBody) && !/<NextChannel\b/i.test(enBody) ? maskCodeAndComments(enBody) : ''
   const candidates: { index: number; unit: ReviewUnit }[] = []
-  const result = todos.map((todo, index) => {
+  const views = todos.flatMap(reviewViews)
+  const result = views.map(({ todo, channel, fallback }, index) => {
+    if (fallback) return { ...todo, review: uncertain(fallback) }
     if (todo.autoApplied || todo.review?.origin === 'rule') return todo
     if (todo.kind === 'code-conflict') return { ...todo, review: reviewCustomCode(todo) }
-    const enAfter = reviewText(todo.enAfter)
+    const enAfter = reviewText(todo.enAfter, channel)
     const conflict = enAfter && sourceConcern(enAfter, page)
     if (conflict) return { ...todo, review: conflict }
     if (todo.possibleZhAnchor) {
@@ -183,9 +239,9 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
     if (todo.kind === 'en-deleted') {
       return { ...todo, review: uncertain('英文已删除，中文仍保留这段内容。请确认中国站是否仍然适用。') }
     }
-    if (!['manual-zh-conflict', 'interstitial-zh', 'ambiguous-merge', 'ambiguous-split'].includes(todo.kind)) return todo
-    const enBefore = reviewText(todo.enBefore)
-    const zhCurrent = reviewText(todo.zhCurrent)
+    if (!protectedKinds.has(todo.kind)) return todo
+    const enBefore = reviewText(todo.enBefore, channel)
+    const zhCurrent = reviewText(todo.zhCurrent, channel)
     if (!enBefore || !enAfter || !zhCurrent) {
       return { ...todo, review: uncertain('缺少完整、可比对的文字，请核对原文和当前中文。') }
     }
@@ -195,13 +251,13 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
     const review = buttonMismatch(enAfter, zhCurrent, Boolean(todo.zhCurrent?.includes('![')))
       ?? changedLimit(enBefore, enAfter, zhCurrent)
     if (review) return { ...todo, review }
-    candidates.push({ index, unit: { id: String(index + 1), enBefore, enAfter, zhCurrent } })
+    candidates.push({ index, unit: { id: String(index + 1), ...(channel && { channel }), enBefore, enAfter, zhCurrent } })
     return { ...todo, review: uncertain('未获得有效的语义审校结果，请人工核对这段中文。') }
   })
-  if (!provider.review) return result
+
   // Bound incremental cost even if a large page has many protected sections.
   const batchSize = Math.max(1, Math.min(Math.trunc(provider.reviewBatchSize || 6), 6))
-  for (let start = 0; start < candidates.length;) {
+  for (let start = 0; provider.review && start < candidates.length;) {
     const batch = candidates.slice(start, start + batchSize)
     while (batch.length && JSON.stringify({ units: batch.map(c => c.unit) }).length > 24_000) batch.pop()
     start += batch.length || 1
@@ -226,5 +282,10 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
       break
     }
   }
-  return result
+  return result.map((todo, index) => {
+    const { channel } = views[index]
+    if (!channel || !todo.review) return todo
+    const label = channel === 'current' ? 'Current' : 'Next'
+    return { ...todo, review: { ...todo.review, reason: label + ' · ' + todo.review.reason } }
+  })
 }
