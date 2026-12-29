@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "basic-filtering-operators",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/basic-filtering-operators.json",
-    "file_sha256": "d0d1d4fe342aa3ecc9dcedde7742759f8e6c49ad04e34e29eff4ad8a20c06fcb",
+    "file_sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8",
     "channels": {
       "current_sha256": "2bab055abcc667189e611316f60da3500ed2e4ec0013816eada9b46a08ca1ed5",
-      "next_sha256": "2bab055abcc667189e611316f60da3500ed2e4ec0013816eada9b46a08ca1ed5"
+      "next_sha256": "b3cf15b8fe37f2f55a14bbba5ac315a0d8ba2d6c6f08ba0ed2367fb8d27ba4c5"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "2d8c000cd3228b9b6c865fcc1048c817d7f03da128ed88863fd888d258ab13e9",
+    "source_sha256": "de52fa9c6159c3e185518270b22df609876c9b674f7519ecc46dc614925c401e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-29T00:11:37.863Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -322,8 +322,8 @@
     },
     {
       "anchor": "range-operators",
-      "en_sha256": "279208417546b77aea89cefa1aa287b20c8731860b3cd51b04c8b2916d3a5ad8",
-      "zh_sha256": "4ebf9a42d50cb96cccacba6bdc24c189599bd645421aeb6f341d3225cab65870",
+      "en_sha256": "3108af3e21305db1b7ede06572cedd3f073cddf335af3032d5c1d79365899fe5",
+      "zh_sha256": "7627b1630a29615b874b58e480cd199422bedb797517a19e17cdb343d1a8e3c4",
       "code_blocks": [
         {
           "lang": "python",
@@ -346,7 +346,7 @@
           "en_sha256": "9539b1941f226c525ba1ee6e081ef25f0f34ad3bc6e658acaf34561958d95c10"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "f21a981ba8e4a25af9c8b1689f805a8b6e3d08a92d7d3714730073723e01b050"
         },
@@ -364,6 +364,46 @@
           "lang": "bash",
           "customized_for_zh": false,
           "en_sha256": "bb3f525969eb2ed546d6fe85fb05c2e9c2908e85e3978f5c9ba9d859f188f47b"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "501e8ccccec342f4c1292a762eca5c8017f337bdf9c1fb3d14d86401efdd489d"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "11aaacddb32f57c8819e70267edb838f4dec364d229f5ea3dcd3f430ba0bae17"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "b5b745e4d68c5bbe9bfcea7723162aee87858e5c9ab07010381594cc23f867ba"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "3f4d9fe62da424b81a115071f5401fb0d84869eb18b8fa70629ab63e15ae883c"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "2246f16520c4ff4b5eb4cc09e486ef9a0297fb7c32a5a6194cc6e57f36df2f79"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "15d28726868d7a670cb036e6599c6d35bf8af1b9ba05f4cb3709d72ad4827d0e"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "fb9420a7b671b885d0430cc3d3b2bcfcab50f5b893521a9ca57d85b787531f74"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "fefbd5b3861d44ecfbde441491030ff86f5a01c282647314c4a0aaa9087b12dd"
         }
       ]
     },
@@ -894,14 +934,14 @@
     },
     {
       "anchor": "is-null-and-is-not-null-operators",
-      "en_sha256": "2143bcca09c201432d05e346427a2d56d58d1cb34caaae74c4f9fc4981a2636a",
-      "zh_sha256": "72e11de831d43a1328cad13838cfed0b2429316d90973d50ce3ae0525ca23881",
+      "en_sha256": "66b1b3cdfc36df08fb0f6d6b5e759d4dbd77da5ec9ade1300000aeebbc26bc52",
+      "zh_sha256": "379e3a88878cc71277e3017127cf0558e45f129a72f74f06f6547d0bbd36e04c",
       "code_blocks": []
     },
     {
       "anchor": "example-find-entities-with-missing-or-available-values",
-      "en_sha256": "7f18ff083921cbb7dc520e5904cd37f4fe34c346f240c845b57ab62510fa7ceb",
-      "zh_sha256": "d28abf5b249670b0f15832d2267b0ad5ba6a265551a5f467b418f71368ea114b",
+      "en_sha256": "4221625818d16f66fbee009c699a4ee805c0cb2c71b7f1998e43da05353729d2",
+      "zh_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
       "code_blocks": [
         {
           "lang": "python",
@@ -941,6 +981,53 @@
         {
           "lang": "bash",
           "customized_for_zh": true,
+          "en_sha256": "a54f045f27c468bf3c5c6a49e0bc0831f0c4e1e308926bbde81edf91456c1092"
+        }
+      ]
+    },
+    {
+      "anchor": "example-find-entities-with-missing-vectors",
+      "en_sha256": "74d38483cdfc077881dcef398e2f6edab6f29b4a9f7f5bfa3f2a7b4b263905cb",
+      "zh_sha256": "24d18dc8d784dc9c2dd76d92327f6a85828151d24953785dd4b016e6eab8be19",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "a71c7b566a8af7af6814bdc08ec7bc0c7410d7dea4a6782a69f298fc23197f1b"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "9dab3788c99d7fc29b478568d19cb03853b013abb734fa9410dc5225d0a20081"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "445629dbcd9509582ed56691f04c3ba5084f7fa400e55dcfffbf7cb7d145195b"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "c9fbab4481d5e09af819977669b4d57c81885e05d17f55aaba8f7ae32fe9ae95"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "8757e6ccaa8bf03ffeec241bdfd9bf88e71b726b70d4e24ed6a604c745b74541"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "ca03876197f8242336a6eadbec79a6a0a52b61a2e3c82eb4d450a9d0a4963399"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "baecba55ae25cb3360e8c62713a83fca15944914d91a7a8d5eff6147498bd85e"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
           "en_sha256": "a54f045f27c468bf3c5c6a49e0bc0831f0c4e1e308926bbde81edf91456c1092"
         }
       ]
@@ -1050,5 +1137,126 @@
       "zh_sha256": "275f7e032a15198cc3351094b82cc6ce57a980eea593ebb685b8fc2d2c0ff706",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "d0d1d4fe342aa3ecc9dcedde7742759f8e6c49ad04e34e29eff4ad8a20c06fcb"
+    },
+    "items": [
+      {
+        "id": "a390a7b26c80",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "这里有 6 段中文，更新后的英文只有 1 段。已保留原文，请核对相邻小节，再决定保留、迁移或删除。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "confirm_via": "github-review",
+        "origin": "rule",
+        "check": {
+          "rule": "prose-loss",
+          "scope": "changed"
+        },
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "c8779f2c9bc8",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "844d031944c8",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "6e22303ce5bd",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "4fb0f72fa93c",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "e84f22fb28cc",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "af43ee1455ac",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "22ba199a04e0",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      },
+      {
+        "id": "62eca7215870",
+        "section": "example-find-entities-with-missing-or-available-values",
+        "verdict": "uncertain",
+        "reason": "核对中国站定制代码。英文示例已变，原中文代码已保留，请对照改动判断。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+      }
+    ]
+  }
 }
