@@ -21,12 +21,18 @@ transforms:
       block: structarray-limits-glance-table
     content:
       file: cloud-structarray-limits-glance-table.md
-  # Cloud wording for the element-null block; no specific Milvus version numbers.
   - operation: replace
+    channel: current
     target:
       block: structarray-schema-limits-table
     content:
       file: cloud-structarray-schema-limits-table.md
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-schema-limits-table
+    content:
+      file: cloud-structarray-schema-limits-table-next.md
   # Cloud wording for the element-null block; no specific Milvus version numbers.
   - operation: replace
     target:
@@ -63,12 +69,18 @@ transforms:
       block: structarray-element-null-vector-index-note
     content:
       file: cloud-structarray-element-null-vector-index-note.md
-  # Cloud wording for the element-null block; no specific Milvus version numbers.
   - operation: replace
+    channel: current
     target:
       block: structarray-filter-function-support
     content:
       file: cloud-structarray-filter-function-support.md
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-filter-function-support
+    content:
+      file: cloud-structarray-filter-function-support-next.md
   # Cloud wording for the element-null block; no specific Milvus version numbers.
   - operation: replace
     target:

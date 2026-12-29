@@ -15,12 +15,18 @@ transforms:
       block: array-partial-update-note
     content:
       file: cloud-array-partial-update-note.md
-  # Cloud wording for the element-null block; no specific Milvus version numbers.
   - operation: replace
+    channel: current
     target:
       block: structarray-array-subfield-scope
     content:
       file: cloud-structarray-array-subfield-scope.md
+  - operation: replace
+    channel: next
+    target:
+      block: structarray-array-subfield-scope
+    content:
+      file: cloud-structarray-array-subfield-scope-next.md
   # Element-nullable limits: drop the engine fix-version availability sentence
   # and reword bare engine mentions; the Storage V2/V3 and external-collection
   # facts carry verbatim (block exists on the next pin only).
