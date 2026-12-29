@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "6a72e05e842eb2b9bf243048f73aff231c6cd3f7db675bb5efb738f6cd3f428d",
+    "source_sha256": "9c31fac35263a84feedecbe174a6b0c41c595777cab5973e3f5973f82bd623d3",
     "reviewed_pr": 1,
     "updated_at": "2026-12-29T00:11:37.863Z"
   },
@@ -139,8 +139,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "6c2af6dac871513f4a3ebc93008143f16e5f64ae10854c89212a675046ab63c3"
+      "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+      "sha256": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a"
     },
     "items": [
       {
@@ -153,7 +153,11 @@
           "sha256": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "中文 create-search-iterator 对应英文 create-searchiterator。保留原有中文链接，Next 的 MilvusClient 示例已补充 search_params，Current 保持原样。"
+        }
       }
     ]
   }

@@ -42,6 +42,8 @@ iterator = client.search_iterator(
     collection_name="iterator_collection",
     data=query_vectors,
     anns_field="vector",
+    # next-channel-next-line
+    search_params={"metric_type": "L2", "params": {"nprobe": 16}},
     # highlight-next-line
     batch_size=50,
     output_fields=["color"],
