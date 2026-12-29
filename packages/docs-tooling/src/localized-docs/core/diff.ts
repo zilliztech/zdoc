@@ -40,6 +40,7 @@ export interface ReviewTodo {
   review?: SemanticReview
   reviewId?: string
   possibleZhAnchor?: string
+  exampleComparison?: { channel: 'current' | 'next'; zh: string; en: string }
   zhLocation?: { label: string; line: number; approximate?: boolean }
   id: string
   kind: ReviewTodoKind
@@ -298,6 +299,31 @@ function clipContext(text: string | undefined, maxChars = 400): string | undefin
   const trimmed = text.trim()
   if (!trimmed) return undefined
   return trimmed.length <= maxChars ? trimmed : `${trimmed.slice(0, maxChars)}…`
+}
+
+// Only compare examples when the tab and language identify one block in each
+// version. A shared Chinese example can correspond to a newly split English tab.
+function changedExample(base: SectionNode, updated: SectionNode, zh: SectionNode): ReviewTodo['exampleComparison'] {
+  for (const channel of ['current', 'next'] as const) {
+    const uniqueExamples = (section: SectionNode) => {
+      const examples = new Map<string, string | null>()
+      for (const block of section.blocks) {
+        if (!block.code || (block.channel !== 'shared' && block.channel !== channel)) continue
+        const key = anchorKey(block)
+        examples.set(key, examples.has(key) ? null : block.code.body)
+      }
+      return examples
+    }
+    const before = uniqueExamples(base)
+    const local = uniqueExamples(zh)
+    for (const [key, en] of uniqueExamples(updated)) {
+      const old = before.get(key)
+      const current = local.get(key)
+      if (old != null && en != null && current != null && en !== old && en !== current) {
+        return { channel, zh: current, en }
+      }
+    }
+  }
 }
 
 function summarizeSectionForTodo(raw: string | undefined, maxChars = 600): string | undefined {
@@ -2228,7 +2254,7 @@ export function computeThreeWayDiff(input: {
           // legacy ZH heading anchor mismatch (e.g. #create-collection vs #create-a-collection).
           // Offer a navigation hint without inserting a duplicate chapter.
           if (unmappedZhSections.length > 0) {
-            const possible = possibleLegacySection(newSec, unmappedZhSections)
+            const possible = possibleLegacySection(newSec, unmappedZhSections, newEn.sections)
             const sampleUnmapped = unmappedZhSections
               .slice(0, 5)
               .map(s => `#${s.anchor}`)
@@ -2240,6 +2266,7 @@ export function computeThreeWayDiff(input: {
               title: `英文小节 ${newSec.anchor} 在中文中无同名锚点，疑似历史锚点不一致`,
               ...(possible && {
                 possibleZhAnchor: possible.anchor,
+                exampleComparison: changedExample(baseSec, newSec, possible),
                 zhCurrent: summarizeSectionForTodo(possible.raw),
               }),
               details: possible

@@ -37,7 +37,21 @@ function identifiers(section: SectionNode): Set<string> {
 
 // Navigation only. A likely heading never supplies a translation target,
 // a finding identity or evidence that the translation is complete.
-export function possibleLegacySection(en: SectionNode, unmapped: SectionNode[]): SectionNode | undefined {
+export function possibleLegacySection(
+  en: SectionNode,
+  unmapped: SectionNode[],
+  english: SectionNode[],
+): SectionNode | undefined {
+  // Legacy slugs may split a compound name differently (SearchIterator vs Search Iterator).
+  // Require a unique peer in both directions before offering a navigation hint.
+  const compact = en.anchor.replaceAll('-', '')
+  const sameSlug = (s: SectionNode) =>
+    s.headingLevel === en.headingLevel && s.anchor.replaceAll('-', '') === compact
+  const variants = unmapped.filter(sameSlug)
+  if (compact && variants.length) {
+    return variants.length === 1 && english.filter(sameSlug).length === 1 ? variants[0] : undefined
+  }
+
   const target = normalizeAnchor(en.anchor)
   const similar = unmapped.filter(section => {
     const anchor = normalizeAnchor(section.anchor)

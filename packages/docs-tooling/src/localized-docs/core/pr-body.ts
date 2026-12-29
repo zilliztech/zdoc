@@ -676,6 +676,14 @@ export function renderPrBody(input: PrBodyInput): string {
       if (hasZhCurrent) {
         lines.push(formatIndentedEvidence(todo.possibleZhAnchor ? '可能对应的中文' : '原中文', todo.zhCurrent!))
       }
+      if (todo.exampleComparison) {
+        const { channel, zh, en } = todo.exampleComparison
+        const diff = buildSingleFileEnglishDiff(zh, en, 'example')
+        if (diff) {
+          const label = channel === 'next' ? 'UAT' : 'Prod'
+          lines.push(formatIndentedEvidence(`代码差异示例（− 可能对应的中文，+ ${label} 英文）`, diff.unifiedDiff))
+        }
+      }
       if (todo.autoApplied === 'removed') {
         lines.push('  - 更新后中文：（已同步删除）')
       } else if (todo.autoApplied === 'drafted') {

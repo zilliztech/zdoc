@@ -231,6 +231,54 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     }
   })
 
+  it('locates a unique hyphen variant and shows the changed UAT example without rewriting Chinese', async () => {
+    const heading = '# Search Iterator\n\n## Create SearchIterator\\{#create-searchiterator}\n\n'
+    const before = heading + tab('collection.search_iterator()') + '\n'
+    const after = heading + split('collection.search_iterator()', 'client.search_iterator(search_params=params)') + '\n'
+    const zh = '# 搜索\n\n## 创建 Search Iterator\\{#create-search-iterator}\n\n' + tab('client.search_iterator()') +
+      '\n\n## 获取结果\\{#use-search-iterator}\n\n调用 next()。\n'
+    const { result, units, body } = await draftChange(before, after, zh)
+    expect(units).toEqual([])
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.todos).toMatchObject([{
+      sectionAnchor: 'create-searchiterator', possibleZhAnchor: 'create-search-iterator',
+      zhLocation: { line: 3, approximate: true },
+    }])
+    expect(result.updatedBaseline.review_state?.items).toMatchObject([{
+      section: 'create-searchiterator', verdict: 'uncertain', zh_section_sha256: null,
+    }])
+    expect(body).toContain('可能对应 · 创建 Search Iterator')
+    expect(body).not.toContain('找不到对应的中文小节')
+    expect(body).toContain('UAT')
+    expect(body).toContain('+client.search_iterator(search_params=params)')
+    expect(body).toContain('-client.search_iterator()')
+    expect(body).not.toContain('collection.search_iterator()')
+  })
+
+  it.each([
+    ['two Chinese candidates', '', '\n## 第二节\\{#createsearch-iterator}\n', '##'],
+    ['two English candidates', '\n## Other\\{#createsearch-iterator}\n', '', '##'],
+    ['different levels', '', '', '###'],
+  ])('does not suggest an ambiguous hyphen match (%s)', async (_, extraEn, extraZh, level) => {
+    const before = '# Search\n\n## Create\\{#create-searchiterator}\n\nOld.\n' + extraEn
+    const zh = '# 搜索\n\n' + level + ' 创建\\{#create-search-iterator}\n\n中文。\n' + extraZh
+    const { result, body } = await draftChange(before, before.replace('Old.', 'New.'), zh)
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.todos[0].possibleZhAnchor).toBeUndefined()
+    expect(body).toContain('找不到对应的中文小节')
+  })
+
+  it('omits code comparisons for repeated tabs or an already updated example', async () => {
+    const heading = '# Search\n\n## Create\\{#create-searchiterator}\n\n'
+    const before = heading + tab('old()') + '\n'
+    const after = heading + tab('new()') + '\n'
+    for (const examples of [tab('local()') + '\n\n' + tab('other()'), tab('new()')]) {
+      const zh = '# 搜索\n\n## 创建\\{#create-search-iterator}\n\n' + examples + '\n'
+      const { result, body } = await draftChange(before, after, zh)
+      expect(result.todos[0].possibleZhAnchor).toBe('create-search-iterator')
+      expect(body).not.toContain('代码差异示例')
+    }
+  })
 
   it('uses identifiers and example code to locate a unique legacy heading without granting write access', async () => {
     const example = '\n\n```python\nschema.add_field(enable_match=True)\n```\n'
