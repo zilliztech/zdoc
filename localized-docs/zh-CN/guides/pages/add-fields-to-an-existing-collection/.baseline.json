@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "add-fields-to-an-existing-collection",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
     "en_path": "content/en/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/add-fields-to-an-existing-collection.json",
-    "file_sha256": "127d8343dfdef5a875b48645386382c6bc1493d1e27c5e893bae3aa6455e5151",
+    "file_sha256": "fecad5f20559bd8fa54a0528d84a21f04f767d5edfd297f274f6a81f5072dab7",
     "channels": {
       "current_sha256": "2be95b4a7c460902ba4dac3266561acd2af27fb12e40de5f7e466f4335df4e9c",
-      "next_sha256": "2be95b4a7c460902ba4dac3266561acd2af27fb12e40de5f7e466f4335df4e9c"
+      "next_sha256": "971df1c7d0738f1bcc51f32340576ad447b5e39b7d493710839795367bb83601"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "88b8b725be59d743e0b4e8cb05df48968fb767cb8f91f33f0910e589f37e9d2c",
+    "source_sha256": "550ea468508fbf3c069cb1c1bad5a8ecf0c850fa7dd290654b4859ec19bcd857",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-29T00:11:37.863Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "limits",
-      "en_sha256": "89ddff3147ae3ef5b5a9e5eddaaf8dd8b8c7cc3d4ba1d3d11bb8e71a1d3f8a2f",
-      "zh_sha256": "0e0e5dc125b02c96e9ef9aabca11e0ace60eb3bad5f563629088cafd4a90656b",
+      "en_sha256": "b1a1d4b8e2cc20861ed84b9390beed39bf1ef8f50638aae7cd38aa078d531106",
+      "zh_sha256": "c85b6456174fc761bd98bda556ab5480881c87b99e17514b8fd18770f3e9a797",
       "code_blocks": []
     },
     {
@@ -40,8 +40,8 @@
     },
     {
       "anchor": "add-user-defined-scalar-fields",
-      "en_sha256": "cfef3f74733d2b68b72bc0d508c4b573b3bb7a255996fce0c4c2966c91f00ea4",
-      "zh_sha256": "8c371f993068fac914996a4f44f78cdabdb80a001c8115f5a1672157eebc0f8b",
+      "en_sha256": "6ca278ff04cddbab70fd23d97da77c796c79b2bbce7f52dda5712de0897a23dd",
+      "zh_sha256": "f3c59099b71f8890b33c09fae8fab61d7936f40be24f25141f2c7d2c4b88912e",
       "code_blocks": [
         {
           "lang": "python",
@@ -64,7 +64,7 @@
           "en_sha256": "9f26ceb0fe1fee50577c21771f486533caed9b0e2491a31c11a43c70201b2b07"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "eaa15d5cb078a1f18ffe60c2245e1c74d9ca54c91a7eac1be00422f7a30065a0"
         },
@@ -104,7 +104,7 @@
           "en_sha256": "425cc8948b261caf2396814df3e10360147a12345869ef45ca52338918daeea3"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "74a02f54da6d667484afdf383f46cae0d1f63cfb12d8e0935a9bd9c3e43b3f30"
         },
@@ -127,7 +127,7 @@
     },
     {
       "anchor": "add-structarray-fields",
-      "en_sha256": "4a981d7c35356e13cfa9ad1f701306f5d8024b3fcfeedc131ad51e0de8717d4d",
+      "en_sha256": "bee082a88b86934d295d58b5d94bf407b7452628c42a0113d8fb6119c3759e45",
       "zh_sha256": "76a410991ac47efa8f8d46ad698dd713f10393150818e5132d677e2b18a92215",
       "code_blocks": [
         {
@@ -196,8 +196,8 @@
     },
     {
       "anchor": "add-user-defined-vector-fields",
-      "en_sha256": "c4cf9a28264cbc9add95412a8c9da7a2d3ea23d687d4404e0825d9a2052fe37c",
-      "zh_sha256": "4b5969485d236f51d9c10c565402b64d1b916009515f50918d3a60e761f05955",
+      "en_sha256": "1d74d3cb673ee65abf8b3265d51a89ea4b12b70637e3b9dede4c936546fb160d",
+      "zh_sha256": "1719685eb49985141b61b2138f32b1384306af346ba8d535ba82c000a8cb198a",
       "code_blocks": [
         {
           "lang": "python",
@@ -220,7 +220,7 @@
           "en_sha256": "29ccbf1066c6cfeaef681157a776f4e911338693d508c446dffb1b7bb82372de"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "7942fd89ee4842279ff8c218c0df028c2cd44bc15ca426228a4585c5c7bd3d4f"
         },
@@ -260,7 +260,7 @@
           "en_sha256": "65576063fb982e8787491f86d52adf25aa4663123caa7338e2b6128d7b72711e"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "06b658ce12ffbf25c0f8d64981f2704d749ee4d34ca106014dc7bfdfb7323c2f"
         },
@@ -341,7 +341,7 @@
     },
     {
       "anchor": "drop-user-defined-fields",
-      "en_sha256": "7418dd1739fb354624ba9a43757f7b4076e7426d74c6f7633f18ca245aaa3509",
+      "en_sha256": "5e365a816fe8420fdf3d3ffd142727c3d1fd6bd512d4c2c9f9f3751876e2bf8f",
       "zh_sha256": "9f7175e3cc47e3688d761071cd375749532035d8e1d90fbc5abf5d935562254c",
       "code_blocks": [
         {
@@ -579,7 +579,7 @@
     },
     {
       "anchor": "why-does-an-added-vector-sub-field-fail-with-a-fieldnotloaded-error",
-      "en_sha256": "b3aabb1616352b49d0dd55f87cd6d8d1a91187d154bc4a563af35ac300ed93c5",
+      "en_sha256": "7d893efb10fb678dea2bb49d995e82a4e7dd07ce4bffd5f2f44d8109173572cc",
       "zh_sha256": "b7f3a94c75272ae65bbc716eedfc9fa732ea74c98ac01b0a61b0ccfca46b80d5",
       "code_blocks": []
     },
