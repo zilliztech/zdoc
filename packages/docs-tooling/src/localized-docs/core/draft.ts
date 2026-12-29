@@ -1187,7 +1187,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   }
 
   // 9. Reconstruct Candidate source.md
-  const aliases = redundantAliases(parsedNewEn, parsedCurZh)
+  const redundantHeadingAliases = redundantAliases(parsedNewEn, parsedCurZh)
   const sectionOutputs: string[] = []
   for (let sIdx = 0; sIdx < diff.sections.length; sIdx += 1) {
     const sec = diff.sections[sIdx]
@@ -1217,8 +1217,8 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       } else if (block.status === 'modified' || block.status === 'added') {
         if (ELIGIBLE_PROSE_KINDS.has(block.kind)) {
           content = restoredByBlockId.get(block.id)!
-        } else if (block.status === 'added' && block.newEn && aliases.has(block.newEn)) {
-          const previous = aliases.get(block.newEn)
+        } else if (block.status === 'added' && block.newEn && redundantHeadingAliases.has(block.newEn)) {
+          const previous = redundantHeadingAliases.get(block.newEn)
           if (!previous || sectionOutputs.some(s => s.includes(previous)) || blockParts.includes(previous)) continue
           content = previous
         } else if (block.status === 'added' && block.kind === 'jsx-tag') {
