@@ -108,6 +108,130 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
   const localExamples = oldExamples.replace('Tip', '人工提示').replace('index(1)', 'index(local)')
   const newExamples = ['# Demo', split('add(1)', 'add(2)'), 'Tip', split('index(1)', 'index(2)')].join('\n\n') + '\n'
 
+  it('keeps the switch around an example when the Chinese summary omits its trailing prose', async () => {
+    const before = ['# Demo', tab('add(1)'), 'Details omitted locally.'].join('\n\n')
+    const after = ['# Demo', '<NextChannel action="exclude">', tab('add(1)'), 'Details omitted locally.',
+      '</NextChannel>', '<NextChannel action="include">', tab('add(2)'), '</NextChannel>'].join('\n\n')
+    const { result } = await draftChange(before, after, '# 示例\n\n' + tab('add(local)'))
+    expect(projectChannelPreview(result.candidateSourceMd, 'current')).toContain('add(local)')
+    expect(projectChannelPreview(result.candidateSourceMd, 'next')).not.toContain('add(local)')
+    expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain('add(2)')
+  })
+
+  it('keeps a new Next heading with its opener when the preceding section is unmapped', async () => {
+    const before = '# Demo\n\n## Old\\{#old}\n\nDetail.'
+    const after = before + '\n\n<NextChannel action="include">\n\n## New\\{#new}\n\nDetails.\n\n</NextChannel>'
+    const { result } = await draftChange(before, after, '# 示例\n\n## 原有内容\\{#legacy}\n\n人工提示。')
+    expect(projectChannelPreview(result.candidateSourceMd, 'current')).not.toContain('{#new}')
+    expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain('{#new}')
+    expect(result.candidateSourceMd).toContain('人工提示。')
+  })
+
+  it('pins unchanged shared examples around an inserted Next-only Tabs group', async () => {
+    const intro = '# Demo\n\n' + tab('add(1)')
+    const tail = '\n\nMore.\n\n' + tab('index(1)')
+    const next = ['<NextChannel action="include">', 'More.', tab('add(2)'), 'New.', '</NextChannel>'].join('\n\n')
+    const { result } = await draftChange(intro + tail, intro + '\n\n' + next + tail, intro + tail.replace('More.', '中文说明。'))
+    expect(projectChannelPreview(result.candidateSourceMd, 'current')).not.toContain('add(2)')
+    expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain('add(2)')
+    expect(result.candidateSourceMd).toContain('中文说明。')
+  })
+
+  it('does not duplicate the next explicit heading id or discard a local alias across an inserted section', async () => {
+    const alias = '<a id="target"></a>'
+    const tail = alias + '\n\n## Target\\{#target}\n\nBody.'
+    const before = '# Demo\n\n' + tail
+    const after = '# Demo\n\n<NextChannel action="include">\n\n## New\\{#new}\n\nText.\n\n</NextChannel>\n\n' + tail
+    const { result } = await draftChange(before, after, before.replace(alias, '<a id="legacy"></a>'))
+    expect(result.candidateSourceMd).not.toContain(alias)
+    expect(result.candidateSourceMd).toContain('<a id="legacy"></a>')
+    expect(result.candidateSourceMd).toContain('{#target}')
+  })
+
+  it('keeps shared code inside its tabs after a Next-only heading splits the old section', async () => {
+    const old = '## Old\\{#old}\n\nCurrent.'
+    const before = ['# Demo', old, tab('query()')].join('\n\n')
+    const after = ['# Demo', '<NextChannel action="exclude">', old, '</NextChannel>',
+      '<NextChannel action="include">', '<a id="old"></a>', '## New\\{#new}', 'Next.', '</NextChannel>', tab('query()')].join('\n\n')
+    const { result } = await draftChange(before, after, before.replace('query()', 'localQuery()'))
+    for (const channel of ['current', 'next'] as const) {
+      const view = projectChannelPreview(result.candidateSourceMd, channel)
+      expect(view).toContain(channel === 'current' ? '## Old' : '## New')
+      expect(view).toContain(tab('localQuery()'))
+      expect(view.match(/<Tabs>/g)).toHaveLength(1)
+    }
+    expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain('<a id="old"></a>')
+    expect(result.updatedBaseline.sections.find(s => s.anchor === 'old')?.code_blocks).toHaveLength(0)
+    expect(result.updatedBaseline.sections.find(s => s.anchor === 'new')?.code_blocks).toHaveLength(1)
+  })
+
+  it('leaves existing heading IDs and omitted sections alone for explicit slug-only changes', async () => {
+    const before = '# Demo\n\n## Title\n\nText.\n\n## Omitted\n\nRegional details.'
+    const after = before.replace('Title', 'Title\\{#title}').replace('Omitted', 'Omitted\\{#omitted}')
+    const baseEn = makeEnSnapshot(before)
+    const sourceMdText = '# 示例\n\n## 标题\\{#title}\n\n说明。'
+    const draft = vi.fn(async () => { throw new Error('unexpected draft') })
+    const result = await executeDraftEngine({
+      pageId: 'delete-entities', pageConfig: incrementalConfig,
+      curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true,
+        baseline: makeBaseline('delete-entities', baseEn, sourceMdText), lifecycleState: 'ready' },
+      baseEn, newEn: makeEnSnapshot(after, 'delete-entities', '2'.repeat(40)),
+      llmProvider: { name: 'offline', draft },
+      contractSupport: loadLocalizedContractSupport({ repositoryRoot: repoRoot }),
+    })
+    expect(draft).not.toHaveBeenCalled()
+    expect(result.status).toBe('skipped')
+  })
+
+  it('preserves a differently ordered SDK tab set when only one Next sample changes', async () => {
+    const tabs = (...langs: string[]) => ['<Tabs>', ...langs.flatMap(lang => [
+      '<TabItem value="' + lang + '">', '```' + lang + '\n' + lang + '()\n```', '</TabItem>',
+    ]), '</Tabs>'].join('\n\n')
+    const english = tabs('python', 'go', 'rust', 'java')
+    const local = tabs('python', 'java', 'go').replace('java()', 'custom()')
+    const after = ['# Demo', '<NextChannel action="exclude">', english, '</NextChannel>',
+      '<NextChannel action="include">', english.replace('go()', 'update()'), '</NextChannel>'].join('\n\n')
+    const { result } = await draftChange('# Demo\n\n' + english, after, '# 示例\n\n' + local)
+    expect(projectChannelPreview(result.candidateSourceMd, 'current')).toContain(local)
+    expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain('update()')
+    expect(result.candidateSourceMd).not.toContain('rust()')
+  })
+
+  it('preserves localized chapter order when a different section gains a Next example', async () => {
+    const sections = ['## A\\{#a}', '## B\\{#b}']
+    const before = ['# Demo', ...sections, '## C\\{#c}', 'Rule.'].join('\n\n')
+    const local = ['# Demo', ...sections.reverse(), '## C\\{#c}', '说明。'].join('\n\n')
+    const { result } = await draftChange(before, before + '\n\n<NextChannel action="include">\n\nNew.\n\n</NextChannel>', local)
+    expect(result.candidateSourceMd.indexOf('{#b}')).toBeLessThan(result.candidateSourceMd.indexOf('{#a}'))
+  })
+
+  it('carries Next intro across an unmapped heading without importing the original shared tail twice', async () => {
+    const before = '# Demo\n\n## Original\\{#old}\n\nEnd.'
+    const after = ['# Demo', '<NextChannel action="exclude">', '## Original\\{#old}', '</NextChannel>',
+      '<NextChannel action="include">', 'Introduction.', '## New\\{#new}', 'New text.', '</NextChannel>', 'End.'].join('\n\n')
+    const { result } = await draftChange(before, after, '# 示例\n\n## 原文\\{#legacy}\n\n结尾。')
+    const text = result.candidateSourceMd
+    expect(text).not.toContain('End.')
+    expect(text.indexOf('结尾。')).toBeLessThan(text.indexOf('Introduction.'))
+    expect(projectChannelPreview(text, 'next')).toContain('Introduction.')
+    expect(projectChannelPreview(text, 'current')).not.toContain('Introduction.')
+    expect(result.todos.some(item => item.kind === 'heading-rename')).toBe(true)
+  })
+
+  it('blocks a duplicate element ID even when the heading is in a different section', async () => {
+    const before = '# Demo\n\n## Name\\{#name}\n\nDetails.'
+    const after = before + '\n\n## Other\\{#other}\n\n<a id="name"></a>'
+    await expect(draftChange(before, after, before)).rejects.toThrow(/Duplicate anchor/)
+  })
+
+  it('rejects repeated explicit heading IDs on one line and empty SDK tabs', async () => {
+    const before = '# Demo\n\nText.'
+    await expect(draftChange(before, before + '\n\n## Name\\{#name}\\{#name}', before))
+      .rejects.toThrow(/Multiple anchor IDs/)
+    const empty = '<Tabs>\n<TabItem value="python">\n\n</TabItem>\n</Tabs>'
+    await expect(draftChange(before, before + '\n\n' + empty, before)).rejects.toThrow(/Empty TabItem/)
+  })
+
   it('keeps consecutive channel-split Tabs with their own examples and a single shared Chinese tip', async () => {
     const { result, units } = await draftChange(oldExamples, newExamples, localExamples)
     const text = result.candidateSourceMd

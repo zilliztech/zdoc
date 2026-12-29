@@ -244,6 +244,27 @@ function sameSectionBlocks(before: SectionNode, after: SectionNode): boolean {
   })
 }
 
+// Adding an explicit ID equal to the existing slug does not change the
+// heading or justify translating an omitted section from scratch.
+function onlyMakesSlugExplicit(before: SectionNode, after: SectionNode, local?: SectionNode): boolean {
+  const id = '{#' + after.anchor + '}'
+  return before.anchor === after.anchor && before.headingLevel > 0 &&
+    (!local || local.blocks[0]?.raw.trimEnd().endsWith(id)) &&
+    before.blocks.length === after.blocks.length && before.blocks.every((b, i) => {
+      const next = after.blocks[i]
+      if (b.channel !== next.channel || b.kind !== next.kind) return false
+      if (i !== 0) return b.sha256 === next.sha256
+      return b.kind === 'heading' && next.raw.trimEnd().endsWith(id) &&
+        next.raw.trimEnd().slice(0, -id.length).replace(/\\$/, '').trimEnd() === b.raw.trimEnd()
+    })
+}
+
+function matchesCurrent(base: readonly BlockUnit[], after: readonly BlockUnit[]): boolean {
+  const visible = after.filter(b => b.channel !== 'next' && b.kind !== 'channel-open' && b.kind !== 'channel-close')
+  return visible.length === base.length && base.every((b, i) =>
+    b.channel === 'shared' && b.kind === visible[i].kind && b.sha256 === visible[i].sha256)
+}
+
 function isNextOnlySection(sec: SectionNode): boolean {
   const substantive = sec.blocks.filter(
     b => b.kind !== 'channel-open' && b.kind !== 'channel-close',
@@ -571,8 +592,7 @@ function pairThreeWayAnchors(
   // matches. Pin the whole unchanged Current skeleton, including the wrappers.
   const current = newAnchors.filter(({ b }) =>
     b.channel !== 'next' && b.kind !== 'channel-open' && b.kind !== 'channel-close')
-  const currentIsBase = current.some(({ b }) => b.kind === 'code' && b.channel === 'current') &&
-    newAnchors.some(({ b }) => b.kind === 'code' && b.channel === 'next') &&
+  const currentIsBase = newAnchors.some(({ b }) => b.kind === 'code' && b.channel === 'next') &&
     current.length === baseAnchors.length &&
     baseAnchors.every(({ b }, i) => b.channel === 'shared' && b.sha256 === current[i].b.sha256)
   const targets = currentIsBase ? current : newAnchors
@@ -614,6 +634,53 @@ function pairThreeWayAnchors(
   return pairs
 }
 
+// Only complete, code-only Tabs can be matched by SDK. A translated page
+// may reorder SDKs or omit some of the examples on the English site.
+function codeTabs(blocks: readonly BlockUnit[], start: number) {
+  const items = new Map<string, BlockUnit[]>()
+  for (let i = start + 1; i < blocks.length; i += 3) {
+    const open = blocks[i]
+    if (open.kind !== 'jsx-tag') return
+    if (open.raw.trim() === '</Tabs>') return { items, end: i }
+    const code = blocks[i + 1]
+    const close = blocks[i + 2]
+    const key = open.tabValue
+    if (!key || items.has(key) || !/^<TabItem\b/.test(open.raw.trim()) ||
+        code?.kind !== 'code' || code.tabValue !== key || close?.raw.trim() !== '</TabItem>') return
+    items.set(key, [open, code, close])
+  }
+}
+
+// Keep the local selector and its order for a split where every omitted
+// SDK is byte-identical across versions. Never drop a new or changed SDK.
+function localizeSplitTabs(blocks: BlockUnit[], zh: BlockUnit[]): BlockUnit[] {
+  const isTabs = (b: BlockUnit) => b.kind === 'jsx-tag' && /^<Tabs\b/.test(b.raw.trim())
+  const local = zh.filter(isTabs)
+  const visible = blocks.filter(b => b.channel !== 'next' && isTabs(b))
+  if (local.length !== visible.length) return blocks
+  const result = [...blocks]
+  for (let n = visible.length - 1; n >= 0; n--) {
+    const start = blocks.indexOf(visible[n])
+    if (blocks[start].channel !== 'current' || blocks[start - 1]?.kind !== 'channel-open') continue
+    const current = codeTabs(blocks, start)
+    const translated = codeTabs(zh, zh.indexOf(local[n]))
+    if (!current || !translated?.items.size) continue
+    const nextStart = current.end + 3
+    if (blocks[current.end + 1]?.kind !== 'channel-close' ||
+        blocks[current.end + 2]?.channelAction !== 'include' || !blocks[nextStart] || !isTabs(blocks[nextStart])) continue
+    const next = codeTabs(blocks, nextStart)
+    if (blocks[nextStart].sha256 !== blocks[start].sha256) continue
+    if (!next || next.items.size !== current.items.size || translated.items.size >= current.items.size) continue
+    const keys = [...translated.items.keys()]
+    if (!keys.every(k => next.items.has(k)) || ![...current.items].every(([key, group]) =>
+      next.items.has(key) && (translated.items.has(key) ||
+        group.every((b, i) => next.items.get(key)![i].sha256 === b.sha256)))) continue
+    const header = { ...blocks[nextStart], raw: local[n].raw, sha256: local[n].sha256 }
+    result.splice(nextStart, next.end - nextStart, header, ...keys.flatMap(k => next.items.get(k)!))
+  }
+  return result
+}
+
 function alignSectionBlocks(options: {
   anchor: string
   baseEnSec: SectionNode
@@ -633,8 +700,10 @@ function alignSectionBlocks(options: {
 
   const zhEdited = options.keepLocal || (baselineSec ? curZhSec.sha256 !== baselineSec.zh_sha256 : false)
   const baseBlocks = baseEnSec.blocks
-  const newBlocks = newEnSec.blocks
   const zhBlocks = curZhSec.blocks
+  const splitOnly = !zhEdited && newEnSec.blocks.some(b => b.channel === 'current' && b.kind === 'code') &&
+    matchesCurrent(baseBlocks, newEnSec.blocks) && zhBlocks.every(b => b.channel === 'shared')
+  const newBlocks = splitOnly ? localizeSplitTabs(newEnSec.blocks, zhBlocks) : newEnSec.blocks
 
   const zhCodeOrdinalByIdx = new Map<number, number>()
   let zhCodeCount = 0
@@ -781,13 +850,46 @@ function alignSectionBlocks(options: {
       }
     }
 
-    const enGapIdentical =
+    // A switch can straddle two different alignment gaps (e.g. an example
+    // followed by a paragraph omitted locally). Keep the unchanged Chinese
+    // gap intact and emit the *whole* insertion on the corresponding side.
+    const currentGap = gapNewIndices.filter(i => {
+      const b = newBlocks[i]
+      return b.channel !== 'next' && b.kind !== 'channel-open' && b.kind !== 'channel-close'
+    })
+    const start = currentGap[0]
+    const end = currentGap.at(-1)
+    const pinnedGap = !zhEdited && start !== undefined && end !== undefined &&
+      end - start + 1 === currentGap.length && currentGap.length === gapBaseIndices.length &&
+      gapNewIndices.some(i => newBlocks[i].kind === 'channel-close') &&
+      gapBaseIndices.every((bi, i) => baseBlocks[bi].channel === 'shared' &&
+        baseBlocks[bi].sha256 === newBlocks[currentGap[i]].sha256) &&
+      zhBlocks.slice(zhPos, sentinel.zhIdx).every(b => b.channel === 'shared') &&
+      (newBlocks[start].channel === 'shared' || gapZhProseIndices.length <= gapBaseProseIndices.length)
+    if (pinnedGap) {
+      if (gapZhProseIndices.length !== gapBaseProseIndices.length) {
+        todos.push({
+          id: `interstitial-zh:${anchor}:${todos.length}`,
+          kind: 'interstitial-zh',
+          sectionAnchor: anchor,
+          title: '核对渠道切换处的中英文段落差异',
+          details: '当前版保留了原有中文，请核对新版示例与相邻说明的衔接。',
+          enBefore: scopedProse(gapBaseProseIndices.map(i => baseBlocks[i])),
+          enAfter: scopedProse(gapNewIndices.map(i => newBlocks[i]).filter(b => !isNonProseGapKind(b.kind))),
+          zhCurrent: scopedProse(gapZhProseIndices.map(i => zhBlocks[i])),
+        })
+      }
+      for (let i = newPos; i < start; i++) emitAddedNewBlock(newBlocks[i])
+    }
+    const alignedGap = pinnedGap ? currentGap : gapNewIndices
+    const enGapIdentical = pinnedGap || (
       gapBaseIndices.length === gapNewIndices.length &&
       gapBaseIndices.every((bi, idx) => {
         const bb = baseBlocks[bi]
         const nb = newBlocks[gapNewIndices[idx]]
-        return bb.kind === nb.kind && bb.sha256 === nb.sha256 && bb.channel === nb.channel
-      })
+        return bb.kind === nb.kind && bb.sha256 === nb.sha256 &&
+          (bb.channel === nb.channel || (splitOnly && nb.channel === 'current'))
+      }))
 
     if (enGapIdentical) {
       // English did not change at all across this gap. Preserve every curZh block
@@ -828,7 +930,7 @@ function alignSectionBlocks(options: {
             const zi = gapZhCodeIndices[codeHunk.newIdx]
             const gapPos = baseCodePosByIdx.get(bi)
             if (gapPos !== undefined) {
-              matchedBaseByZhCodeIdx.set(zi, { bi, ni: gapNewIndices[gapPos] })
+              matchedBaseByZhCodeIdx.set(zi, { bi, ni: alignedGap[gapPos] })
             }
           }
         }
@@ -838,7 +940,7 @@ function alignSectionBlocks(options: {
         gapBaseProseIndices.length === gapZhProseIndices.length &&
         gapZhNonCodeIndices.length === gapZhProseIndices.length
       const gapNewProseForIdentical = has1To1Prose
-        ? gapNewIndices.filter(ni => !isNonProseGapKind(newBlocks[ni].kind))
+        ? alignedGap.filter(ni => !isNonProseGapKind(newBlocks[ni].kind))
         : []
       let proseCursor = 0
 
@@ -1667,6 +1769,9 @@ function alignSectionBlocks(options: {
       }
     }
 
+    if (pinnedGap) {
+      for (let i = end + 1; i < sentinel.newIdx; i++) emitAddedNewBlock(newBlocks[i])
+    }
     if (sentinel.baseIdx < baseBlocks.length) {
       const bb = baseBlocks[sentinel.baseIdx]
       const nb = newBlocks[sentinel.newIdx]
@@ -1949,23 +2054,47 @@ export function computeThreeWayDiff(input: {
   }
 
   // 3. Section-level alignment baseEn <-> newEn by anchor
-  const sectionHunks = alignByPredicate(
-    baseEn.sections,
-    newEn.sections,
-    (a, b) => a.anchor === b.anchor,
-  )
-
   const curZhByAnchor = new Map(curZh.sections.map(s => [s.anchor, s]))
-  const baselineByAnchor = new Map(baseline?.sections.map(s => [s.anchor, s]) ?? [])
-  const localSections = new Set(baseline?.review_state?.items
-    .filter(item => item.decision?.action === 'keep-local').map(item => item.section))
-  const newEnByAnchor = new Map(newEn.sections.map(s => [s.anchor, s]))
+  const oldByAnchor = new Map(baseEn.sections.map(s => [s.anchor, s]))
   const baseAnchorsSet = new Set(baseEn.sections.map(s => s.anchor))
   const newAnchorsSet = new Set(newEn.sections.map(s => s.anchor))
   const unmappedZhSections = curZh.sections.filter(
     s => !baseAnchorsSet.has(s.anchor) && !newAnchorsSet.has(s.anchor),
   )
 
+  // Alternative headings can split one old section in two. Align their
+  // shared tail (including Tabs) only once, against its original section.
+  const alignedSections: SectionNode[] = []
+  const splitHeadings = new Map<string, SectionNode>()
+  for (const section of newEn.sections) {
+    const prev = alignedSections.at(-1)
+    const old = prev && oldByAnchor.get(prev.anchor)
+    // Leave a skipped Current heading's opening tag with the same
+    // unresolved section as its closing tag, never on the preceding page text.
+    if (prev?.blocks.at(-1)?.channelAction === 'exclude' && section.blocks[0]?.channel === 'current' &&
+        oldByAnchor.has(section.anchor) && !curZhByAnchor.has(section.anchor) && unmappedZhSections.length &&
+        section.blocks.some(b => b.kind === 'channel-close' && b.channel === 'current')) {
+      alignedSections[alignedSections.length - 1] = { ...prev, blocks: prev.blocks.slice(0, -1) }
+    }
+    if (prev && old && curZhByAnchor.has(prev.anchor) &&
+        prev.blocks[0]?.channel === 'current' && section.blocks[0]?.channel === 'next' &&
+        !oldByAnchor.has(section.anchor) && !curZhByAnchor.has(section.anchor) &&
+        matchesCurrent(old.blocks, [...prev.blocks, ...section.blocks])) {
+      splitHeadings.set(prev.anchor, section)
+      const raw = newEn.bodyText.slice(prev.start, section.end)
+      alignedSections[alignedSections.length - 1] = {
+        ...prev, raw, end: section.end, sha256: sha256Hex(raw), blocks: [...prev.blocks, ...section.blocks],
+      }
+    } else {
+      alignedSections.push(section)
+    }
+  }
+  const sectionHunks = alignByPredicate(baseEn.sections, alignedSections, (a, b) => a.anchor === b.anchor)
+
+  const baselineByAnchor = new Map(baseline?.sections.map(s => [s.anchor, s]) ?? [])
+  const localSections = new Set(baseline?.review_state?.items
+    .filter(item => item.decision?.action === 'keep-local').map(item => item.section))
+  const newEnByAnchor = new Map(newEn.sections.map(s => [s.anchor, s]))
   const plans: DiffSectionPlan[] = []
   const todos: ReviewTodo[] = []
   const lockedSpans: ThreeWayDiffResult['lockedSpans'] = []
@@ -2070,7 +2199,37 @@ export function computeThreeWayDiff(input: {
   }
 
   const emitAddedSection = (newSec: SectionNode, baseSec: SectionNode | null) => {
-    const blocks: DiffBlockItem[] = newSec.blocks.map((b, idx) => {
+    // A section starts at the heading. Its opening channel tag belongs to
+    // the preceding section, which may have been locked or left for review.
+    const index = newEn.sections.indexOf(newSec)
+    const previous = newEn.sections[index - 1]
+    let source = newSec.blocks
+    if (previous && source[0]?.channel === 'next' && previous.blocks.at(-1)?.channel === 'next') {
+      let from = previous.blocks.length - 1
+      while (from >= 0 && previous.blocks[from].kind !== 'channel-open') from--
+      const opener = previous.blocks[from]
+      const close = source.findIndex(b => b.kind === 'channel-close')
+      const old = oldByAnchor.get(previous.anchor)
+      const emitted = plans.some(p => !p.lockedRawSpan &&
+        p.blocks.some(b => b.newEn === opener && b.kind === 'channel-open'))
+      if (opener?.channel === 'next' && !emitted && previous.blocks.slice(from + 1).every(b => b.kind !== 'channel-close')) {
+        if (old && close >= 0 && matchesCurrent(old.blocks, [...previous.blocks, ...source]) &&
+            source.slice(close + 1).every(b => b.channel === 'shared') &&
+            (!curZhByAnchor.has(previous.anchor) || plans.some(p => p.anchor === previous.anchor && p.lockedRawSpan))) {
+          // The unchanged shared suffix is already owned by the preserved
+          // localized section. Carry only the inserted Next span, including
+          // any introductory prose before its first heading.
+          if (!curZhByAnchor.has(previous.anchor)) {
+            const following = newEn.sections.slice(index + 1).find(s => curZhByAnchor.has(s.anchor))
+            emitZhOnlyPreservedBefore(following?.anchor ?? '')
+          }
+          source = [...previous.blocks.slice(from), ...source.slice(0, close + 1)]
+        } else if (previous.blocks.at(-1) === opener) {
+          source = [opener, ...source]
+        }
+      }
+    }
+    const blocks: DiffBlockItem[] = source.map((b, idx) => {
       const blockId = `sec:${newSec.anchor}:b${idx}`
       return {
         id: blockId,
@@ -2204,7 +2363,7 @@ export function computeThreeWayDiff(input: {
   for (const hunk of sectionHunks) {
     if (hunk.kind === 'common' && hunk.baseIdx !== undefined && hunk.newIdx !== undefined) {
       const baseSec = baseEn.sections[hunk.baseIdx]
-      const newSec = newEn.sections[hunk.newIdx]
+      const newSec = alignedSections[hunk.newIdx]
       const zhSec = curZhByAnchor.get(baseSec.anchor) ?? null
       const baselineSec = baselineByAnchor.get(baseSec.anchor)
 
@@ -2221,7 +2380,7 @@ export function computeThreeWayDiff(input: {
         const promotedFromNext = isNextOnlySection(baseSec) && hasProdVisibleBlocks(newSec)
         if (!promotedFromNext) {
           // 1) If EN did not modify this section in baseEn -> newEn, never synthesize a duplicate translation.
-          if (baseSec.sha256 === newSec.sha256 || sameSectionBlocks(baseSec, newSec)) {
+          if (baseSec.sha256 === newSec.sha256 || sameSectionBlocks(baseSec, newSec) || onlyMakesSlugExplicit(baseSec, newSec)) {
             continue
           }
           // 2) If EN modified this section AND curZh has unmapped legacy ZH sections, this is likely a
@@ -2256,7 +2415,7 @@ export function computeThreeWayDiff(input: {
         continue
       }
 
-      if (baseSec.sha256 === newSec.sha256) {
+      if (baseSec.sha256 === newSec.sha256 || onlyMakesSlugExplicit(baseSec, newSec, zhSec)) {
         lockedSpans.push({
           sectionAnchor: zhSec.anchor,
           start: zhSec.start,
@@ -2292,7 +2451,25 @@ export function computeThreeWayDiff(input: {
           keepLocal: localSections.has(zhSec.anchor),
           curZhBodyText: curZh.bodyText,
         })
-        plans.push(aligned.plan)
+        // The combined section is an alignment aid only. Restore the
+        // actual heading ownership for code baselines and review units.
+        const next = splitHeadings.get(newSec.anchor)
+        const split = next && !aligned.plan.lockedRawSpan
+          ? aligned.plan.blocks.findIndex(b => b.newEn === next.blocks[0]) : -1
+        if (next && split > 0) {
+          const blocks = aligned.plan.blocks.splice(split)
+          for (const block of blocks) {
+            block.sectionAnchor = next.anchor
+            if (block.codeTriplet) block.codeTriplet.sectionAnchor = next.anchor
+          }
+          aligned.plan.newEnSection = newEnByAnchor.get(newSec.anchor)!
+          plans.push(aligned.plan, {
+            anchor: next.anchor, status: 'added', baseEnSection: null,
+            curZhSection: null, newEnSection: next, blocks,
+          })
+        } else {
+          plans.push(aligned.plan)
+        }
         todos.push(...aligned.todos)
         lockedSpans.push(...aligned.lockedSpans)
       }
@@ -2301,7 +2478,7 @@ export function computeThreeWayDiff(input: {
 
     // Section change hunk (unmatched baseEn / newEn sections between matched anchors)
     const unmatchedBase = hunk.baseIndices.map(i => baseEn.sections[i])
-    const unmatchedNew = hunk.newIndices.map(i => newEn.sections[i])
+    const unmatchedNew = hunk.newIndices.map(i => alignedSections[i])
 
     if (unmatchedBase.length > 0 && unmatchedNew.length > 0) {
       // Detect canonical `<NextChannel>` dual-section promotion where baseEn had both `#foo`
@@ -2507,6 +2684,23 @@ export function computeThreeWayDiff(input: {
         })),
       })
     }
+  }
+
+  // A Next-only insertion must not reorder unrelated translated chapters
+  // just because the old Chinese and English documents have different orders.
+  if (matchesCurrent(baseEn.sections.flatMap(s => s.blocks), newEn.sections.flatMap(s => s.blocks))) {
+    const fixed = (p: DiffSectionPlan) => p.lockedRawSpan &&
+      (p.status === 'unchanged' || p.status === 'zh-only-preserved') && p.blocks.every(b => b.channel === 'shared')
+    for (let i = 0; i < plans.length;) {
+      if (!fixed(plans[i])) { i++; continue }
+      let end = i + 1
+      while (end < plans.length && fixed(plans[end])) end++
+      const ordered = plans.slice(i, end).sort((a, b) => a.lockedRawSpan!.start - b.lockedRawSpan!.start)
+      plans.splice(i, ordered.length, ...ordered)
+      i = end
+    }
+    const order = new Map(plans.map((p, i) => [p.anchor, i]))
+    lockedSpans.sort((a, b) => order.get(a.sectionAnchor)! - order.get(b.sectionAnchor)!)
   }
 
   const hasSubstantiveChanges =
