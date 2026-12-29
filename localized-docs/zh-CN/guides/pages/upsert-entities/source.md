@@ -835,7 +835,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 
 <NextChannel action="include">
 
-## 条件 upsert\{#conditional-upserts}
+## 条件 Upsert\{#conditional-upserts}
 
 条件 upsert 是一种部分更新，它仅在请求中携带的版本值与相应行已存储版本之间的比较通过时才写入该行。您可以使用它来处理可能乱序到达的更新：携带过期业务版本的行会被跳过，而不会覆盖较新的数据。
 
@@ -869,7 +869,7 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 - 在没有 Partition Key 的 Collection 上，比较仅覆盖请求所针对的 Partition：其他 Partition 中具有相同主键的行不受保护。在具有 Partition Key 的 Collection 上，版本查找会跨所有 Partition 进行，并且针对符合条件的更新发出的删除操作也会跨所有 Partition 进行：当同一主键在另一个 Partition 中已带有版本 10 时，`gt` 会跳过传入版本 5。
 - 已删除的行会丢失其版本历史：之后插入相同主键时会接受任意版本。在默认的 `insert` 策略下，此类请求会重新创建已删除的行。重新创建要求请求包含插入所需的全部字段，并且在启用了 `autoID` 的 Collection 上，Zilliz Cloud 会为重新创建的行分配新的主键，而不是重用请求中的主键。如果已删除的行应保持删除状态，请将 `on_missing` 设置为 `skip`。
 
-以下示例更新 `my_collection`，该 Collection 包含一个整数 `version` 列。运行前，Collection 中包含 `id=1`（`version=3`）和 `id=2`（`version=9`）。带有 `id=1` 的行版本更新，会被写入；带有 `id=2` 的行版本较旧，会被跳过。
+以下示例更新 `my_collection` 中的两行数据。该 Collection 包含一个整型字段 `version`。对于 `id=1`，传入版本 `4` 高于已存储的版本 `3`，因此写入该行。对于 `id=2`，传入版本 `2` 低于已存储的版本 `9`，因此跳过该行。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
 
@@ -963,7 +963,7 @@ curl --request POST \
 
 </NextChannel>
 
-<a id="upsert-array-fields-in-merge-mode"></a>
+<a id="upsert-array-fields-with-partial-update-operators"></a>
 
 ## 在合并模式下对 ARRAY 字段执行 Upsert\{#upsert-array-fields-in-merge-mode}
 
@@ -1868,7 +1868,33 @@ client.upsert(
 <TabItem value='python'>
 
 ```python
-client.upsert(<br/>    collection_name="books",<br/>    # highlight-start<br/>    data=[{<br/>        "id": 1,<br/>        "chunks": [<br/>            {<br/>              "text": "Use HNSW efSearch to trade recall for latency.",<br/>              "section": "index",<br/>              "page": 1,<br/>              "quality_score": 0.92,<br/>              "has_code": True,<br/>              "emb_list_vector": [0.11, 0.21, 0.31, 0.41]<br/>            },<br/>            {<br/>              "text": "Range search returns vectors within a distance boundary.",<br/>              "section": "search",<br/>              "page": 2,<br/>              "quality_score": 0.86,<br/>              "has_code": False,<br/>              "emb_list_vector": [0.18, 0.23, 0.29, 0.36]<br/>            }<br/>        ]<br/>    }],<br/>    # highlight-end<br/>    partial_update=True<br/>)
+client.upsert(
+    collection_name="books",
+    # highlight-start
+    data=[{
+        "id": 1,
+        "chunks": [
+            {
+              "text": "Use HNSW efSearch to trade recall for latency.",
+              "section": "index",
+              "page": 1,
+              "quality_score": 0.92,
+              "has_code": True,
+              "emb_list_vector": [0.11, 0.21, 0.31, 0.41]
+            },
+            {
+              "text": "Range search returns vectors within a distance boundary.",
+              "section": "search",
+              "page": 2,
+              "quality_score": 0.86,
+              "has_code": False,
+              "emb_list_vector": [0.18, 0.23, 0.29, 0.36]
+            }
+        ]
+    }],
+    # highlight-end
+    partial_update=True
+)
 ```
 
 </TabItem>
@@ -1876,7 +1902,33 @@ client.upsert(<br/>    collection_name="books",<br/>    # highlight-start<br/>  
 <TabItem value='java'>
 
 ```java
-Gson gson = new Gson();<br/>// Build the StructArray value with all subfields<br/>JsonObject chunk1 = new JsonObject();<br/>chunk1.addProperty("text", "Use HNSW efSearch to trade recall for latency.");<br/>chunk1.addProperty("section", "index");<br/>chunk1.addProperty("page", 1);<br/>chunk1.addProperty("quality_score", 0.92);<br/>chunk1.addProperty("has_code", true);<br/>chunk1.add("emb_list_vector", gson.toJsonTree(new float[]{0.11f, 0.21f, 0.31f, 0.41f}));<br/>JsonObject chunk2 = new JsonObject();<br/>chunk2.addProperty("text", "Range search returns vectors within a distance boundary.");<br/>chunk2.addProperty("section", "search");<br/>chunk2.addProperty("page", 2);<br/>chunk2.addProperty("quality_score", 0.86);<br/>chunk2.addProperty("has_code", false);<br/>chunk2.add("emb_list_vector", gson.toJsonTree(new float[]{0.18f, 0.23f, 0.29f, 0.36f}));<br/>JsonArray chunks = new JsonArray();<br/>chunks.add(chunk1);<br/>chunks.add(chunk2);<br/>JsonObject row = new JsonObject();<br/>row.addProperty("id", 1);<br/>row.add("chunks", chunks);<br/>client.upsert(UpsertReq.builder()<br/>        .collectionName("books")<br/>        .data(Collections.singletonList(row))<br/>        .partialUpdate(true)<br/>        .build());
+Gson gson = new Gson();
+// Build the StructArray value with all subfields
+JsonObject chunk1 = new JsonObject();
+chunk1.addProperty("text", "Use HNSW efSearch to trade recall for latency.");
+chunk1.addProperty("section", "index");
+chunk1.addProperty("page", 1);
+chunk1.addProperty("quality_score", 0.92);
+chunk1.addProperty("has_code", true);
+chunk1.add("emb_list_vector", gson.toJsonTree(new float[]{0.11f, 0.21f, 0.31f, 0.41f}));
+JsonObject chunk2 = new JsonObject();
+chunk2.addProperty("text", "Range search returns vectors within a distance boundary.");
+chunk2.addProperty("section", "search");
+chunk2.addProperty("page", 2);
+chunk2.addProperty("quality_score", 0.86);
+chunk2.addProperty("has_code", false);
+chunk2.add("emb_list_vector", gson.toJsonTree(new float[]{0.18f, 0.23f, 0.29f, 0.36f}));
+JsonArray chunks = new JsonArray();
+chunks.add(chunk1);
+chunks.add(chunk2);
+JsonObject row = new JsonObject();
+row.addProperty("id", 1);
+row.add("chunks", chunks);
+client.upsert(UpsertReq.builder()
+        .collectionName("books")
+        .data(Collections.singletonList(row))
+        .partialUpdate(true)
+        .build());
 ```
 
 </TabItem>
@@ -1884,7 +1936,24 @@ Gson gson = new Gson();<br/>// Build the StructArray value with all subfields<br
 <TabItem value='go'>
 
 ```go
-// Build the StructArray column with all subfields<br/>chunksColumn := column.NewColumnStructArray("chunks", []column.Column{<br/>    column.NewColumnVarCharArray("text", [][]string{{"Use HNSW efSearch to trade recall for latency.", "Range search returns vectors within a distance boundary."}}),<br/>    column.NewColumnVarCharArray("section", [][]string{{"index", "search"}}),<br/>    column.NewColumnInt64Array("page", [][]int64{{1, 2}}),<br/>    column.NewColumnDoubleArray("quality_score", [][]float64{{0.92, 0.86}}),<br/>    column.NewColumnBoolArray("has_code", [][]bool{{true, false}}),<br/>    column.NewColumnFloatVectorArray("emb_list_vector", 4, [][][]float32{{{0.11, 0.21, 0.31, 0.41}, {0.18, 0.23, 0.29, 0.36}}}),<br/>})<br/>_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("books").<br/>    WithInt64Column("id", []int64{1}).<br/>    WithColumns(chunksColumn).<br/>    WithPartialUpdate(true),<br/>)<br/>if err != nil {<br/>    fmt.Println(err.Error())<br/>    // handle err<br/>}
+// Build the StructArray column with all subfields
+chunksColumn := column.NewColumnStructArray("chunks", []column.Column{
+    column.NewColumnVarCharArray("text", [][]string{{"Use HNSW efSearch to trade recall for latency.", "Range search returns vectors within a distance boundary."}}),
+    column.NewColumnVarCharArray("section", [][]string{{"index", "search"}}),
+    column.NewColumnInt64Array("page", [][]int64{{1, 2}}),
+    column.NewColumnDoubleArray("quality_score", [][]float64{{0.92, 0.86}}),
+    column.NewColumnBoolArray("has_code", [][]bool{{true, false}}),
+    column.NewColumnFloatVectorArray("emb_list_vector", 4, [][][]float32{{{0.11, 0.21, 0.31, 0.41}, {0.18, 0.23, 0.29, 0.36}}}),
+})
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("books").
+    WithInt64Column("id", []int64{1}).
+    WithColumns(chunksColumn).
+    WithPartialUpdate(true),
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle err
+}
 ```
 
 </TabItem>
@@ -1892,7 +1961,46 @@ Gson gson = new Gson();<br/>// Build the StructArray value with all subfields<br
 <TabItem value='rust'>
 
 ```rust
-let chunks: Vec<Vec<StructValue>> = vec![vec![<br/>    serde_json::from_value::<StructValue>(serde_json::json!({<br/>        "text": "Use HNSW efSearch to trade recall for latency.",<br/>        "section": "index",<br/>        "page": 1,<br/>        "quality_score": 0.92,<br/>        "has_code": true,<br/>        "emb_list_vector": [0.11, 0.21, 0.31, 0.41]<br/>    })).unwrap(),<br/>    serde_json::from_value::<StructValue>(serde_json::json!({<br/>        "text": "Range search returns vectors within a distance boundary.",<br/>        "section": "search",<br/>        "page": 2,<br/>        "quality_score": 0.86,<br/>        "has_code": false,<br/>        "emb_list_vector": [0.18, 0.23, 0.29, 0.36]<br/>    })).unwrap(),<br/>]];<br/>client<br/>    .upsert(<br/>        UpsertRequest::builder()<br/>            .insert(<br/>                InsertRequest::builder()<br/>                    .collection_name("books")<br/>                    .columns(vec![<br/>                        FieldData::Int64 {<br/>                            name: "id".into(),<br/>                            values: vec![1i64],<br/>                        },<br/>                        FieldData::Struct {<br/>                            name: "chunks".into(),<br/>                            values: chunks,<br/>                        },<br/>                    ])<br/>                    .build()?,<br/>            )<br/>            .partial_update(true)<br/>            .build()?,<br/>    )<br/>    .await?;
+let chunks: Vec<Vec<StructValue>> = vec![vec![
+    serde_json::from_value::<StructValue>(serde_json::json!({
+        "text": "Use HNSW efSearch to trade recall for latency.",
+        "section": "index",
+        "page": 1,
+        "quality_score": 0.92,
+        "has_code": true,
+        "emb_list_vector": [0.11, 0.21, 0.31, 0.41]
+    })).unwrap(),
+    serde_json::from_value::<StructValue>(serde_json::json!({
+        "text": "Range search returns vectors within a distance boundary.",
+        "section": "search",
+        "page": 2,
+        "quality_score": 0.86,
+        "has_code": false,
+        "emb_list_vector": [0.18, 0.23, 0.29, 0.36]
+    })).unwrap(),
+]];
+client
+    .upsert(
+        UpsertRequest::builder()
+            .insert(
+                InsertRequest::builder()
+                    .collection_name("books")
+                    .columns(vec![
+                        FieldData::Int64 {
+                            name: "id".into(),
+                            values: vec![1i64],
+                        },
+                        FieldData::Struct {
+                            name: "chunks".into(),
+                            values: chunks,
+                        },
+                    ])
+                    .build()?,
+            )
+            .partial_update(true)
+            .build()?,
+    )
+    .await?;
 ```
 
 </TabItem>
@@ -1900,7 +2008,23 @@ let chunks: Vec<Vec<StructValue>> = vec![vec![<br/>    serde_json::from_value::<
 <TabItem value='c++'>
 
 ```c++
-// Build the StructArray value with all subfields<br/>milvus::EntityRows data = {<br/>    {{"id", 1},<br/>     {"chunks", std::vector<milvus::EntityRow>{<br/>         {{"text", "Use HNSW efSearch to trade recall for latency."}, {"section", "index"}, {"page", 1}, {"quality_score", 0.92}, {"has_code", true}, {"emb_list_vector", std::vector<float>{0.11, 0.21, 0.31, 0.41}}},<br/>         {{"text", "Range search returns vectors within a distance boundary."}, {"section", "search"}, {"page", 2}, {"quality_score", 0.86}, {"has_code", false}, {"emb_list_vector", std::vector<float>{0.18, 0.23, 0.29, 0.36}}}<br/>     }}}<br/>};<br/>milvus::UpsertResponse resp_upsert;<br/>status = client->Upsert(milvus::UpsertRequest()<br/>                            .WithCollectionName("books")<br/>                            .WithRowsData(std::move(data))<br/>                            .WithPartialUpdate(true),<br/>                        resp_upsert);<br/>if (!status.IsOk()) {<br/>    std::cout << status.Message() << std::endl;<br/>}
+// Build the StructArray value with all subfields
+milvus::EntityRows data = {
+    {{"id", 1},
+     {"chunks", std::vector<milvus::EntityRow>{
+         {{"text", "Use HNSW efSearch to trade recall for latency."}, {"section", "index"}, {"page", 1}, {"quality_score", 0.92}, {"has_code", true}, {"emb_list_vector", std::vector<float>{0.11, 0.21, 0.31, 0.41}}},
+         {{"text", "Range search returns vectors within a distance boundary."}, {"section", "search"}, {"page", 2}, {"quality_score", 0.86}, {"has_code", false}, {"emb_list_vector", std::vector<float>{0.18, 0.23, 0.29, 0.36}}}
+     }}}
+};
+milvus::UpsertResponse resp_upsert;
+status = client->Upsert(milvus::UpsertRequest()
+                            .WithCollectionName("books")
+                            .WithRowsData(std::move(data))
+                            .WithPartialUpdate(true),
+                        resp_upsert);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 </TabItem>
@@ -1908,7 +2032,19 @@ let chunks: Vec<Vec<StructValue>> = vec![vec![<br/>    serde_json::from_value::<
 <TabItem value='javascript'>
 
 ```javascript
-await client.upsert({<br/>    collection_name: "books",<br/>    data: [<br/>        {<br/>            id: 1,<br/>            chunks: [<br/>                {text: "Use HNSW efSearch to trade recall for latency.", section: "index", page: 1, quality_score: 0.92, has_code: true, emb_list_vector: [0.11, 0.21, 0.31, 0.41]},<br/>                {text: "Range search returns vectors within a distance boundary.", section: "search", page: 2, quality_score: 0.86, has_code: false, emb_list_vector: [0.18, 0.23, 0.29, 0.36]},<br/>            ],<br/>        },<br/>    ],<br/>    partial_update: true,<br/>});
+await client.upsert({
+    collection_name: "books",
+    data: [
+        {
+            id: 1,
+            chunks: [
+                {text: "Use HNSW efSearch to trade recall for latency.", section: "index", page: 1, quality_score: 0.92, has_code: true, emb_list_vector: [0.11, 0.21, 0.31, 0.41]},
+                {text: "Range search returns vectors within a distance boundary.", section: "search", page: 2, quality_score: 0.86, has_code: false, emb_list_vector: [0.18, 0.23, 0.29, 0.36]},
+            ],
+        },
+    ],
+    partial_update: true,
+});
 ```
 
 </TabItem>
@@ -1916,7 +2052,35 @@ await client.upsert({<br/>    collection_name: "books",<br/>    data: [<br/>    
 <TabItem value='bash'>
 
 ```bash
-export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"<br/>export TOKEN="YOUR_CLUSTER_TOKEN"<br/>curl --request POST \<br/>--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \<br/>--header "Authorization: Bearer ${TOKEN}" \<br/>--header "Content-Type: application/json" \<br/>--header "Request-Timeout: 10" \<br/>-d '{<br/>    "collectionName": "books",<br/>    "data": [<br/>        {<br/>            "id": 1,<br/>            "chunks": [<br/>                {"text": "Use HNSW efSearch to trade recall for latency.", "section": "index", "page": 1, "quality_score": 0.92, "has_code": true, "emb_list_vector": [0.11, 0.21, 0.31, 0.41]},<br/>                {"text": "Range search returns vectors within a distance boundary.", "section": "search", "page": 2, "quality_score": 0.86, "has_code": false, "emb_list_vector": [0.18, 0.23, 0.29, 0.36]}<br/>            ]<br/>        }<br/>    ],<br/>    "partialUpdate": true<br/>}'<br/># {<br/>#     "code": 0,<br/>#     "data": {<br/>#         "upsertCount": 1,<br/>#         "upsertIds": [<br/>#             1<br/>#         ]<br/>#     }<br/># }
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "books",
+    "data": [
+        {
+            "id": 1,
+            "chunks": [
+                {"text": "Use HNSW efSearch to trade recall for latency.", "section": "index", "page": 1, "quality_score": 0.92, "has_code": true, "emb_list_vector": [0.11, 0.21, 0.31, 0.41]},
+                {"text": "Range search returns vectors within a distance boundary.", "section": "search", "page": 2, "quality_score": 0.86, "has_code": false, "emb_list_vector": [0.18, 0.23, 0.29, 0.36]}
+            ]
+        }
+    ],
+    "partialUpdate": true
+}'
+# {
+#     "code": 0,
+#     "data": {
+#         "upsertCount": 1,
+#         "upsertIds": [
+#             1
+#         ]
+#     }
+# }
 ```
 
 </TabItem>
