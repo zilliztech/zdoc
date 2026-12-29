@@ -8,13 +8,16 @@ import * as diffEngine from '../core/diff.ts'
 import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
 import { runDraft } from '../commands/draft.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
-import { FakeDraftLlmProvider, createDraftLlmProvider } from '../adapters/llm.ts'
+import { unsubstantiatedFixes } from '../core/review-state.ts'
+import { inspectExamples } from '../adapters/example-review.ts'
+import { FakeDraftLlmProvider, createDraftLlmProvider, OpenAiCompatibleDraftLlmProvider } from '../adapters/llm.ts'
 import { buildPrBodyInputFromDraftResult, projectChannelPreview, renderPrBody } from '../core/pr-body.ts'
 import {
   executeDraftEngine,
   maskProtectedTokensForLlm,
   restoreProtectedTokensFromLlm,
   type DraftLlmRequest,
+  type DraftLlmProvider,
   type VerifiedEnSnapshot,
 } from '../core/draft.ts'
 import { buildBaselineSections, computeChannelDigests, parseStructuredDocument } from '../core/sections.ts'
@@ -83,15 +86,18 @@ const incrementalConfig: PageConfig = {
 }
 
 describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
-  async function draftChange(before: string, after: string, sourceMdText: string) {
+  async function draftChange(before: string, after: string, sourceMdText: string, provider?: DraftLlmProvider,
+    setup?: (baseline: BaselineJson) => void) {
     const baseEn = makeEnSnapshot(before)
     const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
+    setup?.(baseline)
     const units: string[] = []
     const result = await executeDraftEngine({
       pageId: 'delete-entities', pageConfig: incrementalConfig,
       curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
       baseEn, newEn: makeEnSnapshot(after, 'delete-entities', '2'.repeat(40)),
-      llmProvider: new FakeDraftLlmProvider({ responder: unit => {
+      inspectExamples,
+      llmProvider: provider ?? new FakeDraftLlmProvider({ responder: unit => {
         units.push(unit.sectionAnchor)
         return unit.maskedEnText
       } }),
@@ -231,6 +237,291 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     }
   })
 
+  it('sends only observed SDK facts and rejects one-sided advice about a shared example', async () => {
+    const heading = '# Search\n\n## Create\\{#searchiterator}\n\n'
+    const old = 'collection.search_iterator(param={"metric_type": "L2"}, limit=500)'
+    const current = 'client.search_iterator(\n    limit=500,\n)'
+    const next = current.replace('    limit', '    search_params={"metric_type": "L2"},\n    limit')
+    const zh = '# 搜索\n\n## 创建\\{#search-iterator}\n\n' + tab('# internal note\n' + current) + '\n'
+    const sent: unknown[] = []
+    const provider = new OpenAiCompatibleDraftLlmProvider({
+      baseUrl: 'https://example.test', apiKey: 'test', model: 'review-test',
+      fetchImpl: async (_, request) => {
+        const { messages } = JSON.parse(String(request?.body))
+        sent.push(JSON.parse(messages[1].content))
+        const reply = { reviews: [{ id: '1', parameter: 'search_params', action: 'sync' }] }
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] }))
+      },
+    })
+    const { result, body } = await draftChange(heading + tab(old) + '\n', heading + split(old, next) + '\n', zh, provider)
+    expect(sent).toEqual([{ units: [{
+      id: '1', method: 'search_iterator', parameter: 'search_params', channel: 'next',
+      change: 'renamed', chinese: 'absent', sharedChinese: true,
+      sdk: ['unknown', 'unknown', 'unknown'], sameCall: true,
+      values: [{ metric_type: 'L2' }, { metric_type: 'L2' }, null],
+    }] }])
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.updatedBaseline.review_state?.items).toMatchObject([{
+      origin: 'fallback', verdict: 'uncertain', section: 'searchiterator', zh_section_sha256: null,
+    }])
+    const visible = body.split('<details>')[0]
+    expect(visible).not.toContain('AI 建议同步')
+    expect(visible).toContain('UAT')
+    expect(visible).toContain('中文 · 创建')
+    expect(visible).toContain('search_params=')
+    expect(visible).not.toContain('保留当前版')
+  })
+
+
+  describe('shared Python examples on verified legacy headings', () => {
+    const header = '# Search\n\n## Create\\{#create-searchiterator}\n\n'
+    const localHeader = '# 搜索\n\n## 创建\\{#create-search-iterator}\n\n'
+    const client = (line = '') => [
+      'from pymilvus import MilvusClient', 'client = MilvusClient(token="not-for-the-model")',
+      'it = client.search_iterator(', '    collection_name="example",', '    data=vectors,',
+      ...(line ? ['    ' + line + ','] : []), '    batch_size=50,', ')',
+    ].join('\n')
+    const old = (value: string) => [
+      'from pymilvus import Collection', 'collection = Collection("example")',
+      'it = collection.search_iterator(', '    data=vectors,', '    param=' + value + ',', '    batch_size=50,', ')',
+    ].join('\n')
+    const local = localHeader + tab(client()) + '\n'
+    const tuning = '{"metric_type": "L2", "params": {"nprobe": 16}}'
+    const portable = '{"params": {"level": 2}}'
+    function fixture(value: string) {
+      const before = header + tab(old(value)) + '\n'
+      const revised = client('search_params=' + value)
+      const after = header + split(old(value), revised) + '\n'
+      const expected = localHeader + tab(revised) + '\n'
+      const pair = (b: BaselineJson) => {
+        const parsed = parseStructuredDocument({ kind: 'en', text: before })
+        if ('errors' in parsed) throw Error('fixture')
+        b.sections[1].en_sha256 = parsed.doc.sections[1].sha256
+        b.sections[1].code_blocks[0].customized_for_zh = true
+      }
+      return { before, after, expected, pair }
+    }
+    function reviewer(action = 'sync', id = '1') {
+      const reviewExamples = vi.fn(async () => ({ reviews: [{ id, parameter: 'search_params', action }] }))
+      return { name: 'test', draft: async () => { throw Error('Unexpected prose draft') }, reviewExamples }
+    }
+
+    it('binds a Cloud tuning question to the real Chinese section and never delegates product policy', async () => {
+      const { before, after, expected, pair } = fixture(tuning)
+      const provider = reviewer()
+      const { result, body } = await draftChange(before, after, local, provider, pair)
+      expect(provider.reviewExamples).not.toHaveBeenCalled()
+      expect(result.candidateSourceMd).toBe(local)
+      expect(body).toContain('nprobe=16')
+      expect(body).toContain('1 项必须确认')
+      expect(body).not.toMatch(/同步到中文下一版|找不到对应的中文|请保留当前版/)
+      const b = result.updatedBaseline
+      const item = b.review_state!.items[0]
+      expect(item).toMatchObject({ section: 'create-searchiterator', confirm_via: 'github-review',
+        zh_section_sha256: b.sections[1].zh_sha256, check: { rule: 'search-parameters' } })
+      expect(b.sections[1].en_sha256).not.toBe(sha256Hex(''))
+      item.decision = { action: 'fixed', note: 'Test correction' }
+      expect(unsubstantiatedFixes(b, local)).toHaveLength(1)
+      expect(unsubstantiatedFixes(b, local.replace('# 搜索', '# 搜索指南'))).toHaveLength(1)
+      expect(unsubstantiatedFixes(b, local.replace('## 创建', '## 创建示例'))).toHaveLength(1)
+      expect(unsubstantiatedFixes(b, expected)).toHaveLength(0)
+      expect(unsubstantiatedFixes(b, local + '\n## 冒名\\{#create-searchiterator}\n')).toHaveLength(1)
+      // Old bot drafts recorded a null fingerprint and an empty English hash.
+      const legacy = { ...item, verdict: 'uncertain' as const, origin: 'fallback' as const,
+        check: undefined, confirm_via: undefined, zh_section_sha256: null }
+      b.review_state!.items = [legacy]
+      b.sections[1].en_sha256 = sha256Hex('')
+      expect(unsubstantiatedFixes(b, local)).toHaveLength(1)
+      expect(unsubstantiatedFixes(b, expected)).toHaveLength(0)
+    })
+
+    it('writes a validated literal once for both versions and never sends raw code', async () => {
+      const { before, after, expected, pair } = fixture(portable)
+      const provider = reviewer()
+      const { result, body } = await draftChange(before, after, local, provider, pair)
+      expect(provider.reviewExamples).toHaveBeenCalledWith([expect.objectContaining({
+        sdk: ['Collection', 'MilvusClient', 'MilvusClient'], bothEnglish: true, channel: 'next',
+        values: [{ params: { level: 2 } }, { params: { level: 2 } }, null],
+      })])
+      expect(JSON.stringify(provider.reviewExamples.mock.calls)).not.toContain('not-for-the-model')
+      expect(result.candidateSourceMd).toBe(expected)
+      expect(result.updatedBaseline.review_state).toBeUndefined()
+      expect(result.updatedBaseline.zh_reviewed.source_sha256).toBe(sha256Hex(expected))
+      const revised = parseStructuredDocument({ kind: 'en', text: after })
+      if ('errors' in revised) throw Error('fixture')
+      const next = revised.doc.sections[1].blocks.find(b => b.code && b.channel === 'next')!
+      expect(result.updatedBaseline.sections[1].code_blocks[0].en_sha256).toBe(next.sha256)
+      expect(body).toContain('已将两版共用的中文 Python 示例同步为 level=2')
+      expect(result.candidateSourceMd).not.toContain('NextChannel')
+    })
+
+    it('leaves human overrides, unverified links, other channel settings and uncertain answers untouched', async () => {
+      const { before, after, pair } = fixture(portable)
+      for (const [source, updated, provider, setup] of [
+        [local, after, reviewer('keep'), pair],
+        [local, after, reviewer('uncertain'), pair],
+        [local, after, reviewer('sync', 'not-this-call'), pair],
+        [local, after, undefined, pair],
+        [local, after, reviewer(), undefined],
+        [local, after, reviewer(), (b: BaselineJson) => { pair(b); b.sections[1].zh_sha256 = 'a'.repeat(64) }],
+        [local, after.replace('"level": 2', '"level": 4'), reviewer(), pair],
+        [local, after.replace('## Create', '## New heading'), reviewer(), pair],
+        [local.replace('batch_size=50', 'batch_size=70'), after, reviewer(), pair],
+        [local.replace('    data=', '    search_params={"params": {"level": 3}},\n    data='), after, reviewer(), pair],
+      ] as const) {
+        const { result } = await draftChange(before, updated, source, provider, setup)
+        expect(result.candidateSourceMd).toBe(source)
+        expect(result.updatedBaseline.review_state?.items.length).toBeGreaterThan(0)
+      }
+    })
+
+    it('does not trust an ambiguous SDK receiver, an invalid level, or an explicit local exception', async () => {
+      const { before, after, pair } = fixture(portable)
+      const shadow = (text: string) => text.replace('it = client.', 'client = unrelated()\nit = client.')
+      const bad = fixture('{"params": {"level": 6}}')
+      for (const [base, next, current, setup] of [
+        [before, shadow(after), shadow(local), pair],
+        [bad.before, bad.after, local, bad.pair],
+        [before, after, local, (b: BaselineJson) => {
+          pair(b)
+          const observed = { commit: b.en_baseline.dev_commit, sha256: b.en_baseline.file_sha256 }
+          b.review_state = { last_synced_en: observed, items: [{
+            id: 'abcdef012345', section: 'create-searchiterator', origin: 'model', verdict: 'localized',
+            reason: '已确认本地例外', observed_en: observed, zh_section_sha256: b.sections[1].zh_sha256,
+            decision: { action: 'keep-local', note: '保留中国站要求' },
+          }] }
+        }],
+      ] as const) {
+        const { result } = await draftChange(base, next, current, reviewer(), setup)
+        expect(result.candidateSourceMd).toBe(current)
+      }
+    })
+
+    it('supports a single shared paging change and does not copy a setting unique to UAT', async () => {
+      const before = header + tab(client()) + '\n'
+      const parsed = parseStructuredDocument({ kind: 'en', text: before })
+      if ('errors' in parsed) throw Error('fixture')
+      const pair = (b: BaselineJson) => { b.sections[1].en_sha256 = parsed.doc.sections[1].sha256 }
+      const provider = { name: 'test', draft: async () => { throw Error() },
+        reviewExamples: async () => ({ reviews: [{ id: '1', parameter: 'batch_size', action: 'sync' }] }) }
+      const revised = client().replace('batch_size=50', 'batch_size=80')
+      const changed = await draftChange(before, header + tab(revised) + '\n', local, provider, pair)
+      expect(changed.result.candidateSourceMd).toBe(local.replace('batch_size=50', 'batch_size=80'))
+      const splitOnly = await draftChange(before, header + split(client(), revised) + '\n', local, provider, pair)
+      expect(splitOnly.result.candidateSourceMd).toBe(local)
+      expect(splitOnly.body).not.toContain('AI 建议同步')
+    })
+  })
+
+  it('preserves a customized Chinese endpoint and rejects an unsafe or misrouted AI recommendation', async () => {
+    const page = (uri: string) => '# Test\n\n' + tab('client = MilvusClient(uri="' + uri + '", token="private")') + '\n'
+    const zh = page('custom.cn')
+    for (const reply of [
+      { id: '1', parameter: 'uri', action: 'keep' },
+      { id: '1', parameter: 'uri', action: 'sync' },
+      { id: '2', parameter: 'uri', action: 'keep' },
+      { id: '1', parameter: 'other', action: 'keep' },
+      { id: '1', parameter: 'uri', action: 'keep', text: 'UNTRUSTED' },
+    ]) {
+      const reviewExamples = vi.fn(async () => ({ reviews: [reply] }))
+      const { result, body } = await draftChange(page('old.com'), page('new.com'), zh, {
+        name: 'offline', draft: async () => { throw Error('unexpected draft') }, reviewExamples,
+      })
+      expect(reviewExamples).toHaveBeenCalledOnce()
+      expect(JSON.stringify(reviewExamples.mock.calls)).not.toMatch(/private|custom.cn|new.com|old.com/)
+      expect(result.candidateSourceMd).toBe(zh)
+      const valid = reply.action === 'keep' && reply.id === '1' && reply.parameter === 'uri' && !('text' in reply)
+      expect(result.todos[0].review?.origin).toBe(valid ? 'model' : 'fallback')
+      if (valid) expect(body).toContain('建议保留中文写法')
+      expect(body).not.toMatch(/UNTRUSTED|建议同步到/)
+    }
+  })
+
+  it('falls back to manual review if parsing is ambiguous or the provider is unavailable', async () => {
+    const page = (code: string) => '# Demo\n\n' + tab(code) + '\n'
+    const reviewExamples = vi.fn(async () => { throw Error('never show this') })
+    const provider = { name: 'offline', draft: async () => { throw Error('unexpected draft') }, reviewExamples }
+    for (const after of ['client.search(limit=2)\nclient.search(limit=3)', 'client.search(limit=2, timeout=2)', 'client.search(limit=2)']) {
+      const zh = page('client.search(limit=1) # local')
+      const { result, body } = await draftChange(page('client.search(limit=1)'), page(after), zh, provider)
+      expect(result.candidateSourceMd).toBe(zh)
+      expect(result.todos[0].review?.origin).toBe('fallback')
+      expect(body).not.toContain('never show this')
+    }
+    expect(reviewExamples).toHaveBeenCalledOnce()
+  })
+
+  it('locates a unique hyphen variant and shows the changed UAT example without rewriting Chinese', async () => {
+    const heading = '# Search Iterator\n\n## Create SearchIterator\\{#create-searchiterator}\n\n'
+    const before = heading + tab('collection.search_iterator()') + '\n'
+    const after = heading + split('collection.search_iterator()', 'client.search_iterator(search_params=params)') + '\n'
+    const zh = '# 搜索\n\n## 创建 Search Iterator\\{#create-search-iterator}\n\n' + tab('client.search_iterator()') +
+      '\n\n## 获取结果\\{#use-search-iterator}\n\n调用 next()。\n'
+    const { result, units, body } = await draftChange(before, after, zh)
+    expect(units).toEqual([])
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.todos).toMatchObject([{
+      sectionAnchor: 'create-searchiterator', possibleZhAnchor: 'create-search-iterator',
+      zhLocation: { line: 3, approximate: true },
+    }])
+    expect(result.updatedBaseline.review_state?.items).toMatchObject([{
+      section: 'create-searchiterator', verdict: 'uncertain', zh_section_sha256: null,
+    }])
+    const visible = body.split('<details>')[0]
+    expect(visible).toContain('建议查看')
+    expect(visible).toContain('中文 · 创建 Search Iterator')
+    expect(visible).toContain('英文 · Create SearchIterator')
+    expect(visible).toContain('中文 Python 示例需要更新吗？')
+    expect(visible).toContain('英文下一版（UAT）')
+    expect(visible).toContain('当前中文')
+    expect(visible).toContain('client.search_iterator(search_params=params)')
+    expect(visible).toContain('client.search_iterator()')
+    expect(body).not.toMatch(/可能对应|可能核对|− |@@ -/)
+    expect(visible).not.toMatch(/锚点|heading-rename|create-searchiterator/)
+    expect(body).not.toContain('找不到对应的中文小节')
+    expect(body).not.toContain('collection.search_iterator()')
+  })
+
+  it('puts the decision and the one extra Python setting above the fold', async () => {
+    const heading = '# Search\n\n## SearchIterator\\{#searchiterator}\n\n'
+    const local = 'client.search_iterator(\n    batch_size=50,\n)'
+    const setting = 'search_params={"metric_type": "L2"},'
+    const next = local.replace('    batch_size', '    ' + setting + '\n    batch_size')
+    const zh = '# 搜索\n\n## 迭代器\\{#search-iterator}\n\n' + tab(local) + '\n'
+    const { body, result } = await draftChange(heading + tab('old()') + '\n', heading + split('old()', next) + '\n', zh)
+    const visible = body.split('<details>')[0]
+    expect(visible).toContain('中文 Python 示例也需要设置 `search_params` 吗？')
+    expect(visible).toContain('英文下一版（UAT）比当前中文示例多了这一行')
+    expect(visible).toContain(setting)
+    expect(visible).not.toMatch(/batch_size|old\(\)|可能对应/)
+    expect(result.updatedBaseline.review_state?.items[0].reason).toContain('search_params')
+    expect(result.candidateSourceMd).toBe(zh)
+  })
+
+  it.each([
+    ['two Chinese candidates', '', '\n## 第二节\\{#createsearch-iterator}\n', '##'],
+    ['two English candidates', '\n## Other\\{#createsearch-iterator}\n', '', '##'],
+    ['different levels', '', '', '###'],
+  ])('does not suggest an ambiguous hyphen match (%s)', async (_, extraEn, extraZh, level) => {
+    const before = '# Search\n\n## Create\\{#create-searchiterator}\n\nOld.\n' + extraEn
+    const zh = '# 搜索\n\n' + level + ' 创建\\{#create-search-iterator}\n\n中文。\n' + extraZh
+    const { result, body } = await draftChange(before, before.replace('Old.', 'New.'), zh)
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.todos[0].possibleZhAnchor).toBeUndefined()
+    expect(body).toContain('无法自动定位中文小节')
+  })
+
+  it('omits code comparisons for repeated tabs or an already updated example', async () => {
+    const heading = '# Search\n\n## Create\\{#create-searchiterator}\n\n'
+    const before = heading + tab('old()') + '\n'
+    const after = heading + tab('new()') + '\n'
+    for (const examples of [tab('local()') + '\n\n' + tab('other()'), tab('new()')]) {
+      const zh = '# 搜索\n\n## 创建\\{#create-search-iterator}\n\n' + examples + '\n'
+      const { result, body } = await draftChange(before, after, zh)
+      expect(result.todos[0].possibleZhAnchor).toBe('create-search-iterator')
+      expect(body).not.toContain('中文 Python 示例需要更新吗？')
+    }
+  })
 
   it('uses identifiers and example code to locate a unique legacy heading without granting write access', async () => {
     const example = '\n\n```python\nschema.add_field(enable_match=True)\n```\n'
@@ -246,9 +537,9 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
       expect(result.updatedBaseline.review_state?.items[0]).toMatchObject({
         section: 'set-flags', verdict: 'uncertain', zh_section_sha256: null,
       })
-      if (tied) expect(body).not.toContain('可能对应')
+      if (tied) expect(body).not.toContain('建议查看')
       else {
-        expect(body).toContain('可能对应 · 字段')
+        expect(body).toContain('中文 · 字段')
         expect(body).toContain(section)
         expect(body).not.toContain('schema.add_field')
       }
@@ -881,9 +1172,12 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
       expect(result.todos.find(t => t.kind === 'heading-rename')?.sectionAnchor).toBe('custom-groups')
       if (ambiguous) {
         expect(body).not.toContain('source.md?plain=1#L')
-        expect(body).toContain('找不到对应的中文小节')
+        expect(body).toContain('无法自动定位中文小节')
       } else {
-        expect(body).toContain('可能对应')
+        expect(body).toContain('建议查看')
+        expect(body).toContain('中文 · 权限组')
+        expect(body).toContain('英文 · Custom groups')
+        expect(body).toContain('delete-entities.md?plain=1#L3)')
         expect(body).toContain('source.md?plain=1#L3)')
         expect(body).not.toContain('找不到对应的中文小节')
       }
