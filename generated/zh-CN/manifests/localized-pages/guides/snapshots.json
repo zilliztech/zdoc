@@ -5,8 +5,8 @@
   "page": "snapshots",
   "page_url": "tutorials/development/snapshots/snapshots",
   "inputs": {
-    "master_commit": "7e2958c6ef5c560b01e2cf9287d79ad55ce08a99",
-    "dev_commit": "9f39fa76cb897683d165f122eec7e42901c42edd",
+    "master_commit": "5c7a21137a8626c732b3a7000a0317bdd402ba90",
+    "dev_commit": "982617ec6406cba968045932f8c0997d3882eab6",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/snapshots/.baseline.json",
-        "sha256": "10d02c48cd330429f934bfa3a3d2a076cca54d327b13d71ce08a4031f16ddefc"
+        "sha256": "93cac23758fd143009a5f01d8f2312db0654b777f1f8f7c043e3feeae4294245"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/snapshots/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/snapshots/source.md",
-        "sha256": "3aa1b4962f46ae21628545b6e0ee3dc90271599a8fc52870a7f15067310393c0"
+        "sha256": "9f828b7c3da7cd93249d4ab0f1fb03eca583ecdddaf979689215564f4d72a919"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,9 +32,9 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/snapshots/snapshots.md",
-    "sha256": "71b065ebe8bfef5e716768634dc9545a20c51d27652cb6cedb90eb8bbc15ca62"
+    "sha256": "b161121ae9c0e2672a9b98e92ef6a1a0f173141bd9107c5250fc422e349dca19"
   },
   "channel": null,
-  "fetch_run_id": "52260609081",
+  "fetch_run_id": "52433668174",
   "reference_record_id": "toc3975d315ce9570363a91cef5"
 }

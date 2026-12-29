@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-29T02:28:22.701Z",
+  "generated_at": "2026-12-29T03:11:07.599Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -3828,7 +3828,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "8de7677ea13d7a8595f40745eaeabdae2b759e26d1c7b1bdba019a9714dffe40",
+        "inputs_sha256": "a7871612c50f03aaaa7030b302c1eae651f0c97a73e1bdc76c0c18ed3f47eb37",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
@@ -23021,7 +23021,7 @@
         "group": "guides",
         "page": "snapshots",
         "page_url": "tutorials/development/snapshots/snapshots",
-        "inputs_sha256": "8de7677ea13d7a8595f40745eaeabdae2b759e26d1c7b1bdba019a9714dffe40",
+        "inputs_sha256": "a7871612c50f03aaaa7030b302c1eae651f0c97a73e1bdc76c0c18ed3f47eb37",
         "record": "generated/zh-CN/manifests/localized-pages/guides/snapshots.json"
       }
     },
