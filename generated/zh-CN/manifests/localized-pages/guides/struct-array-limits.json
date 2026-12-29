@@ -5,8 +5,8 @@
   "page": "struct-array-limits",
   "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
   "inputs": {
-    "master_commit": "7e2958c6ef5c560b01e2cf9287d79ad55ce08a99",
-    "dev_commit": "9f39fa76cb897683d165f122eec7e42901c42edd",
+    "master_commit": "30013eab2c0ec401acded43f1be1128dfbbaf8a9",
+    "dev_commit": "a4afceeddae05b1c1c2860a0d0d8625b1e44f138",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-limits/.baseline.json",
-        "sha256": "b9d0291e505c8645317e221531ed9d380335fe7f25d0ebd563f8a6fd6c30ffa0"
+        "sha256": "4d0e4b263f0e953792278416b0eb280e8ac4a98a97bca2fad1b456dfda342b9e"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-limits/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-limits/source.md",
-        "sha256": "07dabd038dd8bdfae861eb5e8580477a7ff1c268f01e0b34836bf15dbe48c942"
+        "sha256": "0feefac3033993a7fc9d52f31c839a8eb72a51d94903079b5bbde576150290f6"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
-    "sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8"
+    "sha256": "3965ff94f2285f828f599075159a7059f9a81a22f9fa2f6dc3e5ec67fd22dbab"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8"
+      "sha256": "3965ff94f2285f828f599075159a7059f9a81a22f9fa2f6dc3e5ec67fd22dbab"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "sha256": "4edf265db112f8f8a3962adec155bb282209274dd5f8197dee3f82dc1cb0290b"
+      "sha256": "25ac306971f59c209bb4d1b2618a55d5e0f7814816f40913809c276c06b7829d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52260609081",
+  "fetch_run_id": "52434629717",
   "reference_record_id": "toc5f2a88b69938e4783d4ffebf"
 }

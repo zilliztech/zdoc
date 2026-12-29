@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "57bf063e7a2da542446f8bc4c26cd9c43cb8b563db73a9fc1ea422565091dd57",
+  "effective_sha256": "a4b5a7697359ef9fa56552c23dae781ffb86f05fae8c869bfa1a4262c1d4a61b",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1833,7 +1833,7 @@
       "page": "struct-array-limits",
       "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json",
-      "output_sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8"
+      "output_sha256": "3965ff94f2285f828f599075159a7059f9a81a22f9fa2f6dc3e5ec67fd22dbab"
     },
     {
       "page": "switchover-and-failover",
@@ -1941,7 +1941,7 @@
       "page": "use-array-fields",
       "page_url": "tutorials/development/schema/use-array-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json",
-      "output_sha256": "571f8347038d361783577faa0410a05e1c39a9481033e5bf9e40bc7019c63b0c"
+      "output_sha256": "102aa243865d3eb0f7e108c2e4b6deaf1c5cd8c8da60b034bb7b1e2c5de255ac"
     },
     {
       "page": "use-array-of-structs",

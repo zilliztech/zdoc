@@ -1264,7 +1264,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "sha256": "4edf265db112f8f8a3962adec155bb282209274dd5f8197dee3f82dc1cb0290b",
+      "sha256": "25ac306971f59c209bb4d1b2618a55d5e0f7814816f40913809c276c06b7829d",
       "docToken": "zh-struct-array-limits",
       "revisionId": null
     },
@@ -1276,7 +1276,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-array-fields.md",
-      "sha256": "7eabab16cf473ff3efef8cb65d8e3a5de7b6c302e2ce0535821c1eadb6843e76",
+      "sha256": "0891bf29f7bee8b8fecc0534bbac5916ff82ead842d6b1f81717c63867fdb773",
       "docToken": "zh-use-array-fields",
       "revisionId": null
     },
@@ -2998,7 +2998,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "sha256": "d33cd9abdd01b8376db6bd52c5a80fcbe00b4caffc319b6b7ea3ee9e424670a8",
+      "sha256": "3965ff94f2285f828f599075159a7059f9a81a22f9fa2f6dc3e5ec67fd22dbab",
       "docToken": "zh-struct-array-limits",
       "revisionId": null
     },
@@ -3010,7 +3010,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
-      "sha256": "571f8347038d361783577faa0410a05e1c39a9481033e5bf9e40bc7019c63b0c",
+      "sha256": "102aa243865d3eb0f7e108c2e4b6deaf1c5cd8c8da60b034bb7b1e2c5de255ac",
       "docToken": "zh-use-array-fields",
       "revisionId": null
     },

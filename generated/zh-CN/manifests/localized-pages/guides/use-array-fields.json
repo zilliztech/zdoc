@@ -5,8 +5,8 @@
   "page": "use-array-fields",
   "page_url": "tutorials/development/schema/use-array-fields",
   "inputs": {
-    "master_commit": "7e2958c6ef5c560b01e2cf9287d79ad55ce08a99",
-    "dev_commit": "9f39fa76cb897683d165f122eec7e42901c42edd",
+    "master_commit": "30013eab2c0ec401acded43f1be1128dfbbaf8a9",
+    "dev_commit": "a4afceeddae05b1c1c2860a0d0d8625b1e44f138",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-array-fields/.baseline.json",
-        "sha256": "6ba07f61a25288e74d1122c0c1803175e14e7d75bccb5f06f525804f25c1fd42"
+        "sha256": "85ad8ed41735f1b33f63e75362643d32485c4c05bdcd07c2190e145edb24b76f"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-array-fields/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/use-array-fields/source.md",
-        "sha256": "3a0923e50cf9fe58ca81bc9e8bf6d4d6c170f11680f1a72e0e6ce34cf782c4bd"
+        "sha256": "dd4c0a37a1946cffea557c3c742011cdad0af4d323d2ae77f4ad6fb6060f6684"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
-    "sha256": "571f8347038d361783577faa0410a05e1c39a9481033e5bf9e40bc7019c63b0c"
+    "sha256": "102aa243865d3eb0f7e108c2e4b6deaf1c5cd8c8da60b034bb7b1e2c5de255ac"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/use-array-fields.md",
-      "sha256": "571f8347038d361783577faa0410a05e1c39a9481033e5bf9e40bc7019c63b0c"
+      "sha256": "102aa243865d3eb0f7e108c2e4b6deaf1c5cd8c8da60b034bb7b1e2c5de255ac"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/use-array-fields.md",
-      "sha256": "7eabab16cf473ff3efef8cb65d8e3a5de7b6c302e2ce0535821c1eadb6843e76"
+      "sha256": "0891bf29f7bee8b8fecc0534bbac5916ff82ead842d6b1f81717c63867fdb773"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52260609081",
+  "fetch_run_id": "52434629717",
   "reference_record_id": "toc60cc6a0a76db920a5514ea39"
 }

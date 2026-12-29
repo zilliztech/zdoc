@@ -33,6 +33,8 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 ## 相关限制\{#limits}
 
+<NextChannel action="exclude">
+
 - **默认值与空值**：Array 字段不支持默认值。但是，您可以将 `nullable` 属性设置为 `True`，以允许空值。详情请参考 [Nullable 与默认值](./nullable-fields)。
 
 - <strong>数据类型：</strong> Array 字段中的所有元素必须具有相同的数据类型，具体类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的任何标量数据类型，但 `JSON` 除外。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参考 [StructArray](./create-struct-array)。顶层 Array 字段不能包含向量或嵌套数组，其元素也不能单独为空值；这些形式仅适用于 StructArray 字段内的子字段。
@@ -43,13 +45,45 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 - **字符串处理**：Array 字段中的字符串值按原样存储，不进行语义转义或转换。例如，`'a"b'`、`"a'b"`、`'a\'b'` 和 `"a\"b"` 会按输入原样存储，而 `'a'b'` 和 `"a"b"` 会被视为无效值。
 
+</NextChannel>
+
+<NextChannel action="include">
+
+- **默认值**：ARRAY 字段不支持默认值。不过，您可以将 `nullable=True` 设置为允许整个数组字段为 `NULL`，也可以设置 `element_nullable=True` 来允许非 null 数组中的单个元素为 `NULL`。详情请参阅 [Nullable 字段](./nullable-fields) 和 [ARRAY 字段中的 Nullable 元素](#nullable-elements-in-array-fields)。
+
+- <strong>数据类型：</strong>ARRAY 字段中的所有元素必须具有相同的数据类型，该类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的除 `JSON` 以外的任何标量数据类型。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参阅 [StructArray](./create-struct-array)。顶层 ARRAY 字段不能存储向量或嵌套数组。在兼容 Milvus v3.0.x 的集群上，单层标量 `ARRAY` 字段允许包含 null 元素，前提是在创建字段时设置 `element_nullable=True`。
+
+- **数组容量**：ARRAY 字段中的元素数量必须小于或等于创建 Array 时定义的最大容量，该容量由 `max_capacity` 指定。该值必须大于 0，且不得超过 `proxy.maxArrayCapacity`；其默认值为 **4096**。
+
+- **文本匹配**：`TEXT_MATCH`、`TEXT_MATCH_FUZZY` 和 `PHRASE_MATCH` 仅支持 `VARCHAR` 和 `TEXT` 字段；将其应用于 ARRAY 字段会返回错误。`enable_analyzer` 和 `enable_match` 对 ARRAY 字段没有影响。有关文本匹配的详情，请参阅 [文本匹配](./text-match)。
+
+- **Nullable 元素（`element_nullable`）**：
+  - `element_nullable` 适用于单层标量 `ARRAY` 字段，并且独立于字段级 `nullable` 进行配置。在字段创建时设置后，`element_nullable` 之后无法更改。要求集群兼容 Milvus v3.0.x 或更高版本。
+  - 不要为启用了 `element_nullable=True` 的 `ARRAY` 字段创建标量索引；此类字段不支持标量索引。对这些字段的过滤会基于原始数据进行计算（如 `ratings[0]` 这样的下标谓词从不使用标量索引），并且此类字段上的索引不会跟踪 null 元素。
+  - `ARRAY_APPEND` 和 `ARRAY_REMOVE` 部分更新操作符不支持用于启用了 `element_nullable=True` 的 `ARRAY` 字段；此类请求会被拒绝。请改用 `PATH_REPLACE` 或进行整字段替换。
+  - 元素可为 null 的 `ARRAY` 字段要求使用 Storage V2 或 V3（不支持 Storage V1）；当 growing-source flush（`common.storage.enableGrowingSourceFlush`）在 Storage V3（`common.storage.useLoonFFI`）中启用时不受支持；且不支持用于 External Collection。
+
+- **字符串处理**：Array 字段中的字符串值按原样存储，不进行语义转义或转换。例如，`'a"b'`、`"a'b"`、`'a\'b'` 和 `"a\"b"` 会按输入内容存储，而 `'a'b'` 和 `"a"b"` 被视为无效值。
+
+</NextChannel>
+
 ## 添加 Array 字段\{#add-array-field}
 
 要在 Zilliz Cloud clusters 中使用 Array 字段，需要在定义 Collection Schema 时定义相关字段类型。这个过程包括：
 
 1. 设置 `datatype` 为支持的 Array 数据类型，即 `ARRAY`。
 
+<NextChannel action="exclude">
+
 1. 通过 `element_type` 参数，指定数组中元素的数据类型。该值可以是 Zilliz Cloud clusters 支持的任意标量数据类型，例如 `VARCHAR`、`INT64` 等。同一个 Array 中的所有元素必须是相同的数据类型。对于 `element_type=STRUCT`，请改用 StructArray Field 并提供 `struct_schema`，详情参见[StructArray 概述](./use-array-of-structs)。顶层 Array Field 不能持有向量或嵌套数组，其元素也不能单独为 null；这些形式仅可用于 StructArray Field 内部的子字段。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+1. 通过 `element_type` 参数，指定数组中元素的数据类型。该值可以是 Zilliz Cloud 支持的除 `JSON` 以外的任意标量数据类型，例如 `VARCHAR`、`INT64` 等。同一个 Array 中的所有元素必须是相同的数据类型。对于 `element_type=STRUCT`，请改用 StructArray Field 并提供 `struct_schema`，详情参见[StructArray 概述](./use-array-of-structs)。顶层 Array Field 不能存储向量或嵌套数组。在兼容 Milvus v3.0.x 的集群上，如需允许单层标量数组中的元素为 null，请在创建字段时设置 `element_nullable=True`。
+
+</NextChannel>
 
 1. 通过 `max_capacity` 参数，设置数组的最大容量，即数组中可以包含的最大元素数量。
 
@@ -561,11 +595,25 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 <Admonition type="info" title="说明">
 
 除了插入或替换完整数组之外，`ARRAY` 字段还支持在 Upsert 请求中使用 `ARRAY_APPEND` 和 `ARRAY_REMOVE` 部分更新操作符。这些操作符允许您向现有数组追加元素，或从现有数组中移除匹配的元素，而无需先获取当前数组值，从而避免客户端读取-修改-写入流程。有关详细信息，请参阅[使用部分更新操作符对 ARRAY 字段执行 Upsert](./upsert-entities#upsert-array-fields-with-partial-update-operators)。
 
 </Admonition>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="说明">
+
+对于未启用 `element_nullable` 的标量 `ARRAY` 字段，您可以在 Upsert 请求中使用 `ARRAY_APPEND` 追加元素，或使用 `ARRAY_REMOVE` 移除匹配元素，无需先读取数组。对于启用了 `element_nullable=True` 的字段，请使用 `PATH_REPLACE` 或替换整个数组。详情请参阅[在合并模式下对 ARRAY 字段执行 Upsert](./upsert-entities#upsert-array-fields-in-merge-mode)。
+
+</Admonition>
+
+</NextChannel>
 
 ## 使用过滤表达式查询\{#query-with-filter-expressions}
 
@@ -899,3 +947,341 @@ curl --request POST \
 </Tabs>
 
 另外，Zilliz Cloud 还支持使用高级 Array 过滤操作符，包括 `ARRAY_CONTAINS`, `ARRAY_CONTAINS_ALL`, `ARRAY_CONTAINS_ANY` 和 `ARRAY_LENGTH`，可以进一步加强过滤能力。更多详情，可以参考 [ARRAY 操作符](./array-filtering-operators)。
+
+<NextChannel action="include">
+
+## ARRAY 字段中的 Nullable 元素\{#nullable-elements-in-array-fields}
+
+在兼容 Milvus v3.0.x 的集群上，单层标量 `ARRAY` 字段可以通过设置 `element_nullable=True` 来允许 null 元素（在 PyMilvus v3.0.3 及更高版本中为 `element_nullable=True`，在 Go SDK 中为 `WithElementNullable(true)`，在 RESTful API v2 中为 `"elementNullable": true`）。元素可空性独立于字段级 `nullable`：
+
+| `nullable` | `element_nullable` | null 数组行（`None` / `null`） | 数组内的 null 元素（例如 `[10, None, 30]`） |
+| --- | --- | --- | --- |
+| `False` | `False` | 不允许 | 不允许 |
+| `True` | `False` | 允许 | 不允许 |
+| `False` | `True` | 不允许 | 允许 |
+| `True` | `True` | 允许 | 允许 |
+
+启用 `element_nullable=True` 时：
+
+- **不同状态**：null 数组行（`None` / `null`，当 `nullable=True` 时）、空数组（`[]`）以及包含 null 元素的数组（例如 `[None]` / `[null]`）是不同的值。
+- **容量计算**：`max_capacity` 会计入所有逻辑槽位，包括 null 元素。例如，`[None, 5, 3]` 会消耗 `max_capacity` 的 3 个槽位。
+- **不可变设置**：字段创建后，`nullable` 和 `element_nullable` 均无法更改。
+
+### 定义并插入 nullable 数组元素\{#define-and-insert-nullable-array-elements}
+
+以下示例创建了一个 Collection，其中包含一个标量 `ARRAY<INT64>` 字段 `ratings`，该字段同时启用了 `nullable=True` 和 `element_nullable=True`。示例仅为向量字段创建索引（元素可为 null 的 `ARRAY` 字段不支持标量索引），并插入了四行数据，分别演示了 null 元素（`[null, 5, 3]`）、空数组（`[]`）、单个 null 元素的数组（`[null]`）以及 null 数组行（`null`）：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import DataType, MilvusClient
+
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
+
+schema = client.create_schema(auto_id=False)
+schema.add_field(field_name="pk", datatype=DataType.INT64, is_primary=True)
+schema.add_field(field_name="embedding", datatype=DataType.FLOAT_VECTOR, dim=3)
+schema.add_field(
+    field_name="ratings",
+    datatype=DataType.ARRAY,
+    element_type=DataType.INT64,
+    max_capacity=5,
+    nullable=True,
+    # highlight-next-line
+    element_nullable=True,
+)
+
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name="embedding",
+    index_type="AUTOINDEX",
+    metric_type="COSINE",
+)
+
+client.create_collection(
+    collection_name="nullable_array_demo",
+    schema=schema,
+    index_params=index_params,
+)
+
+data = [
+    {"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [None, 5, 3]},
+    {"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
+    {"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [None]},
+    {"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": None},
+]
+
+client.insert(collection_name="nullable_array_demo", data=data)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: milvusAddr,
+})
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+defer client.Close(ctx)
+
+schema := entity.NewSchema().
+    WithField(entity.NewField().
+        WithName("pk").
+        WithDataType(entity.FieldTypeInt64).
+        WithIsPrimaryKey(true)).
+    WithField(entity.NewField().
+        WithName("embedding").
+        WithDataType(entity.FieldTypeFloatVector).
+        WithDim(3)).
+    WithField(entity.NewField().
+        WithName("ratings").
+        WithDataType(entity.FieldTypeArray).
+        WithElementType(entity.FieldTypeInt64).
+        WithMaxCapacity(5).
+        WithNullable(true).
+        // highlight-next-line
+        WithElementNullable(true))
+
+indexOpt := milvusclient.NewCreateIndexOption("nullable_array_demo", "embedding", index.NewAutoIndex(entity.COSINE))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("nullable_array_demo", schema).
+    WithIndexOptions(indexOpt))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+// Compact mode: values hold non-null elements for non-null rows only;
+// elementValidData has one boolean per logical slot of each non-null row.
+ratingsCol, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{5, 3}, {}, {}},
+    [][]bool{{false, true, true}, {}, {false}},
+    column.WithRowValidData([]bool{true, true, true, false}),
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1, 2, 3, 4}).
+    WithFloatVectorColumn("embedding", 3, [][]float32{
+        {0.12, 0.34, 0.56},
+        {0.78, 0.91, 0.23},
+        {0.18, 0.11, 0.23},
+        {0.45, 0.22, 0.88},
+    }).
+    WithColumns(ratingsCol))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "schema": {
+        "autoID": false,
+        "fields": [
+            {"fieldName": "pk", "dataType": "Int64", "isPrimary": true},
+            {"fieldName": "embedding", "dataType": "FloatVector", "elementTypeParams": {"dim": 3}},
+            {
+                "fieldName": "ratings",
+                "dataType": "Array",
+                "elementDataType": "Int64",
+                "nullable": true,
+                "elementNullable": true,
+                "elementTypeParams": {"max_capacity": 5}
+            }
+        ]
+    },
+    "indexParams": [
+        {"fieldName": "embedding", "metricType": "COSINE", "indexType": "AUTOINDEX"}
+    ]
+}'
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [null, 5, 3]},
+        {"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
+        {"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [null]},
+        {"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": null}
+    ]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+### 部分 upsert 与 PATH_REPLACE\{#partial-upsert-and-pathreplace}
+
+部分 upsert（`partial_update=True`）支持元素可空的标量 `ARRAY` 字段，并遵循以下规则：
+
+- **省略数组字段**：在更新其他字段时省略 `element_nullable=True` 数组字段会保留已存储的数组，包括其所有 null 元素槽位。
+- **整字段替换**：在 upsert 负载中提供完整数组值会替换整个数组，并接受 null 元素。
+- **单槽位替换（`PATH_REPLACE`）**：在从零开始的路径 `[index]` 处，使用单槽位操作数替换单个逻辑槽位，包括将非 null 元素更改为 `[None]` / `[null]`，或将 null 槽位更改为非 null 值。若指定了 null 数组行（`null parent`）、超出数组长度的索引（`out of range`）或未恰好包含一个槽位的操作数，则会返回输入错误。
+- **不支持的运算符**：`ARRAY_APPEND` 和 `ARRAY_REMOVE` 不支持用于 `element_nullable=True` 数组字段。
+
+以下示例更新 `pk = 1` 的 Entity。先将 `ratings[1]` 替换为 `null`，使数组从 `[None, 5, 3]` 变为 `[None, None, 3]`。然后将 `ratings[0]` 替换为 `4`，得到 `[4, None, 3]`。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import FieldOp
+
+# Set logical slot 1 to None: [None, 5, 3] -> [None, None, 3]
+client.upsert(
+    collection_name="nullable_array_demo",
+    data=[{"pk": 1, "ratings": [None]}],
+    # highlight-next-line
+    field_ops={"ratings": FieldOp.path_replace("[1]")},
+)
+
+# Set logical slot 0 to 4: [None, None, 3] -> [4, None, 3]
+client.upsert(
+    collection_name="nullable_array_demo",
+    data=[{"pk": 1, "ratings": [4]}],
+    # highlight-next-line
+    field_ops={"ratings": FieldOp.path_replace("[0]")},
+)
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+// Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+nullSlot, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{}},
+    [][]bool{{false}},
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1}).
+    WithColumns(nullSlot).
+    // highlight-next-line
+    WithPathReplace("ratings", "[1]"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+// Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+valueSlot, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{4}},
+    [][]bool{{true}},
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1}).
+    WithColumns(valueSlot).
+    // highlight-next-line
+    WithPathReplace("ratings", "[0]"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "ratings": [null]}
+    ],
+    "fieldOps": [
+        {"fieldName": "ratings", "op": "PATH_REPLACE", "path": "[1]"}
+    ]
+}'
+
+# Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "ratings": [4]}
+    ],
+    "fieldOps": [
+        {"fieldName": "ratings", "op": "PATH_REPLACE", "path": "[0]"}
+    ]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+针对 `element_nullable=True` 标量 `ARRAY` 字段的过滤表达式遵循三值逻辑：
+
+- **行级 null 检查**：`ratings IS NULL` 和 `ratings IS NOT NULL` 会对整个数组字段求值。空数组（`[]`）和仅包含 null 值的数组（`[null]`）都是非 null 行。
+- **下标谓词**：当数组行为 null、索引超出范围或该索引处的元素为 null 时，诸如 `ratings[0] > 4` 这样的谓词会求值为 `UNKNOWN`。在三值逻辑下，`not (ratings[0] > 4)` 也会求值为 `UNKNOWN`，且不会匹配该行。唯一的例外是针对空集合的成员判断：`ratings[0] in []` 始终为 `false`，`not (ratings[0] in [])` 始终为 `true`。
+- **数组成员运算符**：`ARRAY_CONTAINS`、`ARRAY_CONTAINS_ALL` 和 `ARRAY_CONTAINS_ANY` 永远不会匹配 null 元素。在非 null 数组行上，它们会返回 `true` 或 `false`；在 null 数组行上，它们会求值为 `UNKNOWN`。
+- **数组长度**：`ARRAY_LENGTH(ratings)` 会统计所有逻辑槽位，包括 null 元素。例如，`ARRAY_LENGTH([null, 5, 3])` 为 `3`，`ARRAY_LENGTH([null])` 为 `1`。
+
+### 批量导入与 Schema 演进\{#bulk-import-and-schema-evolution}
+
+- **批量导入**：JSON、JSONL、CSV 和 Parquet 导入支持具有 `element_nullable=True` 的顶层标量 `ARRAY` 字段，包括 Parquet `List` 和 `FixedSizeList` 列（以及全部为 null 的子列）。Null 元素仅在 `element_nullable=True` 时被接受；在非元素可空的数组字段上，Null 元素会被拒绝，而不会转换为零值。由于行级可空性与 `element_nullable` 无关，因此仅在 `nullable=True` 时，Parquet 文件才可以省略该列。
+- **Schema 演进**：您可以使用 `add_collection_field()` 向现有 Collection 添加一个同时具有 `nullable=True` 和 `element_nullable=True` 的新顶层标量 `ARRAY` 字段。现有 Entity 会在该新增字段上返回 `NULL`，而新 Entity 可以在非 null 数组中存储 null 元素。有关详细信息，请参阅[变更 Collection Schema](./add-fields-to-an-existing-collection)。
+
+</NextChannel>

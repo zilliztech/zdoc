@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "5c7a21137a8626c732b3a7000a0317bdd402ba90",
-  "dev_baseline_sha": "982617ec6406cba968045932f8c0997d3882eab6",
-  "route": "mixed",
+  "last_published_master_sha": "30013eab2c0ec401acded43f1be1128dfbbaf8a9",
+  "dev_baseline_sha": "a4afceeddae05b1c1c2860a0d0d8625b1e44f138",
+  "route": "guides-only",
   "sites": {
     "en": {
       "affected": false,
@@ -19,14 +19,15 @@
       "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "snapshots"
+        "struct-array-limits",
+        "use-array-fields"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 366,
-        "success": 1
+        "reused": 365,
+        "success": 2
       }
     }
   },
-  "updated_at": "2026-12-29T03:12:52.049Z"
+  "updated_at": "2026-12-29T03:24:25.959Z"
 }
