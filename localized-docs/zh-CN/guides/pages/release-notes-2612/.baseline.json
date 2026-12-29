@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "53ee272038738c45f0456cadb4d883be6f7207ad617655ca872aaa18a058765f",
+    "source_sha256": "f29f5f589d30d9e66406f1908b146630450cf974059baf1c1dd41cd3a8a15754",
     "reviewed_pr": 2602,
     "updated_at": "2026-12-29T00:11:37.863Z"
   },
@@ -29,37 +29,37 @@
     {
       "anchor": "milvus-30-is-generally-available-for-dedicated-clusters",
       "en_sha256": "cf4bf080441367ff9c4cf55990bc7c3f590f78f0b9d30ac2dcfc7cb79941fe16",
-      "zh_sha256": "12893e4d15ee2c9fdd7ecd41e6d94bef4f4cae2f7afaeb808195ad18e10abc8f",
+      "zh_sha256": "0c12a2b518fb9759522ae30d71cc5bcedc1101a0c68bbca7ca341dfd3c35ec6a",
       "code_blocks": []
     },
     {
       "anchor": "milvus-30-backups-include-built-index-files",
       "en_sha256": "2c9304eb5d95f4da690a7e9a232fb0aeb234558da73175d7f9b868bbf1d0535e",
-      "zh_sha256": "ca4be50af96c3f7d889c2fe8febb2b950483f76a8a1fc83f14840f6360871843",
+      "zh_sha256": "46f0791d474014dc1274ad99237041b6ff8bf8c8baeac7515ab32367871c336c",
       "code_blocks": []
     },
     {
       "anchor": "manage-application-identities-and-api-keys-with-service-accounts",
       "en_sha256": "fce0449a2b6cb8767eec18967380ea644c445c63e46115d9071c74be226a7615",
-      "zh_sha256": "559c0675acaa026f52cd93328dbbbcb8fd2a3d9cdecd5d5ae130195f6422a592",
+      "zh_sha256": "3d6479d31aa09801a5d28b55c3fa1b24f8cf0e53a88595dcb440f596c4198c98",
       "code_blocks": []
     },
     {
       "anchor": "choose-the-milvus-version-when-creating-a-dedicated-cluster",
       "en_sha256": "9efb621d8fe78fe63a0af77c8520f2e5d52d13784649e275306aa1070fad7ea6",
-      "zh_sha256": "4944d6541ac4c815893183d3e8e71b04249ed361c807956ae9e20eb6e66cd1e0",
+      "zh_sha256": "c9462bffe7f81eb4f13d5f05a7186d0f6603a04daf86a7720647076fb188c848",
       "code_blocks": []
     },
     {
       "anchor": "download-and-forward-platform-audit-logs",
       "en_sha256": "781a4547f4b37ef4c73d8b332854e395d682049b1f9f6e48800abe2f2640bc42",
-      "zh_sha256": "b4097fa1af79c381d276e59b6818fba81fa2763e99093eef6a14201333b6288a",
+      "zh_sha256": "2feea24257a6285b58af7dd80e04396a2556e25c283372c08877fea9c81bbcd2",
       "code_blocks": []
     },
     {
       "anchor": "monitor-lake-search-activity-and-usage",
       "en_sha256": "fcd9680af963495d206ca0131aa66ecbbde8cdd7b440ba2f4df6e6f881f28648",
-      "zh_sha256": "3298bde66a320b0275f69b18687b74d80719bc55674a52c77494c8f6377ea554",
+      "zh_sha256": "a7c6ffed3e75b53664a78cf4e9eb1e6a62f921fc0cc961db38b6663dad072630",
       "code_blocks": []
     },
     {
@@ -69,9 +69,9 @@
       "code_blocks": []
     },
     {
-      "anchor": "byoc-encryption-storage-and-migration",
-      "en_sha256": "75b8f7d1598fcd334c5ce05828d126ee79d5f456a53285ea43d7fc650f364027",
-      "zh_sha256": "02e00e980c202df530eaac7846dbf0a4932b6a60e1fb365f3c923ae4811210c3",
+      "anchor": "use-a-dedicated-collection-as-an-external-collection-source-public-preview",
+      "en_sha256": "b1f8737f6876e86af22c86a6f2e87d00cf7f82400f1e3a06eb87cc49018619e5",
+      "zh_sha256": "9479bc94d8954cb47d524989bc2aade1fc5cdb38efc7db7cdecab8ec71c4ec9c",
       "code_blocks": []
     },
     {
@@ -83,8 +83,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
-      "sha256": "fc3eb83a836cc3c729e87ee59347c2528296b5643054bda8f6a9affb7870c338"
+      "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+      "sha256": "879fa6d711643cf5422cff74cd9353400b9819de34711182c53472dd2dba023c"
     },
     "items": [
       {
@@ -97,7 +97,11 @@
           "sha256": "879fa6d711643cf5422cff74cd9353400b9819de34711182c53472dd2dba023c"
         },
         "origin": "fallback",
-        "zh_section_sha256": "efef29a420fc3ebbd083a0a2b0b3d9c507ccd258f4c75dc6d2460bacef6951c9"
+        "zh_section_sha256": "efef29a420fc3ebbd083a0a2b0b3d9c507ccd258f4c75dc6d2460bacef6951c9",
+        "decision": {
+          "action": "verified",
+          "note": "英文仅为已有标题补锚点。中文功能增强标题已使用 enhancements，原有链接与正文不变；保留中国区原有发布范围。"
+        }
       }
     ]
   }
