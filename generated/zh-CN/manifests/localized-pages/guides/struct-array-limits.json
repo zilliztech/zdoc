@@ -5,8 +5,8 @@
   "page": "struct-array-limits",
   "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
   "inputs": {
-    "master_commit": "30013eab2c0ec401acded43f1be1128dfbbaf8a9",
-    "dev_commit": "a4afceeddae05b1c1c2860a0d0d8625b1e44f138",
+    "master_commit": "4504eb37ac984901d18e3a8fad0247058e6add14",
+    "dev_commit": "07ac21497c9722ff622a1c30299a6d7582fe8702",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52434629717",
+  "fetch_run_id": "52444278032",
   "reference_record_id": "toc5f2a88b69938e4783d4ffebf"
 }
