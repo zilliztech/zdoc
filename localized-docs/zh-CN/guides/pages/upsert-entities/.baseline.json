@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "upsert-entities",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
     "en_path": "content/en/guides/tutorials/development/insert-and-delete/upsert-entities.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/upsert-entities.json",
-    "file_sha256": "259794a5a8829f96c17da1a5694f32f2ad87d23247353b2ed03f50f6df7d65de",
+    "file_sha256": "79838c4cd87f8bbc2b29457c98599e55bb3c2903543a9231c59336a6aaeaf973",
     "channels": {
-      "current_sha256": "717cfcd82e2cddde0b8b510bb37877a5c66ea2299143152ee8a2f0965a057359",
-      "next_sha256": "717cfcd82e2cddde0b8b510bb37877a5c66ea2299143152ee8a2f0965a057359"
+      "current_sha256": "050438ec7c0b26db184b955f9cc6498cddc0fd2615a8ad9e015afeb96872ca89",
+      "next_sha256": "9be222a2c5c257671aa6cc9b078e505f2b8a29720744fe09442aba7e92a68be6"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "d6bb9975dc66ed31ede9b4dba9fe39eef39166bbb9aa80933fb187c92948da42",
+    "source_sha256": "5c060267e8f157ea6e8ce8da65ff0799a394d6669d920ea82e394a80cb75a787",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-17T07:52:43.555Z"
+    "updated_at": "2026-12-29T00:11:37.863Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -52,7 +52,7 @@
     },
     {
       "anchor": "upsert-behaviors-special-notes",
-      "en_sha256": "af458350fd75445253ba7cca69d8bd5766352a5364c528a81a18fc434bdf1d3d",
+      "en_sha256": "91a922756091ee8c22bca363030c0ea07afc328152f5ec7306f62e80df2f6a98",
       "zh_sha256": "25cb60bf55d17f2824619f10d62e235171c2b8fdd8a053fe552db4c373287289",
       "code_blocks": []
     },
@@ -148,8 +148,8 @@
     },
     {
       "anchor": "upsert-entities-in-merge-mode",
-      "en_sha256": "40d02f7f212b3eb594965a6f7f2ea815537f75a6356c7eab251f56af1846da5c",
-      "zh_sha256": "9aa824f17fd2c4ec6bfb40ac0fc4eb11b7bc7063ca68becaffc7923ae3b911a3",
+      "en_sha256": "bc0d2b15779778856ea0148524cb300a09a5f4468dbaafd1d6299c7a9164c1fd",
+      "zh_sha256": "09fb48e2c1a71091dd3d4bbf0a13f6641912a3465496908c5ab2bf7269c57885",
       "code_blocks": [
         {
           "lang": "python",
@@ -172,7 +172,7 @@
           "en_sha256": "ecb2a5828af8ea6f640473dacf6be3e19d5f97b545d0262ac4db353a2a8bc83c"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "1edde9c206b21206906f1b058135337ea1898b028561883e5ae3c74ab2232bda"
         },
@@ -189,9 +189,32 @@
       ]
     },
     {
+      "anchor": "conditional-upserts",
+      "en_sha256": "0068d74c858095b67bd40eb02b21e51b8ba3a1edea09a92d95a7328754c013cb",
+      "zh_sha256": "7cc28428f39abcbaa2b16cdad00d6e9b09e03d8ce8cf5c8a293f40e076158bb5",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "9fe9c6ce419f7c200be93fd796838023409a4406129b9bb35638958769ac3fa6"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "927336277609de61bdb07c9e9261f07cbc5ac95ee44695ee3b5e9f715b068930"
+        }
+      ]
+    },
+    {
+      "anchor": "failure-handling",
+      "en_sha256": "7e1f0965b291b8e53840f5c81dd61956d4584901bbc2b9bd35f17a4433bfe0d1",
+      "zh_sha256": "e2d7e54e80a1afde0255ddb4debaf16162ac80c362da65ef7a682b7baf71fb7e",
+      "code_blocks": []
+    },
+    {
       "anchor": "upsert-array-fields-in-merge-mode",
-      "en_sha256": "8b6e357c4d8c6ed4655aaff7551bc009bd58674822608f4683a2955f158e70d4",
-      "zh_sha256": "a64d065e92e1bf2993bc2c384994fed8474c7d552b9b7e1b8926837d655f1a86",
+      "en_sha256": "cbf0e79b5f59634b80f55ff53152c572f451dbeae1a27fcdbf5ce792a871cb51",
+      "zh_sha256": "30f499ed307588f9a6ceab293acdedd7b84c3d443239f9fe06de891f1342bccb",
       "code_blocks": [
         {
           "lang": "python",
@@ -214,7 +237,7 @@
           "en_sha256": "619389011d8131f6b05736e8939c548ec901431b672892185c13eb0245ceac20"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "ec6be58e7f95863d356f58a6598436eaefd3b8166a9ccfdb088efcea5e06d75f"
         },
@@ -249,7 +272,7 @@
           "en_sha256": "37b0b73e3f2741bdf62201e1ad31f07bbd2b8bc9cedb4e53c1a4e487640870b6"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "e60b778f404d9e760374669c84578f5c2ed3cdd6b8fad48a4724346fcdf88e40"
         },
@@ -315,7 +338,7 @@
     },
     {
       "anchor": "upsert-structarray-field-in-merge-mode",
-      "en_sha256": "593d7e78a457620cc8aa8165b87a5708fc4af470e053c6de5e3757daa29ecfad",
+      "en_sha256": "745f5e8eeb3a1355f37e23f6c58d1ffb4ab200d181a142b11e8ef696e62b4c83",
       "zh_sha256": "781c7632fbfa08cc22f8da437507bb41fbac5f9dc21425de56c0ea1f204d42f5",
       "code_blocks": [
         {
@@ -360,5 +383,33 @@
         }
       ]
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+      "sha256": "79838c4cd87f8bbc2b29457c98599e55bb3c2903543a9231c59336a6aaeaf973"
+    },
+    "items": [
+      {
+        "id": "b099969cb8ce",
+        "section": "upsert-structarray-field-in-merge-mode",
+        "verdict": "partial",
+        "reason": "Python 无法单独解析此代码块，请确认它是否是有意截取的片段。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "79838c4cd87f8bbc2b29457c98599e55bb3c2903543a9231c59336a6aaeaf973"
+        },
+        "origin": "rule",
+        "check": {
+          "rule": "python-fragment",
+          "scope": "related"
+        },
+        "zh_section_sha256": "781c7632fbfa08cc22f8da437507bb41fbac5f9dc21425de56c0ea1f204d42f5",
+        "decision": {
+          "action": "fixed",
+          "note": "StructArray 示例代码块中的 HTML 换行标记已恢复为实际换行，保留原始代码内容。"
+        }
+      }
+    ]
+  }
 }

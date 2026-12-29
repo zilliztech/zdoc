@@ -274,6 +274,12 @@ and source job status independently of this check.
   against the run, actor, attempt, job steps, artifact owner and SHA-256.
   Only version 1 with `git` mode, Git TOC and `published` status qualifies.
   The `guides-checks-*` archives are diagnostic only.
+- A failed automatic sync can leave an open candidate PR. The reader can
+  continue past a first attempt whose only failure was **Dispatch exact-candidate
+  site validation**. The complete job must match the known step sequence,
+  including skipped merge, Guides setup, publication and receipt upload.
+  A missing or changed step, a retry or a possible write blocks qualification.
+  The failed sync cannot supply a publication receipt.
 - Check the event head, the actual master used by the publisher, the synced
   dev baseline and the publication commits in order. A batched master can
   include later changes. The English commit must contain the expected
@@ -304,9 +310,11 @@ and source job status independently of this check.
   that job or step layout stops qualification. The failed run cannot supply
   publication evidence.
 - The final check selects the English publication, then independently checks
-  the history and branch tips again. Each pass can make up to 100 reads.
-  Both passes share a 64 MiB limit and the original deadline. If either limit
-  is exceeded, qualification stops without issuing a handoff.
+  the history and branch tips again. Each pass has a budget of 100 reads.
+  During history verification, the worker and the final check can each use
+  up to 50 additional reads for subsequent pages of run listings. The two
+  final passes still share a 64 MiB limit and the original deadline.
+  Exceeding any limit stops qualification without issuing a handoff.
 
 ## Qualify a production batch on demand
 

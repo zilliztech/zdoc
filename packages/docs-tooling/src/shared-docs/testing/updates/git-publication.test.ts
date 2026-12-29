@@ -243,6 +243,18 @@ it('bounds final selection and history independently after a burst of no-write s
   const complete = burst(82) // 93 selection reads and exactly 100 history and pin reads
   expect(complete).toHaveLength(193)
   await expect(verifyBatchFinalFreshness(expected, Date.now(), complete)).resolves.toBeUndefined()
+  // A second history page fits even when all 100 ordinary reads are needed.
+  // Its contents must still be verified, including duplicates across pages.
+  const paged = complete.slice()
+  const index = paged.findIndex(item => item.path === sync + query(35))
+  const runs = JSON.parse(Buffer.from(paged[index].base64, 'base64').toString()).workflow_runs
+  const older = Array.from({length: 18}, (_, i) => ({...f.run, id: 2000 + i, updated_at: f.time(-60)}))
+  const nextPage = sync + query(35).replace('&page=1', '&page=2')
+  paged[index] = row(sync + query(35), {total_count: 101, workflow_runs: [...runs, ...older.slice(0, 17)]})
+  paged.splice(paged.length - 5, 0, row(nextPage, {total_count: 101, workflow_runs: older.slice(17)}))
+  await expect(verifyBatchFinalFreshness(expected, Date.now(), paged)).resolves.toBeUndefined()
+  paged[paged.length - 6] = row(nextPage, {total_count: 101, workflow_runs: [older[0]]})
+  await expect(verifyBatchFinalFreshness(expected, Date.now(), paged)).rejects.toThrow('BATCH_FINAL_HISTORY_CHANGED')
   await expect(verifyBatchFinalFreshness(expected, Date.now(), burst(83))).rejects.toThrow('BATCH_FINAL_METADATA_LIMIT')
   await expect(verifyBatchFinalFreshness(expected, Date.now(), burst(90).slice(0, 101))).rejects.toThrow('BATCH_FINAL_METADATA_LIMIT')
   const drift = complete.slice()
@@ -251,7 +263,7 @@ it('bounds final selection and history independently after a burst of no-write s
   const replay = {kind: 'guides-batch-replay-fixture-v1', root: f.repo, acquisition: complete.slice(0, 93),
     qualification: complete.slice(93), finalPass: complete, pins: [], archives: {source: file, publication: file}, images: []}
   expect(BatchReplayFixtureSchema.safeParse(replay).success).toBe(true)
-  for (const [key, n] of [['acquisition', 101], ['qualification', 101], ['finalPass', 201]] as const)
+  for (const [key, n] of [['acquisition', 101], ['qualification', 151], ['finalPass', 251]] as const)
     expect(BatchReplayFixtureSchema.safeParse({...replay, [key]: Array(n).fill(complete[0])}).success).toBe(false)
 }, 30000)
 

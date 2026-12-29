@@ -29,6 +29,7 @@ import { verifiedAliases } from './translation-evidence.ts'
 import { reviewExamples, type InspectExamples } from './example-review.ts'
 import { reviewContent } from './content-review.ts'
 import type { PythonSyntaxCheck } from './content-rules.ts'
+import { projectDualChannelMdx } from './review-gate.ts'
 import { pendingItems, trackReviews } from './review-state.ts'
 import { reviewProtectedChanges, type ReviewProvider } from './semantic-review.ts'
 import { validatePageId } from './config.ts'
@@ -483,6 +484,28 @@ export function restoreProtectedTokensFromLlm(
     restored = restored.split(token).join(original)
   }
   return { restored }
+}
+
+// Only suppress an imported empty alias immediately before a heading with
+// that same explicit ID and scope. A legacy Chinese link target at this
+// boundary can otherwise disappear when a new section is inserted.
+function redundantAliases(en: ParsedDocStructure, zh: ParsedDocStructure | null) {
+  const replacements = new Map<BlockUnit, string>()
+  const emptyAlias = /^<a\s+(?:id|name)=["']([^"']+)["']\s*><\/a>$/i
+  for (let i = 1; i < en.sections.length; i++) {
+    const section = en.sections[i]
+    const heading = section.blocks[0]
+    const alias = en.sections[i - 1].blocks.at(-1)
+    if (alias?.kind !== 'html-comment' || heading?.kind !== 'heading' || alias.channel !== heading.channel ||
+        emptyAlias.exec(alias.raw.trim())?.[1] !== section.anchor ||
+        !heading.raw.trimEnd().endsWith('{#' + section.anchor + '}')) continue
+    const local = zh?.sections.findIndex(s => s.anchor === section.anchor) ?? -1
+    const previous = zh?.sections[local - 1]?.blocks.at(-1)
+    const retain = previous?.kind === 'html-comment' && previous.channel === alias.channel &&
+      emptyAlias.test(previous.raw.trim()) && previous.raw.trim() !== alias.raw.trim()
+    replacements.set(alias, retain ? previous.raw : '')
+  }
+  return replacements
 }
 
 function extractChannelTagSequence(markdown: string): string[] {
@@ -1178,6 +1201,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   }
 
   // 9. Reconstruct Candidate source.md
+  const redundantHeadingAliases = redundantAliases(parsedNewEn, parsedCurZh)
   const sectionOutputs: string[] = []
   for (let sIdx = 0; sIdx < diff.sections.length; sIdx += 1) {
     const sec = diff.sections[sIdx]
@@ -1207,6 +1231,10 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       } else if (block.status === 'modified' || block.status === 'added') {
         if (ELIGIBLE_PROSE_KINDS.has(block.kind)) {
           content = restoredByBlockId.get(block.id)!
+        } else if (block.status === 'added' && block.newEn && redundantHeadingAliases.has(block.newEn)) {
+          const previous = redundantHeadingAliases.get(block.newEn)
+          if (!previous || sectionOutputs.some(s => s.includes(previous)) || blockParts.includes(previous)) continue
+          content = previous
         } else if (block.status === 'added' && block.kind === 'jsx-tag') {
           content = localizeAddedAdmonitionOpenTag(block.newEn!.raw)
         } else {
@@ -1368,6 +1396,27 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
 
   const candidateContext = { file: `pages/${pageId}/source.md`, page: pageId }
   const parsedDraft = parseStructuredDocument({ kind: 'zh', text: candidateSourceMd }, candidateContext)
+  // Apply the same per-view anchor check as PR validation before delivery.
+  const projection = projectDualChannelMdx(candidateSourceMd, candidateContext)
+  for (const error of projection.errors) {
+    if (error.code === 'DUPLICATE_HEADING_ANCHOR') postViolations.push(error.message)
+  }
+  if ('doc' in parsedDraft) {
+    for (const section of parsedDraft.doc.sections) {
+      for (let i = 1; i < section.blocks.length; i++) {
+        const open = section.blocks[i - 1]
+        const close = section.blocks[i]
+        if (open.kind === 'jsx-tag' && /^<TabItem\b/.test(open.raw.trim()) &&
+            close.kind === 'jsx-tag' && close.raw.trim() === '</TabItem>') {
+          postViolations.push(`Empty TabItem at line ${open.startLine}`)
+        }
+      }
+      const heading = section.blocks[0]
+      if (heading?.kind === 'heading' && /(?:\\?\{#[\w.-]+\}\s*){2,}$/.test(heading.raw)) {
+        postViolations.push(`Multiple anchor IDs on heading at line ${heading.startLine}`)
+      }
+    }
+  }
   if (parsedBaseEn && parsedCurZh && 'doc' in parsedDraft) {
     postViolations.push(...codeChannelViolations(parsedBaseEn, parsedNewEn, parsedCurZh, parsedDraft.doc))
   }
