@@ -24,9 +24,9 @@ import {
   type ChannelScope,
   type ParsedDocStructure,
 } from './sections.ts'
-import { projectDualChannelMdx } from './review-gate.ts'
 import { reviewContent } from './content-review.ts'
 import type { PythonSyntaxCheck } from './content-rules.ts'
+import { projectDualChannelMdx } from './review-gate.ts'
 import { pendingItems, trackReviews } from './review-state.ts'
 import { reviewProtectedChanges, type ReviewProvider } from './semantic-review.ts'
 import { validatePageId } from './config.ts'
