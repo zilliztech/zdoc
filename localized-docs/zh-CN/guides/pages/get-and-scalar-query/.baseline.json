@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "get-and-scalar-query",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
     "en_path": "content/en/guides/tutorials/development/search-and-query/get-and-scalar-query.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/get-and-scalar-query.json",
-    "file_sha256": "1fe75ce140c794c4aec7bd17a32a0df4042b570828bc2feea8f8bbc554264135",
+    "file_sha256": "b9b0ed335779dab2315206b21ef2f71473ef704d7c20f8f95369dfe7e89be6e3",
     "channels": {
       "current_sha256": "8ef6e972acb64cdbf8581babd71d95128751950d2ca9a92bab963fe2fa409972",
-      "next_sha256": "8ef6e972acb64cdbf8581babd71d95128751950d2ca9a92bab963fe2fa409972"
+      "next_sha256": "2aa9439ca68314df2da769ef744fb2838922208ceaee8d093d43a3c507daa793"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0d3fe2c7e343c2617732570d1a023003ade1854d11f46b2309f414ea87eed315",
+    "source_sha256": "9a19f4f6c454943afd63bdd8167361b86027c76d30e5da08d7f4e357b857d8ee",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-29T00:11:37.863Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -311,8 +311,8 @@
     },
     {
       "anchor": "aggregate-query-results",
-      "en_sha256": "29bb916b2a49374bc5a318b3243ae137d0ed42a27eefde965360e2210c19a4c3",
-      "zh_sha256": "1821f8370b043140ec4e45f0fc3186552647de6945353e7465f170aafcdb94b3",
+      "en_sha256": "11720307adf121792be6c9c9ac87d62e36f19f1eadd7da6c77982f080ceab81a",
+      "zh_sha256": "d6120b723483840aa975db12b64c230d2a51418bb1acf5d33979fdae7d885a81",
       "code_blocks": [
         {
           "lang": "python",
@@ -335,7 +335,7 @@
           "en_sha256": "63b776507e0b1c7ffe10ef6b6dd3bc7d359cca56e9a4af9c5b9f2c4100984bb7"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "a8ab5a375ccf8dc7ca94747c4009b24e4bc2602bc6046ef0257efabeb0c97162"
         },
@@ -380,7 +380,7 @@
           "en_sha256": "d2f160185d48b1ac3032877f9766029ef5a0a2447aebb2273ad5ff0b247717de"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "d003e5dff50e6fa88d72437eeae6c49a234d7b5cf347414355790221f5a14668"
         },
@@ -425,7 +425,7 @@
           "en_sha256": "ed7bfc74980c7437a192256cdbee58af93fc6a1220dd96112b6c2953cd6fb3ea"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "aa12999b2dc2a7122f71280facdb23f8285fe03def3b42e74017eceb6ddc44ba"
         },
@@ -470,7 +470,7 @@
           "en_sha256": "a9f59f4f28f6a798856a9557e568ff2a522f7576cc54fb7a5cd4c74c636640d1"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "614ade037fc724dff1269280f30965d65305f220d9afd7d3bca55ba49786e947"
         },
@@ -493,6 +493,23 @@
           "lang": "shell",
           "customized_for_zh": true,
           "en_sha256": "f9ff51e2afb525f69576cdbcf5a6f6aa23da03f88ff29074db8989be29c57521"
+        }
+      ]
+    },
+    {
+      "anchor": "base64-encoded-float-vectors-in-rest-responses",
+      "en_sha256": "6bb533abf460b059c039d97439644d27d4000d7113a639956fd8f2f7f4f859d5",
+      "zh_sha256": "2e0991928861666e10ae3ae142f95503056f718d718dddef17c249835a3c0037",
+      "code_blocks": [
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "fa225d82b4b252dbf7d8f356963c728e756a82f2baf612e6a8efd2172e5b012c"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "ebc6022ae172a1d1ed18cd4b6ff687bfc6b3d591cbe66689fad81f2b86c878d3"
         }
       ]
     },
@@ -654,7 +671,7 @@
     },
     {
       "anchor": "temporarily-set-a-timezone-for-a-query",
-      "en_sha256": "e52d3e871061971490ad70470887213209b0019470c0be5d72e3c8e673e57194",
+      "en_sha256": "886268dc605ffb3f8afbdeb07868f2a2a82c65e66c94e27783426f2a94a1586a",
       "zh_sha256": "3b3b2c6a1bea3225aedd876ccf5ec08fdc00940a5f9e947f85b3de5599084ba7",
       "code_blocks": [
         {
