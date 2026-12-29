@@ -2,17 +2,30 @@ import { createHash } from 'node:crypto'
 import { Socket } from 'node:net'
 import type { Readable, Writable } from 'node:stream'
 import { parseStrictJson } from '../../core/updates/canonical'
-import { retainedMetadata, type ReadonlyGitHub } from './github'
+import { isGuidesHistoryResource, retainedMetadata, type ReadonlyGitHub } from './github'
 import { coordinatorBodyReader, LifecycleHttpError, metadataLimit } from './guides-lifecycle-transport'
 import { gitCandidate, gitPublicationWindow } from './git-publication-binding'
 import { isGitRun, latestGuidesRun, guidesScanWindow, successfulJob } from './guides-run-metadata'
-import { BATCH_METADATA_READ_LIMIT } from './batch-collection-contract'
+import { BATCH_HISTORY_READ_LIMIT, BATCH_METADATA_READ_LIMIT } from './batch-collection-contract'
 
 const requestBytes = 33
 const replyHeaderBytes = 5
 
+// The caller still derives the exact endpoint and checks every page. A busy
+// dispatch history must not consume the budget for job and receipt validation.
+export function historyReadBudget() {
+  const root = 'repos/zilliztech/zdoc'
+  let ordinary = 0, total = 0
+  return (path: string) => {
+    if (++total > BATCH_HISTORY_READ_LIMIT) return false
+    const continuation = path.startsWith(root) && isGuidesHistoryResource(path.slice(root.length)) &&
+      /&page=(?:[2-9]|10)(?:&|$)/.test(path)
+    return continuation || ++ordinary <= BATCH_METADATA_READ_LIMIT
+  }
+}
+
 function requestFrame(sequence: number, path: string) {
-  if (sequence > BATCH_METADATA_READ_LIMIT) throw new Error('Guides metadata request limit exceeded')
+  if (sequence > BATCH_HISTORY_READ_LIMIT || sequence > 255) throw new Error('Guides metadata request limit exceeded')
   return Buffer.concat([Buffer.from([sequence]), createHash('sha256').update(path).digest()])
 }
 
@@ -56,13 +69,16 @@ export function openWorkerMetadataReader() {
       const id = ++sequence
       await write(requests, requestFrame(id, path))
       const header = await read(replyHeaderBytes)
-      if (header[0] === (id | 0x80)) {
-        const status = header.readUInt32BE(1)
+      if (header[0] !== id) throw new Error('Unexpected Guides metadata response sequence')
+      // The sequence now needs all eight bits. Positive lengths carry JSON,
+      // nonpositive lengths carry only a negated HTTP status or zero.
+      const length = header.readInt32BE(1)
+      if (length <= 0) {
+        const status = -length
         if (status >= 100 && status <= 599) throw new LifecycleHttpError(status)
         throw new Error('Guides metadata read failed')
       }
-      if (header[0] !== id) throw new Error('Unexpected Guides metadata response sequence')
-      return parseStrictJson(await read(header.readUInt32BE(1)))
+      return parseStrictJson(await read(length))
     },
     close() { requests.destroy(); replies.destroy() },
   }
@@ -76,8 +92,10 @@ export async function serveGuidesMetadata(requests: Readable, replies: Writable,
 async function serveFixedMetadata(requests: Readable, replies: Writable, runId: number, fetchBody: (path: string, maximum: number, milliseconds: number) => Promise<Uint8Array>, signal: AbortSignal, expectedDev?: string) {
   const read = framedReader(requests)
   let sequence = 0
+  const allow = historyReadBudget()
   const api: ReadonlyGitHub = {
     async get(path) {
+      if (!allow(path)) throw new Error('Guides metadata request limit exceeded')
       const expected = requestFrame(++sequence, path)
       const received = await read(requestBytes)
       if (!received.equals(expected)) throw new Error('Unexpected Guides metadata operation')
@@ -89,8 +107,8 @@ async function serveFixedMetadata(requests: Readable, replies: Writable, runId: 
         value = parseStrictJson(bytes)
       } catch (error) {
         // Only a bounded status code is visible to the child, never a response body or headers.
-        header[0] = sequence | 0x80
-        header.writeUInt32BE(error instanceof LifecycleHttpError ? error.status : 0, 1)
+        header[0] = sequence
+        header.writeInt32BE(error instanceof LifecycleHttpError ? -error.status : 0, 1)
         await write(replies, header)
         throw error
       }
@@ -125,8 +143,10 @@ async function serveFixedMetadata(requests: Readable, replies: Writable, runId: 
 export interface ReplayMetadataRow {path: string; bytes: number; sha256: string; base64: string}
 /** Closed raw replay data, never observations or callbacks. The caller's fixed
  * algorithm still derives every endpoint and checks the parsed response. */
-export function replayMetadataReader(input: readonly ReplayMetadataRow[], mode: 'single' | 'final' = 'single') {
-  if (input.length > (mode === 'final' ? 2 : 1) * BATCH_METADATA_READ_LIMIT) throw Error('BATCH_REPLAY_METADATA_INVALID')
+export function replayMetadataReader(input: readonly ReplayMetadataRow[], mode: 'single' | 'history' | 'final' = 'single') {
+  const limit = mode === 'final' ? BATCH_METADATA_READ_LIMIT + BATCH_HISTORY_READ_LIMIT :
+    mode === 'history' ? BATCH_HISTORY_READ_LIMIT : BATCH_METADATA_READ_LIMIT
+  if (input.length > limit) throw Error('BATCH_REPLAY_METADATA_INVALID')
   const rows = structuredClone(input)
   let offset = 0
   return {
@@ -143,7 +163,7 @@ export function replayMetadataReader(input: readonly ReplayMetadataRow[], mode: 
   }
 }
 export async function serveReplayGuidesMetadata(requests: Readable, replies: Writable, runId: number, rows: readonly ReplayMetadataRow[], signal: AbortSignal, expectedDev?: string) {
-  const reader = replayMetadataReader(rows)
+  const reader = replayMetadataReader(rows, 'history')
   await serveFixedMetadata(requests, replies, runId, reader.read, signal, expectedDev)
   reader.finish()
 }
