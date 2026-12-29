@@ -1,4 +1,5 @@
 import type { BlockUnit, SectionNode } from './sections.ts'
+import type { BaselineSection } from './types.ts'
 
 // Prove only an additive alternative, never general equivalence from a bag
 // of shared identifiers. Any other English edit still needs translation.
@@ -75,4 +76,28 @@ export function possibleLegacySection(
   const headings = candidates.filter(m => m.heading)
   const best = headings.length ? headings : candidates
   return best.length === 1 ? best[0].section : undefined
+}
+
+// Only a one-to-one spelling variant backed by the original pair of section
+// fingerprints can authorize edits. The weaker navigation hints above cannot.
+export function verifiedAliases(
+  before: SectionNode[], after: SectionNode[], local: SectionNode[],
+  baseline: readonly BaselineSection[],
+): Map<string, string> {
+  const pairs = new Map<string, string>()
+  for (const prior of baseline) {
+    if (before.some(s => s.anchor === prior.anchor) || after.some(s => s.anchor === prior.anchor)) continue
+    const compact = prior.anchor.replaceAll('-', '')
+    if (!compact) continue
+    const unique = (sections: SectionNode[]) => {
+      const peers = sections.filter(s => s.anchor.replaceAll('-', '') === compact)
+      return peers.length === 1 ? peers[0] : undefined
+    }
+    const zh = unique(local), old = unique(before), updated = unique(after)
+    if (!zh || !old || !updated || zh.anchor !== prior.anchor || old.anchor !== updated.anchor ||
+      zh.headingLevel !== old.headingLevel || old.headingLevel !== updated.headingLevel ||
+      prior.en_sha256 !== old.sha256 || prior.zh_sha256 !== zh.sha256) continue
+    pairs.set(old.anchor, zh.anchor)
+  }
+  return pairs
 }

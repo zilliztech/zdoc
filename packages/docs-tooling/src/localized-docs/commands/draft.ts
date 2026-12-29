@@ -84,6 +84,7 @@ export interface DraftReportJson {
     tier1_verbatim: number
     tier2_mapped: number
     tier3_conflicts: number
+    sdk_settings_synced?: number
     unchanged: number
   }
   ui_tags?: string[]
@@ -501,7 +502,8 @@ export async function runDraft(
     const prBodyMd = renderPrBody({ ...prBodyInput, sourceChanged: result.candidateSourceMd !== page.sourceMdText })
 
     let unchangedCount = 0
-    let modifiedCount = 0
+    const syncedExamples = result.diff.sections.filter(s => s.syncedExample).length
+    let modifiedCount = syncedExamples
     let addedCount = 0
     let removedCount = 0
     let ambiguousCount = 0
@@ -532,6 +534,7 @@ export async function runDraft(
         ambiguous: ambiguousCount,
       },
       code_blocks: {
+        ...(syncedExamples > 0 && { sdk_settings_synced: syncedExamples }),
         tier1_verbatim: result.codeSyncResults.filter(c => c.action === 'tier1-synced').length,
         tier2_mapped: result.codeSyncResults.filter(c => c.action === 'tier2-mapped').length,
         tier3_conflicts: result.codeSyncResults.filter(c => c.action === 'tier3-conflict').length,

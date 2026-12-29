@@ -227,7 +227,7 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
   const views = todos.flatMap(reviewViews)
   const result = views.map(({ todo, channel, fallback }, index) => {
     if (fallback) return { ...todo, review: uncertain(fallback) }
-    if (todo.autoApplied || todo.review?.origin === 'rule') return todo
+    if (todo.autoApplied || todo.review?.origin === 'rule' || todo.kind === 'sdk-example') return todo
     if (todo.kind === 'code-conflict') return { ...todo, review: reviewCustomCode(todo) }
     const enAfter = reviewText(todo.enAfter, channel)
     const conflict = enAfter && sourceConcern(enAfter, page)

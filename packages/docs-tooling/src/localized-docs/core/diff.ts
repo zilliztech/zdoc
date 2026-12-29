@@ -9,6 +9,7 @@ import {
   type ParsedDocStructure,
   type SectionNode,
 } from './sections.ts'
+import type { ExamplePlan } from './example-sync.ts'
 import type { SemanticReview } from './semantic-review.ts'
 import type { BaselineCodeBlock, BaselineJson, BaselineSection } from './types.ts'
 import { sha256Hex } from './types.ts'
@@ -23,6 +24,7 @@ export type DiffUnitStatus =
   | 'manual-zh-conflict'
 
 export type ReviewTodoKind =
+  | 'sdk-example'
   | 'already-covered'
   | 'ambiguous-merge'
   | 'ambiguous-split'
@@ -100,6 +102,7 @@ export interface DiffSectionPlan {
   newEnSection: SectionNode | null
   curZhSection: SectionNode | null
   lockedRawSpan?: { start: number; end: number; raw: string }
+  syncedExample?: { ordinal: number; enSha: string }
   blocks: DiffBlockItem[]
 }
 
@@ -1886,6 +1889,7 @@ export function computeThreeWayDiff(input: {
   newEn: ParsedDocStructure
   curZh: ParsedDocStructure | null
   baseline: BaselineJson | null
+  examplePlans?: ReadonlyMap<string, ExamplePlan>
 }): ThreeWayDiffResult {
   const { baseEn, newEn, curZh, baseline } = input
 
@@ -2254,6 +2258,19 @@ export function computeThreeWayDiff(input: {
     if (hunk.kind === 'common' && hunk.baseIdx !== undefined && hunk.newIdx !== undefined) {
       const baseSec = baseEn.sections[hunk.baseIdx]
       const newSec = newEn.sections[hunk.newIdx]
+      const example = input.examplePlans?.get(baseSec.anchor)
+      if (example && !emittedZhAnchors.has(example.local.anchor)) {
+        const { local, raw, todo } = example
+        emitZhOnlyPreservedBefore(local.anchor)
+        emittedZhAnchors.add(local.anchor)
+        // Preserve the entire verified result through drafting and assembly.
+        const span = { start: local.start, end: local.end, raw }
+        lockedSpans.push({ sectionAnchor: local.anchor, ...span })
+        plans.push({ anchor: local.anchor, status: 'modified', baseEnSection: baseSec, newEnSection: newSec,
+          curZhSection: local, lockedRawSpan: span, syncedExample: example.synced, blocks: [] })
+        todos.push(todo)
+        continue
+      }
       const zhSec = curZhByAnchor.get(baseSec.anchor) ?? null
       const baselineSec = baselineByAnchor.get(baseSec.anchor)
 

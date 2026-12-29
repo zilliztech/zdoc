@@ -533,7 +533,9 @@ function decisionStep(lines: string[], page: string, id: string, review: Assessm
   const priority = reviewPriority(review)
   if (priority === 'notice' || priority === 'aligned') return
   if (viaApproval) {
-    const instruction = review.verdict === 'source-conflict'
+    const instruction = review.check?.rule === 'search-parameters'
+      ? '请先核实示例的索引配置，必要时修订中英文示例。'
+      : review.verdict === 'source-conflict'
       ? '请先向英文作者或产品负责人核实口径，必要时修订原文和译文。'
       : review.check?.rule === 'prose-loss'
         ? '请核对保留的中文和相邻小节。如需迁移或删除，请先修改译文。'
@@ -641,9 +643,12 @@ export function renderPrBody(input: PrBodyInput): string {
   const manual = fixes + confirmations - viaApproval.size
   const heading = input.pageTitle ? `## 中文翻译审校 · ${reviewProse(input.pageTitle)}`
     : `## 中文 Guides 翻译审校：\`${sanitizeInline(input.pageId)}\``
-  const singleExample = input.sourceChanged === false && input.reviewTodos.length === 1 && input.reviewTodos[0].exampleComparison
+  const singleExample = input.sourceChanged === false && input.reviewTodos.length === 1 &&
+    (input.reviewTodos[0].exampleComparison || input.reviewTodos[0].kind === 'sdk-example')
   const summary = [singleExample ? '英文代码示例有更新。' : englishSummary(input.englishDiff), scope]
-  if (aligned.length) summary.push(`${aligned.length} 处初判已同步。`)
+  const appliedExamples = aligned.filter(t => t.kind === 'sdk-example')
+  if (appliedExamples.length) summary.push(`已自动同步 ${appliedExamples.length} 个 Python 示例。`)
+  if (aligned.length > appliedExamples.length) summary.push(`${aligned.length - appliedExamples.length} 处初判已同步。`)
   const lines = [
     heading, '',
     viaApproval.size && !manual
@@ -659,6 +664,9 @@ export function renderPrBody(input: PrBodyInput): string {
   if (covered.length) {
     const locations = [...new Set(covered.map(t => reviewLocation(t, input)))]
     lines.push(`中文已列出英文新增的选项，沿用原译文。${locations.join('、')}`, '')
+  }
+  for (const todo of appliedExamples) {
+    lines.push(`**${reviewLocation(todo, input)}**　${reviewProse(todo.review!.reason)}`, '')
   }
   if (aligned.some(t => t.kind === 'code-conflict')) lines.push('中国站定制代码已保留，本次删除的预览说明在中文示例中已不存在。', '')
   for (const { priority, items, previous, count } of groups) {
@@ -683,7 +691,14 @@ export function renderPrBody(input: PrBodyInput): string {
       if (review?.check?.rule === 'placeholder') reason = reason.replace('$1$2', '`$1$2`')
       const label = findingLabel(todo)
       if (compare) showSectionComparison(lines, todo, input, location)
-      else lines.push(`**${location}${label ? ' · ' + label : ''}**　${reason}`, '')
+      else if (todo.kind === 'sdk-example' && review?.check?.rule === 'search-parameters') {
+        const [question, ...context] = reason.split('。')
+        lines.push(`**${location} · Python**　${question}。`, '', context.join('。'), '')
+      } else lines.push(`**${location}${label ? ' · ' + label : ''}**　${reason}`, '')
+      if (todo.kind === 'sdk-example' && enSourceUrl && todo.enLocation?.line) {
+        lines.push(`[对照英文示例](${enSourceUrl}?plain=1#L${todo.enLocation.line})` +
+          (review?.check?.rule === 'search-parameters' ? ' · [查看 Cloud 检索参数说明](https://docs.zilliz.com.cn/docs/autoindex-explained)' : ''), '')
+      }
       if (!compare && review?.verdict === 'localized') lines.push('请确认是否保留中国站的差异。', '')
       if (review?.evidence) {
         for (const quote of review.evidence) lines.push(`> ${reviewProse(quote.replace(/^#{1,6}\s+/, '').replaceAll('**', ''))}`, '')
