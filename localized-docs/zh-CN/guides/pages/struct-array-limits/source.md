@@ -27,6 +27,8 @@ StructArray 支持范围涵盖 Schema 定义、insert payload、Index、Search m
 
 ## Schema 限制 \{#schema-limits}
 
+<NextChannel action="exclude">
+
 | 限制 | 详情 |
 | --- | --- |
 | Struct 不是顶层 Field type。 | 使用 `datatype=DataType.ARRAY`、`element_type=DataType.STRUCT` 和 `struct_schema` 创建 StructArray Field。 |
@@ -38,6 +40,24 @@ StructArray 支持范围涵盖 Schema 定义、insert payload、Index、Search m
 | 标量 array 子字段有各自的 `max_capacity`。 | 标量 array 子字段为其内层数组声明 `max_capacity`；Struct 元素的内层数组超过该子字段声明的容量时会被拒绝。各子字段的值无需一致。该值必须大于 0 且不超过 `proxy.maxArrayCapacity`（默认 4096）。 |
 | StructArray Field 的 Field 属性受限。 | 对 StructArray Field 或其子字段路径调用 `alter_collection_field()` 仅接受 `mmap.enabled`、`field.description` 和 `warmup`；其他属性（如 `max_capacity`、`max_length`）会被拒绝。 |
 | subfield 不支持文本分析。 | 在 Struct 子字段上设置 `enable_match` 或 `enable_analyzer` 会被拒绝。文本索引只为顶层 Field 构建。 |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+| 限制 | 详情 |
+| --- | --- |
+| Struct 不是顶层 Field type。 | 使用 `datatype=DataType.ARRAY`、`element_type=DataType.STRUCT` 和 `struct_schema` 创建 StructArray Field。 |
+| 所有元素共享一个 Schema。 | StructArray Field 中的每个 Struct 元素都遵循相同的 subfield 列表和 subfield 数据类型。 |
+| `max_capacity` 是必需的。 | 一个 Entity 中 Struct 元素数量不能超过 StructArray Field 配置的 `max_capacity`。 |
+| 子字段可变更。 | 可向现有 StructArray Field 添加 element-nullable 子字段，或按路径（如 `chunks[lang]`）删除单个子字段。不能删除最后一个子字段、Collection 的最后一个向量字段或被 Function 使用的子字段。 |
+| 嵌套 Struct 不受支持。 | Struct 可以包含一层嵌套的标量 array 子字段；不支持嵌套 `Struct`、`ArrayOfStruct` 或 JSON 子字段，内层数组不能持有向量。 |
+| StructArray 内部不支持 Function。 | 不要为 StructArray Field 或其 subfield 定义 Field function。 |
+| 标量 array 子字段有各自的 `max_capacity`。 | 标量 array 子字段为其内层数组声明 `max_capacity`；Struct 元素的内层数组超过该子字段声明的容量时会被拒绝。各子字段的值无需一致。该值必须大于 0 且不超过 `proxy.maxArrayCapacity`（默认 4096）。 |
+| StructArray Field 的 Field 属性受限。 | 对 StructArray Field 或其子字段路径调用 `alter_collection_field()` 仅接受 `mmap.enabled`、`field.description` 和 `warmup`；其他属性（如 `max_capacity`、`max_length`）会被拒绝。 |
+| 仅标量 `VARCHAR` 子字段支持文本匹配。 | 在兼容 Milvus v3.0.x 的集群上，标量 `VARCHAR` 子字段同时设置 `enable_analyzer=True` 和 `enable_match=True` 后，支持 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。Zilliz Cloud 会自动构建文本索引。 |
+
+</NextChannel>
 
 关于 Schema 创建示例，请参阅 [创建 StructArray Field](./create-struct-array)。
 
