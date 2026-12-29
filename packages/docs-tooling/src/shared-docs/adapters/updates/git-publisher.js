@@ -16,9 +16,12 @@ function base(run) {
     run.repository?.id === 660446555 && run.head_repository?.id === 660446555 &&
     typeof run.head_sha === 'string' && /^(?!0{40})[0-9a-f]{40}$/.test(run.head_sha)
 }
-function isGitRun(run) {
+function isAutomaticSync(run) {
   return base(run) && run.workflow_id === syncId && run.path === syncPath && actor(run) &&
-    ['schedule', 'push'].includes(run.event) && run.status === 'completed' && run.conclusion === 'success'
+    ['schedule', 'push'].includes(run.event) && run.status === 'completed'
+}
+function isGitRun(run) {
+  return isAutomaticSync(run) && run.conclusion === 'success'
 }
 function isFetchRun(run) {
   return base(run) && run.workflow_id === 83360731 && run.path === '.github/workflows/fetch-docs.yml' &&
@@ -26,7 +29,53 @@ function isFetchRun(run) {
     (run.event === 'schedule' || (run.event === 'workflow_dispatch' && actor(run)))
 }
 
+// A failed validation can leave a candidate PR, but must never have reached
+// dev or the Guides publisher. Accept only this complete, ordered attempt.
+// Any change to the controller or runner step inventory needs a fresh review.
+const validationFailure = [
+  ['Set up job', 'success'],
+  ['Check out workflow tooling', 'success'],
+  ['Resolve immutable master and dev identities', 'success'],
+  ['Require the manual bootstrap on dev', 'success'],
+  ['Report pending manual bootstrap', 'skipped'],
+  ['Inspect master ownership and synchronization need', 'success'],
+  ['Check whether Git Guides are already published', 'skipped'],
+  ['Compose exact merge candidate', 'success'],
+  ['Install candidate tooling', 'success'],
+  ['Set up Node.js', 'success'],
+  ['Generate and verify candidate-derived files', 'success'],
+  ['Run focused candidate validation', 'success'],
+  ['Push immutable candidate and create PR', 'success'],
+  ['Dispatch exact-candidate site validation', 'failure'],
+  ['Recheck dev identity and merge the validated PR', 'skipped'],
+  ['Report already synchronized tooling', 'skipped'],
+  ['Pin post-sync Guides tooling and dev', 'skipped'],
+  [publishStep, 'skipped'],
+  [uploadStep, 'skipped'],
+  ['Retain candidate link checks and shadow comparison', 'skipped'],
+  ['Post Set up Node.js', 'skipped'],
+  ['Post Install candidate tooling', 'success'],
+  ['Post Check out workflow tooling', 'success'],
+  ['Complete job', 'success'],
+]
+function isFailedBeforeMerge(run, jobs) {
+  if (!isAutomaticSync(run) || run.conclusion !== 'failure' || run.name !== 'sync master tooling to dev' ||
+      run.repository.full_name !== 'zilliztech/zdoc' || run.head_repository.full_name !== 'zilliztech/zdoc' ||
+      !Array.isArray(jobs) || jobs.length !== 1) return false
+  const job = jobs[0]
+  if (!positive(job?.id) || job.name !== syncJob || job.workflow_name !== run.name || job.run_id !== run.id ||
+      job.run_attempt !== 1 || job.head_branch !== run.head_branch || job.head_sha !== run.head_sha ||
+      job.status !== 'completed' || job.conclusion !== 'failure' || !Array.isArray(job.steps) ||
+      job.steps.length !== validationFailure.length) return false
+  return validationFailure.every(([name, conclusion], i) => {
+    const step = job.steps[i]
+    return step?.name === name && step.status === 'completed' && step.conclusion === conclusion &&
+      positive(step.number) && (!i || step.number > job.steps[i - 1].number)
+  })
+}
+
 function syncDisposition(run, jobs) {
+  if (isFailedBeforeMerge(run, jobs)) return 'no-write'
   const job = jobs[0]
   if (!isGitRun(run) || jobs.length !== 1 || job.name !== syncJob || job.run_id !== run.id ||
       job.run_attempt !== 1 || job.head_sha !== run.head_sha || job.status !== 'completed' ||
@@ -150,4 +199,4 @@ async function selectCandidate(get, skipGit) {
 }
 
 export default {syncId, syncPath, syncJob, publishStep, uploadStep, recentSync, syncPages, isGitRun, isFetchRun,
-  isProvenNonGuidesFetchJobs, syncDisposition, selectCandidate}
+  isProvenNonGuidesFetchJobs, isFailedBeforeMerge, syncDisposition, selectCandidate}

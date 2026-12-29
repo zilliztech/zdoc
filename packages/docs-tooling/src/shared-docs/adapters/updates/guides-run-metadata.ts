@@ -11,6 +11,7 @@ const publisher = selector as {
   syncId: number; syncPath: string; syncJob: string; publishStep: string; uploadStep: string; recentSync: string; syncPages: readonly string[]
   isFetchRun(run: Row): boolean; isGitRun(run: Row): boolean
   isProvenNonGuidesFetchJobs(jobs: Row[], run: Row): boolean
+  isFailedBeforeMerge(run: Row, jobs: Row[]): boolean
   syncDisposition(run: Row, jobs: Row[]): string
   selectCandidate(get: ReadonlyGitHub['get'], skipGit?: InspectGit): Promise<Row>
 }
@@ -200,8 +201,12 @@ export async function latestGuidesRun(api: ReadonlyGitHub, observed: Row, starte
         } else if (row.status !== 'completed' || Date.parse(row.updated_at) >= started) {
           if (workflow === syncId && row.path === syncPath) {
             if (row.event === 'workflow_dispatch') continue
-            if (!isGitRun(row)) return false
+            if (!isGitRun(row) && (row.conclusion !== 'failure' || row.run_attempt !== 1 || row.status !== 'completed')) return false
             const jobs = await pages(api, `${apiRoot}/actions/runs/${row.id}/attempts/1/jobs`, 'jobs')
+            if (!isGitRun(row)) {
+              if (publisher.isFailedBeforeMerge(row, jobs)) continue
+              return false
+            }
             if (syncDisposition(row, jobs) !== 'candidate') continue
             if (api.nonEnglish && await api.nonEnglish(row)) continue
           }
