@@ -1801,6 +1801,58 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+<NextChannel action="include">
+
+### REST 响应中的 Base64 编码浮点向量\{#base64-encoded-float-vectors-in-rest-responses}
+
+此功能适用于兼容 Milvus v3.0.x 的集群。
+
+默认情况下，RESTful API 响应会将 `FLOAT_VECTOR` 字段以数值数组形式返回。您可以在发送到以下 Endpoint 的任何请求中添加 `Accept-Type-Float-Vector-Encoding: base64` 请求头，以选择启用 Base64 编码：`/v2/vectordb/entities/get`、`/v2/vectordb/entities/query`、`/v2/vectordb/entities/search`、`/v2/vectordb/entities/advanced_search` 和 `/v2/vectordb/entities/hybrid_search`。
+
+该请求头仅接受一个值：
+
+- `array`（默认）：浮点向量以数值数组形式返回，每个维度一个数值。
+- `base64`：每个 `FLOAT_VECTOR` 值都会以原始向量字节的标准 Base64 字符串返回，按小端 32 位 IEEE-754 浮点数编码（每个维度四个字节，按维度顺序）。这同样适用于嵌套在 [Struct Array](./use-array-of-structs) 字段中的 `FLOAT_VECTOR` 字段。其他向量类型（`FLOAT16_VECTOR`、`BF16_VECTOR`、`BINARY_VECTOR` 和稀疏向量）不受影响，并保持其现有的响应格式。
+
+如果您省略该请求头或将其留空，Zilliz Cloud 会返回数值数组。Zilliz Cloud 会拒绝不支持的值和重复的请求头，即使这些值完全相同。
+
+以下示例在查询中请求 Base64 编码的浮点向量：
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/query" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Accept-Type-Float-Vector-Encoding: base64" \
+-d '{
+    "collectionName": "my_collection",
+    "filter": "color == \"red_7025\"",
+    "outputFields": ["id", "vector"]
+}'
+
+# {"code":0,"cost":0,"data":[{"id":1,"vector":"FqRLPpy5dj06nDI/cdyFPvq2Vj8="}]}
+```
+
+在客户端将 Base64 字符串解码为小端 float32 字节。例如，在 Python 中：
+
+```python
+import base64
+import struct
+
+b64 = "FqRLPpy5dj06nDI/cdyFPvq2Vj8="  # In your application, use row["vector"].
+raw = base64.b64decode(b64)
+vector = struct.unpack(f"<{len(raw) // 4}f", raw)
+# (0.19886813, 0.060235605, 0.6976963, 0.26144746, 0.8387295)
+```
+
+<Admonition type="info" icon="📘" title="说明">
+
+如果您使用 NumPy，`numpy.frombuffer(raw, dtype="<f4")` 会解码相同的字节。
+
+</Admonition>
+
+</NextChannel>
+
 ## 使用 QueryIterator\{#use-query-iterator}
 
 当您需要根据自定义条件查询，且分页返回所有符合条件的 Entity，可以使用 QueryIterator 创建一个迭代器。然后使用迭代器的 `next()` 方法循环遍历所有符合条件的 Entity。如下代码示例中假设 Collection 有 `id`、`vector` 和 `color` 三个字段。要求返回所有 `color` 以 `red` 开头的 Entity。

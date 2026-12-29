@@ -1420,7 +1420,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/get-and-scalar-query.md",
-      "sha256": "d0ba7f4bb571375c9533d8c8398efb8f6cf33b40b77d591f70630ac94524d1a5",
+      "sha256": "390fbc9edb34c387fd8fdb4a9508282b9e4fab342a61caa5d76b923a9b92a9be",
       "docToken": "zh-get-and-scalar-query",
       "revisionId": null
     },
@@ -3154,7 +3154,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/get-and-scalar-query.md",
-      "sha256": "a2a6efda8663c54818f33a9e568eef7f5a6d258fad138b6dfe375fda69a4a42d",
+      "sha256": "1b8c8d55ef7b951fd8b7c6a9750205c3c5a46ab7f90d881095d88bd9dae1529c",
       "docToken": "zh-get-and-scalar-query",
       "revisionId": null
     },

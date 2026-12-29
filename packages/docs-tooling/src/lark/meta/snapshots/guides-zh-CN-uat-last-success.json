@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-28T07:17:24.481Z",
+  "generated_at": "2026-12-29T02:28:22.701Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -381,7 +381,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "5181da2820c298343d8a13cee89de6f7088126512563871cd315577be0264779",
+        "inputs_sha256": "16f95ef1c6dc11d129384a7b993d12ce7ba6ac7ac8ce7886f2ff4b0629824d08",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },
@@ -22573,7 +22573,7 @@
         "group": "guides",
         "page": "get-and-scalar-query",
         "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
-        "inputs_sha256": "5181da2820c298343d8a13cee89de6f7088126512563871cd315577be0264779",
+        "inputs_sha256": "16f95ef1c6dc11d129384a7b993d12ce7ba6ac7ac8ce7886f2ff4b0629824d08",
         "record": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json"
       }
     },

@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "52e811d1bbac3e407e6842e170afeabdadf20d3e39db8911c1f4532cd36d6f44",
+  "effective_sha256": "c36d013016117ab0b62c23ec8448cabc916a5d25e51d53871d31516225050b55",
   "pages": [
     {
       "page": "access-control-overview",
@@ -747,7 +747,7 @@
       "page": "get-and-scalar-query",
       "page_url": "tutorials/development/search-and-query/get-and-scalar-query",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/get-and-scalar-query.json",
-      "output_sha256": "a2a6efda8663c54818f33a9e568eef7f5a6d258fad138b6dfe375fda69a4a42d"
+      "output_sha256": "1b8c8d55ef7b951fd8b7c6a9750205c3c5a46ab7f90d881095d88bd9dae1529c"
     },
     {
       "page": "global-cluster-explained",
