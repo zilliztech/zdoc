@@ -225,6 +225,17 @@ export function syncCodeBlockTriplet(
 
   // Case 3: newEn added or modified
   const newMeta = newEn.code!
+  // A writer may already have made the exact same edit. Preserve their
+  // customization flag without opening a dispute about byte-identical code.
+  const newTier2 = applyTier2CodeRules(newMeta.body, rules)
+  if (isCustomized && curZh && curZh.raw === renderFencedCodeBlock(newMeta, newTier2.transformed, newMeta.indentPrefix)) {
+    const lang = newMeta.lang ?? null
+    return {
+      blockId, sectionAnchor, tier: 0, action: 'unchanged', lang, customizedForZh: true,
+      outputRaw: curZh.raw, baselineEntry: { lang, customized_for_zh: true, en_sha256: newEn.sha256 },
+      appliedRuleIds: [], note: '中文示例已与按中国站规则转换后的新版英文一致，保留原文。',
+    }
+  }
   if (isCustomized && curZh) {
     const lang = curZh.code?.lang ?? newMeta.lang ?? null
     const todo: ReviewTodo = {
@@ -259,7 +270,6 @@ export function syncCodeBlockTriplet(
   }
 
   const indentPrefix = curZh?.code?.indentPrefix ?? newMeta.indentPrefix
-  const newTier2 = applyTier2CodeRules(newMeta.body, rules)
   if (newTier2.appliedRuleIds.length > 0) {
     const outputRaw = renderFencedCodeBlock(newMeta, newTier2.transformed, indentPrefix)
     return {

@@ -1,4 +1,5 @@
 import type { BlockUnit, SectionNode } from './sections.ts'
+import type { BaselineSection } from './types.ts'
 
 // Prove only an additive alternative, never general equivalence from a bag
 // of shared identifiers. Any other English edit still needs translation.
@@ -37,7 +38,21 @@ function identifiers(section: SectionNode): Set<string> {
 
 // Navigation only. A likely heading never supplies a translation target,
 // a finding identity or evidence that the translation is complete.
-export function possibleLegacySection(en: SectionNode, unmapped: SectionNode[]): SectionNode | undefined {
+export function possibleLegacySection(
+  en: SectionNode,
+  unmapped: SectionNode[],
+  english: SectionNode[],
+): SectionNode | undefined {
+  // Legacy slugs may split a compound name differently (SearchIterator vs Search Iterator).
+  // Require a unique peer in both directions before offering a navigation hint.
+  const compact = en.anchor.replaceAll('-', '')
+  const sameSlug = (s: SectionNode) =>
+    s.headingLevel === en.headingLevel && s.anchor.replaceAll('-', '') === compact
+  const variants = unmapped.filter(sameSlug)
+  if (compact && variants.length) {
+    return variants.length === 1 && english.filter(sameSlug).length === 1 ? variants[0] : undefined
+  }
+
   const target = normalizeAnchor(en.anchor)
   const similar = unmapped.filter(section => {
     const anchor = normalizeAnchor(section.anchor)
@@ -61,4 +76,28 @@ export function possibleLegacySection(en: SectionNode, unmapped: SectionNode[]):
   const headings = candidates.filter(m => m.heading)
   const best = headings.length ? headings : candidates
   return best.length === 1 ? best[0].section : undefined
+}
+
+// Only a one-to-one spelling variant backed by the original pair of section
+// fingerprints can authorize edits. The weaker navigation hints above cannot.
+export function verifiedAliases(
+  before: SectionNode[], after: SectionNode[], local: SectionNode[],
+  baseline: readonly BaselineSection[],
+): Map<string, string> {
+  const pairs = new Map<string, string>()
+  for (const prior of baseline) {
+    if (before.some(s => s.anchor === prior.anchor) || after.some(s => s.anchor === prior.anchor)) continue
+    const compact = prior.anchor.replaceAll('-', '')
+    if (!compact) continue
+    const unique = (sections: SectionNode[]) => {
+      const peers = sections.filter(s => s.anchor.replaceAll('-', '') === compact)
+      return peers.length === 1 ? peers[0] : undefined
+    }
+    const zh = unique(local), old = unique(before), updated = unique(after)
+    if (!zh || !old || !updated || zh.anchor !== prior.anchor || old.anchor !== updated.anchor ||
+      zh.headingLevel !== old.headingLevel || old.headingLevel !== updated.headingLevel ||
+      prior.en_sha256 !== old.sha256 || prior.zh_sha256 !== zh.sha256) continue
+    pairs.set(old.anchor, zh.anchor)
+  }
+  return pairs
 }
