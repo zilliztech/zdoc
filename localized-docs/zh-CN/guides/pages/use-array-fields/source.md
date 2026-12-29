@@ -34,7 +34,7 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 - **默认值**：ARRAY 字段不支持默认值。不过，您可以将 `nullable=True` 设置为允许整个数组字段为 `NULL`，也可以设置 `element_nullable=True` 来允许非 null 数组中的单个元素为 `NULL`。详情请参阅 [Nullable 字段](./nullable-fields) 和 [ARRAY 字段中的 Nullable 元素](#nullable-elements-in-array-fields)。
 
-- <strong>数据类型：</strong>ARRAY 字段中的所有元素必须具有相同的数据类型，该类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的除 `JSON` 以外的任何标量数据类型。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参阅 [StructArray](./create-struct-array)。顶层 ARRAY 字段不能存储向量或嵌套数组。
+- <strong>数据类型：</strong>ARRAY 字段中的所有元素必须具有相同的数据类型，该类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的除 `JSON` 以外的任何标量数据类型。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参阅 [StructArray](./create-struct-array)。顶层 ARRAY 字段不能存储向量或嵌套数组。在兼容 Milvus v3.0.x 的集群上，单层标量 `ARRAY` 字段允许包含 null 元素，前提是在创建字段时设置 `element_nullable=True`。
 
 - **数组容量**：ARRAY 字段中的元素数量必须小于或等于创建 Array 时定义的最大容量，该容量由 `max_capacity` 指定。该值必须大于 0，且不得超过 `proxy.maxArrayCapacity`；其默认值为 **4096**。
 
@@ -64,7 +64,7 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 <NextChannel action="include">
 
-1. 通过 `element_type` 参数，指定数组中元素的数据类型。该值可以是 Zilliz Cloud clusters 支持的任意标量数据类型，例如 `VARCHAR`、`INT64` 等。同一个 Array 中的所有元素必须是相同的数据类型。对于 `element_type=STRUCT`，请改用 StructArray Field 并提供 `struct_schema`，详情参见[StructArray 概述](./use-array-of-structs)。顶层 Array Field 不能存储向量或嵌套数组。要允许单层标量数组中的元素为 null，请在创建字段时设置 `element_nullable=True`。
+1. 通过 `element_type` 参数，指定数组中元素的数据类型。该值可以是 Zilliz Cloud 支持的除 `JSON` 以外的任意标量数据类型，例如 `VARCHAR`、`INT64` 等。同一个 Array 中的所有元素必须是相同的数据类型。对于 `element_type=STRUCT`，请改用 StructArray Field 并提供 `struct_schema`，详情参见[StructArray 概述](./use-array-of-structs)。顶层 Array Field 不能存储向量或嵌套数组。在兼容 Milvus v3.0.x 的集群上，如需允许单层标量数组中的元素为 null，请在创建字段时设置 `element_nullable=True`。
 
 </NextChannel>
 
