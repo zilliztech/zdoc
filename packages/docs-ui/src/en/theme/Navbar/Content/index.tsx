@@ -33,6 +33,7 @@ declare global {
       INKEEP_INTEGRATION_ID?: string;
       INKEEP_ORGANIZATION_ID?: string;
       RELEASE_CHANNEL?: string;
+      TURNSTILE_SITEKEY?: string;
     };
   }
 }

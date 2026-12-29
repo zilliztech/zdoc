@@ -251,7 +251,7 @@
         "packages/chat-ui/vite.config.ts"
       ],
       "focusedTests": [
-        "pnpm vitest run packages/docs-ui/src/shared/utils/analytics.test.ts packages/docs-ui/src/shared/components/ChatPanel/ChatContext.test.tsx packages/docs-ui/src/shared/components/ChatPanel/sourceAnalytics.test.ts packages/docs-ui/src/shared/theme/Search/index.test.tsx packages/docs-ui/src/shared/theme/DocFeedback/index.test.tsx packages/docs-ui/src/en/inkeepEventBridge.test.ts packages/chat-ui/src/components/GroundedMarkdown.test.tsx",
+        "pnpm vitest run packages/docs-ui/src/shared/utils/analytics.test.ts packages/docs-ui/src/shared/components/ChatPanel/ChatContext.test.tsx packages/docs-ui/src/shared/components/ChatPanel/turnstile.test.ts packages/docs-ui/src/shared/components/ChatPanel/sourceAnalytics.test.ts packages/docs-ui/src/shared/theme/Search/index.test.tsx packages/docs-ui/src/shared/theme/DocFeedback/index.test.tsx packages/docs-ui/src/en/inkeepEventBridge.test.ts packages/chat-ui/src/components/GroundedMarkdown.test.tsx",
         "pnpm vitest run packages/docs-ui/src/shared/theme/NotFound/Content/index.test.tsx"
       ],
       "harnesses": [],
@@ -1802,6 +1802,34 @@
         "git diff --check"
       ],
       "reason": "The full-lane Reference sidebar derivation (reference-manifest) reads every registered manual's canonical English sidebar. Manual sidebars are dev-owned fetch products, so registration changes (manuals/registry.ts) must re-run the derivation tests that pin the skip-when-unpublished tolerance; the 2026-12-02 sync failure was exactly this blind spot. The derivation is also consumed by the landing integration suite, so its changes run that suite too: the #2144 landing-preservation ruling (22557eea0b) changed normalizeLandingDocument while only the unit test was selected, leaving a stale sibling assertion in translationManifest.integration.test.ts red for days. The derivation also feeds the sync candidate's reference reconcile phase, whose RECONCILE_DERIVED_PATHS allowlist is where the 2026-12-14 keep-bytes scoping regression (#2260, fixed in #2306) surfaced, so derivation changes run the sync-candidate contract suite too."
+    },
+    {
+      "id": "en-chat-turnstile",
+      "paths": [
+        "deploy/njs/chatTurnstile.js",
+        "deploy/en/nginx.conf",
+        "deploy/en/Dockerfile",
+        "deploy/runtime/40-zdoc-env.sh",
+        "packages/docs-ui/src/shared/components/ChatPanel/turnstile.ts",
+        "packages/docs-ui/src/shared/components/ChatPanel/turnstile.test.ts",
+        "packages/docs-ui/src/shared/components/ChatPanel/ChatContext.tsx",
+        "packages/docs-ui/src/shared/components/ChatPanel/ChatContext.test.tsx",
+        "scripts/chat-agent-nginx.test.js"
+      ],
+      "focusedTests": [
+        "pnpm test:chat-agent-config",
+        "pnpm test:containers",
+        "pnpm vitest run packages/docs-ui/src/shared/components/ChatPanel/turnstile.test.ts packages/docs-ui/src/shared/components/ChatPanel/ChatContext.test.tsx"
+      ],
+      "harnesses": [
+        "pnpm test:cloud-data-nginx"
+      ],
+      "gates": [
+        "pnpm typecheck",
+        "pnpm test:workflow-matrix",
+        "git diff --check"
+      ],
+      "reason": "English Ask-AI chat is gated in nginx: the browser obtains a Turnstile token, njs Siteverifies it or accepts a short-lived signed pass cookie, and the Chinese site stays on the deferred non-Turnstile path."
     },
     {
       "id": "release-channel-gating",

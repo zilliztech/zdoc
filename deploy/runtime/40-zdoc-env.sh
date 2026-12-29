@@ -26,9 +26,41 @@ window.__ZDOC_ENV__ = {
   INKEEP_API_KEY: "$(escape_js "${INKEEP_API_KEY:-}")",
   INKEEP_INTEGRATION_ID: "$(escape_js "${INKEEP_INTEGRATION_ID:-}")",
   INKEEP_ORGANIZATION_ID: "$(escape_js "${INKEEP_ORGANIZATION_ID:-}")",
-  RELEASE_CHANNEL: "$(escape_js "$release_channel")"
+  RELEASE_CHANNEL: "$(escape_js "$release_channel")",
+  TURNSTILE_SITEKEY: "$(escape_js "${TURNSTILE_SITEKEY:-}")"
 };
 EOF
+
+# English chat Turnstile runtime. The sitekey is public and rides env.js; the
+# secret stays in an njs-readable file with mode 640. An empty secret leaves
+# the English nginx gate disabled so an image can boot before operators inject
+# credentials. Chinese nginx does not ship or import the Turnstile module.
+turnstile_runtime="/etc/nginx/njs/turnstile-runtime.conf"
+turnstile_secret="${TURNSTILE_SECRET:-}"
+turnstile_hostnames="${TURNSTILE_HOSTNAMES:-docs.zilliz.com}"
+case "$turnstile_secret$turnstile_hostnames" in
+  *'
+'*)
+    echo "TURNSTILE_SECRET and TURNSTILE_HOSTNAMES must be single-line values" >&2
+    exit 1
+    ;;
+esac
+if [ -f /etc/nginx/njs/chatTurnstile.js ] && [ -n "$turnstile_secret" ]; then
+  umask 077
+  {
+    printf 'enabled=1\n'
+    printf 'secret=%s\n' "$turnstile_secret"
+    printf 'hostnames=%s\n' "$turnstile_hostnames"
+    printf 'ttl=1800\n'
+  } > "$turnstile_runtime"
+  chown root:nginx "$turnstile_runtime"
+  chmod 640 "$turnstile_runtime"
+  if [ -z "${TURNSTILE_SITEKEY:-}" ]; then
+    echo "TURNSTILE_SECRET is set but TURNSTILE_SITEKEY is empty; English chat will reject browser requests" >&2
+  fi
+else
+  rm -f "$turnstile_runtime"
+fi
 
 # Server-side gate, per channel direction:
 # - on CURRENT deployments, block NEXT-channel routes that the build listed in

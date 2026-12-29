@@ -75,6 +75,7 @@ export interface DocsUiText {
     codeSnippet: string;
     defaultHistoryTitle: string;
     requestFailed: (status: number) => string;
+    verificationFailed: string;
     unexpectedError: (message: string) => string;
     confidence: Record<'high' | 'medium' | 'low', string>;
     suggestions: {
@@ -248,6 +249,7 @@ const english: DocsUiText = {
     codeSnippet: 'Code snippet',
     defaultHistoryTitle: 'New chat',
     requestFailed: status => `Request failed (${status})`,
+    verificationFailed: 'Chat verification failed. Please try again.',
     unexpectedError: message => `Something went wrong: ${message}`,
     confidence: {
       high: 'High confidence — answer directly supported by documentation',
@@ -455,6 +457,7 @@ const chinese: DocsUiText = {
     codeSnippet: '代码片段',
     defaultHistoryTitle: '新对话',
     requestFailed: status => `请求失败（状态码 ${status}）`,
+    verificationFailed: '人机验证失败，请重试。',
     unexpectedError: message => `请求出错：${message}`,
     confidence: {
       high: '高置信度：回答有文档直接支持',
@@ -665,6 +668,7 @@ const japanese: DocsUiText = {
     codeSnippet: 'コードスニペット',
     defaultHistoryTitle: '新規チャット',
     requestFailed: status => `リクエストに失敗しました (${status})`,
+    verificationFailed: '認証に失敗しました。もう一度お試しください。',
     unexpectedError: message => `エラーが発生しました: ${message}`,
     confidence: {
       high: '高信頼度 — 回答はドキュメントで直接裏付けられています',
