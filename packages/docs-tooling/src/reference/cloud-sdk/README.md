@@ -288,7 +288,7 @@ publish, so the release→commit mapping is exact):
 | --- | --- |
 | release | `zilliz-sdk-v0.1.2` (published 2026-12-14) |
 | tag commit | `ec51f7a26ceae75f44f65418b8be769369e8e182` |
-| extraction | clean venv, `requests==2.32.5` only (extras stay lazy upstream) |
+| extraction | clean venv, `requests==2.33.0` only (extras stay lazy upstream) |
 
 ## Source of truth and parity
 

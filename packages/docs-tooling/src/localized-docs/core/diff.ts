@@ -9,6 +9,7 @@ import {
   type ParsedDocStructure,
   type SectionNode,
 } from './sections.ts'
+import type { ExamplePlan } from './example-sync.ts'
 import type { SemanticReview } from './semantic-review.ts'
 import type { BaselineCodeBlock, BaselineJson, BaselineSection } from './types.ts'
 import { sha256Hex } from './types.ts'
@@ -23,6 +24,7 @@ export type DiffUnitStatus =
   | 'manual-zh-conflict'
 
 export type ReviewTodoKind =
+  | 'sdk-example'
   | 'already-covered'
   | 'ambiguous-merge'
   | 'ambiguous-split'
@@ -40,6 +42,8 @@ export interface ReviewTodo {
   review?: SemanticReview
   reviewId?: string
   possibleZhAnchor?: string
+  enLocation?: { label: string; line?: number }
+  exampleComparison?: { channel: ChannelScope; lang: string; zh: string; en: string; setting?: string; blockIds: string[] }
   zhLocation?: { label: string; line: number; approximate?: boolean }
   id: string
   kind: ReviewTodoKind
@@ -98,6 +102,7 @@ export interface DiffSectionPlan {
   newEnSection: SectionNode | null
   curZhSection: SectionNode | null
   lockedRawSpan?: { start: number; end: number; raw: string }
+  syncedExample?: { ordinal: number; enSha: string }
   blocks: DiffBlockItem[]
 }
 
@@ -298,6 +303,53 @@ function clipContext(text: string | undefined, maxChars = 400): string | undefin
   const trimmed = text.trim()
   if (!trimmed) return undefined
   return trimmed.length <= maxChars ? trimmed : `${trimmed.slice(0, maxChars)}…`
+}
+
+// Show the differing lines, keeping intervening lines when several edits are related.
+function exampleExcerpt(local: string, updated: string, lang: string) {
+  const left = local.split('\n')
+  const right = updated.split('\n')
+  let start = 0
+  while (start < left.length && left[start] === right[start]) start++
+  while (left.length > start && right.length > start && left.at(-1) === right.at(-1)) {
+    left.pop()
+    right.pop()
+  }
+  const zh = left.slice(start).join('\n')
+  const en = right.slice(start).join('\n')
+  const name = lang === 'python' && !zh && en.length <= 600 && !en.includes('\n')
+    ? /^\s*([a-zA-Z_]\w{0,63})\s*=(?!=)/.exec(en)?.[1] : undefined
+  const setting = name && !local.includes(name) ? name : undefined
+  return { lang, zh, en, setting }
+}
+
+// Only compare examples when the tab and language identify one block in each
+// version. A shared Chinese example can correspond to a newly split English tab.
+function changedExample(base: SectionNode, updated: SectionNode, zh: SectionNode): ReviewTodo['exampleComparison'] {
+  for (const channel of ['current', 'next'] as const) {
+    const uniqueExamples = (section: SectionNode) => {
+      const examples = new Map<string, BlockUnit | null>()
+      for (const block of section.blocks) {
+        if (!block.code || (block.channel !== 'shared' && block.channel !== channel)) continue
+        const key = anchorKey(block)
+        examples.set(key, examples.has(key) ? null : block)
+      }
+      return examples
+    }
+    const before = uniqueExamples(base)
+    const local = uniqueExamples(zh)
+    for (const [key, en] of uniqueExamples(updated)) {
+      const old = before.get(key)
+      const current = local.get(key)
+      if (!old?.code || !en?.code || !current?.code) continue
+      if (en.code.body === old.code.body || en.code.body === current.code.body) continue
+      const shared = [old, en, current].every(block => block.channel === 'shared')
+      const excerpt = exampleExcerpt(current.code.body, en.code.body, normalizeCodeFenceLang(en.code.lang))
+      if (excerpt.en.trim() || excerpt.zh.trim()) {
+        return { channel: shared ? 'shared' : channel, ...excerpt, blockIds: [old.id, en.id, current.id] }
+      }
+    }
+  }
 }
 
 function summarizeSectionForTodo(raw: string | undefined, maxChars = 600): string | undefined {
@@ -1837,6 +1889,7 @@ export function computeThreeWayDiff(input: {
   newEn: ParsedDocStructure
   curZh: ParsedDocStructure | null
   baseline: BaselineJson | null
+  examplePlans?: ReadonlyMap<string, ExamplePlan>
 }): ThreeWayDiffResult {
   const { baseEn, newEn, curZh, baseline } = input
 
@@ -2205,6 +2258,19 @@ export function computeThreeWayDiff(input: {
     if (hunk.kind === 'common' && hunk.baseIdx !== undefined && hunk.newIdx !== undefined) {
       const baseSec = baseEn.sections[hunk.baseIdx]
       const newSec = newEn.sections[hunk.newIdx]
+      const example = input.examplePlans?.get(baseSec.anchor)
+      if (example && !emittedZhAnchors.has(example.local.anchor)) {
+        const { local, raw, todo } = example
+        emitZhOnlyPreservedBefore(local.anchor)
+        emittedZhAnchors.add(local.anchor)
+        // Preserve the entire verified result through drafting and assembly.
+        const span = { start: local.start, end: local.end, raw }
+        lockedSpans.push({ sectionAnchor: local.anchor, ...span })
+        plans.push({ anchor: local.anchor, status: 'modified', baseEnSection: baseSec, newEnSection: newSec,
+          curZhSection: local, lockedRawSpan: span, syncedExample: example.synced, blocks: [] })
+        todos.push(todo)
+        continue
+      }
       const zhSec = curZhByAnchor.get(baseSec.anchor) ?? null
       const baselineSec = baselineByAnchor.get(baseSec.anchor)
 
@@ -2228,23 +2294,21 @@ export function computeThreeWayDiff(input: {
           // legacy ZH heading anchor mismatch (e.g. #create-collection vs #create-a-collection).
           // Offer a navigation hint without inserting a duplicate chapter.
           if (unmappedZhSections.length > 0) {
-            const possible = possibleLegacySection(newSec, unmappedZhSections)
-            const sampleUnmapped = unmappedZhSections
-              .slice(0, 5)
-              .map(s => `#${s.anchor}`)
-              .join('、')
+            const possible = possibleLegacySection(newSec, unmappedZhSections, newEn.sections)
             todos.push({
               id: `legacy-anchor-mismatch:${newSec.anchor}`,
               kind: 'heading-rename',
               sectionAnchor: newSec.anchor,
-              title: `英文小节 ${newSec.anchor} 在中文中无同名锚点，疑似历史锚点不一致`,
+              title: `请核对英文「${newSec.headingText}」的改动`,
+              enLocation: { label: newSec.headingText },
               ...(possible && {
                 possibleZhAnchor: possible.anchor,
+                exampleComparison: changedExample(baseSec, newSec, possible),
                 zhCurrent: summarizeSectionForTodo(possible.raw),
               }),
               details: possible
-                ? `中文 #${possible.anchor} 可能对应这次英文修改。请核对下方原文和译文，保留已有链接，按需手动更新。`
-                : `该英文小节在旧基线中已存在且本次发生更新，但当前中文未找到同名锚点（同时存在 ${unmappedZhSections.length} 个未映射的旧中文小节：${sampleUnmapped}）。为避免整章新旧重复，工具已跳过自动新增，请先对齐中文小节锚点并手工合并本次英文更新。`,
+                ? `中英文小节的链接不同（#${newSec.anchor} 和 #${possible.anchor}），工具保留了中文原文和链接。`
+                : '中英文小节的链接不同。为避免重复，工具没有新增中文小节。',
               enBefore: summarizeSectionForTodo(baseSec.raw),
               enAfter: summarizeSectionForTodo(newSec.raw),
             })

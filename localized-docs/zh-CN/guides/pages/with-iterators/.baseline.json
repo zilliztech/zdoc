@@ -14,9 +14,9 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "9c31fac35263a84feedecbe174a6b0c41c595777cab5973e3f5973f82bd623d3",
+    "source_sha256": "96cea49986d58cb9d425ee99c7ec9b9839fa3f597a6d94ffea90e9c670681d9a",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-29T00:11:37.863Z"
+    "updated_at": "2026-12-29T03:53:52.974Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,7 +34,7 @@
     },
     {
       "anchor": "create-search-iterator",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "en_sha256": "374c8fb3bd0aaeb537e5128e41dbc307b1b73a28b67cd9ca1a96dfda3bd75acf",
       "zh_sha256": "6ff45af9466e4dfde53768593634612edcee151ec18136387ecfbc9a1c9c3059",
       "code_blocks": [
         {
@@ -86,7 +86,7 @@
     },
     {
       "anchor": "use-search-iterator",
-      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "en_sha256": "f6ec9890f1630cb65b16ed107fff2283fcf4c70c834842260d5eb1a925f112ca",
       "zh_sha256": "061d4c51394fcd0c5fabab9bcddfe9619fdbd8d270276b135d09b8fa6f653018",
       "code_blocks": [
         {
@@ -139,25 +139,27 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
-      "sha256": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a"
+      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+      "sha256": "6c2af6dac871513f4a3ebc93008143f16e5f64ae10854c89212a675046ab63c3"
     },
     "items": [
       {
-        "id": "dd7380d78069",
+        "id": "52875d515812",
         "section": "create-searchiterator",
-        "verdict": "uncertain",
-        "reason": "找不到对应的中文小节，请核对标题、旧链接和遗漏内容。",
+        "verdict": "partial",
+        "reason": "请确认 Cloud 示例是否适用 metric_type=L2、nprobe=16。中文已使用英文新版的 MilvusClient 接口。英文两版都指定了这些检索参数，中文 Python 示例未设置 search_params。nprobe 用于 IVF 索引，Cloud 通常使用 level 调优。如果适用，更新两版共用的中文示例。如果不适用，先修订英文示例。",
         "observed_en": {
           "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
           "sha256": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a"
         },
-        "origin": "fallback",
-        "zh_section_sha256": null,
-        "decision": {
-          "action": "verified",
-          "note": "中文 create-search-iterator 对应英文 create-searchiterator。保留原有中文链接，Next 的 MilvusClient 示例已补充 search_params，Current 保持原样。"
-        }
+        "confirm_via": "github-review",
+        "origin": "rule",
+        "check": {
+          "rule": "search-parameters",
+          "scope": "related",
+          "python_sha256": "76ea5392cdac19a61f1a01e3fb111a14a9cd6a9413a135195e2d6f498e9b3521"
+        },
+        "zh_section_sha256": "6ff45af9466e4dfde53768593634612edcee151ec18136387ecfbc9a1c9c3059"
       }
     ]
   }

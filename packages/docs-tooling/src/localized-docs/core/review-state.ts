@@ -56,6 +56,7 @@ export function pendingItems(baseline?: BaselineJson | null): ReviewItem[] {
 export function sameFinding(item: ReviewItem, saved?: ReviewItem): boolean {
   return !!saved && saved.id === item.id && saved.section === item.section && saved.verdict === item.verdict &&
     saved.confirm_via === item.confirm_via && saved.origin === item.origin && saved.check?.rule === item.check?.rule && saved.check?.scope === item.check?.scope &&
+    saved.check?.python_sha256 === item.check?.python_sha256 &&
     saved.reason === item.reason && saved.zh_section_sha256 === item.zh_section_sha256 &&
     saved.observed_en.commit === item.observed_en.commit && saved.observed_en.sha256 === item.observed_en.sha256
 }
@@ -98,8 +99,25 @@ export function unsubstantiatedFixes(baseline: BaselineJson, source: string, che
   const prose = sectionProse(parsed.doc)
   const python = fixed.some(item => item.check?.rule === 'python-syntax') && pythonIssues(parsed.doc, checkPythonSyntax)
   return fixed.filter(item => {
-    const sections = parsed.doc.sections.filter(s => s.anchor === item.section)
-    if (sections.length > 1 || (sections[0]?.sha256 ?? null) === item.zh_section_sha256) return true
+    let sections = parsed.doc.sections.filter(s => s.anchor === item.section)
+    let original = item.zh_section_sha256
+    if (!sections.length || !baseline.sections.some(s => s.anchor === item.section)) {
+      // Keep the English identity for change detection. For a confirmed legacy
+      // pair, recheck the exact Chinese heading even after a manual correction.
+      const compact = item.section.replaceAll('-', '')
+      const peers = baseline.sections.filter(s => s.anchor.replaceAll('-', '') === compact)
+      const local = parsed.doc.sections.filter(s => s.anchor.replaceAll('-', '') === compact)
+      if (compact && peers.length === 1 && peers[0].anchor !== item.section) {
+        if (local.length !== 1 || peers[0].anchor !== local[0].anchor) return true
+        // A pre-fix advisory stored a null fingerprint and the empty EN hash.
+        // It can use the saved Chinese fingerprint only for the original typo.
+        if (original === null && item.origin === 'fallback' && item.verdict === 'uncertain' &&
+            peers[0].en_sha256 === sha256Hex('')) original = peers[0].zh_sha256
+        if (!original || original !== peers[0].zh_sha256) return true
+        sections = local
+      }
+    }
+    if (sections.length > 1 || (sections[0]?.sha256 ?? null) === original) return true
     // A reviewer may intentionally remove the whole section after checking
     // its contents. The section fingerprint above still rejects no-op fixes.
     if (!item.check || item.check.rule === 'prose-loss') return false
@@ -123,6 +141,7 @@ export function trackReviews(
   baseline: BaselineJson,
   previous: BaselineJson | undefined | null,
   todos: ReviewTodo[],
+  aliases: ReadonlyMap<string, string> = new Map(),
 ): void {
   // Keep a regional exception until the next assessment of that section.
   // An unrelated update must not make local prose eligible for overwriting.
@@ -142,7 +161,7 @@ export function trackReviews(
       id, section, verdict: review.verdict, reason: review.reason, observed_en: observed,
       ...(review.origin === 'rule' && reviewPriority(review) === 'confirm' && { confirm_via: 'github-review' as const }),
       origin: review.origin, ...(review.check && { check: review.check }),
-      zh_section_sha256: baseline.sections.find(s => s.anchor === section)?.zh_sha256 ?? null,
+      zh_section_sha256: baseline.sections.find(s => s.anchor === (aliases.get(section) ?? section))?.zh_sha256 ?? null,
     })
   }
   if (items.length) {
