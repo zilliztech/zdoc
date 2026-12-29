@@ -7,4 +7,4 @@
 # Exact pin: the extractor's output is the committed skeleton baseline, so the
 # reflection environment must be reproducible. Bump only together with a
 # re-extraction and a reviewed pin (CLI lane precedent).
-requests==2.32.5
+requests==2.33.0
