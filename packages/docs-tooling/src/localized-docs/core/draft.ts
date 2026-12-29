@@ -1511,7 +1511,14 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   // automatic edits), never a line number relative to the old stripped body.
   const candidate = parsedCandidateZh.doc
   const frontLines = candidate.frontMatterRaw.split('\n').length - 1
+  const sourceLines = newEn.rawMdx.split(/\r?\n/)
   for (const todo of todos) {
+    if (todo.enLocation) {
+      // The source link includes front matter and imports stripped before diffing.
+      const heading = parsedNewEn.sections.find(s => s.anchor === todo.sectionAnchor)?.blocks[0]?.raw
+      const index = heading ? sourceLines.indexOf(heading) : -1
+      if (heading && index >= 0 && index === sourceLines.lastIndexOf(heading)) todo.enLocation.line = index + 1
+    }
     const exact = candidate.sections.find(s => s.anchor === todo.sectionAnchor)
     const section = exact ?? possibleHeading(candidate, todo)
     if (!section?.blocks[0]) continue

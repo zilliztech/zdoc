@@ -462,10 +462,10 @@ function writerContext(todo: ReviewTodo): string {
     case 'content-check': return ''
     case 'manual-zh-conflict': return '中文经过人工修订，保留原文。'
     case 'heading-rename':
-      if (todo.possibleZhAnchor) return '中英文锚点不同。请对照英文核实此处译文，原有链接已保留。'
+      if (todo.possibleZhAnchor) return '请确认两个小节讲的是同一内容，再判断中文是否需要更新。'
       return todo.zhCurrent || todo.zhLocation
         ? '标题或链接锚点有变化，请核对小节标题和旧链接。'
-        : '找不到对应的中文小节，请先核对标题和旧链接。'
+        : '无法自动定位中文小节。请在中文页搜索相关关键词，确认是否需要补充内容。'
     case 'code-conflict': return '核对中国站定制代码，确认是否需要同步本次英文修改。'
     case 'en-deleted': return todo.autoApplied === 'removed' ? '英文已删除，中文已同步删除。'
       : '英文已删除，请判断中文是否仍需保留。'
@@ -483,10 +483,46 @@ function reviewLocation(todo: ReviewTodo, input: PrBodyInput): string {
   const section = todo.zhLocation
   const title = section?.label || (todo.kind === 'heading-rename' ? todo.enAfter?.split('\n')[0]?.replace(/^\s*#{1,6}\s+|\\?\{#.*\}$/g, '') : '')
   const label = title && anchor !== '__h1__'
-    ? (section?.approximate ? '可能对应 · ' : '') + reviewProse(title)
+    ? (section?.approximate ? '中文 · ' : '') + reviewProse(title)
     : formatSectionLabel(anchor)
   const url = formatSafeUrl(input.links?.zhRenderedUrl)
   return section?.line && url ? `[${label}](${url}?plain=1#L${section.line})` : label
+}
+
+function exampleSnippet(code: string, language = ''): string {
+  if (!code.trim()) return '此处没有对应代码。'
+  const text = sanitizeControlledMarkerText(code)
+  const excerpt = text.slice(0, 600)
+  const fence = chooseSafeBacktickFence(excerpt)
+  return [fence + language, excerpt, fence, ...(text.length > 600 ? ['（节选）'] : [])].join('\n')
+}
+
+function showSectionComparison(
+  lines: string[], todo: ReviewTodo, input: PrBodyInput, location: string,
+): void {
+  const { enLocation, exampleComparison: example, review } = todo
+  if (!enLocation || !review) return
+  const question = example?.setting && /^[a-zA-Z_]\w*$/.test(example.setting)
+    ? `中文 Python 示例也需要设置 \`${example.setting}\` 吗？`
+    : reviewProse(review.reason)
+  lines.push(`**${question}**`, '')
+
+  const source = formatSafeUrl(input.links?.enSourceUrl)
+  const title = `英文 · ${reviewProse(enLocation.label)}`
+  const english = source && enLocation.line ? `[${title}](${source}?plain=1#L${enLocation.line})` : title
+  lines.push(`建议查看 ${location} 和 ${english}，先确认两个小节讲的是同一内容。`, '')
+
+  if (!example) {
+    lines.push('展开下方对照，查看英文改了什么。如果中文已涵盖这些内容，可保留原文。', '')
+    return
+  }
+  const version = example.channel === 'next' ? '英文下一版（UAT）' : example.channel === 'current' ? '英文当前版（Prod）' : '新版英文'
+  if (example.setting) {
+    lines.push(`${version}比当前中文示例多了这一行。`, '', exampleSnippet(example.en.trim(), 'python'), '')
+  } else {
+    lines.push(`**${version}**`, '', exampleSnippet(example.en), '', '**当前中文**', '', exampleSnippet(example.zh), '')
+  }
+  lines.push('如果这项改动适用于中国站，请更新中文示例。否则可保留原文。', '')
 }
 
 function decisionStep(lines: string[], page: string, id: string, review: Assessment, viaApproval: boolean): void {
@@ -601,7 +637,8 @@ export function renderPrBody(input: PrBodyInput): string {
   const manual = fixes + confirmations - viaApproval.size
   const heading = input.pageTitle ? `## 中文翻译审校 · ${reviewProse(input.pageTitle)}`
     : `## 中文 Guides 翻译审校：\`${sanitizeInline(input.pageId)}\``
-  const summary = [englishSummary(input.englishDiff), scope]
+  const singleExample = input.sourceChanged === false && input.reviewTodos.length === 1 && input.reviewTodos[0].exampleComparison
+  const summary = [singleExample ? '英文代码示例有更新。' : englishSummary(input.englishDiff), scope]
   if (aligned.length) summary.push(`${aligned.length} 处初判已同步。`)
   const lines = [
     heading, '',
@@ -622,7 +659,7 @@ export function renderPrBody(input: PrBodyInput): string {
   if (aligned.some(t => t.kind === 'code-conflict')) lines.push('中国站定制代码已保留，本次删除的预览说明在中文示例中已不存在。', '')
   for (const { priority, items, previous, count } of groups) {
     if (!count) continue
-    lines.push(`#### ${priorityLabel[priority]}（${count}）`, '')
+    if (fixes + confirmations + notices > 1) lines.push(`#### ${priorityLabel[priority]}（${count}）`, '')
     for (const item of previous) {
       const note = item.decision?.action === 'defer' ? ` 暂缓原因　${reviewProse(item.decision.note)}` : ''
       lines.push(`**上次审校 · ${formatSectionLabel(item.section)}**　${reviewProse(item.reason)}${note}`, '',
@@ -636,10 +673,12 @@ export function renderPrBody(input: PrBodyInput): string {
       const id = todo.reviewId ? ` · \`${todo.reviewId}\`` : ''
       const location = reviewLocation(todo, input)
       const checkHeading = todo.zhLocation?.approximate && review?.origin === 'fallback'
+      const compare = checkHeading && todo.possibleZhAnchor && todo.enLocation
       let reason = review && !checkHeading ? reviewProse(review.reason) : writerContext(todo)
       if (review?.check?.rule === 'placeholder') reason = reason.replace('$1$2', '`$1$2`')
       const label = findingLabel(todo)
-      lines.push(`**${location}${label ? ' · ' + label : ''}**　${reason}`, '')
+      if (compare) showSectionComparison(lines, todo, input, location)
+      else lines.push(`**${location}${label ? ' · ' + label : ''}**　${reason}`, '')
       if (review?.verdict === 'localized') lines.push('请确认是否保留中国站的差异。', '')
       if (review?.evidence) {
         for (const quote of review.evidence) lines.push(`> ${reviewProse(quote.replace(/^#{1,6}\s+/, '').replaceAll('**', ''))}`, '')
@@ -650,8 +689,9 @@ export function renderPrBody(input: PrBodyInput): string {
         lines.push('**建议修改（未写入）**', '', `> ${suggestion}`, '')
       }
       const anchorTag = todo.sectionAnchor ? ` · ${formatSectionLabel(todo.sectionAnchor)}` : ''
-      const context = review && !checkHeading ? writerContext(todo) : ''
-      const summary = priority === 'notice' || viaApproval.has(todo.reviewId ?? '') ? '查看对照和检查依据' : '查看证据和处理命令'
+      const context = review && !checkHeading && writerContext(todo) !== review.reason ? writerContext(todo) : ''
+      const summary = compare ? '查看中英文小节和检查依据'
+        : priority === 'notice' || viaApproval.has(todo.reviewId ?? '') ? '查看对照和检查依据' : '查看证据和处理命令'
       lines.push('<details>', `<summary>${summary}</summary>`, '')
       if (context) lines.push(context, '')
       const trace = `（\`${todo.kind}\`${anchorTag}${id}）`
@@ -674,15 +714,7 @@ export function renderPrBody(input: PrBodyInput): string {
       const hasZhCurrent = todo.zhCurrent !== undefined && todo.zhCurrent.trim().length > 0
       const hasZhCandidate = todo.zhCandidate !== undefined && todo.zhCandidate.trim().length > 0
       if (hasZhCurrent) {
-        lines.push(formatIndentedEvidence(todo.possibleZhAnchor ? '可能对应的中文' : '原中文', todo.zhCurrent!))
-      }
-      if (todo.exampleComparison) {
-        const { channel, zh, en } = todo.exampleComparison
-        const diff = buildSingleFileEnglishDiff(zh, en, 'example')
-        if (diff) {
-          const label = channel === 'next' ? 'UAT' : 'Prod'
-          lines.push(formatIndentedEvidence(`代码差异示例（− 可能对应的中文，+ ${label} 英文）`, diff.unifiedDiff))
-        }
+        lines.push(formatIndentedEvidence(todo.possibleZhAnchor ? '当前中文' : '原中文', todo.zhCurrent!))
       }
       if (todo.autoApplied === 'removed') {
         lines.push('  - 更新后中文：（已同步删除）')
@@ -694,7 +726,7 @@ export function renderPrBody(input: PrBodyInput): string {
         }
       } else if (hasZhCandidate) {
         lines.push(formatIndentedEvidence(todo.kind === 'content-check' ? '当前中文' : '候选建议', todo.zhCandidate!))
-      } else if (hasZhCurrent && todo.kind !== 'ui-term') {
+      } else if (!compare && hasZhCurrent && todo.kind !== 'ui-term') {
         lines.push('  - 更新后中文：（未自动改写，已逐字保留，请按需人工调整）')
       }
       if (review && todo.reviewId) decisionStep(lines, input.pageId, todo.reviewId, review, viaApproval.has(todo.reviewId))
@@ -712,8 +744,8 @@ export function renderPrBody(input: PrBodyInput): string {
     '确认无误后，请在 **Files changed → Review changes → Approve → Submit review** 批准最新提交。有新提交时需要重新审校。', '',
     '<details>', '<summary>查看来源和自动检查</summary>', '',
     `- ${modeLabel}（${sanitizeInline(manualLabel)}）· \`${sanitizeInline(input.pageId)}\``,
-    `- ${enVersionLine}`,
-    `- ${channelStatusLine}`,
+    `- 英文原文　${enVersionLine}`,
+    `- 中文页面　${channelStatusLine}`,
     `- ${checkBadges.join(' · ')}`, '',
     '自动检查覆盖格式、保护规则和部分内容问题。仍请人工核对事实和表述。', '',
     '</details>', '',

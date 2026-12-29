@@ -109,7 +109,7 @@ For `translate/zh-guides-*` PRs into `master`, start with the summary and follow
 | 仅提醒 | Review potential regional differences, uncertain passages, section links, examples and historical issues. You can approve without recording each reminder. | Advisory |
 | 初判已同步 | This count summarizes matching passages. Check any drafted text in Files changed. | No separate decision |
 
-If drafting would reduce the number of Chinese paragraphs, the scheduler preserves them for confirmation. Check adjacent sections before moving or deleting an explanation. A link marked **可能对应** points to a likely older heading and leaves the original anchor intact. When the English change only adds an alternative already listed in Chinese, the draft can reuse that wording.
+If drafting would reduce the number of Chinese paragraphs, the scheduler preserves them for confirmation. Check adjacent sections before moving or deleting an explanation. When headings have different anchors, follow **建议查看** to the Chinese section and check that it covers the same topic as the linked English section. Compare the examples for the specified release. Update the Chinese text if needed and keep existing links intact. If no section is suggested, search the Chinese page before adding content. When the English change only adds an alternative already listed in Chinese, the draft can reuse that wording.
 
 The scheduler preserves protected Chinese text. It can ask the configured draft provider for a separate, read-only assessment of retained prose. Model-only concerns and an unavailable assessment are advisory. The draft count excludes review requests. Suggestions in the description have not been applied.
 

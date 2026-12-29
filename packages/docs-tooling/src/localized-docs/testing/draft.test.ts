@@ -247,12 +247,35 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     expect(result.updatedBaseline.review_state?.items).toMatchObject([{
       section: 'create-searchiterator', verdict: 'uncertain', zh_section_sha256: null,
     }])
-    expect(body).toContain('可能对应 · 创建 Search Iterator')
+    const visible = body.split('<details>')[0]
+    expect(visible).toContain('建议查看')
+    expect(visible).toContain('中文 · 创建 Search Iterator')
+    expect(visible).toContain('英文 · Create SearchIterator')
+    expect(visible).toContain('中文 Python 示例需要更新吗？')
+    expect(visible).toContain('英文下一版（UAT）')
+    expect(visible).toContain('当前中文')
+    expect(visible).toContain('client.search_iterator(search_params=params)')
+    expect(visible).toContain('client.search_iterator()')
+    expect(body).not.toMatch(/可能对应|可能核对|− |@@ -/)
+    expect(visible).not.toMatch(/锚点|heading-rename|create-searchiterator/)
     expect(body).not.toContain('找不到对应的中文小节')
-    expect(body).toContain('UAT')
-    expect(body).toContain('+client.search_iterator(search_params=params)')
-    expect(body).toContain('-client.search_iterator()')
     expect(body).not.toContain('collection.search_iterator()')
+  })
+
+  it('puts the decision and the one extra Python setting above the fold', async () => {
+    const heading = '# Search\n\n## SearchIterator\\{#searchiterator}\n\n'
+    const local = 'client.search_iterator(\n    batch_size=50,\n)'
+    const setting = 'search_params={"metric_type": "L2"},'
+    const next = local.replace('    batch_size', '    ' + setting + '\n    batch_size')
+    const zh = '# 搜索\n\n## 迭代器\\{#search-iterator}\n\n' + tab(local) + '\n'
+    const { body, result } = await draftChange(heading + tab('old()') + '\n', heading + split('old()', next) + '\n', zh)
+    const visible = body.split('<details>')[0]
+    expect(visible).toContain('中文 Python 示例也需要设置 `search_params` 吗？')
+    expect(visible).toContain('英文下一版（UAT）比当前中文示例多了这一行')
+    expect(visible).toContain(setting)
+    expect(visible).not.toMatch(/batch_size|old\(\)|可能对应/)
+    expect(result.updatedBaseline.review_state?.items[0].reason).toContain('search_params')
+    expect(result.candidateSourceMd).toBe(zh)
   })
 
   it.each([
@@ -265,7 +288,7 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     const { result, body } = await draftChange(before, before.replace('Old.', 'New.'), zh)
     expect(result.candidateSourceMd).toBe(zh)
     expect(result.todos[0].possibleZhAnchor).toBeUndefined()
-    expect(body).toContain('找不到对应的中文小节')
+    expect(body).toContain('无法自动定位中文小节')
   })
 
   it('omits code comparisons for repeated tabs or an already updated example', async () => {
@@ -276,7 +299,7 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
       const zh = '# 搜索\n\n## 创建\\{#create-search-iterator}\n\n' + examples + '\n'
       const { result, body } = await draftChange(before, after, zh)
       expect(result.todos[0].possibleZhAnchor).toBe('create-search-iterator')
-      expect(body).not.toContain('代码差异示例')
+      expect(body).not.toContain('中文 Python 示例需要更新吗？')
     }
   })
 
@@ -294,9 +317,9 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
       expect(result.updatedBaseline.review_state?.items[0]).toMatchObject({
         section: 'set-flags', verdict: 'uncertain', zh_section_sha256: null,
       })
-      if (tied) expect(body).not.toContain('可能对应')
+      if (tied) expect(body).not.toContain('建议查看')
       else {
-        expect(body).toContain('可能对应 · 字段')
+        expect(body).toContain('中文 · 字段')
         expect(body).toContain(section)
         expect(body).not.toContain('schema.add_field')
       }
@@ -929,9 +952,12 @@ Click <UI>Save</UI> now and \`{{var.token}}\`.
       expect(result.todos.find(t => t.kind === 'heading-rename')?.sectionAnchor).toBe('custom-groups')
       if (ambiguous) {
         expect(body).not.toContain('source.md?plain=1#L')
-        expect(body).toContain('找不到对应的中文小节')
+        expect(body).toContain('无法自动定位中文小节')
       } else {
-        expect(body).toContain('可能对应')
+        expect(body).toContain('建议查看')
+        expect(body).toContain('中文 · 权限组')
+        expect(body).toContain('英文 · Custom groups')
+        expect(body).toContain('delete-entities.md?plain=1#L3)')
         expect(body).toContain('source.md?plain=1#L3)')
         expect(body).not.toContain('找不到对应的中文小节')
       }
