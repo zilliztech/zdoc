@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "de52fa9c6159c3e185518270b22df609876c9b674f7519ecc46dc614925c401e",
+    "source_sha256": "d6af1679de912783d2b95e40fc8252b2f23b53e6b1aed401a80a55ca64e2fbe6",
     "reviewed_pr": 1,
     "updated_at": "2026-12-29T00:11:37.863Z"
   },
@@ -1140,8 +1140,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
-      "sha256": "d0d1d4fe342aa3ecc9dcedde7742759f8e6c49ad04e34e29eff4ad8a20c06fcb"
+      "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+      "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
     },
     "items": [
       {
@@ -1159,7 +1159,11 @@
           "rule": "prose-loss",
           "scope": "changed"
         },
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "fixed",
+          "note": "已还原 Current 原有说明、表格和八种语言的代码标签，并在 Next 保留旧链接、独立标题、完整示例与结果表。"
+        }
       },
       {
         "id": "c8779f2c9bc8",
@@ -1171,7 +1175,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "Python 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "844d031944c8",
@@ -1183,7 +1191,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "Java 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "6e22303ce5bd",
@@ -1195,7 +1207,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "Go 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "4fb0f72fa93c",
@@ -1207,7 +1223,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "Rust 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "e84f22fb28cc",
@@ -1219,7 +1239,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "C++ 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "af43ee1455ac",
@@ -1231,7 +1255,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "Node.js 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "22ba199a04e0",
@@ -1243,7 +1271,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "C# 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       },
       {
         "id": "62eca7215870",
@@ -1255,7 +1287,11 @@
           "sha256": "b99d874e5a1299bf8a9ef836a37c2d7371949cd48e1bafe383cde7f555bf0ec8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6"
+        "zh_section_sha256": "a48887e3567723df8c7714b946119bed48f042f4b0d73f4c45c01fe8220921e6",
+        "decision": {
+          "action": "verified",
+          "note": "cURL 原有 category IS NULL 示例保留在 Current 的代码标签中，结果对应 ID 2。Next 按锁定英文改用 embedding IS NULL，结果对应 ID 3。"
+        }
       }
     ]
   }

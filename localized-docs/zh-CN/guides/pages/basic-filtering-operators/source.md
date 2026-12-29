@@ -1457,6 +1457,21 @@ filter='NOT color == "green"'
 
 ### 示例：查找字段值缺失或已有值的实体\{#example-find-entities-with-missing-or-available-values}
 
+假设集合 `products` 已建立索引并加载。集合包含名为 `id` 的 `INT64` 主键字段、允许 NULL 值的 `VARCHAR` 字段 `category`，以及允许 NULL 值的三维 `FLOAT_VECTOR` 字段 `embedding`。集合中已有以下实体：
+
+| `id` | `category` | `embedding` |
+| --- | --- | --- |
+| `1` | `"book"` | `[0.1, 0.2, 0.3]` |
+| `2` | NULL | `[0.4, 0.5, 0.6]` |
+| `3` | `"book"` | NULL |
+
+此处省略集合创建和数据插入步骤。有关这些步骤，请参阅[可空字段](./nullable-fields)。
+
+以下示例使用 `category IS NULL` 查找未设置分类的 Entity，返回 ID `2`。如需查找尚未生成向量的 Entity，请将过滤条件替换为 `embedding IS NULL`，此时返回 ID `3`。请根据您的集群配置调整连接设置。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+<TabItem value='python'>
+
 ```python
 from pymilvus import MilvusClient
 
@@ -1471,6 +1486,10 @@ results = client.query(
 print(sorted(entity["id"] for entity in results))
 # Expected: [2]
 ```
+
+</TabItem>
+
+<TabItem value='java'>
 
 ```java
 import io.milvus.v2.client.ConnectConfig;
@@ -1492,6 +1511,10 @@ QueryReq queryReq = QueryReq.builder()
 QueryResp queryResp = client.query(queryReq);
 System.out.println(queryResp.getQueryResults());
 ```
+
+</TabItem>
+
+<TabItem value='go'>
 
 ```go
 import (
@@ -1529,6 +1552,10 @@ fmt.Println(result)
 // Expected: [2]
 ```
 
+</TabItem>
+
+<TabItem value='rust'>
+
 ```rust
 use milvus::v2::prelude::*;
 
@@ -1548,6 +1575,10 @@ for row in response.results().rows()? {
     println!("{:?}", row.get_i64("id")?);
 }
 ```
+
+</TabItem>
+
+<TabItem value='c++'>
 
 ```c++
 #include <iostream>
@@ -1575,6 +1606,10 @@ if (!status.IsOk()) {
 }
 ```
 
+</TabItem>
+
+<TabItem value='javascript'>
+
 ```javascript
 import { MilvusClient } from "@zilliz/milvus2-sdk-node";
 
@@ -1588,6 +1623,10 @@ const results = await client.query({
 });
 console.log(results);
 ```
+
+</TabItem>
+
+<TabItem value='csharp'>
 
 ```csharp
 using Milvus.Client.V2;
@@ -1620,6 +1659,10 @@ for (int i = 0; i < results.RowCount; i++)
 // 2
 ```
 
+</TabItem>
+
+<TabItem value='bash'>
+
 ```bash
 curl -X 'POST' \
   'YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/query' \
@@ -1634,49 +1677,6 @@ curl -X 'POST' \
   }'
 ```
 
-假设集合 `products` 已建立索引并加载。集合包含名为 `id` 的 `INT64` 主键字段、允许 NULL 值的 `VARCHAR` 字段 `category`，以及允许 NULL 值的三维 `FLOAT_VECTOR` 字段 `embedding`。集合中已有以下实体：
-
-| `id` | `category` | `embedding` |
-| --- | --- | --- |
-| `1` | `"book"` | `[0.1, 0.2, 0.3]` |
-| `2` | NULL | `[0.4, 0.5, 0.6]` |
-| `3` | `"book"` | NULL |
-
-此处省略集合创建和数据插入步骤。有关这些步骤，请参阅可空字段。
-
-要查找尚未生成向量的实体，请使用 `embedding IS NULL` 进行查询。请根据你的服务配置调整连接设置。
-
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
-<TabItem value='python'>
-
-</TabItem>
-
-<TabItem value='java'>
-
-</TabItem>
-
-<TabItem value='go'>
-
-</TabItem>
-
-<TabItem value='rust'>
-
-</TabItem>
-
-<TabItem value='c++'>
-
-</TabItem>
-
-<TabItem value='javascript'>
-
-</TabItem>
-
-<TabItem value='csharp'>
-
-</TabItem>
-
-<TabItem value='bash'>
-
 </TabItem>
 </Tabs>
 
@@ -1690,11 +1690,16 @@ curl -X 'POST' \
 | `embedding IS NOT NULL` | `1`、`2` | 查找已有向量的实体 |
 | `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 查找两个字段均已有值的实体 |
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<a id="example-find-entities-with-missing-or-available-values"></a>
+<a id="Example-Find-entities-with-missing-or-available-values"></a>
+
 ### 示例：查找缺少向量的 Entity\{#example-find-entities-with-missing-vectors}
 
 假设您在生成产品向量之前将产品添加到 Collection 中。在本示例中，`products` Collection 已建立索引并加载。它包含一个名为 `id` 的 `INT64` 主键、一个名为 `category` 的可空 `VARCHAR` 字段，以及一个名为 `embedding` 的可空三维 `FLOAT_VECTOR` 字段。下表展示了哪些产品已有向量。
-
-</NextChannel>
 
 | `id` | `category` | `embedding` |
 | --- | --- | --- |
@@ -1704,17 +1709,7 @@ curl -X 'POST' \
 
 此处省略了 Collection 创建和数据插入步骤。有关这些步骤，请参见[可空字段](./nullable-fields)。
 
-<NextChannel action="exclude">
-
-要查找仍需要生成 Embedding 的 Entity，请查询 `embedding IS NULL`。请根据您的服务器调整连接设置。
-
-</NextChannel>
-
-<NextChannel action="include">
-
 要查找仍需要向量的产品，请使用筛选条件 `embedding IS NULL` 调用 `query()`。请将 `embedding` 替换为您的向量字段名称，并根据您的服务器调整连接设置。在本示例中，查询会返回 ID `3`，因为该产品的向量为 NULL。
-
-</NextChannel>
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 
@@ -1939,9 +1934,7 @@ curl -X 'POST' \
 | `embedding IS NOT NULL` | `1`, `2` | 查找有向量的 Entity |
 | `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 查找同时具有这两个值的 Entity |
 
-<NextChannel action="include">
-
-如果每个产品有多个分块，并且每个分块存储自己的向量，请使用 [StructArray 过滤器查找缺少分块向量的产品](./struct-array-filtering#find-entities-with-missing-vectors-in-structarray-elements)。
+如果每个产品包含多个分块，且每个分块都存有独立的向量，请使用 [StructArray 元素级过滤](./struct-array-filtering#null-values-in-element-level-predicates) 查找缺少分块向量的产品。
 
 </NextChannel>
 
@@ -1960,7 +1953,7 @@ curl -X 'POST' \
 | --- | --- |
 | `VARCHAR` | 空字符串 `""` 是非 NULL 值。 |
 | `JSON` | 整个字段的值为 NULL 时，匹配 `IS NULL`。`{"category": null}` 这样的 JSON 对象是非 NULL 值，即使其中某个键的值为 NULL。 |
-| `ARRAY` | 整个字段的值为 NULL 时，匹配 `IS NULL`。数组元素不能为 NULL，且 `IS NULL` / `IS NOT NULL` 不支持 `tags[0]` 这样的数组元素访问。请参阅 [Array 类型](./use-array-fields)。 |
+| `ARRAY` | 整个字段的值为 NULL 时，匹配 `IS NULL`。`IS NULL` / `IS NOT NULL` 不支持 `tags[0]` 这样的数组元素访问。请参阅 [Array 类型](./use-array-fields)。 |
 | 普通向量类型 | NULL 表示向量值缺失。各分量均为零的向量不是 NULL。 |
 
 对于定义为 `nullable=False` 的受支持字段，`IS NULL` 不匹配任何实体，`IS NOT NULL` 匹配所有可见实体。过滤表达式中的其他条件仍然生效。
