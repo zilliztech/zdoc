@@ -476,3 +476,61 @@ it('selects the last English Guides candidate across repeated pins, no-write syn
   jobs.set(42, [syncJob(42, 'failure')])
   await expect(selectBatchFetchRun(git)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
 })
+
+it('crosses a failed site validation only with complete pre-merge proof on both reads', async () => {
+  const {latestGuidesRun, selectBatchFetchRun, isGitRun, syncPath, syncId, syncJob, publishStep, uploadStep} =
+    await import('../../adapters/updates/guides-run-metadata')
+  const workflow = await readFile(new URL('../../../../../../.github/workflows/sync-master-tooling-to-dev.yml', import.meta.url), 'utf8')
+  const names = Array.from(workflow.matchAll(/^      - name: (.+)$/gm), match => match[1])
+  const actor = {id: 7}, repository = {id: 660446555, full_name: 'zilliztech/zdoc'}
+  const run = {workflow_id: syncId, path: syncPath, head_branch: 'master', head_sha: 'a'.repeat(40),
+    name: 'sync master tooling to dev', actor, triggering_actor: actor, repository, head_repository: repository,
+    id: 51, event: 'push', run_attempt: 1, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 2000).toISOString()}
+  const prior = {...run, id: 50, conclusion: 'success', updated_at: new Date(now + 1000).toISOString()}
+  const steps = ['Set up job', ...names, 'Post Set up Node.js', 'Post Install candidate tooling',
+    'Post Check out workflow tooling', 'Complete job'].map((name, i) => ({
+    name, status: 'completed', number: i < 20 ? i + 1 : i + 18,
+    conclusion: i === 13 ? 'failure' : [4, 6, 14, 15, 16, 17, 18, 19, 20].includes(i) ? 'skipped' : 'success',
+  }))
+  const failed = {id: 101, name: syncJob, workflow_name: run.name, run_id: run.id, run_attempt: 1,
+    head_branch: 'master', head_sha: run.head_sha, status: 'completed', conclusion: 'failure', steps}
+  const published = {...failed, run_id: prior.id, id: 100, conclusion: 'success',
+    steps: [publishStep, uploadStep].map(name => ({name, conclusion: 'success'}))}
+  function timeline(row = run, jobs = [failed]) {
+    return {
+      async zip(): Promise<Uint8Array> {throw Error('Unexpected archive read')},
+      async get(path: string) {
+        if (path.endsWith('/branches/master')) return {name: 'master', protected: true}
+        if (path.includes('/workflows/')) {
+          const rows = path.includes('sync-master-tooling') ? [row, prior] : []
+          return {total_count: rows.length, workflow_runs: rows}
+        }
+        const rows = path.includes('/runs/51/') ? jobs : [published]
+        return {total_count: rows.length, jobs: rows}
+      },
+    }
+  }
+  for (const event of ['push', 'schedule']) {
+    const api = timeline({...run, event})
+    expect(isGitRun({...run, event})).toBe(false)
+    expect(await selectBatchFetchRun(api)).toEqual(prior)
+    expect(await latestGuidesRun(api, prior, now)).toBe(true)
+  }
+  const change = (index: number, patch: Partial<typeof steps[number]>) =>
+    steps.map((s, i) => i === index ? {...s, ...patch} : s)
+  const invalid = [
+    ...[{run_attempt: 2}, {conclusion: 'cancelled'}, {triggering_actor: {id: 8}}, {head_repository: {id: 8, full_name: 'fork/zdoc'}},
+      {event: 'pull_request'}, {status: 'queued'}].map(patch => timeline({...run, ...patch})),
+    timeline(run, []), timeline(run, [failed, {...failed, id: 102}]),
+    ...[{head_sha: 'b'.repeat(40)}, {run_attempt: 2}, {run_id: 52}, {name: 'other'}, {status: 'in_progress'},
+      {conclusion: 'success'}, {head_branch: 'dev'}].map(patch => timeline(run, [{...failed, ...patch}])),
+    ...[steps.slice(0, 18), [...steps, steps[17]], change(13, {conclusion: 'success'}), change(14, {conclusion: 'success'}),
+      change(16, {status: 'queued'}), change(17, {number: 15}), change(17, {conclusion: 'failure'}),
+      change(17, {conclusion: 'success'}), change(18, {conclusion: 'success'}), change(19, {name: 'Unknown writer'})]
+      .map(steps => timeline(run, [{...failed, steps}])),
+  ]
+  for (const api of invalid) {
+    await expect(selectBatchFetchRun(api)).rejects.toThrow()
+    expect(await latestGuidesRun(api, prior, now)).toBe(false)
+  }
+})

@@ -292,7 +292,7 @@ import {BATCH_METADATA_READ_LIMIT, type SkippedPublication} from './batch-collec
 import {gitCandidate, gitPublicationWindow} from './git-publication-binding'
 import {latestBatchFetchRunPath, isGitRun, batchSelectionArtifact, latestGuidesRun, sameBatchFetchRun, selectBatchFetchRun, guidesScanWindow, successfulJob} from './guides-run-metadata'
 import {coordinatorBodyReader, LifecycleHttpError} from './guides-lifecycle-transport'
-import {replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-broker'
+import {historyReadBudget, replayMetadataReader, type ReplayMetadataRow} from './guides-metadata-broker'
 
 const batchPinSha = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value) && !/^0+$/.test(value)
 const batchMasterProtectedExact = new Set([
@@ -457,9 +457,10 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   const raw = replay === undefined ? undefined : replayMetadataReader(replay, 'final')
   const read = coordinatorBodyReader(process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN ?? '', signal, {includeMilvusPins: true})
   let count = 0, total = 0
+  let history: ReturnType<typeof historyReadBudget> | undefined
   const api: ReadonlyGitHub = {async get(path) {
     signal?.throwIfAborted()
-    if (++count > BATCH_METADATA_READ_LIMIT) throw Error('BATCH_FINAL_METADATA_LIMIT')
+    if (history ? !history(path) : ++count > BATCH_METADATA_READ_LIMIT) throw Error('BATCH_FINAL_METADATA_LIMIT')
     const bytes = raw ? await raw.read(path) : await read(path, 16 * 1024 * 1024, 30_000)
     total += bytes.length
     if (total > 64 * 1024 * 1024) throw Error('BATCH_FINAL_METADATA_LIMIT')
@@ -499,7 +500,7 @@ export async function verifyBatchFinalFreshness(expected: {scanStartMs: number; 
   if (!scan || !Number.isSafeInteger(now) || now - scan.start > 36 * 3600_000 || scan.start - now > 5 * 60_000) throw Error('BATCH_FRESHNESS_EXPIRED')
   // The independent history scan re-reads jobs already seen during selection.
   // Bound each pass separately and keep the same cumulative byte limit and deadline.
-  count = 0
+  history = historyReadBudget()
   if (!await latestGuidesRun(api, run, scan.start) || seen.size !== pending.size) throw Error('BATCH_FINAL_HISTORY_CHANGED')
   await checkBatchPinsForwardFreshness(api, expected.pins, replay)
   raw?.finish(); signal?.throwIfAborted()

@@ -8,7 +8,7 @@ import { request as httpsRequest } from 'node:https'
 import type { AddressInfo } from 'node:net'
 import { PassThrough, Readable, type Writable } from 'node:stream'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { replayMetadataReader, serveGuidesMetadata, serveReplayGuidesMetadata } from '../../adapters/updates/guides-metadata-broker'
+import { historyReadBudget, replayMetadataReader, serveGuidesMetadata, serveReplayGuidesMetadata } from '../../adapters/updates/guides-metadata-broker'
 
 vi.mock('node:https', async original => ({...await original<typeof import('node:https')>(), request: vi.fn()}))
 // Every case here drives a real child node process that compiles production adapters
@@ -130,8 +130,41 @@ it('reserves two bounded passes only for final revalidation', () => {
   const row = {path: repository, bytes: 2, sha256: createHash('sha256').update('{}').digest('hex'), base64: 'e30='}
   expect(() => replayMetadataReader(Array(100).fill(row))).not.toThrow()
   expect(() => replayMetadataReader(Array(101).fill(row))).toThrow('BATCH_REPLAY_METADATA_INVALID')
-  expect(() => replayMetadataReader(Array(200).fill(row), 'final')).not.toThrow()
-  expect(() => replayMetadataReader(Array(201).fill(row), 'final')).toThrow('BATCH_REPLAY_METADATA_INVALID')
+  expect(() => replayMetadataReader(Array(150).fill(row), 'history')).not.toThrow()
+  expect(() => replayMetadataReader(Array(151).fill(row), 'history')).toThrow('BATCH_REPLAY_METADATA_INVALID')
+  expect(() => replayMetadataReader(Array(250).fill(row), 'final')).not.toThrow()
+  expect(() => replayMetadataReader(Array(251).fill(row), 'final')).toThrow('BATCH_REPLAY_METADATA_INVALID')
+})
+
+it('reserves extra reads only for authenticated history continuation paths', () => {
+  const allow = historyReadBudget()
+  const page = paths[4].replace('&page=1', '&page=2')
+  const dispatch = repository + '/actions/runs?event=workflow_dispatch&created=%3E%3D2026-12-21&per_page=100&page=10&exclude_pull_requests=true'
+  for (let i = 0; i < 100; i++) expect(allow(paths[4])).toBe(true)
+  for (let i = 0; i < 50; i++) expect(allow(i % 2 ? page : dispatch)).toBe(true)
+  expect(allow(page)).toBe(false)
+  for (const path of [paths[4], paths[2].replace('&page=1', '&page=2'), page.replace('zdoc', 'fork'),
+    page.replace('page=2', 'page=11'), dispatch.replace('true', 'false')]) {
+    const check = historyReadBudget()
+    for (let i = 0; i < 100; i++) check(repository)
+    expect(check(path)).toBe(false)
+  }
+})
+
+it('keeps high sequence numbers distinct from errors on the worker pipe', async () => {
+  const child = launchReader(Array(130).fill(repository))
+  try {
+    for (let id = 1; id <= 130; id++) {
+      await once(child.requests, 'data')
+      const header = Buffer.alloc(5)
+      header[0] = id
+      header.writeInt32BE(id === 130 ? -403 : 2, 1)
+      child.replies.write(id === 130 ? header : Buffer.concat([header, Buffer.from('{}')]))
+    }
+    const result = await child.result
+    expect(result.values).toHaveLength(129)
+    expect(result.failure).toBe('GitHub lifecycle read failed (HTTP 403)')
+  } finally { child.requests.destroy(); child.replies.end() }
 })
 
 it('replays exact raw bodies through the real worker FD4/5 reader and rejects manifest order and digests', async () => {
