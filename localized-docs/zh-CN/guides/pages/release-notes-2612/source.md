@@ -15,7 +15,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## Dedicated 集群现已支持 Milvus 3.0 正式版\{#milvus-30-is-generally-available-for-dedicated-clusters}
+        ## Dedicated 集群现已支持 Milvus 3.0 正式版\{#milvus-30-is-generally-available-for-dedicated-clusters}\{#milvus-30-is-generally-available-for-dedicated-clusters}
 
         在 Zilliz Cloud 上自助创建符合条件的 Dedicated 集群时，您现在只能选择 Milvus 3.0。
 
@@ -25,7 +25,7 @@ description: "(placeholder)"
 
         - <strong>全球集群兼容性。</strong>全球集群现已兼容 Milvus 3.0.x。更多内容，可以查看[全球集群说明](./global-cluster-explained)。
 
-        ## Milvus 3.0 备份包含已构建的 Index 文件\{#milvus-30-backups-include-built-index-files}
+        ## Milvus 3.0 备份包含已构建的 Index 文件\{#milvus-30-backups-include-built-index-files}\{#milvus-30-backups-include-built-index-files}
 
         Milvus 3.0 的每份新备份都包含数据、Index 定义和已构建的 Index 文件。备份时无法排除 Index 文件。
 
@@ -49,7 +49,7 @@ description: "(placeholder)"
 
     <div>
 
-        ## 使用服务账号管理应用身份和 API 密钥\{#manage-application-identities-and-api-keys-with-service-accounts}
+        ## 使用服务账号管理应用身份和 API 密钥\{#manage-application-identities-and-api-keys-with-service-accounts}\{#manage-application-identities-and-api-keys-with-service-accounts}
 
         您可以为应用和自动化脚本创建服务账号，为账号分配 Role，并独立于个人用户管理应用的 API 密钥。
 
@@ -63,7 +63,7 @@ description: "(placeholder)"
 
         更多内容，可以查看[管理服务账号](./manage-service-accounts)和[API 密钥](./manage-api-keys)。
 
-        ## 创建 Dedicated 集群时选择 Milvus 版本\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
+        ## 创建 Dedicated 集群时选择 Milvus 版本\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}\{#choose-the-milvus-version-when-creating-a-dedicated-cluster}
 
         创建 Dedicated 集群时，可以选择 Milvus 2.6 或已开放的 Milvus 3.0。默认版本会自动选中。
 
@@ -73,7 +73,7 @@ description: "(placeholder)"
 
         更多内容，可以查看[创建按量计费集群](./create-pay-as-you-go-cluster)和[创建包年包月集群](./create-annual-subscription-cluster)。
 
-        ## 下载和自动转发平台审计日志\{#download-and-forward-platform-audit-logs}
+        ## 下载和自动转发平台审计日志\{#download-and-forward-platform-audit-logs}\{#download-and-forward-platform-audit-logs}
 
         您可以下载筛选后的组织平台审计日志，也可以将组织日志持续转发到日志系统。
 
@@ -85,7 +85,7 @@ description: "(placeholder)"
 
         更多内容，可以查看[平台审计日志](/docs/view-activities)。
 
-        ## 监控湖检索型集群和查看用量\{#monitor-lake-search-activity-and-usage}
+        ## 监控湖检索型集群和查看用量\{#monitor-lake-search-activity-and-usage}\{#monitor-lake-search-activity-and-usage}
 
         您可以在控制台查看集群活动，分析单次请求，并下载账单中的计算用量明细。
 
@@ -104,6 +104,16 @@ description: "(placeholder)"
         在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，并允许单个 Struct 元素的可空子字段包含空值。也可以为现有 StructArray 新增可空子字段，或删除已有子字段。
 
         可创建运行 Milvus 3.0 的 Dedicated 集群，或将符合条件的 Dedicated 集群升级至 Milvus 3.0。更多内容，可以查看[StructArray 限制](/docs/struct-array-limits)。
+
+        ## BYOC 加密、存储和迁移\{#byoc-encryption-storage-and-migration}\{#byoc-encryption-storage-and-migration}
+
+        BYOC 在 Microsoft Azure 上扩展了存储和加密控制，并新增了更多将现有数据导入您的集群的方式。
+
+        - **Microsoft Azure 上的按集群存储。** 创建 Dedicated BYOC 集群时，请使用 Terraform Provider 的 `bucket_info` 设置来指定已有的 Azure Blob Storage 容器。详情请参见[使用自定义存储桶](/docs/byoc/use-custom-bucket-azure)。
+
+        - **Vector Transport Service**：将 Qdrant、Chroma 或 Elasticsearch 中的向量数据迁移到 BYOC 集群。
+
+        - **External Volume 导入与迁移。**通过控制台或 REST API 从 External Volume 导入数据，或使用控制台迁移存储在 External Volume 中的 Milvus 备份文件。有关存储卷配置，请参见 [External Volumes](/docs/byoc/external-volume)。
 
         ## 功能增强（Enhancements）\{#enhancements}
 
