@@ -34,7 +34,7 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 - **默认值**：ARRAY 字段不支持默认值。不过，您可以将 `nullable=True` 设置为允许整个数组字段为 `NULL`，也可以设置 `element_nullable=True` 来允许非 null 数组中的单个元素为 `NULL`。详情请参阅 [Nullable 字段](./nullable-fields) 和 [ARRAY 字段中的 Nullable 元素](#nullable-elements-in-array-fields)。
 
-- <strong>数据类型：</strong>ARRAY 字段中的所有元素必须具有相同的数据类型，该类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的除 `JSON` 以外的任何标量数据类型。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参阅 [StructArray](./create-struct-array)。顶层 ARRAY 字段不能保存向量或嵌套数组，其元素也不能单独为 null；这些形式仅在 StructArray 字段内的子字段中可用。
+- <strong>数据类型：</strong>ARRAY 字段中的所有元素必须具有相同的数据类型，该类型由 `element_type` 参数定义。当 `element_type` 设置为 `VARCHAR` 时，您还必须指定 `max_length`，它定义了每个数组元素允许的最大字节数。`element_type` 接受 Zilliz Cloud 支持的除 `JSON` 以外的任何标量数据类型。对于 `element_type=STRUCT`，请使用 StructArray 字段并提供 `struct_schema`；详情请参阅 [StructArray](./create-struct-array)。顶层 ARRAY 字段不能存储向量或嵌套数组。
 
 - **数组容量**：ARRAY 字段中的元素数量必须小于或等于创建 Array 时定义的最大容量，该容量由 `max_capacity` 指定。该值必须大于 0，且不得超过 `proxy.maxArrayCapacity`；其默认值为 **4096**。
 
@@ -56,7 +56,17 @@ Array 类型的字段用于存放相同数据类型的一组元素。如下示�
 
 1. 设置 `datatype` 为支持的 Array 数据类型，即 `ARRAY`。
 
+<NextChannel action="exclude">
+
 1. 通过 `element_type` 参数，指定数组中元素的数据类型。该值可以是 Zilliz Cloud clusters 支持的任意标量数据类型，例如 `VARCHAR`、`INT64` 等。同一个 Array 中的所有元素必须是相同的数据类型。对于 `element_type=STRUCT`，请改用 StructArray Field 并提供 `struct_schema`，详情参见[StructArray 概述](./use-array-of-structs)。顶层 Array Field 不能持有向量或嵌套数组，其元素也不能单独为 null；这些形式仅可用于 StructArray Field 内部的子字段。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+1. 通过 `element_type` 参数，指定数组中元素的数据类型。该值可以是 Zilliz Cloud clusters 支持的任意标量数据类型，例如 `VARCHAR`、`INT64` 等。同一个 Array 中的所有元素必须是相同的数据类型。对于 `element_type=STRUCT`，请改用 StructArray Field 并提供 `struct_schema`，详情参见[StructArray 概述](./use-array-of-structs)。顶层 Array Field 不能存储向量或嵌套数组。要允许单层标量数组中的元素为 null，请在创建字段时设置 `element_nullable=True`。
+
+</NextChannel>
 
 1. 通过 `max_capacity` 参数，设置数组的最大容量，即数组中可以包含的最大元素数量。
 
@@ -582,7 +592,7 @@ curl --request POST \
 
 <Admonition type="info" icon="📘" title="说明">
 
-除了插入完整数组外，`ARRAY` 字段还支持 `ARRAY_APPEND` 和 `ARRAY_REMOVE` 部分更新操作符，这两个操作符可在 `upsert` API 上使用。这些操作符使您能够向现有数组追加元素或移除匹配元素，而无需先读取其当前值，从而避免了客户端读取-修改-写入模式。详情请参阅 [在 merge 模式下 upsert Array 字段](./upsert-entities)。
+对于未启用 `element_nullable` 的标量 `ARRAY` 字段，您可以在 Upsert 请求中使用 `ARRAY_APPEND` 追加元素，或使用 `ARRAY_REMOVE` 移除匹配元素，无需先读取数组。对于启用了 `element_nullable=True` 的字段，请使用 `PATH_REPLACE` 或替换整个数组。详情请参阅[在合并模式下对 ARRAY 字段执行 Upsert](./upsert-entities#upsert-array-fields-in-merge-mode)。
 
 </Admonition>
 
@@ -923,8 +933,6 @@ curl --request POST \
 
 <NextChannel action="include">
 
-此外，`ARRAY_CONTAINS`、`ARRAY_CONTAINS_ALL`、`ARRAY_CONTAINS_ANY` 和 `ARRAY_LENGTH` 等高级 Array 过滤操作符进一步增强了查询能力。更多详情，请参阅 [ARRAY 操作符](./array-filtering-operators)。
-
 ## ARRAY 字段中的 Nullable 元素\{#nullable-elements-in-array-fields}
 
 在兼容 Milvus v3.0.x 的集群上，单层标量 `ARRAY` 字段可以通过设置 `element_nullable=True` 来允许 null 元素（在 PyMilvus v3.0.3 及更高版本中为 `element_nullable=True`，在 Go SDK 中为 `WithElementNullable(true)`，在 RESTful API v2 中为 `"elementNullable": true`）。元素可空性独立于字段级 `nullable`：
@@ -946,7 +954,7 @@ curl --request POST \
 
 以下示例创建了一个 Collection，其中包含一个标量 `ARRAY<INT64>` 字段 `ratings`，该字段同时启用了 `nullable=True` 和 `element_nullable=True`。示例仅为向量字段创建索引（元素可为 null 的 `ARRAY` 字段不支持标量索引），并插入了四行数据，分别演示了 null 元素（`[null, 5, 3]`）、空数组（`[]`）、单个 null 元素的数组（`[null]`）以及 null 数组行（`null`）：
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 
 <TabItem value='python'>
 
@@ -989,14 +997,6 @@ data = [
 ]
 
 client.insert(collection_name="nullable_array_demo", data=data)
-```
-
-</TabItem>
-
-<TabItem value='java'>
-
-```java
-// java
 ```
 
 </TabItem>
@@ -1084,14 +1084,6 @@ if err != nil {
 
 </TabItem>
 
-<TabItem value='javascript'>
-
-```javascript
-// nodejs
-```
-
-</TabItem>
-
 <TabItem value='bash'>
 
 ```bash
@@ -1149,9 +1141,9 @@ curl --request POST \
 - **单槽位替换（`PATH_REPLACE`）**：在从零开始的路径 `[index]` 处，使用单槽位操作数替换单个逻辑槽位，包括将非 null 元素更改为 `[None]` / `[null]`，或将 null 槽位更改为非 null 值。若指定了 null 数组行（`null parent`）、超出数组长度的索引（`out of range`）或未恰好包含一个槽位的操作数，则会返回输入错误。
 - **不支持的运算符**：`ARRAY_APPEND` 和 `ARRAY_REMOVE` 不支持用于 `element_nullable=True` 数组字段。
 
-以下示例针对 Entity `pk = 1`，先将 `ratings[1]` 替换为 `null`，再将 `ratings[0]` 替换为 `4`（即将 `[None, 5, 3]` 更改为 `[None, None, 3]`，然后再 `[4, None, 3]`）：
+以下示例更新 `pk = 1` 的 Entity。先将 `ratings[1]` 替换为 `null`，使数组从 `[None, 5, 3]` 变为 `[None, None, 3]`。然后将 `ratings[0]` 替换为 `4`，得到 `[4, None, 3]`。
 
-<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 
 <TabItem value='python'>
 
@@ -1173,14 +1165,6 @@ client.upsert(
     # highlight-next-line
     field_ops={"ratings": FieldOp.path_replace("[0]")},
 )
-```
-
-</TabItem>
-
-<TabItem value='java'>
-
-```java
-// java
 ```
 
 </TabItem>
@@ -1229,14 +1213,6 @@ if err != nil {
     fmt.Println(err.Error())
     // handle error
 }
-```
-
-</TabItem>
-
-<TabItem value='javascript'>
-
-```javascript
-// nodejs
 ```
 
 </TabItem>
