@@ -1,0 +1,96 @@
+name: One-time Guides image read check
+on:
+  push:
+    branches:
+      - diagnostics/guides-s3-read-1229
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    permissions: {}
+    if: >-
+      github.repository == 'zilliztech/zdoc' && github.actor == 'liyun95' &&
+      github.event.created && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify nine fixed public image references with the publication credentials
+        env:
+          AWS_BUCKET: ${{ vars.AWS_BUCKET }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          # Keys from the dev 569a421e1b English Guides image manifests.
+          samples = [
+              ("filtered-search", "ca76a147dc27c4b928684d27b311f2281c5fdc4c95ef7aaa48705d9e341c8a01"),
+              ("filtered-search-iterative", "3c819dde52a727cfbccd1beed35019f5889794efc33759e4ee9eb22f456543d3"),
+              ("multi-tenancy", "9ebdafe5b77fdefa9db6a44518e54032bb8d678efd2b6911df642c923a4e112e"),
+              ("analyzer-overview", "c8eb3a48b76d097bd0a4aaba133e25174b2e8b348645ca6b5a334491c90dddca"),
+              ("manage-collections", "68969b40586e37dca783609c32910aec85272b0c57d88a8d1c2b148853dc90a8"),
+              ("bitmap-index-type", "cb98c77741e110603c84b20f34c1273ba3b902680d68767bc8990d0fc27d8c3d"),
+              ("upsert-entities", "a4dd47f055ed299fb600638f41ef2be283f7984a29236072a76e39eec300588f"),
+              ("use-dense-vector", "d7070dbacf2d4324091b5c94808c9b49140f583259d35e4360ff8e5168fe8ff1"),
+              ("full-text-search", "87421cdfa714907700ceb9768d70ec8a3aebd307d4afb358cdf021f3e3b7f2c0"),
+          ]
+          if os.environ.get("AWS_REGION") != "us-west-2" or os.environ.get("AWS_BUCKET") != "zdoc-images":
+              raise SystemExit("Unexpected publication target")
+          env = {"PATH": os.environ["PATH"], "AWS_EC2_METADATA_DISABLED": "true",
+                 "AWS_MAX_ATTEMPTS": "1", "AWS_CONFIG_FILE": "/dev/null",
+                 "AWS_SHARED_CREDENTIALS_FILE": "/dev/null"}
+          for name in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):
+              if not os.environ.get(name):
+                  raise SystemExit("Publication credentials unavailable")
+              env[name] = os.environ[name]
+
+          def read_one(digest):
+              with tempfile.TemporaryDirectory() as folder:
+                  target = Path(folder) / "image"
+                  try:
+                      call = subprocess.run(
+                          ["aws", "s3api", "get-object", "--bucket", "zdoc-images",
+                           "--region", "us-west-2", "--key", f"shared/{digest}.png",
+                           "--no-cli-pager", "--cli-connect-timeout", "5",
+                           "--cli-read-timeout", "20", str(target)],
+                          env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                          timeout=30, check=False)
+                  except subprocess.TimeoutExpired:
+                      return "TIMEOUT"
+                  except OSError:
+                      return "CLI_UNAVAILABLE"
+                  # Never print the raw response, object bytes or principal.
+                  if call.returncode:
+                      msg = call.stderr
+                      if b"explicit deny in an identity-based policy" in msg and b"s3:GetObject" in msg:
+                          return "IDENTITY_EXPLICIT_DENY"
+                      if b"AccessDenied" in msg:
+                          return "ACCESS_DENIED"
+                      if b"NoSuchKey" in msg:
+                          return "NO_SUCH_KEY"
+                      if b"InvalidAccessKeyId" in msg or b"SignatureDoesNotMatch" in msg:
+                          return "AUTH_ERROR"
+                      return "OTHER_ERROR"
+                  if not target.is_file() or target.stat().st_size > 32 * 1024 * 1024:
+                      return "INVALID_SIZE"
+                  actual = hashlib.sha256(target.read_bytes()).hexdigest()
+                  return "SHA256_OK" if actual == digest else "SHA256_MISMATCH"
+
+          verified = 0
+          for page, digest in samples:
+              result = read_one(digest)
+              print("IMAGE_RESULT", page, digest[:12], result, flush=True)
+              verified += result == "SHA256_OK"
+          print("IMAGES_VERIFIED", verified, "OF", len(samples), flush=True)
+          if verified != len(samples):
+              raise SystemExit(1)
+          PY
