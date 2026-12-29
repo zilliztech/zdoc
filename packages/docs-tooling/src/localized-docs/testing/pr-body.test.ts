@@ -499,7 +499,7 @@ describe('writer-facing review priorities', () => {
     }))
     expect(md).toContain('已起草 4 个翻译单元')
     expect(md).toContain('复核已写入的中文')
-    expect(md).toContain('找不到对应的中文小节')
+    expect(md).toContain('无法自动定位中文小节')
     expect(md).toContain('核对中国站定制代码')
     expect(md).toContain('中英文分段不同')
   })

@@ -24,6 +24,9 @@ import {
   type ChannelScope,
   type ParsedDocStructure,
 } from './sections.ts'
+import { planExampleUpdates } from './example-sync.ts'
+import { verifiedAliases } from './translation-evidence.ts'
+import { reviewExamples, type InspectExamples } from './example-review.ts'
 import { reviewContent } from './content-review.ts'
 import type { PythonSyntaxCheck } from './content-rules.ts'
 import { pendingItems, trackReviews } from './review-state.ts'
@@ -166,6 +169,7 @@ export interface DraftEngineInput {
   contractSupport: LocaleContractSupport
   codeSyncRules?: readonly CodeSyncRule[]
   checkPythonSyntax?: PythonSyntaxCheck
+  inspectExamples?: InspectExamples
   imageMirror?: DraftImageMirror
   reviewedPr?: number
   nowIso?: string
@@ -976,13 +980,18 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     }
   }
 
+  const aliases = parsedBaseEn && parsedCurZh && resolvedBaseline
+    ? verifiedAliases(parsedBaseEn.sections, parsedNewEn.sections, parsedCurZh.sections, resolvedBaseline.sections)
+    : new Map<string, string>()
+
   // 4. Compute 3-way diff
-  const diff = computeThreeWayDiff({
+  const inputs = {
     baseEn: parsedBaseEn,
     newEn: parsedNewEn,
     curZh: parsedCurZh,
     baseline: resolvedBaseline,
-  })
+  }
+  let diff = computeThreeWayDiff(inputs)
 
   if (!diff.isInitialTranslation && !diff.hasSubstantiveChanges) {
     return {
@@ -994,6 +1003,11 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   }
 
   await input.beforeDraft?.()
+  if (input.inspectExamples && parsedBaseEn && parsedCurZh && resolvedBaseline) {
+    const examplePlans = await planExampleUpdates(parsedBaseEn.sections, parsedNewEn.sections, parsedCurZh.sections,
+      resolvedBaseline, aliases, input.inspectExamples, llmProvider, input.codeSyncRules)
+    if (examplePlans.size) diff = computeThreeWayDiff({ ...inputs, examplePlans })
+  }
 
   // 5. 3-tier Code Sync (NEVER passes code to LLM)
   const codeTriplets: AlignedCodeTriplet[] = []
@@ -1432,7 +1446,12 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
         ? sec.curZhSection.blocks.filter(b => b.kind === 'code').length
         : 0
       if (prevBaseSec && prevBaseSec.code_blocks.length === zhCodeCount) {
-        codeBlocksOverrideBySection.set(sec.anchor, [...prevBaseSec.code_blocks])
+        const entries = [...prevBaseSec.code_blocks]
+        if (sec.syncedExample) {
+          const { ordinal, enSha } = sec.syncedExample
+          entries[ordinal] = { ...entries[ordinal], en_sha256: enSha }
+        }
+        codeBlocksOverrideBySection.set(sec.anchor, entries)
       }
       continue
     }
@@ -1446,8 +1465,14 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
     codeBlocksOverrideBySection.set(sec.anchor, entries)
   }
 
+  // Use the original published section hashes under the Chinese keys. Never
+  // rewrite public links or change the English anchor used by the scheduler.
+  const pair = (doc: ParsedDocStructure) => ({
+    ...doc, sections: doc.sections.map(s => aliases.has(s.anchor) ? { ...s, anchor: aliases.get(s.anchor)! } : s),
+  })
+  const pairedEn = pair(parsedNewEn)
   const sections = buildBaselineSections(
-    parsedNewEn,
+    pairedEn,
     parsedCandidateZh.doc,
     customizedFlagsByEnCodeSha,
     customizedOverrideByBlock,
@@ -1507,12 +1532,27 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   ]
 
   const todos = await reviewProtectedChanges(allTodos, llmProvider, newEn.stripped.body)
+  await reviewExamples(todos, llmProvider, input.inspectExamples, codeTriplets, parsedBaseEn, parsedNewEn, parsedCurZh)
   // Deep links target the final file (including front matter and any earlier
   // automatic edits), never a line number relative to the old stripped body.
   const candidate = parsedCandidateZh.doc
   const frontLines = candidate.frontMatterRaw.split('\n').length - 1
+  const sourceLines = newEn.rawMdx.split(/\r?\n/)
   for (const todo of todos) {
-    const exact = candidate.sections.find(s => s.anchor === todo.sectionAnchor)
+    if (todo.enLocation) {
+      // The source link includes front matter and imports stripped before diffing.
+      const heading = parsedNewEn.sections.find(s => s.anchor === todo.sectionAnchor)?.blocks[0]?.raw
+      const index = heading ? sourceLines.indexOf(heading) : -1
+      if (heading && index >= 0 && index === sourceLines.lastIndexOf(heading)) todo.enLocation.line = index + 1
+      if (todo.kind === 'sdk-example' && todo.enAfter) {
+        const offset = newEn.rawMdx.indexOf(todo.enAfter)
+        if (offset >= 0 && offset === newEn.rawMdx.lastIndexOf(todo.enAfter)) {
+          todo.enLocation.line = newEn.rawMdx.slice(0, offset).split('\n').length
+        }
+      }
+    }
+    const localAnchor = aliases.get(todo.sectionAnchor ?? '') ?? todo.sectionAnchor
+    const exact = candidate.sections.find(s => s.anchor === localAnchor)
     const section = exact ?? possibleHeading(candidate, todo)
     if (!section?.blocks[0]) continue
     const target = (todo.autoApplied ? todo.zhCandidate : todo.zhCurrent)?.trim()
@@ -1526,17 +1566,19 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   // Inspect the finished text, including automatic edits and protected
   // examples. Existing observations remain attached to their original input.
   const content = reviewContent({
-    en: parsedNewEn, baseEn: parsedBaseEn, zh: candidate, beforeZh: parsedCurZh,
+    en: pairedEn, baseEn: parsedBaseEn && pair(parsedBaseEn), zh: candidate, beforeZh: parsedCurZh,
     checkPythonSyntax: input.checkPythonSyntax,
   })
   const open = pendingItems(resolvedBaseline)
+  const englishAnchors = new Map([...aliases].map(([en, zh]) => [zh, en]))
   for (const todo of content) {
+    if (todo.sectionAnchor) todo.sectionAnchor = englishAnchors.get(todo.sectionAnchor) ?? todo.sectionAnchor
     const rule = todo.review?.check?.rule
     if (open.some(item => item.section === todo.sectionAnchor && item.check?.rule === rule)) continue
     if (todos.some(t => t.review?.check?.rule === rule && (rule === 'precision' || t.sectionAnchor === todo.sectionAnchor))) continue
     todos.push(todo)
   }
-  trackReviews(updatedBaseline, resolvedBaseline, todos)
+  trackReviews(updatedBaseline, resolvedBaseline, todos, aliases)
 
   const baselineParseCheck = parseBaselineJson(JSON.stringify(updatedBaseline), {
     file: `pages/${pageId}/.baseline.json`,

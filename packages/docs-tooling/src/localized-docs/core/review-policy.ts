@@ -7,10 +7,11 @@ export const checkSchema = z.strictObject({
   rule: z.enum([
     'role-scope', 'privilege-example', 'index-target', 'precision', 'release-status', 'limit', 'capacity',
     'button-effect', 'discount', 'placeholder', 'cluster-options', 'backup-scope', 'product-scope', 'python-syntax',
-    'console-button', 'python-fragment', 'prose-loss',
+    'console-button', 'python-fragment', 'prose-loss', 'search-parameters',
   ]),
   scope: z.enum(['changed', 'related', 'historical']),
-})
+  python_sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+}).refine(check => (check.rule === 'search-parameters') === !!check.python_sha256)
 export type ContentCheck = z.infer<typeof checkSchema>
 export type ReviewPriority = 'fix' | 'confirm' | 'notice' | 'aligned'
 export interface Assessment {
@@ -35,7 +36,7 @@ const policy: Record<ContentCheck['rule'], { affected: Action; historical: Actio
   precision: verify, 'release-status': verify, limit: verify, capacity: verify,
   'button-effect': correction, discount: correction, placeholder: correction, 'cluster-options': correction,
   'backup-scope': correction, 'product-scope': correction, 'python-syntax': correction,
-  'prose-loss': verify, 'console-button': reminder, 'python-fragment': reminder,
+  'prose-loss': verify, 'search-parameters': verify, 'console-button': reminder, 'python-fragment': reminder,
 }
 
 export function reviewPriority(review?: Assessment): ReviewPriority {

@@ -229,6 +229,18 @@ uri = "https://in01-demo.api.gcp-us-west1.zillizcloud.com.cn"
     expect(res.outputRaw).toContain('aws-us-west-2')
   })
 
+  it('does not ask for a decision when a customized example already matches the new English exactly', () => {
+    const baseEn = extractFirstCodeBlock('# Demo\n\n```python\nclient.search(limit=1)\n```\n')
+    const newEn = extractFirstCodeBlock('# Demo\n\n```python\nclient.search(limit=2)\n```\n')
+    const result = syncCodeBlockTriplet({
+      sectionAnchor: '__h1__', blockId: 'b1', channel: 'shared', baseEn, newEn, curZh: newEn,
+      baselineCodeMeta: { lang: 'python', customized_for_zh: true, en_sha256: baseEn.sha256 },
+    })
+    expect(result.todo).toBeUndefined()
+    expect(result.outputRaw).toBe(newEn.raw)
+    expect(result.baselineEntry).toMatchObject({ customized_for_zh: true, en_sha256: newEn.sha256 })
+  })
+
   it('Tier 3: pauses auto-sync, preserves customized ZH code verbatim, and emits code-conflict ReviewTodo', () => {
     const baseCode = extractFirstCodeBlock(`# T
 

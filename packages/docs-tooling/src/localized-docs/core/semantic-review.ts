@@ -3,6 +3,7 @@ import { validateChannelTags } from './assemble.ts'
 import { projectChannelText } from './sections.ts'
 import { upgradeButton } from './content-rules.ts'
 import type { ContentCheck } from './review-policy.ts'
+import type { ExampleUnit } from './example-review.ts'
 import type { ReviewTodo } from './diff.ts'
 import { maskCodeAndComments } from './ui-tags.ts'
 
@@ -30,6 +31,7 @@ export interface ReviewUnit {
 
 export interface ReviewProvider {
   readonly reviewBatchSize?: number
+  reviewExamples?(units: readonly ExampleUnit[]): Promise<unknown>
   review?(units: readonly ReviewUnit[]): Promise<unknown>
 }
 
@@ -225,16 +227,20 @@ export async function reviewProtectedChanges(todos: ReviewTodo[], provider: Revi
   const views = todos.flatMap(reviewViews)
   const result = views.map(({ todo, channel, fallback }, index) => {
     if (fallback) return { ...todo, review: uncertain(fallback) }
-    if (todo.autoApplied || todo.review?.origin === 'rule') return todo
+    if (todo.autoApplied || todo.review?.origin === 'rule' || todo.kind === 'sdk-example') return todo
     if (todo.kind === 'code-conflict') return { ...todo, review: reviewCustomCode(todo) }
     const enAfter = reviewText(todo.enAfter, channel)
     const conflict = enAfter && sourceConcern(enAfter, page)
     if (conflict) return { ...todo, review: conflict }
     if (todo.possibleZhAnchor) {
-      return { ...todo, review: uncertain('找到了可能对应的旧中文小节，请对照英文核实是否需要更新。') }
+      const example = todo.exampleComparison
+      const question = example?.setting ? `中文 Python 示例也需要设置 ${example.setting} 吗？`
+        : example?.lang === 'python' ? '中文 Python 示例需要更新吗？'
+          : example ? '中文代码示例需要更新吗？' : '英文小节有改动，中文也需要更新吗？'
+      return { ...todo, review: uncertain(question) }
     }
     if (todo.kind === 'heading-rename' && !todo.zhCurrent?.trim()) {
-      return { ...todo, review: uncertain('找不到对应的中文小节，请核对标题、旧链接和遗漏内容。') }
+      return { ...todo, review: uncertain('无法自动定位中文小节。请在中文页搜索相关关键词，确认是否需要补充内容。') }
     }
     if (todo.kind === 'en-deleted') {
       return { ...todo, review: uncertain('英文已删除，中文仍保留这段内容。请确认中国站是否仍然适用。') }
