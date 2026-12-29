@@ -159,9 +159,9 @@ StructArray Scalar Filtering 由 `element_filter` 和 `MATCH_*` family 等 Struc
 
 - 不要将 Vector subfield 用作 `$[...]` Scalar predicate 输入。
 
-- StructArray 元素级 predicate 不支持 JSON path syntax、JSON function、text match function、Geometry / GIS function 和 Timestamptz expression。标量 `ARRAY` 子字段支持在 `$[subfield]` 上使用 `array_contains`、`array_contains_any`、`array_contains_all` 和 `array_length`，且 `$[subfield] is null` / `is not null` 支持用于每种子字段类型。
+- StructArray 元素级 predicate 不支持 JSON path syntax、JSON function、Geometry / GIS function 和 Timestamptz expression。标量 `ARRAY` 子字段支持在 `$[subfield]` 上使用 `array_contains`、`array_contains_any`、`array_contains_all` 和 `array_length`，且 `$[subfield] is null` / `is not null` 支持用于每种子字段类型。
 
-- 在与 Milvus v3.0.x 兼容的集群上，标量 `VARCHAR` 子字段支持带有 `enable_analyzer=True` 和 `enable_match=True` 的 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。嵌套 array 子字段不支持这些功能，并且早于 StructArray 文本匹配支持的版本存储在 `VARCHAR` 子字段上的 Analyzer 标志在升级后仍不生效。有关语法和逐元素匹配语义，请参见 [VARCHAR 子字段上的文本匹配](./struct-array-filtering#text-matching-on-varchar-subfields)。
+- 在兼容 Milvus v3.0.x 的集群上，只有同时设置了 `enable_analyzer=True` 和 `enable_match=True` 的标量 `VARCHAR` 子字段才支持 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。嵌套数组子字段不支持这些函数。如果在支持 StructArray 文本匹配之前的版本中为 `VARCHAR` 子字段设置了 Analyzer 标志，升级后这些标志仍不会生效。
 
 - Struct 元素中的 null 子字段值会使元素 predicate 变为 unknown，而不是 false。`element_filter` 仅保留 predicate 为 true 的元素，`MATCH_*` 将 unknown 元素计为未命中。有关详细信息，请参见 [StructArray operator](./struct-array-filtering)。
 
