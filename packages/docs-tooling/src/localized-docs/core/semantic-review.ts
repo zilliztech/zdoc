@@ -3,6 +3,7 @@ import { validateChannelTags } from './assemble.ts'
 import { projectChannelText } from './sections.ts'
 import { upgradeButton } from './content-rules.ts'
 import type { ContentCheck } from './review-policy.ts'
+import type { ExampleUnit } from './example-review.ts'
 import type { ReviewTodo } from './diff.ts'
 import { maskCodeAndComments } from './ui-tags.ts'
 
@@ -30,6 +31,7 @@ export interface ReviewUnit {
 
 export interface ReviewProvider {
   readonly reviewBatchSize?: number
+  reviewExamples?(units: readonly ExampleUnit[]): Promise<unknown>
   review?(units: readonly ReviewUnit[]): Promise<unknown>
 }
 

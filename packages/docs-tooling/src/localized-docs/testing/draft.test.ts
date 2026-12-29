@@ -8,13 +8,15 @@ import * as diffEngine from '../core/diff.ts'
 import { cloudReceiptPath } from '../../cloud-docs/core/receipt.ts'
 import { runDraft } from '../commands/draft.ts'
 import { loadLocalizedContractSupport } from '../adapters/contract.ts'
-import { FakeDraftLlmProvider, createDraftLlmProvider } from '../adapters/llm.ts'
+import { inspectExamples } from '../adapters/example-review.ts'
+import { FakeDraftLlmProvider, createDraftLlmProvider, OpenAiCompatibleDraftLlmProvider } from '../adapters/llm.ts'
 import { buildPrBodyInputFromDraftResult, projectChannelPreview, renderPrBody } from '../core/pr-body.ts'
 import {
   executeDraftEngine,
   maskProtectedTokensForLlm,
   restoreProtectedTokensFromLlm,
   type DraftLlmRequest,
+  type DraftLlmProvider,
   type VerifiedEnSnapshot,
 } from '../core/draft.ts'
 import { buildBaselineSections, computeChannelDigests, parseStructuredDocument } from '../core/sections.ts'
@@ -83,7 +85,7 @@ const incrementalConfig: PageConfig = {
 }
 
 describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
-  async function draftChange(before: string, after: string, sourceMdText: string) {
+  async function draftChange(before: string, after: string, sourceMdText: string, provider?: DraftLlmProvider) {
     const baseEn = makeEnSnapshot(before)
     const baseline = makeBaseline('delete-entities', baseEn, sourceMdText)
     const units: string[] = []
@@ -91,7 +93,8 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
       pageId: 'delete-entities', pageConfig: incrementalConfig,
       curZh: { hasSourceMd: true, sourceMdText, hasBaselineJson: true, baseline, lifecycleState: 'ready' },
       baseEn, newEn: makeEnSnapshot(after, 'delete-entities', '2'.repeat(40)),
-      llmProvider: new FakeDraftLlmProvider({ responder: unit => {
+      inspectExamples,
+      llmProvider: provider ?? new FakeDraftLlmProvider({ responder: unit => {
         units.push(unit.sectionAnchor)
         return unit.maskedEnText
       } }),
@@ -229,6 +232,79 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     ]) {
       expect((await draftChange(before, source, local)).units).toEqual(['__h1__'])
     }
+  })
+
+  it('asks only about observed SDK facts, retains the shared Chinese example and scopes AI advice to UAT', async () => {
+    const heading = '# Search\n\n## Create\\{#searchiterator}\n\n'
+    const old = 'collection.search_iterator(param={"metric_type": "L2"}, limit=500)'
+    const current = 'client.search_iterator(\n    limit=500,\n)'
+    const next = current.replace('    limit', '    search_params={"metric_type": "L2"},\n    limit')
+    const zh = '# 搜索\n\n## 创建\\{#search-iterator}\n\n' + tab('# internal note\n' + current) + '\n'
+    const sent: unknown[] = []
+    const provider = new OpenAiCompatibleDraftLlmProvider({
+      baseUrl: 'https://example.test', apiKey: 'test', model: 'review-test',
+      fetchImpl: async (_, request) => {
+        const { messages } = JSON.parse(String(request?.body))
+        sent.push(JSON.parse(messages[1].content))
+        const reply = { reviews: [{ id: '1', parameter: 'search_params', action: 'sync' }] }
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] }))
+      },
+    })
+    const { result, body } = await draftChange(heading + tab(old) + '\n', heading + split(old, next) + '\n', zh, provider)
+    expect(sent).toEqual([{ units: [{
+      id: '1', method: 'search_iterator', parameter: 'search_params', channel: 'next',
+      change: 'renamed', chinese: 'absent', sharedChinese: true,
+    }] }])
+    expect(result.candidateSourceMd).toBe(zh)
+    expect(result.updatedBaseline.review_state?.items).toMatchObject([{
+      origin: 'model', verdict: 'partial', section: 'searchiterator', zh_section_sha256: null,
+      reason: expect.stringContaining('下一版'),
+    }])
+    const visible = body.split('<details>')[0]
+    expect(visible).toContain('AI 建议同步')
+    expect(visible).toContain('UAT')
+    expect(visible).toContain('共用')
+    expect(visible).toContain('中文 · 创建')
+    expect(visible).toContain('search_params=')
+    expect(visible).not.toContain('需要设置')
+  })
+
+  it('preserves a customized Chinese endpoint and rejects an unsafe or misrouted AI recommendation', async () => {
+    const page = (uri: string) => '# Test\n\n' + tab('client = MilvusClient(uri="' + uri + '", token="private")') + '\n'
+    const zh = page('custom.cn')
+    for (const reply of [
+      { id: '1', parameter: 'uri', action: 'keep' },
+      { id: '1', parameter: 'uri', action: 'sync' },
+      { id: '2', parameter: 'uri', action: 'keep' },
+      { id: '1', parameter: 'other', action: 'keep' },
+      { id: '1', parameter: 'uri', action: 'keep', text: 'UNTRUSTED' },
+    ]) {
+      const reviewExamples = vi.fn(async () => ({ reviews: [reply] }))
+      const { result, body } = await draftChange(page('old.com'), page('new.com'), zh, {
+        name: 'offline', draft: async () => { throw Error('unexpected draft') }, reviewExamples,
+      })
+      expect(reviewExamples).toHaveBeenCalledOnce()
+      expect(JSON.stringify(reviewExamples.mock.calls)).not.toMatch(/private|custom.cn|new.com|old.com/)
+      expect(result.candidateSourceMd).toBe(zh)
+      const valid = reply.action === 'keep' && reply.id === '1' && reply.parameter === 'uri' && !('text' in reply)
+      expect(result.todos[0].review?.origin).toBe(valid ? 'model' : 'fallback')
+      if (valid) expect(body).toContain('建议保留中文写法')
+      expect(body).not.toMatch(/UNTRUSTED|建议同步到/)
+    }
+  })
+
+  it('falls back to manual review if parsing is ambiguous or the provider is unavailable', async () => {
+    const page = (code: string) => '# Demo\n\n' + tab(code) + '\n'
+    const reviewExamples = vi.fn(async () => { throw Error('never show this') })
+    const provider = { name: 'offline', draft: async () => { throw Error('unexpected draft') }, reviewExamples }
+    for (const after of ['client.search(limit=2)\nclient.search(limit=3)', 'client.search(limit=2, timeout=2)', 'client.search(limit=2)']) {
+      const zh = page('client.search(limit=1) # local')
+      const { result, body } = await draftChange(page('client.search(limit=1)'), page(after), zh, provider)
+      expect(result.candidateSourceMd).toBe(zh)
+      expect(result.todos[0].review?.origin).toBe('fallback')
+      expect(body).not.toContain('never show this')
+    }
+    expect(reviewExamples).toHaveBeenCalledOnce()
   })
 
   it('locates a unique hyphen variant and shows the changed UAT example without rewriting Chinese', async () => {

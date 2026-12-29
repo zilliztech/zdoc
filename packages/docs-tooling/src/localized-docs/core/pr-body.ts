@@ -502,15 +502,19 @@ function showSectionComparison(
 ): void {
   const { enLocation, exampleComparison: example, review } = todo
   if (!enLocation || !review) return
+  const advice = review.origin === 'model'
   const question = example?.setting && /^[a-zA-Z_]\w*$/.test(example.setting)
     ? `中文 Python 示例也需要设置 \`${example.setting}\` 吗？`
     : reviewProse(review.reason)
-  lines.push(`**${question}**`, '')
+  if (advice) {
+    const [decision, ...evidence] = review.reason.split('。')
+    lines.push(`**AI ${reviewProse(decision)} · 尚未改写中文**`, '', reviewProse(evidence.join('。')), '')
+  } else lines.push(`**${question}**`, '')
 
   const source = formatSafeUrl(input.links?.enSourceUrl)
   const title = `英文 · ${reviewProse(enLocation.label)}`
   const english = source && enLocation.line ? `[${title}](${source}?plain=1#L${enLocation.line})` : title
-  lines.push(`建议查看 ${location} 和 ${english}，先确认两个小节讲的是同一内容。`, '')
+  lines.push(advice ? `对照示例　${location} · ${english}` : `建议查看 ${location} 和 ${english}，先确认两个小节讲的是同一内容。`, '')
 
   if (!example) {
     lines.push('展开下方对照，查看英文改了什么。如果中文已涵盖这些内容，可保留原文。', '')
@@ -522,7 +526,7 @@ function showSectionComparison(
   } else {
     lines.push(`**${version}**`, '', exampleSnippet(example.en), '', '**当前中文**', '', exampleSnippet(example.zh), '')
   }
-  lines.push('如果这项改动适用于中国站，请更新中文示例。否则可保留原文。', '')
+  if (!advice) lines.push('如果这项改动适用于中国站，请更新中文示例。否则可保留原文。', '')
 }
 
 function decisionStep(lines: string[], page: string, id: string, review: Assessment, viaApproval: boolean): void {
@@ -672,14 +676,15 @@ export function renderPrBody(input: PrBodyInput): string {
       const review = todo.review
       const id = todo.reviewId ? ` · \`${todo.reviewId}\`` : ''
       const location = reviewLocation(todo, input)
-      const checkHeading = todo.zhLocation?.approximate && review?.origin === 'fallback'
+      const checkHeading = todo.zhLocation?.approximate &&
+        (review?.origin === 'fallback' || (review?.origin === 'model' && todo.exampleComparison))
       const compare = checkHeading && todo.possibleZhAnchor && todo.enLocation
       let reason = review && !checkHeading ? reviewProse(review.reason) : writerContext(todo)
       if (review?.check?.rule === 'placeholder') reason = reason.replace('$1$2', '`$1$2`')
       const label = findingLabel(todo)
       if (compare) showSectionComparison(lines, todo, input, location)
       else lines.push(`**${location}${label ? ' · ' + label : ''}**　${reason}`, '')
-      if (review?.verdict === 'localized') lines.push('请确认是否保留中国站的差异。', '')
+      if (!compare && review?.verdict === 'localized') lines.push('请确认是否保留中国站的差异。', '')
       if (review?.evidence) {
         for (const quote of review.evidence) lines.push(`> ${reviewProse(quote.replace(/^#{1,6}\s+/, '').replaceAll('**', ''))}`, '')
       }

@@ -24,6 +24,7 @@ import {
   type ChannelScope,
   type ParsedDocStructure,
 } from './sections.ts'
+import { reviewExamples, type InspectExamples } from './example-review.ts'
 import { reviewContent } from './content-review.ts'
 import type { PythonSyntaxCheck } from './content-rules.ts'
 import { pendingItems, trackReviews } from './review-state.ts'
@@ -166,6 +167,7 @@ export interface DraftEngineInput {
   contractSupport: LocaleContractSupport
   codeSyncRules?: readonly CodeSyncRule[]
   checkPythonSyntax?: PythonSyntaxCheck
+  inspectExamples?: InspectExamples
   imageMirror?: DraftImageMirror
   reviewedPr?: number
   nowIso?: string
@@ -1507,6 +1509,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   ]
 
   const todos = await reviewProtectedChanges(allTodos, llmProvider, newEn.stripped.body)
+  await reviewExamples(todos, llmProvider, input.inspectExamples, codeTriplets, parsedBaseEn, parsedNewEn, parsedCurZh)
   // Deep links target the final file (including front matter and any earlier
   // automatic edits), never a line number relative to the old stripped body.
   const candidate = parsedCandidateZh.doc

@@ -41,7 +41,7 @@ export interface ReviewTodo {
   reviewId?: string
   possibleZhAnchor?: string
   enLocation?: { label: string; line?: number }
-  exampleComparison?: { channel: ChannelScope; lang: string; zh: string; en: string; setting?: string }
+  exampleComparison?: { channel: ChannelScope; lang: string; zh: string; en: string; setting?: string; blockIds: string[] }
   zhLocation?: { label: string; line: number; approximate?: boolean }
   id: string
   kind: ReviewTodoKind
@@ -342,7 +342,9 @@ function changedExample(base: SectionNode, updated: SectionNode, zh: SectionNode
       if (en.code.body === old.code.body || en.code.body === current.code.body) continue
       const shared = [old, en, current].every(block => block.channel === 'shared')
       const excerpt = exampleExcerpt(current.code.body, en.code.body, normalizeCodeFenceLang(en.code.lang))
-      if (excerpt.en.trim() || excerpt.zh.trim()) return { channel: shared ? 'shared' : channel, ...excerpt }
+      if (excerpt.en.trim() || excerpt.zh.trim()) {
+        return { channel: shared ? 'shared' : channel, ...excerpt, blockIds: [old.id, en.id, current.id] }
+      }
     }
   }
 }
