@@ -833,9 +833,139 @@ curl -X POST "YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/upsert" \
 </TabItem>
 </Tabs>
 
-<a id="upsert-array-fields-with-partial-update-operators"></a>
+<NextChannel action="include">
 
-## 使用部分更新操作符对 ARRAY 字段执行 Upsert \{#upsert-array-fields-in-merge-mode}
+## 条件 upsert\{#conditional-upserts}
+
+条件 upsert 是一种部分更新，它仅在请求中携带的版本值与相应行已存储版本之间的比较通过时才写入该行。您可以使用它来处理可能乱序到达的更新：携带过期业务版本的行会被跳过，而不会覆盖较新的数据。
+
+为 upsert 请求添加写入条件会将其转换为部分更新：请求中省略的字段会保留其已存储的值，因此您无需设置 `partial_update`（REST：`partialUpdate`）。
+
+| 参数 | 说明 |
+| --- | --- |
+| `field` | 要比较的版本列：必须包含在请求中的普通整型字段（`INT8`、`INT16`、`INT32` 或 `INT64`）。主键、Partition Key、Clustering Key、动态字段和 struct 子字段会被拒绝。 |
+| `op` | `gt` 会在传入版本大于已存储版本时写入该行。`gte` 也接受相等版本。 |
+| `on_missing`（REST：`onMissing`） | 针对主键不存在的行的策略：`insert`（默认）会将其作为新 Entity 插入，`skip` 会将其视为成功的空操作，而 `error` 则会使请求失败。 |
+
+`op` 和 `on_missing` 的值均不区分大小写。
+
+已存在行的比较结果：
+
+| 已存储版本 | `gt` | `gte` |
+| --- | --- | --- |
+| `NULL` | 已更新 | 已更新 |
+| 低于传入版本 | 已更新 | 已更新 |
+| 等于传入版本 | 跳过 | 已更新 |
+| 高于传入版本 | 跳过 | 跳过 |
+
+被跳过的行属于成功的空操作：它们不会被写入，也不会导致请求失败。
+
+其他规则：
+
+- 传入版本为 `NULL` 时，请求会失败，除非该字段有默认值。已存储的 `NULL` 版本在比较时会被视为比任何传入版本都旧，因此这类行会被更新。
+- 版本列必须整体替换：不能对其使用 `ARRAY_APPEND` 或 `ARRAY_REMOVE` 操作符。使用 `gte` 时，请求中的每个字段都必须使用 `REPLACE`；使用 `gt` 时，其他字段也可以使用 [在合并模式下 Upsert ARRAY 字段](./upsert-entities#upsert-array-fields-in-merge-mode) 中所述的操作符。
+- 请求中的所有行都必须携带相同的字段集合，与合并模式一样。
+- 每个请求都必须包含唯一的主键。
+- 在没有 Partition Key 的 Collection 上，比较仅覆盖请求所针对的 Partition：其他 Partition 中具有相同主键的行不受保护。在具有 Partition Key 的 Collection 上，版本查找会跨所有 Partition 进行，并且针对符合条件的更新发出的删除操作也会跨所有 Partition 进行：当同一主键在另一个 Partition 中已带有版本 10 时，`gt` 会跳过传入版本 5。
+- 已删除的行会丢失其版本历史：之后插入相同主键时会接受任意版本。在默认的 `insert` 策略下，此类请求会重新创建已删除的行。重新创建要求请求包含插入所需的全部字段，并且在启用了 `autoID` 的 Collection 上，Zilliz Cloud 会为重新创建的行分配新的主键，而不是重用请求中的主键。如果已删除的行应保持删除状态，请将 `on_missing` 设置为 `skip`。
+
+以下示例更新 `my_collection`，该 Collection 包含一个整数 `version` 列。运行前，Collection 中包含 `id=1`（`version=3`）和 `id=2`（`version=9`）。带有 `id=1` 的行版本更新，会被写入；带有 `id=2` 的行版本较旧，会被跳过。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+# Requires PyMilvus v3.0.4 or later
+data = [
+    {
+        "id": 1,
+        "vector": [0.1, 0.2, 0.3, 0.4, 0.5],
+        "title": "What Is Milvus",
+        "issue": "vol.15",
+        "version": 4,
+    },
+    {
+        "id": 2,
+        "vector": [0.2, 0.3, 0.4, 0.5, 0.6],
+        "title": "Hollow Man",
+        "issue": "vol.7",
+        "version": 2,
+    },
+]
+
+res = client.upsert(
+    collection_name="my_collection",
+    data=data,
+    write_condition={"field": "version", "op": "gt", "on_missing": "insert"},
+)
+
+print(res)
+
+# Output
+# {'upsert_count': 1, 'ids': [1], 'succ_index': [0]}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "my_collection",
+    "data": [
+        {"id": 1, "vector": [0.1, 0.2, 0.3, 0.4, 0.5], "title": "What Is Milvus", "issue": "vol.15", "version": 4},
+        {"id": 2, "vector": [0.2, 0.3, 0.4, 0.5, 0.6], "title": "Hollow Man", "issue": "vol.7", "version": 2}
+    ],
+    "writeCondition": {"field": "version", "op": "gt", "onMissing": "insert"}
+}'
+
+# {
+#     "code": 0,
+#     "data": {
+#         "succIndex": [
+#             0
+#         ],
+#         "upsertCount": 1,
+#         "upsertIds": [
+#             1
+#         ]
+#     }
+# }
+```
+
+</TabItem>
+
+</Tabs>
+
+响应仅报告已写入的行：`upsert_count` 和 `ids`（REST：`upsertCount` 和 `upsertIds`）统计实际写入的 Entity 数量，条件请求还会返回 `succ_index`（REST：`succIndex`），该字段按升序保存这些行在原始请求中的索引。所有行都被跳过的请求会以计数 `0` 以及空 ID 和索引列表成功完成。
+
+### 失败处理\{#failure-handling}
+
+- 无效的条件会在任何写入前失败（PyMilvus 中的客户端验证错误，或服务端错误码 `1100`（参数无效））：未知字段、被排除的字段或非整数字段、传入的 `NULL` 版本没有默认值、请求中缺少版本列、主键重复，或在不存在的主键上将 `on_missing`（REST：`onMissing`）设置为 `error`。
+- 错误码 `112`（条件 Upsert 执行失败）表示请求可能已部分提交。请勿自动重放此类请求：请查询受影响的行以确认结果。如果在 `on_missing` 为 `insert` 时响应丢失，按原始主键查询可能返回空行，即使插入已成功，因为启用了 `autoID` 的 Collection 会将缺失行存储在新分配的主键下。在这种状态下重放请求会在另一个新主键下插入重复数据。
+
+<Admonition type="warning" icon="🚧" title="警告">
+
+发送条件 Upsert 前，所有正在提供服务的 Zilliz Cloud Proxy 都必须支持该功能：如果 Proxy 来自早于 Milvus v3.0.x 的引擎，它会静默忽略写入条件并执行无条件 Upsert，这可能会用旧数据覆盖新数据。混合版本升级期间请勿发送条件 Upsert，降级前也应停止发送。
+
+在支持写入条件之前发布的客户端 SDK 同样不安全。PyMilvus 要求使用 **v3.0.4 或更高版本**；v3.0.3 及更早版本会接受并静默忽略 `write_condition` 关键字参数，并执行无条件 Upsert。对于尚未声明支持写入条件的其他 SDK，请使用 PyMilvus v3.0.4+ 或 RESTful v2 执行条件 Upsert，并在其他所有位置在客户端执行版本检查。
+
+</Admonition>
+
+</NextChannel>
+
+<a id="upsert-array-fields-in-merge-mode"></a>
+
+## 在合并模式下对 ARRAY 字段执行 Upsert\{#upsert-array-fields-in-merge-mode}
 
 在引入部分更新操作符（`ARRAY_APPEND` 和 `ARRAY_REMOVE`）之前，如果您需要更新 `ARRAY` 字段中的部分元素，通常需要在客户端执行读取-修改-写入流程：先查询现有数组，在应用代码中修改数组，然后通过 Upsert 写入完整的新数组。部分更新操作符允许您只发送需要追加或移除的元素，从而减少客户端逻辑，并避免在 Upsert 前额外查询一次现有数组。
 
