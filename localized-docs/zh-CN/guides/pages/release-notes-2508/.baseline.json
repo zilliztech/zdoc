@@ -53,8 +53,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "0ac086db6398d98e15f17dd3237e7eedf05dc74f",
-      "sha256": "74fe11d02006231dae8360217ba0f2fbd3ef99d5b99c793fdb547d95bb0b6b91"
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "bd5c83bebc2467a79b2ca10964b58058f1ccabbe06e09d70408e5c72b4ef7fd1"
     },
     "items": [
       {
@@ -67,7 +67,11 @@
           "sha256": "bd5c83bebc2467a79b2ca10964b58058f1ccabbe06e09d70408e5c72b4ef7fd1"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "keep-local",
+          "note": "0ac086d→051e011 只给 8 月 13 日 AWS Sydney 空标题补锚点。中国站 cloud-providers-and-regions 使用 amazon-cn，8 月版本说明和 changelogs 均从 8 月 20 日更新展开。保留本地范围，不将悉尼列为中国站新增地域。"
+        }
       }
     ]
   }

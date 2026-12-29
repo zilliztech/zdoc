@@ -35,8 +35,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
-      "sha256": "4e9fc76941f39b6db6ec4fd6c9ab062650be1d8b15fe6b719dd50f50e40bb49b"
+      "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+      "sha256": "46f191a6b824f51f0c8b37aaf58d4451470972654ab4315ec9edf4f1d0ebf60f"
     },
     "items": [
       {
@@ -49,7 +49,11 @@
           "sha256": "46f191a6b824f51f0c8b37aaf58d4451470972654ab4315ec9edf4f1d0ebf60f"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "keep-local",
+          "note": "8489899→4bad196 将 3.0.x 转全球集群的限制改为取决于组织权限。中国站本页比较计费方式。create-annual-subscription-cluster 和 create-pay-as-you-go-cluster（控制台及 API）均已说明开通条件和未开通提示，与 global-cluster-explained 一致，保留分篇结构。"
+        }
       }
     ]
   }
