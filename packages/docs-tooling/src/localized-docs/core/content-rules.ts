@@ -201,6 +201,10 @@ export function compareCapacity(en: string[], zh: string[]): CandidateIssue | un
 // Reuse the same Chinese-side predicates on the edited file. A different
 // section hash alone does not prove the reported defect disappeared.
 export function stillFails(check: ContentCheck, section: SectionNode, lines: string[]): boolean {
+  if (check.rule === 'search-parameters') {
+    const python = section.blocks.filter(b => b.code && normalizeCodeFenceLang(b.code.lang) === 'python')
+    return python.length !== 1 || python[0].sha256 === check.python_sha256
+  }
   if (check.rule === 'button-effect') return upgradeButton.test(section.raw)
   return candidateIssues(section, lines).some(issue => issue.rule === check.rule)
 }
