@@ -507,24 +507,12 @@ zilliz collection create --collection-name my_collection --schema '{
 
 ### `TEXT_MATCH` 表达式语法\{#textmatch-expression-syntax}
 
-```plaintext
-TEXT_MATCH(field_name, text)
-```
-
 `TEXT_MATCH` 表达式用于指定要搜索的字段和关键词，其语法如下：
 
 <NextChannel action="exclude">
 
-```python
+```plaintext
 TEXT_MATCH(field_name, text)
-```
-
-```cpp
-std::string filter = "TEXT_MATCH(field_name, text)";
-```
-
-```bash
-export filter="\"TEXT_MATCH(field_name, text)\""
 ```
 
 </NextChannel>
