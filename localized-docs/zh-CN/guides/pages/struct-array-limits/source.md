@@ -133,6 +133,8 @@ StructArray Scalar Filtering 由 `element_filter` 和 `MATCH_*` family 等 Struc
 
 概括来说：
 
+<NextChannel action="exclude">
+
 - 只在 StructArray operator 内部使用 `$[subfield]`。
 
 - 使用 Scalar subfield 编写 Scalar predicate。
@@ -144,6 +146,31 @@ StructArray Scalar Filtering 由 `element_filter` 和 `MATCH_*` family 等 Struc
 - Struct 元素中的 null 子字段值会使元素 predicate 为 unknown 而非 false。`element_filter` 只保留 predicate 为 true 的元素，`MATCH_*` 将 unknown 元素计为未命中。详情参见[StructArray 操作符](./struct-array-filtering)。
 
 - 优先使用 `$[has_code] == true` 等显式布尔比较，而不是裸布尔表达式。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 只在 StructArray operator 内部使用 `$[subfield]`。
+
+- 行级过滤表达式也可以直接引用 StructArray 路径：`chunks[0][section]` 用于访问单个元素位置，`array_length(chunks)` 用于获取元素数量，`array_contains(chunks[section], ...)` 用于获取跨元素的子字段值，`chunks is null` 可用于可为空的 StructArray 字段。
+
+- 使用 Scalar subfield 编写 Scalar predicate。
+
+- 不要将 Vector subfield 用作 `$[...]` Scalar predicate 输入。
+
+- StructArray 元素级 predicate 不支持 JSON path syntax、JSON function、text match function、Geometry / GIS function 和 Timestamptz expression。标量 `ARRAY` 子字段支持在 `$[subfield]` 上使用 `array_contains`、`array_contains_any`、`array_contains_all` 和 `array_length`，且 `$[subfield] is null` / `is not null` 支持用于每种子字段类型。
+
+- 在与 Milvus v3.0.x 兼容的集群上，标量 `VARCHAR` 子字段支持带有 `enable_analyzer=True` 和 `enable_match=True` 的 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。嵌套 array 子字段不支持这些功能，并且早于 StructArray 文本匹配支持的版本存储在 `VARCHAR` 子字段上的 Analyzer 标志在升级后仍不生效。有关语法和逐元素匹配语义，请参见 [VARCHAR 子字段上的文本匹配](./struct-array-filtering#text-matching-on-varchar-subfields)。
+
+- Struct 元素中的 null 子字段值会使元素 predicate 变为 unknown，而不是 false。`element_filter` 仅保留 predicate 为 true 的元素，`MATCH_*` 将 unknown 元素计为未命中。有关详细信息，请参见 [StructArray operator](./struct-array-filtering)。
+
+- 建议使用显式的布尔比较，例如 `$[has_code] == true`，而不是裸露的布尔表达式。
+
+</NextChannel>
+
+<a id="import-limits"></a>
+<a id="Import-limits"></a>
 
 ## 导入和存储限制\{#import-and-storage-limits}
 
@@ -169,6 +196,12 @@ StructArray Scalar Filtering 由 `element_filter` 和 `MATCH_*` family 等 Struc
 | 元素子字段可为空 | ✅ | ❌ | ❌ |
 | 向 StructArray 字段中添加子字段 | ✅ | ❌ | ❌ |
 | 删除子字段 | ✅ | ❌ | ❌ |
+
+<NextChannel action="include">
+
+有关备份和恢复流程，请参见 [Milvus Backup](https://milvus.io/docs/milvus_backup_overview.md)。
+
+</NextChannel>
 
 ## 相关页面 \{#related-pages}
 

@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "struct-array-limits",
-    "dev_commit": "426536dbd0a042df0f8f20346ec802035e22e51c",
+    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
     "en_path": "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-    "file_sha256": "a49b5e3498426698f71ca5a78c765e8ed389145e776319180b4029671ef0114a",
+    "file_sha256": "87d31b51ccc9e943a837cbb087c2ab305d59839f34ff66ced3a6478c6659de56",
     "channels": {
       "current_sha256": "cd26714ceb93d5964dbc014d3f2257a1d1b823841d97b731c376d963d03a0c00",
-      "next_sha256": "cd26714ceb93d5964dbc014d3f2257a1d1b823841d97b731c376d963d03a0c00"
+      "next_sha256": "7db2b57ea99bc15bab362785c6fe452370997accf090bd1b351c9e7e04f087f7"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "07dabd038dd8bdfae861eb5e8580477a7ff1c268f01e0b34836bf15dbe48c942",
+    "source_sha256": "1eb14011082fd8d5df71d5a43d8591c103ac5ba83030c7ab6af3d778ac9f1874",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-08T00:11:38.203Z"
+    "updated_at": "2026-12-29T00:11:37.863Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,37 +28,37 @@
     },
     {
       "anchor": "limits-at-a-glance",
-      "en_sha256": "12a6fabe62d378ec777fc627c9c03fefc0e8a980f3dc2bb97ce9d7794c6d2053",
+      "en_sha256": "7eb28d1241669336dfc564f28af636a62775646f3a5ee55529c1b3882da8b63b",
       "zh_sha256": "59c5925e5eb6075ad0e0a9e34dbdf44f0134dca9b4343c325225398597a23393",
       "code_blocks": []
     },
     {
       "anchor": "schema-limits",
-      "en_sha256": "d21ea5d24a6999bb488aa238556661a461e22a972ae1bc251f112049a71a2064",
+      "en_sha256": "fc70f918f5a79c752866de2d295f6d4d61a4d3a140dc982b3d3579404cf9cc39",
       "zh_sha256": "992a1e86d7b2d59594db88eaab91771b99ae097f7d6430510ee7c3b912e5e240",
       "code_blocks": []
     },
     {
       "anchor": "supported-subfield-data-types",
-      "en_sha256": "d3c42c505cf242b63ba0168628f9a2c350a6e9e49825bb856e424eb1a04d65dc",
+      "en_sha256": "bd5fab0ff3e3c6869bdbb82acd0c4429407493485bec5b71d20751d0f4a3b4a2",
       "zh_sha256": "d87aef5069baf907e0218eef064fa9dd251e8f2c2c4fd1ab65a28e7d54456c2d",
       "code_blocks": []
     },
     {
       "anchor": "nullable-and-dynamic-schema-limits",
-      "en_sha256": "5fa25d9f3684bcb114af36f53468aa1038d517cc05201e6682dddff1837a8b1f",
+      "en_sha256": "5f4e5e9286656f66ca1a306c41c85c2f69e3d652bff2ce14716db58df9f64ec0",
       "zh_sha256": "98ae1b510dbc4ab10fa34526bfe0f5aa0f77169d52437f08997ab65e72a97639",
       "code_blocks": []
     },
     {
       "anchor": "insert-limits",
-      "en_sha256": "6330db6f03011ba61138da04c97c18d545d77b3bd7aa8fd67630c8e54e8f49e0",
+      "en_sha256": "6209631826d5890f32561a022f9dc5e523b14b3a3b0abd80a340ea58206e2d47",
       "zh_sha256": "244545041312326d3d8382996f6a35980b8b7c735adc332e15f7bbf7a5a23672",
       "code_blocks": []
     },
     {
       "anchor": "index-and-metric-limits",
-      "en_sha256": "e3c00d0b6fe58400416844f58abe24d0991943d92860ea6eb6c6421a727b3def",
+      "en_sha256": "b1ddb30aec1ea2c445e65de1a5f96f037d69de844f922d7b1fc74cacfe86d9eb",
       "zh_sha256": "3a82704b34c7f2aa79aa1805751ea3660443397ccc037d324fb40b181c26ae6c",
       "code_blocks": []
     },
@@ -70,8 +70,8 @@
     },
     {
       "anchor": "filter-and-operator-limits",
-      "en_sha256": "b60d14b0aa5feae924eb7a71172c0e277971023aa38f6f11a439b6737679a136",
-      "zh_sha256": "6e82b0a9d7398c310bb8fef37600d4c45fa162369c2aade5ff1039d19f60eeea",
+      "en_sha256": "fcd0a2671c4d6b03737402dba0557d478e24d2b85adf5eb5c03bca94782ad818",
+      "zh_sha256": "99459e2e0c1328ee131da3e532ae0f752858171e5f61d9fa0b9afbfded25237d",
       "code_blocks": []
     },
     {
@@ -82,8 +82,8 @@
     },
     {
       "anchor": "structarray-features-across-cluster-types",
-      "en_sha256": "ba08cd7fe8b3d586cbcfeed84a7f05a8e2b3e180162e54f526346eb7609d3fb0",
-      "zh_sha256": "f4c70aff76f1d3454a412aed9e0cf221b0695dfaf2aa0751a28dbc30a7c6f741",
+      "en_sha256": "0d33e5e1c073543a10e51825ddf9670d255d8e0d642e0c77fbe8b5083241d244",
+      "zh_sha256": "5fa036db90fa8b429ab112b43e91a10e606490bd23e5dd0df70eca3beb0e9160",
       "code_blocks": []
     },
     {
