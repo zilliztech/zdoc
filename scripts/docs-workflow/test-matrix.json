@@ -20,7 +20,7 @@
         "pnpm test:workflow-matrix",
         "pnpm test:workflow-policy"
       ],
-      "reason": "Bind tooling, Git Guides, Fetch and Translation evidence to successful runs and an unbroken dev history. Check Actions reports, initialization guards, fast-forward and read-back with disposable local release refs."
+      "reason": "Bind tooling, Git Guides, Fetch and Translation evidence to successful runs and an unbroken dev history. Check Actions reports, built-in token protections, workflow disablement, initialization, exact-SHA status and job proof, fast-forward and read-back using local release refs."
     },
     {
       "id": "build-provenance",

@@ -408,7 +408,18 @@ test('Actions plans only the supplied range before bootstrap and enforces the re
   assert.equal(git('show-ref'), before)
   git('update-ref', 'refs/remotes/origin/release', base)
   await assert.rejects(report(cwd, [12], inspect), /gap/)
-  assert.equal((await report(cwd, [11], inspect)).target, first.receipt.result_sha)
+  const verify = target => {
+    assert.equal(target, base)
+    return 19
+  }
+  const blocked = () => { throw new Error('Missing release proof') }
+  const result = await report(cwd, [11], inspect, verify)
+  assert.equal(result.target, first.receipt.result_sha)
+  assert.equal(result.previousRun, 19)
+  await assert.rejects(report(cwd, [11], inspect, blocked), /Missing release proof/)
+  const noWrite = async () => ({noWrite: true})
+  assert.equal((await report(cwd, [11], noWrite, verify)).action, 'already-covered')
+  await assert.rejects(report(cwd, [11], noWrite, blocked), /Missing release proof/)
   assert.equal(git('rev-parse', 'refs/remotes/origin/release'), base)
   await assert.rejects(report(cwd, [11], async () => {
     git('update-ref', 'refs/remotes/origin/release', dev)
@@ -416,14 +427,38 @@ test('Actions plans only the supplied range before bootstrap and enforces the re
   }), /refs moved/)
 })
 
-const {intent, proposal, advance, auditRules, transport} = require('./release-sync-push')
-const rules = ['creation', 'update', 'deletion', 'non_fast_forward'].map((type, index) => ({
-  type, ruleset_source_type: 'Repository', ruleset_source: repo, ruleset_id: index < 2 ? 71 : 72,
+const {intent, proposal, advance, auditRules, transport, verifyRelease} = require('./release-sync-push')
+const rules = ['required_status_checks', 'deletion', 'non_fast_forward'].map((type, index) => ({
+  type, ruleset_source_type: 'Repository', ruleset_source: repo, ruleset_id: index === 0 ? 71 : 72,
 }))
+const statusFields = {context: 'zdoc/release-ready', state: 'success'}
+const bot = {login: 'github-actions[bot]'}
+const runUrl = 'https://github.com/' + repo + '/actions/runs/'
+const syncFile = '.github/workflows/sync-dev-to-release.yml'
+const live = {id: 474605024, path: syncFile, state: 'active'}
 
 function releaseRule(id) {
   return {id, target: 'branch', enforcement: 'active', updated_at: '2026-01-01T00:00:00Z',
+    rules: id === 71 ? [{type: 'required_status_checks', parameters: {
+      required_status_checks: [{context: statusFields.context, integration_id: 15368}],
+      do_not_enforce_on_create: false,
+    }}] : [{type: 'deletion'}, {type: 'non_fast_forward'}],
     conditions: {ref_name: {include: ['refs/heads/release'], exclude: []}}}
+}
+
+function previousWrite(target, head) {
+  return {
+    'git/ref/heads/release': {object: {sha: target}},
+    ['commits/' + target + '/statuses?per_page=100']: [{...statusFields, creator: bot, target_url: runUrl + '19'}],
+    ['compare/' + head + '...master?per_page=1']: {merge_base_commit: {sha: head}},
+    'actions/runs/19/attempts/1': {id: 19, workflow_id: live.id, path: syncFile, run_attempt: 1, head_branch: 'master',
+      repository: {full_name: repo}, head_repository: {full_name: repo}, head_sha: head,
+      event: 'workflow_dispatch', status: 'completed', conclusion: 'success'},
+    'actions/runs/19/attempts/1/jobs?per_page=100': {total_count: 1, jobs: [
+      {id: 20, run_id: 19, head_sha: head, name: 'advance ' + target, conclusion: 'success',
+        steps: [{name: 'Verify live controls and advance release once', conclusion: 'success'}]},
+    ]},
+  }
 }
 
 function writeFixture(t, operation = 'write') {
@@ -439,7 +474,7 @@ function writeFixture(t, operation = 'write') {
     GITHUB_WORKFLOW_REF: repo + '/.github/workflows/sync-dev-to-release.yml@refs/heads/master',
     GITHUB_EVENT_NAME: operation === 'write' ? 'workflow_run' : 'workflow_dispatch',
     GITHUB_SHA: head, GITHUB_RUN_ATTEMPT: '1', GITHUB_RUN_ID: '22', RELEASE_SYNC_MODE: operation,
-    RELEASE_WRITER_RULESET: '71@1767225600000', RELEASE_GUARD_RULESET: '72@1767225600000'}
+    RELEASE_SYNC_INITIAL_SHA: dev, RELEASE_CHECK_RULESET: '71@1767225600000', RELEASE_GUARD_RULESET: '72@1767225600000'}
   const input = proposal(record, intent(env, event))
   const destination = fs.mkdtempSync(path.join(os.tmpdir(), 'release-bare-'))
   t.after(() => fs.rmSync(destination, {recursive: true, force: true}))
@@ -448,29 +483,40 @@ function writeFixture(t, operation = 'write') {
   git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always', 'push', '-q', 'origin',
     head + ':refs/heads/master', dev + ':refs/heads/dev', ...(operation === 'write' ? [base + ':refs/heads/release'] : []))
   const pushes = []
+  const marks = []
+  const history = previousWrite(base, head)
   const remote = transport((...args) => {
-    if (args[0] === 'push') pushes.push(args)
+    if (args.includes('push')) pushes.push(args)
     return git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always', ...args)
-  }, endpoint => {
+  }, (endpoint, fields) => {
+    if (fields) {
+      assert.equal(endpoint, 'statuses/' + input.target)
+      marks.push(fields)
+      return {...fields, creator: bot, id: 23}
+    }
     if (endpoint === 'rules/branches/release') return rules
     if (endpoint.startsWith('rulesets/')) return releaseRule(Number(endpoint.split('/')[1]))
-    if (endpoint === 'actions/variables/RELEASE_SYNC_MODE') return {value: operation}
-    if (endpoint === 'actions/variables/RELEASE_SYNC_INITIAL_SHA') return {value: dev}
-    throw new Error('unexpected endpoint')
+    if (endpoint === 'actions/workflows/' + live.id) return live
+    if (Object.hasOwn(history, endpoint)) return history[endpoint]
+    throw new Error('unexpected endpoint: ' + endpoint)
   })
   const audit = {}
   const invoke = () => advance(cwd, env, event, input, remote, audit)
-  return {invoke, pushes, env, event, input, record, remote, audit, dev, head, base}
+  const concurrentPush = target => git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always',
+    'push', '-q', 'origin', target + ':refs/heads/release')
+  return {invoke, pushes, marks, history, env, event, input, record, remote, audit, dev, head, base, concurrentPush}
 }
 
 test('a protected writer advances only release to the verified endpoint, even when dev is ahead', t => {
-  const {invoke, pushes, input, remote, audit, dev, head} = writeFixture(t)
+  const {invoke, pushes, marks, input, remote, audit, dev, head} = writeFixture(t)
   assert.notEqual(input.target, dev)
   invoke()
   assert.equal(audit.state, 'advanced')
+  assert.equal(audit.previousRun, 19)
+  assert.deepEqual(marks, [{...statusFields, target_url: runUrl + '22', description: 'Verified dev publication interval'}])
   assert.deepEqual(remote.refs(), {release: input.target, dev, master: head})
   assert.throws(invoke, /Release moved/)
-  assert.deepEqual(pushes, [['push', 'origin', input.target + ':refs/heads/release']])
+  assert.deepEqual(pushes, [['-c', 'core.abbrev=40', 'push', '--porcelain', 'origin', input.target + ':refs/heads/release']])
 })
 
 test('initialization requires an explicit dispatch, approved dev tip and absent release', t => {
@@ -478,11 +524,10 @@ test('initialization requires an explicit dispatch, approved dev tip and absent 
   assert.equal(intent({...env, GITHUB_EVENT_NAME: 'workflow_run'}, {}), 'observe')
   assert.equal(intent(env, {inputs: {run_ids: '11'}}), 'observe')
   assert.throws(() => intent({...env, RELEASE_SYNC_MODE: 'write'}, event))
-  const original = remote.variable
-  remote.variable = () => 'a'.repeat(40)
+  env.RELEASE_SYNC_INITIAL_SHA = 'a'.repeat(40)
   assert.throws(invoke, /approval mismatch/)
   assert.equal(remote.refs().release, null)
-  remote.variable = original
+  env.RELEASE_SYNC_INITIAL_SHA = dev
   invoke()
   assert.equal(audit.state, 'initialized')
   assert.equal(remote.refs().release, dev)
@@ -500,21 +545,28 @@ test('manual verification never writes by default and absent baselines never aut
   assert.throws(() => proposal({...record, action: 'blocked'}, 'write'))
 })
 
+function rejectMutations(invoke, cases) {
+  for (const [obj, key, value] of cases) {
+    const previous = obj[key]
+    obj[key] = value
+    try {
+      assert.throws(invoke, key)
+    } finally {
+      obj[key] = previous
+    }
+  }
+}
+
 test('reject altered evidence, disabled mode, unprotected branch and stale refs before push', t => {
   const {invoke, remote, input, env, pushes, head, base, dev} = writeFixture(t)
-  for (const [obj, key, value] of [
+  rejectMutations(invoke, [
     [env, 'GITHUB_RUN_ATTEMPT', '2'], [env, 'GITHUB_REF_PROTECTED', 'false'], [env, 'GITHUB_RUN_ID', '23'],
     [env, 'GITHUB_SHA', dev], [env, 'RELEASE_GUARD_RULESET', '72@1767225600001'], [input, 'target', dev],
     [input, 'runIds', [12]], [input.steps[0], 'base', dev], [input.steps[0], 'final', base],
-    [remote, 'variable', () => 'off'], [remote, 'get', () => rules.slice(1)],
+    [env, 'RELEASE_SYNC_MODE', 'off'], [remote, 'get', () => rules.slice(1)],
     [remote, 'refs', () => ({release: null, master: head, dev})],
     [remote, 'refs', () => ({release: base, master: head, dev: input.target})],
-  ]) {
-    const previous = obj[key]
-    obj[key] = value
-    assert.throws(invoke, key)
-    obj[key] = previous
-  }
+  ])
   assert.equal(pushes.length, 0)
 })
 
@@ -524,9 +576,10 @@ test('a lost push response or wrong read-back stops with unknown state and no re
     const push = remote.push
     const refs = remote.refs
     remote.push = spec => {
-      push(spec)
+      const receipt = push(spec)
       if (uncertain) throw new Error('timeout after push')
       remote.refs = () => ({...refs(), release: base})
+      return receipt
     }
     assert.throws(invoke, /REMOTE_STATE_UNKNOWN/)
     assert.equal(audit.state, 'REMOTE_STATE_UNKNOWN')
@@ -535,15 +588,82 @@ test('a lost push response or wrong read-back stops with unknown state and no re
   }
 })
 
-test('administrator audit requires exact release rules and only the release App can bypass update', () => {
-  const actor = {actor_type: 'Integration', actor_id: 5, bypass_mode: 'always'}
+test('a racing push cannot claim credit for a pre-existing ref or an unexpected old SHA', t => {
+  for (const operation of ['initialize', 'write', 'partial']) {
+    const {invoke, input, remote, audit, pushes, concurrentPush} = writeFixture(t,
+      operation === 'initialize' ? 'initialize' : 'write')
+    const push = remote.push
+    remote.push = spec => {
+      concurrentPush(operation === 'partial' ? input.target + '~1' : input.target)
+      return push(spec)
+    }
+    assert.throws(invoke, /REMOTE_STATE_UNKNOWN/)
+    assert.equal(audit.state, 'REMOTE_STATE_UNKNOWN')
+    assert.equal(audit.after.release, input.target)
+    assert.equal(pushes.length, 1)
+  }
+})
+
+test('require an audited release check from GitHub Actions with no bypass, including creation', () => {
   const data = {'rules/branches/release': rules}
-  for (const id of [71, 72]) data['rulesets/' + id] = {...releaseRule(id), bypass_actors: id === 71 ? [actor] : []}
+  for (const id of [71, 72]) data['rulesets/' + id] = {...releaseRule(id), bypass_actors: []}
   const get = key => data[key]
-  assert.deepEqual(auditRules(get, 5), {writer: '71@1767225600000', guard: '72@1767225600000'})
-  assert.throws(() => auditRules(get, 6))
-  for (const bypass_actors of [[actor], undefined]) {
-    data['rulesets/72'].bypass_actors = bypass_actors
-    assert.throws(() => auditRules(get, 5))
+  assert.deepEqual(auditRules(get, true), {check: '71@1767225600000', guard: '72@1767225600000'})
+  for (const id of [71, 72]) {
+    const rule = data['rulesets/' + id]
+    for (const actors of [[{actor_type: 'Integration'}], undefined]) {
+      rule.bypass_actors = actors
+      assert.throws(() => auditRules(get, true))
+    }
+    rule.bypass_actors = []
+  }
+  const params = data['rulesets/71'].rules[0].parameters
+  const check = params.required_status_checks[0]
+  rejectMutations(() => auditRules(get, true), [
+    [params, 'do_not_enforce_on_create', true], [params, 'strict_required_status_checks_policy', true],
+    [check, 'context', 'some-other-check'],
+    [check, 'integration_id', null], [check, 'integration_id', 5],
+    ...['creation', 'update', 'pull_request', 'required_linear_history'].map(type =>
+      [data, 'rules/branches/release', [...rules, {type}]]),
+  ])
+})
+
+test('a status alone never authenticates a manual release push or a failed writer', t => {
+  const {invoke, pushes, marks, history, base, dev, remote} = writeFixture(t)
+  const statuses = 'commits/' + base + '/statuses?per_page=100'
+  const status = history[statuses][0]
+  const run = history['actions/runs/19/attempts/1']
+  const compare = history['compare/' + run.head_sha + '...master?per_page=1']
+  const job = history['actions/runs/19/attempts/1/jobs?per_page=100'].jobs[0]
+  assert.equal(verifyRelease(base, remote.get), 19)
+  assert.throws(() => verifyRelease(dev, remote.get), /SHA changed/)
+  rejectMutations(invoke, [
+    [history, statuses, []], [history, statuses, [{...status, state: 'failure'}, status]],
+    [status, 'creator', {login: 'another-user'}], [status, 'target_url', runUrl + '19?fake'],
+    [run, 'head_branch', 'dev'], [run, 'workflow_id', 42], [run, 'conclusion', 'failure'],
+    [compare, 'merge_base_commit', {sha: dev}], [job, 'head_sha', dev], [job.steps[0], 'conclusion', 'skipped'],
+    [job, 'name', 'advance ' + dev], [job, 'conclusion', 'skipped'], [job, 'run_id', 22],
+  ])
+  assert.equal(marks.length, 0)
+  assert.equal(pushes.length, 0)
+})
+
+test('a disabled workflow, status error or ref change stops the writer before push', t => {
+  for (const failure of ['disabled', 'late disable', 'bad status', 'denied', 'moved']) {
+    const {invoke, remote, pushes, marks, dev} = writeFixture(t)
+    const {get, refs} = remote
+    remote.get = endpoint => {
+      if (endpoint === 'actions/workflows/' + live.id &&
+        (failure === 'disabled' || (failure === 'late disable' && marks.length))) {
+        return {...live, state: 'disabled_manually'}
+      }
+      return get(endpoint)
+    }
+    if (failure === 'bad status') remote.markReady = () => ({...statusFields, creator: bot, target_url: runUrl + '99'})
+    if (failure === 'denied') remote.markReady = () => { throw new Error('403') }
+    if (failure === 'moved') remote.refs = () => marks.length ? {...refs(), release: dev} : refs()
+    assert.throws(invoke, failure)
+    assert.equal(pushes.length, 0)
+    assert.equal(marks.length, ['late disable', 'moved'].includes(failure) ? 1 : 0)
   }
 })

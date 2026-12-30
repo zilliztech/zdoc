@@ -48,80 +48,112 @@ investigation.
 ## Enable protected writes
 
 Leave the repository variable `RELEASE_SYNC_MODE` unset or set to `observe`
-until observation agrees with real publications. Use `off` to skip new jobs.
-Unknown modes fail closed. Manual dispatch defaults to `operation=observe`
-even when writes are enabled. Use a new dispatch to check a gap. Reruns
-cannot write.
+until the gates below are verified. Unknown modes fail closed. Manual
+dispatch defaults to `operation=observe` even when writes are enabled.
+Reruns cannot write. Use a fresh dispatch to check a gap.
 
-### Prepare access outside the queue
+The observer has read permissions only. The separate `advance <sha>` job
+uses the built-in `GITHUB_TOKEN` with Actions read, contents write and
+statuses write. It needs no private key or personal token. Other workflows
+can use the same GitHub Actions identity. The status rule reduces accidental
+pushes, but it cannot grant exclusive access to this job. Review changes to
+workflows with write permissions and restrict direct pushes operationally.
 
-1. Verify that Jenkins and any GitHub integrations will not trigger a
-   deployment when `release` is created or updated. Confirm the initial
-   source runs and the exact final dev SHA. Check that no unfinished writer,
-   unverified repair or unexplained commit is included. Record approval
-   separately. A report scoped to the supplied runs cannot prove those facts.
-2. Install a dedicated GitHub App on this repository only. Grant Contents
-   write, Workflows write for commits changing Actions files, Variables
-   read for the live switches, and the implicit Metadata read. The token
-   inherits the App permissions. Do not use a general-purpose installation.
-   Test the same controls in isolation before enabling writes here.
-3. Create two active repository branch rulesets matching only
-   `refs/heads/release`, with no exclusions. Group creation and update
-   restrictions together. Only this App may bypass them, in Always mode.
-   Group deletion and non-fast-forward restrictions separately, with an
-   empty bypass list. Never exempt the App from these safety rules.
-   Existing dev merge commits require non-linear history.
-4. With maintainer access, audit both rulesets using the numeric App ID.
-   Repeat after changes. The live job checks effective rule IDs, types and last update times.
-   Only a maintainer can independently audit the bypass lists.
+1. Protect `master`. Limit the `release-sync` environment to the exact
+   `master` branch and exclude tags. Keep approvals outside the shared queue.
+2. Configure two active repository branch rulesets targeting only
+   `refs/heads/release`, with no exclusions or bypass actors. One must
+   prevent deletion and non-fast-forward updates. The other must require
+   `zdoc/release-ready` from GitHub Actions (integration ID `15368`) for
+   **creation and updates**. Do not require a PR or restrict creation or
+   updates to an App. Disable strict branch freshness and linear history
+   requirements so verified dev merge commits remain eligible.
+3. As an administrator, run the read-only audit from trusted master.
 
    ```sh
-   node scripts/docs-workflow/release-sync-push.js --audit-rules "$RELEASE_APP_ID"
+   node scripts/docs-workflow/release-sync-push.js --audit-rules
    ```
 
-5. Configure the `release-sync` Actions environment for the exact master
-   branch only, with no tag access. Keep approvals outside the production
-   queue. Store the App private key only as the environment secret
-   `RELEASE_APP_PRIVATE_KEY`. Set `RELEASE_APP_CLIENT_ID` and the audited
-   `RELEASE_WRITER_RULESET` and `RELEASE_GUARD_RULESET` environment variables
-   from the client ID and the command's `writer` and `guard` fields.
-   Copy each full `id@timestamp` value. Edits require a new audit before
-   writes can resume.
-   Verify other workflows and Jenkins cannot write to the branch.
+   Copy the full `id@timestamp` values from `check` and `guard` into the
+   environment variables `RELEASE_CHECK_RULESET` and
+   `RELEASE_GUARD_RULESET` respectively. The job token may lack visibility
+   into bypass lists. Re-audit after every edit before updating the pins.
+4. Before enabling writes, test the effective policy on an isolated GitHub
+   fixture with the same permissions. Check that a missing or unrelated
+   status blocks creation and updates, the job token can publish a status
+   with the required source and push the verified SHA, and deletion and
+   non-fast-forward updates remain blocked. Include commits changing
+   workflow files. Local bare Git tests cannot establish these permissions.
+   If any check fails, stay in observation mode and investigate.
 
 ### Initialize once
 
-Set repository variable `RELEASE_SYNC_INITIAL_SHA` to the approved full dev
-SHA. Set the **repository** variable `RELEASE_SYNC_MODE` to `initialize`.
+First confirm that creating or updating `release` cannot trigger an automatic
+deployment through Jenkins or other integrations. Review history before
+the supplied interval for unfinished writers, unverified repairs and
+unexplained commits. Record the approver, source runs and exact dev SHA
+outside the workflow. A supplied-runs-only report cannot verify earlier
+history.
+
+Set `RELEASE_SYNC_INITIAL_SHA` in the **environment** to the approved full
+dev SHA. Set the **repository** variable `RELEASE_SYNC_MODE` to `initialize`.
 On master, dispatch the workflow with `operation=initialize` and the verified
 source run IDs ending at that SHA. Automatic events remain read-only during
 initialization. An existing branch, mismatched SHA or missing evidence stops
-creation. Verify the `release-write-<run-id>-<attempt>` artifact and check
-the remote branch independently. Remove the initial SHA approval and switch
-to `observe` until ready for the first advance.
+creation. Check the write artifact and run the preflight below after the
+workflow completes. Remove the initial SHA approval and switch to `observe`
+until ready for the first advance.
 
-### Advance and recover
+### Advance and verify
 
 Set the repository mode to `write` for automatic advancement. The observer
-must prove a complete interval from the existing release branch. The
-separate writer receives only the verified interval, checks the first-parent
-chain, rulesets, live master, dev, release and repository switch, then makes
-one ordinary push to `refs/heads/release`. The selected commit can precede
-the current dev tip. Already covered events skip the writer. An absent
-branch blocks advancement. For a gap, first dispatch `observe` with all
-missing source IDs, then dispatch `write` with the same IDs after reviewing
-the decision. Neither operation accepts a target SHA.
+checks the existing release proof even for already-covered events. The
+writer verifies the previous release again, the contiguous first-parent
+interval, pinned rules and current master, dev and release refs. It marks
+the verified target with `zdoc/release-ready`, rechecks refs and workflow
+enablement, makes one ordinary push to `refs/heads/release` and reads back
+the branch. The push receipt must show the expected creation or the exact
+old and new SHA. An up-to-date response is ambiguous and stops the writer.
+The selected commit can precede the current dev tip. For gaps,
+first dispatch `observe` with the missing IDs and review the result, then
+dispatch `write` with those IDs. Neither accepts a target SHA.
 
-The write summary and 30-day artifact include the actor, source IDs, expected
-commits, decision, timestamp and available remote readings. If a push or
-read-back is uncertain, treat a missing write result or `REMOTE_STATE_UNKNOWN`
-as a stop. Set mode to `off`, inspect the remote and audit trail, reconcile
-the exact interval, and only then re-enable observation. Never force-push,
-rewind or retry a writer blindly. An in-flight push can finish after the
-switch changes.
+A ready status alone only records pre-push verification. Before an English
+UAT build, compare the actual checked-out commit to the approved SHA and
+run the following command **from trusted master** with Node, GitHub CLI
+and read access to contents, Actions and commit statuses. Set
+`BUILD_CHECKOUT` to the build directory and `EXPECTED_SHA` to the full SHA
+approved for UAT.
 
-Keep Jenkins on its existing settings through the first verified advance.
-For English UAT, confirm the selected branch, actual checkout SHA,
-`release-` image tag and immutable digest. Verify production selection
-against the same successful UAT record without deploying. The publish bot
-currently selects dev for UAT. Switching that caller is a separate change.
+```sh
+set -eu
+ACTUAL_SHA=$(git -C "$BUILD_CHECKOUT" rev-parse --verify HEAD)
+test "$ACTUAL_SHA" = "$EXPECTED_SHA"
+node scripts/docs-workflow/release-sync-push.js --verify-release "$ACTUAL_SHA"
+```
+
+Require exit code zero and build the same pinned commit. The command checks
+the remote ref before and after verifying the status creator, original
+successful workflow attempt on master and successful writer step in the
+job named for that SHA. Missing history, a failed job or a moved branch
+blocks the build. Retain its run ID, SHA, `release-` image tag and immutable
+digest with the UAT record. After acceptance, production must reuse that
+digest. Jenkins and the publish bot still require separate configuration
+to select release and enforce this preflight.
+
+### Stop and recover
+
+Set the repository mode to `off` to skip new observations. **For an emergency
+stop, also disable the workflow in Actions**. Repository variables can
+already be captured by queued runs. The writer checks the live workflow
+state before marking the commit and again before pushing. A push already
+in progress may finish. Leave the workflow disabled until queued and
+running attempts have drained or been accounted for.
+
+Inspect the remote ref, Actions summary and 30-day
+`release-write-<run-id>-<attempt>` artifact for the actor, source IDs,
+target, status ID and available remote readings. Treat a missing write
+result, `REMOTE_STATE_UNKNOWN` or a branch without a successful matching
+run as a stop. Reconcile that exact interval and resolve any evidence gap
+before resuming. Never force-push, rewind or retry blindly. Restore
+`observe` before re-enabling the workflow and check a fresh report.
