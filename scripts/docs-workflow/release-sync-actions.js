@@ -2,7 +2,7 @@
 
 const fs = require('node:fs')
 const path = require('node:path')
-const {intent, proposal} = require('./release-sync-push')
+const {intent, proposal, verifyRelease} = require('./release-sync-push')
 const {observe, plan} = require('./release-sync')
 const {firstParentDistance, git, repository, requireThat, sha} = require('./release-sync-evidence')
 
@@ -66,8 +66,11 @@ async function main(env = process.env) {
     record.runIds = request(env, event)
     record.mode = intent(env, event)
     Object.assign(record, await report(process.cwd(), record.runIds))
+    // Check the existing branch even on an already-covered or read-only event.
+    if (record.scope === 'release') record.previousRun = verifyRelease(record.baseline)
     const output = proposal(record, record.mode)
-    if (output) fs.appendFileSync(env.GITHUB_OUTPUT, 'proposal=' + JSON.stringify(output) + '\n')
+    if (output) fs.appendFileSync(env.GITHUB_OUTPUT, 'proposal=' + JSON.stringify(output) + '\n' +
+      'target=' + output.target + '\n')
   } catch (error) {
     record.action = 'blocked'
     record.reason = String(error.message).split('\n')[0].slice(0, 400)
