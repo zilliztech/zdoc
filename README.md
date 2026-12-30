@@ -627,6 +627,29 @@ The site-owned Nginx configurations are `deploy/en/nginx.conf` and `deploy/zh-CN
 
 English Ask-AI chat can require Cloudflare Turnstile. Set `TURNSTILE_SITEKEY`, `TURNSTILE_SECRET`, and optionally `TURNSTILE_HOSTNAMES` (default `docs.zilliz.com`) on the English container. The entrypoint publishes the sitekey through `/env.js` and writes the secret to an njs runtime file; nginx then calls Siteverify before proxying `/api/chat`. Leave `TURNSTILE_SECRET` empty to keep the gate disabled. The Chinese site does not enable this gate.
 
+### Rehearse a release branch update locally
+
+Use a full checkout with current `origin/master` and `origin/dev` tracking refs.
+Select a trusted pre-merge dev commit and the GitHub Actions run IDs for
+consecutive **sync master tooling to dev** runs that merged a validated
+candidate and then published Git Guides. Use the sync run IDs, not PR numbers.
+The observer needs read access via `gh`, plus Git and unzip.
+
+```sh
+node scripts/docs-workflow/release-sync.js --baseline "$BASE_SHA" --run "$SYNC_RUN_ID" --run "$NEXT_SYNC_RUN_ID"
+```
+
+The command prints a proposed fast-forward or an already-covered result.
+Add `--rehearse` to exercise the proposed update and read it back in a
+temporary local bare repository. Neither mode writes to GitHub or deploys.
+Run `pnpm test:replay:release-sync` for the offline regression suite.
+
+This first slice requires intact Git Guides publication receipts and successful
+exact-candidate site validation. It stops on gaps, expired evidence, mixed
+writers and unsupported runs (including merge-only, shadow, standalone Guides,
+Fetch and Translation). Do not advance the baseline to work around a refusal.
+A successful rehearsal does not authorize a deployment.
+
 ### Release verification (UAT → production)
 
 Jenkins pipelines are external, but the repository owns the trigger interface and the release-evidence contract. Two repo-side surfaces apply:

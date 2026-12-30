@@ -1,5 +1,7 @@
 # Docs workflow code-to-test matrix
 
+The `release-sync-observer` entry runs `pnpm test:replay:release-sync` in the PR replay suite. It covers successful tooling merges followed by Git Guides publication, receipt identity, exact candidate validation, commit continuity and local-only fast-forward rehearsal. The observer has no deployment or remote branch write mode.
+
 The `guides-feature-comparison` entry covers the release CLI modules,
 including the English hotfix and migration audit,
 the Guides planner, the read-only comparison harness and its workflow.
