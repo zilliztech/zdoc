@@ -54,6 +54,7 @@ COPY deploy/en/nginx.conf /etc/nginx/conf.d/default.conf
 COPY deploy/runtime/nginx.main.conf /etc/nginx/nginx.conf
 COPY deploy/runtime/40-zdoc-env.sh /docker-entrypoint.d/40-zdoc-env.sh
 COPY deploy/njs/cloud.js /etc/nginx/njs/cloud.js
+COPY deploy/njs/chatTurnstile.js /etc/nginx/njs/chatTurnstile.js
 COPY packages/docs-ui/src/shared/cloud-data/adapter.js /etc/nginx/njs/adapter.js
 COPY packages/docs-ui/src/shared/cloud-data/render.js /etc/nginx/njs/render.js
 COPY packages/docs-ui/src/shared/cloud-data/strings.js /etc/nginx/njs/strings.js

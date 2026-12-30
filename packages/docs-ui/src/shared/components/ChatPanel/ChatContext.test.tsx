@@ -130,6 +130,7 @@ describe('ChatProvider request debugging', () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
     localStorage.clear();
+    delete window.__ZDOC_ENV__;
   });
 
   it('sends the docs agent request contract', async () => {
@@ -609,6 +610,30 @@ describe('ChatProvider request debugging', () => {
     });
     expect(result.current.messages.at(-1)?.busy).toBe(false);
     expect(result.current.messages.at(-1)?.status).toBeUndefined();
+  });
+
+  it('sends an English Turnstile token when the runtime sitekey is present', async () => {
+    window.__ZDOC_ENV__ = {TURNSTILE_SITEKEY: 'site-key'};
+    const execute = vi.fn();
+    vi.stubGlobal('turnstile', {
+      render: (_container: unknown, options: {callback: (token: string) => void}) => {
+        execute.mockImplementation(() => options.callback('fresh-token'));
+        return 'widget-1';
+      },
+      execute,
+      reset: vi.fn(),
+      remove: vi.fn(),
+    });
+    const {result} = renderHook(() => useChatContext(), {wrapper: wrapper(false)});
+    await act(async () => {
+      await result.current.send('verified question');
+    });
+    const chatCall = vi.mocked(fetch).mock.calls.find(([url]) => url === '/api/chat');
+    expect(chatCall).toBeTruthy();
+    expect((chatCall![1] as RequestInit).headers).toMatchObject({
+      'X-Turnstile-Token': 'fresh-token',
+    });
+    delete window.__ZDOC_ENV__;
   });
 
   it.each(['http', 'network'])('clears the preparing placeholder after a %s failure', async failure => {
