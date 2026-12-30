@@ -334,6 +334,15 @@ test('English nginx preserves active REST role operation routes while redirectin
   assert.match(nginx, /location\s+=\s+\/reference\/restful\/grant-privilege-to-role-v2-v2\s*\{[\s\S]*?return\s+301\s+\/reference\/restful\/grant-privilege-to-role-v2;/);
 });
 
+test('English and Japanese Exact Search Job URLs redirect to KNN Search Job in the same locale', () => {
+  const nginx = read('deploy/en/nginx.conf');
+  for (const prefix of ['', '/ja-JP']) {
+    const from = `${prefix}/reference/restful/create-exact-search-job-v2`;
+    const to = `${prefix}/reference/restful/create-knn-search-job-v2`;
+    assert.match(nginx, new RegExp(`^\\s*location = ${from} \\{\\s*return 301 ${to};\\s*\\}`, 'm'), from);
+  }
+});
+
 test('English nginx redirect targets resolve to published routes, redirect chains, or the reviewed allowlist', () => {
   // A `return 301` that points at a retired or renamed page chains users
   // straight into a 404. Every local target must therefore resolve against
