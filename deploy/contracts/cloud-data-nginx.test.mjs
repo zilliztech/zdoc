@@ -214,6 +214,7 @@ server {
         : path.join(repositoryRoot, 'packages/docs-ui/src/shared/cloud-data', module);
       return ['-v', `${source}:/etc/nginx/njs/${module}:ro`];
     });
+    njsMounts.push('-v', `${path.join(repositoryRoot, 'deploy/njs/chatTurnstile.js')}:/etc/nginx/njs/chatTurnstile.js:ro`);
     docker([
       'run', '-d', '--name', name, '--network', network,
       '-p', `127.0.0.1:${httpPort}:80`,

@@ -197,6 +197,13 @@ for (const site of ['en', 'zh-CN']) {
     assert.ok(runtime.includes('COPY deploy/runtime/nginx.main.conf /etc/nginx/nginx.conf'));
     assert.ok(runtime.includes('COPY deploy/runtime/40-zdoc-env.sh /docker-entrypoint.d/40-zdoc-env.sh'));
     assert.ok(runtime.includes('COPY deploy/njs/cloud.js /etc/nginx/njs/cloud.js'));
+    if (site === 'en') {
+      assert.ok(runtime.includes('COPY deploy/njs/chatTurnstile.js /etc/nginx/njs/chatTurnstile.js'),
+        'the English runtime image must ship the chat Turnstile njs gate');
+    } else {
+      assert.equal(runtime.includes('COPY deploy/njs/chatTurnstile.js /etc/nginx/njs/chatTurnstile.js'), false,
+        'the Chinese runtime image must not ship the deferred English Turnstile gate');
+    }
     for (const module of ['adapter.js', 'render.js', 'strings.js', 'vocab.js']) {
       assert.ok(runtime.includes(`COPY packages/docs-ui/src/shared/cloud-data/${module} /etc/nginx/njs/${module}`),
         `runtime image must ship the njs cloud-data module: ${module}`);
@@ -204,7 +211,7 @@ for (const site of ['en', 'zh-CN']) {
     assert.ok(runtime.includes(`COPY packages/docs-ui/src/shared/cloud-data/snapshots/${site}.json /etc/nginx/njs/snapshots/${site}.json`),
       'runtime image must ship the site snapshot for the njs degradation tier');
     assert.ok(runtime.includes('RUN chmod 755 /docker-entrypoint.d/40-zdoc-env.sh'));
-    assert.equal(runtime.filter(instruction => instruction.startsWith('COPY ')).length, 10);
+    assert.equal(runtime.filter(instruction => instruction.startsWith('COPY ')).length, site === 'en' ? 11 : 10);
     assert.doesNotMatch(runtime.join('\n'), /(?:node|pnpm|npm|yarn|node_modules|package\.json|pnpm-lock|COPY \.)/i);
     assert.doesNotMatch(runtime.join('\n'), /localization-inputs\.inventory\.json/);
   });
@@ -451,6 +458,11 @@ for (const site of ['en', 'zh-CN']) {
     // http context: renderer import, subrequest buffer, cache zone.
     assert.match(nginx, /^js_path \/etc\/nginx\/njs;$/m);
     assert.match(nginx, /^js_import cloudData from \/etc\/nginx\/njs\/cloud\.js;$/m);
+    if (site === 'en') {
+      assert.match(nginx, /^js_import chatTurnstile from \/etc\/nginx\/njs\/chatTurnstile\.js;$/m);
+    } else {
+      assert.doesNotMatch(nginx, /chatTurnstile/);
+    }
     assert.match(nginx, /^subrequest_output_buffer_size 1m;$/m);
     assert.match(nginx, /proxy_cache_path \/var\/cache\/nginx\/cloud_data [^;]*keys_zone=cloud_data:/);
 
