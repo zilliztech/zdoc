@@ -2395,16 +2395,45 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           JSON.stringify(workflow.on?.workflow_run?.branches) !== '["master"]' ||
           JSON.stringify(workflow.on?.workflow_run?.types) !== '["completed"]' ||
           Object.keys(workflow.on || {}).sort().join(',') !== 'workflow_dispatch,workflow_run' ||
-          Object.keys(workflow.on?.workflow_dispatch?.inputs || {}).join() !== 'run_ids' ||
-          Object.keys(workflow.jobs || {}).join() !== 'observe' || observer?.permissions ||
+          Object.keys(workflow.on?.workflow_dispatch?.inputs || {}).sort().join() !== 'operation,run_ids' ||
+          workflow.on?.workflow_dispatch?.inputs?.operation?.default !== 'observe' ||
+          Object.keys(workflow.jobs || {}).sort().join() !== 'advance,observe' || observer?.permissions ||
+          workflow.env || observer?.environment || observer?.outputs?.proposal !== '${{ steps.verify.outputs.proposal }}' ||
           Object.keys(workflow.permissions || {}).sort().join(',') !== 'actions,contents,pull-requests' ||
           Object.values(workflow.permissions || {}).some(value => value !== 'read') ||
           checkout?.uses !== 'actions/checkout@v5' || checkout?.with?.ref !== '${{ github.sha }}' ||
           checkout?.with?.['persist-credentials'] !== false || checkout?.with?.['fetch-depth'] !== 0 ||
           !observer?.if?.includes("github.ref == 'refs/heads/master'") ||
-          !observer?.steps?.some(step => step.run === 'node scripts/docs-workflow/release-sync-actions.js') ||
-          /secrets\s*[.\[]|github\.event\.workflow_run\.head_sha/.test(source)) {
+          !observer?.steps?.some(step => step.id === 'verify' && step.run === 'node scripts/docs-workflow/release-sync-actions.js') ||
+          /secrets\s*[.\[]|github\.event\.workflow_run\.head_sha/i.test(JSON.stringify(observer))) {
         errors.push(`${file}: release observation requires trusted master tooling and read-only source evidence`)
+      }
+      const writer = workflow.jobs?.advance
+      const [fresh, app, push, retain] = writer?.steps || []
+      const condition = [
+        "needs.observe.result == 'success'", "needs.observe.outputs.proposal != ''",
+        "github.ref == 'refs/heads/master'", 'github.ref_protected', "github.run_attempt == '1'",
+        "(vars.RELEASE_SYNC_MODE == 'write' || vars.RELEASE_SYNC_MODE == 'initialize')",
+      ].join(' && ')
+      if (writer?.needs !== 'observe' || writer?.environment !== 'release-sync' ||
+          writer?.if !== condition || writer?.['runs-on'] !== 'ubuntu-latest' ||
+          writer?.env || writer?.container || writer?.services || writer?.defaults ||
+          JSON.stringify(writer?.permissions) !== '{"contents":"read"}' ||
+          writer?.steps?.length !== 4 || JSON.stringify(fresh) !== JSON.stringify(checkout) ||
+          app?.uses !== 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e' ||
+          app?.id !== 'app' || app?.env || app?.with?.repositories !== 'zdoc' ||
+          app?.with?.['client-id'] !== '${{ vars.RELEASE_APP_CLIENT_ID }}' ||
+          app?.with?.['private-key'] !== '${{ secrets.RELEASE_APP_PRIVATE_KEY }}' ||
+          Object.keys(app?.with || {}).length !== 3 ||
+          push?.run !== 'node scripts/docs-workflow/release-sync-push.js' || push?.shell ||
+          push?.env?.GH_TOKEN !== '${{ steps.app.outputs.token }}' ||
+          push?.env?.RELEASE_PROPOSAL !== '${{ needs.observe.outputs.proposal }}' ||
+          push?.env?.RELEASE_SYNC_MODE !== '${{ vars.RELEASE_SYNC_MODE }}' ||
+          Object.keys(push?.env || {}).sort().join() !== 'GH_TOKEN,RELEASE_GUARD_RULESET,RELEASE_PROPOSAL,RELEASE_SYNC_MODE,RELEASE_WRITER_RULESET' ||
+          retain?.uses !== 'actions/upload-artifact@v6' || retain?.if !== 'always()' ||
+          retain?.with?.path !== '${{ runner.temp }}/release-write.json' ||
+          (source.match(/secrets\s*[.\[]/gi) || []).length !== 1) {
+        errors.push(`${file}: release writes require an isolated App job, protected master and a verified proposal`)
       }
     }
 

@@ -1,9 +1,9 @@
 # Observe dev publications
 
 The **observe dev to release** workflow runs on protected master after a
-tooling sync, Fetch or Translation publisher completes. It uses the shared
-production queue for a short read-only check. It does not run a build, start
-Translation, create a branch or deploy a site. Jenkins settings are unchanged.
+tooling sync, Fetch or Translation publisher completes. The read-only observer and
+optional release writer share the production queue. Neither job runs a site
+build, starts Translation or deploys a site. Jenkins settings are unchanged.
 
 ## Read a decision
 
@@ -45,7 +45,83 @@ expired original evidence. Recovery publishers, reruns, incomplete Fetch
 reconciliation evidence and unverified intervening writes require separate
 investigation.
 
-The repository variable `RELEASE_SYNC_MODE` defaults to read-only observation.
-Use `off` to skip new jobs or `observe` to resume. Other values fail closed.
-After a pause, manually check the intervening source runs. No mode grants
-write access.
+## Enable protected writes
+
+Leave the repository variable `RELEASE_SYNC_MODE` unset or set to `observe`
+until observation agrees with real publications. Use `off` to skip new jobs.
+Unknown modes fail closed. Manual dispatch defaults to `operation=observe`
+even when writes are enabled. Use a new dispatch to check a gap. Reruns
+cannot write.
+
+### Prepare access outside the queue
+
+1. Verify that Jenkins and any GitHub integrations will not trigger a
+   deployment when `release` is created or updated. Confirm the initial
+   source runs and the exact final dev SHA. Check that no unfinished writer,
+   unverified repair or unexplained commit is included. Record approval
+   separately. A report scoped to the supplied runs cannot prove those facts.
+2. Install a dedicated GitHub App on this repository only. Grant Contents
+   write, Workflows write for commits changing Actions files, Variables
+   read for the live switches, and the implicit Metadata read. The token
+   inherits the App permissions. Do not use a general-purpose installation.
+   Test the same controls in isolation before enabling writes here.
+3. Create two active repository branch rulesets matching only
+   `refs/heads/release`, with no exclusions. Group creation and update
+   restrictions together. Only this App may bypass them, in Always mode.
+   Group deletion and non-fast-forward restrictions separately, with an
+   empty bypass list. Never exempt the App from these safety rules.
+   Existing dev merge commits require non-linear history.
+4. With maintainer access, audit both rulesets using the numeric App ID.
+   Repeat after changes. The live job checks effective rule IDs, types and last update times.
+   Only a maintainer can independently audit the bypass lists.
+
+   ```sh
+   node scripts/docs-workflow/release-sync-push.js --audit-rules "$RELEASE_APP_ID"
+   ```
+
+5. Configure the `release-sync` Actions environment for the exact master
+   branch only, with no tag access. Keep approvals outside the production
+   queue. Store the App private key only as the environment secret
+   `RELEASE_APP_PRIVATE_KEY`. Set `RELEASE_APP_CLIENT_ID` and the audited
+   `RELEASE_WRITER_RULESET` and `RELEASE_GUARD_RULESET` environment variables
+   from the client ID and the command's `writer` and `guard` fields.
+   Copy each full `id@timestamp` value. Edits require a new audit before
+   writes can resume.
+   Verify other workflows and Jenkins cannot write to the branch.
+
+### Initialize once
+
+Set repository variable `RELEASE_SYNC_INITIAL_SHA` to the approved full dev
+SHA. Set the **repository** variable `RELEASE_SYNC_MODE` to `initialize`.
+On master, dispatch the workflow with `operation=initialize` and the verified
+source run IDs ending at that SHA. Automatic events remain read-only during
+initialization. An existing branch, mismatched SHA or missing evidence stops
+creation. Verify the `release-write-<run-id>-<attempt>` artifact and check
+the remote branch independently. Remove the initial SHA approval and switch
+to `observe` until ready for the first advance.
+
+### Advance and recover
+
+Set the repository mode to `write` for automatic advancement. The observer
+must prove a complete interval from the existing release branch. The
+separate writer receives only the verified interval, checks the first-parent
+chain, rulesets, live master, dev, release and repository switch, then makes
+one ordinary push to `refs/heads/release`. The selected commit can precede
+the current dev tip. Already covered events skip the writer. An absent
+branch blocks advancement. For a gap, first dispatch `observe` with all
+missing source IDs, then dispatch `write` with the same IDs after reviewing
+the decision. Neither operation accepts a target SHA.
+
+The write summary and 30-day artifact include the actor, source IDs, expected
+commits, decision, timestamp and available remote readings. If a push or
+read-back is uncertain, treat a missing write result or `REMOTE_STATE_UNKNOWN`
+as a stop. Set mode to `off`, inspect the remote and audit trail, reconcile
+the exact interval, and only then re-enable observation. Never force-push,
+rewind or retry a writer blindly. An in-flight push can finish after the
+switch changes.
+
+Keep Jenkins on its existing settings through the first verified advance.
+For English UAT, confirm the selected branch, actual checkout SHA,
+`release-` image tag and immutable digest. Verify production selection
+against the same successful UAT record without deploying. The publish bot
+currently selects dev for UAT. Switching that caller is a separate change.
