@@ -26,6 +26,10 @@ ANN Search 单次召回的 Entity 有最大数量限制，单纯使用基本 ANN
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"},{"label":"Zilliz CLI","value":"shell"}]}>
 <TabItem value='python'>
 
+请将 `metric_type` 设为创建 `vector` 字段索引时使用的度量类型。本例使用 `L2`。
+
+示例中的 `nprobe` 用于 IVF 系列索引。在 Zilliz Cloud 上使用 [AUTOINDEX](./autoindex-explained) 时，将 `{"nprobe": 16}` 替换为 `{}` 即可使用默认检索精度。如需调整检索精度，请在 `params` 中设置 `level`。
+
 ```python
 from pymilvus import MilvusClient
 
@@ -42,6 +46,7 @@ iterator = client.search_iterator(
     collection_name="iterator_collection",
     data=query_vectors,
     anns_field="vector",
+    search_params={"metric_type": "L2", "params": {"nprobe": 16}},
     # highlight-next-line
     batch_size=50,
     output_fields=["color"],
