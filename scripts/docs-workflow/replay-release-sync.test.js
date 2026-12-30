@@ -1,0 +1,315 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const {execFileSync} = require('node:child_process')
+const {createHash} = require('node:crypto')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+const {observe, plan, verifyPublication, rehearse, readReceipt} = require('./release-sync')
+
+const repo = 'zilliztech/zdoc'
+const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
+
+function fixture(t) {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'release-history-'))
+  t.after(() => fs.rmSync(cwd, {recursive: true, force: true}))
+  const git = (...args) => execFileSync('git', args, {cwd, encoding: 'utf8'}).trim()
+  git('init', '-q')
+  git('config', 'user.name', 'Replay')
+  git('config', 'user.email', 'replay@example.invalid')
+  const tree = git('write-tree')
+  const commit = (subject, ...parents) => git('commit-tree', tree, '-m', subject, ...parents.flatMap(p => ['-p', p]))
+  const base = commit('before')
+  const master = commit('master', base)
+  function round(id, start, tooling, twoSites) {
+    const branch = `automation/master-tooling-sync/${tooling.slice(0, 12)}-${id}-1`
+    const candidate = commit('candidate', start, tooling)
+    const merge = commit('merge', start, candidate)
+    const en = twoSites ? commit('English', merge) : null
+    const end = commit('Chinese', en || merge)
+    const run = {id, run_attempt: 1, path: workflow, head_branch: 'master', head_sha: master,
+      event: 'push', status: 'completed', conclusion: 'success',
+      repository: {full_name: repo}, head_repository: {full_name: repo}}
+    const validation = {...run, id: id + 100, head_sha: candidate, head_branch: branch,
+      path: '.github/workflows/site-validation.yml', event: 'workflow_dispatch'}
+    const receipt = {schema_version: 1, repository: repo, workflow_path: workflow,
+      run_id: String(id), run_attempt: '1', event: 'push', mode: 'git', toc_source: 'git',
+      head_sha: master, master_sha: tooling, dev_baseline_sha: merge, status: 'published',
+      en_commit_sha: en, zh_commit_sha: end, result_sha: end}
+    return {run, validation, receipt}
+  }
+  const first = round(11, base, master, true)
+  const second = round(12, first.receipt.result_sha, commit('new master', master), false)
+  const dev = second.receipt.result_sha
+  git('update-ref', 'refs/remotes/origin/dev', dev)
+  git('update-ref', 'refs/remotes/origin/master', second.receipt.master_sha)
+  const check = evidence => verifyPublication(cwd, evidence)
+  return {cwd, git, commit, base, first, second, dev, check}
+}
+
+test('two real Git merges: order by parent chain, advance to the final Guides commit and never touch the source', t => {
+  const {cwd, git, base, first, second, dev, check} = fixture(t)
+  const before = git('show-ref')
+  const a = check(first)
+  const b = check(second)
+  const result = plan(cwd, base, [b, a, a])
+  assert.equal(result.target, dev)
+  assert.deepEqual(result.steps.map(s => s.runId), [11, 12])
+  assert.equal(rehearse(cwd, result), dev)
+  assert.equal(git('show-ref'), before)
+  assert.equal(plan(cwd, base, [a]).target, first.receipt.result_sha)
+  const repeated = plan(cwd, dev, [a, b])
+  assert.equal(repeated.action, 'already-covered')
+  assert.equal(rehearse(cwd, repeated), dev)
+})
+
+test('a later run alone cannot bridge a missing run or a baseline inside a publication', t => {
+  const {cwd, base, first, second, check} = fixture(t)
+  assert.throws(() => plan(cwd, base, [check(second)]), /gap/)
+  assert.throws(() => plan(cwd, first.receipt.dev_baseline_sha, [check(first)]), /gap/)
+  assert.throws(() => plan(cwd, first.validation.head_sha, [check(first)]), /first.parent/)
+  assert.throws(() => plan(cwd, 'HEAD', [check(first)]), /SHA/)
+})
+
+test('bind the receipt to the exact original successful run and validation', t => {
+  const {first, second, check} = fixture(t)
+  for (const [section, invalid] of [
+    ['run', {conclusion: 'failure'}], ['run', {run_attempt: 2}], ['run', {head_branch: 'dev'}],
+    ['run', {head_repository: {full_name: 'another/zdoc'}}], ['run', {event: 'pull_request'}],
+    ['receipt', {run_id: '12'}], ['receipt', {mode: 'shadow'}], ['receipt', {status: 'failed'}],
+    ['receipt', {workflow_path: 'other'}], ['receipt', {head_sha: second.receipt.master_sha}],
+    ['validation', {conclusion: 'failure'}], ['validation', {head_sha: second.validation.head_sha}],
+    ['validation', {head_branch: second.validation.head_branch}], ['validation', {event: 'push'}],
+  ]) {
+    assert.throws(() => check({...first, [section]: {...first[section], ...invalid}}), JSON.stringify(invalid))
+  }
+})
+
+test('refuse untrusted tooling, unexplained intermediate commits and a final SHA outside dev', t => {
+  const {first, commit, check, git} = fixture(t)
+  const r = first.receipt
+  const foreign = commit('foreign')
+  const changed = fields => check({...first, receipt: {...r, ...fields}})
+  assert.throws(() => changed({master_sha: foreign}))
+  assert.throws(() => changed({en_commit_sha: null}))
+  assert.throws(() => changed({result_sha: r.en_commit_sha}))
+  const side = commit('side', r.en_commit_sha)
+  assert.throws(() => changed({zh_commit_sha: side, result_sha: side}))
+  git('update-ref', 'refs/remotes/origin/master', foreign)
+  assert.throws(() => check(first))
+})
+
+test('reject missing, ambiguous, expired or substituted publication archives before parsing', async () => {
+  const data = Buffer.from('not a receipt')
+  const artifact = {id: 98, name: 'guides-git-publication-11-1', expired: false,
+    workflow_run: {id: 11}, size_in_bytes: data.length, digest: 'sha256:' + createHash('sha256').update(data).digest('hex')}
+  for (const entries of [[], [artifact, artifact], [{...artifact, expired: true}],
+    [{...artifact, workflow_run: {id: 12}}], [{...artifact, digest: 'sha256:' + 'a'.repeat(64)}]]) {
+    await assert.rejects(readReceipt(11, entries, () => data), /artifact|digest/)
+  }
+})
+
+test('read a real ZIP through the observer and refuse extra entries or ambiguous site validation', async t => {
+  const {cwd, first} = fixture(t)
+  fs.writeFileSync(path.join(cwd, 'publication.json'), JSON.stringify(first.receipt))
+  const archive = (...files) => execFileSync('zip', ['-q', '-', ...files], {cwd})
+  let data = archive('publication.json')
+  const checks = [first.validation]
+  const get = endpoint => {
+    switch (endpoint) {
+      case 'runs/11': return first.run
+      case 'runs/11/artifacts?per_page=100':
+        return {total_count: 1, artifacts: [{id: 98, name: 'guides-git-publication-11-1', expired: false,
+          workflow_run: {id: 11}, size_in_bytes: data.length,
+          digest: 'sha256:' + createHash('sha256').update(data).digest('hex')}]}
+      case 'artifacts/98/zip': return data
+      case 'workflows/site-validation.yml/runs?event=workflow_dispatch&branch=' + encodeURIComponent(first.validation.head_branch):
+        return {total_count: checks.length, workflow_runs: checks}
+      default: assert.fail('Unexpected API read: ' + endpoint)
+    }
+  }
+  const verified = await observe(cwd, 11, get)
+  assert.equal(verified.final, first.receipt.result_sha)
+  assert.equal(verified.artifactId, 98)
+  checks.push(first.validation)
+  await assert.rejects(observe(cwd, 11, get), /one exact site validation/)
+  fs.writeFileSync(path.join(cwd, 'extra'), 'not part of the contract')
+  data = archive('publication.json', 'extra')
+  await assert.rejects(observe(cwd, 11, get), /unexpected or missing files/)
+})
+
+// Real Git chains and ZIPs, with a local substitute for the Actions GET endpoints.
+function writers(t) {
+  const {buildFetchPublicationSelection} = require('./fetch-publication-selection')
+  const {finalizePublicationSelection} = require('./publication-contracts')
+  const {translationUnitsForFetch, planArtifactName} = require('./fetch-reconciliation-plans')
+  const {createReconciliationPlan} = require('../translation/reconciliation-plan')
+  const history = fixture(t)
+  const {first, cwd, git, dev, commit} = history
+  const toolingSha = first.run.head_sha
+  const runs = {}
+  const jobs = {}
+  const archives = []
+  function run(id, file, workflowId, names) {
+    runs[id] = {...first.run, id, workflow_id: workflowId, path: '.github/workflows/' + file + '.yml',
+      event: 'workflow_dispatch'}
+    jobs[id] = names.map((name, i) => ({name, id: id * 100 + i, run_id: id, run_attempt: 1, head_sha: toolingSha,
+      status: 'completed', conclusion: 'success', completed_at: '2026-12-01T00:00:0' + i + '.000Z'}))
+  }
+  function archive(id, name, files) {
+    archives.push({id: archives.length + 1, name, expired: false, workflow_run: {id}, files})
+  }
+  function get(endpoint) {
+    const [, id, rest] = /^runs\/(\d+)(.*)$/.exec(endpoint) || []
+    if (rest === '') return runs[id]
+    if (rest === '/attempts/1/jobs?per_page=100') return {total_count: jobs[id].length, jobs: jobs[id]}
+    if (rest === '/artifacts?per_page=100') {
+      const artifacts = archives.filter(a => a.workflow_run.id === Number(id))
+      for (const a of artifacts) {
+        for (const [file, content] of Object.entries(a.files)) fs.writeFileSync(path.join(cwd, file), JSON.stringify(content))
+        a.data = execFileSync('zip', ['-q', '-', ...Object.keys(a.files)], {cwd})
+        a.size_in_bytes = a.data.length
+        a.digest = 'sha256:' + createHash('sha256').update(a.data).digest('hex')
+      }
+      return {total_count: artifacts.length, artifacts}
+    }
+    if (/^artifacts\/\d+\/zip$/.test(endpoint)) return archives[Number(endpoint.split('/')[1]) - 1].data
+    assert.fail('Unexpected request: ' + endpoint)
+  }
+  function publish(selection, writer, start) {
+    const {workflow, runId, initialTargetSha, selectionSha256} = selection
+    const suffix = workflow + '-' + runId + '-1'
+    archive(runId, 'publication-selection-' + suffix, {'publication-selection.json': selection})
+    let current = start
+    const units = selection.units.map(({unitKey}, i) => {
+      const job = jobs[runId][i]
+      const baseSha = current
+      current = commit(unitKey, baseSha)
+      return {unitKey, producerJobId: job.id, producerCompletedAt: job.completed_at, readyAt: job.completed_at,
+        sequence: i + 1, publishStartedAt: job.completed_at, publishCompletedAt: job.completed_at, baseSha,
+        resultSha: current, commitShas: [current], attempts: 1, failure: null, status: 'published', reconciled: null}
+    })
+    const results = {schemaVersion: 1, document: 'publication-results', workflow, repository: repo, runId,
+      runAttempt: 1, selectionSha256, mode: 'publish', targetBranch: 'dev', initialTargetSha, finalTargetSha: current,
+      startedAt: '2026-12-01T00:00:00.000Z', completedAt: '2026-12-01T00:01:00.000Z', overallStatus: 'success',
+      units, orchestratorFailure: null, ...(writer === runId ? {} : {publisherRunId: writer, publisherRunAttempt: 1})}
+    archive(writer, 'publication-results-' + suffix, {'publication-results.json': results})
+    return results
+  }
+  const identity = {repository: repo, runAttempt: 1, toolingSha, targetBranch: 'dev', initialTargetSha: dev, sourceBaselineSha: dev}
+  const selection = buildFetchPublicationSelection({...identity, runId: 20, selectedGroup: 'python,java',
+    publish: true, runTranslations: false})
+  run(20, 'fetch-docs', 83360731, [...selection.units.map(u => u.producerJob + ' / produce'), 'prepare', 'publish_ready',
+    'reconcile_reference_state', 'record_pending_reconciliation', 'verify / verify', 'aggregate'])
+  const fetch = publish(selection, 20, dev)
+  const reconciled = commit('chore(i18n): reconcile Fetch Reference state\n\nfetchTargetSha: ' + fetch.finalTargetSha,
+    fetch.finalTargetSha)
+  const plans = {}
+  for (const {target, group, sourceGroup} of translationUnitsForFetch(selection)) {
+    const source = fetch.units.find(u => u.unitKey === 'source/' + sourceGroup)
+    plans[planArtifactName(target, group)] = createReconciliationPlan({schemaVersion: 1,
+      document: 'translation-reconciliation-plan', target, group, toolingSha, sourceBaselineSha: dev,
+      sourceCheckpointSha: source.resultSha, targetBaselineSha: reconciled, policyId: 'test', operations: []})
+  }
+  archive(20, 'fetch-pending-reconciliation-20-1', plans)
+  run(21, 'translate-codex', 308369483, ['prepare_guides_publication_ready', 'prepare',
+    'authenticate_publication_ready', 'dispatch_publication'])
+  run(22, 'publish-translation', 355360337, ['publish_ready', 'aggregate'])
+  const handoff = {schemaVersion: 1, producerRunId: 21, producerRunAttempt: 1, publisherRunId: 22,
+    publisherRunAttempt: 1, publisherRunUrl: 'https://github.com/' + repo + '/actions/runs/22'}
+  archive(21, 'docs-translation-publication-handoff-21', {'publication-handoff.json': handoff})
+  // The producer selected dev before Fetch completed. Only the publisher knows its actual starting point.
+  const translation = publish(finalizePublicationSelection({...identity, schemaVersion: 1, document: 'publication-selection',
+    workflow: 'translation', runId: 21, inputs: {selectedGroup: 'guides', publish: true, runTranslations: true},
+    units: [{unitKey: 'translation/ja-JP/guides', producerJob: jobs[21][0].name, strategy: 'ja-guides', target: 'ja-JP',
+      group: 'guides', sourceGroup: 'guides', toolingSha, sourceBaselineSha: history.base, sourceCheckpointSha: dev,
+      targetBranch: 'dev', artifacts: {checkpoint: 'checkpoint-guides', baseline: 'baseline-guides'},
+      commitMessage: 'publish guides', validationCommands: ['validate guides'], environment: {}}]}), 22, reconciled)
+  git('update-ref', 'refs/remotes/origin/dev', translation.finalTargetSha)
+  return {...history, fetch, translation, plans, reconciled, jobs, runs, handoff, read: id => observe(cwd, id, get)}
+}
+
+test('stitch tooling, Fetch reconciliation and the actual Translation publisher base in Git order', async t => {
+  const {cwd, base, first, second, check, read, reconciled, translation, git} = writers(t)
+  const before = git('show-ref')
+  const publisher = await read(22)
+  const fetch = await read(20)
+  assert.equal(fetch.final, reconciled)
+  assert.equal(publisher.base, reconciled)
+  assert.equal(publisher.producerId, 21)
+  const result = plan(cwd, base, [publisher, check(second), fetch, check(first)])
+  assert.deepEqual(result.steps.map(step => step.runId), [11, 12, 20, 22])
+  assert.equal(rehearse(cwd, result), translation.finalTargetSha)
+  assert.equal(git('show-ref'), before)
+  assert.throws(() => plan(cwd, fetch.base, [publisher]), /gap/)
+})
+
+test('reject skipped verification, wrong FIFO, absent plans and unaccounted Fetch commits', async t => {
+  const {jobs, fetch, plans, read, commit} = writers(t)
+  const verify = jobs[20].find(j => j.name === 'verify / verify')
+  verify.conclusion = 'skipped'
+  await assert.rejects(read(20), /unsuccessful job/)
+  verify.conclusion = 'success'
+  jobs[20][0].completed_at = fetch.units[0].producerCompletedAt = '2026-12-01T00:00:02.000Z'
+  await assert.rejects(read(20), /FIFO/)
+  jobs[20][0].completed_at = fetch.units[0].producerCompletedAt = '2026-12-01T00:00:00.000Z'
+  const unit = fetch.units[0]
+  unit.commitShas[0] = commit('unrelated')
+  await assert.rejects(read(20), /Unexplained publication commit|commitShas/)
+  unit.commitShas[0] = unit.resultSha
+  delete plans[Object.keys(plans)[0]]
+  await assert.rejects(read(20), /missing files/)
+})
+
+test('a producer, stale handoff, failed publisher or substituted result cannot advance release', async t => {
+  const {read, handoff, runs, translation} = writers(t)
+  await assert.rejects(read(21), /Untrusted/)
+  runs[22].conclusion = 'failure'
+  await assert.rejects(read(22), /unsuccessful/)
+  runs[22].conclusion = 'success'
+  handoff.publisherRunId = 23
+  await assert.rejects(read(22), /handoff mismatch/)
+  handoff.publisherRunId = 22
+  translation.publisherRunId = 23
+  await assert.rejects(read(22), /identity mismatch/)
+  translation.publisherRunId = 22
+  translation.selectionSha256 = 'f'.repeat(64)
+  await assert.rejects(read(22), /selection/i)
+})
+
+test('a no-change publisher neither creates a step nor covers an earlier unknown write', async t => {
+  const {cwd, dev, translation, read, reconciled} = writers(t)
+  Object.assign(translation.units[0], {status: 'no_changes', resultSha: reconciled, commitShas: []})
+  translation.finalTargetSha = reconciled
+  const noChange = await read(22)
+  assert.equal(plan(cwd, reconciled, [noChange]).action, 'already-covered')
+  assert.throws(() => plan(cwd, dev, [noChange]), /gap/)
+  assert.deepEqual(plan(cwd, dev, [noChange, await read(20)]).steps.map(s => s.runId), [20])
+})
+
+test('reject inconsistent checksummed plan targets and an unverified reconciliation tail', async t => {
+  const {createReconciliationPlan} = require('../translation/reconciliation-plan')
+  const {plans, read, fetch, translation} = writers(t)
+  const first = Object.keys(plans)[0]
+  plans[first] = createReconciliationPlan({...plans[first], targetBaselineSha: fetch.finalTargetSha})
+  await assert.rejects(read(20), /Inconsistent Fetch reconciliation targets/)
+  for (const name of Object.keys(plans)) {
+    plans[name] = createReconciliationPlan({...plans[name], targetBaselineSha: translation.finalTargetSha})
+  }
+  await assert.rejects(read(20), /Unexplained reconciliation commit/)
+})
+
+test('read past the first Actions page and fail closed on duplicate or changing listings', () => {
+  const {listRunItems} = require('./release-sync-evidence')
+  const first = Array.from({length: 100}, (_, index) => ({id: index + 1}))
+  let last = {total_count: 101, artifacts: [{id: 101}]}
+  const get = endpoint => endpoint === 'runs/20/artifacts?per_page=100&page=2'
+    ? last : {total_count: 101, artifacts: first}
+  assert.equal(listRunItems(get, 20, 'artifacts')[100].id, 101)
+  last = {total_count: 101, artifacts: [{id: 100}]}
+  assert.throws(() => listRunItems(get, 20, 'artifacts'), /duplicate/)
+  last = {total_count: 100, artifacts: []}
+  assert.throws(() => listRunItems(get, 20, 'artifacts'), /Changed/)
+})

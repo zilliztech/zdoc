@@ -24,12 +24,13 @@ test('package scripts expose stable focused and aggregate replay harness entrypo
     'test:replay:git-toc': 'node --test scripts/docs-workflow/replay-git-toc.test.js',
     'test:replay:pure-git-publish': 'node --test scripts/docs-workflow/replay-pure-git-publish.test.js',
     'test:replay:feature-uat': 'node --test scripts/docs-workflow/replay-feature-uat.test.js',
+    'test:replay:release-sync': 'node --test scripts/docs-workflow/replay-release-sync.test.js',
     'test:replay:feature-guides': 'node --test scripts/docs-workflow/replay-feature-guides.test.js',
     'test:replay:localized-pages': 'node --test scripts/docs-workflow/replay-localized-pages.test.js',
     'test:replay:requested': 'node --test scripts/docs-workflow/replay-requested-guides.test.js',
     'test:workflow-matrix': 'node --test scripts/docs-workflow/select-tests-for-changes.test.js',
     'test:for-change': 'node scripts/docs-workflow/select-tests-for-changes.js',
-    'test:replay': 'node --test --test-concurrency=4 scripts/docs-workflow/replay-harness-contract.test.js scripts/docs-workflow/select-tests-for-changes.test.js scripts/docs-workflow/replay-fetch-publication-fifo.test.js scripts/docs-workflow/replay-recovery-plan.test.js scripts/docs-workflow/replay-requested-guides.test.js scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js scripts/docs-workflow/replay-localized-pages.test.js scripts/docs-workflow/replay-cloud-pages.test.js scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js scripts/docs-workflow/replay-git-toc.test.js scripts/docs-workflow/replay-pure-git-publish.test.js scripts/docs-workflow/replay-feature-guides.test.js scripts/docs-workflow/replay-feature-uat.test.js',
+    'test:replay': 'node --test --test-concurrency=4 scripts/docs-workflow/replay-harness-contract.test.js scripts/docs-workflow/select-tests-for-changes.test.js scripts/docs-workflow/replay-fetch-publication-fifo.test.js scripts/docs-workflow/replay-recovery-plan.test.js scripts/docs-workflow/replay-requested-guides.test.js scripts/docs-workflow/guides-shared-regeneration.test.js scripts/docs-workflow/replay-shared-pages.test.js scripts/docs-workflow/replay-shared-pages-fallback.test.js scripts/docs-workflow/replay-shared-pages-channels.test.js scripts/docs-workflow/replay-localized-pages.test.js scripts/docs-workflow/replay-cloud-pages.test.js scripts/docs-workflow/replay-shared-docs-cloud-pages.test.js scripts/docs-workflow/replay-git-toc.test.js scripts/docs-workflow/replay-pure-git-publish.test.js scripts/docs-workflow/replay-feature-guides.test.js scripts/docs-workflow/replay-feature-uat.test.js scripts/docs-workflow/replay-release-sync.test.js',
     'test:replay:all': 'pnpm run test:replay && pnpm run test:replay:translation',
   }
   for (const [name, command] of Object.entries(expected)) assert.equal(scripts[name], command, name)
@@ -142,6 +143,7 @@ test('operator and agent prose name the replay harness selection contract', () =
   assert.match(readme, /pnpm test:replay:recovery/u)
   assert.match(readme, /replay-recovery-plan\.js/u)
   assert.match(readme, /pnpm test:for-change/u)
+  assert.match(readme, /pnpm test:replay:release-sync/u)
   assert.match(readme, /pnpm test:replay:shared-pages/u)
   assert.match(readme, /pnpm test:replay:cloud-pages/u)
   assert.match(readme, /pnpm test:replay:git-toc/u)

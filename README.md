@@ -627,6 +627,40 @@ The site-owned Nginx configurations are `deploy/en/nginx.conf` and `deploy/zh-CN
 
 English Ask-AI chat can require Cloudflare Turnstile. Set `TURNSTILE_SITEKEY`, `TURNSTILE_SECRET`, and optionally `TURNSTILE_HOSTNAMES` (default `docs.zilliz.com`) on the English container. The entrypoint publishes the sitekey through `/env.js` and writes the secret to an njs runtime file; nginx then calls Siteverify before proxying `/api/chat`. Leave `TURNSTILE_SECRET` empty to keep the gate disabled. The Chinese site does not enable this gate.
 
+### Rehearse a release branch update locally
+
+Use a full checkout with current `origin/master` and `origin/dev` tracking refs.
+Select a trusted starting commit on dev and the GitHub Actions run IDs for
+consecutive publications. Install the workspace dependencies first. The
+observer needs read access via `gh`, plus Git and unzip.
+
+- For a tooling merge followed by Git Guides, supply the **sync master tooling
+  to dev** run. The observer checks site validation and the Git Guides receipt.
+- For Fetch, supply the **fetch-docs.yml** run. The observer checks publication
+  order, reference reconciliation, pending plans and final verification. The
+  plans must agree on the verified commit, which may follow the last unit.
+- For Translation, supply the **publish-translation.yml** run. The observer
+  looks up the producer, checks its handoff and selection against the publisher
+  results, and starts at the first unit's actual publication base. A successful
+  producer or Fetch run alone cannot establish Translation completion.
+
+```sh
+node scripts/docs-workflow/release-sync.js --baseline "$BASE_SHA" --run "$FETCH_RUN_ID" --run "$PUBLISHER_RUN_ID" --rehearse
+```
+
+The command orders the supplied evidence by Git history and prints a proposed
+fast-forward or an already-covered result. With `--rehearse` it also applies
+the proposal to a temporary local bare repository and reads the ref back.
+Neither mode writes to GitHub or deploys. Run `pnpm test:replay:release-sync`
+for the offline regression suite.
+
+This observer supports successful first attempts with complete evidence.
+It stops on gaps, expired evidence, unsupported runs (including merge-only,
+shadow, standalone Guides and recovery), missing Fetch plans or incomplete
+job or artifact listings. A repair before Fetch selection can leave a gap
+that the selection cannot prove. Do not move the baseline to bypass a refusal.
+A successful rehearsal does not authorize a deployment.
+
 ### Release verification (UAT → production)
 
 Jenkins pipelines are external, but the repository owns the trigger interface and the release-evidence contract. Two repo-side surfaces apply:
