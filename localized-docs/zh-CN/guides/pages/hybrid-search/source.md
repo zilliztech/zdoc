@@ -1138,7 +1138,30 @@ zilliz vector insert --collection my_collection --body file://insert.json
 
 </Admonition>
 
-为了展示各种搜索向量字段的功能，我们将使用一个示例查询构造三个 `AnnSearchRequest` 搜索请求。我们还将在这个过程中使用其预先计算的稠密向量。搜索请求将针对以下向量字段：
+例如，要同时搜索降噪耳机和便携式蓝牙音箱，可以构造以下两个请求。第一个请求使用稠密向量，第二个请求使用原始文本。两个请求的第一项都对应耳机，第二项都对应音箱。
+
+```python
+from pymilvus import AnnSearchRequest
+
+query_texts = ["noise-cancelling over-ear headphones", "portable bluetooth speaker"]
+# 沿用上文的函数生成示例向量。实际搜索时，请按相同顺序将每条查询文本转换为向量。
+query_dense_vectors = [generate_dense_vector(768) for _ in query_texts]
+
+dense_request = AnnSearchRequest(
+    data=query_dense_vectors,
+    anns_field="text_dense",
+    param={},
+    limit=2,
+)
+sparse_request = AnnSearchRequest(
+    data=query_texts,
+    anns_field="text_sparse",
+    param={},
+    limit=2,
+)
+```
+
+接下来的示例只搜索一条查询，并为以下三个向量字段分别创建一个 `AnnSearchRequest`：
 
 - `text_dense` 用于语义文本搜索，支持基于含义的上下文理解和检索，而非直接的关键词匹配。
 
@@ -1398,7 +1421,7 @@ EOF
 </TabItem>
 </Tabs>
 
-由于参数 `limit` 设置为 `2`，每个 `AnnSearchRequest` 返回 2 个搜索结果。在这个例子中，创建了 3 个 `AnnSearchRequest` 实例，总共产生 `6` 个搜索结果。
+在这个单查询示例中，每个请求的 `limit` 均为 `2`。三个请求最多返回 6 条候选结果，供后续重排序。
 
 ### 步骤 2：配置重排序策略\{#step-2-configure-a-reranking-strategy}
 
