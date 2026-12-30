@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "rust",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "86705ce1b5c64dd5ef22b4995957ec9b4865bb50",
+  "base_pin": "44ab991ede8b1fbf880dfc3ff2ad48ae1a94f0ab",
+  "head_pin": "6bf88422b454be16f5814df72ec2cfa36e58338b",
+  "proposals_sha256": "0559c62b671eaf4e813f70e37b3cd1e43aaf0c583f543fe7d9d9c5aba13b1a02",
+  "decisions": [],
+  "items": [
+    {
+      "id": "cp-client-milvusclientv2session-8d23d137",
+      "page": "Client/MilvusClientV2Session.md",
+      "kind": "update_cloud_page",
+      "target_file": "MilvusClientV2Session.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "1110eafb8a4bfb8ab543212ecef42a0d3d0bb581d594e6b70093d4ee71832fa4",
+      "matched_by": "semantic:session @ src/v2/client/session.rs:113",
+      "summary": "Complete MilvusClientV2Session.md draft derived from the client-session source change.",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "Client/MilvusClientV2Session.md",
+        "file": "MilvusClientV2Session.md",
+        "headings_before": 2,
+        "headings_after": 2,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 2677,
+        "bytes_after": 2976,
+        "bytes_delta": 299
+      },
+      "base_pin": "44ab991ede8b1fbf880dfc3ff2ad48ae1a94f0ab",
+      "head_pin": "6bf88422b454be16f5814df72ec2cfa36e58338b"
+    }
+  ],
+  "advisory": [],
+  "not_proposed": []
+}

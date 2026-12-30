@@ -2,11 +2,7 @@
 
 A cluster-scoped view of a [ClientV2](MilvusClientV2.md) that exposes the DQL surface only.
 
-<div class="alert note">
-
-This type applies to Zilliz Cloud only.
-
-</div>
+> **Note:** This type applies to Zilliz Cloud only.
 
 Created through [`ClientV2::session`](MilvusClientV2.md), the session shares the parent client's channel, selected database, RPC settings, and caches, and routes every DQL request to a target global-cluster identifier. It does not expose schema, DML, or administration operations. Closing the session marks it closed and makes every subsequent call fail, regardless of which clone of the session is used.
 
@@ -40,9 +36,17 @@ pub fn session(&self, cluster_id: impl Into<String>) -> Result<MilvusClientV2Ses
 
     Queries entities in the target cluster.
 
+- `pub async fn grep(&self, request: GrepRequest) -> Result<QueryResponse>`
+
+    Runs a grep (QueryScan function chain) query in the target cluster.
+
 - `pub async fn get(&self, request: GetRequest) -> Result<GetResponse>`
 
     Retrieves entities by their primary-key values in the target cluster.
+
+- `pub async fn execute_dql(&self, request: ExecuteDqlRequest) -> Result<ExecuteDqlResponse>`
+
+    Executes an ordered batch of read-only searches in the target cluster.
 
 - `pub async fn query_iterator(&self, request: QueryIteratorRequest) -> Result<QueryIterator>`
 
