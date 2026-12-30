@@ -627,6 +627,14 @@ The site-owned Nginx configurations are `deploy/en/nginx.conf` and `deploy/zh-CN
 
 English Ask-AI chat can require Cloudflare Turnstile. Set `TURNSTILE_SITEKEY`, `TURNSTILE_SECRET`, and optionally `TURNSTILE_HOSTNAMES` (default `docs.zilliz.com`) on the English container. The entrypoint publishes the sitekey through `/env.js` and writes the secret to an njs runtime file; nginx then calls Siteverify before proxying `/api/chat`. Leave `TURNSTILE_SECRET` empty to keep the gate disabled. The Chinese site does not enable this gate.
 
+### Observe dev publications
+
+[Observe dev to release](.github/workflows/sync-dev-to-release.yml) checks completed
+tooling sync, Fetch and Translation publisher runs on master. Review the Actions
+summary and retained JSON before considering a release. Until the release branch
+exists, each report covers only its supplied runs. See the [observer runbook](runbook/release-sync.md)
+for manual replay, evidence gaps and the off switch. This workflow cannot push or deploy.
+
 ### Rehearse a release branch update locally
 
 Use a full checkout with current `origin/master` and `origin/dev` tracking refs.
@@ -634,8 +642,9 @@ Select a trusted starting commit on dev and the GitHub Actions run IDs for
 consecutive publications. Install the workspace dependencies first. The
 observer needs read access via `gh`, plus Git and unzip.
 
-- For a tooling merge followed by Git Guides, supply the **sync master tooling
-  to dev** run. The observer checks site validation and the Git Guides receipt.
+- For tooling sync or Git Guides, supply the **sync master tooling to dev**
+  run. The observer checks the merge and site validation when present and
+  requires a receipt whenever the Guides upload ran.
 - For Fetch, supply the **fetch-docs.yml** run. The observer checks publication
   order, reference reconciliation, pending plans and final verification. The
   plans must agree on the verified commit, which may follow the last unit.
@@ -655,8 +664,8 @@ Neither mode writes to GitHub or deploys. Run `pnpm test:replay:release-sync`
 for the offline regression suite.
 
 This observer supports successful first attempts with complete evidence.
-It stops on gaps, expired evidence, unsupported runs (including merge-only,
-shadow, standalone Guides and recovery), missing Fetch plans or incomplete
+It stops on gaps, expired evidence, unsupported runs (including recovery),
+missing Fetch plans or incomplete
 job or artifact listings. A repair before Fetch selection can leave a gap
 that the selection cannot prove. Do not move the baseline to bypass a refusal.
 A successful rehearsal does not authorize a deployment.

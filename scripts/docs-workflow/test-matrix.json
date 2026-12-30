@@ -4,6 +4,8 @@
     {
       "id": "release-sync-observer",
       "paths": [
+        ".github/workflows/sync-dev-to-release.yml",
+        "scripts/docs-workflow/release-sync-actions.js",
         "scripts/docs-workflow/release-sync.js",
         "scripts/docs-workflow/release-sync-writers.js",
         "scripts/docs-workflow/release-sync-evidence.js",
@@ -17,7 +19,7 @@
         "pnpm test:workflow-matrix",
         "pnpm test:workflow-policy"
       ],
-      "reason": "Bind tooling, Git Guides, Fetch and Translation evidence to successful runs and an unbroken dev history. Exercise only disposable local release refs."
+      "reason": "Bind tooling, Git Guides, Fetch and Translation evidence to successful runs and an unbroken dev history. Check read-only Actions reports and rehearse only with disposable local release refs."
     },
     {
       "id": "build-provenance",

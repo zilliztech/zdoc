@@ -44,6 +44,7 @@ const FILE_INDEX = new Map([
   [104, 'broken-links-report.yml'],
   [105, 'ga4-engagement-report.yml'],
   [106, 'site-validation.yml'],
+  [107, 'sync-dev-to-release.yml'],
 ])
 
 test('parseArgs accepts defaults and validates flags', () => {
@@ -297,4 +298,12 @@ test('main --validate-ledger exits with code 2 on an invalid ledger', async () =
     process.exitCode = original
     fs.rmSync(dir, {recursive: true, force: true})
   }
+})
+
+test('release observation appears in the production queue in the live ledger', () => {
+  const snapshot = snapshotQueue({
+    ledger: require('./watchdog-known-issues.json'), fileByWorkflowId: FILE_INDEX,
+    runs: [run({workflowDatabaseId: 107, status: 'queued'})], now: Date.now(),
+  })
+  assert.deepEqual(snapshot.queue.map(item => item.file), ['sync-dev-to-release.yml'])
 })
