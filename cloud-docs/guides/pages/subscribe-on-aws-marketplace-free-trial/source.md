@@ -9,7 +9,9 @@ This guide provides a step-by-step walkthrough of the subscription process.
 
 ## Before you start
 
-- If you need the full version instead of the trial, you must subscribe again through a [public offer](./subscribe-on-aws-marketplace) or [private offer](./subscribe-on-aws-marketplace-private-offer).
+- If you start your trial after automatic conversion is enabled, it converts to a paid subscription when the trial ends unless you cancel before then. Review the paid pricing terms before subscribing. If you cancel during the trial, you won't be charged for trial usage.
+
+- To subscribe through a [private offer](./subscribe-on-aws-marketplace-private-offer), contact Zilliz. You must accept the offer separately. It does not apply automatically when the trial ends.
 
 - Ensure you have an AWS Marketplace account.
 
@@ -33,11 +35,11 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
 1. Click **Try for free**.
 
-    This option is a 30-day free trial offered by AWS. Once the free trial ends, you need to [upgrade the subscription](./subscribe-on-aws-marketplace) to continue using Zilliz Cloud.
+    The free trial lasts 30 days. Unless you cancel before it ends, your subscription continues at the paid rates shown in the offer.
 
     ![KCGqbey5monHEdxTouNcJkIVneg](https://zdoc-images.s3.us-west-2.amazonaws.com/kcgqbey5monhedxtouncjkivneg.png "KCGqbey5monHEdxTouNcJkIVneg")
 
-1. Scroll down the page and click **Subscribe**.
+1. Review the trial duration and paid pricing terms, then scroll down and click **Subscribe**.
 
     ![PllVbyXrMo9ydWxOG2DcjHkZnGf](https://zdoc-images.s3.us-west-2.amazonaws.com/pllvbyxrmo9ydwxog2dcjhkzngf.png "PllVbyXrMo9ydWxOG2DcjHkZnGf")
 
@@ -45,9 +47,9 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
     ![set-up-account](https://zdoc-images.s3.us-west-2.amazonaws.com/set-up-account.png "set-up-account")
 
-1.  In the new tab, follow the steps below to complete subscription.
+1. In the new tab, complete your subscription.
 
-    1. If you already have a Zilliz Cloud account, simply log in. If not, choose a sign-up option and follow the process. Ensure all query strings in the URL are retained to link your AWS identity to your Zilliz Cloud account.
+    1. If you already have a Zilliz Cloud account, simply log in. If not, choose a [sign-up option](./register-with-zilliz-cloud) and follow the process. Ensure all query strings in the URL are retained to link your AWS identity to your Zilliz Cloud account.
 
         <Admonition type="info" title="Notes">
 
@@ -61,43 +63,29 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
     1. Complete authorization.
 
-1. Go to **Billing** to ensure your AWS Marketplace subscription is set as your payment method.
+1. Go to **Billing** and verify that your AWS Marketplace free trial subscription is your payment method. During the trial, a `Free Trial` tag appears next to **AWS Marketplace Subscription** on the **Billing Overview** page.
 
     ![aws-marketplace-success](https://zdoc-images.s3.us-west-2.amazonaws.com/aws-marketplace-success.png "aws-marketplace-success")
 
-</Procedures>
+    You can also view trial details in the banner at the top of the page.
 
-## Upgrade to paid subscription
-
-When you start a free trial of Zilliz Cloud on AWS Marketplace, you get the same features as the regular Zilliz Cloud free trial. For details, see [Credits](./credits).
-
-During the free trial, a `Free Trial` tag will appear next to AWS Marketplace Subscription on the **Billing Overview** page.
-
-In addition, you can also view the trial details in the top banner.
-
-![OJtZbGmhAoKOC7xlpQsceYtDn0c](https://zdoc-images.s3.us-west-2.amazonaws.com/ojtzbgmhaokoc7xlpqsceytdn0c.png "OJtZbGmhAoKOC7xlpQsceYtDn0c")
-
-For more advanced features, you can upgrade to a paid AWS subscription anytime. To upgrade, simply [subscribe to a public offer](./subscribe-on-aws-marketplace). The new public offer subscription will automatically replace the previous free trial subscription.
-
-<Procedures>
-
-1. Navigate to the [Zilliz Cloud page](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) on AWS Marketplace.
-
-1. Click **View purchase options**.
-
-1. Scroll down the page and click **Subscribe**.
-
-1. Click **Set up your account** in the prompt.
-
-1. Log into your Zilliz Cloud account and link the AWS Marketplace subscription to a Zilliz Cloud organization.
+    ![Free trial details in the Zilliz Cloud banner](https://zdoc-images.s3.us-west-2.amazonaws.com/ojtzbgmhaokoc7xlpqsceytdn0c.png "OJtZbGmhAoKOC7xlpQsceYtDn0c")
 
 </Procedures>
 
-For detailed step-by-step guide, see [Subscribe to a Public Offer on AWS Marketplace](./subscribe-on-aws-marketplace).
+<Admonition type="info" title="Note">
 
-You can check if the upgrade is successful by navigating to the **Payment Method** card on the **Billing Overview** page. If the `Free Trial` tag next to AWS Marketplace Subscription disappears, the upgrade is successful.
+When your AWS Marketplace free trial starts, your Zilliz Cloud organization receives $400 USD in credits. The credits are valid for 14 days.
+
+</Admonition>
+
+## Automatic conversion to a paid subscription\{#upgrade-to-paid-subscription}
+
+Unless you cancel before your 30-day AWS Marketplace free trial ends, your subscription automatically converts to a paid subscription. Usage after the trial ends is billed at the rates shown on the [Pricing](https://zilliz.com/pricing) page. You don't need to subscribe again or relink your Zilliz Cloud organization.
 
 ## Cancel free trial subscription
+
+To avoid charges after the trial, cancel your subscription before the trial ends. If you cancel during the trial, you won't be charged for trial usage.
 
 <Admonition type="info" title="Note">
 
@@ -107,7 +95,7 @@ After you cancel the subscription, your organization loses access to advanced Zi
 
 <Procedures>
 
-1. Sign in to the AWS account that accepted the private offer.
+1. Sign in to the AWS account that subscribed to the offer.
 
 1. Open the AWS Marketplace console and go to **Manage subscriptions**.
 
@@ -125,11 +113,19 @@ For details, refer to [Canceling product subscriptions](https://docs.aws.amazon.
 
 **Will the AWS Marketplace Free Trial be automatically upgraded when it expires?**
 
-No. When the AWS Marketplace Free Trial ends, you must manually upgrade to a paid subscription to continue using Zilliz Cloud.
+Yes. If you start your trial after automatic conversion is enabled, your subscription continues at the offer's paid rates when the trial ends unless you cancel before then.
 
 **Will I receive notifications when the AWS Marketplace Free Trial is expiring soon?**
 
-Yes. AWS Marketplace sends email notifications before your free trial expires. The notifications are sent to the email address associated with the AWS account that started the trial.
+Yes. AWS Marketplace sends reminder emails 3 days and 1 day before the 30-day trial ends. Each email explains how to cancel and goes to the email address associated with the AWS account that started the trial.
+
+**How can I avoid charges after the free trial?**
+
+Cancel your subscription before the trial ends. If you cancel during the trial, you won't be charged for trial usage.
+
+**Can my free trial automatically convert to a private offer?**
+
+No. Contact Zilliz and accept the private offer separately. For details, see [Subscribe to a Private Offer on AWS Marketplace](./subscribe-on-aws-marketplace-private-offer).
 
 **What I can do if there is no organization available when linking a marketplace subscription to Zilliz Cloud?**
 
