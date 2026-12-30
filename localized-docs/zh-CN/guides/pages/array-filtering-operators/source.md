@@ -548,7 +548,17 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 将 ARRAY_APPEND 附加到某个字段的 `field_ops` 中，可以为该字段启用部分更新语义。有关完整的工作流程、支持的元素类型以及相关限制，请参见[在合并模式下 upsert ARRAY 字段](./upsert-entities#upsert-entities-in-merge-mode)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+通过 `field_ops` 为字段指定 `ARRAY_APPEND`，即可对该字段执行部分更新。启用了 `element_nullable=True` 的 `ARRAY` 字段不支持 `ARRAY_APPEND`。有关操作步骤、支持的元素类型和限制，请参阅[在合并模式下对 ARRAY 字段执行 Upsert](./upsert-entities#upsert-array-fields-in-merge-mode) 和 [ARRAY 字段中的可空元素](./use-array-fields#nullable-elements-in-array-fields)。
+
+</NextChannel>
 
 ## ARRAY_REMOVE\{#array-remove}
 
@@ -696,4 +706,14 @@ curl --request POST \
 </TabItem>
 </Tabs>
 
-将 ARRAY_REMOVE 附加到某个字段的 `field_ops` 中，可以为该字段启用部分更新语义。有关完整的工作流程、支持的元素类型以及相关限制，请参见[在合并模式下 upsert ARRAY 字段](./upsert-entities#upsert-entities-in-merge-mode)。
+<NextChannel action="exclude">
+
+将 ARRAY_REMOVE 附加到某个字段的 `field_ops` 中，可以为该字段启用部分更新语义。有关完整的工作流程、支持的元素类型以及相关限制，请参见[在合并模式下 upsert ARRAY 字段](./upsert-entities#upsert-array-fields-in-merge-mode)。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+通过 `field_ops` 为字段指定 `ARRAY_REMOVE`，即可对该字段执行部分更新。启用了 `element_nullable=True` 的 `ARRAY` 字段不支持 `ARRAY_REMOVE`。有关操作步骤、支持的元素类型和限制，请参阅[在合并模式下对 ARRAY 字段执行 Upsert](./upsert-entities#upsert-array-fields-in-merge-mode) 和 [ARRAY 字段中的可空元素](./use-array-fields#nullable-elements-in-array-fields)。
+
+</NextChannel>

@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "0a7c195f15f59e7e9562b4b21f7eec304f7906d9289300e6dac01700ec426732",
+    "source_sha256": "1f0a05eb5172d8adac6e28639b834d7f22206b8cf2d338298f91dd9b55402f7b",
     "reviewed_pr": 1,
     "updated_at": "2026-12-30T00:11:05.025Z"
   },
@@ -337,8 +337,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "14ee4b69d49cf3e175459a0aad2b0bb9c9bdcca6196cb9da30cbae0e84faaaf7"
+      "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+      "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
     },
     "items": [
       {
@@ -351,7 +351,11 @@
           "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
         },
         "origin": "fallback",
-        "zh_section_sha256": "a9408d90ddc47d2ce7fef599deb78ba1f4a4936358037e3a86c3946cb15dce07"
+        "zh_section_sha256": "a9408d90ddc47d2ce7fef599deb78ba1f4a4936358037e3a86c3946cb15dce07",
+        "decision": {
+          "action": "verified",
+          "note": "已核对 ARRAY_CONTAINS 的 Next 示例和结果。null 元素不命中，整行 null 时返回 UNKNOWN。保留 Current 多语言示例。"
+        }
       },
       {
         "id": "e447b57d5ec4",
@@ -363,7 +367,11 @@
           "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
         },
         "origin": "fallback",
-        "zh_section_sha256": "5696ce93277542287db3ed1395913562962ce3c86d66e6352562947f76dd4ae1"
+        "zh_section_sha256": "5696ce93277542287db3ed1395913562962ce3c86d66e6352562947f76dd4ae1",
+        "decision": {
+          "action": "verified",
+          "note": "已核对 ARRAY_CONTAINS_ALL 的 Next 示例和结果。null 元素不命中，整行 null 时返回 UNKNOWN。保留 Current 多语言示例。"
+        }
       },
       {
         "id": "c106f295f25e",
@@ -375,7 +383,11 @@
           "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
         },
         "origin": "fallback",
-        "zh_section_sha256": "96b4dbc47d7aa98cd18136a8b20b7f4f6bd1646bfe7ad4b16dca64757e5125f5"
+        "zh_section_sha256": "96b4dbc47d7aa98cd18136a8b20b7f4f6bd1646bfe7ad4b16dca64757e5125f5",
+        "decision": {
+          "action": "verified",
+          "note": "已核对 ARRAY_CONTAINS_ANY 的 Next 示例和结果。null 元素不命中，整行 null 时返回 UNKNOWN。保留 Current 多语言示例。"
+        }
       },
       {
         "id": "303dc71d5560",
@@ -387,7 +399,11 @@
           "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
         },
         "origin": "fallback",
-        "zh_section_sha256": "df5bce742a39f0dcf86235840ac6fede953c44c5586a37bb23160896e032fed3"
+        "zh_section_sha256": "df5bce742a39f0dcf86235840ac6fede953c44c5586a37bb23160896e032fed3",
+        "decision": {
+          "action": "verified",
+          "note": "已核对 ARRAY_LENGTH 的 Next 示例和结果。包括 null 槽位在内的逻辑长度。保留 Current 多语言示例。"
+        }
       },
       {
         "id": "09b4d357122f",
@@ -399,7 +415,11 @@
           "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
         },
         "origin": "fallback",
-        "zh_section_sha256": "063822fb5d05c2b0e870202888d3733596b166b41673790916ab158f654c7981"
+        "zh_section_sha256": "063822fb5d05c2b0e870202888d3733596b166b41673790916ab158f654c7981",
+        "decision": {
+          "action": "fixed",
+          "note": "保留本地 Java 导入及示例，补充 Next 的 element_nullable 限制和对应链接。"
+        }
       },
       {
         "id": "ae4bcf078163",
@@ -411,7 +431,11 @@
           "sha256": "c640bff6287e8e16010ffd3fc13e37a2d9a5eb0510ab52b7156c78446e769e63"
         },
         "origin": "fallback",
-        "zh_section_sha256": "0ce2ee619c8acf3d3feb4e1ea2633b5800a40ba3ea0372ef73a153f558d53ee4"
+        "zh_section_sha256": "0ce2ee619c8acf3d3feb4e1ea2633b5800a40ba3ea0372ef73a153f558d53ee4",
+        "decision": {
+          "action": "fixed",
+          "note": "校准合并模式深链。Next 补充元素可空数组不支持 ARRAY_REMOVE 的限制，保留原有中文多语言示例。"
+        }
       }
     ]
   }
