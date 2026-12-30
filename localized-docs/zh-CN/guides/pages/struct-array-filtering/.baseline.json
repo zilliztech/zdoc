@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "afc9752cdf23484a9b5246026ef4a691af1f8d57839c548078c6491017927de5",
+    "source_sha256": "6391f4fd22a6379bc959bd07a23cc7a2ee55b763ccff8f760aa23eed21d9469f",
     "reviewed_pr": 1,
     "updated_at": "2026-12-30T00:11:05.025Z"
   },
@@ -183,8 +183,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "32d416eaf54149b313a7eb280b28f8f97ae5fd71bbc35dcece4795ffaae279d0"
+      "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+      "sha256": "108298189adfb1ad1c8ec75082a2ab19b17fc975110e9b38282c4213d02d27bd"
     },
     "items": [
       {
@@ -197,7 +197,11 @@
           "sha256": "108298189adfb1ad1c8ec75082a2ab19b17fc975110e9b38282c4213d02d27bd"
         },
         "origin": "fallback",
-        "zh_section_sha256": "cdb55d07a2fd38d576743c0b02c39512d93961a37f81517c3b15453656b1612c"
+        "zh_section_sha256": "cdb55d07a2fd38d576743c0b02c39512d93961a37f81517c3b15453656b1612c",
+        "decision": {
+          "action": "verified",
+          "note": "缺失向量查询仅新增于 Next，已核对 MATCH_ANY、当前元素的向量空值判断和示例返回商品 A。"
+        }
       },
       {
         "id": "dfdad39c7f6f",
@@ -213,7 +217,11 @@
           "rule": "python-fragment",
           "scope": "changed"
         },
-        "zh_section_sha256": "264a6b882e8a5fd057ba70372f8c09b86828550c0004ab0e0c673707602ad68d"
+        "zh_section_sha256": "264a6b882e8a5fd057ba70372f8c09b86828550c0004ab0e0c673707602ad68d",
+        "decision": {
+          "action": "fixed",
+          "note": "这是传给过滤接口的表达式，其中 $[field] 和 && 不是 Python 语法。已明确使用方式并改为文本围栏。"
+        }
       }
     ]
   }

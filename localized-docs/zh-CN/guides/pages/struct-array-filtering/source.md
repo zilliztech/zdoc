@@ -170,9 +170,9 @@ MATCH_ANY(chunks, $[embedding] IS NULL)
 
 在兼容 Milvus v3.0.x 的集群上，同时配置了 `enable_analyzer=True` 和 `enable_match=True` 的标量 `VARCHAR` 子字段支持在 `element_filter` 内以及所有五个 `MATCH_*` 量词（`MATCH_ANY`、`MATCH_ALL`、`MATCH_LEAST`、`MATCH_MOST` 和 `MATCH_EXACT`）中使用 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。
 
-这些函数接受与顶层 `VARCHAR` 字段相同的 Analyzer 配置和参数——例如 `minimum_should_match`、短语 `slop` 和 `max_edit_distance`（所有这些参数都必须是整数）：
+这些函数接受与顶层 `VARCHAR` 字段相同的 Analyzer 配置和参数——例如 `minimum_should_match`、短语 `slop` 和 `max_edit_distance`（这三个参数都必须是整数）。以下示例是过滤表达式，请将表达式作为字符串传入相应的 API：
 
-```python
+```text
 # Keyword match with minimum_should_match
 element_filter(chunks, TEXT_MATCH($[text], "vector index", minimum_should_match=2))
 
