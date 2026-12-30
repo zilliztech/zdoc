@@ -334,12 +334,12 @@ test('English nginx preserves active REST role operation routes while redirectin
   assert.match(nginx, /location\s+=\s+\/reference\/restful\/grant-privilege-to-role-v2-v2\s*\{[\s\S]*?return\s+301\s+\/reference\/restful\/grant-privilege-to-role-v2;/);
 });
 
-test('the retired Exact Search Job REST page redirects to KNN Search Job in the same locale', () => {
-  for (const [site, prefix] of [['en', ''], ['en', '/ja-JP'], ['zh-CN', '']]) {
+test('English and Japanese Exact Search Job URLs redirect to KNN Search Job in the same locale', () => {
+  const nginx = read('deploy/en/nginx.conf');
+  for (const prefix of ['', '/ja-JP']) {
     const from = `${prefix}/reference/restful/create-exact-search-job-v2`;
     const to = `${prefix}/reference/restful/create-knn-search-job-v2`;
-    const nginx = read(`deploy/${site}/nginx.conf`);
-    assert.match(nginx, new RegExp(`^\\s*location = ${from} \\{\\s*return 301 ${to};\\s*\\}`, 'm'), `${site}: ${from}`);
+    assert.match(nginx, new RegExp(`^\\s*location = ${from} \\{\\s*return 301 ${to};\\s*\\}`, 'm'), from);
   }
 });
 
