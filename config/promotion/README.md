@@ -112,3 +112,25 @@ pnpm --silent docs-tooling promotion review \
 - 本地命令默认不查询 GitHub。省略 `--target` 时以分支起点为准。缺少开放 PR 记录、查询不完整或记录过期时，报告会提示补查。去掉 `--format markdown` 可读取相同范围的 JSON，适合交给写作助手整理 PR 描述。
 
 将核对后的本次范围放在 PR 描述里。追加提交后更新说明。摘要不会替作者确认，也不会自动写入 PR 或修改文档。
+
+## 查询英文指南的生成和 UAT 进度
+
+从特性或写作 PR 涉及的文档中找到要核对的指南。沿用清单中的目标标识，独立英文指南使用 `en/cloud/<页面 ID>`，共享指南使用 `en/shared/<页面 ID>`。未登记特性的日常修改也可以查询。
+
+更新本地的 `origin/master` 和 `origin/dev` 后运行以下命令。将示例替换成要查询的页面。每个 `--target` 指定一篇指南。
+
+```bash
+pnpm --silent docs-tooling promotion guide-status \
+  --master "$(git rev-parse origin/master)" \
+  --dev "$(git rev-parse origin/dev)" \
+  --target en/cloud/external-collection-limits \
+  --target en/shared/use-array-fields \
+  --check-uat --format markdown
+```
+
+- **Source at master** 表示所选源提交中能找到这篇指南和目录位置。核对具体 PR 时，另查合并记录和实际改动。已存在的页面也可能还有未合入的 PR。
+- **Generated on dev** 分别核对 Cloud 和 BYOC 的生成文件和回执。`Waiting for sync` 表示已记录的输入与所选来源不同。遇到 `Unverified`，先检查本地是否缺少 Git 对象，再核对回执和产物。新文件在旧回执中缺失时，只有旧输入可核实才能判断为等待同步。
+- **Next vs Current** 比较生成文件中两个通道的正文。同一篇指南在不同产品下可能只有一边有改动。
+- **UAT Next** 比较站点构建记录所指提交中的 Next 正文和路由。`Matches dev` 表示正文与所选 dev 一致。`Inputs differ` 表示该构建的输入与所选源版本不同。单凭差异无法判断哪个版本更早。构建记录缺失、含有未提交改动、无法绑定提交、读取失败、核对期间变化或页面路由缺失时分别标明，保留能核对的 dev 进度。需要时打开链接检查实际显示效果。这里不要求 Writer 验收，也不判断生产可见性。
+
+省略 `--format markdown` 可获取 JSON，按 `pages[].id` 和 `products[].manual` 区分各产品的进度。报告不包含正文。默认仅检查本地提交。指定 `--check-uat` 后，命令在核对前后各读取一次英文 UAT 的公开构建记录，首次读取失败时停止查询站点。它不发送页面清单，不自动拉取缺少的 Git 对象，也不写入工作台、GitHub 或发布记录。站点快照仅供排查，正式部署凭据仍按[发布手册](../../runbook/feature-release.md)核对。

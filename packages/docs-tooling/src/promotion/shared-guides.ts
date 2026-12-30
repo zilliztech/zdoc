@@ -83,7 +83,8 @@ interface Page {
 
 // A receipt includes the whole batch. Only this page and common configuration
 // are authoritative here, even when an unrelated commit advanced master.
-function checkInputs(item: Page, receipt: SharedReceipt) {
+function checkInputs(item: Page, receipt: SharedReceipt, original?: (sha: string) => Page | undefined):
+  { status: 'unverified' | 'waiting-sync'; reason: string } | undefined {
   const { milvus_docs: upstream, zdoc, tools, fetch } = receipt.inputs
   const nav = fetch.navigation
   if (typeof nav !== 'string' && nav.navigationRecords.filter(row =>
@@ -98,7 +99,13 @@ function checkInputs(item: Page, receipt: SharedReceipt) {
   const dir = pages + item.page + '/'
   const local = new Map(zdoc.files.filter(f => f.path.startsWith(dir) || globalInput(f.path)).map(f => [f.path, f.sha256]))
   if (tools.zdoc !== zdoc.commit || [...item.inputs.keys()].some(path => !local.has(path))) {
-    return { status: 'unverified', reason: '回执缺少本页输入或构建版本不一致' } as const
+    // A newly authored overlay cannot appear in an older, complete receipt.
+    // Only call it stale if the receipt also verifies against its own source.
+    const before = original?.(zdoc.commit)
+    if (before && !before.invalid && !checkInputs(before, receipt)) {
+      return { status: 'waiting-sync', reason: '本页新增输入尚未同步' }
+    }
+    return { status: 'unverified', reason: '回执缺少本页输入或构建版本不一致' }
   }
   if (!item.lock || upstream.current !== item.lock.current || upstream.next !== item.lock.next ||
       local.size !== item.inputs.size || [...item.inputs].some(([path, hash]) => local.get(path) !== hash) ||
@@ -118,7 +125,8 @@ function productReceipt(raw: SharedReceipt, page: string, manual: string) {
   return validateSharedReceipt({ ...raw, inputs, outputs }, { group: 'guides', page })
 }
 
-function views(item: Page, dev: Map<string, string>, raw: SharedReceipt | undefined, scopeFor: (manual: string) => Scope): Evidence[] {
+function views(item: Page, dev: Map<string, string>, raw: SharedReceipt | undefined, scopeFor: (manual: string) => Scope,
+  original?: (sha: string) => Page | undefined): Evidence[] {
   return item.targets.map(({ manual, path }): Evidence => {
     const scope = scopeFor(manual)
     const target = { product: manual === 'guides' ? 'SaaS' : 'BYOC', language: 'en', path }
@@ -141,7 +149,7 @@ function views(item: Page, dev: Map<string, string>, raw: SharedReceipt | undefi
       if ('errors' in shell || !shell.body.trim() || validateChannelTags(shell.body, receipt.channel ?? 'current').length) {
         return unverified('发布文件正文或通道标记无效')
       }
-      const issue = checkInputs(item, receipt)
+      const issue = checkInputs(item, receipt, original)
       if (issue) return { ...target, ...issue }
       if (scope.issue) return { ...target, ...scope.issue }
       const { currentMarkdown, nextMarkdown } = projectCurrentNext(shell.body)
@@ -246,7 +254,7 @@ function snapshot(root: string, sha: string, issues: SourceResult['issues']) {
   return { rows, routes: mounts?.routes, scanned: byPage.size }
 }
 
-export function scanSharedGuides(root: string, master: string, dev: string): SourceResult {
+export function scanSharedGuides(root: string, master: string, dev: string, requested?: ReadonlySet<string>): SourceResult {
   const issues: SourceResult['issues'] = []
   const current = snapshot(root, master, issues)
   const result: SourceResult = { source: '共享指南', scanned: current.scanned, candidates: [], issues }
@@ -265,7 +273,10 @@ export function scanSharedGuides(root: string, master: string, dev: string): Sou
 
   const previous = at(dev)
   const scopes = guideScopes(root, dev, 'en', current.routes, () => previous.routes ?? new Map())
-  const ids = [...new Set([...current.rows.keys(), ...previous.rows.keys()])].sort()
+  // A document lookup includes ordinary edits without a release marker.
+  // Keep the default inventory limited to current or historical gates.
+  const ids = requested ? [...requested].filter(page => current.rows.has(page) && !current.rows.get(page)?.invalid)
+    : [...new Set([...current.rows.keys(), ...previous.rows.keys()])].sort()
   // Shared receipts embed the full batch. Limit live data while inspecting
   // pages with no remaining master marker as well as current candidates.
   for (let offset = 0; offset < ids.length; offset += 12) {
@@ -285,8 +296,8 @@ export function scanSharedGuides(root: string, master: string, dev: string): Sou
         raw = parseStrictJson(Buffer.from(published.get(record) ?? '')) as SharedReceipt
       } catch { /* Keep the configured product paths when evidence is missing. */ }
 
-      let binding = source?.file ? source : prior
-      let revision = source?.file ? undefined : dev
+      let binding = requested ? { ...item, file: pages + page + '/page.yaml' } : source?.file ? source : prior
+      let revision = requested || source?.file ? undefined : dev
       // Tooling sync can advance the dev overlay before the actual publication.
       // Only inspect an older receipt pin for a change to this page's own inputs.
       if (!binding?.file && raw?.page === page) {
@@ -322,7 +333,8 @@ export function scanSharedGuides(root: string, master: string, dev: string): Sou
       }
       const scope = scopes(page, item.channel, evidence)
       const removed = prior?.targets.filter(old => !item.targets.some(t => t.manual === old.manual)) ?? []
-      const products = views({ ...item, targets: [...item.targets, ...removed] }, published, raw, scope)
+      const products = views({ ...item, targets: [...item.targets, ...removed] }, published, raw, scope,
+        requested ? sha => at(sha).rows.get(page) : undefined)
       if (revision && products.every(view => view.status === 'verified')) continue
       result.candidates.push({ id: 'en/shared/' + page, label: page, file: binding.file,
         ...(revision && { revision }), evidence, views: products })

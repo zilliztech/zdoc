@@ -5,6 +5,7 @@ import { expect, it } from 'vitest'
 import { sha256Hex } from '../../cloud-docs/core/types.ts'
 import { repository } from '../../features/testing/release-fixture.ts'
 import { sharedReceiptPath, type SharedReceipt } from '../../shared-docs/core/handoff/source-state.ts'
+import { guideStatus } from '../guide-status.ts'
 import { scanSharedGuides } from '../shared-guides.ts'
 
 const dir = 'shared-docs/guides/pages/sample/'
@@ -297,4 +298,23 @@ it('retains unequal upstream pins reported by dev when the local overlays are al
   ] })
   receipt.inputs.milvus_docs.next = current
   expect(scan(publish()).candidates).toHaveLength(0)
+})
+
+it('looks up unmarked guides without adding them to the promotion inventory', async () => {
+  const { root, master, publish, scan, commit, receipt } = fixture({ next: current })
+  const dev = publish()
+  expect(scan(dev).candidates).toHaveLength(0)
+  const report = JSON.parse(await guideStatus(root, ['--master', master, '--dev', dev, '--target', 'en/shared/sample']))
+  expect(report.pages).toMatchObject([{ source: 'present', products: [
+    { manual: 'guides', generated: 'verified' }, { manual: 'guides-byoc', generated: 'verified' },
+  ] }])
+  const status = (pin: string, sha: string) =>
+    scanSharedGuides(root, pin, sha, new Set(['sample'])).candidates[0].views.map(v => v.status)
+  expect(status(master, dev)).toEqual(['verified', 'verified'])
+  // A new page input is absent from a complete old receipt. A missing
+  // original input instead means the evidence itself is incomplete.
+  const edited = commit({ [dir + 'addition.md']: 'More detail' })
+  expect(status(edited, dev)).toEqual(['waiting-sync', 'waiting-sync'])
+  receipt.inputs.zdoc.files = receipt.inputs.zdoc.files.filter(f => f.path !== dir + 'note.md')
+  expect(status(edited, commit({ [record]: JSON.stringify(receipt) }))).toEqual(['unverified', 'unverified'])
 })
