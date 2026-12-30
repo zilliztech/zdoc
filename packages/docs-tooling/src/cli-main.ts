@@ -1010,9 +1010,18 @@ async function main(): Promise<void> {
     const repositoryRoot = path.resolve(process.cwd());
     if (argv[0] === 'promotion') {
       const {loadTypeScript} = requireFromDocsTooling('../../../scripts/lib/load-typescript.js') as {
-        loadTypeScript: (file: string) => typeof import('./promotion/inventory.ts');
+        loadTypeScript: <T>(file: string) => T;
       };
-      const {inventoryCommand} = loadTypeScript(requireFromDocsTooling.resolve('./promotion/inventory.ts'));
+      if (argv[1] === 'guide-status') {
+        const {guideStatus} = loadTypeScript<typeof import('./promotion/guide-status.ts')>(
+          requireFromDocsTooling.resolve('./promotion/guide-status.ts'),
+        );
+        process.stdout.write(await guideStatus(repositoryRoot, argv.slice(2)));
+        return;
+      }
+      const {inventoryCommand} = loadTypeScript<typeof import('./promotion/inventory.ts')>(
+        requireFromDocsTooling.resolve('./promotion/inventory.ts'),
+      );
       process.stdout.write(inventoryCommand(repositoryRoot, argv.slice(1)));
       return;
     }
