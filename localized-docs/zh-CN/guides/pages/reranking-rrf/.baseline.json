@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "445d5945255a6f849aabe7ab9d0674112ff5ebd42c05ac893d4f09d5c685375e",
+    "source_sha256": "9709c246264f0b874bb5952b2aa18dc50edee1acb74b7a3e14a05b52b1095b33",
     "reviewed_pr": 1,
     "updated_at": "2026-12-30T00:11:05.025Z"
   },
@@ -184,8 +184,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "5df7dba230cd30aa9c82e6506aeaab374227b8738099fa8a2ffe6fabac128f40"
+      "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+      "sha256": "0ef3c927725803bd619100cf4e14c2b10367a2a171952a75dff3b246d6d7176d"
     },
     "items": [
       {
@@ -198,7 +198,11 @@
           "sha256": "0ef3c927725803bd619100cf4e14c2b10367a2a171952a75dff3b246d6d7176d"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "已核对中文 rrf-ranker 对应创建 RRF Ranker。修正参数字面值并按 Next 英文分别更新 Go、Rust、C++ 示例，保留原有中文链接。"
+        }
       }
     ]
   }

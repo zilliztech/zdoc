@@ -132,6 +132,8 @@ CreateCollectionReq.Function rerank = CreateCollectionReq.Function.builder()
 
 <TabItem value='go'>
 
+<NextChannel action="exclude">
+
 ```go
 import "github.com/milvus-io/milvus/client/v3/entity"
 
@@ -148,9 +150,23 @@ rerank := entity.NewFunction().
     WithParam("k", 100)
 ```
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```go
+import "github.com/milvus-io/milvus/client/v3/milvusclient"
+
+rerank := milvusclient.NewRRFReranker().WithK(100)
+```
+
+</NextChannel>
+
 </TabItem>
 
 <TabItem value='rust'>
+
+<NextChannel action="exclude">
 
 ```rust
 let rerank = Function::new()
@@ -164,15 +180,42 @@ let rerank = Function::new()
     .param("k", "100");
 ```
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```rust
+use milvus::v2::prelude::*;
+
+let rerank = RRFRerank::new().k(100);
+```
+
+</NextChannel>
+
 </TabItem>
 
 <TabItem value='c++'>
+
+<NextChannel action="exclude">
 
 ```c++
 auto rerank = std::make_shared<milvus::Function>("rrf", milvus::FunctionType::RERANK);
 rerank->AddParam("reranker", "rrf");
 rerank->AddParam("k", "100");
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```cpp
+#include <memory>
+#include "milvus/MilvusClientV2.h"
+
+auto rerank = std::make_shared<milvus::RRFRerank>(100);
+```
+
+</NextChannel>
 
 </TabItem>
 
@@ -230,7 +273,7 @@ functions='[
 | `name` | 是 | 此函数的唯一标识符 | `"rrf"` |
 | `input_field_names` | 是 | 要应用该函数的向量字段列表（对于RRF Ranker 而言必须为空） | [] |
 | `function_type` | 是 | 要调用的函数类型；使用 `RERANK` 来指定重排序策略 | `FunctionType.RERANK` |
-| `params.reranker` | 是 | 指定要使用的重排序方法。<br/>必须设置为`rrf`才能使用RRF Ranker。 | `"加权的"` |
+| `params.reranker` | 是 | 指定要使用的重排序方法。<br/>必须设置为`rrf`才能使用RRF Ranker。 | `"rrf"` |
 | `params.k` | 否 | 平滑参数，用于控制文档排名的影响；较高的 `k` 会降低对高排名的敏感度。范围：(0, 16384)；默认值：`60`。<br/>详情请参考[ RRF排序器的机制](./reranking-rrf#mechanism-of-rrf-ranker)。 | `100` |
 
 <NextChannel action="include">
@@ -300,7 +343,7 @@ Weighted RRF 要求集群兼容 Milvus v3.0.x 或 Milvus v2.6.x。更早版本�
 
 在 topK=5 的情况下，仅出现在稠密结果中的 ID 110 和 250 会取代最终结果中的 ID 203 和 150。
 
-要创建加权 RRF Ranker，请将 `weights` 添加到 ranker 参数中，然后按照 [应用到混合搜索](./reranking-rrf#apply-to-hybrid-search) 中的说明将 ranker 传递给您的混合搜索。对于 cURL，请将该对象作为混合搜索请求的 `rerank` 值：
+要创建加权 RRF Ranker，请将 `weights` 添加到 ranker 参数中，然后在[混合搜索](./reranking-rrf#apply-to-hybrid-search)中传入配置好权重的 Ranker。如果调用示例中直接创建了未加权的 Ranker，请将其替换为下方对应语言的加权 Ranker。对于 cURL，请将该对象作为混合搜索请求的 `rerank` 值：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 
