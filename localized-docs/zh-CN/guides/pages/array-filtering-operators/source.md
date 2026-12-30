@@ -34,6 +34,8 @@ ARRAY 操作符允许 Zilliz Cloud clusters中的 ARRAY 类型的字段进行精
 
 假设有名为 `history_temperatures` 的字段包含了各地气象站上报的历年最低气温。您可以使用如下过滤表达式找出最低气温列表中包含了 23 度的所有 Entity。
 
+<NextChannel action="exclude">
+
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -101,6 +103,18 @@ filter='ARRAY_CONTAINS(history_temperatures, 23)'
 </TabItem>
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```python
+filter = 'ARRAY_CONTAINS(history_temperatures, 23)'
+```
+
+这将返回 `history_temperatures` 数组中包含值 `23` 的所有 Entity。对于具有 `element_nullable=True` 的 `ARRAY` 字段，null 元素永远不会匹配任何目标值，并且 `ARRAY_CONTAINS` 在 null 数组行上的计算结果为 `UNKNOWN`。
+
+</NextChannel>
+
 ## ARRAY_CONTAINS_ALL\{#arraycontainsall}
 
 该操作符可确保指定列表中的所有元素都出现在 ARRAY 字段中。当需要匹配数组中包含多个值的实体时，该操作符非常有用。
@@ -108,6 +122,8 @@ filter='ARRAY_CONTAINS(history_temperatures, 23)'
 **示例**
 
 您可以使用如下过滤表达式找出最低气温列表中同时包含了 23 度和 24 度的所有 Entity。
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -176,6 +192,18 @@ filter='ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])'
 </TabItem>
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```python
+filter = 'ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])'
+```
+
+这将返回 `history_temperatures` 数组中同时包含两个指定值的所有 Entity。对于具有 `element_nullable=True` 的 `ARRAY` 字段，null 元素永远不会匹配任何目标值，并且 `ARRAY_CONTAINS_ALL` 在 null 数组行上的计算结果为 `UNKNOWN`。
+
+</NextChannel>
+
 ## ARRAY_CONTAINS_ANY\{#arraycontainsany}
 
 该操作符检查 ARRAY 字段中是否存在指定列表中的任何元素。当需要匹配数组中至少包含一个指定值的 Entity 时，可以使用该操作符。
@@ -183,6 +211,8 @@ filter='ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])'
 **示例**
 
 您可以使用如下过滤表达式找出最低气温列表中包含了 23 度或 24 度的所有 Entity。
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -251,6 +281,18 @@ filter='ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])'
 </TabItem>
 </Tabs>
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```python
+filter = 'ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])'
+```
+
+这将返回 `history_temperatures` 数组中至少包含值 `23` 或 `24` 之一的所有 Entity。对于具有 `element_nullable=True` 的 `ARRAY` 字段，null 元素永远不会匹配任何目标值，并且 `ARRAY_CONTAINS_ANY` 在 null 数组行上的计算结果为 `UNKNOWN`。
+
+</NextChannel>
+
 ## ARRAY_LENGTH\{#arraylength}
 
 该操作符允许您根据 ARRAY 字段中的元素个数进行过滤。这对于找出那些包含了特定个数元素的 Entity 来说十分有用。
@@ -258,6 +300,8 @@ filter='ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])'
 **示例**
 
 您可以使用如下过滤表达式找出最低气温记录少于 10 个的所有 Entity。
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -325,6 +369,18 @@ filter='ARRAY_LENGTH(history_temperatures) < 10'
 
 </TabItem>
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```python
+filter = 'ARRAY_LENGTH(history_temperatures) < 10'
+```
+
+这将返回 `history_temperatures` 数组中元素少于 10 个的所有 Entity。对于具有 `element_nullable=True` 的 `ARRAY` 字段，`ARRAY_LENGTH` 会统计所有逻辑槽位，包括 null 元素。
+
+</NextChannel>
 
 ## ARRAY_APPEND\{#array-append}
 
