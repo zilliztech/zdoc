@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "ad5147a29467d43d284789b91070091dbe69a011aa397284f4b6eb5585344f8c",
+    "source_sha256": "c137112bace803113214e40091047986dd67849c8c77034456862a2c3fba7c92",
     "reviewed_pr": 1,
     "updated_at": "2026-12-30T00:11:05.025Z"
   },
@@ -408,8 +408,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "9fc8929f19cb6d2b22e5f2dd322138f959506d2e4d33dbabc88e465ebc2b366f"
+      "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+      "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
     },
     "items": [
       {
@@ -422,7 +422,11 @@
           "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "原中文定义示例已经使用 Go v3，保留已有导入和高亮。"
+        }
       },
       {
         "id": "4efe312b2c46",
@@ -434,7 +438,11 @@
           "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "中文索引行为对应英文索引小节，沿用之前导入的 Go v3 index 和 entity。"
+        }
       },
       {
         "id": "6f630ba2465b",
@@ -446,7 +454,11 @@
           "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "中文搜索示例复用已导入的 Go v3 客户端和 entity，保留原有代码。"
+        }
       },
       {
         "id": "437daebfb629",
@@ -458,7 +470,11 @@
           "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "已核对中文 query-filtering-implications 对应英文 query-and-filtering-implications。补充 Next 三值逻辑与 age 为 NULL 的求值，将取反示例移回过滤章节。"
+        }
       },
       {
         "id": "0d7572ad3ae8",
@@ -470,7 +486,11 @@
           "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "已核对 nullable-fields-and-default-values 对应中文 applicable-rules，默认值表无需改变。将可空数组新节放在已有默认值规则前，保留中文 applicable-rules 锚点和默认值表。"
+        }
       }
     ]
   }

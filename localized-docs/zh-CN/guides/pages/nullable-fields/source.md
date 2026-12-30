@@ -1241,6 +1241,12 @@ curl --request POST \
 
 标量字段可以定义为 `nullable=True`，并遵循与向量字段相同的写入规则。`age > 18` 或 `status == "active"` 这样的普通比较条件不会匹配 NULL 值。要根据受支持字段是否为 NULL 显式筛选实体，请使用 `IS NULL` 或 `IS NOT NULL`。
 
+<NextChannel action="include">
+
+Zilliz Cloud 的过滤表达式遵循 SQL 三值逻辑。谓词的计算结果可以是 `TRUE`、`FALSE` 或 `UNKNOWN`。与 `NULL` 值比较或与缺失的 JSON 键比较时，结果均为 `UNKNOWN`。最终只返回谓词结果为 `TRUE` 的 Entity，结果为 `FALSE` 或 `UNKNOWN` 的 Entity 都会被排除。
+
+</NextChannel>
+
 例如，给定一个启用 `nullable` 属性的标量字段 `age`，以下过滤表达式会选择 `age` 大于 `18` 的 Entity：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
@@ -1309,7 +1315,17 @@ string filter = "age > 18";
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 `age` 为 `NULL` 的 Entity 会从结果中排除，因为 `NULL` 值不满足过滤条件。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+当 `age` 为 `NULL` 时，`age > 18` 的结果为 `UNKNOWN`，因此该 Entity 不会出现在查询结果中。
+
+</NextChannel>
 
 同样，等值检查也不会匹配 `NULL` 值。例如：
 
@@ -1383,28 +1399,6 @@ string filter = "status == \"active\"";
 
 该属性支持标量和向量字段；对于 StructArray Field，行级 nullable 设置在父 Field 上，子字段还可以通过 `nullable=True`（标量/向量）或 `element_nullable=True`（array）允许元素级 null。
 
-## 适用规则\{#applicable-rules}
-
-如果字段同时配置了 `nullable` 和 `default_value`，以下规则决定 Zilliz Cloud 在插入时如何处理 `NULL` 输入或缺失字段值。
-
-| Nullable | Default Value | 用户输入 | 结果 |
-| --- | --- | --- | --- |
-| ✅ | ✅（非 `NULL`） | `NULL` 或省略 | 使用默认值 |
-| ✅ | ❌ | `NULL` 或省略 | 存储为 `NULL` |
-| ❌ | ✅（非 `NULL`） | `NULL` 或省略 | 使用默认值 |
-| ❌ | ❌ | `NULL` 或省略 | 抛出错误 |
-| ❌ | ✅（`NULL`） | `NULL` 或省略 | 抛出错误 |
-
-关键结论：
-
-- 当字段具有非 `NULL` 默认值时，无论是否启用 `nullable`，都会使用该默认值。
-
-- 当 `nullable=True` 但未设置默认值时，字段存储为 `NULL`。
-
-- 当 `nullable=False` 且未设置默认值时，插入失败并报错。
-
-- 在非可空字段上设置 `NULL` 默认值无效，并会导致错误。
-
 <NextChannel action="include">
 
 对谓词取反不会使 NULL 值得到匹配。`NOT UNKNOWN` 仍会求值为 UNKNOWN，因此诸如 `!=` 和 `not in` 这样的取反谓词不会返回值为 NULL 或 JSON 键缺失的 Entity。例如，过滤条件 `metadata["k"] not in ["a", "b"]` 不会匹配其 `metadata` 字段缺少 `k` 键的 Entity：成员判断求值为 UNKNOWN，而对 UNKNOWN 取反仍为 UNKNOWN。
@@ -1426,3 +1420,25 @@ UNKNOWN 不仅适用于可空标量字段：[ARRAY 字段中的可空元素](./u
 当 `element_nullable=True` 时，null 行（`None` / `null`）、空数组（`[]`）以及包含 null 元素的数组（`[None]` / `[null]`）是不同的状态，并且 `max_capacity` 会统计包括 null 元素在内的所有逻辑槽位。`ARRAY_APPEND` / `ARRAY_REMOVE` 部分更新操作符不支持用于 `element_nullable=True` 数组字段，标量索引也不支持在这些字段上使用（这些字段上的元素级过滤条件始终会针对原始数据求值）。有关 Schema 示例、`PATH_REPLACE`、过滤语义、批量导入和限制，请参阅 [ARRAY 字段中的可空元素](./use-array-fields#nullable-elements-in-array-fields)。
 
 </NextChannel>
+
+## 适用规则\{#applicable-rules}
+
+如果字段同时配置了 `nullable` 和 `default_value`，以下规则决定 Zilliz Cloud 在插入时如何处理 `NULL` 输入或缺失字段值。
+
+| Nullable | Default Value | 用户输入 | 结果 |
+| --- | --- | --- | --- |
+| ✅ | ✅（非 `NULL`） | `NULL` 或省略 | 使用默认值 |
+| ✅ | ❌ | `NULL` 或省略 | 存储为 `NULL` |
+| ❌ | ✅（非 `NULL`） | `NULL` 或省略 | 使用默认值 |
+| ❌ | ❌ | `NULL` 或省略 | 抛出错误 |
+| ❌ | ✅（`NULL`） | `NULL` 或省略 | 抛出错误 |
+
+关键结论：
+
+- 当字段具有非 `NULL` 默认值时，无论是否启用 `nullable`，都会使用该默认值。
+
+- 当 `nullable=True` 但未设置默认值时，字段存储为 `NULL`。
+
+- 当 `nullable=False` 且未设置默认值时，插入失败并报错。
+
+- 在非可空字段上设置 `NULL` 默认值无效，并会导致错误。
