@@ -223,6 +223,25 @@ private static byte[] genBinaryVector() {
 
 Schema 相关限制请参见 [StructArray 限制](./struct-array-limits#import-and-storage-limits)。
 
+<NextChannel action="include">
+
+### 备份恢复数据源\{#backup-restore-sources}
+
+Binlog 导入会从已存储的 Segment 中复制数据，而不是读取行文件，因此遵循与上述文件格式不同的规则。从 Zilliz Cloud 3.0.8 开始，Binlog 导入支持具有元素可空子字段、标量数组子字段以及已添加或已删除子字段的 Collection。
+
+| 来源 | 元素可空和标量数组子字段 | 已添加或已删除的子字段 | 源数据中的删除操作 |
+| --- | --- | --- | --- |
+| Storage V1 Segment 的 Binlog 恢复 | 自 3.0.8 起支持。V1 Segment 无法存储这些子字段，但旧版 V1 备份可以恢复到包含这些子字段的目标 Collection 中。 | 自 3.0.8 起支持，需满足以下条件 | 恢复后会遵循备份时记录的删除操作 |
+| Storage V2 Segment 的 Binlog 恢复 | 自 3.0.8 起支持 | 自 3.0.8 起支持，需满足以下条件 | 恢复后会遵循备份时记录的删除操作 |
+
+恢复此类 Collection 时，需满足以下条件：
+
+- **新增子字段会以空值填充。** 在添加子字段之前写入的 Segment 不会存储该子字段对应的列。当缺失的子字段为元素可空时，导入会根据同一 Struct 中已存储的某个同级子字段的元素数量重建每个 Struct 元素，并填充相同数量的空值——对于嵌套数组子字段，则填充相同数量的 null 内部数组。如果某个 Segment 中可空 StructArray 字段的所有子字段都缺失，则该字段会恢复为 null 值。
+
+- **了解导入何时会被拒绝。** 当必填列没有源数据时，导入会失败：目标字段不可空、没有默认值且不是动态字段——包括函数输出字段，因为恢复期间不会重新执行函数；向量列既不可空也不元素可空；或者已存储数据缺少某个非元素可空子字段的 StructArray 字段。如果 StructArray 字段不可空且未存储任何子字段，则该字段会被拒绝。
+
+</NextChannel>
+
 ### 创建 BulkWriter\{#create-a-bulkwriter}
 
 PyMilvus 中有两种 BulkWriter。在本小节中，我们将了解如何创建这两种 BulkWriter。
