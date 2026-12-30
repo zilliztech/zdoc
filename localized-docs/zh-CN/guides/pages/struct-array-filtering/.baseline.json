@@ -4,25 +4,25 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "struct-array-filtering",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/search-and-query/filtering/struct-array-filtering.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/struct-array-filtering.json",
-    "file_sha256": "32d416eaf54149b313a7eb280b28f8f97ae5fd71bbc35dcece4795ffaae279d0",
+    "file_sha256": "108298189adfb1ad1c8ec75082a2ab19b17fc975110e9b38282c4213d02d27bd",
     "channels": {
       "current_sha256": "13d8c9f2c5b9b06795583480d4055485ea01d0c83506ebe4ca662179b481f4b0",
-      "next_sha256": "13d8c9f2c5b9b06795583480d4055485ea01d0c83506ebe4ca662179b481f4b0"
+      "next_sha256": "b24283ba589b144b7ba5484906f5d3527581ae8e917cf7c092222f5e907bd5d4"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "fefaf9d9208da1073f23630c15e35985364d41e9a24340c55b5f634d64b42bbe",
+    "source_sha256": "afc9752cdf23484a9b5246026ef4a691af1f8d57839c548078c6491017927de5",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:40.278Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "2dc1969014610522eb88152c591fdac7c2ddbee10bbdcc0c925f4e896b5f680e",
+      "en_sha256": "ad49f75ec24a2d8f58a742ec67889442cf2fb71ac032fd194b1fa886e3836030",
       "zh_sha256": "b2ed113511e0ded394e675c1cdb81ca905eea6f00e0301e14a6ac86766377951",
       "code_blocks": []
     },
@@ -56,7 +56,7 @@
     },
     {
       "anchor": "access-array-subfields-by-position",
-      "en_sha256": "1d33625c3dd13687cedeb66b8f6c373d6f3b240650ee2c7c2023d3bf8638533a",
+      "en_sha256": "e2a57d96370a0726f9dd53674c48321c7a03332eba5931f17f614bc28219e056",
       "zh_sha256": "cf816cfc724250f831ef5bb1f5190b7799667363d6bca3e5c84122c42367d7f5",
       "code_blocks": []
     },
@@ -68,7 +68,7 @@
     },
     {
       "anchor": "match-any",
-      "en_sha256": "74302844887ada3859b3de0f4feb438a5158331c73dd49634742dcdcea2383d5",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "4158f56f40453ddf73db0fe5cae4fb5ce30f36dc53cbf522766dc546d8782e53",
       "code_blocks": [
         {
@@ -128,20 +128,44 @@
     },
     {
       "anchor": "supported-predicates",
-      "en_sha256": "c9fde37c819db7ea65540d95c9e12bcbca8cb5b36e5dd062f3c899678cf326d0",
+      "en_sha256": "829ca82f22643b111c9a937cf2b603305837466af1a8fb741b67c27299a2d468",
       "zh_sha256": "4a78348e13f183226f336e983963bb241f26cb8568752df842c2db80ac565259",
       "code_blocks": []
     },
     {
       "anchor": "null-values-in-element-level-predicates",
-      "en_sha256": "59c4fac715d4d6069220f54d277c68ad5d5fdedabe0859aecee1aa4cc33a69d8",
-      "zh_sha256": "8cce1fcaf9c9adeb9633ddc77b942deb40d8349263794e1bdc13c52a01edae66",
+      "en_sha256": "29ff2d0783de4e62c5e2b78c98f1d8fa71a19e8e25326e0c876755e5640702a8",
+      "zh_sha256": "cdb55d07a2fd38d576743c0b02c39512d93961a37f81517c3b15453656b1612c",
       "code_blocks": []
     },
     {
+      "anchor": "find-entities-with-missing-vectors-in-structarray-elements",
+      "en_sha256": "ebcea1daf28e3c0eb89a42f6ba31710096ca467c92fe9b9674f59a27ee907c08",
+      "zh_sha256": "eae0519b5ea86fca8a87f577e9b08d9db251c669b0368a774c97023963b18483",
+      "code_blocks": [
+        {
+          "lang": "text",
+          "customized_for_zh": false,
+          "en_sha256": "3a309aebb89a7202359869144e6c992329c10306579e9e879976dd0c2ea0ed53"
+        }
+      ]
+    },
+    {
+      "anchor": "text-matching-on-varchar-subfields",
+      "en_sha256": "db62e5d50adaf4b861ba56c2c04cde2e31f30285f232297c3ec1b1379a1b98e0",
+      "zh_sha256": "264a6b882e8a5fd057ba70372f8c09b86828550c0004ab0e0c673707602ad68d",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "65e8358395317bcea2972765ea977edac5bdaa6e6559d0826c1631877d0e0200"
+        }
+      ]
+    },
+    {
       "anchor": "unsupported-predicates",
-      "en_sha256": "0e705b199bd49a711485c55884d66167b4f1b95f907faaf51e41b3383b4ed424",
-      "zh_sha256": "9230142138130106994941b72a0da8de3635ff320323438a165475b911c7b52f",
+      "en_sha256": "c51c8aa1caefce4482e9da4e0c9fa166ea981538f5c0bf7c9e9812463b9fc4ef",
+      "zh_sha256": "359667b2c95c90d82ac0fed543f67d1b8a00803cfcf17f5f459555fedbb17c6b",
       "code_blocks": []
     },
     {
@@ -156,5 +180,41 @@
       "zh_sha256": "6934cfee6dfcca1cd9e4606c5438a43cee0fb626708c685b66323e781e98988a",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+      "sha256": "32d416eaf54149b313a7eb280b28f8f97ae5fd71bbc35dcece4795ffaae279d0"
+    },
+    "items": [
+      {
+        "id": "1eaab3fbe217",
+        "section": "null-values-in-element-level-predicates",
+        "verdict": "uncertain",
+        "reason": "渠道边界或审校范围无法安全确认，请分别核对 Current 和 Next 原文。",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "108298189adfb1ad1c8ec75082a2ab19b17fc975110e9b38282c4213d02d27bd"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "cdb55d07a2fd38d576743c0b02c39512d93961a37f81517c3b15453656b1612c"
+      },
+      {
+        "id": "dfdad39c7f6f",
+        "section": "text-matching-on-varchar-subfields",
+        "verdict": "partial",
+        "reason": "Python 无法单独解析此代码块，请确认它是否是有意截取的片段。",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "108298189adfb1ad1c8ec75082a2ab19b17fc975110e9b38282c4213d02d27bd"
+        },
+        "origin": "rule",
+        "check": {
+          "rule": "python-fragment",
+          "scope": "changed"
+        },
+        "zh_section_sha256": "264a6b882e8a5fd057ba70372f8c09b86828550c0004ab0e0c673707602ad68d"
+      }
+    ]
+  }
 }

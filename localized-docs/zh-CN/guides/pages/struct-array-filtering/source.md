@@ -150,9 +150,68 @@ element-nullable 子字段可以在某个 Struct 元素中持有 null 值。null
 
 - element-nullable 向量子字段中的 null 向量不参与搜索。
 
+<NextChannel action="include">
+
+### 查找 StructArray 元素中缺少向量的 Entity\{#find-entities-with-missing-vectors-in-structarray-elements}
+
+假设每个商品将其描述片段存储在一个名为 `chunks` 的 StructArray 字段中。每个分块都有一个名为 `embedding` 的向量子字段，当其向量缺失时允许为 NULL。商品 A 有两个分块，其中一个缺少向量。商品 B 的两个分块都有向量。
+
+有关 Schema 设置，请参阅[在 Struct 元素中允许 NULL 值](./create-struct-array#allow-null-values-in-struct-elements)。
+
+要查找至少有一个分块缺少向量的商品，请将此过滤条件传递给 `query()`。
+
+```text
+MATCH_ANY(chunks, $[embedding] IS NULL)
+```
+
+`$[embedding]` 表示当前分块中的向量。当商品至少有一个分块的向量为 NULL 时，`MATCH_ANY` 会选择该商品。该查询返回商品 A。
+
+## 在 VARCHAR 子字段上进行文本匹配\{#text-matching-on-varchar-subfields}
+
+在兼容 Milvus v3.0.x 的集群上，同时配置了 `enable_analyzer=True` 和 `enable_match=True` 的标量 `VARCHAR` 子字段支持在 `element_filter` 内以及所有五个 `MATCH_*` 量词（`MATCH_ANY`、`MATCH_ALL`、`MATCH_LEAST`、`MATCH_MOST` 和 `MATCH_EXACT`）中使用 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。
+
+这些函数接受与顶层 `VARCHAR` 字段相同的 Analyzer 配置和参数——例如 `minimum_should_match`、短语 `slop` 和 `max_edit_distance`（所有这些参数都必须是整数）：
+
+```python
+# Keyword match with minimum_should_match
+element_filter(chunks, TEXT_MATCH($[text], "vector index", minimum_should_match=2))
+
+# A review element must be English AND contain the exact phrase
+MATCH_ANY(reviews, $[lang] == "en" && PHRASE_MATCH($[body], "new york"))
+
+# Phrase match with slop combined with another subfield predicate
+MATCH_ANY(chunks, $[section] == "index" && PHRASE_MATCH($[text], "vector index", 2))
+
+# Exact count of elements matching a phrase
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], "hybrid search", 1), threshold=1)
+
+# Fuzzy text match with max_edit_distance
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], "vectro", max_edit_distance=1))
+```
+
+请注意以下行为和约束：
+
+- **同元素条件**：当 `element_filter` 或 `MATCH_*` 谓词通过 `&&` 组合多个子字段条件时，所有条件必须由同一个 Struct 元素满足。`MATCH_ANY(reviews, $[lang] == "en" && PHRASE_MATCH($[body], "new york"))` 仅当某个评论元素的 `lang` 设置为 `"en"` 且其 `body` 包含精确短语 `"new york"` 时，才会选择该 Entity。包含不同正文的英文评论加上另一条正文包含该短语的独立评论，不匹配该过滤条件。
+
+- **逐元素索引与短语隔离**：每个 Struct 元素都会作为其自身的文档，按照元素偏移顺序进行索引。短语位置在各个元素内部相互隔离，因此无论 slop 值如何，短语都不能跨两个独立元素匹配。例如，存储在两个独立元素中的评论正文 `"new"` 和 `"york"` 永远不会满足 `PHRASE_MATCH($[body], "new york")`。
+
+- **NULL 与空数组语义**：NULL 子字段值会保留其元素位置和有效性，并遵循上述元素级 NULL 规则：谓词结果未知，且外层量词会将该元素计为未命中（请参阅[元素级谓词中的 NULL 值](#null-values-in-element-level-predicates)）。空的 StructArray 贡献零个元素，`MATCH_ANY` 在其上返回 `false`，而 `MATCH_ALL` 在其上返回 `true`。
+
+- **新增子字段**：文本匹配也适用于已添加到现有 Collection、并设置了 Analyzer 标志的标量 `VARCHAR` 子字段。早于该子字段的 Struct 元素将被读取为 NULL 值，并且永远不会匹配文本谓词。
+
+- **Analyzer**：请使用 `analyzer_params` 配置单个 Analyzer。StructArray `VARCHAR` 子字段不支持 `multi_analyzer_params`，并且也不支持文本高亮（`LexicalHighlighter`）。
+
+- **作用范围**：文本匹配函数仅支持在 `element_filter` 或 `MATCH_*` 内的 StructArray 标量 `VARCHAR` 子字段上使用。不支持在顶层 `Array<VARCHAR>` 字段、嵌套数组子字段或 `element_filter` / `MATCH_*` 之外的 `$[subfield]` 表达式上使用。
+
+- **旧版 Collection**：在 StructArray 文本匹配支持之前创建、且已存储 `enable_analyzer` 或 `enable_match` 的 `VARCHAR` 子字段将保持不活跃状态。
+
+</NextChannel>
+
 ## 不支持的谓词\{#unsupported-predicates}
 
 Element-level `$[...]` 谓词不支持：
+
+<NextChannel action="exclude">
 
 - 文本匹配函数，例如 `text_match(field, "...")` 或 `phrase_match(field, "...")`。
 
@@ -169,6 +228,28 @@ Element-level `$[...]` 谓词不支持：
 - Field-level Vector 谓词。
 
 - 通用过滤函数调用，除非特定函数签名和执行路径明确支持 StructArray Element-level 谓词。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- JSON path 语法、JSON path 上的 `exists`，或 `json_contains`、`json_contains_all`、`json_contains_any` 等 JSON 函数。
+
+- 作用于标量子字段 `$[subfield]` 的 array 容器函数，例如 `array_contains`、`array_contains_all`、`array_contains_any` 或 `array_length`。请改为在行级谓词中的子字段路径（例如 `chunks[section]`）上使用这些函数。这些函数支持在 `$[tags]` 上用于标量 `ARRAY` 子字段。
+
+- 对数组子字段的下标访问，例如 `$[tags][0]`，以及 `$[tags]` 上的 `like`。
+
+- Geometry / GIS 函数。
+
+- Timestamptz 表达式。
+
+- `random_sample(...)`。
+
+- 字段级向量谓词。
+
+- 通用 filter 函数调用，除非特定函数签名和执行路径明确支持 StructArray 元素级谓词。
+
+</NextChannel>
 
 ## 语法规则\{#syntax-rules}
 
