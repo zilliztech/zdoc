@@ -42,7 +42,7 @@ function snapshot(cwd) {
   return {master: sha(master), dev: sha(dev), release: release ? sha(release.split(' ')[1]) : null}
 }
 
-async function report(cwd, ids, inspect = observe) {
+async function report(cwd, ids, inspect = observe, checkRelease = verifyRelease) {
   requireThat(git(cwd, 'rev-parse', '--is-shallow-repository') === 'false', 'Full Git history required')
   const refs = snapshot(cwd)
   const publications = []
@@ -55,7 +55,9 @@ async function report(cwd, ids, inspect = observe) {
   const start = refs.release || bases[distances.indexOf(Math.max(...distances))]
   const result = start ? plan(cwd, start, publications) :
     {action: 'no-write', baseline: null, target: null, dev: refs.dev, steps: []}
-  return {...result, scope: refs.release ? 'release' : 'supplied-runs-only', publications}
+  // Check the existing branch even on an already-covered or read-only event.
+  const previousRun = refs.release ? checkRelease(refs.release) : null
+  return {...result, scope: refs.release ? 'release' : 'supplied-runs-only', publications, previousRun}
 }
 
 async function main(env = process.env) {
@@ -66,8 +68,6 @@ async function main(env = process.env) {
     record.runIds = request(env, event)
     record.mode = intent(env, event)
     Object.assign(record, await report(process.cwd(), record.runIds))
-    // Check the existing branch even on an already-covered or read-only event.
-    if (record.scope === 'release') record.previousRun = verifyRelease(record.baseline)
     const output = proposal(record, record.mode)
     if (output) fs.appendFileSync(env.GITHUB_OUTPUT, 'proposal=' + JSON.stringify(output) + '\n' +
       'target=' + output.target + '\n')

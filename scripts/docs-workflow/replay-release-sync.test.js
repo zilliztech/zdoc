@@ -408,7 +408,18 @@ test('Actions plans only the supplied range before bootstrap and enforces the re
   assert.equal(git('show-ref'), before)
   git('update-ref', 'refs/remotes/origin/release', base)
   await assert.rejects(report(cwd, [12], inspect), /gap/)
-  assert.equal((await report(cwd, [11], inspect)).target, first.receipt.result_sha)
+  const verify = target => {
+    assert.equal(target, base)
+    return 19
+  }
+  const blocked = () => { throw new Error('Missing release proof') }
+  const result = await report(cwd, [11], inspect, verify)
+  assert.equal(result.target, first.receipt.result_sha)
+  assert.equal(result.previousRun, 19)
+  await assert.rejects(report(cwd, [11], inspect, blocked), /Missing release proof/)
+  const noWrite = async () => ({noWrite: true})
+  assert.equal((await report(cwd, [11], noWrite, verify)).action, 'already-covered')
+  await assert.rejects(report(cwd, [11], noWrite, blocked), /Missing release proof/)
   assert.equal(git('rev-parse', 'refs/remotes/origin/release'), base)
   await assert.rejects(report(cwd, [11], async () => {
     git('update-ref', 'refs/remotes/origin/release', dev)
@@ -475,7 +486,7 @@ function writeFixture(t, operation = 'write') {
   const marks = []
   const history = previousWrite(base, head)
   const remote = transport((...args) => {
-    if (args[0] === 'push') pushes.push(args)
+    if (args.includes('push')) pushes.push(args)
     return git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always', ...args)
   }, (endpoint, fields) => {
     if (fields) {
@@ -491,7 +502,9 @@ function writeFixture(t, operation = 'write') {
   })
   const audit = {}
   const invoke = () => advance(cwd, env, event, input, remote, audit)
-  return {invoke, pushes, marks, history, env, event, input, record, remote, audit, dev, head, base}
+  const concurrentPush = target => git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always',
+    'push', '-q', 'origin', target + ':refs/heads/release')
+  return {invoke, pushes, marks, history, env, event, input, record, remote, audit, dev, head, base, concurrentPush}
 }
 
 test('a protected writer advances only release to the verified endpoint, even when dev is ahead', t => {
@@ -503,7 +516,7 @@ test('a protected writer advances only release to the verified endpoint, even wh
   assert.deepEqual(marks, [{...statusFields, target_url: runUrl + '22', description: 'Verified dev publication interval'}])
   assert.deepEqual(remote.refs(), {release: input.target, dev, master: head})
   assert.throws(invoke, /Release moved/)
-  assert.deepEqual(pushes, [['push', 'origin', input.target + ':refs/heads/release']])
+  assert.deepEqual(pushes, [['-c', 'core.abbrev=40', 'push', '--porcelain', 'origin', input.target + ':refs/heads/release']])
 })
 
 test('initialization requires an explicit dispatch, approved dev tip and absent release', t => {
@@ -532,21 +545,28 @@ test('manual verification never writes by default and absent baselines never aut
   assert.throws(() => proposal({...record, action: 'blocked'}, 'write'))
 })
 
+function rejectMutations(invoke, cases) {
+  for (const [obj, key, value] of cases) {
+    const previous = obj[key]
+    obj[key] = value
+    try {
+      assert.throws(invoke, key)
+    } finally {
+      obj[key] = previous
+    }
+  }
+}
+
 test('reject altered evidence, disabled mode, unprotected branch and stale refs before push', t => {
   const {invoke, remote, input, env, pushes, head, base, dev} = writeFixture(t)
-  for (const [obj, key, value] of [
+  rejectMutations(invoke, [
     [env, 'GITHUB_RUN_ATTEMPT', '2'], [env, 'GITHUB_REF_PROTECTED', 'false'], [env, 'GITHUB_RUN_ID', '23'],
     [env, 'GITHUB_SHA', dev], [env, 'RELEASE_GUARD_RULESET', '72@1767225600001'], [input, 'target', dev],
     [input, 'runIds', [12]], [input.steps[0], 'base', dev], [input.steps[0], 'final', base],
     [env, 'RELEASE_SYNC_MODE', 'off'], [remote, 'get', () => rules.slice(1)],
     [remote, 'refs', () => ({release: null, master: head, dev})],
     [remote, 'refs', () => ({release: base, master: head, dev: input.target})],
-  ]) {
-    const previous = obj[key]
-    obj[key] = value
-    assert.throws(invoke, key)
-    obj[key] = previous
-  }
+  ])
   assert.equal(pushes.length, 0)
 })
 
@@ -556,13 +576,30 @@ test('a lost push response or wrong read-back stops with unknown state and no re
     const push = remote.push
     const refs = remote.refs
     remote.push = spec => {
-      push(spec)
+      const receipt = push(spec)
       if (uncertain) throw new Error('timeout after push')
       remote.refs = () => ({...refs(), release: base})
+      return receipt
     }
     assert.throws(invoke, /REMOTE_STATE_UNKNOWN/)
     assert.equal(audit.state, 'REMOTE_STATE_UNKNOWN')
     assert.equal(refs().release, input.target)
+    assert.equal(pushes.length, 1)
+  }
+})
+
+test('a racing push cannot claim credit for a pre-existing ref or an unexpected old SHA', t => {
+  for (const operation of ['initialize', 'write', 'partial']) {
+    const {invoke, input, remote, audit, pushes, concurrentPush} = writeFixture(t,
+      operation === 'initialize' ? 'initialize' : 'write')
+    const push = remote.push
+    remote.push = spec => {
+      concurrentPush(operation === 'partial' ? input.target + '~1' : input.target)
+      return push(spec)
+    }
+    assert.throws(invoke, /REMOTE_STATE_UNKNOWN/)
+    assert.equal(audit.state, 'REMOTE_STATE_UNKNOWN')
+    assert.equal(audit.after.release, input.target)
     assert.equal(pushes.length, 1)
   }
 })
@@ -582,16 +619,13 @@ test('require an audited release check from GitHub Actions with no bypass, inclu
   }
   const params = data['rulesets/71'].rules[0].parameters
   const check = params.required_status_checks[0]
-  for (const [obj, key, value] of [
-    [params, 'do_not_enforce_on_create', true], [check, 'context', 'some-other-check'],
+  rejectMutations(() => auditRules(get, true), [
+    [params, 'do_not_enforce_on_create', true], [params, 'strict_required_status_checks_policy', true],
+    [check, 'context', 'some-other-check'],
     [check, 'integration_id', null], [check, 'integration_id', 5],
-    [data, 'rules/branches/release', [...rules, {type: 'update'}]],
-  ]) {
-    const previous = obj[key]
-    obj[key] = value
-    assert.throws(() => auditRules(get, true))
-    obj[key] = previous
-  }
+    ...['creation', 'update', 'pull_request', 'required_linear_history'].map(type =>
+      [data, 'rules/branches/release', [...rules, {type}]]),
+  ])
 })
 
 test('a status alone never authenticates a manual release push or a failed writer', t => {
@@ -603,18 +637,13 @@ test('a status alone never authenticates a manual release push or a failed write
   const job = history['actions/runs/19/attempts/1/jobs?per_page=100'].jobs[0]
   assert.equal(verifyRelease(base, remote.get), 19)
   assert.throws(() => verifyRelease(dev, remote.get), /SHA changed/)
-  for (const [obj, key, value] of [
+  rejectMutations(invoke, [
     [history, statuses, []], [history, statuses, [{...status, state: 'failure'}, status]],
     [status, 'creator', {login: 'another-user'}], [status, 'target_url', runUrl + '19?fake'],
     [run, 'head_branch', 'dev'], [run, 'workflow_id', 42], [run, 'conclusion', 'failure'],
     [compare, 'merge_base_commit', {sha: dev}], [job, 'head_sha', dev], [job.steps[0], 'conclusion', 'skipped'],
     [job, 'name', 'advance ' + dev], [job, 'conclusion', 'skipped'], [job, 'run_id', 22],
-  ]) {
-    const previous = obj[key]
-    obj[key] = value
-    assert.throws(invoke, key)
-    obj[key] = previous
-  }
+  ])
   assert.equal(marks.length, 0)
   assert.equal(pushes.length, 0)
 })
@@ -622,7 +651,7 @@ test('a status alone never authenticates a manual release push or a failed write
 test('a disabled workflow, status error or ref change stops the writer before push', t => {
   for (const failure of ['disabled', 'late disable', 'bad status', 'denied', 'moved']) {
     const {invoke, remote, pushes, marks, dev} = writeFixture(t)
-    const {get, refs, markReady} = remote
+    const {get, refs} = remote
     remote.get = endpoint => {
       if (endpoint === 'actions/workflows/' + live.id &&
         (failure === 'disabled' || (failure === 'late disable' && marks.length))) {

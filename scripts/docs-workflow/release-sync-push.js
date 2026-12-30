@@ -49,7 +49,7 @@ function rulesetIds(rules) {
   const check = id('required_status_checks')
   const guard = id('deletion')
   requireThat(check !== guard && id('non_fast_forward') === guard &&
-    !rules.some(rule => ['creation', 'update'].includes(rule.type)), 'Unexpected release protection')
+    !rules.some(rule => ['creation', 'update', 'pull_request', 'required_linear_history'].includes(rule.type)), 'Unexpected release protection')
   return {check, guard}
 }
 
@@ -71,8 +71,9 @@ function auditRules(get, administrator = false) {
     }
     if (name === 'check') {
       const params = r.rules.find(rule => rule.type === 'required_status_checks')?.parameters
-      requireThat(params && !params.do_not_enforce_on_create && params.required_status_checks.some(
-        check => check.context === ready && check.integration_id === githubActionsId),
+      requireThat(params && !params.do_not_enforce_on_create && !params.strict_required_status_checks_policy &&
+        params.required_status_checks.some(
+          check => check.context === ready && check.integration_id === githubActionsId),
       'Require the GitHub Actions release check on creation and update')
     }
     versions[name] = id + '@' + updated
@@ -169,8 +170,15 @@ function advance(cwd, env, event, input, remote, audit) {
   requireActive(remote.get)
   audit.state = 'REMOTE_STATE_UNKNOWN'
   try {
-    remote.push(input.target + ':' + ref)
+    // An up-to-date push also exits zero. Require the exact change made
+    // by this push, including the advertised old SHA on a fast-forward.
+    const spec = input.target + ':' + ref
+    const changes = remote.push(spec).split('\n').filter(line => line.includes('\t'))
     audit.after = remote.refs()
+    const expected = bootstrap ? '*\t' + spec + '\t[new branch]' :
+      ' \t' + spec + '\t' + input.baseline + '..' + input.target
+    requireThat(changes.length === 1 && changes[0] === expected, 'Unexpected release push receipt')
+    audit.receipt = changes[0]
     requireThat(audit.after.release === input.target, 'Wrong release read-back')
   } catch {
     throw new Error('REMOTE_STATE_UNKNOWN: inspect release before any further action')
@@ -205,7 +213,7 @@ function transport(run, request) {
       sha(refs.master)
       return refs
     },
-    push: spec => run('push', 'origin', spec),
+    push: spec => run('-c', 'core.abbrev=40', 'push', '--porcelain', 'origin', spec),
   }
 }
 
@@ -214,7 +222,7 @@ function github(env) {
   const run = (...args) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'credential.helper=',
     '-c', 'credential.helper=!gh auth git-credential', '-c', 'push.followTags=false', ...args],
   {encoding: 'utf8', timeout: 45000, stdio: ['ignore', 'pipe', 'pipe'],
-    env: {PATH: env.PATH, HOME: env.HOME, GH_TOKEN: env.GH_TOKEN, GIT_CONFIG_NOSYSTEM: '1',
+    env: {PATH: env.PATH, HOME: env.HOME, LC_ALL: 'C', GH_TOKEN: env.GH_TOKEN, GIT_CONFIG_NOSYSTEM: '1',
       GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0', GIT_ALLOW_PROTOCOL: 'https'}}).trim()
   for (const flags of [[], ['--push']]) {
     requireThat([url, url + '.git'].includes(run('remote', 'get-url', '--all', ...flags, 'origin')), 'Unexpected origin')

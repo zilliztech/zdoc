@@ -66,7 +66,8 @@ workflows with write permissions and restrict direct pushes operationally.
    prevent deletion and non-fast-forward updates. The other must require
    `zdoc/release-ready` from GitHub Actions (integration ID `15368`) for
    **creation and updates**. Do not require a PR or restrict creation or
-   updates to an App. Keep the status rule independent of branch freshness.
+   updates to an App. Disable strict branch freshness and linear history
+   requirements so verified dev merge commits remain eligible.
 3. As an administrator, run the read-only audit from trusted master.
 
    ```sh
@@ -87,6 +88,13 @@ workflows with write permissions and restrict direct pushes operationally.
 
 ### Initialize once
 
+First confirm that creating or updating `release` cannot trigger an automatic
+deployment through Jenkins or other integrations. Review history before
+the supplied interval for unfinished writers, unverified repairs and
+unexplained commits. Record the approver, source runs and exact dev SHA
+outside the workflow. A supplied-runs-only report cannot verify earlier
+history.
+
 Set `RELEASE_SYNC_INITIAL_SHA` in the **environment** to the approved full
 dev SHA. Set the **repository** variable `RELEASE_SYNC_MODE` to `initialize`.
 On master, dispatch the workflow with `operation=initialize` and the verified
@@ -104,17 +112,24 @@ writer verifies the previous release again, the contiguous first-parent
 interval, pinned rules and current master, dev and release refs. It marks
 the verified target with `zdoc/release-ready`, rechecks refs and workflow
 enablement, makes one ordinary push to `refs/heads/release` and reads back
-the branch. The selected commit can precede the current dev tip. For gaps,
+the branch. The push receipt must show the expected creation or the exact
+old and new SHA. An up-to-date response is ambiguous and stops the writer.
+The selected commit can precede the current dev tip. For gaps,
 first dispatch `observe` with the missing IDs and review the result, then
 dispatch `write` with those IDs. Neither accepts a target SHA.
 
 A ready status alone only records pre-push verification. Before an English
 UAT build, compare the actual checked-out commit to the approved SHA and
 run the following command **from trusted master** with Node, GitHub CLI
-and read access to contents, Actions and commit statuses.
+and read access to contents, Actions and commit statuses. Set
+`BUILD_CHECKOUT` to the build directory and `EXPECTED_SHA` to the full SHA
+approved for UAT.
 
 ```sh
-node scripts/docs-workflow/release-sync-push.js --verify-release "$EXPECTED_SHA"
+set -eu
+ACTUAL_SHA=$(git -C "$BUILD_CHECKOUT" rev-parse --verify HEAD)
+test "$ACTUAL_SHA" = "$EXPECTED_SHA"
+node scripts/docs-workflow/release-sync-push.js --verify-release "$ACTUAL_SHA"
 ```
 
 Require exit code zero and build the same pinned commit. The command checks
