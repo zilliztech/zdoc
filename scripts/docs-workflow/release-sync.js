@@ -1,48 +1,18 @@
 'use strict'
 
-// Read-only observer for a validated tooling merge followed by Git Guides.
+// Read-only observer for terminal publications on dev.
 // A receipt's dev_baseline_sha is the *merge*, not the incoming dev tip.
 const {execFileSync} = require('node:child_process')
-const {createHash} = require('node:crypto')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const {parseArgs} = require('node:util')
-const {inspectZipArchive, validateArchiveEntries} = require('./github-artifact-archive')
+const {firstParentDistance, git, listRunItems, maxBytes, readArchive, repository, requireThat, sha, validateRun} =
+  require('./release-sync-evidence')
+const {observeWriter} = require('./release-sync-writers')
 
-const repository = 'zilliztech/zdoc'
 const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
 const validationWorkflow = '.github/workflows/site-validation.yml'
-const maxBytes = 64 * 1024
-
-function requireThat(condition, message) {
-  if (!condition) throw new Error(message)
-}
-
-function sha(value) {
-  requireThat(typeof value === 'string' && /^[a-f0-9]{40}$/.test(value), 'Expected a full commit SHA')
-  return value
-}
-
-function git(cwd, ...args) {
-  return execFileSync('git', ['--no-replace-objects', ...args], {
-    cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
-  }).trim()
-}
-
-function firstParentDistance(cwd, older, tip) {
-  const distance = git(cwd, 'rev-list', '--first-parent', '--count', sha(older) + '..' + sha(tip))
-  requireThat(git(cwd, 'rev-parse', tip + '~' + distance) === older, 'Commit outside dev first-parent history: ' + older)
-  return Number(distance)
-}
-
-function validateRun(run, file, branch, events) {
-  requireThat(run?.repository?.full_name === repository && run.head_repository?.full_name === repository &&
-    run.path === file && run.head_branch === branch && events.includes(run.event) &&
-    Number.isSafeInteger(run.id) && run.id > 0 && run.run_attempt === 1 &&
-    run.status === 'completed' && run.conclusion === 'success', 'Untrusted or unsuccessful run: ' + file)
-  sha(run.head_sha)
-}
 
 function branchFor(receipt) {
   return `automation/master-tooling-sync/${sha(receipt.master_sha).slice(0, 12)}-${receipt.run_id}-1`
@@ -82,8 +52,14 @@ function plan(cwd, baseline, publications) {
   const dev = git(cwd, 'rev-parse', 'refs/remotes/origin/dev')
   const remaining = firstParentDistance(cwd, baseline, dev)
   const byBase = new Map()
+  const unchanged = new Set()
   for (const step of publications) {
-    if (firstParentDistance(cwd, step.final, dev) >= remaining) continue
+    const distance = firstParentDistance(cwd, step.final, dev)
+    if (distance >= remaining) continue
+    if (step.base === step.final) {
+      unchanged.add(step.base)
+      continue
+    }
     const existing = byBase.get(step.base)
     requireThat(!existing || (existing.runId === step.runId && existing.final === step.final), 'Conflicting evidence')
     byBase.set(step.base, step)
@@ -95,8 +71,9 @@ function plan(cwd, baseline, publications) {
     byBase.delete(target)
     steps.push(next)
     target = next.final
+    unchanged.delete(target)
   }
-  requireThat(!byBase.size, 'Evidence gap after ' + target + ' (missing run or unsupported writer)')
+  requireThat(!byBase.size && !unchanged.size, 'Evidence gap after ' + target + ' (missing run or unsupported writer)')
   return {action: steps.length ? 'fast-forward' : 'already-covered', baseline, target, dev, steps}
 }
 
@@ -129,28 +106,9 @@ function rehearse(cwd, {baseline, target}) {
 }
 
 async function readReceipt(id, artifacts, download) {
-  const matches = artifacts.filter(a => a.name === `guides-git-publication-${id}-1`)
-  const [a] = matches
-  requireThat(matches.length === 1 && a.expired === false && a.workflow_run?.id === id &&
-    Number.isSafeInteger(a.id) && a.id > 0 && a.size_in_bytes > 0 && a.size_in_bytes <= maxBytes,
-    'Expected exactly one live, bounded publication artifact for run ' + id)
-  const data = download(a.id)
-  requireThat(data.length === a.size_in_bytes && a.digest === 'sha256:' + createHash('sha256').update(data).digest('hex'),
-    'Publication artifact size or digest mismatch')
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zdoc-receipt-'))
-  try {
-    const file = path.join(dir, 'receipt.zip')
-    fs.writeFileSync(file, data)
-    const entries = await inspectZipArchive(file)
-    validateArchiveEntries(entries, ['publication.json'])
-    requireThat(entries.length === 1, 'Unexpected artifact entries')
-    const json = execFileSync('unzip', ['-p', file, 'publication.json'], {
-      maxBuffer: maxBytes, encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'pipe'],
-    })
-    return {receipt: JSON.parse(json), artifact: a}
-  } finally {
-    fs.rmSync(dir, {recursive: true, force: true})
-  }
+  const {documents, artifact} = await readArchive(id, artifacts, `guides-git-publication-${id}-1`,
+    {required: ['publication.json']}, download, 64 * 1024)
+  return {receipt: documents.get('publication.json'), artifact}
 }
 
 function githubActions(endpoint, binary = false) {
@@ -162,11 +120,11 @@ function githubActions(endpoint, binary = false) {
 async function observe(cwd, id, get = githubActions) {
   requireThat(Number.isSafeInteger(id) && id > 0, 'Invalid sync run ID')
   const run = get('runs/' + id)
-  validateRun(run, workflow, 'master', ['push', 'schedule'])
   requireThat(run.id === id, 'Run ID mismatch')
-  const list = get('runs/' + id + '/artifacts?per_page=100')
-  requireThat(list.total_count === list.artifacts.length, 'Incomplete artifact listing')
-  const {receipt, artifact} = await readReceipt(id, list.artifacts, key => get('artifacts/' + key + '/zip', true))
+  if (run.path !== workflow) return observeWriter(cwd, run, get)
+  validateRun(run, workflow, 'master', ['push', 'schedule'])
+  const artifacts = listRunItems(get, id, 'artifacts')
+  const {receipt, artifact} = await readReceipt(id, artifacts, key => get('artifacts/' + key + '/zip', true))
   requireThat(receipt.run_id === String(id), 'Receipt run mismatch')
   const branch = encodeURIComponent(branchFor(receipt))
   const validations = get('workflows/site-validation.yml/runs?event=workflow_dispatch&branch=' + branch)
