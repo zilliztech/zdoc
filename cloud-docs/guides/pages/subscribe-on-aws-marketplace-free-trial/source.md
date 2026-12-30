@@ -35,7 +35,7 @@ Visit [AWS Marketplace](https://aws.amazon.com/marketplace) and start subscribin
 
 1. Click **Try for free**.
 
-    The free trial lasts 30 days. Unless you cancel before it ends, your subscription continues at the paid rates shown in the offer.
+    The free trial lasts 30 days. If you start your trial after automatic conversion is enabled, your subscription continues at the paid rates shown in the offer unless you cancel before the trial ends.
 
     ![KCGqbey5monHEdxTouNcJkIVneg](https://zdoc-images.s3.us-west-2.amazonaws.com/kcgqbey5monhedxtouncjkivneg.png "KCGqbey5monHEdxTouNcJkIVneg")
 
@@ -81,7 +81,7 @@ When your AWS Marketplace free trial starts, your Zilliz Cloud organization rece
 
 ## Automatic conversion to a paid subscription\{#upgrade-to-paid-subscription}
 
-Unless you cancel before your 30-day AWS Marketplace free trial ends, your subscription automatically converts to a paid subscription. Usage after the trial ends is billed at the rates shown on the [Pricing](https://zilliz.com/pricing) page. You don't need to subscribe again or relink your Zilliz Cloud organization.
+If you start your AWS Marketplace free trial after automatic conversion is enabled, it converts to a paid subscription after 30 days unless you cancel before the trial ends. Usage after the trial ends is billed at the rates shown on the [Pricing](https://zilliz.com/pricing) page. You don't need to subscribe again or relink your Zilliz Cloud organization.
 
 ## Cancel free trial subscription
 

@@ -56,6 +56,8 @@ The following table compares the subscription options.
 
 </include>
 
+<include target="saas">
+
 <Admonition type="info" title="Note">
 
 An AWS Marketplace Free Trial is started and managed through AWS Marketplace. After automatic conversion, AWS Marketplace bills you for usage at the paid rates shown in the offer. This option is suitable for teams that want procurement and billing through AWS Marketplace.
@@ -63,6 +65,8 @@ An AWS Marketplace Free Trial is started and managed through AWS Marketplace. Af
 A Zilliz Cloud Free Trial is started directly from the Zilliz Cloud console and is managed within Zilliz Cloud. After the trial, you can choose to add a [credit card](./subscribe-by-adding-credit-card), a [marketplace subscription](./marketplace-subscription), or [advance pay](./advance-pay) as the payment method. This option is suitable for users who want to try Zilliz Cloud directly before setting up external billing.
 
 </Admonition>
+
+</include>
 
 ## Considerations
 

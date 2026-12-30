@@ -72,11 +72,24 @@ You can switch between marketplace subscriptions when you need to change the mar
 
 The required steps depend on the type of change.
 
+<include target="saas">
+
 | **Scenario** | **What to do** |
 | --- | --- |
 | Change the marketplace account used for billing | Cancel the current marketplace subscription, subscribe again with the new marketplace account, and link the new subscription to your Zilliz Cloud organization. |
 | Continue using Zilliz Cloud after an AWS Marketplace free trial | If automatic conversion applies, you do not need to subscribe again or relink your organization. To avoid charges, cancel before the trial ends. |
 | Switch from public offer to private offer | Accept the private offer. The private offer replaces the previous public offer. You still need to link the new offer to your Zilliz Cloud organization. |
+
+</include>
+
+<include target="paas">
+
+| **Scenario** | **What to do** |
+| --- | --- |
+| Change the marketplace account used for billing | Cancel the current marketplace subscription, subscribe again with the new marketplace account, and link the new subscription to your Zilliz Cloud organization. |
+| Switch from public offer to private offer | Accept the private offer. The private offer replaces the previous public offer. You still need to link the new offer to your Zilliz Cloud organization. |
+
+</include>
 
 ### Change Marketplace account
 
