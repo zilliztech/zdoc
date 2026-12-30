@@ -8,6 +8,7 @@ const OSS = require('ali-oss')
 const { XMLParser } = require('fast-xml-parser')
 const { S3Client, PutObjectCommand, HeadObjectCommand, PutObjectAclCommand } = require('@aws-sdk/client-s3');
 const { NodeHttpHandler } = require('@smithy/node-http-handler');
+const { awsImageBedCredentials, aliyunOssClientOptions } = require('./sharedImageUploader.js')
 const { fetchBufferWithRetry, fetchFeishuBufferWithRetry, fetchJsonWithRetry } = require('./feishuFetch.js')
 const { isBlankBoardPreviewStats, trimBoardPreview } = require('./boardPreview.js')
 
@@ -49,22 +50,12 @@ class larkImageDownloader {
             this.storageKind = 'oss'
             console.log(`[oss] init — region=${process.env.OSS_REGION} bucket=${process.env.OSS_BUCKET} key_id=set`)
             const createOssClient = limiterOptions.createOssClient || (options => new OSS(options))
-            this.client = createOssClient({
-                accessKeyId: process.env.OSS_ACCESS_KEY_ID,
-                accessKeySecret: process.env.OSS_ACCESS_KEY_SECRET,
-                region: process.env.OSS_REGION,
-                bucket: process.env.OSS_BUCKET,
-                authorizationV4: true,
-                endpoint: process.env.OSS_ENDPOINT,
-            })
+            this.client = createOssClient(aliyunOssClientOptions())
         } else {
             this.storageKind = 's3'
             console.log(`[s3] init — region=${process.env.AWS_REGION ?? '(unset)'} bucket=${process.env.AWS_BUCKET ?? '(unset)'} key_id=${process.env.AWS_ACCESS_KEY_ID ? 'set' : '(unset)'}`)
             this.s3 = new S3Client({
-                credentials: {
-                    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-                    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-                },
+                credentials: awsImageBedCredentials(),
                 region: process.env.AWS_REGION,
                 requestHandler: new NodeHttpHandler({
                     connectionTimeout: 15000,

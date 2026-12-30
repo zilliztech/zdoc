@@ -477,20 +477,31 @@ it('selects the last English Guides candidate across repeated pins, no-write syn
   await expect(selectBatchFetchRun(git)).rejects.toThrow('GUIDES_SYNC_UNPROVEN')
 })
 
-it('crosses a failed site validation only with complete pre-merge proof on both reads', async () => {
+it.each([
+  {version: 'legacy', oidc: false, firstPost: 38},
+  {version: 'OIDC', oidc: true, firstPost: 40},
+])('crosses a failed site validation only with complete $version pre-merge proof on both reads', async ({oidc, firstPost}) => {
   const {latestGuidesRun, selectBatchFetchRun, isGitRun, syncPath, syncId, syncJob, publishStep, uploadStep} =
     await import('../../adapters/updates/guides-run-metadata')
   const workflow = await readFile(new URL('../../../../../../.github/workflows/sync-master-tooling-to-dev.yml', import.meta.url), 'utf8')
   const names = Array.from(workflow.matchAll(/^      - name: (.+)$/gm), match => match[1])
+  const credentials = 'Configure AWS image-bed credentials'
+  expect(names.filter(name => name === credentials)).toHaveLength(1)
+  if (!oidc) names.splice(names.indexOf(credentials), 1)
   const actor = {id: 7}, repository = {id: 660446555, full_name: 'zilliztech/zdoc'}
   const run = {workflow_id: syncId, path: syncPath, head_branch: 'master', head_sha: 'a'.repeat(40),
     name: 'sync master tooling to dev', actor, triggering_actor: actor, repository, head_repository: repository,
     id: 51, event: 'push', run_attempt: 1, status: 'completed', conclusion: 'failure', updated_at: new Date(now + 2000).toISOString()}
   const prior = {...run, id: 50, conclusion: 'success', updated_at: new Date(now + 1000).toISOString()}
-  const steps = ['Set up job', ...names, 'Post Set up Node.js', 'Post Install candidate tooling',
+  const validation = 'Dispatch exact-candidate site validation'
+  const merge = 'Recheck dev identity and merge the validated PR'
+  const skipped = new Set(['Report pending manual bootstrap', 'Check whether Git Guides are already published',
+    ...names.slice(names.indexOf(merge)), 'Post Set up Node.js'])
+  const main = ['Set up job', ...names]
+  const steps = [...main, 'Post Set up Node.js', 'Post Install candidate tooling',
     'Post Check out workflow tooling', 'Complete job'].map((name, i) => ({
-    name, status: 'completed', number: i < 20 ? i + 1 : i + 18,
-    conclusion: i === 13 ? 'failure' : [4, 6, 14, 15, 16, 17, 18, 19, 20].includes(i) ? 'skipped' : 'success',
+    name, status: 'completed', number: i < main.length ? i + 1 : firstPost + i - main.length,
+    conclusion: name === validation ? 'failure' : skipped.has(name) ? 'skipped' : 'success',
   }))
   const failed = {id: 101, name: syncJob, workflow_name: run.name, run_id: run.id, run_attempt: 1,
     head_branch: 'master', head_sha: run.head_sha, status: 'completed', conclusion: 'failure', steps}
@@ -516,17 +527,33 @@ it('crosses a failed site validation only with complete pre-merge proof on both 
     expect(await selectBatchFetchRun(api)).toEqual(prior)
     expect(await latestGuidesRun(api, prior, now)).toBe(true)
   }
-  const change = (index: number, patch: Partial<typeof steps[number]>) =>
-    steps.map((s, i) => i === index ? {...s, ...patch} : s)
+  const change = (name: string, patch: Partial<typeof steps[number]>) =>
+    steps.map(step => step.name === name ? {...step, ...patch} : step)
+  const publish = steps.findIndex(step => step.name === publishStep)
+  // A deleted credential step leaves a gap. A forged insertion can renumber
+  // the main steps but still carries the legacy runner's post-step numbers.
+  const otherLayout = oidc ? steps.filter(step => step.name !== credentials) : [
+    ...steps.slice(0, publish), {...steps[publish], name: credentials},
+    ...steps.slice(publish, main.length).map(step => ({...step, number: step.number + 1})),
+    ...steps.slice(main.length),
+  ]
   const invalid = [
     ...[{run_attempt: 2}, {conclusion: 'cancelled'}, {triggering_actor: {id: 8}}, {head_repository: {id: 8, full_name: 'fork/zdoc'}},
       {event: 'pull_request'}, {status: 'queued'}].map(patch => timeline({...run, ...patch})),
     timeline(run, []), timeline(run, [failed, {...failed, id: 102}]),
     ...[{head_sha: 'b'.repeat(40)}, {run_attempt: 2}, {run_id: 52}, {name: 'other'}, {status: 'in_progress'},
       {conclusion: 'success'}, {head_branch: 'dev'}].map(patch => timeline(run, [{...failed, ...patch}])),
-    ...[steps.slice(0, 18), [...steps, steps[17]], change(13, {conclusion: 'success'}), change(14, {conclusion: 'success'}),
-      change(16, {status: 'queued'}), change(17, {number: 15}), change(17, {conclusion: 'failure'}),
-      change(17, {conclusion: 'success'}), change(18, {conclusion: 'success'}), change(19, {name: 'Unknown writer'})]
+    ...[otherLayout, steps.slice(0, -1), [...steps, steps[publish]],
+      change(validation, {conclusion: 'success'}), change(merge, {conclusion: 'success'}),
+      change('Pin post-sync Guides tooling and dev', {status: 'queued'}),
+      change(publishStep, {number: 15}), change(publishStep, {conclusion: 'failure'}),
+      change(publishStep, {conclusion: 'success'}), change(uploadStep, {conclusion: 'success'}),
+      change('Post Set up Node.js', {conclusion: 'success'}), change(uploadStep, {name: 'Unknown writer'}),
+      change(uploadStep, {name: publishStep}),
+      steps.map(step => step.name === publishStep ? {...step, name: uploadStep}
+        : step.name === uploadStep ? {...step, name: publishStep} : step),
+      ...(oidc ? [change(credentials, {conclusion: 'success'}), change(credentials, {conclusion: 'failure'}),
+        change(credentials, {status: 'in_progress'}), change(credentials, {name: 'Unknown credentials'})] : [])]
       .map(steps => timeline(run, [{...failed, steps}])),
   ]
   for (const api of invalid) {

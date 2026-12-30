@@ -16,7 +16,9 @@ and a new page uses `.mdx`. `IMAGE_BED_URL` must be a valid HTTPS image-bed base
 when shared work is selected, including artifact-only skip mode; a missing or invalid
 value fails Guides as an infrastructure error before generation or image services.
 Confirm the repository variable is set before merge. Ordinary-only runs do not
-require it. Unselected page configurations are not loaded by Fetch;
+require it. English source jobs assume `vars.AWS_IMAGE_BED_ROLE_ARN` through GitHub
+OIDC; Chinese source jobs assume `vars.ALIYUN_OSS_IMAGE_BED_ROLE_ARN` with
+`vars.ALIYUN_OIDC_PROVIDER_ARN`. Those ARNs belong in repository Variables. Unselected page configurations are not loaded by Fetch;
 the default `shared-docs build` command still validates the whole group.
 
 The source job writes its draft bundle to

@@ -7,7 +7,7 @@ const path = require('node:path')
 const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
 const repository = 'zilliztech/zdoc'
 const upstream = 'https://github.com/milvus-io/milvus-docs'
-const uploadKeys = ['AWS_BUCKET', 'AWS_REGION', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY']
+const uploadKeys = ['AWS_BUCKET', 'AWS_REGION', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN']
 
 function sha(value, label) {
   if (!/^[a-f0-9]{40}$/.test(value || '')) throw new Error(`Invalid ${label}`)

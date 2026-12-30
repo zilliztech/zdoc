@@ -317,6 +317,10 @@ jobs:
   produce_guides_sources:
     needs: prepare
     if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'guides') }}
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
     uses: ./.github/workflows/_fetch-guides-sources.yml
     with:
       site: en
@@ -332,8 +336,6 @@ jobs:
       SPACE_ID: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.SPACE_ID || '' }}
       FIGMA_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.FIGMA_API_KEY || '' }}
       MODEL_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.MODEL_API_KEY || '' }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
   render_guides_tables:
     name: render_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}
@@ -384,6 +386,10 @@ jobs:
   produce_zh_guides_sources:
     needs: prepare
     if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'guides') }}
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
     uses: ./.github/workflows/_fetch-guides-sources.yml
     with:
       site: zh-CN
@@ -399,8 +405,6 @@ jobs:
       SPACE_ID: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.SPACE_ID || '' }}
       FIGMA_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.FIGMA_API_KEY || '' }}
       MODEL_API_KEY: ${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.MODEL_API_KEY || '' }}
-      OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
-      OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
 
   render_zh_guides_tables:
     name: render_zh_guides_tables / ${{ matrix.target_name }} / ${{ matrix.table_name }}
@@ -449,6 +453,9 @@ jobs:
       artifact_retention_days: ${{ fromJSON(needs.prepare.outputs.retention_days) }}
 
   produce_sdk_reference:
+    permissions:
+      contents: read
+      id-token: write
     needs: prepare
     # Job-level if runs before strategy evaluation, so a Guides-only selection
     # skips this matrix job instead of failing on an empty 'group' vector.
@@ -475,10 +482,11 @@ jobs:
       SPACE_ID: ${{ secrets.SPACE_ID }}
       FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
       MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
   publish_rest_zh-CN:
+    permissions:
+      contents: read
+      id-token: write
     needs: prepare
     name: publish_rest_zh-CN
     if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'rest') }}
@@ -499,10 +507,11 @@ jobs:
       SPACE_ID: ${{ secrets.SPACE_ID }}
       FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
       MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
   publish_cli_zh-CN:
+    permissions:
+      contents: read
+      id-token: write
     needs: prepare
     name: publish_cli_zh-CN
     if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'cli') }}
@@ -523,10 +532,11 @@ jobs:
       SPACE_ID: ${{ secrets.SPACE_ID }}
       FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
       MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
   publish_terraform_zh-CN:
+    permissions:
+      contents: read
+      id-token: write
     needs: prepare
     name: publish_terraform_zh-CN
     if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'terraform') }}
@@ -547,10 +557,11 @@ jobs:
       SPACE_ID: ${{ secrets.SPACE_ID }}
       FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
       MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
   publish_cloud-sdk_zh-CN:
+    permissions:
+      contents: read
+      id-token: write
     needs: prepare
     name: publish_cloud-sdk_zh-CN
     if: ${{ needs.prepare.outputs.selected_group == 'all' || contains(needs.prepare.outputs.selected_group, 'cloud-sdk') }}
@@ -571,8 +582,6 @@ jobs:
       SPACE_ID: ${{ secrets.SPACE_ID }}
       FIGMA_API_KEY: ${{ secrets.FIGMA_API_KEY }}
       MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
   publish_ready:
     needs: [prepare]

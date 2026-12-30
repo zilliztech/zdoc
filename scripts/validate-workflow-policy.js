@@ -783,7 +783,7 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
   }
 
   // 3. Minimal permissions & exact job inventory
-  const expectedSchedulePerms = { contents: 'write', 'pull-requests': 'write', actions: 'write' }
+  const expectedSchedulePerms = { contents: 'write', 'pull-requests': 'write', actions: 'write', 'id-token': 'write' }
   const expectedDigestPerms = { contents: 'read' }
   const permsEqual = (actual, expected) => {
     if (!actual || typeof actual !== 'object') return false
@@ -849,8 +849,9 @@ function validateTranslateZhGuidesWorkflow(workflow, source, file, errors) {
       scanStep.env?.ZDOC_DRAFT_LLM_BASE_URL !== "${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}" ||
       scanStep.env?.ZDOC_DRAFT_LLM_MODEL !== "${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}" ||
       scanStep.env?.ZDOC_DRAFT_LLM_API_KEY !== "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}" ||
-      scanStep.env?.OSS_ACCESS_KEY_ID !== "${{ secrets.OSS_ACCESS_KEY_ID || '' }}" ||
-      scanStep.env?.OSS_ACCESS_KEY_SECRET !== "${{ secrets.OSS_ACCESS_KEY_SECRET || '' }}" ||
+      scanStep.env?.OSS_ACCESS_KEY_ID !== undefined ||
+      scanStep.env?.OSS_ACCESS_KEY_SECRET !== undefined ||
+      scanStep.env?.OSS_SESSION_TOKEN !== undefined ||
       scanStep.env?.OSS_REGION !== "${{ vars.OSS_REGION || '' }}" ||
       scanStep.env?.OSS_BUCKET !== "${{ vars.OSS_BUCKET || '' }}" ||
       scanStep.env?.OSS_ENDPOINT !== "${{ vars.OSS_ENDPOINT || '' }}" ||
@@ -1660,7 +1661,7 @@ function validateCloudDocsImageOffloadWorkflow(workflow, source, file, errors) {
     fail('must use isolated per-run concurrency without acquiring docs-production-dev')
   }
 
-  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read', actions: 'read', 'pull-requests': 'read' }) ||
+  if (JSON.stringify(workflow.permissions) !== JSON.stringify({ contents: 'read', actions: 'read', 'pull-requests': 'read', 'id-token': 'write' }) ||
       Object.keys(jobs).join(',') !== 'offload' ||
       jobs.offload?.permissions !== undefined) {
     fail('must keep GITHUB_TOKEN permissions read-only and isolate writeback to CLOUD_DOCS_IMAGE_BOT_TOKEN')
@@ -1971,17 +1972,49 @@ function validateGuidesSourceCalls(file, workflow, errors) {
   for (const [id, job] of Object.entries(workflow?.jobs || {})) {
     const expected = file === 'fetch-docs.yml' && ['produce_guides_sources', 'produce_zh_guides_sources'].includes(id)
     if (!expected && !job?.uses?.includes('/_fetch-guides-sources.yml')) continue
-    const storage = job?.with?.site === 'en'
-      ? ['AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY']
-      : ['OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET']
     const bindings = job?.secrets
     if (job?.uses !== guidesSourceWorkflow ||
         job?.with?.guides_toc_source !== '${{ needs.prepare.outputs.guides_toc_source }}' ||
-        Object.keys(bindings || {}).length !== guidesSourceSecrets.length + storage.length ||
-        storage.some(key => bindings?.[key] !== `\${{ secrets.${key} }}`) ||
+        job?.permissions?.['id-token'] !== 'write' ||
+        Object.keys(bindings || {}).length !== guidesSourceSecrets.length ||
+        ['AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET'].some(key => bindings?.[key] !== undefined) ||
         guidesSourceSecrets.some(key =>
           bindings?.[key] !== `\${{ needs.prepare.outputs.guides_toc_source == 'feishu' && secrets.${key} || '' }}`)) {
       errors.push(`${file}: ${id} must isolate Guides source credentials by resolved TOC source and site`)
+    }
+  }
+}
+
+const AWS_IMAGE_BED_OIDC = 'aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739'
+const ALIYUN_IMAGE_BED_OIDC = 'aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6'
+const LONG_LIVED_IMAGE_BED_SECRETS = /secrets\.(AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|OSS_ACCESS_KEY_ID|OSS_ACCESS_KEY_SECRET)\b/
+
+function validateImageBedOidc(file, workflow, source, errors) {
+  if (LONG_LIVED_IMAGE_BED_SECRETS.test(source)) {
+    errors.push(`${file}: image-bed workflows must assume OIDC roles instead of long-lived AWS or OSS secrets`)
+  }
+  const steps = Object.values(workflow?.jobs || {}).flatMap(job => Array.isArray(job?.steps) ? job.steps : [])
+  const aws = steps.filter(step => step.uses === AWS_IMAGE_BED_OIDC)
+  const aliyun = steps.filter(step => step.uses === ALIYUN_IMAGE_BED_OIDC)
+  if (file === '_fetch-guides-sources.yml' || file === 'cloud-docs-image-offload.yml') {
+    if (aws.length !== 1 || aliyun.length !== 1 ||
+        aws[0]?.with?.['role-to-assume'] !== '${{ vars.AWS_IMAGE_BED_ROLE_ARN }}' ||
+        aliyun[0]?.with?.['oidc-provider-arn'] !== '${{ vars.ALIYUN_OIDC_PROVIDER_ARN }}' ||
+        aliyun[0]?.with?.['role-to-assume'] !== '${{ vars.ALIYUN_OSS_IMAGE_BED_ROLE_ARN }}') {
+      errors.push(`${file}: must assume the AWS and Aliyun image-bed roles through OIDC repository variables`)
+    }
+  }
+  if (file === '_fetch-content-group.yml' || file === 'sync-master-tooling-to-dev.yml') {
+    if (aws.length !== 1 || aliyun.length !== 0 ||
+        aws[0]?.with?.['role-to-assume'] !== '${{ vars.AWS_IMAGE_BED_ROLE_ARN }}') {
+      errors.push(`${file}: must assume the AWS image-bed role through OIDC repository variables`)
+    }
+  }
+  if (file === 'translate-zh-guides.yml') {
+    if (aliyun.length !== 1 || aws.length !== 0 ||
+        aliyun[0]?.with?.['oidc-provider-arn'] !== '${{ vars.ALIYUN_OIDC_PROVIDER_ARN }}' ||
+        aliyun[0]?.with?.['role-to-assume'] !== '${{ vars.ALIYUN_OSS_IMAGE_BED_ROLE_ARN }}') {
+      errors.push(`${file}: must assume the Aliyun OSS image-bed role through OIDC repository variables`)
     }
   }
 }
@@ -2132,6 +2165,7 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
     if (!/^permissions:\n(?:  .+\n)+/m.test(source)) {
       errors.push(`${file}: declare explicit top-level permissions`)
     }
+    validateImageBedOidc(file, workflow, source, errors)
     if (file === 'shared-docs-lock.yml' || file === 'shared-docs-validate.yml') validateSharedDocsWorkflow(workflow, source, file, errors)
     if (file === 'localized-docs-validate.yml') validateLocalizedDocsWorkflow(workflow, source, file, errors)
     if (file === 'cloud-docs-validate.yml') validateCloudDocsValidateWorkflow(workflow, source, file, errors)
