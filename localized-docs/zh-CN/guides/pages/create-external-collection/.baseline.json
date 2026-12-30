@@ -4,25 +4,25 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "create-external-collection",
-    "dev_commit": "abb828208610856ea66e975f541940d5217b1bb3",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/collection/external-collection/create-external-collection.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/create-external-collection.json",
-    "file_sha256": "4baa739414a0c26ab156e4e25325e8adadcafd7a8d17a30fbb04a3ddf4a71780",
+    "file_sha256": "a9b64114c1264f1276cd1bab2cb192062c763ba285f8157d127f825d6b5932c1",
     "channels": {
       "current_sha256": "59017f6cd682b913ddbb0d7bdefeb8d254174e8875e360b3ce75ca683da13cbf",
-      "next_sha256": "1e6fa5cccdcc8dab020186168356a79d055ba11205e0f9e253cc137b3ea8e5dc"
+      "next_sha256": "1e76ceea821e86c4ab7a4f389b295a6baa7f7a9e25c9f774d93e73fa14ec0dcc"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "4f1910d4c42aa961726107898ecae5f100fc102e8988056be73bb09a17182642",
+    "source_sha256": "348e013a2c4b0c4ea9ecca96304a4b5380e7aa5bf574837f48d9af0fd7cb6c84",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:17:08.971Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
     {
       "anchor": "__h1__",
-      "en_sha256": "7a926fa99da69d4953a6767e25c302b0c73c0062793b18e9d63ee2769e39b944",
+      "en_sha256": "997516430b0a057803c2248cbce89c281af855c24f4ab65400d18047b5f8e65d",
       "zh_sha256": "25493bcee5ea6818d74bd323923e421718b5dc46e2b0bbf5226f5e83cd0c20f1",
       "code_blocks": []
     },
@@ -90,8 +90,8 @@
     },
     {
       "anchor": "step-2-add-fields",
-      "en_sha256": "f136b84a758e8ff24f7ab4b5cf2adeab85f9983c41147827fac617c40abc8e0d",
-      "zh_sha256": "9a73106cd20016ca33878ab1fa46a12065004f3f7441d56944edffedf76c8b4c",
+      "en_sha256": "6be99657c815c38bc3182cc1c40dab554c64b35e60b78fc484f62bf6add9a0d7",
+      "zh_sha256": "1ff22c077be8fc5f2f2aa85c06d3666b4d52798b919f8f79dfb23f438eb3b43c",
       "code_blocks": [
         {
           "lang": "python",
@@ -127,6 +127,18 @@
           "lang": "bash",
           "customized_for_zh": false,
           "en_sha256": "5382f7e01527ed3a716383eafe2568a22252d6a8c3ba1f30bbad17b88c10541b"
+        }
+      ]
+    },
+    {
+      "anchor": "map-precomputed-sparse-vectors",
+      "en_sha256": "cc55bce605f570bc7ba193041429956ff0304b04fda6f67c979526d7936706c1",
+      "zh_sha256": "cdd2d97ff9de86dcc03fbb5d2618c876cc9aed3c85021f3dd090c4a861be9df7",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "324c6a0f0e07d5d220526227d7541d478d864aa158f2539fabbafe968694a7b5"
         }
       ]
     },
@@ -238,5 +250,25 @@
       "zh_sha256": "9924db0606f970685f8f3acfd432e546cf07a633883153df320b28fd7d963aa4",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "abb828208610856ea66e975f541940d5217b1bb3",
+      "sha256": "4baa739414a0c26ab156e4e25325e8adadcafd7a8d17a30fbb04a3ddf4a71780"
+    },
+    "items": [
+      {
+        "id": "7ce214dfb5d8",
+        "section": "step-2-add-fields",
+        "verdict": "uncertain",
+        "reason": "渠道边界或审校范围无法安全确认，请分别核对 Current 和 Next 原文。",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "a9b64114c1264f1276cd1bab2cb192062c763ba285f8157d127f825d6b5932c1"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "1ff22c077be8fc5f2f2aa85c06d3666b4d52798b919f8f79dfb23f438eb3b43c"
+      }
+    ]
+  }
 }
