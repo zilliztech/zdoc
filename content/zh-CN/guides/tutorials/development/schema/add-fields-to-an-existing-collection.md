@@ -36,6 +36,8 @@ import TabItem from '@theme/TabItem';
 
 **添加用户自定义字段**
 
+<NextChannel action="exclude">
+
 - 新增的用户自定义字段必须可为空。请将 `nullable=True` 作为调用 `add_collection_field()` 时的设置。对于现有 Entity，新增字段的值为 `NULL`；但如果添加的是带有 `default_value` 的标量字段，则使用默认值。
 
 - Milvus 2.6.x 及更高版本支持添加用户自定义标量字段。Milvus 2.6.18 及更高版本支持添加用户自定义向量字段。
@@ -43,6 +45,21 @@ import TabItem from '@theme/TabItem';
 - 支持向现有 StructArray 字段添加子字段。新增子字段必须允许元素级 null（标量或向量子字段设置 `nullable=True`，array 子字段设置 `element_nullable=True`），不能设置默认值，且不能在同一次请求中绑定索引。该能力在兼容 Milvus v3.0.x 的 Dedicated 集群上支持；湖检索型暂不支持。
 
 - 字段名称在 Collection 的所有字段中必须唯一。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 在兼容 Milvus v2.6.x 及更高版本的集群上，支持添加用户自定义标量字段。
+- 在兼容 Milvus v2.6.x 及更高版本的集群上，支持添加用户自定义向量字段。
+
+- 在 Dedicated 集群和湖检索型集群上，支持可空 StructArray 字段以及动态添加 StructArray 字段。动态添加的 StructArray 字段必须可为空。
+
+- 在兼容 Milvus v3.0.x 的 Dedicated 集群上，支持向现有 StructArray 字段添加子字段；湖检索型集群暂不支持该功能。新增子字段必须允许元素级 null（标量或向量子字段设置 `nullable=True`，array 子字段设置 `element_nullable=True`），不能设置默认值，且不能在同一次请求中绑定索引。
+
+- 字段名称在 Collection 中必须唯一。
+
+</NextChannel>
 
 **添加 Function 及其生成的向量字段**
 
@@ -108,6 +125,12 @@ import TabItem from '@theme/TabItem';
 - 如果添加标量字段时设置 `nullable=True` 和 `default_value`，则现有 Entity 返回默认值，而不是 `NULL`。
 
 标量过滤表达式不会匹配值为 `NULL` 的标量字段。详情请参阅[可空字段](./nullable-fields)。
+
+<NextChannel action="include">
+
+您还可以添加一个顶层标量 `ARRAY` 字段，并设置 `nullable=True` 和 `element_nullable=True`，使现有 Entity 读取为 `NULL`，而新 Entity 可以在 array 中存储 null 元素。有关详情和限制，请参阅 [ARRAY 字段中的可空元素](./use-array-fields#nullable-elements-in-array-fields)。
+
+</NextChannel>
 
 **示例：添加可空标量字段**
 
@@ -1129,6 +1152,26 @@ curl --request POST \
 </Tabs>
 
 现有 Entity 的 `embedding_v2` 值为 `NULL`，因此在该字段上搜索时会被跳过。若要让现有 Entity 可通过 `embedding_v2` 搜索，请通过 Upsert 工作流写入非 NULL 向量值。新 Entity 可以在 Insert 时包含 `embedding_v2`。
+
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="说明">
+
+自 Milvus 3.0.3 起，您可以在普通向量字段的查询和搜索过滤条件中使用 `IS NULL` 和 `IS NOT NULL`，分别筛选向量字段为 NULL 或非 NULL 的 Entity。
+
+要查找 `embedding` 字段为 NULL 的 Entity，请使用 `query()` 并设置过滤条件 `embedding IS NULL`。该过滤条件同样适用于 `search()`。但是，在 `embedding` 上使用该过滤条件进行搜索不会返回任何结果：没有 `embedding` 值的 Entity 没有可与查询向量进行比较的向量。
+
+有关支持的类型、语法和示例，请参阅 [IS NULL 和 IS NOT NULL 运算符](./basic-filtering-operators#is-null-and-is-not-null-operators)。
+
+</Admonition>
+
+</NextChannel>
+
+<a id="add-vector-fields-generated-by-functions-milvus-30x"></a>
+<a id="add-vector-fields-generated-by-functions--milvus-30x"></a>
+
+<a id="add-a-function-and-its-generated-vector-field-milvus-30x"></a>
+<a id="add-a-function-and-its-generated-vector-field--milvus-30x"></a>
 
 ### 添加 Function 及其生成的向量字段\{#add-a-function-and-its-generated-vector-field}
 

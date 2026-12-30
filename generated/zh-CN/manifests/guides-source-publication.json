@@ -742,7 +742,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
-      "sha256": "5ff6f6ec32ccbeafce57426655da8696a405a3247fcf93a9dd477233e2df0622",
+      "sha256": "cd43a8a6ffb2e39dec220b833d4b6e4ecc8f499240978f9b0a7425ce7b55114c",
       "docToken": "zh-icu-tokenizer",
       "revisionId": null
     },
@@ -1162,13 +1162,13 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/insert-and-delete/upsert-entities.md",
-      "sha256": "99b2711b3227de674dad980471088e9886022b5c46f1bd69e26268e458dfc745",
+      "sha256": "5c76670dc85fba7fef3bef9b08cee5ed42b23e9fbe5ac461a908261a0e1a5004",
       "docToken": "zh-upsert-entities",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "6b361589e852bc3844d7ab7060be848b8be998a703e5167767e462ef9afd70b6",
+      "sha256": "a4a604c4ed6f530d5799be86721f232fe03669dd3db9a95eaccf5034244d6674",
       "docToken": "zh-add-fields-to-an-existing-collection",
       "revisionId": null
     },
@@ -1360,7 +1360,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "sha256": "d62fdbd13a42e968958e46a76a1e52bd2c750bfcbdddb663903d0910f0602b75",
+      "sha256": "798df8ea881ff7573a73a209c362d63e1d4b6da430438f376ae9fc9418aeb8bc",
       "docToken": "zh-basic-filtering-operators",
       "revisionId": null
     },
@@ -1516,7 +1516,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/text-match.md",
-      "sha256": "92bea29afcc6ec0ddaaf975402a5f2077958ccc4576955ad2cbc0100da055880",
+      "sha256": "2de3e90b933b2f76eb962a63845801d8efa6d96f6b6b0d4606cb4483b0e99170",
       "docToken": "zh-text-match",
       "revisionId": null
     },
@@ -2410,7 +2410,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
-      "sha256": "b89e25084f4d711eb8befa19a39e624026fcc32e1d77d51d9b9b04d9dd555300",
+      "sha256": "5d773724c95a65f76368691a47ebd2b0b62e7089cdf375268103da2351e572ba",
       "docToken": "zh-icu-tokenizer",
       "revisionId": null
     },
@@ -2896,13 +2896,13 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/insert-and-delete/upsert-entities.md",
-      "sha256": "9f1212ff105e45c3a36f9e654fa295e6df8df904c4f2a45516e4409555abcc80",
+      "sha256": "afb799b1f9524f17cf900c07d3af6953af76aa24495e3494becff021fcdc28b5",
       "docToken": "zh-upsert-entities",
       "revisionId": null
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "c80ae26e857d7eacc8cf6aac329efe90224c212f606745985daac4f2c3611692",
+      "sha256": "9a912e6d20090ae790d87786aa3843b820d0cbea3c3652e024d798d593e7d138",
       "docToken": "zh-add-fields-to-an-existing-collection",
       "revisionId": null
     },
@@ -3094,7 +3094,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/basic-filtering-operators.md",
-      "sha256": "322cbd2b3ad72fe75b1a97b916d7deacfe796f83fa7d9e1da74e419da5c0a927",
+      "sha256": "d9ec8c33a9329bc8a469c9c45ed8f04c56a702f1e7cbcb3a7c5096c1b12e8eec",
       "docToken": "zh-basic-filtering-operators",
       "revisionId": null
     },
@@ -3250,7 +3250,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/text-match.md",
-      "sha256": "c4debc848e6de908ecf39ff66252ab5021aebfdca52ed78da009c655c9085c06",
+      "sha256": "c0939e70b42d7d38ca855f99e43d81b92d4c42d4dfe7734f25dbb4bf9481feff",
       "docToken": "zh-text-match",
       "revisionId": null
     },

@@ -115,6 +115,152 @@ analyzerParams='{
 </TabItem>
 </Tabs>
 
+<NextChannel action="include">
+
+`icu` 分词器在兼容 Milvus v3.0.x 的集群上通过 `tokenizer` 的对象形式接受可选参数。要使用这些参数，请将 `tokenizer` 设置为一个对象，并将 `type` 设置为 `icu`，然后添加下面列出的参数。
+
+<table>
+   <tr>
+     <th><p>参数</p></th>
+     <th><p>描述</p></th>
+     <th><p>默认值</p></th>
+   </tr>
+   <tr>
+     <td><p><code>position_mode</code></p></td>
+     <td><p>如何计算 token 位置，这会影响短语匹配和邻近匹配。可选值：</p><ul><li><p><code>"char"</code>：位置按 Unicode 字符计数。每个 token 占据与其字符数相同数量的位置，分隔 token 占据它们在文本中覆盖的位置。</p></li><li><p><code>"token"</code>：位置按输出的 token 计数。每个 token（包括标点和空格等分隔 token）恰好占据一个位置。</p></li></ul><p>任何其他值都会导致 Schema 校验失败。</p></td>
+     <td><p><code>"char"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>skip_none</code></p></td>
+     <td><p>布尔标志。当 <code>true</code> 时，既不是字母、数字，也不是 emoji 的 Segment（空白字符和独立标点）会在过滤器运行之前被丢弃，并且不会在输出中占据任何位置。这是 <a href="./remove-punct-filter">removepunct</a> 过滤器的一种替代方案。</p></td>
+     <td><p><code>false</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>keep_types</code></p></td>
+     <td><p>要保留的 token 类型的非空列表；所有其他类型的 Segment 都会被丢弃。可选值：<code>"letter"</code>、<code>"number"</code>、<code>"emoji"</code>、<code>"none"</code>。与 <code>skip_none</code> 不同，被 <code>keep_types</code> 移除的 token 仍然会占据各自的位置，因此保留下来的 token 会保持没有该过滤器时本应具有的相同位置。空列表或非字符串列表的值会导致 Schema 校验失败。</p></td>
+     <td><p>未设置（保留所有类型）</p></td>
+   </tr>
+</table>
+
+当 `position_mode` 设置为 `"char"`（默认值）时，token 位置是输入中的字符偏移量。对于 `"Привет! Как дела?"`，输出的 token 占据位置 `0`、`6`、`7`、`8`、`11`、`12` 和 `16`——每个 token 的起始字符偏移量。当 `position_mode` 设置为 `"token"` 时，相同的 token 占据连续位置 `0` 到 `6`。两种模式输出的 token 相同；只有位置不同。
+
+以下示例组合了这些参数。它会丢弃分隔符并仅保留字母，并按 token 计数位置：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "icu",
+        "position_mode": "token",
+        "skip_none": True,
+        "keep_types": ["letter"],
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+  put("type", "icu");
+  put("position_mode", "token");
+  put("skip_none", true);
+  put("keep_types", Collections.singletonList("letter"));
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+  "tokenizer": map[string]any{
+    "type":          "icu",
+    "position_mode": "token",
+    "skip_none":     true,
+    "keep_types":    []any{"letter"},
+  },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "icu",
+        "position_mode": "token",
+        "skip_none": true,
+        "keep_types": ["letter"]
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "icu"},
+        {"position_mode", "token"},
+        {"skip_none", true},
+        {"keep_types", {"letter"}}
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    tokenizer: {
+        type: "icu",
+        position_mode: "token",
+        skip_none: true,
+        keep_types: ["letter"],
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "icu",
+    "position_mode": "token",
+    "skip_none": true,
+    "keep_types": ["letter"]
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+对于输入 `"hello, 123 world!"`，此配置会在位置 `0` 输出 `hello`，并在位置 `2` 输出 `world`：`skip_none` 会移除逗号和空格且不占据位置，而 `123` 会被 `keep_types` 排除，但仍会占据位置 `1`。
+
+`icu` 分词器会将首字符具有 Unicode `Emoji` 或 `Extended_Pictographic` 属性的 Segment 分类为 `emoji` token，包括旗帜序列、键帽，以及由变体选择符和零宽连接符连接的多码点序列。有歧义的基字符——数字 `0`-`9`、`#`、`*`，以及字符 `©`、`®`、`™`、`〰`、`〽`——会被计为 `emoji`，但前提是后面跟有变体选择符（`U+FE0F`）或键帽（`U+20E3`）；否则它们会按照其常规单词类型进行分类，例如数字会被分类为 `number`。使用 `keep_types` 可以独立于字母和数字保留或移除 `emoji`。
+
+</NextChannel>
+
 ICU 分词器可以与一个或多个过滤器配合使用。例如，以下代码定义了一个使用 `icu` 分词器和 `removepunct` 过滤器的 Analyzer：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>

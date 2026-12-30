@@ -5,8 +5,8 @@
   "page": "audit-logs",
   "page_url": "tutorials/management/auditing/audit-logs",
   "inputs": {
-    "master_commit": "4504eb37ac984901d18e3a8fad0247058e6add14",
-    "dev_commit": "07ac21497c9722ff622a1c30299a6d7582fe8702",
+    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
+    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52444278032",
+  "fetch_run_id": "52713568596",
   "reference_record_id": "toc473ea904a6626d018a77cf59"
 }

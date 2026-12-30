@@ -540,6 +540,84 @@ filter='color in ["red", "green", "blue"]'
 </TabItem>
 </Tabs>
 
+<NextChannel action="include">
+
+如果左侧的 JSON 键在 Entity 中不存在，则 `in` 和 `not in` 在 SQL 三值逻辑下均求值为 UNKNOWN，且该 Entity 不会返回——`metadata["k"] not in ["a", "b"]` 不会匹配其 `metadata` 字段缺少键 `k` 的 Entity。详情请参见[可空字段](./nullable-fields)。
+
+要同时匹配缺少该键的 Entity 以及键值不在列表中的 Entity，请将键存在性检查与 `not in` 结合使用：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+String filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+filter := "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])"
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+std::string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])';
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+filter='(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+</TabItem>
+
+</Tabs>
+
+`exists` 运算符用于检查 Entity 中是否存在某个 JSON 键，因此该过滤器会匹配其 `metadata` 字段缺少键 `k` 的 Entity，以及 `k` 值不在列表中的 Entity。
+
+</NextChannel>
+
 ## 模式匹配操作符\{#pattern-matching-operators}
 
 模式匹配操作符用于根据通配符模式或正则表达式过滤字符串值。
@@ -1392,6 +1470,8 @@ filter='NOT color == "green"'
 
 操作符不区分大小写：`IS NULL` 与 `is null` 等价，`IS NOT NULL` 与 `is not null` 等价。
 
+<NextChannel action="exclude">
+
 ### 示例：查找字段值缺失或已有值的实体\{#example-find-entities-with-missing-or-available-values}
 
 假设集合 `products` 已建立索引并加载。集合包含名为 `id` 的 `INT64` 主键字段、允许 NULL 值的 `VARCHAR` 字段 `category`，以及允许 NULL 值的三维 `FLOAT_VECTOR` 字段 `embedding`。集合中已有以下实体：
@@ -1402,9 +1482,9 @@ filter='NOT color == "green"'
 | `2` | NULL | `[0.4, 0.5, 0.6]` |
 | `3` | `"book"` | NULL |
 
-此处省略集合创建和数据插入步骤。有关这些步骤，请参阅可空字段。
+此处省略集合创建和数据插入步骤。有关这些步骤，请参阅[可空字段](./nullable-fields)。
 
-要查找尚未生成向量的实体，请使用 `embedding IS NULL` 进行查询。请根据你的服务配置调整连接设置。
+以下示例使用 `category IS NULL` 查找未设置分类的 Entity，返回 ID `2`。如需查找尚未生成向量的 Entity，请将过滤条件替换为 `embedding IS NULL`，此时返回 ID `3`。请根据您的集群配置调整连接设置。
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -1627,6 +1707,261 @@ curl -X 'POST' \
 | `embedding IS NOT NULL` | `1`、`2` | 查找已有向量的实体 |
 | `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 查找两个字段均已有值的实体 |
 
+</NextChannel>
+
+<NextChannel action="include">
+
+<a id="example-find-entities-with-missing-or-available-values"></a>
+<a id="Example-Find-entities-with-missing-or-available-values"></a>
+
+### 示例：查找缺少向量的 Entity\{#example-find-entities-with-missing-vectors}
+
+假设您在生成产品向量之前将产品添加到 Collection 中。在本示例中，`products` Collection 已建立索引并加载。它包含一个名为 `id` 的 `INT64` 主键、一个名为 `category` 的可空 `VARCHAR` 字段，以及一个名为 `embedding` 的可空三维 `FLOAT_VECTOR` 字段。下表展示了哪些产品已有向量。
+
+| `id` | `category` | `embedding` |
+| --- | --- | --- |
+| `1` | `"book"` | `[0.1, 0.2, 0.3]` |
+| `2` | NULL | `[0.4, 0.5, 0.6]` |
+| `3` | `"book"` | NULL |
+
+此处省略了 Collection 创建和数据插入步骤。有关这些步骤，请参见[可空字段](./nullable-fields)。
+
+要查找仍需要向量的产品，请使用筛选条件 `embedding IS NULL` 调用 `query()`。请将 `embedding` 替换为您的向量字段名称，并根据您的服务器调整连接设置。在本示例中，查询会返回 ID `3`，因为该产品的向量为 NULL。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient
+
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT")
+
+results = client.query(
+    collection_name="products",
+    filter="embedding IS NULL",
+    output_fields=["id"],
+    limit=10,
+)
+print(sorted(entity["id"] for entity in results))
+# Expected: [3]
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.service.vector.request.QueryReq;
+import io.milvus.v2.service.vector.response.QueryResp;
+import java.util.Collections;
+
+MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .build());
+
+QueryReq queryReq = QueryReq.builder()
+        .collectionName("products")
+        .filter("embedding IS NULL")
+        .outputFields(Collections.singletonList("id"))
+        .limit(10)
+        .build();
+QueryResp queryResp = client.query(queryReq);
+System.out.println(queryResp.getQueryResults());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+    APIKey:  "YOUR_CLUSTER_TOKEN",
+})
+if err != nil {
+    log.Fatal("failed to connect to milvus server: ", err.Error())
+}
+defer cli.Close(ctx)
+
+rs, err := cli.Query(ctx, milvusclient.NewQueryOption("products").
+    WithFilter("embedding IS NULL").
+    WithOutputFields("id").
+    WithLimit(10))
+if err != nil {
+    log.Fatal("failed to query: ", err.Error())
+}
+ids := rs.GetColumn("id")
+var result []int64
+for i := 0; i < ids.Len(); i++ {
+    v, _ := ids.GetAsInt64(i)
+    result = append(result, v)
+}
+fmt.Println(result)
+// Expected: [3]
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+let client = ClientV2::new(
+    &ConnectConfig::new().uri("YOUR_CLUSTER_ENDPOINT").token("YOUR_CLUSTER_TOKEN"),
+)
+.await?;
+
+let request = QueryRequest::builder()
+    .collection_name("products")
+    .filter("embedding IS NULL")
+    .output_fields(["id"])
+    .limit(10)
+    .build()?;
+let response = client.query(request).await?;
+for row in response.results().rows()? {
+    println!("{:?}", row.get_i64("id")?);
+}
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <iostream>
+#include <string>
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+
+milvus::ConnectParam connect_param{"YOUR_CLUSTER_ENDPOINT"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+auto request = milvus::QueryRequest()
+                   .WithCollectionName("products")
+                   .WithFilter("embedding IS NULL")
+                   .AddOutputField("id")
+                   .WithLimit(10);
+
+milvus::QueryResponse response;
+status = client->Query(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { MilvusClient } from "@zilliz/milvus2-sdk-node";
+
+const client = new MilvusClient({ address: "YOUR_CLUSTER_ENDPOINT", token: "YOUR_CLUSTER_TOKEN" });
+
+const results = await client.query({
+  collection_name: "products",
+  filter: "embedding IS NULL",
+  output_fields: ["id"],
+  limit: 10,
+});
+console.log(results);
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+
+var config = new ConnectConfig
+{
+    Uri = "YOUR_CLUSTER_ENDPOINT"
+};
+using var client = new MilvusClientV2(config);
+await client.ConnectAsync();
+
+QueryResp results = await client.QueryAsync(new QueryReq
+{
+    CollectionName = "products",
+    Expression = "embedding IS NULL",
+    Parameters = new QueryParameters
+    {
+        OutputFields = { "id" },
+        Limit = 10
+    }
+});
+
+for (int i = 0; i < results.RowCount; i++)
+{
+    Console.WriteLine(results.GetRow(i)["id"]);
+}
+// Output
+// 3
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl -X 'POST' \
+  'YOUR_CLUSTER_ENDPOINT/v2/vectordb/entities/query' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer YOUR_CLUSTER_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "collectionName": "products",
+    "filter": "embedding IS NULL",
+    "outputFields": ["id"],
+    "limit": 10
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+请替换同一查询中的 `filter`，以检查任一字段或组合多个条件：
+
+| 过滤表达式 | 匹配的 ID | 用途 |
+| --- | --- | --- |
+| `category IS NULL` | `2` | 查找没有类别的 Entity |
+| `category IS NOT NULL` | `1`, `3` | 查找有类别的 Entity |
+| `embedding IS NULL` | `3` | 查找没有向量的 Entity |
+| `embedding IS NOT NULL` | `1`, `2` | 查找有向量的 Entity |
+| `category IS NOT NULL AND embedding IS NOT NULL` | `1` | 查找同时具有这两个值的 Entity |
+
+如果每个产品包含多个分块，且每个分块都存有独立的向量，请使用 [StructArray 元素级过滤](./struct-array-filtering#null-values-in-element-level-predicates) 查找缺少分块向量的产品。
+
+</NextChannel>
+
+<a id="regular-scalar-fields-with-null-values"></a>
+<a id="Regular-scalar-fields-with-null-values"></a>
+<a id="json-fields-with-null-values"></a>
+<a id="JSON-fields-with-null-values"></a>
+<a id="array-fields-with-null-values"></a>
+<a id="ARRAY-fields-with-null-values"></a>
+
 ### 字段值如何判定\{#how-field-values-are-treated}
 
 操作符检查的是字段实际存储的值。对于允许 NULL 值且未设置默认值的字段，插入时省略该字段或显式将其设置为 NULL，都会存储 NULL。配置默认值可能改变实际存储的值。详情请参阅可空字段和默认值。
@@ -1635,7 +1970,7 @@ curl -X 'POST' \
 | --- | --- |
 | `VARCHAR` | 空字符串 `""` 是非 NULL 值。 |
 | `JSON` | 整个字段的值为 NULL 时，匹配 `IS NULL`。`{"category": null}` 这样的 JSON 对象是非 NULL 值，即使其中某个键的值为 NULL。 |
-| `ARRAY` | 整个字段的值为 NULL 时，匹配 `IS NULL`。数组元素不能为 NULL，且 `IS NULL` / `IS NOT NULL` 不支持 `tags[0]` 这样的数组元素访问。请参阅 [Array 类型](./use-array-fields)。 |
+| `ARRAY` | 整个字段的值为 NULL 时，匹配 `IS NULL`。`IS NULL` / `IS NOT NULL` 不支持 `tags[0]` 这样的数组元素访问。请参阅 [Array 类型](./use-array-fields)。 |
 | 普通向量类型 | NULL 表示向量值缺失。各分量均为零的向量不是 NULL。 |
 
 对于定义为 `nullable=False` 的受支持字段，`IS NULL` 不匹配任何实体，`IS NOT NULL` 匹配所有可见实体。过滤表达式中的其他条件仍然生效。

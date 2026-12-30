@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-29T03:22:39.000Z",
+  "generated_at": "2026-12-30T09:00:04.734Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -1741,7 +1741,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "8aa881e64c853934ba518fc735b025314109163c833ee02cfaeeee3186bfefdc",
+        "inputs_sha256": "92b9c483c0c039e874ee150c8f1bb4a2b34d2c8c15cad8bedaa0c3cc0c5253b9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {
@@ -3427,7 +3427,7 @@
         "group": "guides",
         "page": "icu-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
-        "inputs_sha256": "45c27e4ed5f397ff12aba04264c7c9c9bb99c29473b3b9386285c6023a8333ae",
+        "inputs_sha256": "c8e2cc5b8cdb9d47c039d6bf5e9879089c73ee1b2551b83a6d087c9465e4142c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/icu-tokenizer.json"
       }
     },
@@ -4208,7 +4208,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "8d459e505382abfdfc641feffbcc711ca7890562c2d433fd97222b94a03abf77",
+        "inputs_sha256": "0ce37461f7f7a64668f0c4f79ce2a6f39b8de7f126c5647c60ae9e2425499851",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -6586,7 +6586,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "8d5f9bb37da305a88f1c6b8acfa2681464d1f103adc131b6b81bfbe11c6cc0d7",
+        "inputs_sha256": "03af12367c001473c466335d76441430a48cf08f145ab47dcbd6055cad1d44be",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -12560,7 +12560,7 @@
         "group": "guides",
         "page": "upsert-entities",
         "page_url": "tutorials/development/insert-and-delete/upsert-entities",
-        "inputs_sha256": "f6af6212e996a865a17ab06856a9af3d78954052f60cdb7128e7604130e24e77",
+        "inputs_sha256": "29480c387ce8ddf03eb3a19f4068f8850a26a2e181e9cd8515d2256cff539525",
         "record": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json"
       }
     },
@@ -13738,7 +13738,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "1e34d5e8effb502b20ddc25024716a580d6a546fb3ed4ff459672382e98b7bc3",
+        "inputs_sha256": "ab1d8b219f824d264bb48912ce82f506423b3be2c1f634d1329eb05ac21b075c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       }
     },
@@ -19438,7 +19438,7 @@
         "group": "guides",
         "page": "basic-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
-        "inputs_sha256": "8d5f9bb37da305a88f1c6b8acfa2681464d1f103adc131b6b81bfbe11c6cc0d7",
+        "inputs_sha256": "03af12367c001473c466335d76441430a48cf08f145ab47dcbd6055cad1d44be",
         "record": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json"
       }
     },
@@ -19757,7 +19757,7 @@
         "group": "guides",
         "page": "upsert-entities",
         "page_url": "tutorials/development/insert-and-delete/upsert-entities",
-        "inputs_sha256": "f6af6212e996a865a17ab06856a9af3d78954052f60cdb7128e7604130e24e77",
+        "inputs_sha256": "29480c387ce8ddf03eb3a19f4068f8850a26a2e181e9cd8515d2256cff539525",
         "record": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json"
       }
     },
@@ -21432,7 +21432,7 @@
         "group": "guides",
         "page": "icu-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
-        "inputs_sha256": "45c27e4ed5f397ff12aba04264c7c9c9bb99c29473b3b9386285c6023a8333ae",
+        "inputs_sha256": "c8e2cc5b8cdb9d47c039d6bf5e9879089c73ee1b2551b83a6d087c9465e4142c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/icu-tokenizer.json"
       }
     },
@@ -22960,7 +22960,7 @@
         "group": "guides",
         "page": "text-match",
         "page_url": "tutorials/development/search-and-query/text-match",
-        "inputs_sha256": "1e34d5e8effb502b20ddc25024716a580d6a546fb3ed4ff459672382e98b7bc3",
+        "inputs_sha256": "ab1d8b219f824d264bb48912ce82f506423b3be2c1f634d1329eb05ac21b075c",
         "record": "generated/zh-CN/manifests/localized-pages/guides/text-match.json"
       }
     },
@@ -23269,7 +23269,7 @@
         "group": "guides",
         "page": "add-fields-to-an-existing-collection",
         "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
-        "inputs_sha256": "8d459e505382abfdfc641feffbcc711ca7890562c2d433fd97222b94a03abf77",
+        "inputs_sha256": "0ce37461f7f7a64668f0c4f79ce2a6f39b8de7f126c5647c60ae9e2425499851",
         "record": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json"
       }
     },
@@ -27984,7 +27984,7 @@
         "group": "guides",
         "page": "release-notes-2612",
         "page_url": "tutorials/get-started/release-notes/release-notes-2612",
-        "inputs_sha256": "8aa881e64c853934ba518fc735b025314109163c833ee02cfaeeee3186bfefdc",
+        "inputs_sha256": "92b9c483c0c039e874ee150c8f1bb4a2b34d2c8c15cad8bedaa0c3cc0c5253b9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2612.json",
         "publish": [
           {

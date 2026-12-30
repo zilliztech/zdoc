@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "a4b5a7697359ef9fa56552c23dae781ffb86f05fae8c869bfa1a4262c1d4a61b",
+  "effective_sha256": "f3867968929fefcb65231e0742338827e1146ebc81eac570663c01770d4392b6",
   "pages": [
     {
       "page": "access-control-overview",
@@ -27,7 +27,7 @@
       "page": "add-fields-to-an-existing-collection",
       "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/add-fields-to-an-existing-collection.json",
-      "output_sha256": "c80ae26e857d7eacc8cf6aac329efe90224c212f606745985daac4f2c3611692"
+      "output_sha256": "9a912e6d20090ae790d87786aa3843b820d0cbea3c3652e024d798d593e7d138"
     },
     {
       "page": "agent-plugins-and-extensions",
@@ -171,7 +171,7 @@
       "page": "basic-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/basic-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/basic-filtering-operators.json",
-      "output_sha256": "322cbd2b3ad72fe75b1a97b916d7deacfe796f83fa7d9e1da74e419da5c0a927"
+      "output_sha256": "d9ec8c33a9329bc8a469c9c45ed8f04c56a702f1e7cbcb3a7c5096c1b12e8eec"
     },
     {
       "page": "batch-jobs",
@@ -789,7 +789,7 @@
       "page": "icu-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/icu-tokenizer.json",
-      "output_sha256": "b89e25084f4d711eb8befa19a39e624026fcc32e1d77d51d9b9b04d9dd555300"
+      "output_sha256": "5d773724c95a65f76368691a47ebd2b0b62e7089cdf375268103da2351e572ba"
     },
     {
       "page": "identity-management-overview",
@@ -1863,7 +1863,7 @@
       "page": "text-match",
       "page_url": "tutorials/development/search-and-query/text-match",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/text-match.json",
-      "output_sha256": "c4debc848e6de908ecf39ff66252ab5021aebfdca52ed78da009c655c9085c06"
+      "output_sha256": "c0939e70b42d7d38ca855f99e43d81b92d4c42d4dfe7734f25dbb4bf9481feff"
     },
     {
       "page": "thai-analyzer",
@@ -1935,7 +1935,7 @@
       "page": "upsert-entities",
       "page_url": "tutorials/development/insert-and-delete/upsert-entities",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/upsert-entities.json",
-      "output_sha256": "9f1212ff105e45c3a36f9e654fa295e6df8df904c4f2a45516e4409555abcc80"
+      "output_sha256": "afb799b1f9524f17cf900c07d3af6953af76aa24495e3494becff021fcdc28b5"
     },
     {
       "page": "use-array-fields",

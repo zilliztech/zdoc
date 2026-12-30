@@ -5,8 +5,8 @@
   "page": "text-match",
   "page_url": "tutorials/development/search-and-query/text-match",
   "inputs": {
-    "master_commit": "4504eb37ac984901d18e3a8fad0247058e6add14",
-    "dev_commit": "07ac21497c9722ff622a1c30299a6d7582fe8702",
+    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
+    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/text-match/.baseline.json",
-        "sha256": "54383984a7bd150c25b3d506e2005fe93524b584585e3efff6f5510f5f1c535f"
+        "sha256": "f0ec0f307e81f4c7b93d3338e5682ce6383638bb09111b7ad484f475f0b0fb86"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/text-match/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/text-match/source.md",
-        "sha256": "78d9f47f817475d5760a66091502ed20bfa2eb8cc2654ccac35b66f236874c51"
+        "sha256": "b407a420fe7eae7c1a036aa406062abe4fbde551b4ebc83cc4793929dfc82e20"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/text-match.md",
-    "sha256": "c4debc848e6de908ecf39ff66252ab5021aebfdca52ed78da009c655c9085c06"
+    "sha256": "c0939e70b42d7d38ca855f99e43d81b92d4c42d4dfe7734f25dbb4bf9481feff"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/text-match.md",
-      "sha256": "c4debc848e6de908ecf39ff66252ab5021aebfdca52ed78da009c655c9085c06"
+      "sha256": "c0939e70b42d7d38ca855f99e43d81b92d4c42d4dfe7734f25dbb4bf9481feff"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/text-match.md",
-      "sha256": "92bea29afcc6ec0ddaaf975402a5f2077958ccc4576955ad2cbc0100da055880"
+      "sha256": "2de3e90b933b2f76eb962a63845801d8efa6d96f6b6b0d4606cb4483b0e99170"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52444278032",
+  "fetch_run_id": "52713568596",
   "reference_record_id": "tocc983c9039a6907c7d545677a"
 }

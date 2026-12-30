@@ -5,8 +5,8 @@
   "page": "add-fields-to-an-existing-collection",
   "page_url": "tutorials/development/schema/add-fields-to-an-existing-collection",
   "inputs": {
-    "master_commit": "4504eb37ac984901d18e3a8fad0247058e6add14",
-    "dev_commit": "07ac21497c9722ff622a1c30299a6d7582fe8702",
+    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
+    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/.baseline.json",
-        "sha256": "c922fe4487921a67737aab711ea01d0dc162cb24c54493c14a5946576b657ebf"
+        "sha256": "85281b7ada1658a3ffeb12fa1f07b3ab47d520fabbaeadcc8e8c0ecdd1f4a2e1"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/add-fields-to-an-existing-collection/source.md",
-        "sha256": "88b8b725be59d743e0b4e8cb05df48968fb767cb8f91f33f0910e589f37e9d2c"
+        "sha256": "550ea468508fbf3c069cb1c1bad5a8ecf0c850fa7dd290654b4859ec19bcd857"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-    "sha256": "c80ae26e857d7eacc8cf6aac329efe90224c212f606745985daac4f2c3611692"
+    "sha256": "9a912e6d20090ae790d87786aa3843b820d0cbea3c3652e024d798d593e7d138"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "c80ae26e857d7eacc8cf6aac329efe90224c212f606745985daac4f2c3611692"
+      "sha256": "9a912e6d20090ae790d87786aa3843b820d0cbea3c3652e024d798d593e7d138"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/add-fields-to-an-existing-collection.md",
-      "sha256": "6b361589e852bc3844d7ab7060be848b8be998a703e5167767e462ef9afd70b6"
+      "sha256": "a4a604c4ed6f530d5799be86721f232fe03669dd3db9a95eaccf5034244d6674"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52444278032",
+  "fetch_run_id": "52713568596",
   "reference_record_id": "toc4198efd3f6b14e92c1a6b968"
 }
