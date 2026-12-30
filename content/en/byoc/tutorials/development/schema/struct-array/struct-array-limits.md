@@ -44,6 +44,8 @@ The main StructArray limits are:
 
 StructArray schemas have the following limits:
 
+<NextChannel action="exclude">
+
 | Limit | Details |
 | --- | --- |
 | Struct is not a top-level field type. | Create a StructArray field as `datatype=DataType.ARRAY` with `element_type=DataType.STRUCT` and a `struct_schema`. |
@@ -55,6 +57,24 @@ StructArray schemas have the following limits:
 | Functions are not supported inside StructArray. | Do not define field functions for StructArray fields or their subfields. |
 | Field properties are limited on StructArray fields. | `alter_collection_field()` on a StructArray field or on a subfield path accepts only `mmap.enabled`, `field.description`, and `warmup`. Other properties, such as `max_capacity` and `max_length`, are rejected. |
 | Text analysis is not supported on subfields. | Setting `enable_match` or `enable_analyzer` on a Struct subfield is rejected. Text indexes are built only for top-level fields. |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+| Limit | Details |
+| --- | --- |
+| Struct is not a top-level field type. | Create a StructArray field as `datatype=DataType.ARRAY` with `element_type=DataType.STRUCT` and a `struct_schema`. |
+| All elements share one schema. | Every Struct element in a StructArray field follows the same subfield list and subfield data types. |
+| `max_capacity` is required. | The number of Struct elements in one entity must not exceed the `max_capacity` configured for the StructArray field. |
+| Scalar `ARRAY` subfields have per-subfield `max_capacity`. | A scalar `ARRAY` subfield declares a `max_capacity` for its inner array, and Zilliz Cloud rejects a Struct element whose inner array exceeds that subfield's declared capacity. Values do not need to match across subfields. The value must be greater than 0 and must not exceed `proxy.maxArrayCapacity`, which defaults to 4096. |
+| Subfields can evolve. | Add an element-nullable subfield, or drop a subfield by its path, such as `chunks[lang]`. You cannot drop the last subfield of a StructArray field, the last vector field of the collection, or a subfield used by a Function. |
+| Nested Struct is not supported. | A Struct cannot contain nested `Struct`, `ArrayOfStruct`, or JSON subfields. A Struct can contain scalar `ARRAY` subfields with one nesting level. An `ARRAY` subfield cannot hold vectors. |
+| Functions are not supported inside StructArray. | Do not define field functions for StructArray fields or their subfields. |
+| Field properties are limited on StructArray fields. | `alter_collection_field()` on a StructArray field or on a subfield path accepts only `mmap.enabled`, `field.description`, and `warmup`. Other properties, such as `max_capacity` and `max_length`, are rejected. |
+| Text matching is available only on scalar `VARCHAR` subfields. | On clusters compatible with Milvus v3.0.x, a scalar `VARCHAR` subfield configured with both `enable_analyzer=True` and `enable_match=True` supports `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY`. Zilliz Cloud builds the text index automatically. |
+
+</NextChannel>
 
 For schema creation examples, see [Create a StructArray Field](./create-struct-array).
 
@@ -189,7 +209,7 @@ At a high level:
 
 - Do not use vector subfields as `$[...]` scalar predicate inputs.
 
-- JSON path syntax, JSON functions, text match functions, Geometry / GIS functions, and Timestamptz expressions are not supported for StructArray element-level predicates. `array_contains`, `array_contains_any`, `array_contains_all`, and `array_length` are supported on `$[subfield]` for scalar `ARRAY` subfields, and `$[subfield] is null` / `is not null` is supported for every subfield type.
+- JSON path syntax, JSON functions, Geometry / GIS functions, and Timestamptz expressions are not supported for StructArray element-level predicates. `array_contains`, `array_contains_any`, `array_contains_all`, and `array_length` are supported on `$[subfield]` for scalar `ARRAY` subfields, and `$[subfield] is null` / `is not null` is supported for every subfield type.
 
 
 - On clusters compatible with Milvus v3.0.x, `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` are supported on scalar `VARCHAR` subfields with `enable_analyzer=True` and `enable_match=True`. They are not supported on nested array subfields, and analyzer flags stored on `VARCHAR` subfields by versions that predate StructArray text-match support remain inactive after upgrade. For syntax and per-element matching semantics, see [Text matching on VARCHAR subfields](./struct-array-filtering#text-matching-on-varchar-subfields).
