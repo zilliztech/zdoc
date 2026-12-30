@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "7eaf2ccd7602ff9ac3d0d9f103d2984568e4679ef9dfb376b5b501603b4f2044",
+    "source_sha256": "a500614cb49a2a5aae794c457886b53e8474e5d48de5d5f243ac533617de5589",
     "reviewed_pr": 1,
     "updated_at": "2026-12-28T00:12:22.622Z"
   },
@@ -132,8 +132,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
-      "sha256": "5d4232b5f59be97f0385a6168f87b09f63e99a98e979f79ab4b7ddb332bbd26b"
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "28d05cd55ff8d2f5d49558613b1375742dbee8d98036dc17fc5779189cf159d1"
     },
     "items": [
       {
@@ -146,7 +146,11 @@
           "sha256": "28d05cd55ff8d2f5d49558613b1375742dbee8d98036dc17fc5779189cf159d1"
         },
         "origin": "fallback",
-        "zh_section_sha256": "1d1b51c1673f3de9175727b65e9c5c6ed87c714ed971daad9512e06370e50594"
+        "zh_section_sha256": "1d1b51c1673f3de9175727b65e9c5c6ed87c714ed971daad9512e06370e50594",
+        "decision": {
+          "action": "fixed",
+          "note": "对照 e1f0b03→051e011 的两版各 9 个示例，英文仅 Go 导入路径分版。中文 Current 恢复 client/v2，Next 保留 client/v3。修复 Current C++ 重复声明和浮点字面量、Next JavaScript 未声明变量，保留本地条数上限并明确 COSINE 得分大于 0.4 且不超过 0.6。"
+        }
       }
     ]
   }

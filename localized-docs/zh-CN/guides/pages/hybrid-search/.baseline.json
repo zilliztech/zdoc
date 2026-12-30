@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "5d72cb7e615eaa190020aa00916e64da31d408fb45a99b19f350735f02681659",
+    "source_sha256": "f0452d8089f5234386d8eb5278f40812e41a5bb33a1c2ea87cabdff63c5ecb35",
     "reviewed_pr": 1,
     "updated_at": "2026-12-26T08:00:05.000Z"
   },
@@ -474,8 +474,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
-      "sha256": "ea65063449fd6808ad39e7806d6757eb85628b882b29aeb2b6e63ea0c8a5dd26"
+      "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+      "sha256": "de130cb8f3588dfc3013f6461cdb2770908869fdd77586252a8442c252a77b9a"
     },
     "items": [
       {
@@ -488,7 +488,11 @@
           "sha256": "de130cb8f3588dfc3013f6461cdb2770908869fdd77586252a8442c252a77b9a"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "keep-local",
+          "note": "2aa23c1→700a75f 新增等量按位置配对的多查询示例。中文旧锚点 step-1-create-multiple-annsearchrequest 少了 instances，保留链接并补齐两路各两条查询的 Python 示例，区分后续单查询。两版均使用 AUTOINDEX，按 autoindex-explained 及下方原有 Python 示例沿用空 param，不照搬 IVF 的 nprobe。"
+        }
       }
     ]
   }

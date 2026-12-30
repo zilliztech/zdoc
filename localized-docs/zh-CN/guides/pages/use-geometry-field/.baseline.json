@@ -359,8 +359,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
-      "sha256": "a047353e29f97f75c1fd4d3df36e3d8b4254e81a7fb8cf764b608a83936810e9"
+      "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+      "sha256": "224314ef6c74a5f75be7a9e4f5833a244613c602790a48615e0c4f6af68c82f3"
     },
     "items": [
       {
@@ -373,7 +373,11 @@
           "sha256": "224314ef6c74a5f75be7a9e4f5833a244613c602790a48615e0c4f6af68c82f3"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "keep-local",
+          "note": "2aa23c1→700a75f 两版都确认 GEOMETRY 支持 mmap，仅 Next 将飞书链接改为 ./use-mmap。中文旧锚点 Does-the-GEOMETRY-field-support-the-mmap-feature 仅大小写不同，两版均已指向现有中文使用 mmap 页面，保留站内链接。"
+        }
       }
     ]
   }

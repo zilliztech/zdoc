@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "1b84d7d258e841efa517ec319e98aedb89d8c68765cd48060b15879d30d060a3",
+    "source_sha256": "4c67ddeb4f26e1fe3bc9b27121c2af17de6bcbb2f559ea8818073148e3bcd482",
     "reviewed_pr": 1,
     "updated_at": "2026-12-24T08:23:26.598Z"
   },
@@ -53,8 +53,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
-      "sha256": "6e11b6889c15373f95bf68683b625550cfd8aecea2ce777e17694ccbdff1b1d2"
+      "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+      "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
     },
     "items": [
       {
@@ -67,7 +67,11 @@
           "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
         },
         "origin": "fallback",
-        "zh_section_sha256": "c76e03e197517da7cf30aa86ae4606dacac4a7606a58a2148bdb47e815d83238"
+        "zh_section_sha256": "c76e03e197517da7cf30aa86ae4606dacac4a7606a58a2148bdb47e815d83238",
+        "decision": {
+          "action": "fixed",
+          "note": "8489899→4bad196 清理预览和按需开通标签。对照中文 2601、2612，补充 1 月 15 日托管模型、12 月 7 日 StructArray 和 Function Chain 的版本与集群条件，以及 12 月 21 日定时 Snapshot。保留 12 月 7 日自动选中默认版本及原链接。英文仅去掉 Dedicated 数据源的预览标签，中文同期版本说明无该条，不据此新增中国站发布声明。"
+        }
       },
       {
         "id": "3c4994c800ea",
@@ -79,7 +83,11 @@
           "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
         },
         "origin": "fallback",
-        "zh_section_sha256": "e0f77d88248f77470058b8722716cfdba26f9374accb53b2d86d70b0a3dc5f1a"
+        "zh_section_sha256": "e0f77d88248f77470058b8722716cfdba26f9374accb53b2d86d70b0a3dc5f1a",
+        "decision": {
+          "action": "verified",
+          "note": "8489899→4bad196 去掉多 Replica 的公测和自动扩缩容的内测标签。中文 9 月 12 日多 Replica 和 7 月 30 日 Dedicated 自动扩容均无此类标签，与中文 2100、291 的本地发布记录对应，保留中国站日期。"
+        }
       },
       {
         "id": "304cac85c15b",
@@ -91,7 +99,11 @@
           "sha256": "69e1015d69f25329a6e4e66598817c5e2980e3928635147f82a8ee0ab2730f54"
         },
         "origin": "fallback",
-        "zh_section_sha256": "7d80902c79724ec78b283238df800d286ca6bcd8f26f1e60928d235b3d8832d4"
+        "zh_section_sha256": "7d80902c79724ec78b283238df800d286ca6bcd8f26f1e60928d235b3d8832d4",
+        "decision": {
+          "action": "verified",
+          "note": "8489899→4bad196 仅去掉 Milvus v2.3.x 的公测限定。中文 2023 年 11 月 23 日已写明新功能上线，列出 Range Search、Upsert 和 Cosine 等，保留指向中文版 230 的链接和日期。"
+        }
       }
     ]
   }
