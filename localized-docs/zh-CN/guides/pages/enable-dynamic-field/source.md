@@ -55,7 +55,7 @@ Zilliz Cloud 允许您通过 **dynamic field** 的特殊功能插入具有灵活
 
 <Admonition type="info" icon="📘" title="说明">
 
-在 [External Collection](./create-external-collection) 中，仅当 Collection 使用 `milvus-table` 格式时，dynamic field 才可用。在这种情况下，隐藏的 `$meta` 列由源快照提供：请在 External Collection 上启用 dynamic field，同时源快照也启用了 dynamic field，Milvus 会自动映射动态列。请勿自行声明 `$meta` 字段。使用任意其他格式（例如 `parquet`）创建启用了 dynamic field 的 External Collection 会失败。
+[External Collection](./create-external-collection) 仅在使用 `milvus-table` 格式时支持动态字段。源快照和 External Collection 都必须启用动态字段。Zilliz Cloud 会自动映射源快照中的隐藏列 `$meta`，请勿自行声明该字段。如果使用其他格式（如 `parquet`）并启用动态字段，创建 External Collection 会失败。
 
 </Admonition>
 
@@ -291,21 +291,21 @@ curl --request POST \
 ```python
 from pymilvus import MilvusClient, DataType
 
-# Initialize client
+# 初始化客户端
 client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT", token="YOUR_CLUSTER_TOKEN")
 
-# Create schema with dynamic field enabled
+# 创建启用 dynamic field 的 schema
 schema = client.create_schema(
     auto_id=False,
     # highlight-next-line
     enable_dynamic_field=True,
 )
 
-# Add explicitly defined fields
+# 添加明确定义的字段
 schema.add_field(field_name="my_id", datatype=DataType.INT64, is_primary=True)
 schema.add_field(field_name="my_vector", datatype=DataType.FLOAT_VECTOR, dim=5)
 
-# Create the collection
+# 创建 collection
 client.create_collection(
     collection_name="my_collection",
     schema=schema
@@ -355,10 +355,10 @@ client.createCollection(requestCreate);
 ```javascript
 import { MilvusClient, DataType, CreateCollectionReq } from '@zilliz/milvus2-sdk-node';
 
-// Initialize client
+// 初始化客户端
 const client = new MilvusClient({ address: 'YOUR_CLUSTER_ENDPOINT' });
 
-// Create collection
+// 创建 collection
 const res = await client.createCollection({
   collection_name: 'my_collection',
   schema:  [
@@ -377,7 +377,6 @@ const res = await client.createCollection({
    ],
    enable_dynamic_field: true
 });
-
 ```
 
 </TabItem>
@@ -906,54 +905,54 @@ export nestedIndex='{
 ```python
 index_params = client.prepare_index_params()
 
-# Index a simple string key
+# 为一个简单的字符串键创建索引
 index_params.add_index(
-    field_name="overview",  # Key name in the dynamic field
+    field_name="overview",  # dynamic field 中的键名
     # highlight-next-line
-    index_type="AUTOINDEX", # Must be set to AUTOINDEX or INVERTED for JSON path indexing
-    index_name="overview_index",  # Unique index name
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="overview_index",  # 唯一的索引名称
     # highlight-start
     params={
-        "json_cast_type": "varchar",   # Data type that Zilliz Cloud uses when indexing the values
-        "json_path": "overview"        # JSON path to the key
+        "json_cast_type": "varchar",   # 为该值创建索引时使用的数据类型
+        "json_path": "overview"        # 指向该键的 JSON 路径
     }
     # highlight-end
 )
 
-# Index a simple numeric key
+# 为一个简单的数值键创建索引
 index_params.add_index(
-    field_name="words",  # Key name in the dynamic field
+    field_name="words",  # dynamic field 中的键名
     # highlight-next-line
-    index_type="AUTOINDEX", # Must be set to AUTOINDEX or INVERTED for JSON path indexing
-    index_name="words_index",  # Unique index name
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="words_index",  # 唯一的索引名称
     # highlight-start
     params={
-        "json_cast_type": "double",  # Data type that Zilliz Cloud uses when indexing the values
-        "json_path": "words" # JSON path to the key
+        "json_cast_type": "double",  # 为该值创建索引时使用的数据类型
+        "json_path": "words" # 指向该键的 JSON 路径
     }
     # highlight-end
 )
 
-# Index a nested key within a JSON object
+# 为 JSON 对象中的嵌套键创建索引
 index_params.add_index(
-    field_name="dynamic_json", # JSON key name in the dynamic field
+    field_name="dynamic_json", # dynamic field 中的 JSON 键名
     # highlight-next-line
-    index_type="AUTOINDEX", # Must be set to AUTOINDEX or INVERTED for JSON path indexing
-    index_name="json_varchar_index", # Unique index name
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="json_varchar_index", # 唯一的索引名称
     # highlight-start
     params={
-        "json_cast_type": "varchar", # Data type that Zilliz Cloud uses when indexing the values
-        "json_path": "dynamic_json['varchar']" # JSON path to the nested key
+        "json_cast_type": "varchar", # 为该值创建索引时使用的数据类型
+        "json_path": "dynamic_json['varchar']" # 指向嵌套键的 JSON 路径
     }
     # highlight-end
 )
 
-# Index a deeply nested key
+# 为深层嵌套的键创建索引
 index_params.add_index(
     field_name="dynamic_json",
     # highlight-next-line
-    index_type="AUTOINDEX", # Must be set to AUTOINDEX or INVERTED for JSON path indexing
-    index_name="json_nested_index", # Unique index name
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="json_nested_index", # 唯一的索引名称
     # highlight-start
     params={
         "json_cast_type": "double",
@@ -1234,8 +1233,6 @@ export stringPriceIndex='{
 </TabItem>
 </Tabs>
 
-<NextChannel action="exclude">
-
 <Admonition type="info" title="说明">
 
 - 如果类型转换失败（例如值 `"not_a_number"` 无法转换为数字），该值将被跳过且不会被索引。
@@ -1243,20 +1240,6 @@ export stringPriceIndex='{
 - 有关转换函数参数的详细信息，请参考 [JSON 索引](./json-indexing#understand-cast-types)。
 
 </Admonition>
-
-</NextChannel>
-
-<NextChannel action="include">
-
-<Admonition type="info" icon="📘" title="说明">
-
-- 如果类型转换失败（例如值 `"not_a_number"` 无法转换为数字），该值会被跳过且不会建立索引。
-
-- 有关 cast 函数参数的详细信息，请参阅 [JSON 字段](https://milvus.io/docs/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514)。
-
-</Admonition>
-
-</NextChannel>
 
 ### 将索引参数应用到 collection\{#apply-indexes-to-the-collection}
 
@@ -1565,16 +1548,16 @@ curl --request POST \
 <TabItem value='python'>
 
 ```python
-# Example: Include dynamic field keys in search results
+# 示例：在搜索结果中包含 dynamic 字段的键
 results = client.search(
     collection_name="my_collection",
     data=[[0.1, 0.2, 0.3, 0.4, 0.5]],
-    filter=filter,                         # Filter expression defined earlier
+    filter=filter,                         # 前面定义的过滤条件
     limit=10,
     # highlight-start
     output_fields=[
-        "overview",                        # Simple dynamic field key
-        'dynamic_json["varchar"]'          # Nested JSON key
+        "overview",                        # 简单的 dynamic field 键
+        'dynamic_json["varchar"]'          # 嵌套的 JSON 键
     ]
     # highlight-end
 )
