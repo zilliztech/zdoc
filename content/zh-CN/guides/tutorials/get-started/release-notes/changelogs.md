@@ -50,7 +50,7 @@ import Grid from '@site/src/components/Grid';
 
     <div>
 
-        - 🚀 **[Dedicated 集群现已支持 Milvus 3.0 正式版](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**：在 Zilliz Cloud 上自助创建符合条件的 Dedicated 集群时，现在只能选择 Milvus 3.0。Milvus 3.0 公测版中的所有功能现已正式发布，包括 Collection Snapshot。
+        - 🚀 **[Dedicated 集群现已支持 Milvus 3.0 正式版](./release-notes-2612#milvus-30-is-generally-available-for-dedicated-clusters)**：在 Zilliz Cloud 上自助创建符合条件的 Dedicated 集群时，现在只能选择 Milvus 3.0。Milvus 3.0 公测版中的所有功能现已正式发布，包括 Collection Snapshot。您可以手动创建 Snapshot，也可以[设置定时策略](./manage-snapshots-console)。
 
         - 💾 **[Milvus 3.0 备份包含已构建的 Index 文件](./release-notes-2612#milvus-30-backups-include-built-index-files)**：Milvus 3.0 的每份新备份都包含已构建的 Index 文件，可缩短恢复时间，也可能增加备份存储费用。
 
@@ -74,7 +74,7 @@ import Grid from '@site/src/components/Grid';
 
         - 📤 **[下载和自动转发平台审计日志](./release-notes-2612#download-and-forward-platform-audit-logs)**：单次可下载最多 100,000 条匹配记录（单次查询最长 90 天），也可将组织日志持续转发到阿里云 OSS 或 HTTPS Endpoint 等目标。
 
-        - 🪆 **[StructArray 支持标量 Array 和可空子字段](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**：可为 StructArray 定义标量 Array 子字段、允许单个 Struct 元素的可空子字段包含空值，并可在现有 StructArray 上新增或删除可空子字段。
+        - 🪆 **[StructArray 支持标量 Array 和可空子字段](./release-notes-2612#nested-arrays-and-schema-changes-for-structarray-subfields-public-preview)**：在兼容 Milvus v3.0.x 的 Dedicated 集群中，您可以为 StructArray 定义标量 Array 子字段，允许各个 Struct 元素的可空子字段取空值，也可以在现有 StructArray 上新增或删除可空子字段。
 
         - 📊 **[监控湖检索型集群和查看用量](./release-notes-2612#monitor-lake-search-activity-and-usage)**：查看集群活动、排查单次请求的各阶段耗时、查看计算运行轮次，并按账单导出 Query CU 或 Indexing CU 用量。
 
@@ -88,7 +88,7 @@ import Grid from '@site/src/components/Grid';
 
             - 🔍 在 Milvus 3.0.x 集群的查询和搜索过滤表达式中，使用 `IS NULL` 和 `IS NOT NULL` 按向量字段是否为空筛选。
 
-            - 🧩 使用 Function Chain 在同一次搜索请求中结合向量相似度、热度和时效性等信号进行多级重排。
+            - 🧩 在兼容 Milvus v3.0.x 及以上版本的 Dedicated 集群中，使用 Function Chain 在同一次搜索请求中结合向量相似度、热度和时效性等信号进行多级重排。
 
     </div>
 
@@ -391,6 +391,8 @@ import Grid from '@site/src/components/Grid';
             - [Lexical Highlighter](./text-highlighter)
 
         - 🤖 基于[模型的 Embedding](./integrate-with-model-providers) 和[重排序 Function](./integrate-with-model-providers) 上线。
+
+        - 🤖 [Zilliz 托管模型](./release-notes-2601#function-and-model-inference)上线。
 
         - 🛠️ [智能动态扩缩容](./auto-scaling)上线。
 

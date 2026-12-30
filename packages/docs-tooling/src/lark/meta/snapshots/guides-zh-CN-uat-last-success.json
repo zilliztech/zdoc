@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-30T13:57:38.776Z",
+  "generated_at": "2026-12-30T14:24:03.182Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -917,7 +917,7 @@
         "group": "guides",
         "page": "release-notes-2508",
         "page_url": "tutorials/get-started/release-notes/release-notes-2508",
-        "inputs_sha256": "435c65c8eb7c9b01b978b1b23ac1e924414bcf5eec6cd92572f6bb54c037c4d1",
+        "inputs_sha256": "4ec105aafaec42118cfb47f3436d473d13ffc23bdf45dc1f09eee0460b288865",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2508.json",
         "publish": [
           {
@@ -1156,7 +1156,7 @@
         "group": "guides",
         "page": "release-notes-2601",
         "page_url": "tutorials/get-started/release-notes/release-notes-2601",
-        "inputs_sha256": "b5ebf03e5ba1a825e5cb805e4f490e25817d9e16f2d287561f655636ea119576",
+        "inputs_sha256": "1eb24527c56a399794086e90aec3f8184bc981918118f2f80d5647241be62cc5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2601.json",
         "publish": [
           {
@@ -2195,7 +2195,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "e87752e739964f5c77e5e54de54676b02ccbb0a0e90afa1e0ba8261e60991d8e",
+        "inputs_sha256": "382d4c85357bef9fc2edd8a00ee18b32103e17b89bee193fce8a86ae30db2248",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
@@ -3509,7 +3509,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "18442ad98aaffb3baee4f2471b685bc21241cd35909fa697d2ea4129447d10ad",
+        "inputs_sha256": "0800363a63363b4dedd83a87735c871ae35255467ca4397fb3412553624ccc56",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -4382,7 +4382,7 @@
         "group": "guides",
         "page": "analyze-cost",
         "page_url": "tutorials/management/cost-management/analyze-cost",
-        "inputs_sha256": "8f6fab4925feba3def2fb2d10b29add884ec0d67d1eb29f0692c18a4a10cefcb",
+        "inputs_sha256": "9c486f02cea323389d4bb939e9e2c6b122a5a279b421fd451c492ce7c51127aa",
         "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
         "publish": [
           {
@@ -6946,7 +6946,7 @@
         "group": "guides",
         "page": "use-geometry-field",
         "page_url": "tutorials/development/schema/use-geometry-field",
-        "inputs_sha256": "d62b83c4ac05fac8609bd507296e029c0205ea4fe7c3dbede689db7d9a641b86",
+        "inputs_sha256": "32e0828efcefa2469f738674a83c4e8aa6ff4d6d0511c9ee2fc6d1711e1dd64a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json"
       }
     },
@@ -12732,7 +12732,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "58c07ec6e802659c8f032ef1e01f2e4939a853d8ba9bb475c1d2424bcb89652d",
+        "inputs_sha256": "8a0ec36620f7450055677d3bea624e50979e70f1ee7b20865e45f89a22c55c92",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -13595,7 +13595,7 @@
         "group": "guides",
         "page": "changelogs",
         "page_url": "tutorials/get-started/release-notes/changelogs",
-        "inputs_sha256": "7500cb71c2a6d5e7896405494eab7fd734f897b4263839df99dde0c59f95780d",
+        "inputs_sha256": "a979ac845bd9b11738b1eac3acd958a5999b2cfc33205b247b91e14a04f1b1ce",
         "record": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
         "publish": [
           {
@@ -15798,7 +15798,7 @@
         "group": "guides",
         "page": "range-search",
         "page_url": "tutorials/development/search-and-query/range-search",
-        "inputs_sha256": "8d48b2c9fe6655072a8de9502e3081f848803241d8f1121cdbcacddf22855fee",
+        "inputs_sha256": "269f1eb3365846a41220c7342fa40fdd8c2ed944b8643f8285785c903c238c0f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/range-search.json"
       }
     },
@@ -16246,7 +16246,7 @@
         "group": "guides",
         "page": "release-notes-2605",
         "page_url": "tutorials/get-started/release-notes/release-notes-2605",
-        "inputs_sha256": "826077745ea4cbf9569e2173684d3b9a3bd2802e73b3e36b22dacb3e33f2b7b7",
+        "inputs_sha256": "bef1a32f642fe845ad9fa348e240ed83119d9cc1a9f4430962ebec113c793da7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2605.json",
         "publish": [
           {
@@ -17632,7 +17632,7 @@
         "group": "guides",
         "page": "feature-availability",
         "page_url": "tutorials/get-started/feature-availability",
-        "inputs_sha256": "58c07ec6e802659c8f032ef1e01f2e4939a853d8ba9bb475c1d2424bcb89652d",
+        "inputs_sha256": "8a0ec36620f7450055677d3bea624e50979e70f1ee7b20865e45f89a22c55c92",
         "record": "generated/zh-CN/manifests/localized-pages/guides/feature-availability.json",
         "publish": [
           {
@@ -21726,7 +21726,7 @@
         "group": "guides",
         "page": "range-search",
         "page_url": "tutorials/development/search-and-query/range-search",
-        "inputs_sha256": "8d48b2c9fe6655072a8de9502e3081f848803241d8f1121cdbcacddf22855fee",
+        "inputs_sha256": "269f1eb3365846a41220c7342fa40fdd8c2ed944b8643f8285785c903c238c0f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/range-search.json"
       }
     },
@@ -22449,7 +22449,7 @@
         "group": "guides",
         "page": "hybrid-search",
         "page_url": "tutorials/development/search-and-query/hybrid-search",
-        "inputs_sha256": "e87752e739964f5c77e5e54de54676b02ccbb0a0e90afa1e0ba8261e60991d8e",
+        "inputs_sha256": "382d4c85357bef9fc2edd8a00ee18b32103e17b89bee193fce8a86ae30db2248",
         "record": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json"
       }
     },
@@ -22867,7 +22867,7 @@
         "group": "guides",
         "page": "use-geometry-field",
         "page_url": "tutorials/development/schema/use-geometry-field",
-        "inputs_sha256": "d62b83c4ac05fac8609bd507296e029c0205ea4fe7c3dbede689db7d9a641b86",
+        "inputs_sha256": "32e0828efcefa2469f738674a83c4e8aa6ff4d6d0511c9ee2fc6d1711e1dd64a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-geometry-field.json"
       }
     },
@@ -23763,7 +23763,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "18442ad98aaffb3baee4f2471b685bc21241cd35909fa697d2ea4129447d10ad",
+        "inputs_sha256": "0800363a63363b4dedd83a87735c871ae35255467ca4397fb3412553624ccc56",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -25081,7 +25081,7 @@
         "group": "guides",
         "page": "analyze-cost",
         "page_url": "tutorials/management/cost-management/analyze-cost",
-        "inputs_sha256": "8f6fab4925feba3def2fb2d10b29add884ec0d67d1eb29f0692c18a4a10cefcb",
+        "inputs_sha256": "9c486f02cea323389d4bb939e9e2c6b122a5a279b421fd451c492ce7c51127aa",
         "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
         "publish": [
           {
@@ -27948,7 +27948,7 @@
         "group": "guides",
         "page": "changelogs",
         "page_url": "tutorials/get-started/release-notes/changelogs",
-        "inputs_sha256": "7500cb71c2a6d5e7896405494eab7fd734f897b4263839df99dde0c59f95780d",
+        "inputs_sha256": "a979ac845bd9b11738b1eac3acd958a5999b2cfc33205b247b91e14a04f1b1ce",
         "record": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
         "publish": [
           {
@@ -28200,7 +28200,7 @@
         "group": "guides",
         "page": "release-notes-2605",
         "page_url": "tutorials/get-started/release-notes/release-notes-2605",
-        "inputs_sha256": "826077745ea4cbf9569e2173684d3b9a3bd2802e73b3e36b22dacb3e33f2b7b7",
+        "inputs_sha256": "bef1a32f642fe845ad9fa348e240ed83119d9cc1a9f4430962ebec113c793da7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2605.json",
         "publish": [
           {
@@ -28308,7 +28308,7 @@
         "group": "guides",
         "page": "release-notes-2601",
         "page_url": "tutorials/get-started/release-notes/release-notes-2601",
-        "inputs_sha256": "b5ebf03e5ba1a825e5cb805e4f490e25817d9e16f2d287561f655636ea119576",
+        "inputs_sha256": "1eb24527c56a399794086e90aec3f8184bc981918118f2f80d5647241be62cc5",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2601.json",
         "publish": [
           {
@@ -28452,7 +28452,7 @@
         "group": "guides",
         "page": "release-notes-2508",
         "page_url": "tutorials/get-started/release-notes/release-notes-2508",
-        "inputs_sha256": "435c65c8eb7c9b01b978b1b23ac1e924414bcf5eec6cd92572f6bb54c037c4d1",
+        "inputs_sha256": "4ec105aafaec42118cfb47f3436d473d13ffc23bdf45dc1f09eee0460b288865",
         "record": "generated/zh-CN/manifests/localized-pages/guides/release-notes-2508.json",
         "publish": [
           {

@@ -5,8 +5,8 @@
   "page": "analyze-cost",
   "page_url": "tutorials/management/cost-management/analyze-cost",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "733b5f91fb554e30389d2dd8c1d8b31ee962de1a",
+    "dev_commit": "2766aa881c20196e4ebe545c998db80b70934361",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/analyze-cost/.baseline.json",
-        "sha256": "ba03b80d8e39d1348f4433e504110039962b1fd86fab24356c9082bd7ab0a9dc"
+        "sha256": "0993b4686f355903fc7cf269ba6952da6e28bec0d22d37e8edf3e707ef197afe"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/analyze-cost/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52767147778",
   "reference_record_id": "toc441bc0977c06de08da591d9e"
 }

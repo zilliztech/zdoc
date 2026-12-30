@@ -1432,7 +1432,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/hybrid-search.md",
-      "sha256": "ef029544975648ed311e592fbcaa16f3a48481d10c5edd4cc3b339dbefe4c075",
+      "sha256": "b8cd195ec5d0b2d5488f55a83b31e494de6bc187e1d2f0a68f30095309f142ab",
       "docToken": "zh-hybrid-search",
       "revisionId": null
     },
@@ -1450,7 +1450,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/range-search.md",
-      "sha256": "b2e4ae3b577a31fb05a900fa91fe38a76a13b90d5dcd178d38b4b0ee07f55def",
+      "sha256": "e53d1b8bb6b74a3e8e2e9ac1276144761d62eee92b9baed7612a64ab18321108",
       "docToken": "zh-range-search",
       "revisionId": null
     },
@@ -3166,7 +3166,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/hybrid-search.md",
-      "sha256": "1a03be13be55b3c6a2c5611ad189f65a26b8a3c1440ee3daa77cd70132d8d473",
+      "sha256": "8b7c7dcf857eb4af0c9de1fc9ddb1cf54c65657cb6565469953bb3119ef3375c",
       "docToken": "zh-hybrid-search",
       "revisionId": null
     },
@@ -3184,7 +3184,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/range-search.md",
-      "sha256": "a7625b9b9929ec9022e56ab8867e5e5d7bf40385448b84efb91b1059bba4f906",
+      "sha256": "0b501a433c601d72ecef9633a9e56254d2033ab9304e1aa87a6e2b1b251130bd",
       "docToken": "zh-range-search",
       "revisionId": null
     },
@@ -3454,7 +3454,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/get-started/release-notes/changelogs.md",
-      "sha256": "e4d9d7adb1183d7d48f83b01a39b0137ef0c3829bd1743d2eedf03edf1c5808c",
+      "sha256": "20a748382face745206bbbf2620a1ca32fd117d6f82d880026a44606ddba88cb",
       "docToken": "zh-changelogs",
       "revisionId": null
     },

@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "068f76e972f0b0f4eaf563b2cd4cf9ed192d08dc1348c7ad2e9f1b22711ae075",
+  "effective_sha256": "3e0142f9346a2b616cf8671717ead0d94265faa06c5dd4745f1973dd4a40d62a",
   "pages": [
     {
       "page": "access-control-overview",
@@ -219,7 +219,7 @@
       "page": "changelogs",
       "page_url": "tutorials/get-started/release-notes/changelogs",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/changelogs.json",
-      "output_sha256": "e4d9d7adb1183d7d48f83b01a39b0137ef0c3829bd1743d2eedf03edf1c5808c"
+      "output_sha256": "20a748382face745206bbbf2620a1ca32fd117d6f82d880026a44606ddba88cb"
     },
     {
       "page": "chinese-analyzer",
@@ -777,7 +777,7 @@
       "page": "hybrid-search",
       "page_url": "tutorials/development/search-and-query/hybrid-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/hybrid-search.json",
-      "output_sha256": "1a03be13be55b3c6a2c5611ad189f65a26b8a3c1440ee3daa77cd70132d8d473"
+      "output_sha256": "8b7c7dcf857eb4af0c9de1fc9ddb1cf54c65657cb6565469953bb3119ef3375c"
     },
     {
       "page": "hybrid-search-with-struct-array",
@@ -1377,7 +1377,7 @@
       "page": "range-search",
       "page_url": "tutorials/development/search-and-query/range-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/range-search.json",
-      "output_sha256": "a7625b9b9929ec9022e56ab8867e5e5d7bf40385448b84efb91b1059bba4f906"
+      "output_sha256": "0b501a433c601d72ecef9633a9e56254d2033ab9304e1aa87a6e2b1b251130bd"
     },
     {
       "page": "range-search-with-struct-arrays",
