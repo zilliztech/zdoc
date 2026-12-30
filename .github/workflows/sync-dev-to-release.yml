@@ -1,0 +1,59 @@
+name: observe dev to release
+
+on:
+  workflow_run:
+    workflows: [sync master tooling to dev, fetch lark docs, publish translation]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: One to ten completed source run IDs, comma-separated without spaces
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: docs-production-dev
+  queue: max
+
+jobs:
+  observe:
+    if: >-
+      github.repository == 'zilliztech/zdoc' &&
+      github.ref == 'refs/heads/master' &&
+      vars.RELEASE_SYNC_MODE != 'off' &&
+      (github.event_name == 'workflow_dispatch' ||
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Verify terminal publication evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SYNC_MODE: ${{ vars.RELEASE_SYNC_MODE }}
+        run: node scripts/docs-workflow/release-sync-actions.js
+      - name: Retain read-only decision
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-observation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-observation.json
+          if-no-files-found: error
+          retention-days: 30

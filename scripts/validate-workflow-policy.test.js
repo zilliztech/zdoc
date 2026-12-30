@@ -5042,3 +5042,24 @@ test('the cloud-sdk English curation workflow rejects default-on, private-creden
     }
   }
 })
+
+test('release observation cannot consume a source checkout, arbitrary ref, secret or write token', t => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'release-observation-policy-'))
+  t.after(() => fs.rmSync(directory, {recursive: true, force: true}))
+  fs.cpSync('.github/workflows', directory, {recursive: true})
+  const file = path.join(directory, 'sync-dev-to-release.yml')
+  const source = fs.readFileSync(file, 'utf8')
+  for (const [from, to] of [
+    ['contents: read', 'contents: write'],
+    ['persist-credentials: false', 'persist-credentials: true'],
+    ['github.sha', 'github.event.workflow_run.head_sha'],
+    ['github.token', 'secrets.RELEASE_TOKEN'],
+    ['run_ids:', 'target_sha:'],
+    ['branches: [master]', 'branches: [dev]'],
+    ['types: [completed]', 'types: [requested]'],
+  ]) {
+    assert.ok(source.includes(from))
+    fs.writeFileSync(file, source.replace(from, to))
+    assert.ok(validateWorkflowPolicies(directory).some(e => e.includes('release observation requires')), to)
+  }
+})
