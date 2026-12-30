@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "kind": "shared-docs-cloud-proposals-snapshot",
+  "group": "java",
+  "mode": "cloud-pages",
+  "staged": true,
+  "pr_head": "86705ce1b5c64dd5ef22b4995957ec9b4865bb50",
+  "base_pin": "f4cb2b550735a08710dd1c8d5fc677f5ac37e15e",
+  "head_pin": "4a745dc1007eaa94d2569d8f91927df0062f9a9e",
+  "proposals_sha256": "38f3d6e569415c6768f4fe49e97a2d260210dbb05725e6e94a183a08df896041",
+  "decisions": [],
+  "items": [
+    {
+      "id": "cp-client-session-716e1876",
+      "page": "Client/session.md",
+      "kind": "update_cloud_page",
+      "target_file": "Client-session.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "b851080fcc8ca5c4152c354cfe1c1e7081fc21e92f6241a175f4383dc0323bd2",
+      "matched_by": "path-only",
+      "summary": "Complete Client-session.md draft derived from the client-session source change.",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "Client/session.md",
+        "file": "Client-session.md",
+        "headings_before": 2,
+        "headings_after": 5,
+        "headings_added": [
+          "2 executeDql(ExecuteDqlReq request)",
+          "2 grep(GrepReq request)",
+          "2 grepAsync(GrepReq request)"
+        ],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 1105,
+        "bytes_after": 2692,
+        "bytes_delta": 1587
+      },
+      "base_pin": "f4cb2b550735a08710dd1c8d5fc677f5ac37e15e",
+      "head_pin": "4a745dc1007eaa94d2569d8f91927df0062f9a9e"
+    }
+  ],
+  "advisory": [],
+  "not_proposed": [
+    {
+      "page": "Client/close.md",
+      "target_file": "Client-close.md",
+      "status": "no_draft"
+    },
+    {
+      "page": "DataImport/BulkImport.md",
+      "target_file": "DataImport-BulkImport.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeFileManager.md",
+      "target_file": "Volume-VolumeFileManager.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeFileManager/shutdownGracefully.md",
+      "target_file": "VolumeFileManager-shutdownGracefully.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeFileManager/uploadFiles.md",
+      "target_file": "VolumeFileManager-uploadFiles.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeFileManager/uploadFilesAsync.md",
+      "target_file": "VolumeFileManager-uploadFilesAsync.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeManager.md",
+      "target_file": "Volume-VolumeManager.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeManager/createVolume.md",
+      "target_file": "VolumeManager-createVolume.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeManager/deleteVolume.md",
+      "target_file": "VolumeManager-deleteVolume.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeManager/describeVolume.md",
+      "target_file": "VolumeManager-describeVolume.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    },
+    {
+      "page": "Volume/VolumeManager/listVolumes.md",
+      "target_file": "VolumeManager-listVolumes.md",
+      "status": "no_hunks",
+      "reason": "attribution_empty"
+    }
+  ]
+}
