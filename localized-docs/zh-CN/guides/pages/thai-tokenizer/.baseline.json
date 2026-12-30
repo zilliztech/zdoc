@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "thai-tokenizer",
-    "dev_commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/thai-tokenizer.json",
-    "file_sha256": "c98f849b919fd58221ddcf1863efbb4582bbd97c5229abbb7cf9b26a6197d727",
+    "file_sha256": "6ccf6600016d1b8fc364468e31b9bc99a8496333121e9ff143e0ee78bcc7dae4",
     "channels": {
       "current_sha256": "10bf3c82f9f55dad24ac06bcb537c65d222153d87a4cf3564330a4902aa5ba93",
-      "next_sha256": "10bf3c82f9f55dad24ac06bcb537c65d222153d87a4cf3564330a4902aa5ba93"
+      "next_sha256": "4cb1bd3011b8a45a0485f9462157ba9d9d80c098bf77c8624815c0b2b5d6ce2c"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "087af827801f0e10f7eeac3644f17752be75519f870505a98ffccc67d93adcd7",
+    "source_sha256": "71e216feecaff0b42ad8d265aa8e4305b73345343d46a2622fb552a90d81f33a",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-07T15:25:10.355Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "configuration",
-      "en_sha256": "daabe2976dcb31ef5ce11507e53298a5478ef6b5cd39112a84701abd046235ae",
-      "zh_sha256": "e158441c8e88bdaff2f93b86ef0891b8856041b25caeb5fdbdf62db5fd931457",
+      "en_sha256": "a4ebba37d8568a39e1ef9e7d104e3a23d2f89de15681415c755a3081ff626a18",
+      "zh_sha256": "4e002019f6b43f1e4634b53298bd7426ccfd34e34a0e899bde2359a46a37ef97",
       "code_blocks": [
         {
           "lang": "python",
@@ -52,7 +52,7 @@
           "en_sha256": "6beed220ea1dfd38817ea7094c494e49dd9a7a840e294d3127bfc2bcb9c2e3e8"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "f2cd7d9c0568e2d207ac2488af1585fd57312cf2b13237fca8d3dc48ad7c9333"
         },
@@ -70,6 +70,46 @@
           "lang": "bash",
           "customized_for_zh": false,
           "en_sha256": "061ad3dea37cfc3c262e08f2d52599353d2df6fd14f73e46b8a4133fe64de55c"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "a10106cabacd1f19d5d7e61943fb20a89b32926aa3e8a7124e9c788480316feb"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "ca073d1719724f169562f476253bc4c80a3d4ba32de752b51f071a2a9d3c1a55"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "2fbc22c9cd84d40ba75382dd59b2cc0b45ce037f17cad448a1870a260495ab5b"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "fa165e62ce8ce525e178db7037ac023fed6e1e6f4628c03f100e167afb96c329"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "833c082383480a48e861741a043034bc432823fb44bd9b372fdcd32d420fdad1"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "75d5c469de79e8329e3594da7ae9aa4225ba84d563a4d82d332228ea40ecd8f1"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "a1e571c323b0e88f03d7ae2a9a8dbfaefe933811018774602c16449f8e45bad8"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "fcb84f341a6934fe6aaafab5f8f638ea0c5ae3531db961db88761615e61140ee"
         },
         {
           "lang": "python",
@@ -92,7 +132,7 @@
           "en_sha256": "c57d01575c79d72f37b428fb983c4d95fef1ad6b32677605fe7b4191e76c1ed5"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "90bc581cb3bea5b4e3be4cd72de03ccf3289f6fb58b704ee86ce7e9d01b9a910"
         },
