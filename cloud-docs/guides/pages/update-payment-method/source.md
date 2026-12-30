@@ -68,15 +68,28 @@ Your organization uses the credit card as the payment method after it is added s
 
 ## Switch between marketplace subscriptions
 
-You can switch between marketplace subscriptions when you need to change the marketplace account used for billing, upgrade an AWS Marketplace free trial, or move from a public offer to a private offer.
+You can switch between marketplace subscriptions when you need to change the marketplace account used for billing or move from a public offer to a private offer.
 
 The required steps depend on the type of change.
+
+<include target="saas">
 
 | **Scenario** | **What to do** |
 | --- | --- |
 | Change the marketplace account used for billing | Cancel the current marketplace subscription, subscribe again with the new marketplace account, and link the new subscription to your Zilliz Cloud organization. |
-| Upgrade AWS Marketplace free trial | Upgrade or subscribe from the AWS Marketplace offer page, and then link the paid subscription to your Zilliz Cloud organization. |
+| Continue using Zilliz Cloud after an AWS Marketplace free trial | If automatic conversion applies, you do not need to subscribe again or relink your organization. To avoid charges, cancel before the trial ends. |
 | Switch from public offer to private offer | Accept the private offer. The private offer replaces the previous public offer. You still need to link the new offer to your Zilliz Cloud organization. |
+
+</include>
+
+<include target="paas">
+
+| **Scenario** | **What to do** |
+| --- | --- |
+| Change the marketplace account used for billing | Cancel the current marketplace subscription, subscribe again with the new marketplace account, and link the new subscription to your Zilliz Cloud organization. |
+| Switch from public offer to private offer | Accept the private offer. The private offer replaces the previous public offer. You still need to link the new offer to your Zilliz Cloud organization. |
+
+</include>
 
 ### Change Marketplace account
 
@@ -122,11 +135,11 @@ We recommend completing the operations within 1 hour to avoid service interrupti
 
 <include target="saas">
 
-### Upgrade AWS Marketplace free trial
+### AWS Marketplace free trial conversion\{#upgrade-aws-marketplace-free-trial}
 
-If you are using an AWS Marketplace free trial, you can upgrade to a paid AWS Marketplace subscription. For details, see [Upgrade to paid subscription](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription).
+If you start your AWS Marketplace free trial after automatic conversion is enabled, it [automatically converts to a paid subscription](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription) after 30 days unless you cancel before the trial ends. You do not need to subscribe again or relink your Zilliz Cloud organization.
 
-After the upgrade is complete, verify the update in Zilliz Cloud. Go to the **Billing Overview** page and check the **Payment Method** section.
+After conversion, verify your subscription in the **Payment Method** section on the **Billing Overview** page.
 
 </include>
 
