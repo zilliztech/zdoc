@@ -13,7 +13,7 @@ import {
 
 const require = createRequire(import.meta.url)
 
-const { SharedImageUploader, validateImageBaseUrl } = require('../../lark/sharedImageUploader.js') as {
+const { SharedImageUploader, validateImageBaseUrl, awsImageBedCredentials, aliyunOssClientOptions } = require('../../lark/sharedImageUploader.js') as {
   SharedImageUploader: new (options?: {
     client?: S3LikeClient
     bucket?: string
@@ -24,6 +24,20 @@ const { SharedImageUploader, validateImageBaseUrl } = require('../../lark/shared
     destroy(): void
   }
   validateImageBaseUrl: (baseUrl: string | undefined) => string
+  awsImageBedCredentials: (env?: NodeJS.ProcessEnv) => {
+    accessKeyId: string | undefined
+    secretAccessKey: string | undefined
+    sessionToken?: string
+  }
+  aliyunOssClientOptions: (env?: NodeJS.ProcessEnv) => {
+    accessKeyId: string | undefined
+    accessKeySecret: string | undefined
+    region: string | undefined
+    bucket: string | undefined
+    authorizationV4: true
+    endpoint: string | undefined
+    stsToken?: string
+  }
 }
 
 const OSS = require('ali-oss') as new (options: {
@@ -33,6 +47,7 @@ const OSS = require('ali-oss') as new (options: {
   bucket: string
   authorizationV4?: boolean
   endpoint: string
+  stsToken?: string
 }) => OssLikeClient
 
 export const MAX_UPLOAD_IMAGE_BYTES = 32 * 1024 * 1024
@@ -113,6 +128,7 @@ export class AliyunOssSharedImageUploader {
   private client?: OssLikeClient
   private readonly accessKeyId?: string
   private readonly accessKeySecret?: string
+  private readonly sessionToken?: string
   private readonly region?: string
   private readonly bucket?: string
   private readonly endpoint?: string
@@ -123,6 +139,7 @@ export class AliyunOssSharedImageUploader {
     baseUrl?: string
     accessKeyId?: string
     accessKeySecret?: string
+    sessionToken?: string
     region?: string
     bucket?: string
     endpoint?: string
@@ -139,6 +156,7 @@ export class AliyunOssSharedImageUploader {
     this.client = options.client
     this.accessKeyId = options.accessKeyId ?? process.env.OSS_ACCESS_KEY_ID
     this.accessKeySecret = options.accessKeySecret ?? process.env.OSS_ACCESS_KEY_SECRET
+    this.sessionToken = options.sessionToken ?? process.env.OSS_SESSION_TOKEN
     this.region = options.region ?? process.env.OSS_REGION
     this.bucket = options.bucket ?? process.env.OSS_BUCKET
     this.endpoint = options.endpoint ?? process.env.OSS_ENDPOINT
@@ -155,14 +173,14 @@ export class AliyunOssSharedImageUploader {
       if (missing.length) {
         throw new Error(`Missing Aliyun OSS storage configuration: ${missing.join(', ')}`)
       }
-      this.client = new OSS({
-        accessKeyId: this.accessKeyId!,
-        accessKeySecret: this.accessKeySecret!,
-        region: this.region!,
-        bucket: this.bucket!,
-        authorizationV4: true,
-        endpoint: this.endpoint!,
-      })
+      this.client = new OSS(aliyunOssClientOptions({
+        OSS_ACCESS_KEY_ID: this.accessKeyId,
+        OSS_ACCESS_KEY_SECRET: this.accessKeySecret,
+        OSS_SESSION_TOKEN: this.sessionToken,
+        OSS_REGION: this.region,
+        OSS_BUCKET: this.bucket,
+        OSS_ENDPOINT: this.endpoint,
+      }))
     }
     return this.client
   }
@@ -328,10 +346,7 @@ export async function uploadImageFiles(options: UploadImageFilesOptions): Promis
       options.s3Client ??
       new S3Client({
         region: process.env.AWS_REGION,
-        credentials: {
-          accessKeyId: process.env.AWS_ACCESS_KEY_ID ?? '',
-          secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? '',
-        },
+        credentials: awsImageBedCredentials(),
         requestHandler: new NodeHttpHandler({ connectionTimeout: 15_000, socketTimeout: 60_000 }),
       })
 

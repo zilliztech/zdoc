@@ -404,6 +404,18 @@ Delivery includes image work, the baseline check and push. `pushMs` is already
 included. The ten-minute target excludes Jenkins. Use this report for timing
 only. Verify delivery and artifact provenance separately.
 
+### Image-bed credentials
+
+GitHub Actions uploads English images to S3 and Chinese images to Aliyun OSS with short-lived OIDC credentials. The role ARNs are identifiers, so they live in repository Variables rather than Secrets:
+
+| Variable | Purpose |
+|---|---|
+| `AWS_IMAGE_BED_ROLE_ARN` | AWS role assumed by English image-bed jobs |
+| `ALIYUN_OIDC_PROVIDER_ARN` | RAM OIDC provider for GitHub Actions |
+| `ALIYUN_OSS_IMAGE_BED_ROLE_ARN` | RAM role assumed by Chinese image-bed jobs |
+
+Jobs that write the image beds request `id-token: write` and assume those roles from `master`. Local `.env` files may keep long-lived `AWS_*` and `OSS_*` keys. Keep the existing repository Secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `OSS_ACCESS_KEY_ID`, and `OSS_ACCESS_KEY_SECRET` until an OIDC publication has succeeded, then delete them.
+
 ### Before publishing
 
 1. Confirm that the intended tooling is already on `dev` through the PR-based [`sync-master-tooling-to-dev.yml`](.github/workflows/sync-master-tooling-to-dev.yml) workflow. The candidate must be an exact master commit and the resulting merge must be identifiable in the workflow and PR history.

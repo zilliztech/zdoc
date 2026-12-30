@@ -12,7 +12,7 @@ test('master tooling sync uses a reviewed bootstrap and the shared dev writer lo
   assert.deepEqual(workflow.on.push.branches, ['master']);
   assert.deepEqual(workflow.on.schedule, [{cron: '17 */6 * * *'}]);
   assert.equal(workflow.on.workflow_dispatch.inputs.tooling_sha.required, true);
-  assert.deepEqual(workflow.permissions, {actions: 'write', contents: 'write', 'pull-requests': 'write'});
+  assert.deepEqual(workflow.permissions, {actions: 'write', contents: 'write', 'pull-requests': 'write', 'id-token': 'write'});
   assert.deepEqual(workflow.concurrency, {group: 'docs-production-dev', queue: 'max'});
   assert.match(source, /master-tooling-sync\.js bootstrap[\s\S]*steps\.bootstrap\.outputs\.bootstrapped == 'true'/);
   assert.match(source, /SYNC_BRANCH_PREFIX: \$\{\{ steps\.bootstrap\.outputs\.sync_branch_prefix \}\}/);
