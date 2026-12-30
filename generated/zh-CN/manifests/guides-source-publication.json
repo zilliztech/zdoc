@@ -1540,7 +1540,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/with-iterators.md",
-      "sha256": "12af86cc599f3b4b8dd7229e7415b470e2b92d63b5cd11fd539f91246d63ed4d",
+      "sha256": "34d4346fe8044380d3baaf30d8afdedcc95e135a68b932e62d1afad1f0a33a5d",
       "docToken": "zh-with-iterators",
       "revisionId": null
     },
@@ -3274,7 +3274,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/with-iterators.md",
-      "sha256": "836c586660dcf9abb9023bb18fdc78866811357613f958aadf52383053f3a461",
+      "sha256": "2c762719f1c29095e7ead81345f71dfa1306eaf4cae45e3f628f0fc2a5c254a8",
       "docToken": "zh-with-iterators",
       "revisionId": null
     },

@@ -5,8 +5,8 @@
   "page": "with-iterators",
   "page_url": "tutorials/development/search-and-query/with-iterators",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "6af400f4b92cdbd802d4c6698aa0eddc71e50b19",
+    "dev_commit": "e08a6bbb24132cb78c935532ca1e4e3da94dbd85",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/with-iterators/.baseline.json",
-        "sha256": "f0e03c163804b318f6f63e27453974dc00c92f89d0681ef66ab3a89fb8488527"
+        "sha256": "1e0e0a9158aff552dac264c158922788cb61d790d4173d63d7940022796debd3"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/with-iterators/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/with-iterators/source.md",
-        "sha256": "6a72e05e842eb2b9bf243048f73aff231c6cd3f7db675bb5efb738f6cd3f428d"
+        "sha256": "96cea49986d58cb9d425ee99c7ec9b9839fa3f597a6d94ffea90e9c670681d9a"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/with-iterators.md",
-    "sha256": "836c586660dcf9abb9023bb18fdc78866811357613f958aadf52383053f3a461"
+    "sha256": "2c762719f1c29095e7ead81345f71dfa1306eaf4cae45e3f628f0fc2a5c254a8"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/with-iterators.md",
-      "sha256": "836c586660dcf9abb9023bb18fdc78866811357613f958aadf52383053f3a461"
+      "sha256": "2c762719f1c29095e7ead81345f71dfa1306eaf4cae45e3f628f0fc2a5c254a8"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/with-iterators.md",
-      "sha256": "12af86cc599f3b4b8dd7229e7415b470e2b92d63b5cd11fd539f91246d63ed4d"
+      "sha256": "34d4346fe8044380d3baaf30d8afdedcc95e135a68b932e62d1afad1f0a33a5d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52768073267",
   "reference_record_id": "toc6aaad11c6ba17cc41ad9b968"
 }

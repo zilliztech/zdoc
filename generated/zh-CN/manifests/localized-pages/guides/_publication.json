@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "3e0142f9346a2b616cf8671717ead0d94265faa06c5dd4745f1973dd4a40d62a",
+  "effective_sha256": "107d56f9d091dc22dd1bc0b974b7b48eca7dfc263298143f06a1ef0abb3371fe",
   "pages": [
     {
       "page": "access-control-overview",
@@ -2091,7 +2091,7 @@
       "page": "with-iterators",
       "page_url": "tutorials/development/search-and-query/with-iterators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/with-iterators.json",
-      "output_sha256": "836c586660dcf9abb9023bb18fdc78866811357613f958aadf52383053f3a461"
+      "output_sha256": "2c762719f1c29095e7ead81345f71dfa1306eaf4cae45e3f628f0fc2a5c254a8"
     },
     {
       "page": "zilliz-access-control-prompts",

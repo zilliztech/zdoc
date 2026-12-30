@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-30T14:24:03.182Z",
+  "generated_at": "2026-12-30T14:34:50.805Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -7367,7 +7367,7 @@
         "group": "guides",
         "page": "with-iterators",
         "page_url": "tutorials/development/search-and-query/with-iterators",
-        "inputs_sha256": "4228b12bad3b20c78870c064b7d923164f373f81160b8d220513a4d7acc73788",
+        "inputs_sha256": "c48e7aa9f792cdc2de792f9a6bc463816a57a95196a8e7352017dac4e682d132",
         "record": "generated/zh-CN/manifests/localized-pages/guides/with-iterators.json"
       }
     },
@@ -23300,7 +23300,7 @@
         "group": "guides",
         "page": "with-iterators",
         "page_url": "tutorials/development/search-and-query/with-iterators",
-        "inputs_sha256": "4228b12bad3b20c78870c064b7d923164f373f81160b8d220513a4d7acc73788",
+        "inputs_sha256": "c48e7aa9f792cdc2de792f9a6bc463816a57a95196a8e7352017dac4e682d132",
         "record": "generated/zh-CN/manifests/localized-pages/guides/with-iterators.json"
       }
     },
