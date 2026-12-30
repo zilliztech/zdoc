@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "nullable-fields",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/schema/nullable-fields.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/nullable-fields.json",
-    "file_sha256": "9fc8929f19cb6d2b22e5f2dd322138f959506d2e4d33dbabc88e465ebc2b366f",
+    "file_sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a",
     "channels": {
       "current_sha256": "4fef4572cf21b6fee62b676459770ccdf076f14d2ee43b59dd5b4ba6feb4675f",
-      "next_sha256": "4fef4572cf21b6fee62b676459770ccdf076f14d2ee43b59dd5b4ba6feb4675f"
+      "next_sha256": "53078d49072c39aaff664814900d617f4f6d733e4fb164c709fc4a7eb1dff3a9"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "7779b0d2c3b8dea13b52f16d73f0423ee84161434394418c9bc220ef8676aeae",
+    "source_sha256": "ad5147a29467d43d284789b91070091dbe69a011aa397284f4b6eb5585344f8c",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:02.340Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,13 +34,13 @@
     },
     {
       "anchor": "nullable-attribute",
-      "en_sha256": "b6ed88b78aa46aa18911f412590a9232fb64fabe0747bfaa3f07504b9ad42b29",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "c2e3a50c6756952fe434577209cda9a1991f65523bea0fd822269f1ceb1a8173",
       "code_blocks": []
     },
     {
       "anchor": "set-the-nullable-attribute",
-      "en_sha256": "1c1907e7b364c2087771ce8440ee1cb7dba400b832f214ce46a822eb6a6bf31f",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "87694f2351c59542132c7ceebca6a8f4d6efb8431b300715a08da14f72a79a13",
       "code_blocks": [
         {
@@ -127,8 +127,8 @@
     },
     {
       "anchor": "insert-behavior-with-missing-or-null-values",
-      "en_sha256": "9d1bcf11861861065f1e005630a91dda62ed308368dfe86ad448aa26a54930aa",
-      "zh_sha256": "fc91f99410ba0c2a5194b695fab76af22e5abdd877aab97e0e513ac932167626",
+      "en_sha256": "a26ebfd8c60c4e7732e61f13489d422447e499228855502152f5c038f834537a",
+      "zh_sha256": "6fab6799f2415941486fe87394c0489917a5c00e3eac2f59a4dce0767ca6bac5",
       "code_blocks": [
         {
           "lang": "python",
@@ -151,7 +151,7 @@
           "en_sha256": "6ad3fbb693ec1abdbcd9fbaef2312e8bde47dbf60f71d5677b28eadf7040fe73"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": true,
           "en_sha256": "8ea4355c3b67fa0b09473d90fb2eaaa37c34cb788514a11d83089ea9e13009da"
         },
@@ -169,12 +169,52 @@
           "lang": "bash",
           "customized_for_zh": true,
           "en_sha256": "34e4efc52d7c9e9da55aa5cc3ddccc2b28ce3d82cb03800d73a0fd273542a32d"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "2af1048a37f203d65ecdf02474b711fe805d992d236d759ae2ecf5a840d98c45"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "46d13b30dfa5f61e8ca19b015cbb8ea88516c0a24c491ec90ab7fe4fd890849c"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "1810ef99c744965651ecb6b99800224cdd87737e641ea9e448ea6c5d3c44e22a"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "6ad3fbb693ec1abdbcd9fbaef2312e8bde47dbf60f71d5677b28eadf7040fe73"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "8ea4355c3b67fa0b09473d90fb2eaaa37c34cb788514a11d83089ea9e13009da"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "4adafd70de52d5413e1bc9130cee22779cebda44e9ab3e0989dec9a98d68b4f8"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "3a98767798b65822303f325777bc34b3a8759fbd8310680566c9e4a23e794e71"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "34e4efc52d7c9e9da55aa5cc3ddccc2b28ce3d82cb03800d73a0fd273542a32d"
         }
       ]
     },
     {
       "anchor": "index-behavior",
-      "en_sha256": "f15baeb58177820ad09e0390c4df1de027acfe6d8b926017219527e8f6326c77",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "3babd88d011a683ba5789f4dc457f58d886adaca4dd50ec41db007a5afedf7a2",
       "code_blocks": [
         {
@@ -221,7 +261,7 @@
     },
     {
       "anchor": "search-behavior",
-      "en_sha256": "91eaa437e10ced85742fcb9d384d67b01c9683f1438e2117baffa9142c13ea6a",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "0c8bf98a0c5ac502954be7dec7f9ea2ed79037f12aa659e502c340e2ca47a8fe",
       "code_blocks": [
         {
@@ -268,7 +308,7 @@
     },
     {
       "anchor": "query-filtering-implications",
-      "en_sha256": "71d84087031bd9c085ed3113834509e05ec98a9eaf8d8a1d683c868cf8bd6148",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "cddf197993624f64c4ec22104912a40718609ff107abca1d510ad91d41b063c6",
       "code_blocks": [
         {
@@ -355,9 +395,83 @@
     },
     {
       "anchor": "applicable-rules",
-      "en_sha256": "10de36cff7aaf0b9e89739da1c4c51bc6e72f9972c6a2b6604b4dc23a3e94b83",
-      "zh_sha256": "d7acfe1f60b604275b7d562f5cead4963d812cd23e63ff533a2657e6c6f0f918",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "af5e0a41c05b220376cae666d38723a623a94fa376769e03a0e328df6c1dface",
+      "code_blocks": []
+    },
+    {
+      "anchor": "element-level-nullability-for-array-fields",
+      "en_sha256": "5eaf10a4ad7b33548d49ad47150234b611f91e103c4b3d8bcdf970dff0dbf04a",
+      "zh_sha256": "2de91c5e22bc33d8fef096947801ff244b1a7fb00274ee85ec897875365d4637",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+      "sha256": "9fc8929f19cb6d2b22e5f2dd322138f959506d2e4d33dbabc88e465ebc2b366f"
+    },
+    "items": [
+      {
+        "id": "9e147d523714",
+        "section": "define-a-nullable-field-in-the-collection-schema",
+        "verdict": "uncertain",
+        "reason": "英文小节有改动，中文也需要更新吗？",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      },
+      {
+        "id": "4efe312b2c46",
+        "section": "index-behavior-on-nullable-fields",
+        "verdict": "uncertain",
+        "reason": "无法自动定位中文小节。请在中文页搜索相关关键词，确认是否需要补充内容。",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      },
+      {
+        "id": "6f630ba2465b",
+        "section": "search-behavior-with-nullable-fields",
+        "verdict": "uncertain",
+        "reason": "中文代码示例需要更新吗？",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      },
+      {
+        "id": "437daebfb629",
+        "section": "query-and-filtering-implications",
+        "verdict": "uncertain",
+        "reason": "英文小节有改动，中文也需要更新吗？",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      },
+      {
+        "id": "0d7572ad3ae8",
+        "section": "nullable-fields-and-default-values",
+        "verdict": "uncertain",
+        "reason": "无法自动定位中文小节。请在中文页搜索相关关键词，确认是否需要补充内容。",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "3d7be232b1fb4a23df47bffcdda6e51756162438b7b75320ec7f5244a63ecf3a"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }
