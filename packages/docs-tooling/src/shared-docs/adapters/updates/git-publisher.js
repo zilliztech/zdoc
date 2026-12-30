@@ -30,9 +30,9 @@ function isFetchRun(run) {
 }
 
 // A failed validation can leave a candidate PR, but must never have reached
-// dev or the Guides publisher. Accept only this complete, ordered attempt.
+// dev or the Guides publisher. Accept only complete, ordered attempts.
 // Any change to the controller or runner step inventory needs a fresh review.
-const validationFailure = [
+const throughPin = [
   ['Set up job', 'success'],
   ['Check out workflow tooling', 'success'],
   ['Resolve immutable master and dev identities', 'success'],
@@ -50,14 +50,31 @@ const validationFailure = [
   ['Recheck dev identity and merge the validated PR', 'skipped'],
   ['Report already synchronized tooling', 'skipped'],
   ['Pin post-sync Guides tooling and dev', 'skipped'],
+]
+const publication = [
   [publishStep, 'skipped'],
   [uploadStep, 'skipped'],
   ['Retain candidate link checks and shadow comparison', 'skipped'],
+]
+const cleanup = [
   ['Post Set up Node.js', 'skipped'],
   ['Post Install candidate tooling', 'success'],
   ['Post Check out workflow tooling', 'success'],
   ['Complete job', 'success'],
 ]
+// Runner cleanup numbers are distinct for each workflow. Keep the exact
+// numbers so a missing credentials row cannot masquerade as a legacy run.
+function validationFailure(credentials, firstPost) {
+  const main = [...throughPin, ...credentials, ...publication]
+  return [...main, ...cleanup].map(([name, conclusion], i) => ({
+    name, conclusion, number: i < main.length ? i + 1 : firstPost + i - main.length,
+  }))
+}
+const validationFailures = [
+  validationFailure([], 38),
+  validationFailure([['Configure AWS image-bed credentials', 'skipped']], 40),
+]
+
 function isFailedBeforeMerge(run, jobs) {
   if (!isAutomaticSync(run) || run.conclusion !== 'failure' || run.name !== 'sync master tooling to dev' ||
       run.repository.full_name !== 'zilliztech/zdoc' || run.head_repository.full_name !== 'zilliztech/zdoc' ||
@@ -65,13 +82,12 @@ function isFailedBeforeMerge(run, jobs) {
   const job = jobs[0]
   if (!positive(job?.id) || job.name !== syncJob || job.workflow_name !== run.name || job.run_id !== run.id ||
       job.run_attempt !== 1 || job.head_branch !== run.head_branch || job.head_sha !== run.head_sha ||
-      job.status !== 'completed' || job.conclusion !== 'failure' || !Array.isArray(job.steps) ||
-      job.steps.length !== validationFailure.length) return false
-  return validationFailure.every(([name, conclusion], i) => {
-    const step = job.steps[i]
-    return step?.name === name && step.status === 'completed' && step.conclusion === conclusion &&
-      positive(step.number) && (!i || step.number > job.steps[i - 1].number)
-  })
+      job.status !== 'completed' || job.conclusion !== 'failure' || !Array.isArray(job.steps)) return false
+  return validationFailures.some(expected => job.steps.length === expected.length &&
+    expected.every(({name, conclusion, number}, i) => {
+      const step = job.steps[i]
+      return step?.name === name && step.status === 'completed' && step.conclusion === conclusion && step.number === number
+    }))
 }
 
 function syncDisposition(run, jobs) {
