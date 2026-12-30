@@ -29,7 +29,7 @@ A payment may fail for several reasons:
 
 - A Marketplace private offer subscription has expired and was not renewed.
 
-- A Marketplace free trial subscription has expired and no other payment method is provided on Zilliz Cloud.
+- An AWS Marketplace free trial ended without an active paid subscription, and the organization has no other payment method.
 
 ## Credit card interim charges
 
@@ -107,7 +107,7 @@ To restore access, resolve the billing issue and make sure your organization has
 
 1. Check your marketplace subscription.
 
-    1. If your Marketplace **free trial** subscription has expired, [upgrade](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription) to a paid subscription.
+    1. If your AWS Marketplace **free trial** has ended, check whether it [automatically converted to a paid subscription](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription). If the paid subscription is active, you do not need to subscribe again. If you have no active subscription, [subscribe to a public offer](./subscribe-on-aws-marketplace) or [set up another payment method](./update-payment-method).
 
     1. If your Marketplace **public offer** subscription was canceled, [subscribe](./subscribe-on-aws-marketplace) again or [switch to other payment method](./update-payment-method).
 
