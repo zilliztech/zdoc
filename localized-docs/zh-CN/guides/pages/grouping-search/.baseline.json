@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "grouping-search",
-    "dev_commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/search-and-query/grouping-search.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/grouping-search.json",
-    "file_sha256": "948cb35ac0101ea09231365c50d5fbbbb63b5e78953c1ad06b487af24af4ec1e",
+    "file_sha256": "522dd363549e471d9aad27bb50bf7ff9e0893de0f05d3553ce60073e248690a0",
     "channels": {
       "current_sha256": "68752b019601cae4209c24f28fb5064e5760f441bb74046f4168f2b68048605d",
-      "next_sha256": "68752b019601cae4209c24f28fb5064e5760f441bb74046f4168f2b68048605d"
+      "next_sha256": "b054815fcb08517d8f2d181b4c7e10a7ada7ef0c2746818ab88b142b5dab423f"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "7cb6cbabf99767fad55ef8305f1275e305fbca79b16acf3fc77e4e35d4b846b5",
+    "source_sha256": "d3f6329309b7a448b9fe64d5b34d02659191fb35b84000e258f0f369e10dc802",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-22T00:11:00.803Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -92,7 +92,7 @@
     {
       "anchor": "set-group-size",
       "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "zh_sha256": "4bc2656dcf12bdb9046189557972c9896900e3c1c30d423ea92dc0be0a689b99",
+      "zh_sha256": "8c469823ccd7cf3f75c06cabd7cbdbb589c14a4dfcc3ab43e710c83ae01ba1e4",
       "code_blocks": [
         {
           "lang": "python",
@@ -138,6 +138,33 @@
           "lang": "shell",
           "customized_for_zh": false,
           "en_sha256": "354f48d4384ecabda1d819ec80a1be86c17dcf3dd5eaf4aa72804586a0b95927"
+        }
+      ]
+    },
+    {
+      "anchor": "group-by-multiple-fields-or-json-paths",
+      "en_sha256": "96c1840b3d56387978f4296a464584c4263ba33d5f96683359ae565e55a62a58",
+      "zh_sha256": "db12deaa543d20a13bd9b60d8b38909d3d755c3d51ee5157aeee9d77036f5e3a",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "b45982ffab2b52a3b9d395dd0e18db0d88787f10efb712f86ceaf6f6a5d2cb16"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "53add5350a9f04eeebf9d4750d28ff03def4de22539bf2703e3053a59fe56b38"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "9a51cac8e3852d749a0c92c4ebdeb47ed93408e36de2dbb41232c9d691f1d96a"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "7910c8581c11aa59c68d2d2f9ef3022b8af507165c4ea1e9a4854ac9535a4949"
         }
       ]
     },
@@ -195,9 +222,41 @@
     },
     {
       "anchor": "considerations",
-      "en_sha256": "a84ef586adc60a98a5fc3580bc4b594b58bfc813f7d4f71d1767f261387d5a50",
+      "en_sha256": "23ab1bcac466f96eb0d0da92278beed689ff0379a10999c51ccd0dbc86c1f245",
       "zh_sha256": "9498cd6963494c59a8c4c869e81a944176b0942cd7af1b161c2642abe106ba5c",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
+      "sha256": "948cb35ac0101ea09231365c50d5fbbbb63b5e78953c1ad06b487af24af4ec1e"
+    },
+    "items": [
+      {
+        "id": "04f12ce6b574",
+        "section": "perform-grouping-search",
+        "verdict": "uncertain",
+        "reason": "中文代码示例需要更新吗？",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "522dd363549e471d9aad27bb50bf7ff9e0893de0f05d3553ce60073e248690a0"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      },
+      {
+        "id": "7f171c42b743",
+        "section": "configure-group-size",
+        "verdict": "uncertain",
+        "reason": "中文代码示例需要更新吗？",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "522dd363549e471d9aad27bb50bf7ff9e0893de0f05d3553ce60073e248690a0"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }

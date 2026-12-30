@@ -51,6 +51,16 @@ Zilliz Cloud 允许您通过 **dynamic field** 的特殊功能插入具有灵活
 
 - 通过特定 dynamic field 键的索引支持灵活过滤
 
+<NextChannel action="include">
+
+<Admonition type="info" icon="📘" title="说明">
+
+[External Collection](./create-external-collection) 仅在使用 `milvus-table` 格式时支持动态字段。源快照和 External Collection 都必须启用动态字段。Zilliz Cloud 会自动映射源快照中的隐藏列 `$meta`，请勿自行声明该字段。如果使用其他格式（如 `parquet`）并启用动态字段，创建 External Collection 会失败。
+
+</Admonition>
+
+</NextChannel>
+
 ## 支持的数据类型\{#supported-data-types}
 
 Dynamic field 支持 Zilliz Cloud 提供的所有标量数据类型，包括简单和复杂值。这些数据类型适用于存储在 `$meta` 中的**键值**。
@@ -89,6 +99,8 @@ Dynamic field 支持 Zilliz Cloud 提供的所有标量数据类型，包括简�
 ## 启用 dynamic field\{#enable-dynamic-field}
 
 要使用 dynamic field 功能，请在创建 collection schema 时设置 `enable_dynamic_field=True`：
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -267,6 +279,196 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import MilvusClient, DataType
+
+# 初始化客户端
+client = MilvusClient(uri="YOUR_CLUSTER_ENDPOINT", token="YOUR_CLUSTER_TOKEN")
+
+# 创建启用 dynamic field 的 schema
+schema = client.create_schema(
+    auto_id=False,
+    # highlight-next-line
+    enable_dynamic_field=True,
+)
+
+# 添加明确定义的字段
+schema.add_field(field_name="my_id", datatype=DataType.INT64, is_primary=True)
+schema.add_field(field_name="my_vector", datatype=DataType.FLOAT_VECTOR, dim=5)
+
+# 创建 collection
+client.create_collection(
+    collection_name="my_collection",
+    schema=schema
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.*;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.service.collection.request.AddFieldReq;
+
+ConnectConfig config = ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
+        .build();
+MilvusClientV2 client = new MilvusClientV2(config);
+
+CreateCollectionReq.CollectionSchema schema = CreateCollectionReq.CollectionSchema.builder()
+        .enableDynamicField(true)
+        .build();
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_id")
+        .dataType(DataType.Int64)
+        .isPrimaryKey(Boolean.TRUE)
+        .build());
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_vector")
+        .dataType(DataType.FloatVector)
+        .dimension(5)
+        .build());
+
+CreateCollectionReq requestCreate = CreateCollectionReq.builder()
+        .collectionName("my_collection")
+        .collectionSchema(schema)
+        .build();
+client.createCollection(requestCreate);
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { MilvusClient, DataType, CreateCollectionReq } from '@zilliz/milvus2-sdk-node';
+
+// 初始化客户端
+const client = new MilvusClient({ address: 'YOUR_CLUSTER_ENDPOINT' });
+
+// 创建 collection
+const res = await client.createCollection({
+  collection_name: 'my_collection',
+  schema:  [
+      {
+        name: 'my_id',
+        data_type: DataType.Int64,
+        is_primary_key: true,
+        autoID: false,
+      },
+      {
+        name: 'my_vector',
+        data_type: DataType.FloatVector,
+        type_params: {
+          dim: '5',
+      }
+   ],
+   enable_dynamic_field: true
+});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "YOUR_CLUSTER_ENDPOINT",
+    APIKey:  "YOUR_CLUSTER_TOKEN",
+})
+if err != nil {
+    return err
+}
+
+schema := entity.NewSchema().WithDynamicFieldEnabled(true)
+schema.WithField(entity.NewField().
+    WithName("my_id").
+    WithDataType(entity.FieldTypeInt64).
+    WithIsPrimaryKey(true),
+).WithField(entity.NewField().
+    WithName("my_vector").
+    WithDataType(entity.FieldTypeFloatVector).
+    WithDim(5),
+)
+
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("my_collection", schema))
+if err != nil {
+    return err
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+export TOKEN="YOUR_CLUSTER_TOKEN"
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+
+export myIdField='{
+  "fieldName": "my_id",
+  "dataType": "Int64",
+  "isPrimary": true,
+  "autoID": false
+}'
+
+export myVectorField='{
+  "fieldName": "my_vector",
+  "dataType": "FloatVector",
+  "elementTypeParams": {
+    "dim": 5
+  }
+}'
+
+export schema="{
+  \"autoID\": false,
+  \"enableDynamicField\": true,
+  \"fields\": [
+    $myIdField,
+    $myVectorField
+  ]
+}"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+--data "{
+  \"collectionName\": \"my_collection\",
+  \"schema\": $schema
+}"
+
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 ## 向 collection 插入 entity\{#insert-entities-to-the-collection}
 
@@ -449,6 +651,8 @@ JSON 路径示例：
 - 对于简单键：`overview`，`words`
 
 - 对于嵌套键：`dynamic['varchar']`，`dynamic['nested']['value']`
+
+<NextChannel action="exclude">
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
@@ -689,6 +893,255 @@ export nestedIndex='{
 
 </TabItem>
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+index_params = client.prepare_index_params()
+
+# 为一个简单的字符串键创建索引
+index_params.add_index(
+    field_name="overview",  # dynamic field 中的键名
+    # highlight-next-line
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="overview_index",  # 唯一的索引名称
+    # highlight-start
+    params={
+        "json_cast_type": "varchar",   # 为该值创建索引时使用的数据类型
+        "json_path": "overview"        # 指向该键的 JSON 路径
+    }
+    # highlight-end
+)
+
+# 为一个简单的数值键创建索引
+index_params.add_index(
+    field_name="words",  # dynamic field 中的键名
+    # highlight-next-line
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="words_index",  # 唯一的索引名称
+    # highlight-start
+    params={
+        "json_cast_type": "double",  # 为该值创建索引时使用的数据类型
+        "json_path": "words" # 指向该键的 JSON 路径
+    }
+    # highlight-end
+)
+
+# 为 JSON 对象中的嵌套键创建索引
+index_params.add_index(
+    field_name="dynamic_json", # dynamic field 中的 JSON 键名
+    # highlight-next-line
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="json_varchar_index", # 唯一的索引名称
+    # highlight-start
+    params={
+        "json_cast_type": "varchar", # 为该值创建索引时使用的数据类型
+        "json_path": "dynamic_json['varchar']" # 指向嵌套键的 JSON 路径
+    }
+    # highlight-end
+)
+
+# 为深层嵌套的键创建索引
+index_params.add_index(
+    field_name="dynamic_json",
+    # highlight-next-line
+    index_type="AUTOINDEX", # 必须设置为 AUTOINDEX
+    index_name="json_nested_index", # 唯一的索引名称
+    # highlight-start
+    params={
+        "json_cast_type": "double",
+        "json_path": "dynamic_json['nested']['value']"
+    }
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.common.IndexParam;
+
+Map<String,Object> extraParams1 = new HashMap<>();
+extraParams1.put("json_path", "overview");
+extraParams1.put("json_cast_type", "varchar");
+indexParams.add(IndexParam.builder()
+        .fieldName("overview")
+        .indexName("overview_index")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .extraParams(extraParams1)
+        .build());
+
+Map<String,Object> extraParams2 = new HashMap<>();
+extraParams2.put("json_path", "words");
+extraParams2.put("json_cast_type", "double");
+indexParams.add(IndexParam.builder()
+        .fieldName("words")
+        .indexName("words_index")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .extraParams(extraParams2)
+        .build());
+
+Map<String,Object> extraParams3 = new HashMap<>();
+extraParams3.put("json_path", "dynamic_json['varchar']");
+extraParams3.put("json_cast_type", "varchar");
+indexParams.add(IndexParam.builder()
+        .fieldName("dynamic_json")
+        .indexName("json_varchar_index")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .extraParams(extraParams3)
+        .build());
+
+Map<String,Object> extraParams4 = new HashMap<>();
+extraParams4.put("json_path", "dynamic_json['nested']['value']");
+extraParams4.put("json_cast_type", "double");
+indexParams.add(IndexParam.builder()
+        .fieldName("dynamic_json")
+        .indexName("json_nested_index")
+        .indexType(IndexParam.IndexType.AUTOINDEX)
+        .extraParams(extraParams4)
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const indexParams = [
+    {
+      collection_name: 'my_collection',
+      field_name: 'overview',
+      index_name: 'overview_index',
+      index_type: 'AUTOINDEX',
+      metric_type: 'NONE',
+      params: {
+        json_path: 'overview',
+        json_cast_type: 'varchar',
+      },
+    },
+    {
+      collection_name: 'my_collection',
+      field_name: 'words',
+      index_name: 'words_index',
+      index_type: 'AUTOINDEX',
+      metric_type: 'NONE',
+      params: {
+        json_path: 'words',
+        json_cast_type: 'double',
+      },
+    },
+    {
+      collection_name: 'my_collection',
+      field_name: 'dynamic_json',
+      index_name: 'json_varchar_index',
+      index_type: 'AUTOINDEX',
+      metric_type: 'NONE',
+      params: {
+        json_cast_type: 'varchar',
+        json_path: "dynamic_json['varchar']",
+      },
+    },
+    {
+      collection_name: 'my_collection',
+      field_name: 'dynamic_json',
+      index_name: 'json_nested_index',
+      index_type: 'AUTOINDEX',
+      metric_type: 'NONE',
+      params: {
+        json_cast_type: 'double',
+        json_path: "dynamic_json['nested']['value']",
+      },
+    },
+  ];
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", "overview").
+    WithIndexName("overview_index")
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, "double", "words").
+    WithIndexName("words_index")
+jsonIndex3 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `dynamic_json['varchar']`).
+    WithIndexName("json_varchar_index")
+jsonIndex4 := index.NewJSONPathIndex(index.AUTOINDEX, "double", `dynamic_json['nested']['value']`).
+    WithIndexName("json_nested_index")
+
+indexOpt1 := milvusclient.NewCreateIndexOption("my_collection", "overview", jsonIndex1)
+indexOpt2 := milvusclient.NewCreateIndexOption("my_collection", "words", jsonIndex2)
+indexOpt3 := milvusclient.NewCreateIndexOption("my_collection", "dynamic_json", jsonIndex3)
+indexOpt4 := milvusclient.NewCreateIndexOption("my_collection", "dynamic_json", jsonIndex4)
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export TOKEN="YOUR_CLUSTER_TOKEN"
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+
+export overviewIndex='{
+  "fieldName": "dynamic_json",
+  "indexName": "overview_index",
+  "params": {
+    "index_type": "AUTOINDEX",
+    "json_cast_type": "varchar",
+    "json_path": "dynamic_json[\"overview\"]"
+  }
+}'
+
+export wordsIndex='{
+  "fieldName": "dynamic_json",
+  "indexName": "words_index",
+  "params": {
+    "index_type": "AUTOINDEX",
+    "json_cast_type": "double",
+    "json_path": "dynamic_json[\"words\"]"
+  }
+}'
+
+export varcharIndex='{
+  "fieldName": "dynamic_json",
+  "indexName": "json_varchar_index",
+  "params": {
+    "index_type": "AUTOINDEX",
+    "json_cast_type": "varchar",
+    "json_path": "dynamic_json[\"varchar\"]"
+  }
+}'
+
+export nestedIndex='{
+  "fieldName": "dynamic_json",
+  "indexName": "json_nested_index",
+  "params": {
+    "index_type": "AUTOINDEX",
+    "json_cast_type": "double",
+          "json_path": "dynamic_json[\"nested\"][\"value\"]"
+    }
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 ### 使用 JSON 转换函数进行类型转换\{#use-json-cast-functions-for-type-conversion}
 
@@ -942,6 +1395,8 @@ export filterNestedValue='dynamic_json["nested"]["value"] < 50'
 
 **检索 dynamic field 中的键**：如果要在搜索或查询结果中返回 dynamic field 的键，必须在 `output_fields` 参数中显式指定这些键，使用与过滤时相同的 JSON 路径语法。
 
+<NextChannel action="exclude">
+
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -1083,6 +1538,157 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"NodeJS","value":"javascript"},{"label":"Go","value":"go"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+# 示例：在搜索结果中包含 dynamic 字段的键
+results = client.search(
+    collection_name="my_collection",
+    data=[[0.1, 0.2, 0.3, 0.4, 0.5]],
+    filter=filter,                         # 前面定义的过滤条件
+    limit=10,
+    # highlight-start
+    output_fields=[
+        "overview",                        # 简单的 dynamic field 键
+        'dynamic_json["varchar"]'          # 嵌套的 JSON 键
+    ]
+    # highlight-end
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.service.vector.request.SearchReq
+import io.milvus.v2.service.vector.request.data.FloatVec;
+import io.milvus.v2.service.vector.response.SearchResp
+
+MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
+        .uri("YOUR_CLUSTER_ENDPOINT")
+        .token("YOUR_CLUSTER_TOKEN")
+        .build());
+
+FloatVec queryVector = new FloatVec(new float[]{0.1, 0.2, 0.3, 0.4, 0.5});
+SearchReq searchReq = SearchReq.builder()
+        .collectionName("my_collection")
+        .data(Collections.singletonList(queryVector))
+        .topK(5)
+        .filter(filter)
+        .outputFields(Arrays.asList("overview", "dynamic_json['varchar']"))
+        .build();
+
+SearchResp searchResp = client.search(searchReq);
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+
+const address = "YOUR_CLUSTER_ENDPOINT";
+const token = "YOUR_CLUSTER_TOKEN";
+const client = new MilvusClient({address, token});
+
+const query_vector = [0.1, 0.2, 0.3, 0.4, 0.5]
+
+const res = await client.search({
+    collection_name: "my_collection",
+    data: [query_vector],
+    limit: 5,
+    filters: filter,
+    output_fields: ["overview", "dynamic_json['varchar']"]
+})
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+milvusAddr := "YOUR_CLUSTER_ENDPOINT"
+token := "YOUR_CLUSTER_TOKEN"
+
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: milvusAddr,
+    APIKey:  token,
+})
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+defer client.Close(ctx)
+
+queryVector := []float32{0.1, 0.2, 0.3, 0.4, 0.5}
+
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "my_collection", // collectionName
+    5,               // limit
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithConsistencyLevel(entity.ClStrong).
+    WithANNSField("my_vector").
+    WithFilter(filter).
+    WithOutputFields("overview", "dynamic_json['varchar']"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+export CLUSTER_ENDPOINT="YOUR_CLUSTER_ENDPOINT"
+export TOKEN="YOUR_CLUSTER_TOKEN"
+export FILTER='color like "red%" and likes > 50'
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+--data "{
+  \"collectionName\": \"my_collection\",
+  \"data\": [
+    [0.1, 0.2, 0.3, 0.4, 0.5]
+  ],
+  \"annsField\": \"my_vector\",
+  \"filter\": \"${FILTER}\",
+  \"limit\": 5,
+  \"outputFields\": [\"overview\", \"dynamic_json.varchar\"]
+}"
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 <Admonition type="info" title="说明">
 
