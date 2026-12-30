@@ -92,24 +92,28 @@ function checkInputs(item: Page, receipt: SharedReceipt, original?: (sha: string
     row.shared_page.page === item.page).length !== 1) {
     return { status: 'unverified', reason: '回执中的共享指南目录记录缺失或重复' } as const
   }
-  const proof = upstream.files.find(file => file.path === item.source)
+  // Only the explicit guide lookup reads receipt history. Equal tool and
+  // source pins do not prove that the recorded files came from that tree.
+  const recorded = original ? original(zdoc.commit) : item
+  if (!recorded || recorded.invalid) {
+    return { status: 'unverified', reason: '回执中的共享指南来源无法核实' }
+  }
+  const proof = upstream.files.find(file => file.path === recorded.source)
   if (!proof?.current || !proof.next || (upstream.current === upstream.next && proof.current !== proof.next)) {
     return { status: 'unverified', reason: '上游源文件的两版摘要缺失或矛盾' } as const
   }
   const dir = pages + item.page + '/'
   const local = new Map(zdoc.files.filter(f => f.path.startsWith(dir) || globalInput(f.path)).map(f => [f.path, f.sha256]))
-  if (tools.zdoc !== zdoc.commit || [...item.inputs.keys()].some(path => !local.has(path))) {
-    // A newly authored overlay cannot appear in an older, complete receipt.
-    // Only call it stale if the receipt also verifies against its own source.
-    const before = original?.(zdoc.commit)
-    if (before && !before.invalid && !checkInputs(before, receipt)) {
-      return { status: 'waiting-sync', reason: '本页新增输入尚未同步' }
-    }
+  if (tools.zdoc !== zdoc.commit || [...recorded.inputs.keys()].some(path => !local.has(path))) {
     return { status: 'unverified', reason: '回执缺少本页输入或构建版本不一致' }
   }
-  if (!item.lock || upstream.current !== item.lock.current || upstream.next !== item.lock.next ||
-      local.size !== item.inputs.size || [...item.inputs].some(([path, hash]) => local.get(path) !== hash) ||
-      (receipt.channel ?? 'current') !== item.channel) {
+  const differs = (page: Page) => !page.lock || upstream.current !== page.lock.current || upstream.next !== page.lock.next ||
+    local.size !== page.inputs.size || [...page.inputs].some(([path, hash]) => local.get(path) !== hash) ||
+    (receipt.channel ?? 'current') !== page.channel
+  if (original && differs(recorded)) {
+    return { status: 'unverified', reason: '回执中的输入与其记录的源版本不符' }
+  }
+  if (differs(item)) {
     return { status: 'waiting-sync', reason: '回执中的上游版本、页面输入或整页通道与所选版本不同' } as const
   }
 }

@@ -318,3 +318,49 @@ it('looks up unmarked guides without adding them to the promotion inventory', as
   receipt.inputs.zdoc.files = receipt.inputs.zdoc.files.filter(f => f.path !== dir + 'note.md')
   expect(status(edited, commit({ [record]: JSON.stringify(receipt) }))).toEqual(['unverified', 'unverified'])
 })
+
+it('checks both shared pins against their own files even when the selected source matches the receipt', async () => {
+  const { root, master, publish, commit, receipt, scan } = fixture({ next: current })
+  const dev = publish()
+  const later = commit({ [dir + 'addition.md']: 'New input' })
+  const repin = (sha: string) => {
+    receipt.inputs.zdoc.commit = receipt.inputs.tools.zdoc = sha
+    return commit({ [record]: JSON.stringify(receipt) })
+  }
+  const broken = repin(later)
+  const query = async (selected: string, output: string, deployed: string) => {
+    const routes = ['/docs/sample', '/docs/byoc/sample']
+    const result = await guideStatus(root, ['--master', selected, '--dev', output, '--target', 'en/shared/sample',
+      '--check-uat'], async () => Response.json({
+      schemaVersion: 1, site: 'en', repository: 'zdoc', workingTree: 'clean', commit: deployed,
+      artifactHash: 'd'.repeat(64), routeInventories: { en: routes },
+    }))
+    return JSON.parse(result).pages[0].products
+  }
+  for (const selected of [master, later]) {
+    const validState = selected === master ? 'verified' : 'waiting-sync'
+    const products = await query(selected, dev, broken)
+    expect(products.map((p: { generated: string }) => p.generated)).toEqual([validState, validState])
+    for (const product of products) expect(product.uat).toEqual({ status: 'unverified' })
+    expect(await query(selected, broken, broken)).toMatchObject(['guides', 'guides-byoc'].map(manual => ({
+      manual, generated: 'unverified', uat: { status: 'unverified' },
+    })))
+  }
+  expect(scan(broken).candidates).toEqual([])
+}, 20_000)
+
+it('rejects a mismatched shared overlay, lock or common config at the recorded commit', () => {
+  const { root, master, publish, commit, receipt, files } = fixture()
+  const dev = publish()
+  const statuses = (sha: string) =>
+    scanSharedGuides(root, master, sha, new Set(['sample'])).candidates[0].views.map(v => v.status)
+  expect(statuses(dev)).toEqual(['verified', 'verified'])
+  for (const [path, text] of [
+    [dir + 'note.md', 'Changed'], [dir + 'lock.yaml', JSON.stringify({ schema_version: 1, current, next: current })],
+    ['config/guides/en/Variables.json', '{"a":"b"}'],
+  ]) {
+    const pin = commit({ ...files, [path]: text })
+    receipt.inputs.zdoc.commit = receipt.inputs.tools.zdoc = pin
+    expect(statuses(commit({ [record]: JSON.stringify(receipt) }))).toEqual(['unverified', 'unverified'])
+  }
+}, 20_000)

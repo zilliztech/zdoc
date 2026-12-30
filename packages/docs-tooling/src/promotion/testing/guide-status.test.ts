@@ -189,15 +189,61 @@ it('checks template changes on each consuming product against the receipt pin, i
   ])
 }, 30_000)
 
+it('checks the receipt source and product at its own pin without requiring authoring files on UAT', async () => {
+  const { commit, check, receipt, master, dev } = fixture()
+  const source = samplePath + 'source.md'
+  const config = samplePath + 'page.yaml'
+  const changed = commit({ [source]: '# Different text\n' })
+  const misbound = commit({ [record]: JSON.stringify({ ...receipt, master_sha: changed }) })
+  const site = async (sha: string, generated = dev) => (await check(async () => Response.json(build(sha)),
+    ['--master', master, '--dev', generated, '--target', page])).pages[0].products
+  const invalid = { generated: 'verified', uat: { status: 'unverified' } }
+  const valid = { generated: 'verified', uat: { status: 'matches' } }
+  expect(await site(misbound)).toMatchObject([invalid, invalid])
+  expect(await site(misbound, misbound)).toMatchObject(routes.map(() => ({
+    generated: 'unverified', nextVsCurrent: 'unknown', uat: { status: 'unverified' },
+  })))
+  const saasOnly = commit({
+    ...samplePage, 'toc/en/guides/access.yaml': 'pages: [{page: sample, targets: [saas]}]',
+  })
+  const deployed = commit({
+    'toc/en/guides/access.yaml': 'pages: [sample]', [source]: null, [config]: null,
+    [record]: JSON.stringify({ ...receipt, master_sha: saasOnly }),
+  })
+  expect(await site(deployed)).toMatchObject([valid, invalid])
+  expect(await site(commit({ [record]: JSON.stringify(receipt) }))).toMatchObject([valid, valid])
+}, 20_000)
+
+it('reports changed inputs only after verifying the retained Cloud receipt', async () => {
+  const { commit, check, receipt, dev } = fixture()
+  const edited = commit({ [samplePath + 'source.md']: '# Updated\n' })
+  const status = async (sha: string) => (await check(async () => Response.json(build(sha)),
+    ['--master', edited, '--dev', sha, '--target', page])).pages[0].products
+  expect(await status(dev)).toMatchObject(routes.map(() => ({
+    generated: 'waiting-sync', uat: { status: 'inputs-differ' },
+  })))
+  for (const change of [{ master_sha: 'a'.repeat(40) }, { shared_config_sha256: 'b'.repeat(64) }]) {
+    const broken = commit({ [record]: JSON.stringify({ ...receipt, ...change }) })
+    const products = await status(broken)
+    expect(products).toMatchObject(routes.map(() => ({ generated: 'unverified' })))
+    for (const product of products) expect(product.uat).toEqual({ status: 'unverified' })
+  }
+}, 20_000)
+
 it('rejects a forged configuration stamp and does not infer ordering when the UAT input is newer', async () => {
-  const { check, dev, receipt, commit } = fixture()
+  const { root, check, dev, receipt, commit } = fixture()
   const forged = commit({ [record]: JSON.stringify({ ...receipt, shared_config_sha256: 'a'.repeat(64) }) })
   const read = async (commit: string) => (await check(async () => Response.json({ ...build(commit), workingTree: 'clean' })))
     .pages[0].products[0].uat
   expect(await read(forged)).toEqual({ status: 'unverified' })
   expect(await read('a'.repeat(40))).toEqual({ status: 'unbound' })
-  const newer = commit({ [alpha]: released, [record]: JSON.stringify({ ...receipt,
-    active_features: { current: ['alpha'], next: ['alpha'] } }) })
+  const releasedFeatures = { current: ['alpha'], next: ['alpha'] }
+  const inconsistent = commit({ [record]: JSON.stringify({ ...receipt, active_features: releasedFeatures }) })
+  expect(await read(inconsistent)).toEqual({ status: 'unverified' })
+  const release = commit({ [alpha]: released })
+  const newer = commit({ [record]: JSON.stringify({ ...receipt, master_sha: release,
+    shared_config_sha256: readPinnedCloudConfigTexts(root, release).sharedConfigSha256,
+    active_features: releasedFeatures }) })
   expect(await read(newer)).toMatchObject({ status: 'inputs-differ' })
   expect(await read(dev)).toMatchObject({ status: 'matches' })
 }, 20_000)

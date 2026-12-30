@@ -116,10 +116,10 @@ function outputs(root: string, input: ReturnType<typeof options>, commit: string
     for (const view of readGuideOutputs(root, commit, source, authority)) {
       const prior = previous?.publish.find(m => m.manual === view.manual)
       const current = source.publish.find(m => m.manual === view.manual)
-      if (view.status === 'verified' && !prior) continue
-      const state = view.status !== 'verified' ? view.status
-        : current?.routeChannel !== prior?.routeChannel ? 'waiting-sync' : checkInputs(commit, source, view.manual)
-      results.set(id + '/' + view.manual, state === 'verified' ? view : { status: state })
+      if (!prior || !current) continue
+      const state = checkInputs(commit, source, view)
+      const status = state === 'verified' && current.routeChannel !== prior.routeChannel ? 'waiting-sync' : state
+      results.set(id + '/' + view.manual, status === 'verified' ? view : { status })
     }
   }
   return results
@@ -160,7 +160,7 @@ export async function guideStatus(root: string, args: string[], request: typeof 
     return cache.get(sha)
   }
   const source = at(master)
-  const checkInputs = checkCloudInputs(root, master, source)
+  const checkInputs = checkCloudInputs(root, master, at)
   const generated = outputs(root, input, dev, at, checkInputs)
   let observation: Observation | { status: 'changed' } = { status: 'not-checked' }
   let deployed: Snapshot | undefined

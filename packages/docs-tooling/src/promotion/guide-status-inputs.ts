@@ -1,15 +1,16 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { cloudReceiptPath } from '../cloud-docs/core/handoff/receipt.ts'
-import { sha256Hex, type CloudManual } from '../cloud-docs/core/types.ts'
+import { isDeepStrictEqual } from 'node:util'
+import { cloudReceiptPath, devOutputPathForTarget } from '../cloud-docs/core/handoff/receipt.ts'
+import { sha256Hex, type CloudManual, type CloudPageReceipt } from '../cloud-docs/core/types.ts'
 import { resolvePinnedGuidesPathsFromTree } from '../shared-docs/core/guides-config.ts'
 import { parseStrictJson } from '../shared-docs/core/updates/canonical.ts'
 import { readFiles } from './git.ts'
 import { pinned, pinnedCatalog } from './git-reader.ts'
 import { productText, templates } from './guide-risk.ts'
 import type { guideSnapshot } from './sources.ts'
-import type { GuideSource, ScanIssue } from './types.ts'
+import type { GuideOutput, GuideSource, ScanIssue } from './types.ts'
 
 const tabs = 'shared-docs/guides/presentation/cloud-sdk-tabs.yaml'
 
@@ -53,23 +54,34 @@ function expand(root: string, sha: string, source: GuideSource, manual: CloudMan
   }
 }
 
-// Invoke only after readGuideOutputs has verified the page, source digest,
-// feature stages and manual output. A changed catalog or an unrelated template
-// must not label every guide stale. Product-name rules lint the final MDX.
-export function checkCloudInputs(root: string, master: string, snapshot: Snapshot | undefined) {
+// The publication may retain an older page receipt. Verify that receipt against
+// its own authoring commit before interpreting differences from selected master.
+export function checkCloudInputs(root: string, master: string, snapshotAt: (sha: string) => Snapshot | undefined) {
   const cache = new Map<string, ReturnType<typeof config>>()
   function at(sha: string) {
     if (!cache.has(sha)) cache.set(sha, config(root, sha))
     return cache.get(sha)!
   }
-  return (commit: string, source: GuideSource, manual: CloudManual) => {
+  return (commit: string, source: GuideSource, output: GuideOutput) => {
+    if (output.status === 'unverified') return 'unverified'
     try {
+      const snapshot = snapshotAt(master)
+      const { manual } = output
       const path = cloudReceiptPath(source.page)
       const text = readFiles(root, commit, [path]).get(path)
       if (!text || !snapshot) return 'unverified'
-      const receipt = parseStrictJson(Buffer.from(text)) as { master_sha: string; shared_config_sha256: string }
+      // readGuideOutputs already validated the receipt and this manual's output.
+      const receipt = parseStrictJson(Buffer.from(text)) as CloudPageReceipt
       const pin = receipt.master_sha
-      if (!pinned.test(pin) || at(pin).digest !== receipt.shared_config_sha256) return 'unverified'
+      if (!pin || !pinned.test(pin) || at(pin).digest !== receipt.shared_config_sha256) return 'unverified'
+      const historical = snapshotAt(pin)?.scan.sources.find(row => row.page === source.page)
+      const target = historical?.publish.find(row => row.manual === manual)
+      if (!historical || !target || devOutputPathForTarget(manual, target.path) !== output.path ||
+          historical.sourceSha256 !== receipt.source_sha256 || historical.channel !== receipt.channel ||
+          !isDeepStrictEqual(historical.activeFeatures, receipt.active_features ?? { current: [], next: [] })) {
+        return 'unverified'
+      }
+      if (output.status === 'waiting-sync') return 'waiting-sync'
       const previous = at(pin), selected = at(master)
       if (previous.tabsRulesSha256 !== selected.tabsRulesSha256) return 'unverified'
       if (previous.variablesSha256 === selected.variablesSha256 &&
