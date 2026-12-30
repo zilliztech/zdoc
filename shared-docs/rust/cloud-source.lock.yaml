@@ -1,4 +1,4 @@
 schema_version: 1
 watchers:
   client-session:
-    commit: 44ab991ede8b1fbf880dfc3ff2ad48ae1a94f0ab
+    commit: 6bf88422b454be16f5814df72ec2cfa36e58338b
