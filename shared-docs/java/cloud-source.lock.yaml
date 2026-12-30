@@ -2,25 +2,69 @@ schema_version: 1
 watchers:
   client-close:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_proposal): Client/close.md"
   client-session:
-    commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    commit: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
   data-import-bulk-import:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): DataImport/BulkImport.md"
   volume-file-manager:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeFileManager.md"
   volume-file-manager-shutdown:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeFileManager/shutdownGracefully.md"
   volume-file-manager-upload:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeFileManager/uploadFiles.md"
   volume-file-manager-upload-async:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeFileManager/uploadFilesAsync.md"
   volume-manager:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeManager.md"
   volume-manager-create:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeManager/createVolume.md"
   volume-manager-delete:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeManager/deleteVolume.md"
   volume-manager-describe:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeManager/describeVolume.md"
   volume-manager-list:
     commit: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+    pending:
+      from: f4cb2b550735a08710dd1c8d5fc677f5ac37e15e
+      to: 4a745dc1007eaa94d2569d8f91927df0062f9a9e
+      reason: "not staged (no_hunks): Volume/VolumeManager/listVolumes.md"
