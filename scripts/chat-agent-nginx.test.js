@@ -335,3 +335,36 @@ test('limits generation without blocking cancellation or trusting a client entry
   assert.ok(chat.blocks.some(block => block.opening === 'if ($http_origin != $chat_expected_origin)'));
   assert.match(nginx, /limit_req_zone \$chat_client zone=chat_network:1m rate=30r\/m;/);
 });
+
+test('gates English chat on nginx Turnstile verification and leaves Chinese chat unchanged', () => {
+  const parsed = tokenizeNginx(nginx);
+  const [chat] = findExactLocations(parsed.blocks, '/api/chat');
+  const [gate] = findExactLocations(parsed.blocks, '/_internal/chat-turnstile');
+  const [siteverify] = findExactLocations(parsed.blocks, '/_internal/turnstile-siteverify');
+  const chinese = fs.readFileSync('deploy/zh-CN/nginx.conf', 'utf8');
+  const turnstile = fs.readFileSync('deploy/njs/chatTurnstile.js', 'utf8');
+
+  assert.ok(chat.statements.includes('auth_request /_internal/chat-turnstile'));
+  assert.ok(chat.statements.includes('auth_request_set $chat_turnstile_set_cookie $sent_http_set_cookie'));
+  assert.ok(chat.statements.includes('add_header Set-Cookie $chat_turnstile_set_cookie always'));
+  assert.ok(chat.statements.includes('proxy_set_header X-Turnstile-Token ""'));
+  assert.ok(gate.statements.includes('internal'));
+  assert.ok(gate.statements.includes('js_content chatTurnstile.verify'));
+  assert.ok(siteverify.statements.includes('internal'));
+  assert.ok(siteverify.statements.includes('proxy_pass https://challenges.cloudflare.com/turnstile/v0/siteverify'));
+  assert.ok(siteverify.statements.includes('proxy_ssl_server_name on'));
+  assert.ok(siteverify.statements.includes('proxy_pass_request_headers off'));
+  assert.match(nginx, /js_import chatTurnstile from \/etc\/nginx\/njs\/chatTurnstile\.js;/);
+  assert.match(entrypoint, /TURNSTILE_SITEKEY/);
+  assert.match(entrypoint, /TURNSTILE_SECRET/);
+  assert.match(entrypoint, /turnstile-runtime\.conf/);
+  const envJsBlock = entrypoint.slice(entrypoint.indexOf('window.__ZDOC_ENV__'), entrypoint.indexOf('EOF', entrypoint.indexOf('window.__ZDOC_ENV__')));
+  assert.match(envJsBlock, /TURNSTILE_SITEKEY/);
+  assert.doesNotMatch(envJsBlock, /TURNSTILE_SECRET/);
+  assert.match(dockerfile, /COPY deploy\/njs\/chatTurnstile\.js \/etc\/nginx\/njs\/chatTurnstile\.js/);
+  assert.match(turnstile, /EXPECTED_ACTION = 'chat'/);
+  assert.match(turnstile, /result\.success === true/);
+  assert.match(turnstile, /runtime\.hostnames\.indexOf\(result\.hostname\)/);
+  assert.doesNotMatch(chinese, /chatTurnstile|X-Turnstile-Token|turnstile-siteverify/);
+  assert.doesNotMatch(fs.readFileSync('deploy/zh-CN/Dockerfile', 'utf8'), /chatTurnstile/);
+});

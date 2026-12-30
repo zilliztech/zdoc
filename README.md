@@ -625,6 +625,8 @@ The English image includes Japanese content. The two commands are independent; i
 
 The site-owned Nginx configurations are `deploy/en/nginx.conf` and `deploy/zh-CN/nginx.conf`. Runtime environment rendering is owned by `deploy/runtime/40-zdoc-env.sh`. `deploy/runtime/nginx.main.conf` replaces the stock image main config solely to `load_module` the njs module (main-context-only directive; see the cloud-data chain below).
 
+English Ask-AI chat can require Cloudflare Turnstile. Set `TURNSTILE_SITEKEY`, `TURNSTILE_SECRET`, and optionally `TURNSTILE_HOSTNAMES` (default `docs.zilliz.com`) on the English container. The entrypoint publishes the sitekey through `/env.js` and writes the secret to an njs runtime file; nginx then calls Siteverify before proxying `/api/chat`. Leave `TURNSTILE_SECRET` empty to keep the gate disabled. The Chinese site does not enable this gate.
+
 ### Release verification (UAT → production)
 
 Jenkins pipelines are external, but the repository owns the trigger interface and the release-evidence contract. Two repo-side surfaces apply:

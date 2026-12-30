@@ -6,6 +6,14 @@ import {getVisitorId} from './visitorIdentity';
 import {createAgentStreamState, parseAgentStreamEvent, type AgentStreamUpdate} from './agentStream';
 import {getChatAgentConfig} from './agentConfig';
 import {createPageContextCache} from './pageContext';
+import {
+  clearChatTurnstilePassHint,
+  getChatTurnstileToken,
+  hasChatTurnstilePassHint,
+  isEnglishChatTurnstileEnabled,
+  rememberChatTurnstilePass,
+  resetChatTurnstile,
+} from './turnstile';
 import {useDocsUiText} from '../../i18n/uiText';
 import {durationBucket, trackEvent} from '../../utils/analytics';
 export type {Source, FeedbackRating, ChatMessage, ChatHistoryEntry, AgentType, ConfidenceLevel, GroundingCitation} from './types';
@@ -338,17 +346,36 @@ export function ChatProvider({chatEndpoint, debugDefault = false, releaseChannel
         conversationId,
         agentConfigCode,
       });
-      const res = await fetch(chatEndpoint, {
-        method: 'POST',
-        headers: {
+      const turnstileEnabled = isEnglishChatTurnstileEnabled(siteConfig.customFields?.site);
+      const postChat = async (token?: string) => {
+        const headers: Record<string, string> = {
           'Content-Type': 'application/json',
           Accept: 'text/event-stream',
           'X-Request-ID': requestId,
           'X-Conversation-ID': conversationId,
-        },
-        body: JSON.stringify(requestBody),
-        signal: controller.signal,
-      });
+        };
+        if (token) headers['X-Turnstile-Token'] = token;
+        return fetch(chatEndpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(requestBody),
+          signal: controller.signal,
+          credentials: 'same-origin',
+        });
+      };
+      let turnstileToken: string | undefined;
+      if (turnstileEnabled && !hasChatTurnstilePassHint()) {
+        turnstileToken = await getChatTurnstileToken();
+        if (!isCurrentRequest()) return;
+      }
+      let res = await postChat(turnstileToken);
+      if (turnstileEnabled && res.status === 403 && !turnstileToken) {
+        clearChatTurnstilePassHint();
+        turnstileToken = await getChatTurnstileToken();
+        if (!isCurrentRequest()) return;
+        res = await postChat(turnstileToken);
+      }
+      if (turnstileEnabled) resetChatTurnstile();
       if (!isCurrentRequest()) return;
       chatDebug('chat.client.fetch.response', {
         requestId,
@@ -358,8 +385,11 @@ export function ChatProvider({chatEndpoint, debugDefault = false, releaseChannel
       });
 
       if (!res.ok) {
+        if (res.status === 403) clearChatTurnstilePassHint();
         const errorBody = await res.json().catch(() => ({}));
-        const errorText = (errorBody as {detail?: string; error?: string}).detail || (errorBody as {error?: string}).error || uiText.chat.requestFailed(res.status);
+        const errorText = (errorBody as {detail?: string; error?: string}).detail
+          || (errorBody as {error?: string}).error
+          || (res.status === 403 ? uiText.chat.verificationFailed : uiText.chat.requestFailed(res.status));
         setMessages(prev => {
           const updated = [...prev];
           const last = updated[updated.length - 1];
@@ -508,6 +538,7 @@ export function ChatProvider({chatEndpoint, debugDefault = false, releaseChannel
         confidence,
         agentType,
       });
+      if (turnstileEnabled) rememberChatTurnstilePass();
       trackEvent('ask_ai_completed', {
         status: 'completed',
         duration_bucket: durationBucket(Date.now() - startedAt),
@@ -518,7 +549,9 @@ export function ChatProvider({chatEndpoint, debugDefault = false, releaseChannel
       if (!isCurrentRequest() || (err instanceof DOMException && err.name === 'AbortError')) {
         // User cancelled
       } else {
-        const errorMsg = err instanceof Error ? err.message : uiText.chat.requestFailed(0);
+        const errorMsg = err instanceof Error && /Turnstile/i.test(err.message)
+          ? uiText.chat.verificationFailed
+          : (err instanceof Error ? err.message : uiText.chat.requestFailed(0));
         chatDebug('chat.client.error', {requestId, error: errorMsg});
         trackEvent('ask_ai_completed', {
           status: 'error',
