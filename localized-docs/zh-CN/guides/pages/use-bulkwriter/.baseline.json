@@ -14,7 +14,7 @@
     }
   },
   "zh_reviewed": {
-    "source_sha256": "53c92bd1fa0bc0d2e38b5e2dc893544afde4dd23a881686ab8d69ae111c3efa9",
+    "source_sha256": "0d9c8b33e2e2e27b91dd57be2489eaad127a9738f90b9854848c6d633ec77d10",
     "reviewed_pr": 1,
     "updated_at": "2026-12-30T00:11:05.025Z"
   },
@@ -195,8 +195,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "2aa23c1ebc97e6326655cce567f384336df4b1ce",
-      "sha256": "3f0daa33c5fbcfb11147aa65a21ae7893d7ef81cd014d1f897e0ad5f5bd9dd1a"
+      "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+      "sha256": "7f247db914d35b94a0bc8131f21bb0066ca3dd23e498be38893de027e013713c"
     },
     "items": [
       {
@@ -209,7 +209,11 @@
           "sha256": "7f247db914d35b94a0bc8131f21bb0066ca3dd23e498be38893de027e013713c"
         },
         "origin": "fallback",
-        "zh_section_sha256": "526cf9ba18c79cd5a49de762bc29b30bf1d21b879ba22bca34b8a85caaf3b6fa"
+        "zh_section_sha256": "526cf9ba18c79cd5a49de762bc29b30bf1d21b879ba22bca34b8a85caaf3b6fa",
+        "decision": {
+          "action": "fixed",
+          "note": "Current 保留 3.0.6 限制。Next 按英文 3.0.8 支持备份 Binlog 恢复，补充跳转、空值填充和拒绝条件，不推断快照源导入支持。"
+        }
       }
     ]
   }

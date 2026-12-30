@@ -213,11 +213,25 @@ private static byte[] genBinaryVector() {
 
 在所有支持的格式中，StructArray 值都必须遵循以下规则。
 
+<NextChannel action="exclude">
+
 - 在每个 Struct 元素内使用子字段名。导入时会拒绝名为 `chunks[text]` 这类路径的扁平列或键。
 - Struct 元素本身不能为 `null`，例如 `[null, {...}]`。只有将 StructArray 字段设为可空时，整个字段值才能为 `null`。在 Zilliz Cloud 3.0.6 之前，每个 Struct 元素都必须包含所有子字段。
 - 导入时会忽略未在 Collection 中定义的键或 Parquet 子列，包括已删除的子字段。
 - 从 Zilliz Cloud 3.0.6 开始，如果 Struct 元素中的子字段允许为空（element-nullable），缺少该子字段的键或将值设为 `null` 都会导入为 `null`。因此，新增此类子字段之前写入的文件仍可导入。对于数组子字段，`null` 表示内层数组本身为 `null`。如果该子字段允许，内层数组中的元素也可以为 `null`。在不允许为空的位置使用 `null` 会导致导入失败。
 - 从 Zilliz Cloud 3.0.6 开始，如果 Collection 包含元素可为空的子字段或标量数组子字段，则不支持 Binlog 导入（例如备份恢复）和快照源导入。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+- 在每个 Struct 元素内使用子字段名。导入时会拒绝名为 `chunks[text]` 这类路径的扁平列或键。
+- Struct 元素本身不能为 `null`，例如 `[null, {...}]`。只有将 StructArray 字段设为可空时，整个字段值才能为 `null`。在 Zilliz Cloud 3.0.6 之前，每个 Struct 元素都必须包含所有子字段。
+- 导入时会忽略未在 Collection 中定义的键或 Parquet 子列，包括已删除的子字段。
+- 从 Zilliz Cloud 3.0.6 开始，如果 Struct 元素中的子字段允许为空（element-nullable），缺少该子字段的键或将值设为 `null` 都会导入为 `null`。因此，新增此类子字段之前写入的文件仍可导入。对于数组子字段，`null` 表示内层数组本身为 `null`。如果该子字段允许，内层数组中的元素也可以为 `null`。在不允许为空的位置使用 `null` 会导致导入失败。
+- 从 Zilliz Cloud 3.0.8 开始，Binlog 导入（从备份恢复）支持包含元素可为空的子字段或标量数组子字段的 Collection，也支持已添加或删除子字段的 Collection。具体条件请参阅[备份恢复数据源](#backup-restore-sources)。
+
+</NextChannel>
 
 使用 PyMilvus 的 [BulkWriter](#create-a-bulkwriter) 时，请选择支持 StructArray 的输出格式，并调用 `writer.append_row(row)` 逐行写入数据。用 Python 字典 `row` 表示一行数据，用字典列表表示 StructArray 字段中的各个 Struct 元素。对于元素可为空的子字段和可为空的 StructArray 字段，请遵循上述空值规则。
 
@@ -238,7 +252,11 @@ Binlog 导入会从已存储的 Segment 中复制数据，而不是读取行文�
 
 - **新增子字段会以空值填充。** 在添加子字段之前写入的 Segment 不会存储该子字段对应的列。当缺失的子字段为元素可空时，导入会根据同一 Struct 中已存储的某个同级子字段的元素数量重建每个 Struct 元素，并填充相同数量的空值——对于嵌套数组子字段，则填充相同数量的 null 内部数组。如果某个 Segment 中可空 StructArray 字段的所有子字段都缺失，则该字段会恢复为 null 值。
 
-- **了解导入何时会被拒绝。** 当必填列没有源数据时，导入会失败：目标字段不可空、没有默认值且不是动态字段——包括函数输出字段，因为恢复期间不会重新执行函数；向量列既不可空也不元素可空；或者已存储数据缺少某个非元素可空子字段的 StructArray 字段。如果 StructArray 字段不可空且未存储任何子字段，则该字段会被拒绝。
+- **缺少必需列时，导入会失败。** 以下任一情况都会导致导入失败：
+  - 源数据缺少目标字段，且该字段不可为空、没有默认值，也不是动态字段。此规则同样适用于函数输出字段，因为恢复时不会重新执行函数。
+  - 源数据缺少向量列，且该列既不允许字段值为 null，也不允许元素值为 null。
+  - 已存储的 StructArray 数据缺少不允许元素值为 null 的子字段。
+  - StructArray 字段不可为空，且源数据中没有存储该字段的任何子字段。
 
 </NextChannel>
 
