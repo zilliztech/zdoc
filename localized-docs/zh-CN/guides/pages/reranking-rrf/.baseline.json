@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "reranking-rrf",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/reranking-rrf.json",
-    "file_sha256": "5df7dba230cd30aa9c82e6506aeaab374227b8738099fa8a2ffe6fabac128f40",
+    "file_sha256": "0ef3c927725803bd619100cf4e14c2b10367a2a171952a75dff3b246d6d7176d",
     "channels": {
       "current_sha256": "25c34013811cd6c1ab07e1a38f05a62d97c2c63f0374e77714539501cae00a58",
-      "next_sha256": "25c34013811cd6c1ab07e1a38f05a62d97c2c63f0374e77714539501cae00a58"
+      "next_sha256": "cac1ec16e4b8476cdd769978f88d7db7f6b8310d21f7826edbd8d98853823db6"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "f521669918c2eb0c822cba0c6744a0c1c94cfde867dc3ca29d19da9b61a7aefa",
+    "source_sha256": "445d5945255a6f849aabe7ab9d0674112ff5ebd42c05ac893d4f09d5c685375e",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:44:08.821Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "when-to-use-rrf-ranker",
-      "en_sha256": "ea4a324476f614988117518ffdf4bfcc2394c03c3c10fc9fd455681146dbe38a",
-      "zh_sha256": "0b083c150c45bcf082ae58948b2ff936b1e837647bb95ef9d688d669ee5a7f7e",
+      "en_sha256": "f1a85ec2dec4ac09a5c86373acc8e782ffdaa87d142d7593b9edd0a4978e7e26",
+      "zh_sha256": "e1030f928d99e769eda327487acf212baa308ca4a81c91ec00fda9fb1c314485",
       "code_blocks": []
     },
     {
@@ -52,8 +52,8 @@
     },
     {
       "anchor": "rrf-ranker",
-      "en_sha256": "f251900f88c7ac010238e56c7aa1a199b6999cd6fd362276bc3e906848591d66",
-      "zh_sha256": "5459554d5024d49c7c65b6d55af45f93a7daee28fde4a99f7f83b2d2be318742",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zh_sha256": "ad76b7b131d42defcaf6d5dd463835fcce7257990fd99142a2c122ffff6c2d75",
       "code_blocks": [
         {
           "lang": "python",
@@ -89,6 +89,53 @@
           "lang": "bash",
           "customized_for_zh": true,
           "en_sha256": "605720583e41951e4d738c3237c2a573d3a551d072685faa6737c8e9e85063b2"
+        }
+      ]
+    },
+    {
+      "anchor": "assign-weights-to-search-paths",
+      "en_sha256": "d1b49c933221b637aad50fb558a285e466636db279531a99201597965aea77b6",
+      "zh_sha256": "bcf4349af97a5360506c99d7e5982f10731601e3a05b68642f57592abb518497",
+      "code_blocks": [
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "95e8318250d3236a290259ecce3e51528e18c70400e7778bb77f8cb95cdc2aa4"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "751af95390db7c2ce00d632855f85a07c6a133be4f5c34049f5f7da90b2dd887"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "13b17c2ad80a9de98a3ecbf79773398faf05492bd177fe985203a575161fb749"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "66634b7e42dcc97f056ff844bbea74ae7e727dc76d716cdd6f682f85a83bc6bc"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "963b594ffad981cdc3bd1218c1c001708a21b2e10fd8efdfc346bdebd83abf80"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "2020028a638ed9971030b48db4887b60d150aa0da78b0b7e4784e9aa7f8ebf53"
+        },
+        {
+          "lang": "csharp",
+          "customized_for_zh": false,
+          "en_sha256": "10d9818a0204e5113b62a40ff569371174e3794dc38d9da947edb069f3968e4b"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "803e4c7beebde76634ba66a5f2e76d9215dc7d033bbc87508d51aa28ebbf311a"
         }
       ]
     },
@@ -134,5 +181,25 @@
         }
       ]
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+      "sha256": "5df7dba230cd30aa9c82e6506aeaab374227b8738099fa8a2ffe6fabac128f40"
+    },
+    "items": [
+      {
+        "id": "a65ce40d5566",
+        "section": "create-an-rrf-ranker",
+        "verdict": "uncertain",
+        "reason": "无法自动定位中文小节。请在中文页搜索相关关键词，确认是否需要补充内容。",
+        "observed_en": {
+          "commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
+          "sha256": "0ef3c927725803bd619100cf4e14c2b10367a2a171952a75dff3b246d6d7176d"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": null
+      }
+    ]
+  }
 }
