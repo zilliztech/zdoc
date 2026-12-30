@@ -56,13 +56,6 @@ Zilliz Cloud は、以下のマーケットプレイスを通じたサブスク�
 | Marketplace Private Offer | Zilliz がお客様の組織向けに作成するカスタムオファーです。 | エンタープライズ調達、割引、コミット済み支出、カスタム条件、または BYOC の購入。 | 交渉済みの価格、カスタム契約期間、支払いスケジュール、その他の商用条件を含めることができます。 | **AWS、Google Cloud、Mircosoft** Marketplace を通じた Zilliz Cloud **SaaS** および **BYOC** デプロイメントの両方で利用できます。 |
 
 
-<Admonition type="info" title="Note">
-
-AWS Marketplace Free Trial は AWS Marketplace を通じて開始および管理されます。トライアル後にアップグレードした場合、以降の料金は AWS Marketplace を通じて請求されます。このオプションは、AWS Marketplace での調達と請求を希望するチームに適しています。
-
-Zilliz Cloud Free Trial は Zilliz Cloud コンソールから直接開始され、Zilliz Cloud 内で管理されます。トライアル終了後は、支払い方法として[クレジットカード](./subscribe-by-adding-credit-card)、[マーケットプレイスサブスクリプション](./marketplace-subscription)、または[前払い](./advance-pay)を追加できます。このオプションは、外部の請求を設定する前に Zilliz Cloud を直接試したいユーザーに適しています。
-
-</Admonition>
 
 ## 考慮事項\{#considerations}
 

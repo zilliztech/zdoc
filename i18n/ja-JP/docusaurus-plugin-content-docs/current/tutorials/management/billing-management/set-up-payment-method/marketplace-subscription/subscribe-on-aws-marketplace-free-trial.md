@@ -26,7 +26,9 @@ import Procedures from '@site/src/components/Procedures';
 
 ## 事前準備\{#before-you-start}
 
-- トライアルではなくフルバージョンが必要な場合は、[パブリックオファー](./subscribe-on-aws-marketplace) または [プライベートオファー](./subscribe-on-aws-marketplace-private-offer) を通じて再度サブスクライブすること。
+- 有料サブスクリプションへの自動変換が有効になってからトライアルを開始する場合、トライアル終了前にキャンセルしない限り、トライアル終了時に有料サブスクリプションへ変換されること。サブスクライブする前に有料の料金条件を確認してください。トライアル中にキャンセルした場合、トライアル利用分は課金されません。
+
+- [プライベートオファー](./subscribe-on-aws-marketplace-private-offer) を通じてサブスクライブするには、Zilliz にお問い合わせください。オファーは別途承諾する必要があります。トライアル終了時に自動的には適用されません。
 
 - AWS Marketplace アカウントを持っていること。
 
@@ -50,11 +52,11 @@ import Procedures from '@site/src/components/Procedures';
 
 1. **Try for free** をクリックします。
 
-    このオプションは、AWS が提供する 30 日間の無料トライアルです。無料トライアルが終了した後も Zilliz Cloud を引き続き使用するには、[サブスクリプションをアップグレード](./subscribe-on-aws-marketplace)する必要があります。
+    無料トライアルの期間は 30 日間です。有料サブスクリプションへの自動変換が有効になってからトライアルを開始した場合、トライアル終了前にキャンセルしない限り、オファーに示された有料料金でサブスクリプションが継続されます。
 
     ![KCGqbey5monHEdxTouNcJkIVneg](https://zdoc-images.s3.us-west-2.amazonaws.com/kcgqbey5monhedxtouncjkivneg.png "KCGqbey5monHEdxTouNcJkIVneg")
 
-1. ページを下にスクロールし、**Subscribe** をクリックします。
+1. トライアル期間と有料の料金条件を確認し、下にスクロールして **Subscribe** をクリックします。
 
     ![PllVbyXrMo9ydWxOG2DcjHkZnGf](https://zdoc-images.s3.us-west-2.amazonaws.com/pllvbyxrmo9ydwxog2dcjhkzngf.png "PllVbyXrMo9ydWxOG2DcjHkZnGf")
 
@@ -62,9 +64,9 @@ import Procedures from '@site/src/components/Procedures';
 
     ![アカウントの設定](https://zdoc-images.s3.us-west-2.amazonaws.com/set-up-account.png "set-up-account")
 
-1.  新しいタブで、以下の手順に従ってサブスクリプションを完了します。
+1. 新しいタブでサブスクリプションを完了します。
 
-    1. すでに Zilliz Cloud アカウントをお持ちの場合は、そのままログインします。お持ちでない場合は、サインアップオプションを選択してプロセスに従います。AWS アイデンティティを Zilliz Cloud アカウントにリンクするため、URL 内のすべてのクエリ文字列が保持されていることを確認してください。
+    1. すでに Zilliz Cloud アカウントをお持ちの場合は、ログインします。アカウントをお持ちでない場合は、[サインアップオプション](./register-with-zilliz-cloud) を選択し、手順に従ってください。AWS アイデンティティを Zilliz Cloud アカウントにリンクするため、URL 内のすべてのクエリ文字列が保持されていることを確認してください。
 
         <Admonition type="info" title="Notes">
 
@@ -78,43 +80,29 @@ import Procedures from '@site/src/components/Procedures';
 
     1. 認可を完了します。
 
-1. **Billing** に移動し、AWS Marketplace のサブスクリプションが支払い方法として設定されていることを確認します。
+1. **Billing** に移動し、AWS Marketplace の無料トライアルサブスクリプションが支払い方法になっていることを確認します。トライアル中、**Billing Overview** ページの **AWS Marketplace Subscription** の横に `Free Trial` タグが表示されます。
 
     ![AWS Marketplace の設定完了](https://zdoc-images.s3.us-west-2.amazonaws.com/aws-marketplace-success.png "aws-marketplace-success")
 
-</Procedures>
+    ページ上部のバナーでもトライアルの詳細を確認できます。
 
-## 有料サブスクリプションにアップグレードする\{#upgrade-to-paid-subscription}
-
-AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、通常の Zilliz Cloud 無料トライアルと同じ機能を利用できます。詳細は、[クレジット](./credits) を参照してください。
-
-無料トライアル期間中は、**Billing Overview** ページの AWS Marketplace Subscription の横に `Free Trial` タグが表示されます。
-
-また、上部のバナーでトライアルの詳細も確認できます。
-
-![OJtZbGmhAoKOC7xlpQsceYtDn0c](https://zdoc-images.s3.us-west-2.amazonaws.com/ojtzbgmhaokoc7xlpqsceytdn0c.png "OJtZbGmhAoKOC7xlpQsceYtDn0c")
-
-より高度な機能が必要な場合は、いつでも有料の AWS サブスクリプションにアップグレードできます。アップグレードするには、[パブリックオファーをサブスクライブ](./subscribe-on-aws-marketplace)するだけです。新しいパブリックオファーのサブスクリプションは、以前の無料トライアルサブスクリプションを自動的に置き換えます。
-
-<Procedures>
-
-1. AWS Marketplace の [Zilliz Cloud ページ](https://aws.amazon.com/marketplace/pp/prodview-iqbidum7feuio?sr=0-1&ref_=beagle&applicationId=AWSMPContessa) に移動します。
-
-1. **View purchase options** をクリックします。
-
-1. ページを下にスクロールし、**Subscribe** をクリックします。
-
-1. プロンプトで **Set up your account** をクリックします。
-
-1. Zilliz Cloud アカウントにログインし、AWS Marketplace のサブスクリプションを Zilliz Cloud 組織にリンクします。
+    ![Zilliz Cloud バナーに表示される無料トライアルの詳細](https://zdoc-images.s3.us-west-2.amazonaws.com/ojtzbgmhaokoc7xlpqsceytdn0c.png "OJtZbGmhAoKOC7xlpQsceYtDn0c")
 
 </Procedures>
 
-詳細なステップごとのガイドについては、[AWS Marketplace でパブリックオファーをサブスクライブ](./subscribe-on-aws-marketplace) を参照してください。
+<Admonition type="info" title="Note">
 
-**Billing Overview** ページの **Payment Method** カードに移動すると、アップグレードが成功したかどうかを確認できます。AWS Marketplace Subscription の横にある `Free Trial` タグが消えていれば、アップグレードは成功しています。
+AWS Marketplace の無料トライアルを開始すると、Zilliz Cloud 組織に &#36;400 USD 分のクレジットが付与されます。クレジットの有効期間は 14 日間です。
+
+</Admonition>
+
+## 有料サブスクリプションへの自動変換\{#upgrade-to-paid-subscription}
+
+AWS Marketplace の無料トライアルを有料サブスクリプションへの自動変換が有効になってから開始した場合、トライアル終了前にキャンセルしない限り、30 日後に有料サブスクリプションへ変換されます。トライアル終了後の利用は、[Pricing](https://zilliz.com/pricing) ページに示された料金で課金されます。再度サブスクライブしたり、Zilliz Cloud 組織を再リンクしたりする必要はありません。
 
 ## 無料トライアルのサブスクリプションをキャンセルする\{#cancel-free-trial-subscription}
+
+トライアル終了後の課金を避けるには、トライアル終了前にサブスクリプションをキャンセルしてください。トライアル中にキャンセルした場合、トライアル利用分は課金されません。
 
 <Admonition type="info" title="Note">
 
@@ -124,7 +112,7 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 <Procedures>
 
-1. プライベートオファーを承諾した AWS アカウントにサインインします。
+1. オファーをサブスクライブした AWS アカウントにサインインします。
 
 1. AWS Marketplace コンソールを開き、**Manage subscriptions** に移動します。
 
@@ -142,11 +130,19 @@ AWS Marketplace で Zilliz Cloud の無料トライアルを開始すると、�
 
 **AWS Marketplace の無料トライアルは、期限が切れると自動的にアップグレードされますか？**
 
-いいえ。AWS Marketplace の無料トライアルが終了した後も Zilliz Cloud を引き続き使用するには、有料サブスクリプションに手動でアップグレードする必要があります。
+はい。有料サブスクリプションへの自動変換が有効になってからトライアルを開始した場合、トライアル終了前にキャンセルしない限り、トライアル終了時にはオファーの有料料金でサブスクリプションが継続されます。
 
 **AWS Marketplace の無料トライアルの期限が近づくと通知を受け取りますか？**
 
-はい。AWS Marketplace は、無料トライアルが期限切れになる前にメール通知を送信します。通知は、トライアルを開始した AWS アカウントに関連付けられたメールアドレスに送信されます。
+はい。AWS Marketplace は、30 日間のトライアル終了の 3 日前と 1 日前にリマインダーメールを送信します。各メールにはキャンセル方法が記載され、トライアルを開始した AWS アカウントに関連付けられたメールアドレスに送信されます。
+
+**無料トライアル終了後の課金を避けるにはどうすればよいですか？**
+
+トライアル終了前にサブスクリプションをキャンセルしてください。トライアル中にキャンセルした場合、トライアル利用分は課金されません。
+
+**無料トライアルが自動的にプライベートオファーに変換されますか？**
+
+いいえ。Zilliz にお問い合わせのうえ、プライベートオファーを別途承諾してください。詳細は、[AWS Marketplace でプライベートオファーをサブスクライブする](./subscribe-on-aws-marketplace-private-offer) を参照してください。
 
 **マーケットプレイスのサブスクリプションを Zilliz Cloud にリンクするときに、使用可能な組織がない場合はどうすればよいですか？**
 

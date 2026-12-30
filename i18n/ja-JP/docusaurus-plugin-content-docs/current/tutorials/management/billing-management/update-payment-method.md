@@ -84,15 +84,18 @@ Zilliz Cloud は、以下の支払い方法の変更をサポートしていま�
 
 ## マーケットプレイスサブスクリプション間で切り替える\{#switch-between-marketplace-subscriptions}
 
-請求に使用するマーケットプレイスアカウントを変更する場合、AWS Marketplace の無料トライアルをアップグレードする場合、またはパブリックオファーからプライベートオファーに移行する場合に、マーケットプレイスサブスクリプション間で切り替えることができます。
+請求に使用するマーケットプレイスアカウントの変更や、パブリックオファーからプライベートオファーへの移行が必要な場合は、マーケットプレイスサブスクリプション間で切り替えることができます。
 
 必要な手順は、変更の種類によって異なります。
+
 
 | **シナリオ** | **実施内容** |
 | --- | --- |
 | 請求に使用するマーケットプレイスアカウントを変更する | 現在のマーケットプレイスサブスクリプションをキャンセルし、新しいマーケットプレイスアカウントで再度サブスクライブして、新しいサブスクリプションを Zilliz Cloud 組織にリンクします。 |
-| AWS Marketplace の無料トライアルをアップグレードする | AWS Marketplace のオファーページからアップグレードまたはサブスクライブし、有料サブスクリプションを Zilliz Cloud 組織にリンクします。 |
+| AWS Marketplace 無料トライアル終了後も Zilliz Cloud を引き続き使用する | 自動変換が適用される場合は、再度サブスクライブしたり、組織を再リンクしたりする必要はありません。料金が発生しないように、トライアル終了前にキャンセルしてください。 |
 | パブリックオファーからプライベートオファーに切り替える | プライベートオファーを承諾します。プライベートオファーは、以前のパブリックオファーを置き換えます。引き続き、新しいオファーを Zilliz Cloud 組織にリンクする必要があります。 |
+
+
 
 ### マーケットプレイスアカウントを変更する\{#change-marketplace-account}
 
@@ -137,11 +140,11 @@ Zilliz Cloud は、以下の支払い方法の変更をサポートしていま�
 </Procedures>
 
 
-### AWS Marketplace の無料トライアルをアップグレードする\{#upgrade-aws-marketplace-free-trial}
+### AWS Marketplace 無料トライアルの変換\{#upgrade-aws-marketplace-free-trial}
 
-AWS Marketplace の無料トライアルを使用している場合は、有料の AWS Marketplace サブスクリプションにアップグレードできます。詳細については、[有料サブスクリプションへのアップグレード](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription) を参照してください。
+自動変換が有効になってから AWS Marketplace の無料トライアルを開始すると、トライアル終了前にキャンセルしない限り、30 日後に[有料サブスクリプションに自動的に変換](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription)されます。Zilliz Cloud 組織を再度サブスクライブしたり、再リンクしたりする必要はありません。
 
-アップグレードが完了したら、Zilliz Cloud で更新を確認します。**Billing Overview** ページに移動し、**Payment Method** セクションを確認します。
+変換後、**Billing Overview** ページの **Payment Method** セクションでサブスクリプションを確認してください。
 
 
 ### パブリックオファーからプライベートオファーに切り替える\{#switch-from-public-offer-to-private-offer}

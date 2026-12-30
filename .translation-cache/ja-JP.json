@@ -1146,9 +1146,9 @@
       "translatedAt": "2026-12-16T08:57:19.238Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
-      "sourceHash": "9d81d0ccb86598ba033a7edb963191f306de3ed59a02177978f69e61df2b35e3",
+      "sourceHash": "465297534c0f011bf53890739cbb550dd7a222fc90b28ec0195307ff8e21ec40",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-      "translatedAt": "2026-12-16T08:57:19.238Z"
+      "translatedAt": "2026-12-30T10:49:12.679Z"
     },
     "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md": {
       "sourceHash": "9e3bd8a02d62fd12b39e72e668080a5dba7cef75a957d6f971d0d2929dda0bc1",
@@ -1191,9 +1191,9 @@
       "translatedAt": "2026-12-16T08:58:46.542Z"
     },
     "content/en/byoc/tutorials/management/billing-management/update-payment-method.md": {
-      "sourceHash": "49c069be6663acdfd3f6f934094a31802a0fa1aedbe7486eedb106cb10eec1be",
+      "sourceHash": "8964e3d6fa044914c40c67cf5a93127af6845de8554b92161b5ba9614c24a803",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/management/billing-management/update-payment-method.md",
-      "translatedAt": "2026-12-16T08:58:46.542Z"
+      "translatedAt": "2026-12-30T10:49:12.679Z"
     },
     "content/en/byoc/tutorials/management/billing-management/view-invoice.md": {
       "sourceHash": "fa9e4701c8ebb441d527b2209930cedb9653dd6c4356f391f3c3e778e87d734a",
@@ -3016,9 +3016,9 @@
       "translatedAt": "2026-12-19T13:45:27.291Z"
     },
     "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md": {
-      "sourceHash": "40fd58b32429911b19b4f64924f9ace48d525a761b5f85efd85bf875c5cf9b7f",
+      "sourceHash": "3fb57a9cbd4681c3f6a2b1187d2a5e468bb246f0e05f7fe085633696a505c35c",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "translatedAt": "2026-12-16T18:44:48.987Z"
+      "translatedAt": "2026-12-30T10:49:12.679Z"
     },
     "content/en/guides/tutorials/management/billing-management/manage-invoice.md": {
       "sourceHash": "5268757f547021411687853e0475470f573516be029f664f263f5d1342d9f17a",
@@ -3056,14 +3056,14 @@
       "translatedAt": "2026-12-16T19:54:01.059Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md": {
-      "sourceHash": "9a2141b93279f59d7855411f4d4588b04ebff509ddc88b123537e62001f4f7c2",
+      "sourceHash": "2b5921251beabc4b1163c198599f95cb46294c07742555ec2b8187b2b5bba962",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-      "translatedAt": "2026-12-16T19:54:01.059Z"
+      "translatedAt": "2026-12-30T10:49:12.679Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md": {
-      "sourceHash": "677a2bf7338d7a77ebbdf440fc8c5fb139fe87458b3803cfffc83988a13043d4",
+      "sourceHash": "543f317cfcf441800d514fb30551ab3115270525f8d4be995b7abdc22b0da928",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
-      "translatedAt": "2026-12-16T19:54:01.059Z"
+      "translatedAt": "2026-12-30T10:49:12.679Z"
     },
     "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer.md": {
       "sourceHash": "6e87226883a20d0dbed205dce523f37eac0b0e1e17ec8d2d08374e4e86e4773b",
@@ -3101,9 +3101,9 @@
       "translatedAt": "2026-12-16T20:04:54.467Z"
     },
     "content/en/guides/tutorials/management/billing-management/update-payment-method.md": {
-      "sourceHash": "1e2e1d23d238527187426b534d9e9c097e6efa4534dcb22ec84fa82d30d5a70b",
+      "sourceHash": "a54961d399268f19bc93cb8a33a1deade0c3b1a0193f105aac2872e5ae574089",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/management/billing-management/update-payment-method.md",
-      "translatedAt": "2026-12-16T20:04:54.467Z"
+      "translatedAt": "2026-12-30T10:49:12.679Z"
     },
     "content/en/guides/tutorials/management/billing-management/view-invoice.md": {
       "sourceHash": "3aa8b21672a1e9fcd12586c273edd97f3b3eb4109d871de9f7038e0e411ae174",

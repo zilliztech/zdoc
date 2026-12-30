@@ -45,7 +45,7 @@ import Procedures from '@site/src/components/Procedures';
 
 - Marketplace の **private offer** サブスクリプションが期限切れになり、更新されていません。
 
-- Marketplace の **free trial** サブスクリプションが期限切れになり、Zilliz Cloud に他の支払い方法が用意されていません。
+- AWS Marketplace の無料トライアルが有効な有料サブスクリプションなしで終了し、組織に他の支払い方法がありません。
 
 ## クレジットカードの中間請求\{#credit-card-interim-charges}
 
@@ -123,7 +123,7 @@ Zilliz Cloud が支払いを回収できず、有効なクレジットや Advanc
 
 1. Marketplace のサブスクリプションを確認します。
 
-    1. Marketplace の **free trial** サブスクリプションが期限切れになっている場合は、有料サブスクリプションに[アップグレード](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription)します。
+    1. AWS Marketplace の **無料トライアル**が終了している場合は、[有料サブスクリプションに自動的に移行](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription)したかどうかを確認してください。有料サブスクリプションがアクティブな場合、再度サブスクライブする必要はありません。アクティブなサブスクリプションがない場合は、[public offer を契約](./subscribe-on-aws-marketplace)するか、[別の支払い方法を設定](./update-payment-method)してください。
 
     1. Marketplace の **public offer** サブスクリプションがキャンセルされている場合は、再度[契約](./subscribe-on-aws-marketplace)するか、[別の支払い方法に切り替え](./update-payment-method)ます。
 
