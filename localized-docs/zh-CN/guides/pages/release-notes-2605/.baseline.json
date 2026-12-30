@@ -65,8 +65,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
-      "sha256": "1c52780aa01972941ddbb4722acbccdc70e2e67a8f31f2cf9a1b70ba4cb9f7c8"
+      "commit": "051e011f40a8880358b810c796e7dde5ee7e089a",
+      "sha256": "14afc1aa94f45b4ee8754937b6dd7f44a88fad22fd9df11d4e2bb918b3bec812"
     },
     "items": [
       {
@@ -79,7 +79,11 @@
           "sha256": "14afc1aa94f45b4ee8754937b6dd7f44a88fad22fd9df11d4e2bb918b3bec812"
         },
         "origin": "fallback",
-        "zh_section_sha256": null
+        "zh_section_sha256": null,
+        "decision": {
+          "action": "verified",
+          "note": "b82522a→051e011 仅给 5 月 13 日 BYOC 标题补锚点。中文 #byoc 已说明单项目跨区域的多数据平面、按地域选取数据平面和旧项目无需迁移。保留中国站标题链接，不添加海外云部署链接。"
+        }
       }
     ]
   }

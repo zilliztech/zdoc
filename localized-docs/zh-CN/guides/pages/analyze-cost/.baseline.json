@@ -65,8 +65,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "b82522a4e89ffaddc52e24c92b03e359ddf9ac74",
-      "sha256": "7fba311f40b42ae149a42134ed7b0e2fecd094e95ccc7ee50fa1a3a3433080c1"
+      "commit": "700a75fd5151b9ec197fdae3f5a6c8be73ce0b4b",
+      "sha256": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f"
     },
     "items": [
       {
@@ -79,7 +79,11 @@
           "sha256": "2e1f3e27aa866ceefed8917c2bc0c234f0d139be8c353c174e07a0c0e3c6201f"
         },
         "origin": "fallback",
-        "zh_section_sha256": "299e8a0ea00e2f3ac0ab027a278a2e93b241fd3e9d44b35f687d847527997e16"
+        "zh_section_sha256": "299e8a0ea00e2f3ac0ab027a278a2e93b241fd3e9d44b35f687d847527997e16",
+        "decision": {
+          "action": "keep-local",
+          "note": "对照 b82522a→700a75f 和 28-usage-v2.json 的 end 定义，结束日计入查询。中文版两个渠道的 1 月示例已用 1 月 31 日 UTC 零点，按账期和币种以原精度汇总后再舍入到两位。保留中国站 api.cloud.zilliz.com.cn。"
+        }
       }
     ]
   }

@@ -65,8 +65,8 @@
   ],
   "review_state": {
     "last_synced_en": {
-      "commit": "848989994f0174bd5efbaa1c40cf79f4b47eef56",
-      "sha256": "f9cff93d10cfb3b8167f86e45886e56bf018c44d0d7acef3a2c9f478fcd21fcc"
+      "commit": "4bad196a4dd0136dba0150d4307dff4b977dcb67",
+      "sha256": "5d88027257b6fcc79e17f5560f4311b61d50c05b7837f52cc5e422342a116cd8"
     },
     "items": [
       {
@@ -79,7 +79,11 @@
           "sha256": "5d88027257b6fcc79e17f5560f4311b61d50c05b7837f52cc5e422342a116cd8"
         },
         "origin": "fallback",
-        "zh_section_sha256": "c95ed28d14ed1964828619d3eece8ea836dc3dfee55619d84df81db085e88180"
+        "zh_section_sha256": "c95ed28d14ed1964828619d3eece8ea836dc3dfee55619d84df81db085e88180",
+        "decision": {
+          "action": "verified",
+          "note": "8489899→4bad196 的公测功能使用条件已体现在中文首节，最新版本通常默认可用，旧版可升级到兼容 Milvus v3.0.x 及以上的集群或提交工单。中国站工单链接和公测列表中的访问日志链接均已保留。"
+        }
       }
     ]
   }
