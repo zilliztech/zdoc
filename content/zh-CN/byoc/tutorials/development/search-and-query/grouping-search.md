@@ -761,6 +761,107 @@ zilliz vector search \
 
 有关更多参数信息，请参考 [search()](/reference/python/python/Vector-search)。
 
+<NextChannel action="include">
+
+## 按多个字段或 JSON 路径分组\{#group-by-multiple-fields-or-json-paths}
+
+除单个标量字段外，您还可以按标量字段的组合或 JSON 字段中的某个路径对搜索结果进行分组。使用 `group_by_fields`（字段名列表）按复合键分组，并使用带方括号的路径作为分组字段，按 JSON 值进行分组。
+
+要按多个标量字段分组，请将字段名一起传入。以下示例按 `category` 和 `brand` 的组合值对结果进行分组，使每个分组代表一个唯一的类别-品牌对：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=10,
+    # highlight-start
+    group_by_fields=["category", "brand"],
+    # highlight-end
+    output_fields=["category", "brand"]
+)
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    "annsField": "embedding",
+    "limit": 10,
+    "searchParams": {"group_by_fields": "category,brand"},
+    "outputFields": ["category", "brand"]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+要按嵌套在 JSON 字段内的值分组，请传入路径，而不是普通字段名。该路径可以引用 JSON 字段，例如 `metadata["category"]`（包括 `metadata["product"]["category"]` 等多级路径），也可以引用存储在[动态字段](./enable-dynamic-field) 中的键，例如 `$meta["label"]`。Zilliz Cloud 首先按精确的 Schema 字段名解析分组字段；前缀为 JSON 字段的方括号引用会被视为 JSON 路径，任何其他未匹配的名称则会针对动态字段进行解析。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+# Group by a path inside a JSON field
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=10,
+    # highlight-start
+    group_by_field='metadata["category"]',
+    # highlight-end
+    output_fields=['metadata["category"]']
+)
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    "annsField": "embedding",
+    "limit": 10,
+    "searchParams": {"group_by_field": "metadata[\"category\"]"},
+    "outputFields": ["metadata[\"category\"]"]
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+请注意以下约束：
+
+- **JSON 路径仅支持单字段。** JSON 路径或动态字段路径不能在同一请求中与其他分组字段组合使用。在分组字段中，最多只能有一个是 JSON 字段（无论是否带路径）。
+- **路径解析。** 路径前缀必须是 Schema 中的 JSON 字段或动态字段。当 Collection 没有动态字段时，任何既未匹配 Schema 字段也未匹配动态字段的名称都会报错。
+- **可分组的数据类型。** ANN 搜索可以按 `BOOL`、`INT8`–`INT64`、`VARCHAR`、`TIMESTAMPTZ` 和 `JSON` 字段（整个字段或路径）进行分组。按浮点型、数组或二进制向量字段分组会返回错误。
+- **单复数拼写。** 如果同时提供 `group_by_field`（单数）和 `group_by_fields`（复数），Zilliz Cloud 会使用单数值并忽略复数列表。在 RESTful API 中，请勿在 `searchParams` 中将顶层 `groupingField` 与 `group_by_field`/`group_by_fields` 混用；此类请求会因歧义而被拒绝。
+- **标量查询聚合有所不同。** [聚合查询](./get-and-scalar-query#aggregate-query-results)（`query()` 与 `group_by_fields` 以及聚合表达式）中的分组支持多个字段，但仅支持 `INT8`–`INT64`、`VARCHAR` 和 `TIMESTAMPTZ`，且不接受 JSON 字段或 JSON 路径。
+
+</NextChannel>
+
 ## 通过标量字段对分组结果进行排序\{#order-groups-by-a-scalar-field}
 
 在使用 Grouping Search 时，你可以配合使用 `order_by_fields`，按照某个标量字段对各个分组进行排序。这样既能保证不同分组之间结果的多样性，又能让分组整体遵循价格、评分等与业务相关的排序规则。

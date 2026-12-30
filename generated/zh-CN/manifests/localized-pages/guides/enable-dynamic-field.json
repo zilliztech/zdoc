@@ -5,8 +5,8 @@
   "page": "enable-dynamic-field",
   "page_url": "tutorials/development/schema/enable-dynamic-field",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "1b667e8af3567adc0aefe3e3bd1ad710bc7871af",
+    "dev_commit": "7faf6dee626e1337210cfaa2b9e9259bae271ca3",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/enable-dynamic-field/.baseline.json",
-        "sha256": "5194efed2a36d7818c02f3516c6e50fdb10f67b1a3668781a17b1071d8571460"
+        "sha256": "847c23c8cdc1d0b1418b6cea27b981b55070be51de2eb01b5b76896a386738c6"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/enable-dynamic-field/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/enable-dynamic-field/source.md",
-        "sha256": "85378b8833c403ef9b6c2fcdb7bb12002415c1d87dc808e81072a28ecadd8e5f"
+        "sha256": "e410e8e300c549e8cd7e11b4f20fda930a35b8918070741d1d234e8b63cbfbd3"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/enable-dynamic-field.md",
-    "sha256": "b27b8cc00863bda80f7806fcae98d799df40c05cbdbdb87cf3582b6bb14963f2"
+    "sha256": "720a8403a3acc5fb1b7fb079c7f86984d5ca4096c0eb5279105d0818dcde733f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/enable-dynamic-field.md",
-      "sha256": "b27b8cc00863bda80f7806fcae98d799df40c05cbdbdb87cf3582b6bb14963f2"
+      "sha256": "720a8403a3acc5fb1b7fb079c7f86984d5ca4096c0eb5279105d0818dcde733f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/enable-dynamic-field.md",
-      "sha256": "92a477283d7019e6568945e1f3ebfb6820f89618078166cd6b400ac77a1e1124"
+      "sha256": "d43936e2b3919e45c0275005a386252660a39b72e1407766bde6f072cefffa0d"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52761473939",
   "reference_record_id": "tocb6660c50d3aeb1939fc30936"
 }

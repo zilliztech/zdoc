@@ -476,6 +476,8 @@ schema.Fields.Add(new FieldSchema("age", DataType.Int64) { Nullable = true });
 
 以下示例向前面创建的 Collection 插入 3 个 Entity，展示不同输入情况：
 
+<NextChannel action="exclude">
+
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
 <TabItem value='python'>
 
@@ -666,6 +668,211 @@ curl --request POST \
 
 </TabItem>
 </Tabs>
+
+</NextChannel>
+
+<NextChannel action="include">
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+data = [
+    {
+        "id": 1,
+        "embedding": [0.1, 0.2, 0.3, 0.4],
+    },
+    {
+        "id": 2,
+        "embedding": None,  # Explicitly set to NULL
+    },
+    {
+        "id": 3,  # Field omitted → stored as NULL
+    },
+]
+
+client.insert(
+    collection_name="my_collection",
+    data=data,
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import com.google.gson.Gson;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonObject;
+import io.milvus.v2.service.vector.request.InsertReq;
+
+import java.util.Arrays;
+import java.util.List;
+
+Gson gson = new Gson();
+
+JsonObject row1 = new JsonObject();
+row1.addProperty("id", 1);
+row1.add("embedding", gson.toJsonTree(Arrays.asList(0.1f, 0.2f, 0.3f, 0.4f)));
+
+JsonObject row2 = new JsonObject();
+row2.addProperty("id", 2);
+row2.add("embedding", JsonNull.INSTANCE); // Explicitly set to NULL
+
+JsonObject row3 = new JsonObject();
+row3.addProperty("id", 3); // Field omitted; stored as NULL
+
+List<JsonObject> data = Arrays.asList(row1, row2, row3);
+
+client.insert(InsertReq.builder()
+        .collectionName("my_collection")
+        .data(data)
+        .build());
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+// Assumes `client` is the Zilliz Cloud client from the Go schema example above.
+ctx := context.Background()
+
+rows := []any{
+    map[string]any{"id": int64(1), "embedding": []float32{0.1, 0.2, 0.3, 0.4}},
+    map[string]any{"id": int64(2), "embedding": nil},
+    map[string]any{"id": int64(3)},
+}
+
+_, err := client.Insert(ctx, milvusclient.NewRowBasedInsertOption("my_collection", rows...))
+if err != nil {
+    fmt.Println(err.Error())
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+use serde_json::json;
+
+let rows = vec![
+    json!({"id": 1, "embedding": [0.1, 0.2, 0.3, 0.4]}),
+    json!({"id": 2, "embedding": None::<Vec<f32>>}),
+    json!({"id": 3}),
+];
+
+client.insert(
+    InsertRequest::builder()
+        .collection_name("my_collection")
+        .rows(rows)
+        .build()?,
+).await?;
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+#include <vector>
+
+milvus::EntityRows data = {
+    {{"id", 1}, {"embedding", std::vector<float>{0.1, 0.2, 0.3, 0.4}}},
+    {{"id", 2}, {"embedding", nullptr}},
+    {{"id", 3}},
+};
+
+milvus::InsertResponse insert_response;
+status = client->Insert(milvus::InsertRequest()
+                            .WithCollectionName("my_collection")
+                            .WithRowsData(std::move(data)),
+                        insert_response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const data = [
+  { id: 1, embedding: [0.1, 0.2, 0.3, 0.4] },
+  { id: 2, embedding: null },
+  { id: 3 },
+];
+
+await client.insert({
+  collection_name: "my_collection",
+  data: data,
+});
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Requests.Index;
+using Milvus.Client.V2.Types;
+
+var data = new List<IDictionary<string, object?>>
+{
+    new Dictionary<string, object?> { ["id"] = 1L, ["embedding"] = new[] { 0.1f, 0.2f, 0.3f, 0.4f } },
+    new Dictionary<string, object?> { ["id"] = 2L, ["embedding"] = null },   // Explicitly set to NULL
+    new Dictionary<string, object?> { ["id"] = 3L },                         // Field omitted; stored as NULL
+};
+
+await client.InsertAsync(new InsertReq
+{
+    CollectionName = "my_collection",
+    RowsData = data
+});
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  --header "Request-Timeout: 10" \
+  -d '{
+    "collectionName": "my_collection",
+    "data": [
+      {"id": 1, "embedding": [0.1, 0.2, 0.3, 0.4]},
+      {"id": 2, "embedding": null},
+      {"id": 3}
+    ]
+  }'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 在此示例中：
 
@@ -1051,6 +1258,12 @@ curl --request POST \
 
 标量字段可以定义为 `nullable=True`，并遵循与向量字段相同的写入规则。`age > 18` 或 `status == "active"` 这样的普通比较条件不会匹配 NULL 值。要根据受支持字段是否为 NULL 显式筛选实体，请使用 `IS NULL` 或 `IS NOT NULL`。
 
+<NextChannel action="include">
+
+Zilliz Cloud 的过滤表达式遵循 SQL 三值逻辑。谓词的计算结果可以是 `TRUE`、`FALSE` 或 `UNKNOWN`。与 `NULL` 值比较或与缺失的 JSON 键比较时，结果均为 `UNKNOWN`。最终只返回谓词结果为 `TRUE` 的 Entity，结果为 `FALSE` 或 `UNKNOWN` 的 Entity 都会被排除。
+
+</NextChannel>
+
 例如，给定一个启用 `nullable` 属性的标量字段 `age`，以下过滤表达式会选择 `age` 大于 `18` 的 Entity：
 
 <Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
@@ -1119,7 +1332,17 @@ string filter = "age > 18";
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 `age` 为 `NULL` 的 Entity 会从结果中排除，因为 `NULL` 值不满足过滤条件。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+当 `age` 为 `NULL` 时，`age > 18` 的结果为 `UNKNOWN`，因此该 Entity 不会出现在查询结果中。
+
+</NextChannel>
 
 同样，等值检查也不会匹配 `NULL` 值。例如：
 
@@ -1193,6 +1416,28 @@ string filter = "status == \"active\"";
 
 该属性支持标量和向量字段；对于 StructArray Field，行级 nullable 设置在父 Field 上，子字段还可以通过 `nullable=True`（标量/向量）或 `element_nullable=True`（array）允许元素级 null。
 
+<NextChannel action="include">
+
+对谓词取反不会使 NULL 值得到匹配。`NOT UNKNOWN` 仍会求值为 UNKNOWN，因此诸如 `!=` 和 `not in` 这样的取反谓词不会返回值为 NULL 或 JSON 键缺失的 Entity。例如，过滤条件 `metadata["k"] not in ["a", "b"]` 不会匹配其 `metadata` 字段缺少 `k` 键的 Entity：成员判断求值为 UNKNOWN，而对 UNKNOWN 取反仍为 UNKNOWN。
+
+UNKNOWN 不仅适用于可空标量字段：[ARRAY 字段中的可空元素](./use-array-fields#nullable-elements-in-array-fields) 和 [元素级谓词中的 NULL 值](./struct-array-filtering#null-values-in-element-level-predicates) 描述了如何对 null ARRAY 元素和 null StructArray 子字段值进行求值。
+
+## ARRAY 字段的元素级可空性\{#element-level-nullability-for-array-fields}
+
+在兼容 Milvus v3.0.x 的集群上，除了行级 `nullable` 之外，顶层单层标量 `ARRAY` 字段可以设置 `element_nullable=True`（PyMilvus v3.0.3 及更高版本中为 `element_nullable=True`，Go SDK 中为 `WithElementNullable(true)`，RESTful API v2 中为 `"elementNullable": true`），以允许非 null 数组内的单个元素为 `NULL`。
+
+`nullable` 和 `element_nullable` 独立配置：
+
+| `nullable` | `element_nullable` | 行为 |
+| --- | --- | --- |
+| `True` | `False` | 整个数组字段可以为 `NULL` 或被省略；非 null 数组内的元素不能为 `NULL`。 |
+| `False` | `True` | 每个 Entity 必须提供非 null 数组，并且数组内的单个元素可以为 `NULL`（例如，`[10, None, 30]`）。 |
+| `True` | `True` | 整个数组字段和非 null 数组内的单个元素都可以为 `NULL`。 |
+
+当 `element_nullable=True` 时，null 行（`None` / `null`）、空数组（`[]`）以及包含 null 元素的数组（`[None]` / `[null]`）是不同的状态，并且 `max_capacity` 会统计包括 null 元素在内的所有逻辑槽位。`ARRAY_APPEND` / `ARRAY_REMOVE` 部分更新操作符不支持用于 `element_nullable=True` 数组字段，标量索引也不支持在这些字段上使用（这些字段上的元素级过滤条件始终会针对原始数据求值）。有关 Schema 示例、`PATH_REPLACE`、过滤语义、批量导入和限制，请参阅 [ARRAY 字段中的可空元素](./use-array-fields#nullable-elements-in-array-fields)。
+
+</NextChannel>
+
 ## 适用规则\{#applicable-rules}
 
 如果字段同时配置了 `nullable` 和 `default_value`，以下规则决定 Zilliz Cloud 在插入时如何处理 `NULL` 输入或缺失字段值。
@@ -1214,4 +1459,3 @@ string filter = "status == \"active\"";
 - 当 `nullable=False` 且未设置默认值时，插入失败并报错。
 
 - 在非可空字段上设置 `NULL` 默认值无效，并会导致错误。
-

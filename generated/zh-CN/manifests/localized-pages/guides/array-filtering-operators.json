@@ -5,8 +5,8 @@
   "page": "array-filtering-operators",
   "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "1b667e8af3567adc0aefe3e3bd1ad710bc7871af",
+    "dev_commit": "7faf6dee626e1337210cfaa2b9e9259bae271ca3",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/array-filtering-operators/.baseline.json",
-        "sha256": "8a28e59f10c7a2f4c037116d2b75c6b61228341bf1fab3b7016e5a3717e0efec"
+        "sha256": "6da6afc470cff664cde2477deabf1d564a2595caf8e9f2d722dd3913e2628a26"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/array-filtering-operators/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/array-filtering-operators/source.md",
-        "sha256": "be07eedf40baf812d738ebd47ccf945608e6c0724bc30f8cac932c6a8b0c19cb"
+        "sha256": "1f0a05eb5172d8adac6e28639b834d7f22206b8cf2d338298f91dd9b55402f7b"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
-    "sha256": "1d552aaae653831fcd9d7f25cc16689a8c96e04b096b3caad6f7d3e8a7d6d9e8"
+    "sha256": "93e467abb471ac1814b0fc061aebc2e35825b33ec320e632ed248b9384703408"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
-      "sha256": "1d552aaae653831fcd9d7f25cc16689a8c96e04b096b3caad6f7d3e8a7d6d9e8"
+      "sha256": "93e467abb471ac1814b0fc061aebc2e35825b33ec320e632ed248b9384703408"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
-      "sha256": "b8ef848ab4569e29d18ec24a8c27a556fd66ae8092f6465ad2e2888d733f4c70"
+      "sha256": "d8bd285ca66851f58f91df32ba5f2367c699253dd5f793fe4b0bcdc31b3ad90c"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52761473939",
   "reference_record_id": "tocecc57a71f79f4b0ce4547e56"
 }

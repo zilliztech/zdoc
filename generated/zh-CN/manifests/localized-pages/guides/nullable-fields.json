@@ -5,8 +5,8 @@
   "page": "nullable-fields",
   "page_url": "tutorials/development/schema/nullable-fields",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "1b667e8af3567adc0aefe3e3bd1ad710bc7871af",
+    "dev_commit": "7faf6dee626e1337210cfaa2b9e9259bae271ca3",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/nullable-fields/.baseline.json",
-        "sha256": "5727d7a252a0d93218481414506210271280e33f3325f80f20fced39c7027b6d"
+        "sha256": "3375de81da3345f1298fc0a3da2ac711efe97852754d5822e1386fcd1d97535c"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/nullable-fields/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/nullable-fields/source.md",
-        "sha256": "7779b0d2c3b8dea13b52f16d73f0423ee84161434394418c9bc220ef8676aeae"
+        "sha256": "c137112bace803113214e40091047986dd67849c8c77034456862a2c3fba7c92"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/schema/nullable-fields.md",
-    "sha256": "bc4a0e49554e8714b05e3d71661121adec9c861833fed27825d9198590cbb95e"
+    "sha256": "ae6263dece906a2bf9a7647919248a229d48f0ddffb09d2bc44827880c4f251e"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/schema/nullable-fields.md",
-      "sha256": "bc4a0e49554e8714b05e3d71661121adec9c861833fed27825d9198590cbb95e"
+      "sha256": "ae6263dece906a2bf9a7647919248a229d48f0ddffb09d2bc44827880c4f251e"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/schema/nullable-fields.md",
-      "sha256": "2a4207115871e4ce98e6586ac2ecfa0609531c80663aef753c39c08babeeb2fa"
+      "sha256": "11c2f9955f85525c6c6542023817f84b92204a2e32817a981075e90f9f0ee4e7"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52761473939",
   "reference_record_id": "toc9f88d7236b972d0e63754cc1"
 }

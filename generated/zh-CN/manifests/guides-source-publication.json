@@ -844,7 +844,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "8480b3d8ffc413ad528418a0859e1c27f6dae587a68db6c3da95e15616c68480",
+      "sha256": "3f4399c02f8955dbaed819dd4881f166088122f1bb081b48ecba6abd02d7d7bd",
       "docToken": "zh-create-external-collection",
       "revisionId": null
     },
@@ -1192,7 +1192,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/enable-dynamic-field.md",
-      "sha256": "92a477283d7019e6568945e1f3ebfb6820f89618078166cd6b400ac77a1e1124",
+      "sha256": "d43936e2b3919e45c0275005a386252660a39b72e1407766bde6f072cefffa0d",
       "docToken": "zh-enable-dynamic-field",
       "revisionId": null
     },
@@ -1216,7 +1216,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/schema/nullable-fields.md",
-      "sha256": "2a4207115871e4ce98e6586ac2ecfa0609531c80663aef753c39c08babeeb2fa",
+      "sha256": "11c2f9955f85525c6c6542023817f84b92204a2e32817a981075e90f9f0ee4e7",
       "docToken": "zh-nullable-fields",
       "revisionId": null
     },
@@ -1354,7 +1354,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
-      "sha256": "b8ef848ab4569e29d18ec24a8c27a556fd66ae8092f6465ad2e2888d733f4c70",
+      "sha256": "d8bd285ca66851f58f91df32ba5f2367c699253dd5f793fe4b0bcdc31b3ad90c",
       "docToken": "zh-array-filtering-operators",
       "revisionId": null
     },
@@ -1426,7 +1426,7 @@
     },
     {
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/grouping-search.md",
-      "sha256": "2b1788a5d281a453b908bcb54025f78d19b61fbba91d1245b0aa3c0ea6621f23",
+      "sha256": "ce638a27c5e7857d9a9e29cd8bd9a9773b544242d005687dc4f7ce18faa3c49a",
       "docToken": "zh-grouping-search",
       "revisionId": null
     },
@@ -2554,7 +2554,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/collection/external-collection/create-external-collection.md",
-      "sha256": "bde027a4de2d54a59e00a96a3fa648843a5946ef66ea532513d82555e4392ef8",
+      "sha256": "78dde6ac6046ff63ea19d81bf98a84539f20703c78ef5e9ed87dbf8c13e6978e",
       "docToken": "zh-create-external-collection",
       "revisionId": null
     },
@@ -2926,7 +2926,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/enable-dynamic-field.md",
-      "sha256": "b27b8cc00863bda80f7806fcae98d799df40c05cbdbdb87cf3582b6bb14963f2",
+      "sha256": "720a8403a3acc5fb1b7fb079c7f86984d5ca4096c0eb5279105d0818dcde733f",
       "docToken": "zh-enable-dynamic-field",
       "revisionId": null
     },
@@ -2950,7 +2950,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/schema/nullable-fields.md",
-      "sha256": "bc4a0e49554e8714b05e3d71661121adec9c861833fed27825d9198590cbb95e",
+      "sha256": "ae6263dece906a2bf9a7647919248a229d48f0ddffb09d2bc44827880c4f251e",
       "docToken": "zh-nullable-fields",
       "revisionId": null
     },
@@ -3088,7 +3088,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/array-filtering-operators.md",
-      "sha256": "1d552aaae653831fcd9d7f25cc16689a8c96e04b096b3caad6f7d3e8a7d6d9e8",
+      "sha256": "93e467abb471ac1814b0fc061aebc2e35825b33ec320e632ed248b9384703408",
       "docToken": "zh-array-filtering-operators",
       "revisionId": null
     },
@@ -3160,7 +3160,7 @@
     },
     {
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/grouping-search.md",
-      "sha256": "10caa67129d2951f52b683a9851a6c6c3a612957c48cecf1b0eb478dcca8a263",
+      "sha256": "a473db24f08af7be9fb3baf3c008534b62bb7e0fca137c872af03c2819b1f7f7",
       "docToken": "zh-grouping-search",
       "revisionId": null
     },

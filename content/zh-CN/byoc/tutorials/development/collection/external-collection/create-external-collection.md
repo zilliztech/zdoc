@@ -365,6 +365,47 @@ export schema="{
 </TabItem>
 </Tabs>
 
+<NextChannel action="include">
+
+### 映射预计算的稀疏向量\{#map-precomputed-sparse-vectors}
+
+External Collection 可以暴露一个稀疏向量字段，其值已在源数据中预计算。将该字段声明为 `SPARSE_FLOAT_VECTOR`，并像处理其他字段一样，使用 `external_field` 将其映射到源列：
+
+```python
+schema.add_field(
+    field_name="sparse_vec",
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field="sparse_vec" # column name in the external data file
+)
+```
+
+只要源文件格式支持，源列可以采用以下任一表示形式存储稀疏向量：
+
+| 表示形式 | 描述 |
+| --- | --- |
+| Arrow `map<index, weight>` | 包含整数索引和浮点权重的 Arrow Map 列。 |
+| Arrow `struct<indices: list<I>, values: list<V>>` | 一个 Struct 列，包含并行的索引列表和权重列表。子列表可以是 `list` 或 `large_list`。 |
+| Binary | 对连续的 `(uint32, float32)` 索引-权重对进行编码的原始字节。无需单独的 `dim`。 |
+
+索引（`I`）的类型可以是 `int32`、`uint32`、`int64` 或 `uint64`，权重（`V`）的类型可以是 `float32` 或 `float64`。
+
+读取外部数据时，系统会将行规范化为按索引升序排列，且不会修改源文件。以下源行会被拒绝：
+
+- 包含重复索引的行。
+- 索引超出 `[0, UINT32_MAX)` 范围的行。
+- 权重为负数或非有限值，或者权重无法表示为 float32 的行。
+- 不包含完整 `(uint32, float32)` 对的二进制行。
+
+Null 处理在整行层面较为宽松，但在行内较为严格：可空字段接受 null 行，空行仍保持为空稀疏向量，而两个子列表均为 null 的非空 Struct 也表示空向量。但是，仅有一个子列表为 null 的 Struct，或列表中包含 null 索引或权重的 Struct，会被拒绝。
+
+<Admonition type="info" icon="📘" title="说明">
+
+- 向已创建的 External Collection 添加稀疏向量字段时，需遵循与其他字段相同的 Schema 演化规则：使用 `external_field` 将其映射，并刷新 Collection。有关 Schema 演化限制，请参阅 [修改 External Collection Schema](./alter-external-collection-schema)。
+
+</Admonition>
+
+</NextChannel>
+
 ## 步骤 3: 创建 Collection\{#step-3-create-a-collection}
 
 将所有字段添加到 Schema 后，您就可以创建 External Collection。

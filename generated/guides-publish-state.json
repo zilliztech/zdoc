@@ -1,37 +1,36 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
-  "dev_baseline_sha": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
-  "route": "guides-only",
+  "last_published_master_sha": "1b667e8af3567adc0aefe3e3bd1ad710bc7871af",
+  "dev_baseline_sha": "7faf6dee626e1337210cfaa2b9e9259bae271ca3",
+  "route": "mixed",
   "sites": {
     "en": {
-      "affected": true,
-      "published": true,
-      "rebuild_all": false,
-      "toc_changed": false,
-      "needs_upstream_milvus_repo": false,
-      "shared_pages": [],
-      "cloud_pages": [
-        "failed-payments-organization-recovery",
-        "marketplace-subscription",
-        "subscribe-on-aws-marketplace-free-trial",
-        "update-payment-method"
-      ],
-      "toc_tree_sha256": "31267d1de0f93237ef9b4ac38a37cf697492101ecfd12cd673cf0035fd5da8e0",
-      "shared_skipped": true,
-      "shared_outcomes": {},
-      "cloud_outcomes": {
-        "reused": 299,
-        "success": 4
-      }
-    },
-    "zh-CN": {
       "affected": false,
       "published": false,
       "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": []
+      "needs_upstream_milvus_repo": false,
+      "shared_pages": [],
+      "cloud_pages": []
+    },
+    "zh-CN": {
+      "affected": true,
+      "published": true,
+      "rebuild_all": false,
+      "toc_changed": false,
+      "localized_pages": [
+        "array-filtering-operators",
+        "create-external-collection",
+        "enable-dynamic-field",
+        "grouping-search",
+        "nullable-fields"
+      ],
+      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
+      "localized_outcomes": {
+        "reused": 362,
+        "success": 5
+      }
     }
   },
-  "updated_at": "2026-12-30T09:46:02.788Z"
+  "updated_at": "2026-12-30T13:47:43.090Z"
 }

@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "f3867968929fefcb65231e0742338827e1146ebc81eac570663c01770d4392b6",
+  "effective_sha256": "9274139d9a86466d4a63d65369f78569b42eafa24aef725272fc1c880506a343",
   "pages": [
     {
       "page": "access-control-overview",
@@ -117,7 +117,7 @@
       "page": "array-filtering-operators",
       "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/array-filtering-operators.json",
-      "output_sha256": "1d552aaae653831fcd9d7f25cc16689a8c96e04b096b3caad6f7d3e8a7d6d9e8"
+      "output_sha256": "93e467abb471ac1814b0fc061aebc2e35825b33ec320e632ed248b9384703408"
     },
     {
       "page": "ascii-folding-filter",
@@ -369,7 +369,7 @@
       "page": "create-external-collection",
       "page_url": "tutorials/development/collection/external-collection/create-external-collection",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json",
-      "output_sha256": "bde027a4de2d54a59e00a96a3fa648843a5946ef66ea532513d82555e4392ef8"
+      "output_sha256": "78dde6ac6046ff63ea19d81bf98a84539f20703c78ef5e9ed87dbf8c13e6978e"
     },
     {
       "page": "create-global-cluster",
@@ -537,7 +537,7 @@
       "page": "enable-dynamic-field",
       "page_url": "tutorials/development/schema/enable-dynamic-field",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json",
-      "output_sha256": "b27b8cc00863bda80f7806fcae98d799df40c05cbdbdb87cf3582b6bb14963f2"
+      "output_sha256": "720a8403a3acc5fb1b7fb079c7f86984d5ca4096c0eb5279105d0818dcde733f"
     },
     {
       "page": "english-analyzer",
@@ -765,7 +765,7 @@
       "page": "grouping-search",
       "page_url": "tutorials/development/search-and-query/grouping-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json",
-      "output_sha256": "10caa67129d2951f52b683a9851a6c6c3a612957c48cecf1b0eb478dcca8a263"
+      "output_sha256": "a473db24f08af7be9fb3baf3c008534b62bb7e0fca137c872af03c2819b1f7f7"
     },
     {
       "page": "grouping-search-with-struct-array",
@@ -1269,7 +1269,7 @@
       "page": "nullable-fields",
       "page_url": "tutorials/development/schema/nullable-fields",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/nullable-fields.json",
-      "output_sha256": "bc4a0e49554e8714b05e3d71661121adec9c861833fed27825d9198590cbb95e"
+      "output_sha256": "ae6263dece906a2bf9a7647919248a229d48f0ddffb09d2bc44827880c4f251e"
     },
     {
       "page": "offline-migration",

@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-30T09:00:04.734Z",
+  "generated_at": "2026-12-30T13:45:54.231Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -8845,7 +8845,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "1d56d563829e0df16dc7e7c8a2988637a478bbb4afb834a01fca19d74dedb878",
+        "inputs_sha256": "5898b0c72b0f0537d24113e10f2ad52a4d4a8da1a7a61d896fb5a53c2f605198",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -10885,7 +10885,7 @@
         "group": "guides",
         "page": "nullable-fields",
         "page_url": "tutorials/development/schema/nullable-fields",
-        "inputs_sha256": "4a88d24c51ca505e8e9990d54948483a54703303f3ef58cc20c073c57c11025e",
+        "inputs_sha256": "00429de1c7ebdd300f878042eb5e9011fba31c1496368033103309a33a62b712",
         "record": "generated/zh-CN/manifests/localized-pages/guides/nullable-fields.json"
       }
     },
@@ -12245,7 +12245,7 @@
         "group": "guides",
         "page": "enable-dynamic-field",
         "page_url": "tutorials/development/schema/enable-dynamic-field",
-        "inputs_sha256": "4e51111a884692c0f3f324abaae34d1c209afdf5e67271c4b042678e170253d6",
+        "inputs_sha256": "29009ebf3a9d5f5257c82a936b2dc0f8480d6752111a8a90060cddcc9389d921",
         "record": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json"
       }
     },
@@ -13556,7 +13556,7 @@
         "group": "guides",
         "page": "create-external-collection",
         "page_url": "tutorials/development/collection/external-collection/create-external-collection",
-        "inputs_sha256": "a0180e5dff4729626d1fe37b69fcd7a4b3fd4e463f6c867d18957b6d5f4f51ba",
+        "inputs_sha256": "5905bae25e89345eb95bd8f625550d29240850d16d611595cb4d1d58e62cb948",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json"
       }
     },
@@ -15931,7 +15931,7 @@
         "group": "guides",
         "page": "array-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
-        "inputs_sha256": "e851c5e9cf32d64b554fe94e9df0d0b6a81da3878188705dd52ce4f3c1593643",
+        "inputs_sha256": "565a42d7546cb623704d098d57a192fad9b4eac3229b68c099f324f8beb81943",
         "record": "generated/zh-CN/manifests/localized-pages/guides/array-filtering-operators.json"
       }
     },
@@ -18846,7 +18846,7 @@
         "group": "guides",
         "page": "create-external-collection",
         "page_url": "tutorials/development/collection/external-collection/create-external-collection",
-        "inputs_sha256": "a0180e5dff4729626d1fe37b69fcd7a4b3fd4e463f6c867d18957b6d5f4f51ba",
+        "inputs_sha256": "5905bae25e89345eb95bd8f625550d29240850d16d611595cb4d1d58e62cb948",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-external-collection.json"
       }
     },
@@ -21886,7 +21886,7 @@
         "group": "guides",
         "page": "grouping-search",
         "page_url": "tutorials/development/search-and-query/grouping-search",
-        "inputs_sha256": "1d56d563829e0df16dc7e7c8a2988637a478bbb4afb834a01fca19d74dedb878",
+        "inputs_sha256": "5898b0c72b0f0537d24113e10f2ad52a4d4a8da1a7a61d896fb5a53c2f605198",
         "record": "generated/zh-CN/manifests/localized-pages/guides/grouping-search.json"
       }
     },
@@ -22015,7 +22015,7 @@
         "group": "guides",
         "page": "array-filtering-operators",
         "page_url": "tutorials/development/search-and-query/filtering/array-filtering-operators",
-        "inputs_sha256": "e851c5e9cf32d64b554fe94e9df0d0b6a81da3878188705dd52ce4f3c1593643",
+        "inputs_sha256": "565a42d7546cb623704d098d57a192fad9b4eac3229b68c099f324f8beb81943",
         "record": "generated/zh-CN/manifests/localized-pages/guides/array-filtering-operators.json"
       }
     },
@@ -23083,7 +23083,7 @@
         "group": "guides",
         "page": "enable-dynamic-field",
         "page_url": "tutorials/development/schema/enable-dynamic-field",
-        "inputs_sha256": "4e51111a884692c0f3f324abaae34d1c209afdf5e67271c4b042678e170253d6",
+        "inputs_sha256": "29009ebf3a9d5f5257c82a936b2dc0f8480d6752111a8a90060cddcc9389d921",
         "record": "generated/zh-CN/manifests/localized-pages/guides/enable-dynamic-field.json"
       }
     },
@@ -23145,7 +23145,7 @@
         "group": "guides",
         "page": "nullable-fields",
         "page_url": "tutorials/development/schema/nullable-fields",
-        "inputs_sha256": "4a88d24c51ca505e8e9990d54948483a54703303f3ef58cc20c073c57c11025e",
+        "inputs_sha256": "00429de1c7ebdd300f878042eb5e9011fba31c1496368033103309a33a62b712",
         "record": "generated/zh-CN/manifests/localized-pages/guides/nullable-fields.json"
       }
     },
