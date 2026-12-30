@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "with-iterators",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
     "en_path": "content/en/guides/tutorials/development/search-and-query/with-iterators.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/with-iterators.json",
-    "file_sha256": "6c2af6dac871513f4a3ebc93008143f16e5f64ae10854c89212a675046ab63c3",
+    "file_sha256": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a",
     "channels": {
       "current_sha256": "698da74ab3e3974b8cd8ca94340ae36dd791cb9444fa6b5950b3c204d51179b4",
-      "next_sha256": "698da74ab3e3974b8cd8ca94340ae36dd791cb9444fa6b5950b3c204d51179b4"
+      "next_sha256": "e6cc7d18c5586d621f696220aff819f130e32fd212824ea60d3f020c6fd25a56"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "6a72e05e842eb2b9bf243048f73aff231c6cd3f7db675bb5efb738f6cd3f428d",
+    "source_sha256": "96cea49986d58cb9d425ee99c7ec9b9839fa3f597a6d94ffea90e9c670681d9a",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:40:36.949Z"
+    "updated_at": "2026-12-29T03:53:52.974Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,7 +34,7 @@
     },
     {
       "anchor": "create-search-iterator",
-      "en_sha256": "e46a0f52330c7dfb7cac6236a4279c3259402a24de957cb5c235cd4be32fd7c3",
+      "en_sha256": "374c8fb3bd0aaeb537e5128e41dbc307b1b73a28b67cd9ca1a96dfda3bd75acf",
       "zh_sha256": "6ff45af9466e4dfde53768593634612edcee151ec18136387ecfbc9a1c9c3059",
       "code_blocks": [
         {
@@ -136,5 +136,31 @@
         }
       ]
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+      "sha256": "6c2af6dac871513f4a3ebc93008143f16e5f64ae10854c89212a675046ab63c3"
+    },
+    "items": [
+      {
+        "id": "52875d515812",
+        "section": "create-searchiterator",
+        "verdict": "partial",
+        "reason": "请确认 Cloud 示例是否适用 metric_type=L2、nprobe=16。中文已使用英文新版的 MilvusClient 接口。英文两版都指定了这些检索参数，中文 Python 示例未设置 search_params。nprobe 用于 IVF 索引，Cloud 通常使用 level 调优。如果适用，更新两版共用的中文示例。如果不适用，先修订英文示例。",
+        "observed_en": {
+          "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+          "sha256": "9039fa4d28c66e0dd8d2973d223b772f26e0ef91388af25f586efb052957142a"
+        },
+        "confirm_via": "github-review",
+        "origin": "rule",
+        "check": {
+          "rule": "search-parameters",
+          "scope": "related",
+          "python_sha256": "76ea5392cdac19a61f1a01e3fb111a14a9cd6a9413a135195e2d6f498e9b3521"
+        },
+        "zh_section_sha256": "6ff45af9466e4dfde53768593634612edcee151ec18136387ecfbc9a1c9c3059"
+      }
+    ]
+  }
 }
