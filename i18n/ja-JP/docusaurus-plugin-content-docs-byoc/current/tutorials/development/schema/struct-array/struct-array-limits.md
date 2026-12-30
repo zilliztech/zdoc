@@ -44,6 +44,8 @@ StructArray の主な制限は以下の通りです。
 
 StructArray スキーマには以下の制限があります。
 
+<NextChannel action="exclude">
+
 | 制限 | 詳細 |
 | --- | --- |
 | Struct はトップレベルのフィールド型ではありません。 | StructArray フィールドは、`datatype=DataType.ARRAY`、`element_type=DataType.STRUCT`、および `struct_schema` を指定して作成します。 |
@@ -55,6 +57,24 @@ StructArray スキーマには以下の制限があります。
 | StructArray 内では関数がサポートされていません。 | StructArray フィールドまたはそのサブフィールドに対してフィールド関数を定義しないでください。 |
 | StructArray フィールドではフィールドプロパティが制限されています。 | StructArray フィールドまたはサブフィールドパスに対する `alter_collection_field()` は、`mmap.enabled`、`field.description`、および `warmup` のみを受け入れます。`max_capacity` や `max_length` などのその他のプロパティは拒否されます。 |
 | サブフィールドではテキスト分析がサポートされていません。 | Struct サブフィールドに `enable_match` または `enable_analyzer` を設定すると拒否されます。テキストインデックスはトップレベルのフィールドに対してのみ構築されます。 |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+| 制限 | 詳細 |
+| --- | --- |
+| Struct はトップレベルのフィールド型ではありません。 | StructArray フィールドは、`datatype=DataType.ARRAY`、`element_type=DataType.STRUCT`、および `struct_schema` を指定して作成します。 |
+| すべての要素が 1 つのスキーマを共有します。 | StructArray フィールド内のすべての Struct 要素は、同じサブフィールドリストとサブフィールドのデータ型に従います。 |
+| `max_capacity` は必須です。 | 1 つのエンティティ内の Struct 要素数は、StructArray フィールドに設定された `max_capacity` を超えてはなりません。 |
+| スカラー `ARRAY` サブフィールドには、サブフィールドごとの `max_capacity` があります。 | スカラー `ARRAY` サブフィールドは内部配列の `max_capacity` を宣言し、内部配列がそのサブフィールドに宣言された容量を超える Struct 要素は Zilliz Cloud によって拒否されます。値はサブフィールド間で一致する必要はありません。この値は 0 より大きく、デフォルト値が 4096 の `proxy.maxArrayCapacity` を超えてはなりません。 |
+| サブフィールドは変更できます。 | 要素レベルの NULL を許容するサブフィールドを追加するか、`chunks[lang]` などのパスを指定してサブフィールドを削除します。StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または関数で使用されているサブフィールドは削除できません。 |
+| ネストされた Struct はサポートされていません。 | Struct には、ネストされた `Struct`、`ArrayOfStruct`、または JSON サブフィールドを含めることはできません。Struct には、ネストが 1 レベルのスカラー `ARRAY` サブフィールドを含めることができます。`ARRAY` サブフィールドにベクトルを格納することはできません。 |
+| StructArray 内では関数がサポートされていません。 | StructArray フィールドまたはそのサブフィールドに対してフィールド関数を定義しないでください。 |
+| StructArray フィールドではフィールドプロパティが制限されています。 | StructArray フィールドまたはサブフィールドパスに対する `alter_collection_field()` は、`mmap.enabled`、`field.description`、および `warmup` のみを受け入れます。`max_capacity` や `max_length` などのその他のプロパティは拒否されます。 |
+| テキスト一致は、スカラー `VARCHAR` サブフィールドでのみ利用できます。 | Milvus v3.0.x と互換性のあるクラスターでは、`enable_analyzer=True` と `enable_match=True` の両方を設定したスカラー `VARCHAR` サブフィールドで `TEXT_MATCH`、`PHRASE_MATCH`、および `TEXT_MATCH_FUZZY` がサポートされます。Zilliz Cloud はテキストインデックスを自動的に構築します。 |
+
+</NextChannel>
 
 スキーマ作成の例については、[StructArray フィールドの作成](./create-struct-array) を参照してください。
 
@@ -189,7 +209,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 - ベクトルサブフィールドを `$[...]` スカラー述語の入力として使用しないでください。
 
-- JSON パス構文、JSON 関数、テキスト一致関数、Geometry / GIS 関数、および Timestamptz 式は、StructArray の要素レベルの述語ではサポートされていません。`array_contains`、`array_contains_any`、`array_contains_all`、および `array_length` は、スカラー `ARRAY` サブフィールドの `$[subfield]` でサポートされ、`$[subfield] is null` / `is not null` はすべてのサブフィールド型でサポートされています。
+- JSON パス構文、JSON 関数、Geometry / GIS 関数、および Timestamptz 式は、StructArray の要素レベルの述語ではサポートされていません。`array_contains`、`array_contains_any`、`array_contains_all`、および `array_length` は、スカラー `ARRAY` サブフィールドの `$[subfield]` でサポートされ、`$[subfield] is null` / `is not null` はすべてのサブフィールド型でサポートされています。
 
 
 - Milvus v3.0.x と互換性のあるクラスターでは、`TEXT_MATCH`、`PHRASE_MATCH`、および `TEXT_MATCH_FUZZY` は、`enable_analyzer=True` および `enable_match=True` を設定したスカラー `VARCHAR` サブフィールドでサポートされています。ネストされた配列サブフィールドではサポートされていません。また、StructArray のテキスト一致サポートより前のバージョンが `VARCHAR` サブフィールドに保存したアナライザーフラグは、アップグレード後も非アクティブのままです。構文および要素ごとの一致のセマンティクスについては、[VARCHAR サブフィールドでのテキスト一致](./struct-array-filtering#text-matching-on-varchar-subfields) を参照してください。

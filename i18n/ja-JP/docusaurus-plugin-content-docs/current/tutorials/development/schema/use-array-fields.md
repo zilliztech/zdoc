@@ -54,7 +54,7 @@ ARRAY フィールドによるデータの格納例を次に示します。
 
 - **デフォルト値**: ARRAY フィールドはデフォルト値をサポートしていません。ただし、`nullable=True` を設定すると配列フィールド全体を `NULL` にできるようにし、`element_nullable=True` を設定すると null でない配列内の個々の要素を `NULL` にできるようにします。詳細は、[Null 許容フィールド](./nullable-fields) および [ARRAY フィールドの Null 許容要素](#nullable-elements-in-array-fields) を参照してください。
 
-- <strong>データ型:</strong> ARRAY フィールド内のすべての要素は同じデータ型である必要があり、そのデータ型は `element_type` パラメーターで定義されます。`element_type` を `VARCHAR` に設定する場合は、各配列要素に許可される最大バイト数を定義する `max_length` も指定する必要があります。`element_type` には、`JSON` を除き、Zilliz Cloud でサポートされている任意のスカラーデータ型を指定できます。`element_type=STRUCT` の場合は、StructArray フィールドを使用し、`struct_schema` を指定してください。詳細は、[StructArray](./create-struct-array) を参照してください。トップレベルの ARRAY フィールドはベクトルやネストされた配列を保持できず、その要素を個別に null にすることもできません。これらの形式は、StructArray フィールド内のサブフィールドでのみ使用できます。
+- <strong>データ型:</strong> ARRAY フィールド内のすべての要素は同じデータ型である必要があり、そのデータ型は `element_type` パラメーターで定義されます。`element_type` を `VARCHAR` に設定する場合は、各配列要素に許可される最大バイト数を定義する `max_length` も指定する必要があります。`element_type` には、`JSON` を除き、Zilliz Cloud でサポートされている任意のスカラーデータ型を指定できます。`element_type=STRUCT` の場合は、StructArray フィールドを使用し、`struct_schema` を指定してください。詳細は、[StructArray](./create-struct-array) を参照してください。トップレベルの ARRAY フィールドはベクトルやネストされた配列を保持できません。Milvus v3.0.x 互換のクラスターでは、単一レベルのスカラー `ARRAY` フィールドで null 要素を許可できます。フィールドの作成時に `element_nullable=True` を設定してください。
 
 - **配列の容量**: ARRAY フィールド内の要素数は、`max_capacity` で指定された、ARRAY の作成時に定義される最大容量以下である必要があります。値は 0 より大きく、デフォルト値が **4096** の `proxy.maxArrayCapacity` を超えてはなりません。
 

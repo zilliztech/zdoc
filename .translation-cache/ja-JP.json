@@ -671,9 +671,9 @@
       "translatedAt": "2026-12-21T10:10:15.167Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/struct-array-limits.md": {
-      "sourceHash": "1fae68d301a4b40c4ed76f59004fce089dc471ba4e1911dfb5c7f313a0bf93ec",
+      "sourceHash": "8aac57a1c4c8caff7517927656bd7d3bc035460a1657bd0c83ddc5926422e127",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "translatedAt": "2026-12-26T08:35:32.146Z"
+      "translatedAt": "2026-12-30T09:47:39.650Z"
     },
     "content/en/byoc/tutorials/development/schema/struct-array/use-array-of-structs.md": {
       "sourceHash": "5e90c69773be868369589eee750f3f3772d40fb07daa48e2f8108400d6cb1306",
@@ -681,9 +681,9 @@
       "translatedAt": "2026-12-21T10:10:15.167Z"
     },
     "content/en/byoc/tutorials/development/schema/use-array-fields.md": {
-      "sourceHash": "1516255f3e3af66c67cdd8af2e89ebf7e2b75274a42f548e03f0ae90d2cf46b7",
+      "sourceHash": "be441a95e11e11f819425628f680a06f724b36b40db6a3a90c11c6e79a27c3c2",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs-byoc/current/tutorials/development/schema/use-array-fields.md",
-      "translatedAt": "2026-12-26T08:35:32.146Z"
+      "translatedAt": "2026-12-30T09:47:39.650Z"
     },
     "content/en/byoc/tutorials/development/schema/use-binary-vector.md": {
       "sourceHash": "5b83025cbbfbda10e5ca01f62eff8a8a0162583b9cc06151cf4ac897b04d5bf9",
@@ -2256,9 +2256,9 @@
       "translatedAt": "2026-12-21T11:27:45.691Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md": {
-      "sourceHash": "87d31b51ccc9e943a837cbb087c2ab305d59839f34ff66ced3a6478c6659de56",
+      "sourceHash": "e589704ff577cb0c6c753a7e901e4100f00f3ad50b3bd09da09d59b74b356fd0",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/struct-array/struct-array-limits.md",
-      "translatedAt": "2026-12-26T09:30:12.966Z"
+      "translatedAt": "2026-12-30T09:47:39.650Z"
     },
     "content/en/guides/tutorials/development/schema/struct-array/use-array-of-structs.md": {
       "sourceHash": "77af8af33db6017c97906c7c3058571372325e530a44c9e3554c4adcf7ea604a",
@@ -2266,9 +2266,9 @@
       "translatedAt": "2026-12-21T11:27:45.691Z"
     },
     "content/en/guides/tutorials/development/schema/use-array-fields.md": {
-      "sourceHash": "d5f77e756561fc2db6c7dbfe027177092b5532d7e79d1be25b50069e9f907107",
+      "sourceHash": "1002c1f6813d601deafbb6df787bc83fcb5675cdb28d9cb129ed2ebc51cda10e",
       "targetPath": "i18n/ja-JP/docusaurus-plugin-content-docs/current/tutorials/development/schema/use-array-fields.md",
-      "translatedAt": "2026-12-26T09:30:12.966Z"
+      "translatedAt": "2026-12-30T09:47:39.650Z"
     },
     "content/en/guides/tutorials/development/schema/use-binary-vector.md": {
       "sourceHash": "9d4f13b4f0233726f319cf222e59f0ab3953a52e796e3fe87ac0d32628ab40b7",

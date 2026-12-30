@@ -44,6 +44,8 @@ StructArray の制限の大半は、StructArray スキーマモデル、ベク�
 
 StructArray スキーマには、次の制限があります。
 
+<NextChannel action="exclude">
+
 | 制限 | 詳細 |
 | --- | --- |
 | Struct はトップレベルのフィールド型ではありません。 | `datatype=DataType.ARRAY`、`element_type=DataType.STRUCT`、および `struct_schema` を指定して StructArray フィールドを作成します。 |
@@ -55,6 +57,24 @@ StructArray スキーマには、次の制限があります。
 | StructArray 内では関数はサポートされていません。 | StructArray フィールドまたはそのサブフィールドにフィールド関数を定義しないでください。 |
 | StructArray フィールドのフィールドプロパティには制限があります。 | StructArray フィールドまたはサブフィールドパスに対する `alter_collection_field()` は、`mmap.enabled`、`field.description`、`warmup` のみを受け入れます。`max_capacity` や `max_length` などの他のプロパティは拒否されます。 |
 | サブフィールドではテキスト分析はサポートされていません。 | Struct サブフィールドに `enable_match` または `enable_analyzer` を設定すると拒否されます。テキストインデックスはトップレベルのフィールドにのみ構築されます。 |
+
+</NextChannel>
+
+<NextChannel action="include">
+
+| 制限 | 詳細 |
+| --- | --- |
+| Struct はトップレベルのフィールド型ではありません。 | `datatype=DataType.ARRAY`、`element_type=DataType.STRUCT`、および `struct_schema` を指定して StructArray フィールドを作成します。 |
+| すべての要素が 1 つのスキーマを共有します。 | StructArray フィールド内のすべての Struct 要素は、同じサブフィールドリストとサブフィールドのデータ型に従います。 |
+| `max_capacity` は必須です。 | 1 つのエンティティ内の Struct 要素数は、StructArray フィールドに設定された `max_capacity` を超えてはなりません。 |
+| スカラー `ARRAY` サブフィールドには、サブフィールドごとの `max_capacity` があります。 | スカラー `ARRAY` サブフィールドは内部配列の `max_capacity` を宣言し、Zilliz Cloud は、内部配列がそのサブフィールドで宣言された容量を超える Struct 要素を拒否します。値はサブフィールド間で一致する必要はありません。値は 0 より大きく、デフォルトが 4096 の `proxy.maxArrayCapacity` を超えてはなりません。 |
+| サブフィールドは変更できます。 | 要素単位で NULL を許容するサブフィールドを追加するか、`chunks[lang]` などのパスでサブフィールドを削除します。StructArray フィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または Function で使用されているサブフィールドは削除できません。 |
+| ネストされた Struct はサポートされていません。 | Struct には、ネストされた `Struct`、`ArrayOfStruct`、JSON サブフィールドを含めることはできません。Struct には、1 レベルのネストを持つスカラー `ARRAY` サブフィールドを含めることができます。`ARRAY` サブフィールドにベクトルを格納することはできません。 |
+| StructArray 内では関数はサポートされていません。 | StructArray フィールドまたはそのサブフィールドにフィールド関数を定義しないでください。 |
+| StructArray フィールドのフィールドプロパティには制限があります。 | StructArray フィールドまたはサブフィールドパスに対する `alter_collection_field()` は、`mmap.enabled`、`field.description`、`warmup` のみを受け入れます。`max_capacity` や `max_length` などの他のプロパティは拒否されます。 |
+| テキストマッチは、スカラー `VARCHAR` サブフィールドでのみ使用できます。 | Milvus v3.0.x と互換性のあるクラスターでは、`enable_analyzer=True` と `enable_match=True` の両方を設定したスカラー `VARCHAR` サブフィールドで `TEXT_MATCH`、`PHRASE_MATCH`、`TEXT_MATCH_FUZZY` がサポートされています。テキストインデックスは Zilliz Cloud によって自動的に構築されます。 |
+
+</NextChannel>
 
 スキーマ作成の例については、[Create a StructArray Field](./create-struct-array) を参照してください。
 
@@ -138,7 +158,7 @@ StructArray フィールドは、デフォルトが 256 のコレクションレ
 
 要素単位で NULL を許容するベクトルサブフィールドは、通常のベクトルメトリクスを使用する要素レベルの検索のみをサポートします。要素単位で NULL を許容するベクトルサブフィールドでは、`MAX_SIM*` メトリクス、EmbeddingList インデックス、EmbeddingList 検索は拒否され、`AUTOINDEX` はそれらに `MAX_SIM*` メトリクスを選択しません。NULL のベクトルは検索に参加しません。要素単位で NULL を許容するサブフィールドまたはスカラー `ARRAY` サブフィールドでは、スカラーインデックスはサポートされていません。
 
-インデックスタイプとメトリクスタイプのサポートマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
+サポートされているインデックスタイプとメトリクスタイプのマトリックスについては、[Index StructArray Fields](./index-struct-array) を参照してください。
 
 ## 検索の制限\{#search-limits}
 
@@ -189,7 +209,7 @@ StructArray のスカラーフィルタリングは、`element_filter` や `MATC
 
 - ベクトルサブフィールドを `$[...]` のスカラー述語入力として使用しないでください。
 
-- StructArray の要素レベル述語では、JSON パス構文、JSON 関数、テキストマッチ関数、Geometry / GIS 関数、Timestamptz 式はサポートされていません。スカラー `ARRAY` サブフィールドでは、`$[subfield]` に対して `array_contains`、`array_contains_any`、`array_contains_all`、`array_length` がサポートされ、すべてのサブフィールド型で `$[subfield] is null` / `is not null` がサポートされています。
+- JSON パス構文、JSON 関数、Geometry / GIS 関数、および Timestamptz 式は、StructArray の要素レベルの述語ではサポートされていません。`array_contains`、`array_contains_any`、`array_contains_all`、および `array_length` は、スカラー `ARRAY` サブフィールドの `$[subfield]` でサポートされ、`$[subfield] is null` / `is not null` はすべてのサブフィールド型でサポートされています。
 
 
 - Milvus v3.0.x と互換性のあるクラスターでは、`TEXT_MATCH`、`PHRASE_MATCH`、`TEXT_MATCH_FUZZY` は、`enable_analyzer=True` と `enable_match=True` を設定したスカラー `VARCHAR` サブフィールドでサポートされています。ネストされた配列サブフィールドではサポートされていません。また、StructArray のテキストマッチサポート以前のバージョンが `VARCHAR` サブフィールドに保存したアナライザーフラグは、アップグレード後も非アクティブのままです。構文と要素ごとのマッチングセマンティクスについては、[Text matching on VARCHAR subfields](./struct-array-filtering#text-matching-on-varchar-subfields) を参照してください。
