@@ -16,6 +16,7 @@ displayed_sidebar: default
 
 ---
 
+import Admonition from '@theme/Admonition';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -35,6 +36,12 @@ RRF Ranker 专为混合搜索场景而设计，在这些场景中，你可以平
 | 专家建议 | 整合多个专家系统的建议 | 当不同系统使用不可比的评分方法时，创建共识排名 |
 
 如果您的混合搜索应用程序需要在不分配明确权重的情况下民主地平衡多个搜索路径，RRF Ranker 是您的理想选择。
+
+<NextChannel action="include">
+
+如果某些搜索路径比其他路径更可靠，但它们的原始分数不可比较，您仍然可以按排名融合结果，并为每条路径分配各自的权重。详情请参阅 [为搜索路径分配权重](./reranking-rrf#assign-weights-to-search-paths)。若要合并各路径的分数而不是排名，请使用 [Weighted Ranker](./reranking-weighted-reranker)。
+
+</NextChannel>
 
 ## RRF Ranker 工作机制\{#mechanism-of-rrf-ranker}
 
@@ -142,6 +149,8 @@ CreateCollectionReq.Function rerank = CreateCollectionReq.Function.builder()
 
 <TabItem value='go'>
 
+<NextChannel action="exclude">
+
 ```go
 import "github.com/milvus-io/milvus/client/v3/entity"
 
@@ -158,9 +167,23 @@ rerank := entity.NewFunction().
     WithParam("k", 100)
 ```
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```go
+import "github.com/milvus-io/milvus/client/v3/milvusclient"
+
+rerank := milvusclient.NewRRFReranker().WithK(100)
+```
+
+</NextChannel>
+
 </TabItem>
 
 <TabItem value='rust'>
+
+<NextChannel action="exclude">
 
 ```rust
 let rerank = Function::new()
@@ -174,15 +197,42 @@ let rerank = Function::new()
     .param("k", "100");
 ```
 
+</NextChannel>
+
+<NextChannel action="include">
+
+```rust
+use milvus::v2::prelude::*;
+
+let rerank = RRFRerank::new().k(100);
+```
+
+</NextChannel>
+
 </TabItem>
 
 <TabItem value='c++'>
+
+<NextChannel action="exclude">
 
 ```c++
 auto rerank = std::make_shared<milvus::Function>("rrf", milvus::FunctionType::RERANK);
 rerank->AddParam("reranker", "rrf");
 rerank->AddParam("k", "100");
 ```
+
+</NextChannel>
+
+<NextChannel action="include">
+
+```cpp
+#include <memory>
+#include "milvus/MilvusClientV2.h"
+
+auto rerank = std::make_shared<milvus::RRFRerank>(100);
+```
+
+</NextChannel>
 
 </TabItem>
 
@@ -240,8 +290,221 @@ functions='[
 | `name` | 是 | 此函数的唯一标识符 | `"rrf"` |
 | `input_field_names` | 是 | 要应用该函数的向量字段列表（对于RRF Ranker 而言必须为空） | [] |
 | `function_type` | 是 | 要调用的函数类型；使用 `RERANK` 来指定重排序策略 | `FunctionType.RERANK` |
-| `params.reranker` | 是 | 指定要使用的重排序方法。<br/>必须设置为`rrf`才能使用RRF Ranker。 | `"加权的"` |
+| `params.reranker` | 是 | 指定要使用的重排序方法。<br/>必须设置为`rrf`才能使用RRF Ranker。 | `"rrf"` |
 | `params.k` | 否 | 平滑参数，用于控制文档排名的影响；较高的 `k` 会降低对高排名的敏感度。范围：(0, 16384)；默认值：`60`。<br/>详情请参考[ RRF排序器的机制](./reranking-rrf#mechanism-of-rrf-ranker)。 | `100` |
+
+<NextChannel action="include">
+
+### 为搜索路径分配权重\{#assign-weights-to-search-paths}
+
+设置 `params.weights`，让每条搜索路径对融合排名产生不同的影响。每个文档的分数变为 `score(d) = Σ weights[i] / (k + rank_i(d))`。位置 *i* 处的值适用于混合搜索调用中的第 *i* 个搜索请求，顺序与您传入请求的顺序一致。每个权重的取值范围必须为 0 到 1（含），并且必须为每个搜索请求恰好提供一个权重；否则，请求将因参数错误而失败。权重不会被归一化，也不需要总和为 1。权重为 `0` 会移除该路径对分数的贡献，但其结果仍可能出现在合并结果中。如果省略 `weights`，每条路径的权重都为 1，这就是经典 RRF。
+
+<Admonition type="info" icon="📘" title="说明">
+
+Weighted RRF 要求集群兼容 Milvus v3.0.x 或 Milvus v2.6.x。更早版本会忽略 `weights` 参数，且不会返回错误，并使用经典 RRF 对结果进行排名。
+
+</Admonition>
+
+例如，将权重 `[0.3, 0.7]` 应用于上面的 [稀疏-稠密示例](./reranking-rrf#example-of-rrf-ranker)，并将 `k` 设置为 60。稀疏请求先传入，因此 `0.3` 应用于稀疏搜索，而 `0.7` 应用于稠密搜索：
+
+<table>
+   <tr>
+     <th><p><strong>ID</strong></p></th>
+     <th><p><strong>排名（稀疏）</strong></p></th>
+     <th><p><strong>排名（稠密）</strong></p></th>
+     <th><p><strong>最终分数</strong></p></th>
+   </tr>
+   <tr>
+     <td><p>101</p></td>
+     <td><p>1</p></td>
+     <td><p>2</p></td>
+     <td><p>0.3/(60+1)+0.7/(60+2) = 0.01620836</p></td>
+   </tr>
+   <tr>
+     <td><p>198</p></td>
+     <td><p>4</p></td>
+     <td><p>1</p></td>
+     <td><p>0.3/(60+4)+0.7/(60+1) = 0.01616291</p></td>
+   </tr>
+   <tr>
+     <td><p>175</p></td>
+     <td><p>5</p></td>
+     <td><p>4</p></td>
+     <td><p>0.3/(60+5)+0.7/(60+4) = 0.01555288</p></td>
+   </tr>
+   <tr>
+     <td><p>110</p></td>
+     <td><p>N/A</p></td>
+     <td><p>3</p></td>
+     <td><p>0.7/(60+3) = 0.01111111</p></td>
+   </tr>
+   <tr>
+     <td><p>250</p></td>
+     <td><p>N/A</p></td>
+     <td><p>5</p></td>
+     <td><p>0.7/(60+5) = 0.01076923</p></td>
+   </tr>
+   <tr>
+     <td><p>203</p></td>
+     <td><p>2</p></td>
+     <td><p>N/A</p></td>
+     <td><p>0.3/(60+2) = 0.00483871</p></td>
+   </tr>
+   <tr>
+     <td><p>150</p></td>
+     <td><p>3</p></td>
+     <td><p>N/A</p></td>
+     <td><p>0.3/(60+3) = 0.00476190</p></td>
+   </tr>
+</table>
+
+在 topK=5 的情况下，仅出现在稠密结果中的 ID 110 和 250 会取代最终结果中的 ID 203 和 150。
+
+要创建加权 RRF Ranker，请将 `weights` 添加到 ranker 参数中，然后在[混合搜索](./reranking-rrf#apply-to-hybrid-search)中传入配置好权重的 Ranker。如果调用示例中直接创建了未加权的 Ranker，请将其替换为下方对应语言的加权 Ranker。对于 cURL，请将该对象作为混合搜索请求的 `rerank` 值：
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+from pymilvus import Function, FunctionType
+
+ranker = Function(
+    name="rrf",
+    input_field_names=[], # Must be an empty list
+    function_type=FunctionType.RERANK,
+    params={
+        "reranker": "rrf",
+        "k": 100,
+        "weights": [0.3, 0.7]  # One weight per search request, in request order
+    }
+)
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+import io.milvus.common.clientenum.FunctionType;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+
+CreateCollectionReq.Function rerank = CreateCollectionReq.Function.builder()
+        .name("rrf")
+        .functionType(FunctionType.RERANK)
+        .param("reranker", "rrf")
+        .param("k", "100")
+        .param("weights", "[0.3, 0.7]")
+        .build();
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+import "github.com/milvus-io/milvus/client/v3/milvusclient"
+
+rerank := milvusclient.NewRRFReranker().WithK(100).WithWeights([]float64{0.3, 0.7})
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+use milvus::v2::prelude::*;
+
+// Hybrid search reads RRF settings from the strategy and params keys
+let rerank = Function::new()
+    .name("rrf")
+    .function_type(FunctionType::Rerank)
+    .param("strategy", "rrf")
+    .param("params", r#"{"k": 100, "weights": [0.3, 0.7]}"#);
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+#include <memory>
+#include "milvus/MilvusClientV2.h"
+
+// Hybrid search reads RRF settings from the strategy and params keys
+auto rerank = std::make_shared<milvus::Function>("rrf", milvus::FunctionType::RERANK);
+rerank->AddParam("strategy", "rrf");
+rerank->AddParam("params", R"({"k": 100, "weights": [0.3, 0.7]})");
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+import { FunctionType } from "@zilliz/milvus2-sdk-node";
+
+const ranker = {
+  name: "rrf",
+  input_field_names: [],
+  type: FunctionType.RERANK,
+  params: {
+    reranker: "rrf",
+    k: 100,
+    weights: [0.3, 0.7],
+  },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+using System.Collections.Generic;
+using Milvus.Client.V2.Types;
+
+var rerank = new WeightedRrfReranker();
+
+// RrfReranker does not accept weights, so implement IReranker.
+// Hybrid search reads RRF settings from the strategy and params keys.
+sealed class WeightedRrfReranker : IReranker
+{
+    public IReadOnlyList<KeyValuePair<string, string>> ToRankParams() => new[]
+    {
+        new KeyValuePair<string, string>("strategy", "rrf"),
+        new KeyValuePair<string, string>("params", "{\"k\": 100, \"weights\": [0.3, 0.7]}")
+    };
+
+    public FunctionScore? ToFunctionScore() => null;
+}
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+"rerank": {
+    "strategy": "rrf",
+    "params": {
+        "k": 100,
+        "weights": [0.3, 0.7]
+    }
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+<Admonition type="info" icon="📘" title="说明">
+
+请以上述形式传入权重。除 Go SDK 中的 `WithWeights` 之外，各 SDK 的 RRF 辅助类都没有 weights 选项；通过通用参数方法添加到这些辅助类中的权重会被忽略，且不会报错。
+
+</Admonition>
+
+</NextChannel>
 
 ### 在混合搜索中使用\{#apply-to-hybrid-search}
 

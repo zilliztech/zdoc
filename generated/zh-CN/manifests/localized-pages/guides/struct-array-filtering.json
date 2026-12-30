@@ -5,8 +5,8 @@
   "page": "struct-array-filtering",
   "page_url": "tutorials/development/search-and-query/filtering/struct-array-filtering",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "4cfbd1dbb5f0d8c167fb99ca69600fe834bb7367",
+    "dev_commit": "e716d6d31aff5a244b9fc2ce2b238e5c63289ba8",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-filtering/.baseline.json",
-        "sha256": "a2230215552476fd3491637f9fa55acafe4c2bcbc70c830670a9284ca0b8676f"
+        "sha256": "a602913274206bc8f6c3c123b6bc308719e343afe7a3f497fb62054d442a156d"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-filtering/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-filtering/source.md",
-        "sha256": "fefaf9d9208da1073f23630c15e35985364d41e9a24340c55b5f634d64b42bbe"
+        "sha256": "6391f4fd22a6379bc959bd07a23cc7a2ee55b763ccff8f760aa23eed21d9469f"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/struct-array-filtering.md",
-    "sha256": "2ae4f5ca2fbf8b8c680ced8c597927673072fcf2721694c9c87cb492a121b757"
+    "sha256": "f6c5b487e91fbecc17cb8e6bce149ed4a3fd54308da0cd111f7c292c3bc9e03f"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/search-and-query/filtering/struct-array-filtering.md",
-      "sha256": "2ae4f5ca2fbf8b8c680ced8c597927673072fcf2721694c9c87cb492a121b757"
+      "sha256": "f6c5b487e91fbecc17cb8e6bce149ed4a3fd54308da0cd111f7c292c3bc9e03f"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/search-and-query/filtering/struct-array-filtering.md",
-      "sha256": "e0c8dbdaedeb6f9da8db65c579a4ecb1a308a5ea820fbb9a15abbe02ede137f1"
+      "sha256": "990b5ab48ee0fc7edb3aafd3d7d3472f37da70a5724c3196cce2387d2922f6ff"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52761537806",
   "reference_record_id": "toc45a2199cf721a697e316560a"
 }

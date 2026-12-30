@@ -5,8 +5,8 @@
   "page": "reranking-rrf",
   "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "4cfbd1dbb5f0d8c167fb99ca69600fe834bb7367",
+    "dev_commit": "e716d6d31aff5a244b9fc2ce2b238e5c63289ba8",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/reranking-rrf/.baseline.json",
-        "sha256": "98b523a780b9818bbce62991d119958a83267c3385ca6765f33d9eb78e79a2f9"
+        "sha256": "bfb324bc1aa95ce2b83bac0d9bd8d3c965666d29ffae5b934bc48929cded88ef"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/reranking-rrf/page.yaml",
@@ -22,7 +22,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/reranking-rrf/source.md",
-        "sha256": "f521669918c2eb0c822cba0c6744a0c1c94cfde867dc3ca29d19da9b61a7aefa"
+        "sha256": "9709c246264f0b874bb5952b2aa18dc50edee1acb74b7a3e14a05b52b1095b33"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,21 +32,21 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
-    "sha256": "f805dba001f259da5ceb447b0bd5dc3ea3fca8e538bebe8156de8a2fa72db744"
+    "sha256": "f9c30b5947d4bb21b2e4de3da5e4726cb2812994e421806bbad7b39830ce1753"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
-      "sha256": "f805dba001f259da5ceb447b0bd5dc3ea3fca8e538bebe8156de8a2fa72db744"
+      "sha256": "f9c30b5947d4bb21b2e4de3da5e4726cb2812994e421806bbad7b39830ce1753"
     },
     {
       "manual": "guides-byoc",
       "path": "content/zh-CN/byoc/tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf.md",
-      "sha256": "ac363131df481d1933653f8ca4d637f1fecf65a94bd50e2a02a696b79bf32ba0"
+      "sha256": "cb5816391b801e8ff4784acd59fd70e578281b25cbf6e699aa1a1910b80480a9"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52761537806",
   "reference_record_id": "tocd3c7b3957625aef84a161bab"
 }

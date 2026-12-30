@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "9274139d9a86466d4a63d65369f78569b42eafa24aef725272fc1c880506a343",
+  "effective_sha256": "068f76e972f0b0f4eaf563b2cd4cf9ed192d08dc1348c7ad2e9f1b22711ae075",
   "pages": [
     {
       "page": "access-control-overview",
@@ -1611,7 +1611,7 @@
       "page": "reranking-rrf",
       "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/reranking-rrf.json",
-      "output_sha256": "f805dba001f259da5ceb447b0bd5dc3ea3fca8e538bebe8156de8a2fa72db744"
+      "output_sha256": "f9c30b5947d4bb21b2e4de3da5e4726cb2812994e421806bbad7b39830ce1753"
     },
     {
       "page": "reranking-weighted-reranker",
@@ -1767,7 +1767,7 @@
       "page": "single-vector-search",
       "page_url": "tutorials/development/search-and-query/single-vector-search",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json",
-      "output_sha256": "ad1da022541f13ffea64cbb917c7095d643657f6571f4fe2ed431c0ee716a842"
+      "output_sha256": "2196c7003a6c03314f91ef26b28f83eb55a8f27738c5757fe884450f879945ee"
     },
     {
       "page": "slow-log-reference",
@@ -1827,7 +1827,7 @@
       "page": "struct-array-filtering",
       "page_url": "tutorials/development/search-and-query/filtering/struct-array-filtering",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/struct-array-filtering.json",
-      "output_sha256": "2ae4f5ca2fbf8b8c680ced8c597927673072fcf2721694c9c87cb492a121b757"
+      "output_sha256": "f6c5b487e91fbecc17cb8e6bce149ed4a3fd54308da0cd111f7c292c3bc9e03f"
     },
     {
       "page": "struct-array-limits",
@@ -1875,7 +1875,7 @@
       "page": "thai-tokenizer",
       "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json",
-      "output_sha256": "f1c2a52726511c684e2cfd51d19059f42788f7f350999f75a600af205089dc0c"
+      "output_sha256": "299d35b654b2798164dbad24b219141977c6055d6a047ec19e82d4dc067a95b0"
     },
     {
       "page": "trie-index-type",
@@ -1959,7 +1959,7 @@
       "page": "use-bulkwriter",
       "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json",
-      "output_sha256": "bce90cbef8d958d75cefc9b8ac4f28c123853697d770aa470c32333689f59524"
+      "output_sha256": "43a36d8057afd574869c0d674999cc2f4908632826dddc4ebc8c3f39590c5d1c"
     },
     {
       "page": "use-collection-from-a-dedicated-cluster-as-data-source",

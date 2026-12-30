@@ -115,7 +115,132 @@ analyzerParams='{
 </TabItem>
 </Tabs>
 
+<NextChannel action="exclude">
+
 `thai` 分词器没有可配置参数。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+`thai` 分词器在兼容 Milvus v3.0.x 的集群上通过 `tokenizer` 的对象形式接受一个可选的 `position_mode` 参数。可选值：
+
+- `"char"`（默认）：词元位置按 Unicode 字符计数，包括分词器在输出中跳过的空白字符和标点符号片段。因此，短语匹配和邻近匹配会表现得就像被跳过的字符在文本中占据其位置一样。
+- `"token"`：词元位置仅统计输出的单词词元。被跳过的空白字符和标点符号片段既不产生词元，也不占据位置。
+
+任何其他值都无法通过 Schema 验证。
+
+<Tabs groupId="code" defaultValue='python' values={[{"label":"Python","value":"python"},{"label":"Java","value":"java"},{"label":"Go","value":"go"},{"label":"Rust","value":"rust"},{"label":"C++","value":"c++"},{"label":"NodeJS","value":"javascript"},{"label":"CSharp","value":"csharp"},{"label":"cURL","value":"bash"}]}>
+
+<TabItem value='python'>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token",
+    }
+}
+```
+
+</TabItem>
+
+<TabItem value='java'>
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "thai");
+    put("position_mode", "token");
+}});
+```
+
+</TabItem>
+
+<TabItem value='go'>
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":          "thai",
+        "position_mode": "token",
+    },
+}
+```
+
+</TabItem>
+
+<TabItem value='rust'>
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token"
+    }
+});
+```
+
+</TabItem>
+
+<TabItem value='c++'>
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "thai"},
+        {"position_mode", "token"},
+    }}
+};
+```
+
+</TabItem>
+
+<TabItem value='javascript'>
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "thai",
+        "position_mode": "token",
+    },
+};
+```
+
+</TabItem>
+
+<TabItem value='csharp'>
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "thai",
+        ["position_mode"] = "token"
+    }
+};
+```
+
+</TabItem>
+
+<TabItem value='bash'>
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "thai",
+    "position_mode": "token"
+  }
+}'
+```
+
+</TabItem>
+
+</Tabs>
+
+</NextChannel>
 
 该分词器可与一个或多个过滤器配合使用。例如，以下配置将 `thai` 分词器与 `lowercase` 和 `decimaldigit` 过滤器搭配使用：
 
@@ -217,6 +342,8 @@ analyzerParams='{
 
 该分词器具有以下行为：
 
+<NextChannel action="exclude">
+
 - **泰语分词**：无需依赖空白字符，将泰语文本切分为词元。
 
 - **空白字符和标点符号过滤**：过滤掉仅含空白字符或标点符号的片段。这与 `icu` 分词器不同，后者可以将标点符号和空格保留为词元。
@@ -226,6 +353,22 @@ analyzerParams='{
 - **仅分词器**：不将词元转为小写、不规范化 Unicode 数字，也不移除停用词。如需执行这些步骤，请添加过滤器或使用内置的 `thai` Analyzer。
 
 - **位置语义**：采用基于字符的词元位置，并计入跳过的空白字符和标点符号，从而使短语匹配和邻近匹配行为与其他非拉丁文字分词器保持一致。
+
+</NextChannel>
+
+<NextChannel action="include">
+
+**泰语分词**：无需依赖空白字符，将泰语文本切分为词元。
+
+**空白字符和标点符号过滤**：过滤掉仅含空白字符或标点符号的片段。这与 [`icu`](./icu-tokenizer) 分词器不同，后者可以将标点符号和空格保留为词元。
+
+**混合文字文本**：在泰语/英语混合文本中输出拉丁字母单词词元。
+
+**仅分词器**：不将词元转为小写、不规范化 Unicode 数字，也不移除停用词。如需执行这些步骤，请添加过滤器或使用内置的 [`thai`](./thai-analyzer) Analyzer。
+
+**位置语义**：默认采用基于字符的词元位置，并计入跳过的空白字符和标点符号，从而使短语匹配和邻近匹配行为与其他非拉丁文字分词器保持一致。如需改为仅统计单词词元，请将 `position_mode` 设置为 `"token"`；请参阅 [配置](#configuration)。
+
+</NextChannel>
 
 定义 `analyzer_params` 后，在定义 Collection Schema 时，可以将该 Analyzer 应用于 `VARCHAR` 字段。有关详细信息，请参阅[使用示例](./analyzer-overview)。
 

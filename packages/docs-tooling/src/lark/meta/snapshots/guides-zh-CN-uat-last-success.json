@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-30T13:45:54.231Z",
+  "generated_at": "2026-12-30T13:57:38.776Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -2567,7 +2567,7 @@
         "group": "guides",
         "page": "use-bulkwriter",
         "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
-        "inputs_sha256": "518119e475ccc34c11e340dff1bad9f8a0528a7faf9515c52627154851464a2d",
+        "inputs_sha256": "c6c3639c58025f466f02ce210659896ed49f570754612ff200abde1d87d45720",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json"
       }
     },
@@ -4625,7 +4625,7 @@
         "group": "guides",
         "page": "struct-array-filtering",
         "page_url": "tutorials/development/search-and-query/filtering/struct-array-filtering",
-        "inputs_sha256": "d7bba1f618268af34f0cab8ccbe941e36ef00300a203e1006903abf86b1bec48",
+        "inputs_sha256": "795e7065bd63f1acbd1d992c782ab185e879760eb20c5b3c5926f4a8e90fdd9f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/struct-array-filtering.json"
       }
     },
@@ -6905,7 +6905,7 @@
         "group": "guides",
         "page": "thai-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
-        "inputs_sha256": "0cde49cc2f753611924645ad0513ea60e60b2c70334c4cabd9cbdeb5385480f9",
+        "inputs_sha256": "d5a6744d660c38ec291a6b50f4260925fb4067f44f0ea02044577fcaf77bf3b7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json"
       }
     },
@@ -11110,7 +11110,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "c795c4d63555929cdb3e10c695c81920ae08680e6b9cbfad2432a3e71cd9487b",
+        "inputs_sha256": "bd57f169a1caa1f2ee1f2b112e711548c08b73323c17636ee242ece63896be1a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -14539,7 +14539,7 @@
         "group": "guides",
         "page": "reranking-rrf",
         "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
-        "inputs_sha256": "92aa5491e25b2d69d4537f230fc4c16959762fedd7d08b38b519c7a39ad44695",
+        "inputs_sha256": "30b20fb5cf7702b18f872ebac03c59d81d82f4c78c80c409660155f44b258fe9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/reranking-rrf.json"
       }
     },
@@ -18239,7 +18239,7 @@
         "group": "guides",
         "page": "use-bulkwriter",
         "page_url": "tutorials/development/data-import/prepare-data-import/use-bulkwriter",
-        "inputs_sha256": "518119e475ccc34c11e340dff1bad9f8a0528a7faf9515c52627154851464a2d",
+        "inputs_sha256": "c6c3639c58025f466f02ce210659896ed49f570754612ff200abde1d87d45720",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-bulkwriter.json"
       }
     },
@@ -18774,7 +18774,7 @@
         "group": "guides",
         "page": "single-vector-search",
         "page_url": "tutorials/development/search-and-query/single-vector-search",
-        "inputs_sha256": "c795c4d63555929cdb3e10c695c81920ae08680e6b9cbfad2432a3e71cd9487b",
+        "inputs_sha256": "bd57f169a1caa1f2ee1f2b112e711548c08b73323c17636ee242ece63896be1a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/single-vector-search.json"
       }
     },
@@ -19999,7 +19999,7 @@
         "group": "guides",
         "page": "reranking-rrf",
         "page_url": "tutorials/development/function/reranking-functions/hybrid-search-rerankers/reranking-rrf",
-        "inputs_sha256": "92aa5491e25b2d69d4537f230fc4c16959762fedd7d08b38b519c7a39ad44695",
+        "inputs_sha256": "30b20fb5cf7702b18f872ebac03c59d81d82f4c78c80c409660155f44b258fe9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/reranking-rrf.json"
       }
     },
@@ -22170,7 +22170,7 @@
         "group": "guides",
         "page": "struct-array-filtering",
         "page_url": "tutorials/development/search-and-query/filtering/struct-array-filtering",
-        "inputs_sha256": "d7bba1f618268af34f0cab8ccbe941e36ef00300a203e1006903abf86b1bec48",
+        "inputs_sha256": "795e7065bd63f1acbd1d992c782ab185e879760eb20c5b3c5926f4a8e90fdd9f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/struct-array-filtering.json"
       }
     },
@@ -22201,7 +22201,7 @@
         "group": "guides",
         "page": "thai-tokenizer",
         "page_url": "tutorials/development/analyzer/analyzer-tokenizers/thai-tokenizer",
-        "inputs_sha256": "0cde49cc2f753611924645ad0513ea60e60b2c70334c4cabd9cbdeb5385480f9",
+        "inputs_sha256": "d5a6744d660c38ec291a6b50f4260925fb4067f44f0ea02044577fcaf77bf3b7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/thai-tokenizer.json"
       }
     },

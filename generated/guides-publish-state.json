@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "1b667e8af3567adc0aefe3e3bd1ad710bc7871af",
-  "dev_baseline_sha": "7faf6dee626e1337210cfaa2b9e9259bae271ca3",
-  "route": "mixed",
+  "last_published_master_sha": "4cfbd1dbb5f0d8c167fb99ca69600fe834bb7367",
+  "dev_baseline_sha": "e716d6d31aff5a244b9fc2ce2b238e5c63289ba8",
+  "route": "guides-only",
   "sites": {
     "en": {
       "affected": false,
@@ -19,11 +19,11 @@
       "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "array-filtering-operators",
-        "create-external-collection",
-        "enable-dynamic-field",
-        "grouping-search",
-        "nullable-fields"
+        "reranking-rrf",
+        "single-vector-search",
+        "struct-array-filtering",
+        "thai-tokenizer",
+        "use-bulkwriter"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
@@ -32,5 +32,5 @@
       }
     }
   },
-  "updated_at": "2026-12-30T13:47:43.090Z"
+  "updated_at": "2026-12-30T13:59:26.042Z"
 }
