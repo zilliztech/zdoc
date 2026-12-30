@@ -13,6 +13,7 @@ const PRODUCTION_QUEUE_OWNERS = Object.freeze(new Map([
   ['recover-translation.yml', {conditional: true, expectedGroup: "${{ format('translation-recovery-readonly-{0}', github.run_id) }}"}],
   ['publish-translation.yml', {conditional: false}],
   ['sync-master-tooling-to-dev.yml', {conditional: false}],
+  ['sync-dev-to-release.yml', {conditional: false}],
   ['repair-fetch-dev.yml', {conditional: false}],
 ]))
 const TOP_LEVEL_WRITER_INVENTORY = Object.freeze(new Map([
@@ -2383,6 +2384,27 @@ function validateWorkflowPolicies(directory = workflowDirectory, options = {}) {
           siteValidationJob?.env?.TOC_TESTS_RESULT !== '${{ needs.toc_tests.result }}' ||
           !siteValidationRuns.includes('"$TOC_TESTS_RESULT"')) {
         errors.push(`${file}: toc_tests must stay gated by classify.outputs.toc_tests and wired into site_validation`)
+      }
+    }
+
+    if (file === 'sync-dev-to-release.yml') {
+      const observer = workflow.jobs?.observe
+      const checkout = observer?.steps?.[0]
+      const expected = ['sync master tooling to dev', 'fetch lark docs', 'publish translation']
+      if (JSON.stringify(workflow.on?.workflow_run?.workflows) !== JSON.stringify(expected) ||
+          JSON.stringify(workflow.on?.workflow_run?.branches) !== '["master"]' ||
+          JSON.stringify(workflow.on?.workflow_run?.types) !== '["completed"]' ||
+          Object.keys(workflow.on || {}).sort().join(',') !== 'workflow_dispatch,workflow_run' ||
+          Object.keys(workflow.on?.workflow_dispatch?.inputs || {}).join() !== 'run_ids' ||
+          Object.keys(workflow.jobs || {}).join() !== 'observe' || observer?.permissions ||
+          Object.keys(workflow.permissions || {}).sort().join(',') !== 'actions,contents,pull-requests' ||
+          Object.values(workflow.permissions || {}).some(value => value !== 'read') ||
+          checkout?.uses !== 'actions/checkout@v5' || checkout?.with?.ref !== '${{ github.sha }}' ||
+          checkout?.with?.['persist-credentials'] !== false || checkout?.with?.['fetch-depth'] !== 0 ||
+          !observer?.if?.includes("github.ref == 'refs/heads/master'") ||
+          !observer?.steps?.some(step => step.run === 'node scripts/docs-workflow/release-sync-actions.js') ||
+          /secrets\s*[.\[]|github\.event\.workflow_run\.head_sha/.test(source)) {
+        errors.push(`${file}: release observation requires trusted master tooling and read-only source evidence`)
       }
     }
 
