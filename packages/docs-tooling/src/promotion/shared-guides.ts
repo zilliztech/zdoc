@@ -81,6 +81,10 @@ interface Page {
   invalid?: string
 }
 
+function matchesOutput(target: Page['targets'][number], output: SharedReceipt['outputs'][number]) {
+  return target.manual === output.manual && (output.path === target.path || output.path === target.path + 'x')
+}
+
 // A receipt includes the whole batch. Only this page and common configuration
 // are authoritative here, even when an unrelated commit advanced master.
 function checkInputs(item: Page, receipt: SharedReceipt, original?: (sha: string) => Page | undefined):
@@ -97,6 +101,10 @@ function checkInputs(item: Page, receipt: SharedReceipt, original?: (sha: string
   const recorded = original ? original(zdoc.commit) : item
   if (!recorded || recorded.invalid) {
     return { status: 'unverified', reason: '回执中的共享指南来源无法核实' }
+  }
+  // The TOC can narrow product scope without changing any page input.
+  if (original && !recorded.targets.some(target => matchesOutput(target, receipt.outputs[0]))) {
+    return { status: 'unverified', reason: '回执中的产品或发布路径与源版本的目录不符' }
   }
   const proof = upstream.files.find(file => file.path === recorded.source)
   if (!proof?.current || !proof.next || (upstream.current === upstream.next && proof.current !== proof.next)) {
@@ -131,7 +139,8 @@ function productReceipt(raw: SharedReceipt, page: string, manual: string) {
 
 function views(item: Page, dev: Map<string, string>, raw: SharedReceipt | undefined, scopeFor: (manual: string) => Scope,
   original?: (sha: string) => Page | undefined): Evidence[] {
-  return item.targets.map(({ manual, path }): Evidence => {
+  return item.targets.map((entry): Evidence => {
+    const { manual, path } = entry
     const scope = scopeFor(manual)
     const target = { product: manual === 'guides' ? 'SaaS' : 'BYOC', language: 'en', path }
     const unverified = (reason: string): Evidence => ({ ...target, status: 'unverified', reason })
@@ -141,7 +150,7 @@ function views(item: Page, dev: Map<string, string>, raw: SharedReceipt | undefi
     try {
       const receipt = productReceipt(raw, item.page, manual)
       const [output] = receipt.outputs
-      if (output.path !== path && output.path !== path + 'x') return unverified('产品发布路径与回执不符')
+      if (!matchesOutput(entry, output)) return unverified('产品发布路径与回执不符')
       target.path = output.path
       const text = dev.get(output.path)
       if (!text || sha256Hex(text) !== output.sha256) return unverified('发布文件缺失或摘要与回执不符')

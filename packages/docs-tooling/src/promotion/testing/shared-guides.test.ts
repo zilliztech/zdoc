@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { symlinkSync } from 'node:fs'
+import { readFileSync, symlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { sha256Hex } from '../../cloud-docs/core/types.ts'
@@ -62,7 +62,16 @@ function fixture({ next = 'b'.repeat(40), transform = '', content = '', channel 
     return commit({ [saas]: shell + body, [byoc]: shell + plain, [record]: JSON.stringify(receipt), ...overrides })
   }
   const scan = (dev: string, pin = master) => scanSharedGuides(root, pin, dev)
-  return { root, commit, receipt, publish, scan, files, master }
+  const query = async (selected: string, output: string, deployed = output) => {
+    const routes = ['/docs/sample', '/docs/byoc/sample']
+    const result = await guideStatus(root, ['--master', selected, '--dev', output, '--target', 'en/shared/sample',
+      '--check-uat'], async () => Response.json({
+      schemaVersion: 1, site: 'en', repository: 'zdoc', workingTree: 'clean', commit: deployed,
+      artifactHash: 'd'.repeat(64), routeInventories: { en: routes },
+    }))
+    return JSON.parse(result).pages[0].products
+  }
+  return { root, commit, receipt, publish, scan, query, files, master }
 }
 
 it('compares the published views despite different upstream versions and unrelated changes to the overlay', () => {
@@ -320,7 +329,7 @@ it('looks up unmarked guides without adding them to the promotion inventory', as
 })
 
 it('checks both shared pins against their own files even when the selected source matches the receipt', async () => {
-  const { root, master, publish, commit, receipt, scan } = fixture({ next: current })
+  const { master, publish, commit, receipt, scan, query } = fixture({ next: current })
   const dev = publish()
   const later = commit({ [dir + 'addition.md']: 'New input' })
   const repin = (sha: string) => {
@@ -328,15 +337,6 @@ it('checks both shared pins against their own files even when the selected sourc
     return commit({ [record]: JSON.stringify(receipt) })
   }
   const broken = repin(later)
-  const query = async (selected: string, output: string, deployed: string) => {
-    const routes = ['/docs/sample', '/docs/byoc/sample']
-    const result = await guideStatus(root, ['--master', selected, '--dev', output, '--target', 'en/shared/sample',
-      '--check-uat'], async () => Response.json({
-      schemaVersion: 1, site: 'en', repository: 'zdoc', workingTree: 'clean', commit: deployed,
-      artifactHash: 'd'.repeat(64), routeInventories: { en: routes },
-    }))
-    return JSON.parse(result).pages[0].products
-  }
   for (const selected of [master, later]) {
     const validState = selected === master ? 'verified' : 'waiting-sync'
     const products = await query(selected, dev, broken)
@@ -348,6 +348,47 @@ it('checks both shared pins against their own files even when the selected sourc
   }
   expect(scan(broken).candidates).toEqual([])
 }, 20_000)
+
+it('requires the recorded TOC to publish each claimed manual before reporting a match or drift', async () => {
+  const { root, master, publish, commit, receipt, scan, query } = fixture({ next: current })
+  publish()
+  // A retained receipt can have a Markdown output for Cloud and MDX for BYOC.
+  receipt.outputs[1].path = byoc + 'x'
+  const dev = commit({ [byoc + 'x']: readFileSync(join(root, byoc), 'utf8'), [byoc]: null, [record]: JSON.stringify(receipt) })
+  const saasOnly = commit({ [toc]: 'pages: [{page: sample, targets: [saas]}]' })
+  receipt.inputs.zdoc.commit = receipt.inputs.tools.zdoc = saasOnly
+  const broken = commit({ [toc]: 'pages: [sample]', [record]: JSON.stringify(receipt) })
+  const later = commit({ [dir + 'addition.md']: 'New input' })
+
+  const valid = { generated: 'verified', uat: { status: 'matches' } }
+  expect(await query(master, dev)).toMatchObject([valid, valid])
+  for (const output of [dev, broken]) {
+    const products = await query(master, output, broken)
+    expect(products).toMatchObject([valid, { manual: 'guides-byoc', generated: output === dev ? 'verified' : 'unverified' }])
+    expect(products[1].uat).toEqual({ status: 'unverified' })
+  }
+  expect(await query(later, broken)).toMatchObject([
+    { generated: 'waiting-sync', uat: { status: 'inputs-differ' } },
+    { generated: 'unverified', uat: { status: 'unverified' } },
+  ])
+  expect(scan(broken).candidates).toEqual([])
+}, 20_000)
+
+it('rejects an output at a different path from the same manual at the receipt pin', () => {
+  const { root, master, publish, commit, receipt, files } = fixture()
+  publish()
+  const config = dir + 'page.yaml'
+  const page = JSON.parse(files[config])
+  page.publish[1].path = 'tutorials/archive/sample'
+  const moved = JSON.stringify(page)
+  receipt.inputs.zdoc.commit = receipt.inputs.tools.zdoc = commit({ [config]: moved })
+  receipt.inputs.zdoc.files.find(file => file.path === config)!.sha256 = sha256Hex(moved)
+  const dev = commit({ [config]: files[config], [record]: JSON.stringify(receipt) })
+  const [item] = scanSharedGuides(root, master, dev, new Set(['sample'])).candidates
+  expect(item.views).toMatchObject([
+    { product: 'SaaS', status: 'waiting-sync' }, { product: 'BYOC', status: 'unverified' },
+  ])
+})
 
 it('rejects a mismatched shared overlay, lock or common config at the recorded commit', () => {
   const { root, master, publish, commit, receipt, files } = fixture()
