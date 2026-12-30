@@ -1545,9 +1545,12 @@ test('reusable content producer is immutable, read-only, and publishes a validat
   for (const input of ['site', 'group', 'master_sha', 'dev_baseline_sha', 'artifact_retention_days']) {
     assert.match(workflow, new RegExp(`^      ${input}:$`, 'm'))
   }
-  for (const secret of ['APP_ID', 'APP_SECRET', 'SPACE_ID', 'FIGMA_API_KEY', 'MODEL_API_KEY', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY']) {
+  for (const secret of ['APP_ID', 'APP_SECRET', 'SPACE_ID', 'FIGMA_API_KEY', 'MODEL_API_KEY']) {
     assert.match(workflow, new RegExp(`^      ${secret}:$`, 'm'))
   }
+  assert.doesNotMatch(workflow, /AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY/)
+  assert.match(workflow, /aws-actions\/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739/)
+  assert.match(workflow, /role-to-assume: \$\{\{ vars\.AWS_IMAGE_BED_ROLE_ARN \}\}/)
   assert.doesNotMatch(workflow, /TRANSLATION|ACTION_TOKEN/)
   assert.match(workflow, /^  contents: read$/m)
   assert.doesNotMatch(workflow, /^concurrency:/m)
@@ -1866,8 +1869,8 @@ test('guides workflows bootstrap full sources and persist only verified caches',
   assert.equal(sourceSteps[publicationPreflightIndex].run, 'pnpm docs-tooling validate-publication-provider --site zh-CN')
   assert.equal(sourceSteps[publicationPreflightIndex].env.DOCS_TOOLING_ALIYUN_VALIDATOR_PROVIDER, 'packages/docs-tooling/providers/aliyun-oss-validator.mjs')
   assert.equal(sourceSteps[publicationPreflightIndex].env.IMAGE_BED_URL, '${{ vars.ZH_CN_IMAGE_BED_URL }}')
-  assert.equal(sourceSteps[publicationPreflightIndex].env.OSS_ACCESS_KEY_ID, '${{ secrets.OSS_ACCESS_KEY_ID }}')
-  assert.equal(sourceSteps[publicationPreflightIndex].env.OSS_ACCESS_KEY_SECRET, '${{ secrets.OSS_ACCESS_KEY_SECRET }}')
+  assert.equal(sourceSteps[publicationPreflightIndex].env.OSS_ACCESS_KEY_ID, undefined)
+  assert.equal(sourceSteps[publicationPreflightIndex].env.OSS_ACCESS_KEY_SECRET, undefined)
   assert.match(sourceSteps[basePreflightIndex].run, /--manual guides --guidesBasePreflight/)
   assert.ok(renderReadinessIndex > sourceFetchIndex && renderReadinessIndex < tableMatrixIndex)
   assert.match(sourceSteps[renderReadinessIndex].run, /guides-render-readiness\.js[\s\S]*--site "\$\{\{ inputs\.site \}\}"/)
@@ -1885,8 +1888,10 @@ test('guides workflows bootstrap full sources and persist only verified caches',
   assert.equal(publicationStep.env.IMAGE_BED_URL, "${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || '' }}")
   const mediaStep = sourceSteps.find(step => step.name === 'Prefetch shared guides media')
   assert.equal(mediaStep.env.IMAGE_BED_URL, "${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || vars.IMAGE_BED_URL }}")
-  assert.equal(mediaStep.env.AWS_ACCESS_KEY_ID, "${{ inputs.site == 'en' && secrets.AWS_ACCESS_KEY_ID || '' }}")
-  assert.equal(mediaStep.env.OSS_ACCESS_KEY_ID, "${{ inputs.site == 'zh-CN' && secrets.OSS_ACCESS_KEY_ID || '' }}")
+  assert.equal(mediaStep.env.AWS_ACCESS_KEY_ID, undefined)
+  assert.equal(mediaStep.env.OSS_ACCESS_KEY_ID, undefined)
+  assert.equal(sourceSteps.find(step => step.name === 'Configure AWS image-bed credentials').uses, 'aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739')
+  assert.equal(sourceSteps.find(step => step.name === 'Configure Aliyun OSS image-bed credentials').uses, 'aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6')
   const renderWorkflow = yaml.load(fs.readFileSync('.github/workflows/_render-guides-table.yml', 'utf8'))
   const renderStep = renderWorkflow.jobs.render.steps.find(step => step.name === 'Render Guides table offline')
   assert.equal(renderStep.env.IMAGE_BED_URL, "${{ inputs.site == 'zh-CN' && vars.ZH_CN_IMAGE_BED_URL || vars.IMAGE_BED_URL }}")
@@ -1972,9 +1977,9 @@ test('guides media is prefetched once for the incremental render scope and share
   assert.match(source, /--concurrency 4/)
   assert.match(source, /GUIDES_FIGMA_MAX_CONCURRENT: '1'/)
   assert.match(source, /GUIDES_FIGMA_MIN_TIME_MS: '1000'/)
-  assert.match(source, /AWS_ACCESS_KEY_ID: \$\{\{ inputs\.site == 'en' && secrets\.AWS_ACCESS_KEY_ID \|\| '' \}\}/)
-  assert.match(source, /AWS_SECRET_ACCESS_KEY: \$\{\{ inputs\.site == 'en' && secrets\.AWS_SECRET_ACCESS_KEY \|\| '' \}\}/)
-  assert.match(source, /OSS_ACCESS_KEY_ID: \$\{\{ inputs\.site == 'zh-CN' && secrets\.OSS_ACCESS_KEY_ID \|\| '' \}\}/)
+  assert.doesNotMatch(source, /secrets\.AWS_ACCESS_KEY_ID|secrets\.AWS_SECRET_ACCESS_KEY|secrets\.OSS_ACCESS_KEY_ID|secrets\.OSS_ACCESS_KEY_SECRET/)
+  assert.match(source, /role-to-assume: \$\{\{ vars\.AWS_IMAGE_BED_ROLE_ARN \}\}/)
+  assert.match(source, /role-to-assume: \$\{\{ vars\.ALIYUN_OSS_IMAGE_BED_ROLE_ARN \}\}/)
   assert.match(source, /IMAGE_BED_URL: \$\{\{ inputs\.site == 'zh-CN' && vars\.ZH_CN_IMAGE_BED_URL \|\| vars\.IMAGE_BED_URL \}\}/)
 
   assert.match(runner, /resolveGuidesSourceConfig\(site\)[\s\S]*--offline[\s\S]*--mediaManifest[\s\S]*sourceConfig\.mediaManifestPath/)
@@ -4012,7 +4017,7 @@ test('translate-zh-guides workflow policy rejects queue, permission, kill-switch
     [objectMutation(w => { const target = step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs'); target.run = `${target.run}\ngit push origin HEAD:refs/heads/dev` }), 'must never push directly to master or dev'],
     [s => s.replace('--validation-workflow localized-docs-validate.yml', '--no-dispatch-validate'), 'localized-docs-validate.yml dispatch enabled'],
     [objectMutation(w => { step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.ZDOC_DRAFT_LLM_API_KEY = "${{ secrets.ZDOC_DRAFT_LLM_API_KEY || '' }}" }), 'credential fallbacks'],
-    [objectMutation(w => { delete step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.OSS_ACCESS_KEY_ID }), 'Aliyun OSS mirroring env'],
+    [objectMutation(w => { delete step(w, 'schedule', 'Scan localized zh-CN Guides and maintain rolling PRs').env.OSS_BUCKET }), 'Aliyun OSS mirroring env'],
     [objectMutation(w => { const target = step(w, 'daily_digest', 'Download daily digest artifact'); target.env = { TRANSLATION_AGENT_API_KEY: '${{ secrets.TRANSLATION_AGENT_API_KEY }}' } }), 'isolate draft LLM and Aliyun OSS secrets out of the daily_digest job'],
     [objectMutation(w => { const target = step(w, 'daily_digest', 'Download daily digest artifact'); target.env = { OSS_ACCESS_KEY_SECRET: '${{ secrets.OSS_ACCESS_KEY_SECRET }}' } }), 'isolate draft LLM and Aliyun OSS secrets out of the daily_digest job'],
     [objectMutation(w => { w.jobs.daily_digest.if = 'always()' }), 'daily_digest must run only after a successful non-dry-run schedule job'],

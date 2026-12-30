@@ -9,6 +9,7 @@
 #   ./scripts/upload-llms-index.sh [build-dir]
 #
 # Requires: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION, AWS_BUCKET in .env
+# Optional: AWS_SESSION_TOKEN when using temporary credentials
 
 set -euo pipefail
 
@@ -26,8 +27,9 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv/config');
 
+const {awsImageBedCredentials} = require('./packages/docs-tooling/src/lark/sharedImageUploader');
 const s3 = new S3Client({
-  credentials: {accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY},
+  credentials: awsImageBedCredentials(),
   region: process.env.AWS_REGION,
 });
 

@@ -17,6 +17,7 @@ permissions:
   actions: write
   contents: write
   pull-requests: write
+  id-token: write
 
 concurrency:
   group: docs-production-dev
@@ -384,6 +385,15 @@ jobs:
             git remote set-url --push origin disabled://guides-shadow
           fi
 
+      - name: Configure AWS image-bed credentials
+        if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && steps.guides_current.outputs.current != 'true' && env.GUIDES_PUBLISH_MODE == 'git'
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_IMAGE_BED_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-duration-seconds: 10800
+          role-session-name: zdoc-image-bed-${{ github.run_id }}
+
       - name: Validate and publish Git Guides
         id: guides
         if: steps.refs.outputs.guides == 'true' && steps.bootstrap.outputs.bootstrapped == 'true' && steps.guides_current.outputs.current != 'true'
@@ -398,8 +408,6 @@ jobs:
           ZH_CN_IMAGE_BED_URL: ${{ vars.ZH_CN_IMAGE_BED_URL }}
           AWS_BUCKET: ${{ vars.AWS_BUCKET }}
           AWS_REGION: ${{ vars.AWS_REGION }}
-          AWS_ACCESS_KEY_ID: ${{ env.GUIDES_PUBLISH_MODE == 'git' && secrets.AWS_ACCESS_KEY_ID || '' }}
-          AWS_SECRET_ACCESS_KEY: ${{ env.GUIDES_PUBLISH_MODE == 'git' && secrets.AWS_SECRET_ACCESS_KEY || '' }}
         run: node scripts/docs-workflow/master-tooling-sync-guides.js
 
       - name: Retain Git Guides publication evidence

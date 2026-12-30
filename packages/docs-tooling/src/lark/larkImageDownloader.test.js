@@ -40,6 +40,28 @@ test('selects Aliyun OSS when the Chinese storage environment is complete', () =
       assert.equal(downloader.storageKind, 'oss')
       assert.equal(downloader.client.options.bucket, 'test-bucket')
       assert.equal(downloader.client.options.authorizationV4, true)
+      assert.equal(downloader.client.options.stsToken, undefined)
+    } finally {
+      downloader.destroy()
+    }
+  })
+})
+
+test('passes Aliyun OSS STS token for temporary OIDC credentials', () => {
+  withEnvironment({
+    OSS_ACCESS_KEY_ID: 'test-id',
+    OSS_ACCESS_KEY_SECRET: 'test-secret',
+    OSS_SESSION_TOKEN: 'test-sts',
+    OSS_REGION: 'oss-cn-hangzhou',
+    OSS_BUCKET: 'test-bucket',
+    OSS_ENDPOINT: 'https://oss-cn-hangzhou.aliyuncs.com',
+  }, () => {
+    const downloader = new LarkImageDownloader({}, os.tmpdir(), {
+      createOssClient: options => ({options}),
+    })
+    try {
+      assert.equal(downloader.storageKind, 'oss')
+      assert.equal(downloader.client.options.stsToken, 'test-sts')
     } finally {
       downloader.destroy()
     }
@@ -133,6 +155,7 @@ async function withMockedFetch(mockedFetch, run) {
     'AWS_SECRET_ACCESS_KEY',
     'OSS_ACCESS_KEY_ID',
     'OSS_ACCESS_KEY_SECRET',
+    'OSS_SESSION_TOKEN',
     'OSS_REGION',
     'OSS_BUCKET',
     'OSS_ENDPOINT',
@@ -150,6 +173,7 @@ async function withMockedFetch(mockedFetch, run) {
   process.env.AWS_SECRET_ACCESS_KEY = 'secret'
   delete process.env.OSS_ACCESS_KEY_ID
   delete process.env.OSS_ACCESS_KEY_SECRET
+  delete process.env.OSS_SESSION_TOKEN
   delete process.env.OSS_REGION
   delete process.env.OSS_BUCKET
   delete process.env.OSS_ENDPOINT

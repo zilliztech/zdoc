@@ -117,7 +117,7 @@ const LARK_ENV_KEYS = Object.freeze([
 
 const STORAGE_CREDENTIAL_KEYS = [
   'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN',
-  'OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET',
+  'OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET', 'OSS_SESSION_TOKEN',
 ]
 
 const activeCleanups = new Set()
@@ -1909,16 +1909,17 @@ async function publishSharedImages({ buildRoot, bundle, enImageBaseUrl, dryRun, 
   // Never use the ambient SDK provider chain or share storage credentials with build commands.
   const config = { mode, baseUrl: enImageBaseUrl }
   if (mode === 'upload') {
-    const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION, AWS_BUCKET } = uploadEnvironment || {}
+    const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN, AWS_REGION, AWS_BUCKET } = uploadEnvironment || {}
     if (!AWS_ACCESS_KEY_ID || !AWS_SECRET_ACCESS_KEY || !AWS_REGION || !AWS_BUCKET) {
       throw new Error('Shared Guides image upload requires explicit AWS credentials, region and bucket')
     }
     const { S3Client } = require('@aws-sdk/client-s3')
     const { NodeHttpHandler } = require('@smithy/node-http-handler')
+    const { awsImageBedCredentials } = require('../../packages/docs-tooling/src/lark/sharedImageUploader')
     config.bucket = AWS_BUCKET
     config.client = new S3Client({
       region: AWS_REGION,
-      credentials: { accessKeyId: AWS_ACCESS_KEY_ID, secretAccessKey: AWS_SECRET_ACCESS_KEY },
+      credentials: awsImageBedCredentials({ AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN }),
       requestHandler: new NodeHttpHandler({ connectionTimeout: 15000, socketTimeout: 60000 }),
     })
   }
