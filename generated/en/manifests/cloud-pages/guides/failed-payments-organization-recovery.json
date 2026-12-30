@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "failed-payments-organization-recovery",
-  "master_sha": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+  "master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
+  "dev_commit": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
   "channel": null,
-  "source_sha256": "4cbe1410b90368dc1151ff5316abffc8bf6023ebf75112c372caa2fecabb82ca",
+  "source_sha256": "89e4e06895a5ed77442b0eb79e5cf5f4226dc54c7e450cea541a95430fbf0ca2",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "sha256": "40fd58b32429911b19b4f64924f9ace48d525a761b5f85efd85bf875c5cf9b7f",
+      "sha256": "3fb57a9cbd4681c3f6a2b1187d2a5e468bb246f0e05f7fe085633696a505c35c",
       "channels": {
-        "current_sha256": "ba9f8c218fff4a70bee515316e2a7a64a1fe9e357ea2d96bf433fb0a42f8a502",
-        "next_sha256": "ba9f8c218fff4a70bee515316e2a7a64a1fe9e357ea2d96bf433fb0a42f8a502"
+        "current_sha256": "610153906742fc9a4d4e24f906babae93b64cfebcf89cc9f345ca4ca23646b8b",
+        "next_sha256": "610153906742fc9a4d4e24f906babae93b64cfebcf89cc9f345ca4ca23646b8b"
       }
     }
   ],

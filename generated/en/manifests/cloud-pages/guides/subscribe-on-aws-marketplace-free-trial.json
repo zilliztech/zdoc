@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "page_id": "subscribe-on-aws-marketplace-free-trial",
-  "master_sha": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+  "master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
+  "dev_commit": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
   "channel": null,
-  "source_sha256": "0f37b557162fa02bdd1cdc962d2ad2675e757b35162c9cd606bd9725dcd1c47e",
+  "source_sha256": "783d7f577a628394cf11a9bbbdf13149d9fcc5cd0fafda615d081d9ef7e4e742",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
-      "sha256": "677a2bf7338d7a77ebbdf440fc8c5fb139fe87458b3803cfffc83988a13043d4",
+      "sha256": "543f317cfcf441800d514fb30551ab3115270525f8d4be995b7abdc22b0da928",
       "channels": {
-        "current_sha256": "5168b057ffd49b872d7588d2e0940028d27d71995bac65d2eb21cfc249e38bb0",
-        "next_sha256": "5168b057ffd49b872d7588d2e0940028d27d71995bac65d2eb21cfc249e38bb0"
+        "current_sha256": "5ae7c8c7bca5630ecfba81e43edfe1ee9f10b3af22376eb118cd913f963f3e7e",
+        "next_sha256": "5ae7c8c7bca5630ecfba81e43edfe1ee9f10b3af22376eb118cd913f963f3e7e"
       }
     }
   ],

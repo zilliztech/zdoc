@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "marketplace-subscription",
-  "master_sha": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+  "master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
+  "dev_commit": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
   "channel": null,
-  "source_sha256": "02722948b008c719694324b8e282d4d1c5ce312279c6862a79f74eb9cf7eadf1",
+  "source_sha256": "c7c4a09ecb97125bbef93abcee357145eca8cc0870a232827b0bd620835e5909",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-      "sha256": "9a2141b93279f59d7855411f4d4588b04ebff509ddc88b123537e62001f4f7c2",
+      "sha256": "2b5921251beabc4b1163c198599f95cb46294c07742555ec2b8187b2b5bba962",
       "channels": {
-        "current_sha256": "6b7e4caf7e896a9c5c9d72d12fcaaebd622a7e46625e2c55eb7ff0ffb036a852",
-        "next_sha256": "6b7e4caf7e896a9c5c9d72d12fcaaebd622a7e46625e2c55eb7ff0ffb036a852"
+        "current_sha256": "e03bea829bbcff3e8bdad0245716a74066b53a559879e3a4274ec52ee78af27c",
+        "next_sha256": "e03bea829bbcff3e8bdad0245716a74066b53a559879e3a4274ec52ee78af27c"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-      "sha256": "9d81d0ccb86598ba033a7edb963191f306de3ed59a02177978f69e61df2b35e3",
+      "sha256": "465297534c0f011bf53890739cbb550dd7a222fc90b28ec0195307ff8e21ec40",
       "channels": {
-        "current_sha256": "85053d96155dcec8cd90ee5d7349b936011ae81733ddbc58de6050251785e628",
-        "next_sha256": "85053d96155dcec8cd90ee5d7349b936011ae81733ddbc58de6050251785e628"
+        "current_sha256": "2d7bf1b052c7d81bbf8443091bff11b913be52339d09e8d2500d676ba7bb7cf7",
+        "next_sha256": "2d7bf1b052c7d81bbf8443091bff11b913be52339d09e8d2500d676ba7bb7cf7"
       }
     }
   ],

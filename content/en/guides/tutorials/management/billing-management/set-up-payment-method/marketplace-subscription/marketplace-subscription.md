@@ -54,19 +54,21 @@ The following table compares the subscription options.
 
 | **Subscription option** | **Description** | **Best for** | **Commercial terms** | **Availability** |
 | --- | --- | --- | --- | --- |
-| Marketplace Free Trial | A trial subscription that lets you evaluate Zilliz Cloud through a cloud marketplace before moving to a paid subscription. | Initial evaluation and short-term testing. | Free trial for 30 days. Once the free trial ends, you need to [upgrade](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription) to a paid subscription. | Available only for Zilliz Cloud **SaaS** deployments through **AWS** Marketplace. |
+| Marketplace Free Trial | A trial subscription that lets you evaluate Zilliz Cloud through a cloud marketplace before moving to a paid subscription. | Initial evaluation and short-term testing. | The trial lasts 30 days. If you start it after automatic conversion is enabled, it [converts to a paid subscription](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription) unless you cancel before the trial ends. | Available only for Zilliz Cloud **SaaS** deployments through **AWS** Marketplace. |
 | Marketplace Public Offer | The standard Zilliz Cloud listing available on a cloud marketplace. | Self-service subscription with standard pricing and terms. | Uses the public pricing, contract terms, and billing rules shown on the marketplace listing page. | Available only for Zilliz Cloud **SaaS** deployments through **AWS, Google Cloud, Mircosoft** Marketplace. |
 | Marketplace Private Offer | A custom offer created by Zilliz for your organization. | Enterprise procurement, discounts, committed spend, custom terms, or BYOC purchases. | Can include negotiated pricing, custom contract duration, payment schedule, and other commercial terms. | Available for both Zilliz Cloud **SaaS** and **BYOC** deployments through **AWS, Google Cloud, Mircosoft** Marketplace. |
 
 
 
+
 <Admonition type="info" title="Note">
 
-An AWS Marketplace Free Trial is started and managed through AWS Marketplace. If you upgrade after the trial, future charges are billed through AWS Marketplace. This option is suitable for teams that want procurement and billing through AWS Marketplace.
+An AWS Marketplace Free Trial is started and managed through AWS Marketplace. After automatic conversion, AWS Marketplace bills you for usage at the paid rates shown in the offer. This option is suitable for teams that want procurement and billing through AWS Marketplace.
 
 A Zilliz Cloud Free Trial is started directly from the Zilliz Cloud console and is managed within Zilliz Cloud. After the trial, you can choose to add a [credit card](./subscribe-by-adding-credit-card), a [marketplace subscription](./marketplace-subscription), or [advance pay](./advance-pay) as the payment method. This option is suitable for users who want to try Zilliz Cloud directly before setting up external billing.
 
 </Admonition>
+
 
 ## Considerations\{#considerations}
 

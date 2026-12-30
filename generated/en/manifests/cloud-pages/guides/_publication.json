@@ -2,8 +2,8 @@
   "schema_version": 1,
   "locale": "en",
   "group": "guides",
-  "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_baseline_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+  "master_commit": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
+  "dev_baseline_commit": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
   "cache_eligible": true,
   "pages": [
     {
@@ -2752,10 +2752,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-          "sha256": "40fd58b32429911b19b4f64924f9ace48d525a761b5f85efd85bf875c5cf9b7f"
+          "sha256": "3fb57a9cbd4681c3f6a2b1187d2a5e468bb246f0e05f7fe085633696a505c35c"
         }
       ],
-      "inputs_sha256": "2deaecf4c752beb30321b26312550777201aa91e65697c02bf1a1c6430efe344"
+      "inputs_sha256": "2f98ae7af5d18c177ef9055370b65d9d6eeb3945b0dfa0333f109687f202da47"
     },
     {
       "page_url": "tutorials/management/billing-management/manage-invoice",
@@ -2884,15 +2884,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-          "sha256": "9a2141b93279f59d7855411f4d4588b04ebff509ddc88b123537e62001f4f7c2"
+          "sha256": "2b5921251beabc4b1163c198599f95cb46294c07742555ec2b8187b2b5bba962"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/marketplace-subscription.md",
-          "sha256": "9d81d0ccb86598ba033a7edb963191f306de3ed59a02177978f69e61df2b35e3"
+          "sha256": "465297534c0f011bf53890739cbb550dd7a222fc90b28ec0195307ff8e21ec40"
         }
       ],
-      "inputs_sha256": "dd6ca24261371b12895913e8d1ca6acf9cbf9bafe812c80962c146be466052f9"
+      "inputs_sha256": "329d9bda26c3d4a56832595988919c2ba178aee51a0a669898d7e0236c3f3b4c"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace",
@@ -2922,10 +2922,10 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-free-trial.md",
-          "sha256": "677a2bf7338d7a77ebbdf440fc8c5fb139fe87458b3803cfffc83988a13043d4"
+          "sha256": "543f317cfcf441800d514fb30551ab3115270525f8d4be995b7abdc22b0da928"
         }
       ],
-      "inputs_sha256": "c554ea094b4bd1d78f4cd91881d89160060ac5980ffa29a335a668a8466b8e85"
+      "inputs_sha256": "dd3323d86369cf6919de966cfc3b6641a2a8c4b10ec3278634da3710655bc25a"
     },
     {
       "page_url": "tutorials/management/billing-management/set-up-payment-method/marketplace-subscription/subscribe-on-aws-marketplace-private-offer",
@@ -3064,15 +3064,15 @@
         {
           "manual": "guides",
           "path": "content/en/guides/tutorials/management/billing-management/update-payment-method.md",
-          "sha256": "1e2e1d23d238527187426b534d9e9c097e6efa4534dcb22ec84fa82d30d5a70b"
+          "sha256": "a54961d399268f19bc93cb8a33a1deade0c3b1a0193f105aac2872e5ae574089"
         },
         {
           "manual": "guides-byoc",
           "path": "content/en/byoc/tutorials/management/billing-management/update-payment-method.md",
-          "sha256": "49c069be6663acdfd3f6f934094a31802a0fa1aedbe7486eedb106cb10eec1be"
+          "sha256": "8964e3d6fa044914c40c67cf5a93127af6845de8554b92161b5ba9614c24a803"
         }
       ],
-      "inputs_sha256": "6a9856e812f0d2cd5b864781bbf6d058b59a6455f1dba1e2d0f75b8a59db348a"
+      "inputs_sha256": "8e9bfdfdc6e355a45c9fe99fa3cbb32cab0c9351814117cecdc2961d39d94a18"
     },
     {
       "page_url": "tutorials/management/billing-management/view-invoice",

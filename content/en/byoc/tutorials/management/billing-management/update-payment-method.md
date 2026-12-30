@@ -84,15 +84,17 @@ Your organization uses the credit card as the payment method after it is added s
 
 ## Switch between marketplace subscriptions\{#switch-between-marketplace-subscriptions}
 
-You can switch between marketplace subscriptions when you need to change the marketplace account used for billing, upgrade an AWS Marketplace free trial, or move from a public offer to a private offer.
+You can switch between marketplace subscriptions when you need to change the marketplace account used for billing or move from a public offer to a private offer.
 
 The required steps depend on the type of change.
+
+
 
 | **Scenario** | **What to do** |
 | --- | --- |
 | Change the marketplace account used for billing | Cancel the current marketplace subscription, subscribe again with the new marketplace account, and link the new subscription to your Zilliz Cloud organization. |
-| Upgrade AWS Marketplace free trial | Upgrade or subscribe from the AWS Marketplace offer page, and then link the paid subscription to your Zilliz Cloud organization. |
 | Switch from public offer to private offer | Accept the private offer. The private offer replaces the previous public offer. You still need to link the new offer to your Zilliz Cloud organization. |
+
 
 ### Change Marketplace account\{#change-marketplace-account}
 

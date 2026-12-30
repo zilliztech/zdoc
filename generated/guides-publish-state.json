@@ -1,47 +1,37 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_baseline_sha": "ab487525b336b9620d2141418f62badb4c5344bb",
-  "route": "mixed",
+  "last_published_master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
+  "dev_baseline_sha": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
+  "route": "guides-only",
   "sites": {
     "en": {
       "affected": true,
       "published": true,
-      "rebuild_all": true,
+      "rebuild_all": false,
       "toc_changed": false,
-      "needs_upstream_milvus_repo": true,
-      "shared_pages": [
-        "struct-array-limits",
-        "use-array-fields"
+      "needs_upstream_milvus_repo": false,
+      "shared_pages": [],
+      "cloud_pages": [
+        "failed-payments-organization-recovery",
+        "marketplace-subscription",
+        "subscribe-on-aws-marketplace-free-trial",
+        "update-payment-method"
       ],
-      "cloud_pages": [],
       "toc_tree_sha256": "31267d1de0f93237ef9b4ac38a37cf697492101ecfd12cd673cf0035fd5da8e0",
-      "shared_skipped": false,
-      "shared_outcomes": {
-        "success": 134
-      },
+      "shared_skipped": true,
+      "shared_outcomes": {},
       "cloud_outcomes": {
-        "success": 303
+        "reused": 299,
+        "success": 4
       }
     },
     "zh-CN": {
-      "affected": true,
-      "published": true,
-      "rebuild_all": true,
+      "affected": false,
+      "published": false,
+      "rebuild_all": false,
       "toc_changed": false,
-      "localized_pages": [
-        "add-fields-to-an-existing-collection",
-        "basic-filtering-operators",
-        "icu-tokenizer",
-        "release-notes-2612",
-        "text-match",
-        "upsert-entities"
-      ],
-      "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
-      "localized_outcomes": {
-        "success": 367
-      }
+      "localized_pages": []
     }
   },
-  "updated_at": "2026-12-30T09:03:23.700Z"
+  "updated_at": "2026-12-30T09:46:02.788Z"
 }

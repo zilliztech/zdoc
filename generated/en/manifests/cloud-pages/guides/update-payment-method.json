@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "page_id": "update-payment-method",
-  "master_sha": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+  "master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
+  "dev_commit": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
   "channel": null,
-  "source_sha256": "36cc6c2781af0f88b71c055eed99be9b4ccb1fc9c99a07c425ff11b3b2cd8378",
+  "source_sha256": "09e1339452059ce4f3768f1bcdc100e04039426518ecb01e198067f07de87824",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
   "outputs": [
     {
       "manual": "guides",
       "path": "content/en/guides/tutorials/management/billing-management/update-payment-method.md",
-      "sha256": "1e2e1d23d238527187426b534d9e9c097e6efa4534dcb22ec84fa82d30d5a70b",
+      "sha256": "a54961d399268f19bc93cb8a33a1deade0c3b1a0193f105aac2872e5ae574089",
       "channels": {
-        "current_sha256": "3ba9587bd452860d59acb355ea1c367a28425cfc6f2cba8b39015e6a79699c27",
-        "next_sha256": "3ba9587bd452860d59acb355ea1c367a28425cfc6f2cba8b39015e6a79699c27"
+        "current_sha256": "40a23b97c27ae14d3461ea0b4c10933a55bcdcb531c2fff553a90fadb02d2392",
+        "next_sha256": "40a23b97c27ae14d3461ea0b4c10933a55bcdcb531c2fff553a90fadb02d2392"
       }
     },
     {
       "manual": "guides-byoc",
       "path": "content/en/byoc/tutorials/management/billing-management/update-payment-method.md",
-      "sha256": "49c069be6663acdfd3f6f934094a31802a0fa1aedbe7486eedb106cb10eec1be",
+      "sha256": "8964e3d6fa044914c40c67cf5a93127af6845de8554b92161b5ba9614c24a803",
       "channels": {
-        "current_sha256": "473fb4c3f86e14d9437680d2c684db7855b1e0a94242eea022bccb0153751094",
-        "next_sha256": "473fb4c3f86e14d9437680d2c684db7855b1e0a94242eea022bccb0153751094"
+        "current_sha256": "fc44f050b33ccabb85501c966ebd05a39d76f46163349c9303c84cef3c02df48",
+        "next_sha256": "fc44f050b33ccabb85501c966ebd05a39d76f46163349c9303c84cef3c02df48"
       }
     }
   ],
