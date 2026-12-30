@@ -5063,3 +5063,25 @@ test('release observation cannot consume a source checkout, arbitrary ref, secre
     assert.ok(validateWorkflowPolicies(directory).some(e => e.includes('release observation requires')), to)
   }
 })
+
+test('release write job cannot skip the observer, change the App scope or replace the verified target', t => {
+  const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'release-write-policy-'))
+  t.after(() => fs.rmSync(directory, {recursive: true, force: true}))
+  fs.cpSync('.github/workflows', directory, {recursive: true})
+  const file = path.join(directory, 'sync-dev-to-release.yml')
+  const source = fs.readFileSync(file, 'utf8')
+  for (const [from, to] of [
+    ['needs: observe', 'needs: other'],
+    ['environment: release-sync', 'environment: any'],
+    ['repositories: zdoc', 'repositories: other'],
+    ['steps.app.outputs.token', 'github.token'],
+    ['github.ref_protected', 'true'],
+    ['RELEASE_PROPOSAL: ${{ needs.observe.outputs.proposal }}', 'RELEASE_PROPOSAL: ${{ inputs.run_ids }}'],
+    ['release-sync-push.js', 'other.js'],
+    ['release-write.json', 'other.json'],
+  ]) {
+    assert.ok(source.includes(from))
+    fs.writeFileSync(file, source.replace(from, to))
+    assert.ok(validateWorkflowPolicies(directory).some(e => e.includes('release writes require')), to)
+  }
+})

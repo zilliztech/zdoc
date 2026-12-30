@@ -7,6 +7,11 @@ on:
     branches: [master]
   workflow_dispatch:
     inputs:
+      operation:
+        description: Observation is always read-only. Writes require the matching live repository mode.
+        type: choice
+        default: observe
+        options: [observe, initialize, write]
       run_ids:
         description: One to ten completed source run IDs, comma-separated without spaces
         required: true
@@ -23,6 +28,8 @@ concurrency:
 
 jobs:
   observe:
+    outputs:
+      proposal: ${{ steps.verify.outputs.proposal }}
     if: >-
       github.repository == 'zilliztech/zdoc' &&
       github.ref == 'refs/heads/master' &&
@@ -45,6 +52,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Verify terminal publication evidence
+        id: verify
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_SYNC_MODE: ${{ vars.RELEASE_SYNC_MODE }}
@@ -55,5 +63,50 @@ jobs:
         with:
           name: release-observation-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release-observation.json
+          if-no-files-found: error
+          retention-days: 30
+
+  advance:
+    needs: observe
+    if: >-
+      needs.observe.result == 'success' &&
+      needs.observe.outputs.proposal != '' &&
+      github.ref == 'refs/heads/master' &&
+      github.ref_protected &&
+      github.run_attempt == '1' &&
+      (vars.RELEASE_SYNC_MODE == 'write' || vars.RELEASE_SYNC_MODE == 'initialize')
+    environment: release-sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Issue short-lived repository token
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          repositories: zdoc
+      - name: Verify live controls and advance release once
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          RELEASE_PROPOSAL: ${{ needs.observe.outputs.proposal }}
+          RELEASE_SYNC_MODE: ${{ vars.RELEASE_SYNC_MODE }}
+          RELEASE_WRITER_RULESET: ${{ vars.RELEASE_WRITER_RULESET }}
+          RELEASE_GUARD_RULESET: ${{ vars.RELEASE_GUARD_RULESET }}
+        run: node scripts/docs-workflow/release-sync-push.js
+      - name: Retain write result
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-write-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-write.json
           if-no-files-found: error
           retention-days: 30

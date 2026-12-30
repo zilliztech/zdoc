@@ -2,6 +2,7 @@
 
 const fs = require('node:fs')
 const path = require('node:path')
+const {intent, proposal} = require('./release-sync-push')
 const {observe, plan} = require('./release-sync')
 const {firstParentDistance, git, repository, requireThat, sha} = require('./release-sync-evidence')
 
@@ -15,7 +16,7 @@ function request(env, event) {
   requireThat(env.GITHUB_REPOSITORY === repository && env.GITHUB_REF === 'refs/heads/master' &&
     env.GITHUB_REF_PROTECTED === 'true' && env.GITHUB_WORKFLOW_REF ===
     repository + '/.github/workflows/sync-dev-to-release.yml@refs/heads/master', 'Expected protected master observer')
-  requireThat(!env.RELEASE_SYNC_MODE || env.RELEASE_SYNC_MODE === 'observe', 'Unsupported release sync mode')
+  intent(env, event)
   if (env.GITHUB_EVENT_NAME === 'workflow_run') {
     const source = event.workflow_run
     const expected = files.get(source?.workflow_id)
@@ -61,9 +62,14 @@ async function main(env = process.env) {
   const record = {schemaVersion: 1, mode: 'observe', observer: env.GITHUB_RUN_ID, head: sha(env.GITHUB_SHA),
     attempt: env.GITHUB_RUN_ATTEMPT, repository, runIds: [], action: 'blocked'}
   try {
-    record.runIds = request(env, JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8')))
+    const event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, 'utf8'))
+    record.runIds = request(env, event)
+    record.mode = intent(env, event)
     Object.assign(record, await report(process.cwd(), record.runIds))
+    const output = proposal(record, record.mode)
+    if (output) fs.appendFileSync(env.GITHUB_OUTPUT, 'proposal=' + JSON.stringify(output) + '\n')
   } catch (error) {
+    record.action = 'blocked'
     record.reason = String(error.message).split('\n')[0].slice(0, 400)
     process.exitCode = 1
   }
@@ -75,7 +81,7 @@ async function main(env = process.env) {
     'Sources ' + (links.join(', ') || 'unverified'), '',
     record.scope === 'release' ? 'Compared with the release branch.' :
       'No release baseline verified. This report covers only the supplied runs.', '',
-    'No branch was written.', '',
+    'This job is read-only. Check the separate write job for the remote result.', '',
     '    ' + JSON.stringify({baseline: record.baseline, target: record.target, dev: record.dev, reason: record.reason}),
   ]
   fs.appendFileSync(env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n')

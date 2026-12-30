@@ -415,3 +415,135 @@ test('Actions plans only the supplied range before bootstrap and enforces the re
     return check(first)
   }), /refs moved/)
 })
+
+const {intent, proposal, advance, auditRules, transport} = require('./release-sync-push')
+const rules = ['creation', 'update', 'deletion', 'non_fast_forward'].map((type, index) => ({
+  type, ruleset_source_type: 'Repository', ruleset_source: repo, ruleset_id: index < 2 ? 71 : 72,
+}))
+
+function releaseRule(id) {
+  return {id, target: 'branch', enforcement: 'active', updated_at: '2026-01-01T00:00:00Z',
+    conditions: {ref_name: {include: ['refs/heads/release'], exclude: []}}}
+}
+
+function writeFixture(t, operation = 'write') {
+  const {cwd, git, base, first, second, dev, check} = fixture(t)
+  const head = second.receipt.master_sha
+  git('update-ref', 'HEAD', head)
+  const record = {...plan(cwd, base, [check(first)]), observer: '22', runIds: [11], head, scope: 'release'}
+  if (operation === 'initialize') Object.assign(record, plan(cwd, base, [check(first), check(second)]),
+    {runIds: [11, 12], scope: 'supplied-runs-only'})
+  const event = operation === 'write' ? {workflow_run: {id: 11}} :
+    {inputs: {operation, run_ids: '11,12'}}
+  const env = {GITHUB_REPOSITORY: repo, GITHUB_REF: 'refs/heads/master', GITHUB_REF_PROTECTED: 'true',
+    GITHUB_WORKFLOW_REF: repo + '/.github/workflows/sync-dev-to-release.yml@refs/heads/master',
+    GITHUB_EVENT_NAME: operation === 'write' ? 'workflow_run' : 'workflow_dispatch',
+    GITHUB_SHA: head, GITHUB_RUN_ATTEMPT: '1', GITHUB_RUN_ID: '22', RELEASE_SYNC_MODE: operation,
+    RELEASE_WRITER_RULESET: '71@1767225600000', RELEASE_GUARD_RULESET: '72@1767225600000'}
+  const input = proposal(record, intent(env, event))
+  const destination = fs.mkdtempSync(path.join(os.tmpdir(), 'release-bare-'))
+  t.after(() => fs.rmSync(destination, {recursive: true, force: true}))
+  git('init', '--bare', '-q', destination)
+  git('remote', 'add', 'origin', destination)
+  git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always', 'push', '-q', 'origin',
+    head + ':refs/heads/master', dev + ':refs/heads/dev', ...(operation === 'write' ? [base + ':refs/heads/release'] : []))
+  const pushes = []
+  const remote = transport((...args) => {
+    if (args[0] === 'push') pushes.push(args)
+    return git('-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always', ...args)
+  }, endpoint => {
+    if (endpoint === 'rules/branches/release') return rules
+    if (endpoint.startsWith('rulesets/')) return releaseRule(Number(endpoint.split('/')[1]))
+    if (endpoint === 'actions/variables/RELEASE_SYNC_MODE') return {value: operation}
+    if (endpoint === 'actions/variables/RELEASE_SYNC_INITIAL_SHA') return {value: dev}
+    throw new Error('unexpected endpoint')
+  })
+  const audit = {}
+  const invoke = () => advance(cwd, env, event, input, remote, audit)
+  return {invoke, pushes, env, event, input, record, remote, audit, dev, head, base}
+}
+
+test('a protected writer advances only release to the verified endpoint, even when dev is ahead', t => {
+  const {invoke, pushes, input, remote, audit, dev, head} = writeFixture(t)
+  assert.notEqual(input.target, dev)
+  invoke()
+  assert.equal(audit.state, 'advanced')
+  assert.deepEqual(remote.refs(), {release: input.target, dev, master: head})
+  assert.throws(invoke, /Release moved/)
+  assert.deepEqual(pushes, [['push', 'origin', input.target + ':refs/heads/release']])
+})
+
+test('initialization requires an explicit dispatch, approved dev tip and absent release', t => {
+  const {invoke, pushes, env, event, remote, audit, dev} = writeFixture(t, 'initialize')
+  assert.equal(intent({...env, GITHUB_EVENT_NAME: 'workflow_run'}, {}), 'observe')
+  assert.equal(intent(env, {inputs: {run_ids: '11'}}), 'observe')
+  assert.throws(() => intent({...env, RELEASE_SYNC_MODE: 'write'}, event))
+  const original = remote.variable
+  remote.variable = () => 'a'.repeat(40)
+  assert.throws(invoke, /approval mismatch/)
+  assert.equal(remote.refs().release, null)
+  remote.variable = original
+  invoke()
+  assert.equal(audit.state, 'initialized')
+  assert.equal(remote.refs().release, dev)
+  assert.throws(invoke, /Release exists/)
+  assert.equal(pushes.length, 1)
+})
+
+test('manual verification never writes by default and absent baselines never authorize a routine push', t => {
+  const {env, record} = writeFixture(t)
+  assert.equal(intent({...env, GITHUB_EVENT_NAME: 'workflow_dispatch'}, {inputs: {run_ids: '11'}}), 'observe')
+  assert.equal(proposal(record, 'observe'), null)
+  assert.equal(proposal({...record, action: 'already-covered'}, 'write'), null)
+  assert.throws(() => proposal({...record, scope: 'supplied-runs-only'}, 'write'))
+  assert.throws(() => proposal({...record, scope: 'supplied-runs-only'}, 'initialize'))
+  assert.throws(() => proposal({...record, action: 'blocked'}, 'write'))
+})
+
+test('reject altered evidence, disabled mode, unprotected branch and stale refs before push', t => {
+  const {invoke, remote, input, env, pushes, head, base, dev} = writeFixture(t)
+  for (const [obj, key, value] of [
+    [env, 'GITHUB_RUN_ATTEMPT', '2'], [env, 'GITHUB_REF_PROTECTED', 'false'], [env, 'GITHUB_RUN_ID', '23'],
+    [env, 'GITHUB_SHA', dev], [env, 'RELEASE_GUARD_RULESET', '72@1767225600001'], [input, 'target', dev],
+    [input, 'runIds', [12]], [input.steps[0], 'base', dev], [input.steps[0], 'final', base],
+    [remote, 'variable', () => 'off'], [remote, 'get', () => rules.slice(1)],
+    [remote, 'refs', () => ({release: null, master: head, dev})],
+    [remote, 'refs', () => ({release: base, master: head, dev: input.target})],
+  ]) {
+    const previous = obj[key]
+    obj[key] = value
+    assert.throws(invoke, key)
+    obj[key] = previous
+  }
+  assert.equal(pushes.length, 0)
+})
+
+test('a lost push response or wrong read-back stops with unknown state and no retries', t => {
+  for (const uncertain of [true, false]) {
+    const {invoke, remote, audit, pushes, input, base} = writeFixture(t)
+    const push = remote.push
+    const refs = remote.refs
+    remote.push = spec => {
+      push(spec)
+      if (uncertain) throw new Error('timeout after push')
+      remote.refs = () => ({...refs(), release: base})
+    }
+    assert.throws(invoke, /REMOTE_STATE_UNKNOWN/)
+    assert.equal(audit.state, 'REMOTE_STATE_UNKNOWN')
+    assert.equal(refs().release, input.target)
+    assert.equal(pushes.length, 1)
+  }
+})
+
+test('administrator audit requires exact release rules and only the release App can bypass update', () => {
+  const actor = {actor_type: 'Integration', actor_id: 5, bypass_mode: 'always'}
+  const data = {'rules/branches/release': rules}
+  for (const id of [71, 72]) data['rulesets/' + id] = {...releaseRule(id), bypass_actors: id === 71 ? [actor] : []}
+  const get = key => data[key]
+  assert.deepEqual(auditRules(get, 5), {writer: '71@1767225600000', guard: '72@1767225600000'})
+  assert.throws(() => auditRules(get, 6))
+  for (const bypass_actors of [[actor], undefined]) {
+    data['rulesets/72'].bypass_actors = bypass_actors
+    assert.throws(() => auditRules(get, 5))
+  }
+})
