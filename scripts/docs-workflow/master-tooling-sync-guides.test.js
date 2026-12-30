@@ -97,13 +97,17 @@ test('only the existing serialized sync job can invoke the opt-in post-merge pub
   const index = steps.findIndex(step => step.id === 'guides')
   assert.ok(index > steps.findIndex(step => step.name === 'Recheck dev identity and merge the validated PR'))
   // A missing output (fresh merge or skipped check) must still install and publish.
-  for (const step of [steps[index - 1], steps[index]]) assert.equal(step.if, automatic + ' && ' + pending)
-  assert.match(steps[index - 1].run, /git fetch --no-tags origin dev[\s\S]*git switch --detach "\$TOOLING_SHA"[\s\S]*pnpm install --frozen-lockfile/)
+  assert.equal(steps[index - 2].if, automatic + ' && ' + pending)
+  assert.equal(steps[index].if, automatic + ' && ' + pending)
+  assert.match(steps[index - 2].run, /git fetch --no-tags origin dev[\s\S]*git switch --detach "\$TOOLING_SHA"[\s\S]*pnpm install --frozen-lockfile/)
   assert.equal(steps[index].run, 'node ' + controller)
   assert.doesNotMatch(JSON.stringify(steps[index]), /FEISHU|APP_SECRET|APP_ID|SPACE_ID/)
-  for (const key of ['AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY']) {
-    assert.match(steps[index].env[key], /env.GUIDES_PUBLISH_MODE == 'git' && secrets\./)
-  }
+  assert.equal(steps[index - 1].name, 'Configure AWS image-bed credentials')
+  assert.equal(steps[index - 1].uses, 'aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739')
+  assert.equal(steps[index - 1].with['role-to-assume'], '${{ vars.AWS_IMAGE_BED_ROLE_ARN }}')
+  assert.equal(steps[index - 1].if, automatic + ' && ' + pending + " && env.GUIDES_PUBLISH_MODE == 'git'")
+  assert.equal(steps[index].env.AWS_ACCESS_KEY_ID, undefined)
+  assert.equal(steps[index].env.AWS_SECRET_ACCESS_KEY, undefined)
   assert.equal(steps[index + 1].if, "steps.guides.outputs.published == 'true'")
   assert.equal(steps[index + 1].with.name, 'guides-git-publication-${{ github.run_id }}-${{ github.run_attempt }}')
   assert.equal(steps[index + 1].with.path, '${{ runner.temp }}/publication.json')

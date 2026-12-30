@@ -2,7 +2,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
-const {SharedImageUploader} = require('./sharedImageUploader')
+const {SharedImageUploader, awsImageBedCredentials, aliyunOssClientOptions} = require('./sharedImageUploader')
 const bytes = Buffer.from('accepted image'), sha = crypto.createHash('sha256').update(bytes).digest('hex'), key = `shared/${sha}.png`
 function fixture(mode) {
   const calls = []; let stored = mode.startsWith('existing') ? bytes : null
@@ -68,6 +68,26 @@ test('corrupt existing content and write failures stop without repair, deletion 
     await assert.rejects(uploader.upload({group: 'guides', key, sha256: sha, bytes}), {code: 'PUBLISH_IMAGE_UPLOAD_FAILED'})
     assert.deepEqual(calls.map(call => call.constructor.name), mode === 'existing-corrupt' ? ['GetObjectCommand'] : ['GetObjectCommand', 'PutObjectCommand'])
   }
+})
+
+test('temporary image-bed credentials include session tokens when present', () => {
+  assert.deepEqual(awsImageBedCredentials({AWS_ACCESS_KEY_ID: 'id', AWS_SECRET_ACCESS_KEY: 'secret'}), {
+    accessKeyId: 'id', secretAccessKey: 'secret',
+  })
+  assert.deepEqual(awsImageBedCredentials({
+    AWS_ACCESS_KEY_ID: 'id', AWS_SECRET_ACCESS_KEY: 'secret', AWS_SESSION_TOKEN: 'token',
+  }), {accessKeyId: 'id', secretAccessKey: 'secret', sessionToken: 'token'})
+  assert.deepEqual(aliyunOssClientOptions({
+    OSS_ACCESS_KEY_ID: 'id', OSS_ACCESS_KEY_SECRET: 'secret', OSS_REGION: 'oss-cn-hangzhou',
+    OSS_BUCKET: 'bucket', OSS_ENDPOINT: 'https://oss-cn-hangzhou.aliyuncs.com',
+  }), {
+    accessKeyId: 'id', accessKeySecret: 'secret', region: 'oss-cn-hangzhou', bucket: 'bucket',
+    authorizationV4: true, endpoint: 'https://oss-cn-hangzhou.aliyuncs.com',
+  })
+  assert.equal(aliyunOssClientOptions({
+    OSS_ACCESS_KEY_ID: 'id', OSS_ACCESS_KEY_SECRET: 'secret', OSS_SESSION_TOKEN: 'sts',
+    OSS_REGION: 'oss-cn-hangzhou', OSS_BUCKET: 'bucket', OSS_ENDPOINT: 'https://oss-cn-hangzhou.aliyuncs.com',
+  }).stsToken, 'sts')
 })
 
 test('shared uploader requires an explicit valid image base even in skip mode', () => {

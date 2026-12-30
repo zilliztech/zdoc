@@ -2,6 +2,23 @@
 const crypto = require('node:crypto')
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 const missing = error => error.$metadata?.httpStatusCode === 404 || ['NoSuchKey', 'NotFound'].includes(error.name)
+function awsImageBedCredentials(env = process.env) {
+  const credentials = {accessKeyId: env.AWS_ACCESS_KEY_ID, secretAccessKey: env.AWS_SECRET_ACCESS_KEY}
+  if (env.AWS_SESSION_TOKEN) credentials.sessionToken = env.AWS_SESSION_TOKEN
+  return credentials
+}
+function aliyunOssClientOptions(env = process.env) {
+  const options = {
+    accessKeyId: env.OSS_ACCESS_KEY_ID,
+    accessKeySecret: env.OSS_ACCESS_KEY_SECRET,
+    region: env.OSS_REGION,
+    bucket: env.OSS_BUCKET,
+    authorizationV4: true,
+    endpoint: env.OSS_ENDPOINT,
+  }
+  if (env.OSS_SESSION_TOKEN) options.stsToken = env.OSS_SESSION_TOKEN
+  return options
+}
 function validateImageBaseUrl(baseUrl) {
   try {
     // URL parsing repairs malformed schemes and strips controls; reject those raw inputs before publication.
@@ -21,7 +38,7 @@ class SharedImageUploader {
       const {S3Client} = require('@aws-sdk/client-s3')
       const {NodeHttpHandler} = require('@smithy/node-http-handler')
       this.client = new S3Client({region: process.env.AWS_REGION,
-        credentials: {accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY},
+        credentials: awsImageBedCredentials(),
         requestHandler: new NodeHttpHandler({connectionTimeout: 15000, socketTimeout: 60000})})
     }
     return this.client
@@ -57,4 +74,4 @@ class SharedImageUploader {
   }
   destroy() { this.client?.destroy?.() }
 }
-module.exports = {SharedImageUploader, validateImageBaseUrl}
+module.exports = {SharedImageUploader, validateImageBaseUrl, awsImageBedCredentials, aliyunOssClientOptions}
