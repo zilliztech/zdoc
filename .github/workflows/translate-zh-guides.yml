@@ -42,6 +42,7 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+      id-token: write
     outputs:
       incomplete: ${{ steps.scan.outputs.incomplete }}
       should_notify: ${{ steps.scan.outputs.should_notify }}
@@ -119,6 +120,32 @@ jobs:
           restore-keys: |
             zh-guides-manual-notify-state-
 
+      - name: Configure Aliyun OSS image-bed credentials
+        id: aliyun_image_bed
+        uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6 # v1.1.0
+        with:
+          oidc-provider-arn: ${{ vars.ALIYUN_OIDC_PROVIDER_ARN }}
+          role-to-assume: ${{ vars.ALIYUN_OSS_IMAGE_BED_ROLE_ARN }}
+          role-session-expiration: '7200'
+          audience: sts.aliyuncs.com
+
+      - name: Export Aliyun OSS image-bed credentials
+        env:
+          ALIYUN_ACCESS_KEY_ID: ${{ steps.aliyun_image_bed.outputs.aliyun-access-key-id }}
+          ALIYUN_ACCESS_KEY_SECRET: ${{ steps.aliyun_image_bed.outputs.aliyun-access-key-secret }}
+          ALIYUN_SECURITY_TOKEN: ${{ steps.aliyun_image_bed.outputs.aliyun-security-token }}
+        run: |
+          set -euo pipefail
+          test -n "$ALIYUN_ACCESS_KEY_ID" && test -n "$ALIYUN_ACCESS_KEY_SECRET" && test -n "$ALIYUN_SECURITY_TOKEN"
+          echo "::add-mask::$ALIYUN_ACCESS_KEY_ID"
+          echo "::add-mask::$ALIYUN_ACCESS_KEY_SECRET"
+          echo "::add-mask::$ALIYUN_SECURITY_TOKEN"
+          {
+            printf 'OSS_ACCESS_KEY_ID=%s\n' "$ALIYUN_ACCESS_KEY_ID"
+            printf 'OSS_ACCESS_KEY_SECRET=%s\n' "$ALIYUN_ACCESS_KEY_SECRET"
+            printf 'OSS_SESSION_TOKEN=%s\n' "$ALIYUN_SECURITY_TOKEN"
+          } >> "$GITHUB_ENV"
+
       - name: Scan localized zh-CN Guides and maintain rolling PRs
         id: scan
         env:
@@ -130,8 +157,6 @@ jobs:
           ZDOC_DRAFT_LLM_BASE_URL: ${{ vars.ZDOC_DRAFT_LLM_BASE_URL || vars.TRANSLATION_AGENT_BASE_URL || '' }}
           ZDOC_DRAFT_LLM_MODEL: ${{ vars.ZDOC_DRAFT_LLM_MODEL || vars.TRANSLATION_AGENT_MODEL || '' }}
           ZDOC_DRAFT_LLM_API_KEY: ${{ secrets.ZDOC_DRAFT_LLM_API_KEY || secrets.TRANSLATION_AGENT_API_KEY || '' }}
-          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID || '' }}
-          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET || '' }}
           OSS_REGION: ${{ vars.OSS_REGION || '' }}
           OSS_BUCKET: ${{ vars.OSS_BUCKET || '' }}
           OSS_ENDPOINT: ${{ vars.OSS_ENDPOINT || '' }}

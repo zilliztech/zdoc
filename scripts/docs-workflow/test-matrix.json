@@ -2266,7 +2266,8 @@
         "packages/docs-tooling/src/lark/sharedPageBundle*",
         "packages/docs-tooling/src/shared-docs/adapters/image-store.ts",
         "scripts/docs-workflow/guides-shared-images*",
-        "packages/docs-tooling/src/lark/sharedGroups*"
+        "packages/docs-tooling/src/lark/sharedGroups*",
+        "scripts/upload-llms-index.sh"
       ],
       "focusedTests": [
         "node --test packages/docs-tooling/src/lark/sharedImageUploader.test.js scripts/docs-workflow/guides-shared-sources.test.js scripts/docs-workflow/guides-stage-artifact.test.js scripts/docs-workflow/render-guides-table.test.js scripts/docs-workflow/guides-table-artifact.test.js"

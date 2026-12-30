@@ -277,6 +277,7 @@ export function createS3ToOssImageMirror(
         baseUrl: resolvedBaseUrl,
         accessKeyId: env.OSS_ACCESS_KEY_ID,
         accessKeySecret: env.OSS_ACCESS_KEY_SECRET,
+        sessionToken: env.OSS_SESSION_TOKEN,
         region: env.OSS_REGION,
         bucket: env.OSS_BUCKET,
         endpoint: env.OSS_ENDPOINT,
