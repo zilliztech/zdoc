@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Observation is always read-only. Writes require the matching live repository mode.
+        description: Observation is always read-only. Writes require the matching repository mode.
         type: choice
         default: observe
         options: [observe, initialize, write]
@@ -21,6 +21,7 @@ permissions:
   actions: read
   contents: read
   pull-requests: read
+  statuses: read
 
 concurrency:
   group: docs-production-dev
@@ -30,6 +31,7 @@ jobs:
   observe:
     outputs:
       proposal: ${{ steps.verify.outputs.proposal }}
+      target: ${{ steps.verify.outputs.target }}
     if: >-
       github.repository == 'zilliztech/zdoc' &&
       github.ref == 'refs/heads/master' &&
@@ -67,6 +69,7 @@ jobs:
           retention-days: 30
 
   advance:
+    name: advance ${{ needs.observe.outputs.target }}
     needs: observe
     if: >-
       needs.observe.result == 'success' &&
@@ -79,7 +82,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: read
+      actions: read
+      contents: write
+      statuses: write
     steps:
       - uses: actions/checkout@v5
         with:
@@ -87,19 +92,13 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: false
-      - name: Issue short-lived repository token
-        id: app
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          repositories: zdoc
       - name: Verify live controls and advance release once
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
           RELEASE_PROPOSAL: ${{ needs.observe.outputs.proposal }}
           RELEASE_SYNC_MODE: ${{ vars.RELEASE_SYNC_MODE }}
-          RELEASE_WRITER_RULESET: ${{ vars.RELEASE_WRITER_RULESET }}
+          RELEASE_SYNC_INITIAL_SHA: ${{ vars.RELEASE_SYNC_INITIAL_SHA }}
+          RELEASE_CHECK_RULESET: ${{ vars.RELEASE_CHECK_RULESET }}
           RELEASE_GUARD_RULESET: ${{ vars.RELEASE_GUARD_RULESET }}
         run: node scripts/docs-workflow/release-sync-push.js
       - name: Retain write result

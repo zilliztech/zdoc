@@ -5064,7 +5064,7 @@ test('release observation cannot consume a source checkout, arbitrary ref, secre
   }
 })
 
-test('release write job cannot skip the observer, change the App scope or replace the verified target', t => {
+test('release write job cannot skip the observer, broaden the token scope or replace the verified target', t => {
   const directory = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'release-write-policy-'))
   t.after(() => fs.rmSync(directory, {recursive: true, force: true}))
   fs.cpSync('.github/workflows', directory, {recursive: true})
@@ -5073,8 +5073,13 @@ test('release write job cannot skip the observer, change the App scope or replac
   for (const [from, to] of [
     ['needs: observe', 'needs: other'],
     ['environment: release-sync', 'environment: any'],
-    ['repositories: zdoc', 'repositories: other'],
-    ['steps.app.outputs.token', 'github.token'],
+    ['statuses: write', 'statuses: read'],
+    ['Verify live controls and advance release once', 'Advance'],
+    ['contents: write', 'contents: write\n      actions-extra: write'],
+    ['name: advance ${{ needs.observe.outputs.target }}', 'name: advance'],
+    ['vars.RELEASE_SYNC_INITIAL_SHA', 'inputs.run_ids'],
+    ['vars.RELEASE_CHECK_RULESET', 'secrets.RELEASE_TOKEN'],
+    ['run: node scripts/docs-workflow/release-sync-push.js', 'continue-on-error: true\n        run: node scripts/docs-workflow/release-sync-push.js'],
     ['github.ref_protected', 'true'],
     ['RELEASE_PROPOSAL: ${{ needs.observe.outputs.proposal }}', 'RELEASE_PROPOSAL: ${{ inputs.run_ids }}'],
     ['release-sync-push.js', 'other.js'],

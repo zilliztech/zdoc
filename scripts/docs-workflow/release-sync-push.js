@@ -5,11 +5,16 @@
 const {execFileSync} = require('node:child_process')
 const fs = require('node:fs')
 const path = require('node:path')
-const {firstParentDistance, git, repository, requireThat, sha} = require('./release-sync-evidence')
+const {firstParentDistance, git, listRunItems, repository, requireThat, sha, validateRun} = require('./release-sync-evidence')
 
 const ref = 'refs/heads/release'
 const url = 'https://github.com/' + repository
-const workflowRef = repository + '/.github/workflows/sync-dev-to-release.yml@refs/heads/master'
+const workflow = '.github/workflows/sync-dev-to-release.yml'
+const workflowId = 474605024
+const workflowRef = repository + '/' + workflow + '@refs/heads/master'
+const ready = 'zdoc/release-ready'
+const runUrl = url + '/actions/runs/'
+const githubActionsId = 15368
 
 function intent(env, event) {
   const mode = env.RELEASE_SYNC_MODE || 'observe'
@@ -41,41 +46,85 @@ function rulesetIds(rules) {
     'Missing or ambiguous release rule: ' + type)
     return matches[0].ruleset_id
   }
-  const writer = id('creation')
+  const check = id('required_status_checks')
   const guard = id('deletion')
-  requireThat(writer !== guard && id('update') === writer && id('non_fast_forward') === guard,
-    'Separate writer and non-bypassable safety rules required')
-  return {writer, guard}
+  requireThat(check !== guard && id('non_fast_forward') === guard &&
+    !rules.some(rule => ['creation', 'update', 'pull_request', 'required_linear_history'].includes(rule.type)), 'Unexpected release protection')
+  return {check, guard}
 }
 
-// Maintainers audit the bypass lists out of band. The App needs only
-// metadata access to detect a later edit to either audited ruleset.
-function auditRules(get, appId) {
+// The job token may not see bypass lists. Pin the exact versions that a
+// maintainer audited with --audit-rules and reject any visible exceptions.
+function auditRules(get, administrator = false) {
   const ids = rulesetIds(get('rules/branches/release'))
   const versions = {}
   for (const [name, id] of Object.entries(ids)) {
     const r = get('rulesets/' + id)
     const refs = r.conditions?.ref_name
-    const actors = r.bypass_actors
     const updated = Date.parse(r.updated_at)
     requireThat(r.id === id && r.target === 'branch' && r.enforcement === 'active' &&
       refs?.include?.length === 1 && refs.include[0] === ref && refs.exclude?.length === 0 &&
       Number.isFinite(updated), 'Unexpected release ruleset: ' + name)
-    if (appId !== undefined) {
-      requireThat(Array.isArray(actors) && (name === 'guard' ? actors.length === 0 :
-        actors.length === 1 && actors[0].actor_type === 'Integration' &&
-        actors[0].actor_id === appId && actors[0].bypass_mode === 'always'), 'Unsafe or hidden bypass actors: ' + name)
+    if (administrator || r.bypass_actors !== undefined) {
+      requireThat(Array.isArray(r.bypass_actors) && r.bypass_actors.length === 0,
+        'Unsafe or hidden bypass actors: ' + name)
+    }
+    if (name === 'check') {
+      const params = r.rules.find(rule => rule.type === 'required_status_checks')?.parameters
+      requireThat(params && !params.do_not_enforce_on_create && !params.strict_required_status_checks_policy &&
+        params.required_status_checks.some(
+          check => check.context === ready && check.integration_id === githubActionsId),
+      'Require the GitHub Actions release check on creation and update')
     }
     versions[name] = id + '@' + updated
   }
   return versions
 }
 
+function statusRun(status) {
+  const id = status?.target_url?.slice(runUrl.length)
+  requireThat(status?.state === 'success' && status.context === ready &&
+    status.creator?.login === 'github-actions[bot]' && /^[1-9]\d*$/.test(id) &&
+    Number.isSafeInteger(Number(id)) && status.target_url === runUrl + id, 'Missing or invalid release status')
+  return Number(id)
+}
+
+// A ready status precedes the push. Only the successful writer job for this
+// exact SHA attests that the branch was pushed and read back.
+function verifyRelease(expected, read = api) {
+  const target = sha(expected)
+  const checkRef = () => requireThat(read('git/ref/heads/release').object?.sha === target, 'Release SHA changed')
+  checkRef()
+  const statuses = read('commits/' + target + '/statuses?per_page=100')
+  const id = statusRun(statuses.find(status => status.context.toLowerCase() === ready))
+  const run = read('actions/runs/' + id + '/attempts/1')
+  validateRun(run, workflow, 'master', ['workflow_run', 'workflow_dispatch'])
+  requireThat(run.id === id && run.workflow_id === workflowId, 'Unexpected release workflow')
+  // A dispatch from a similarly named tag must not authenticate foreign code.
+  const history = read('compare/' + run.head_sha + '...master?per_page=1')
+  requireThat(history.merge_base_commit?.sha === run.head_sha, 'Release workflow outside master history')
+  const jobs = listRunItems(endpoint => read('actions/' + endpoint), id, 'jobs')
+  const writers = jobs.filter(job => job.name === 'advance ' + target)
+  const [writer] = writers
+  requireThat(writers.length === 1 && writer.run_id === id && writer.head_sha === run.head_sha &&
+    writer.conclusion === 'success' && writer.steps?.some(step =>
+      step.name === 'Verify live controls and advance release once' && step.conclusion === 'success'),
+  'Missing successful release job for this SHA')
+  checkRef()
+  return id
+}
+
+function requireActive(read) {
+  const live = read('actions/workflows/' + workflowId)
+  requireThat(live.id === workflowId && live.path === workflow && live.state === 'active',
+    'Release workflow disabled or replaced')
+}
+
 function verify(cwd, env, event, input) {
   requireThat(env.GITHUB_REPOSITORY === repository && env.GITHUB_REF === 'refs/heads/master' &&
     env.GITHUB_REF_PROTECTED === 'true' && env.GITHUB_WORKFLOW_REF === workflowRef &&
     env.GITHUB_SHA === sha(input.head) && git(cwd, 'rev-parse', 'HEAD') === input.head &&
-    input.observer === env.GITHUB_RUN_ID && input.operation !== 'observe' &&
+    input.observer === env.GITHUB_RUN_ID && /^[1-9]\d*$/.test(input.observer) && input.operation !== 'observe' &&
     intent(env, event) === input.operation, 'Untrusted release job')
   const ids = env.GITHUB_EVENT_NAME === 'workflow_dispatch'
     ? [...new Set(event.inputs.run_ids.split(',').map(Number))] : [event.workflow_run.id]
@@ -97,7 +146,7 @@ function advance(cwd, env, event, input, remote, audit) {
   verify(cwd, env, event, input)
   const bootstrap = input.operation === 'initialize'
   const versions = auditRules(remote.get)
-  requireThat(versions.writer === env.RELEASE_WRITER_RULESET && versions.guard === env.RELEASE_GUARD_RULESET,
+  requireThat(versions.check === env.RELEASE_CHECK_RULESET && versions.guard === env.RELEASE_GUARD_RULESET,
     'Release rules changed since setup')
   audit.rulesets = versions
   const before = remote.refs()
@@ -105,15 +154,31 @@ function advance(cwd, env, event, input, remote, audit) {
   requireThat(before.dev === input.dev && before.master === input.head, 'Source refs moved, observe again')
   if (bootstrap) {
     requireThat(before.release === null && input.target === before.dev &&
-      remote.variable('RELEASE_SYNC_INITIAL_SHA') === input.target, 'Release exists or initialization approval mismatch')
+      env.RELEASE_SYNC_INITIAL_SHA === input.target, 'Release exists or initialization approval mismatch')
   } else {
     requireThat(before.release === input.baseline, 'Release moved or missing, observe again')
+    audit.previousRun = verifyRelease(input.baseline, remote.get)
   }
-  requireThat(remote.variable('RELEASE_SYNC_MODE') === input.operation, 'Live release switch changed')
+  requireActive(remote.get)
+  const status = remote.markReady(input.target, {state: 'success', context: ready,
+    target_url: runUrl + input.observer, description: 'Verified dev publication interval'})
+  requireThat(statusRun(status) === Number(input.observer), 'Unexpected release status run')
+  audit.statusId = status.id
+  const latest = remote.refs()
+  requireThat(latest.master === before.master && latest.dev === before.dev && latest.release === before.release,
+    'Remote refs changed before push')
+  requireActive(remote.get)
   audit.state = 'REMOTE_STATE_UNKNOWN'
   try {
-    remote.push(input.target + ':' + ref)
+    // An up-to-date push also exits zero. Require the exact change made
+    // by this push, including the advertised old SHA on a fast-forward.
+    const spec = input.target + ':' + ref
+    const changes = remote.push(spec).split('\n').filter(line => line.includes('\t'))
     audit.after = remote.refs()
+    const expected = bootstrap ? '*\t' + spec + '\t[new branch]' :
+      ' \t' + spec + '\t' + input.baseline + '..' + input.target
+    requireThat(changes.length === 1 && changes[0] === expected, 'Unexpected release push receipt')
+    audit.receipt = changes[0]
     requireThat(audit.after.release === input.target, 'Wrong release read-back')
   } catch {
     throw new Error('REMOTE_STATE_UNKNOWN: inspect release before any further action')
@@ -121,15 +186,21 @@ function advance(cwd, env, event, input, remote, audit) {
   audit.state = bootstrap ? 'initialized' : 'advanced'
 }
 
-function get(endpoint) {
-  return JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com', 'repos/' + repository + '/' + endpoint],
+function api(endpoint, body) {
+  const args = ['api', '--hostname', 'github.com', 'repos/' + repository + '/' + endpoint]
+  if (endpoint.startsWith('compare/')) args.push('--jq', '{merge_base_commit: {sha: .merge_base_commit.sha}}')
+  if (body) {
+    args.push('--method', 'POST')
+    for (const [key, value] of Object.entries(body)) args.push('--raw-field', key + '=' + value)
+  }
+  return JSON.parse(execFileSync('gh', args,
     {timeout: 20000, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}))
 }
 
-function transport(run, read) {
+function transport(run, request) {
   return {
-    get: read,
-    variable: name => read('actions/variables/' + name).value,
+    get: endpoint => request(endpoint),
+    markReady: (target, fields) => request('statuses/' + sha(target), fields),
     refs() {
       const lines = run('ls-remote', '--refs', 'origin', 'refs/heads/master', 'refs/heads/dev', ref).split('\n')
       const refs = {release: null}
@@ -142,21 +213,21 @@ function transport(run, read) {
       sha(refs.master)
       return refs
     },
-    push: spec => run('push', 'origin', spec),
+    push: spec => run('-c', 'core.abbrev=40', 'push', '--porcelain', 'origin', spec),
   }
 }
 
 function github(env) {
-  requireThat(env.GITHUB_ACTIONS === 'true' && env.GH_TOKEN, 'Expected an installation token')
+  requireThat(env.GITHUB_ACTIONS === 'true' && env.GH_TOKEN, 'Expected the Actions job token')
   const run = (...args) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'credential.helper=',
     '-c', 'credential.helper=!gh auth git-credential', '-c', 'push.followTags=false', ...args],
   {encoding: 'utf8', timeout: 45000, stdio: ['ignore', 'pipe', 'pipe'],
-    env: {PATH: env.PATH, HOME: env.HOME, GH_TOKEN: env.GH_TOKEN, GIT_CONFIG_NOSYSTEM: '1',
+    env: {PATH: env.PATH, HOME: env.HOME, LC_ALL: 'C', GH_TOKEN: env.GH_TOKEN, GIT_CONFIG_NOSYSTEM: '1',
       GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0', GIT_ALLOW_PROTOCOL: 'https'}}).trim()
   for (const flags of [[], ['--push']]) {
     requireThat([url, url + '.git'].includes(run('remote', 'get-url', '--all', ...flags, 'origin')), 'Unexpected origin')
   }
-  return transport(run, get)
+  return transport(run, api)
 }
 
 function main(env) {
@@ -175,11 +246,15 @@ function main(env) {
 }
 
 if (require.main === module) {
-  if (process.argv[2] === '--audit-rules') {
-    const appId = Number(process.argv[3])
-    requireThat(Number.isSafeInteger(appId) && appId > 0, 'Supply the dedicated numeric GitHub App ID')
-    console.log(JSON.stringify(auditRules(get, appId)))
-  } else main(process.env)
+  const args = process.argv.slice(2)
+  if (args.length === 1 && args[0] === '--audit-rules') {
+    console.log(JSON.stringify(auditRules(api, true)))
+  } else if (args.length === 2 && args[0] === '--verify-release') {
+    console.log(JSON.stringify({sha: args[1], runId: verifyRelease(args[1])}))
+  } else {
+    requireThat(args.length === 0, 'Invalid release command')
+    main(process.env)
+  }
 }
 
-module.exports = {intent, proposal, advance, auditRules, transport}
+module.exports = {intent, proposal, advance, auditRules, transport, verifyRelease}

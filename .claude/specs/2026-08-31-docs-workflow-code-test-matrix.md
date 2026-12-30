@@ -1,6 +1,6 @@
 # Docs workflow code-to-test matrix
 
-The `release-sync-observer` entry runs `pnpm test:replay:release-sync` in the PR replay suite. It covers tooling merges with and without Guides, standalone Guides, verified no-ops, read-only Actions events and manual reports, exact candidate validation, Fetch reconciliation plans and verification, Translation producer and publisher identity, FIFO, commit continuity and local-only fast-forward rehearsal. A separate protected job checks live mode, rules, exact refs, one-time initialization, fast-forward and read-back. Tests only push to disposable local repositories.
+The `release-sync-observer` entry runs `pnpm test:replay:release-sync` in the PR replay suite. It covers tooling merges with and without Guides, standalone Guides, verified no-ops, read-only Actions events and manual reports, exact candidate validation, Fetch reconciliation plans and verification, Translation producer and publisher identity, FIFO, commit continuity and local-only fast-forward rehearsal. The built-in token writer checks workflow enablement, pinned rules, exact refs, one-time initialization, fast-forward and read-back. The observer, writer and Jenkins preflight verify the previous release against a successful job for that SHA. Tests only push to disposable local repositories.
 
 The `guides-feature-comparison` entry covers the release CLI modules,
 including the English hotfix and migration audit,

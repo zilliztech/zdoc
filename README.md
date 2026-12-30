@@ -633,9 +633,10 @@ English Ask-AI chat can require Cloudflare Turnstile. Set `TURNSTILE_SITEKEY`, `
 tooling sync, Fetch and Translation publisher runs on master. Review the Actions
 summary and retained JSON before considering a release. Until the release branch
 exists, each report covers only its supplied runs. See the [observer runbook](runbook/release-sync.md)
-for manual replay, evidence gaps, protected initialization and the off switch.
-Observation is the default. A separate job can advance only `release` after
-setup. Neither job deploys a site or changes the Jenkins branch selection.
+for manual replay, setup, emergency stops and the Jenkins preflight.
+Observation is the default. After setup, a separate job uses its built-in
+`GITHUB_TOKEN` to mark the verified commit and fast-forward `release`.
+Neither job deploys a site or changes the Jenkins branch selection.
 
 ### Rehearse a release branch update locally
 
