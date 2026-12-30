@@ -1,7 +1,7 @@
 'use strict'
 
 // Read-only observer for terminal publications on dev.
-// A receipt's dev_baseline_sha is the *merge*, not the incoming dev tip.
+// Guides start at the validated merge or at the existing synchronized dev tip.
 const {execFileSync} = require('node:child_process')
 const fs = require('node:fs')
 const os = require('node:os')
@@ -18,13 +18,10 @@ function branchFor(receipt) {
   return `automation/master-tooling-sync/${sha(receipt.master_sha).slice(0, 12)}-${receipt.run_id}-1`
 }
 
-function verifyPublication(cwd, {run, validation, receipt: r}) {
-  validateRun(run, workflow, 'master', ['push', 'schedule'])
-  requireThat(r?.schema_version === 1 && r.repository === repository && r.workflow_path === workflow &&
-    r.run_id === String(run.id) && r.run_attempt === '1' && r.event === run.event && r.head_sha === run.head_sha &&
-    r.mode === 'git' && r.toc_source === 'git' && r.status === 'published', 'Receipt identity or status mismatch')
+function verifyMerge(cwd, run, validation, r) {
   validateRun(validation, validationWorkflow, branchFor(r), ['workflow_dispatch'])
-  git(cwd, 'merge-base', '--is-ancestor', run.head_sha, r.master_sha)
+  requireThat(validation.workflow_id === 322625928, 'Unexpected site validation workflow ID')
+  if (run.event !== 'workflow_dispatch') git(cwd, 'merge-base', '--is-ancestor', run.head_sha, r.master_sha)
   git(cwd, 'merge-base', '--is-ancestor', r.master_sha, 'refs/remotes/origin/master')
 
   const merge = sha(r.dev_baseline_sha)
@@ -36,16 +33,35 @@ function verifyPublication(cwd, {run, validation, receipt: r}) {
   requireThat(git(cwd, 'rev-parse', merge + '^{tree}') === git(cwd, 'rev-parse', candidate + '^{tree}'),
     'Merge tree differs from validated candidate')
 
-  let current = merge
+  firstParentDistance(cwd, merge, git(cwd, 'rev-parse', 'refs/remotes/origin/dev'))
+  return {runId: run.id, validationId: validation.id, head: run.head_sha, tooling: r.master_sha,
+    base, candidate, merge, final: merge}
+}
+
+function verifyPublication(cwd, {run, validation, receipt: r, stages}) {
+  validateRun(run, workflow, 'master', ['push', 'schedule'])
+  requireThat(r?.schema_version === 1 && r.repository === repository && r.workflow_path === workflow &&
+    r.run_id === String(run.id) && r.run_attempt === '1' && r.event === run.event && r.head_sha === run.head_sha &&
+    r.mode === 'git' && r.toc_source === 'git' && r.status === 'published', 'Receipt identity or status mismatch')
+  const start = sha(r.dev_baseline_sha)
+  let step
+  if (stages?.merged === false) {
+    git(cwd, 'merge-base', '--is-ancestor', run.head_sha, sha(r.master_sha))
+    git(cwd, 'merge-base', '--is-ancestor', r.master_sha, 'refs/remotes/origin/master')
+    git(cwd, 'merge-base', '--is-ancestor', r.master_sha, start)
+    step = {runId: run.id, head: run.head_sha, tooling: r.master_sha, base: start}
+  } else {
+    step = verifyMerge(cwd, run, validation, r)
+  }
+  let current = start
   for (const commit of [r.en_commit_sha, r.zh_commit_sha]) {
     if (commit === null) continue
-    requireThat(parents(commit) === current, 'Unexpected commit between Guides checkpoints')
+    requireThat(git(cwd, 'show', '-s', '--format=%P', sha(commit)) === current, 'Unexpected commit between Guides checkpoints')
     current = commit
   }
-  requireThat(current !== merge && current === sha(r.result_sha), 'Final Guides commit mismatch')
+  requireThat(current !== start && current === sha(r.result_sha), 'Final Guides commit mismatch')
   firstParentDistance(cwd, current, git(cwd, 'rev-parse', 'refs/remotes/origin/dev'))
-  return {runId: run.id, validationId: validation.id, head: run.head_sha, tooling: r.master_sha,
-    base, candidate, merge, final: current}
+  return {...step, final: current}
 }
 
 function plan(cwd, baseline, publications) {
@@ -54,6 +70,7 @@ function plan(cwd, baseline, publications) {
   const byBase = new Map()
   const unchanged = new Set()
   for (const step of publications) {
+    if (step.noWrite === true) continue
     const distance = firstParentDistance(cwd, step.final, dev)
     if (distance >= remaining) continue
     if (step.base === step.final) {
@@ -117,20 +134,83 @@ function githubActions(endpoint, binary = false) {
   return binary ? data : JSON.parse(data)
 }
 
-async function observe(cwd, id, get = githubActions) {
+function siteValidation(get, receipt) {
+  const branch = encodeURIComponent(branchFor(receipt))
+  const validations = get('workflows/site-validation.yml/runs?event=workflow_dispatch&branch=' + branch)
+  requireThat(validations.total_count === 1 && validations.workflow_runs.length === 1, 'Expected one exact site validation')
+  return validations.workflow_runs[0]
+}
+
+function syncStages(run, get) {
+  const jobs = listRunItems(get, run.id, 'jobs')
+  const [job] = jobs
+  requireThat(jobs.length === 1 && job.name === 'Merge exact master tooling into dev through a validated PR' &&
+    job.run_id === run.id && job.head_sha === run.head_sha && job.run_attempt === 1 &&
+    job.status === 'completed' && job.conclusion === 'success', 'Untrusted tooling sync job')
+  function outcome(name) {
+    const matches = job.steps.filter(step => step.name === name)
+    requireThat(matches.length === 1 && matches[0].status === 'completed' &&
+      ['success', 'skipped'].includes(matches[0].conclusion), 'Missing or failed sync step: ' + name)
+    return matches[0].conclusion
+  }
+  const merged = outcome('Recheck dev identity and merge the validated PR') === 'success'
+  requireThat(merged === (outcome('Dispatch exact-candidate site validation') === 'success') &&
+    merged !== (outcome('Report already synchronized tooling') === 'success'), 'Inconsistent tooling sync steps')
+  const guides = outcome('Validate and publish Git Guides')
+  const uploaded = outcome('Retain Git Guides publication evidence') === 'success'
+  requireThat(!uploaded || guides === 'success', 'Inconsistent Guides publication steps')
+  return {jobId: job.id, merged, guides, uploaded}
+}
+
+function githubPull(number) {
+  return JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com', 'repos/' + repository + '/pulls/' + number],
+    {maxBuffer: 4 * 1024 * 1024, timeout: 30000}))
+}
+
+// A missing artifact is never evidence of no write. Only the original job's
+// explicit skipped upload can establish that the Guides step produced no commit.
+function withoutGuides(cwd, run, stages, get, getPull) {
+  requireThat(!stages.uploaded, 'Missing required Guides publication artifact')
+  if (!stages.merged) return {runId: run.id, noWrite: true, stages}
+  // The subject only locates a PR. Check GitHub's merge record, both Git
+  // parents and the exact validated tree before trusting the boundary.
+  const log = git(cwd, 'log', '--first-parent', '--merges', '--format=%H %s',
+    '--fixed-strings', '--grep=-' + run.id + '-1', 'refs/remotes/origin/dev')
+  const matches = log.split('\n').map(line => /^([a-f0-9]{40}) Merge pull request #([1-9]\d*) from zilliztech\/(automation\/master-tooling-sync\/[a-f0-9]{12}-(\d+)-1)$/.exec(line))
+    .filter(match => match && match[4] === String(run.id))
+  requireThat(matches.length === 1, 'Expected one tooling merge on dev for run ' + run.id)
+  const [, merge, number, branch] = matches[0]
+  const pr = getPull(number)
+  requireThat(pr.number === Number(number) && pr.merged === true && pr.merge_commit_sha === merge &&
+    pr.base?.ref === 'dev' && pr.base.repo?.full_name === repository &&
+    pr.head?.ref === branch && pr.head.repo?.full_name === repository, 'Tooling PR identity mismatch')
+  const master = git(cwd, 'rev-parse', sha(pr.head.sha) + '^2')
+  const identity = {master_sha: master, run_id: String(run.id), dev_baseline_sha: merge}
+  requireThat(branchFor(identity) === branch, 'Unexpected tooling PR branch')
+  const validation = siteValidation(get, identity)
+  requireThat(validation.head_sha === pr.head.sha, 'Tooling PR was not validated at this head')
+  return {...verifyMerge(cwd, run, validation, identity), pr: pr.number, stages}
+}
+
+async function observe(cwd, id, get = githubActions, getPull = githubPull) {
   requireThat(Number.isSafeInteger(id) && id > 0, 'Invalid sync run ID')
   const run = get('runs/' + id)
   requireThat(run.id === id, 'Run ID mismatch')
   if (run.path !== workflow) return observeWriter(cwd, run, get)
-  validateRun(run, workflow, 'master', ['push', 'schedule'])
+  validateRun(run, workflow, 'master', ['push', 'schedule', 'workflow_dispatch'])
+  requireThat(run.workflow_id === 325883305, 'Unexpected tooling workflow ID')
+  git(cwd, 'merge-base', '--is-ancestor', run.head_sha, 'refs/remotes/origin/master')
+  const stages = syncStages(run, get)
   const artifacts = listRunItems(get, id, 'artifacts')
+  if (!artifacts.some(a => a.name === `guides-git-publication-${id}-1`)) {
+    return withoutGuides(cwd, run, stages, get, getPull)
+  }
+  requireThat(stages.uploaded && run.event !== 'workflow_dispatch', 'Unexpected Guides artifact')
   const {receipt, artifact} = await readReceipt(id, artifacts, key => get('artifacts/' + key + '/zip', true))
   requireThat(receipt.run_id === String(id), 'Receipt run mismatch')
-  const branch = encodeURIComponent(branchFor(receipt))
-  const validations = get('workflows/site-validation.yml/runs?event=workflow_dispatch&branch=' + branch)
-  requireThat(validations.total_count === 1 && validations.workflow_runs.length === 1, 'Expected one exact site validation')
-  const result = verifyPublication(cwd, {run, validation: validations.workflow_runs[0], receipt})
-  return {...result, artifactId: artifact.id, digest: artifact.digest}
+  const validation = stages.merged ? siteValidation(get, receipt) : null
+  const result = verifyPublication(cwd, {run, validation, receipt, stages})
+  return {...result, stages, artifactId: artifact.id, digest: artifact.digest}
 }
 
 async function main() {
@@ -146,6 +226,7 @@ async function main() {
   const publications = []
   for (const id of new Set(values.run)) publications.push(await observe(cwd, Number(id)))
   const result = plan(cwd, base, publications)
+  result.noWrites = publications.filter(item => item.noWrite)
   requireThat(refs() === snapshot, 'Tracking refs moved during observation. Refresh and recheck.')
   if (values.rehearse) result.localReadback = rehearse(cwd, result)
   console.log(JSON.stringify(result, null, 2))

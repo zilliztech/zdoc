@@ -26,13 +26,13 @@ function fixture(t) {
   function round(id, start, tooling, twoSites) {
     const branch = `automation/master-tooling-sync/${tooling.slice(0, 12)}-${id}-1`
     const candidate = commit('candidate', start, tooling)
-    const merge = commit('merge', start, candidate)
+    const merge = commit('Merge pull request #' + id + ' from zilliztech/' + branch, start, candidate)
     const en = twoSites ? commit('English', merge) : null
     const end = commit('Chinese', en || merge)
-    const run = {id, run_attempt: 1, path: workflow, head_branch: 'master', head_sha: master,
+    const run = {id, run_attempt: 1, workflow_id: 325883305, path: workflow, head_branch: 'master', head_sha: master,
       event: 'push', status: 'completed', conclusion: 'success',
       repository: {full_name: repo}, head_repository: {full_name: repo}}
-    const validation = {...run, id: id + 100, head_sha: candidate, head_branch: branch,
+    const validation = {...run, workflow_id: 322625928, id: id + 100, head_sha: candidate, head_branch: branch,
       path: '.github/workflows/site-validation.yml', event: 'workflow_dispatch'}
     const receipt = {schema_version: 1, repository: repo, workflow_path: workflow,
       run_id: String(id), run_attempt: '1', event: 'push', mode: 'git', toc_source: 'git',
@@ -120,6 +120,7 @@ test('read a real ZIP through the observer and refuse extra entries or ambiguous
   const get = endpoint => {
     switch (endpoint) {
       case 'runs/11': return first.run
+      case 'runs/11/attempts/1/jobs?per_page=100': return syncJob(first.run)
       case 'runs/11/artifacts?per_page=100':
         return {total_count: 1, artifacts: [{id: 98, name: 'guides-git-publication-11-1', expired: false,
           workflow_run: {id: 11}, size_in_bytes: data.length,
@@ -312,4 +313,105 @@ test('read past the first Actions page and fail closed on duplicate or changing 
   assert.throws(() => listRunItems(get, 20, 'artifacts'), /duplicate/)
   last = {total_count: 100, artifacts: []}
   assert.throws(() => listRunItems(get, 20, 'artifacts'), /Changed/)
+})
+
+function syncJob(run, {merged = true, uploaded = true, guides = 'success'} = {}) {
+  const steps = [
+    ['Dispatch exact-candidate site validation', merged ? 'success' : 'skipped'],
+    ['Recheck dev identity and merge the validated PR', merged ? 'success' : 'skipped'],
+    ['Report already synchronized tooling', merged ? 'skipped' : 'success'],
+    ['Validate and publish Git Guides', guides],
+    ['Retain Git Guides publication evidence', uploaded ? 'success' : 'skipped'],
+  ].map(([name, conclusion]) => ({name, conclusion, status: 'completed'}))
+  return {total_count: 1, jobs: [{name: 'Merge exact master tooling into dev through a validated PR',
+    run_id: run.id, run_attempt: 1, id: 101, head_sha: run.head_sha, status: 'completed', conclusion: 'success', steps}]}
+}
+
+test('merge-only sync requires both skipped upload evidence and the exact merged and validated PR', async t => {
+  const {cwd, base, first: {run, validation, receipt}} = fixture(t)
+  const merge = receipt.dev_baseline_sha
+  const pr = {number: 11, merged: true, merge_commit_sha: merge, base: {ref: 'dev', repo: run.repository},
+    head: {sha: validation.head_sha, ref: validation.head_branch, repo: run.repository}}
+  let jobs = syncJob(run, {uploaded: false})
+  const get = endpoint => {
+    if (endpoint === 'runs/11') return run
+    if (endpoint === 'runs/11/attempts/1/jobs?per_page=100') return jobs
+    if (endpoint === 'runs/11/artifacts?per_page=100') return {total_count: 0, artifacts: []}
+    if (endpoint.endsWith(encodeURIComponent(validation.head_branch))) return {total_count: 1, workflow_runs: [validation]}
+    assert.fail('Unexpected endpoint ' + endpoint)
+  }
+  const read = () => observe(cwd, 11, get, number => { assert.equal(number, '11'); return pr })
+  assert.equal(plan(cwd, base, [await read()]).target, merge)
+  pr.merged = false
+  await assert.rejects(read(), /PR identity/)
+  pr.merged = true
+  jobs = syncJob(run)
+  await assert.rejects(read(), /Missing required Guides/)
+  jobs = syncJob(run, {uploaded: false, guides: 'failure'})
+  await assert.rejects(read(), /failed sync step/)
+  jobs = syncJob(run, {uploaded: false, merged: false, guides: 'skipped'})
+  // A claimed no-op must not make an unexplained commit eligible for release.
+  assert.equal(plan(cwd, base, [await read()]).target, base)
+  jobs.jobs[0].steps.pop()
+  await assert.rejects(read(), /Missing or failed/)
+})
+
+test('standalone Guides require tooling already reachable from the authenticated baseline', t => {
+  const {cwd, first, commit, git} = fixture(t)
+  const baseline = first.receipt.result_sha
+  const final = commit('guides only', baseline)
+  git('update-ref', 'refs/remotes/origin/dev', final)
+  const entry = {run: first.run, stages: {merged: false}, receipt: {...first.receipt, dev_baseline_sha: baseline,
+    en_commit_sha: final, zh_commit_sha: null, result_sha: final}}
+  const observed = verifyPublication(cwd, entry)
+  assert.equal(observed.base, baseline)
+  assert.equal(observed.final, final)
+  assert.throws(() => verifyPublication(cwd, {...entry, receipt: {...entry.receipt, master_sha: commit('other')}}))
+})
+
+test('Actions accepts only trusted upstream completions and bounded manual source IDs', t => {
+  const {request} = require('./release-sync-actions')
+  const {first: {run}} = fixture(t)
+  const env = {GITHUB_REPOSITORY: repo, GITHUB_REF: 'refs/heads/master', GITHUB_REF_PROTECTED: 'true',
+    GITHUB_WORKFLOW_REF: repo + '/.github/workflows/sync-dev-to-release.yml@refs/heads/master',
+    GITHUB_EVENT_NAME: 'workflow_run'}
+  const event = {action: 'completed', workflow_run: run}
+  assert.deepEqual(request(env, event), [run.id])
+  const webhook = {...event, workflow: {id: run.workflow_id, path: run.path}, workflow_run: {...run, path: undefined}}
+  assert.deepEqual(request(env, webhook), [run.id])
+  assert.throws(() => request(env, {...webhook, workflow: {...webhook.workflow, id: 1}}))
+  assert.throws(() => request(env, {...event, workflow: {...webhook.workflow, path: 'other'}}))
+  for (const override of [{head_repository: {full_name: 'fork/zdoc'}}, {run_attempt: 2}, {workflow_id: 1},
+    {head_branch: 'dev'}, {path: 'other'}, {conclusion: 'failure'}]) {
+    assert.throws(() => request(env, {...event, workflow_run: {...run, ...override}}))
+  }
+  for (const override of [{GITHUB_REF_PROTECTED: 'false'}, {GITHUB_REF: 'refs/heads/dev'}, {RELEASE_SYNC_MODE: 'write'}]) {
+    assert.throws(() => request({...env, ...override}, event))
+  }
+  const manual = run_ids => request({...env, GITHUB_EVENT_NAME: 'workflow_dispatch'}, {inputs: {run_ids}})
+  assert.deepEqual(manual('42,20,42'), [42, 20])
+  for (const value of [run.head_sha, '0', '1,', '42;echo', '1,'.repeat(10) + '2', '9999999999999999']) {
+    assert.throws(() => manual(value))
+  }
+})
+
+test('Actions plans only the supplied range before bootstrap and enforces the release baseline afterwards', async t => {
+  const {report} = require('./release-sync-actions')
+  const {cwd, git, base, first, second, check, dev} = fixture(t)
+  const inspect = async (root, id) => check(id === 11 ? first : second)
+  const before = git('show-ref')
+  const provisional = await report(cwd, [12, 11], inspect)
+  assert.equal(provisional.scope, 'supplied-runs-only')
+  assert.equal(provisional.baseline, base)
+  assert.equal(provisional.target, dev)
+  assert.equal((await report(cwd, [11], async () => ({noWrite: true}))).target, null)
+  assert.equal(git('show-ref'), before)
+  git('update-ref', 'refs/remotes/origin/release', base)
+  await assert.rejects(report(cwd, [12], inspect), /gap/)
+  assert.equal((await report(cwd, [11], inspect)).target, first.receipt.result_sha)
+  assert.equal(git('rev-parse', 'refs/remotes/origin/release'), base)
+  await assert.rejects(report(cwd, [11], async () => {
+    git('update-ref', 'refs/remotes/origin/release', dev)
+    return check(first)
+  }), /refs moved/)
 })
