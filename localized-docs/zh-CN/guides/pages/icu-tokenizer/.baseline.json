@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "icu-tokenizer",
-    "dev_commit": "e1f0b036e6a56575c96467bd8a6a942dd7fa3e1f",
+    "dev_commit": "ebd6457877abbbad1ceb73f1c783a4fadebba5eb",
     "en_path": "content/en/guides/tutorials/development/analyzer/analyzer-tokenizers/icu-tokenizer.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/icu-tokenizer.json",
-    "file_sha256": "6cbcae0ea1040842883772e042b2ce529426dd09d29d19d6bfe131993c828fdf",
+    "file_sha256": "b1578623e2ad2478d71cf826ffcc735eec0aad96e522f83c16bfcbd6a2d44e73",
     "channels": {
       "current_sha256": "164aeef0575e02f89202bd84f273fedeb87ee64317fd2338d61617fc9e1645c5",
-      "next_sha256": "164aeef0575e02f89202bd84f273fedeb87ee64317fd2338d61617fc9e1645c5"
+      "next_sha256": "6f7a6fb8fe8caebe11e489c35f39fcf91f23cf9494c2bd638411e9b838d967c3"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "ebf12ee314b07fae614caa01f5e8217a2687750cd93019c5867c7578de59f4ee",
+    "source_sha256": "720d102ac7855aace3004e056f39a41442c55e8d1a74a8f67785e68d71ab9fa9",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-06T07:46:54.598Z"
+    "updated_at": "2026-12-30T00:11:05.025Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "configuration",
-      "en_sha256": "f88c09ca3d134df01b9af48fd642e9f8ea58ef6bcd992c92807470a18fc17ade",
-      "zh_sha256": "d09ae84d21fbeb3d7b959d09c7acda753b4937a0e65f1ce431cceb85ccd1d19e",
+      "en_sha256": "7c692bd82a1561a281a6b3efa9c96f63277f8022c0276a4913fb66ca0c2f0409",
+      "zh_sha256": "07784fc5a6061a6db52b4be691159a93a6b157a210b62523b17f922c9d0c49ac",
       "code_blocks": [
         {
           "lang": "python",
@@ -52,7 +52,7 @@
           "en_sha256": "f1736c2b2f5e518a6f8f90774b113358974bf55373ec3b0767ff7c6a40808998"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "daba724935fce591a5315499ec70fe409d029f627ed467eed8f46d2417d62164"
         },
@@ -70,6 +70,41 @@
           "lang": "bash",
           "customized_for_zh": false,
           "en_sha256": "1fc8a1a63554148f38a212ec85e821a775894afd9a62469caf5ff6e699781830"
+        },
+        {
+          "lang": "python",
+          "customized_for_zh": false,
+          "en_sha256": "f197d9a44066dc78512e8e984b1a7587d91e196b428cd2fc86e40165dc7c990d"
+        },
+        {
+          "lang": "java",
+          "customized_for_zh": false,
+          "en_sha256": "0c29e4c2da9bb75708cb86a46fbbe3c93fa3bbb1aa0706b903868525380271cf"
+        },
+        {
+          "lang": "go",
+          "customized_for_zh": false,
+          "en_sha256": "15f54c64b914db1e063bf512f1e314be54ab3fdcef44a4bfe110534130a7427b"
+        },
+        {
+          "lang": "rust",
+          "customized_for_zh": false,
+          "en_sha256": "f4f25e539c69acbca4da650947bf3304421f132e04cd925cb00ac4aea2c49572"
+        },
+        {
+          "lang": "cpp",
+          "customized_for_zh": false,
+          "en_sha256": "7500236f9fe92fa6eec1c0a227757404f04a6e4971fdd753413d57cc9983ca31"
+        },
+        {
+          "lang": "javascript",
+          "customized_for_zh": false,
+          "en_sha256": "b600696243d70ae092f733d45389c78ea9e5414d98f12aabeada0b38e4f70083"
+        },
+        {
+          "lang": "bash",
+          "customized_for_zh": false,
+          "en_sha256": "43f07cd001a4bc3104be2e59d372cda1bd38434527df761202303824b5943945"
         },
         {
           "lang": "python",
@@ -92,7 +127,7 @@
           "en_sha256": "4454c2bc20660c19af74c42a4e003108f7dd87b79a4c07b7fe94dcdb02bbf3ee"
         },
         {
-          "lang": "c++",
+          "lang": "cpp",
           "customized_for_zh": false,
           "en_sha256": "d69db6c78ce6c586913c86c95f74f0f9818e9665393e473ba1c77cf2afe90479"
         },
@@ -168,7 +203,7 @@
     },
     {
       "anchor": "verification-using-run_analyzer",
-      "en_sha256": "552d0d4f46a6f21f30d50e018f3c8b08043bbce3ecf38737211c55bc160570bf",
+      "en_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "zh_sha256": "9ee7c1479d89957b0a591e896db3c662468dc609730e2d76a9899582350cf620",
       "code_blocks": [
         {
