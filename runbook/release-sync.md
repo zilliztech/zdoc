@@ -30,6 +30,15 @@ blocks observation. A successful Guides-only publication needs its receipt
 and already synchronized tooling. A skipped upload after a confirmed no-op
 does not advance any branch.
 
+The validated PR head can be the tooling merge itself or that merge followed
+by one reconciliation commit. The observer checks the recorded master, dev
+baseline and merge SHAs. The extra commit may only add or update the
+localization inventory and the two Reference manifests listed in
+[`RECONCILE_DERIVED_PATHS`](../scripts/docs-workflow/regenerate-sync-candidate.js).
+Site validation must cover the final PR head, and the dev merge must have
+the same tree. If these checks fail, inspect the candidate and the validation
+run before replaying the interval.
+
 ## Replay a missing interval
 
 In Actions, select **observe dev to release**, **Run workflow** and **master**.
