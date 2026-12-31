@@ -114,6 +114,87 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
   const localExamples = oldExamples.replace('Tip', '人工提示').replace('index(1)', 'index(local)')
   const newExamples = ['# Demo', split('add(1)', 'add(2)'), 'Tip', split('index(1)', 'index(2)')].join('\n\n') + '\n'
 
+  describe('independent channel splits', () => {
+    const table = (value: string) => '| Item | Value |\n| --- | --- |\n| A | ' + value + ' |'
+    const pair = (current: string, next: string) => [
+      '<NextChannel action="exclude">', current, '</NextChannel>',
+      '<NextChannel action="include">', next, '</NextChannel>',
+    ].join('\n\n')
+    const title = '# Demo\n\n## Rules\\{#rules}\n\n'
+
+    it.each([
+      ['append', 'Intro.\n\n' + table('old') + '\n\nExtra.'],
+      ['table edit', 'Intro.\n\n' + table('updated')],
+      ['intro edit', 'Changed.\n\n' + table('old')],
+    ])('retains an unmatched Chinese split on a shared English %s', async (_, next) => {
+      const before = title + 'Intro.\n\n' + table('old')
+      const local = title + pair(table('旧版'), table('新版')) + '\n'
+      const { result, units } = await draftChange(before, title + next, local)
+      expect(result.candidateSourceMd).toBe(local)
+      expect(units).toEqual([])
+      expect(result.todos).toMatchObject([{ sectionAnchor: 'rules', review: { origin: 'rule', verdict: 'uncertain' } }])
+      for (const channel of ['current', 'next'] as const) {
+        const view = projectChannelPreview(result.candidateSourceMd, channel)
+        expect(view.match(/\| Item \| Value \|/g)).toHaveLength(1)
+        expect(view).toContain(channel === 'current' ? '旧版' : '新版')
+      }
+    })
+
+    it('does not flag unchanged local splits when a separate gap in the same section changes', async () => {
+      const before = title + table('old') + '\n\n' + tab('run()') + '\n\nTail.'
+      const local = title + pair(table('旧版'), table('新版')) + '\n\n' + tab('run()') + '\n\n结尾。\n'
+      const { result, units } = await draftChange(before, before.replace('Tail.', 'Updated.'), local)
+      expect(result.candidateSourceMd).toBe(local.replace('结尾。', 'Updated.'))
+      expect(units).toEqual(['rules'])
+      expect(result.todos).toEqual([])
+    })
+
+    it.each([true, false])('keeps a pre-existing local split when English catches up (edited=%s)', async edited => {
+      const before = title + 'Intro.\n\n' + table('old')
+      const after = title + 'Intro.\n\n' + pair(table('old'), table('new'))
+      const local = title + pair(table('旧版'), table('新版')) + '\n'
+      const { result, units } = await draftChange(before, after, local, undefined, baseline => {
+        if (edited) baseline.sections.find(s => s.anchor === 'rules')!.zh_sha256 = '0'.repeat(64)
+      })
+      expect(units).toEqual([])
+      expect(result.candidateSourceMd).toBe(local)
+      expect(result.updatedBaseline.review_state?.items).toContainEqual(expect.objectContaining({
+        section: 'rules', origin: 'rule', verdict: 'uncertain',
+      }))
+      for (const channel of ['current', 'next'] as const) {
+        const view = projectChannelPreview(result.candidateSourceMd, channel)
+        expect(view.match(/\| Item \| Value \|/g)).toHaveLength(1)
+        expect(view).toContain(channel === 'current' ? '旧版' : '新版')
+      }
+    })
+
+    it('protects independently split paragraphs and still translates a separate section', async () => {
+      const before = title + 'Intro.\n\nOld.\n\n## End\\{#end}\n\nOriginal.'
+      const after = before.replace('Old.', pair('Old.', 'New.')).replace('Original.', 'Updated.')
+      const local = title + pair('旧版', '新版') + '\n\n## 末尾\\{#end}\n\n原文。'
+      const { result, units } = await draftChange(before, after, local)
+      expect(units).toEqual(['end'])
+      expect(result.candidateSourceMd).toContain(pair('旧版', '新版'))
+      expect(result.candidateSourceMd).toContain('Updated.')
+    })
+
+    it('updates only the changed table when both languages already have the same boundaries', async () => {
+      const before = title + pair(table('old'), table('next'))
+      const after = title + pair(table('old'), table('changed'))
+      const { result, units } = await draftChange(before, after, title + pair(table('旧版'), table('新版')))
+      expect(units).toEqual(['rules'])
+      expect(projectChannelPreview(result.candidateSourceMd, 'current')).toContain(table('旧版'))
+      expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain(table('changed'))
+      expect(result.todos).toEqual([])
+    })
+
+    it('creates the English split for a shared Chinese table and preserves its current text', async () => {
+      const { result } = await draftChange(title + table('old'), title + pair(table('old'), table('new')), title + table('本地'))
+      expect(projectChannelPreview(result.candidateSourceMd, 'current')).toContain(table('本地'))
+      expect(projectChannelPreview(result.candidateSourceMd, 'next')).toContain(table('new'))
+    })
+  })
+
   it('keeps the switch around an example when the Chinese summary omits its trailing prose', async () => {
     const before = ['# Demo', tab('add(1)'), 'Details omitted locally.'].join('\n\n')
     const after = ['# Demo', '<NextChannel action="exclude">', tab('add(1)'), 'Details omitted locally.',

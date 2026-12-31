@@ -943,6 +943,29 @@ function alignSectionBlocks(options: {
           (bb.channel === nb.channel || (splitOnly && nb.channel === 'current'))
       }))
 
+    // Matched channel boundaries are anchors, outside the gap. An unmatched
+    // Chinese split cannot be aligned by ordinal, even if English stays shared.
+    // Leave identical gaps alone so unrelated changes can still be drafted.
+    if (!enGapIdentical &&
+        gapZhNonCodeIndices.some(i => zhBlocks[i].kind === 'channel-open' || zhBlocks[i].kind === 'channel-close') &&
+        gapZhProseIndices.some(i => zhBlocks[i].channel !== 'shared')) {
+      const { start, end, raw } = curZhSec
+      const reason = '中文的版本边界与英文更新无法可靠对应。已保留本节中文，请分别核对 Current 和 Next。'
+      return {
+        plan: {
+          anchor, status: 'manual-zh-conflict', baseEnSection: baseEnSec, newEnSection: newEnSec,
+          curZhSection: curZhSec, lockedRawSpan: { start, end, raw }, blocks: [],
+        },
+        todos: [{
+          id: `channel-split:${anchor}`, kind: 'manual-zh-conflict', sectionAnchor: anchor,
+          title: '核对本节的版本差异', details: reason,
+          enBefore: baseEnSec.raw, enAfter: newEnSec.raw, zhCurrent: raw,
+          review: { origin: 'rule', verdict: 'uncertain', reason },
+        }],
+        lockedSpans: [{ sectionAnchor: anchor, start, end, raw }],
+      }
+    }
+
     if (enGapIdentical) {
       // English did not change at all across this gap. Preserve every curZh block
       // strictly in original document order so ZH-only or differently ordered
