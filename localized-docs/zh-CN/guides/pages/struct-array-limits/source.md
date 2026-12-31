@@ -27,18 +27,6 @@ StructArray 支持范围涵盖 Schema 定义、insert payload、Index、Search m
 
 ## Schema 限制 \{#schema-limits}
 
-| 限制 | 详情 |
-| --- | --- |
-| Struct 不是顶层 Field type。 | 使用 `datatype=DataType.ARRAY`、`element_type=DataType.STRUCT` 和 `struct_schema` 创建 StructArray Field。 |
-| 所有元素共享一个 Schema。 | StructArray Field 中的每个 Struct 元素都遵循相同的 subfield 列表和 subfield 数据类型。 |
-| `max_capacity` 是必需的。 | 一个 Entity 中 Struct 元素数量不能超过 StructArray Field 配置的 `max_capacity`。 |
-| 子字段可变更。 | 可向现有 StructArray Field 添加 element-nullable 子字段，或按路径（如 `chunks[lang]`）删除单个子字段。不能删除最后一个子字段、Collection 的最后一个向量字段或被 Function 使用的子字段。 |
-| 嵌套 Struct 不受支持。 | Struct 可以包含一层嵌套的标量 array 子字段；不支持嵌套 `Struct`、`ArrayOfStruct` 或 JSON 子字段，内层数组不能持有向量。 |
-| StructArray 内部不支持 Function。 | 不要为 StructArray Field 或其 subfield 定义 Field function。 |
-| 标量 array 子字段有各自的 `max_capacity`。 | 标量 array 子字段为其内层数组声明 `max_capacity`；Struct 元素的内层数组超过该子字段声明的容量时会被拒绝。各子字段的值无需一致。该值必须大于 0 且不超过 `proxy.maxArrayCapacity`（默认 4096）。 |
-| StructArray Field 的 Field 属性受限。 | 对 StructArray Field 或其子字段路径调用 `alter_collection_field()` 仅接受 `mmap.enabled`、`field.description` 和 `warmup`；其他属性（如 `max_capacity`、`max_length`）会被拒绝。 |
-| subfield 不支持文本分析。 | 在 Struct 子字段上设置 `enable_match` 或 `enable_analyzer` 会被拒绝。文本索引只为顶层 Field 构建。 |
-
 <NextChannel action="exclude">
 
 | 限制 | 详情 |
@@ -51,7 +39,7 @@ StructArray 支持范围涵盖 Schema 定义、insert payload、Index、Search m
 | StructArray 内部不支持 Function。 | 不要为 StructArray Field 或其 subfield 定义 Field function。 |
 | 标量 array 子字段有各自的 `max_capacity`。 | 标量 array 子字段为其内层数组声明 `max_capacity`；Struct 元素的内层数组超过该子字段声明的容量时会被拒绝。各子字段的值无需一致。该值必须大于 0 且不超过 `proxy.maxArrayCapacity`（默认 4096）。 |
 | StructArray Field 的 Field 属性受限。 | 对 StructArray Field 或其子字段路径调用 `alter_collection_field()` 仅接受 `mmap.enabled`、`field.description` 和 `warmup`；其他属性（如 `max_capacity`、`max_length`）会被拒绝。 |
-| 仅标量 `VARCHAR` 子字段支持文本匹配。 | 在兼容 Milvus v3.0.x 的集群上，标量 `VARCHAR` 子字段同时设置 `enable_analyzer=True` 和 `enable_match=True` 后，支持 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。Zilliz Cloud 会自动构建文本索引。 |
+| subfield 不支持文本分析。 | 在 Struct 子字段上设置 `enable_match` 或 `enable_analyzer` 会被拒绝。文本索引只为顶层 Field 构建。 |
 
 </NextChannel>
 
@@ -62,12 +50,12 @@ StructArray 支持范围涵盖 Schema 定义、insert payload、Index、Search m
 | Struct 不是顶层 Field type。 | 使用 `datatype=DataType.ARRAY`、`element_type=DataType.STRUCT` 和 `struct_schema` 创建 StructArray Field。 |
 | 所有元素共享一个 Schema。 | StructArray Field 中的每个 Struct 元素都遵循相同的 subfield 列表和 subfield 数据类型。 |
 | `max_capacity` 是必需的。 | 一个 Entity 中 Struct 元素数量不能超过 StructArray Field 配置的 `max_capacity`。 |
-| 标量 `ARRAY` 子字段具有各自独立的 `max_capacity`。 | 标量 `ARRAY` 子字段会为其内部数组声明 `max_capacity`，如果 Struct 元素的内部数组超过该子字段声明的容量，Zilliz Cloud 会拒绝该元素。不同子字段的值无需保持一致。该值必须大于 0，且不得超过 `proxy.maxArrayCapacity`（默认值为 4096）。 |
-| 子字段可变更。 | 可向现有 StructArray Field 添加 element-nullable 子字段，或按路径删除子字段（例如 `chunks[lang]`）。不能删除 StructArray Field 的最后一个子字段、Collection 中的最后一个向量 Field，或 Function 正在使用的子字段。 |
-| 不支持嵌套 Struct。 | Struct 不能包含嵌套的 `Struct`、`ArrayOfStruct` 或 JSON 子字段。Struct 可以包含一层嵌套的标量 `ARRAY` 子字段。`ARRAY` 子字段不能存储向量。 |
-| StructArray 内不支持 Function。 | 请勿为 StructArray Field 或其子字段定义 Field Function。 |
-| StructArray Field 上的 Field 属性受限。 | StructArray Field 或子字段路径上的 `alter_collection_field()` 仅接受 `mmap.enabled`、`field.description` 和 `warmup`。其他属性（如 `max_capacity` 和 `max_length`）会被拒绝。 |
-| 文本匹配仅适用于标量 `VARCHAR` 子字段。 | 在兼容 Milvus v3.0.x 的集群上，同时配置了 `enable_analyzer=True` 和 `enable_match=True` 的标量 `VARCHAR` 子字段支持 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。Zilliz Cloud 会自动构建文本索引。 |
+| 子字段可变更。 | 可向现有 StructArray Field 添加 element-nullable 子字段，或按路径（如 `chunks[lang]`）删除单个子字段。不能删除最后一个子字段、Collection 的最后一个向量字段或被 Function 使用的子字段。 |
+| 嵌套 Struct 不受支持。 | Struct 可以包含一层嵌套的标量 array 子字段；不支持嵌套 `Struct`、`ArrayOfStruct` 或 JSON 子字段，内层数组不能持有向量。 |
+| StructArray 内部不支持 Function。 | 不要为 StructArray Field 或其 subfield 定义 Field function。 |
+| 标量 array 子字段有各自的 `max_capacity`。 | 标量 array 子字段为其内层数组声明 `max_capacity`；Struct 元素的内层数组超过该子字段声明的容量时会被拒绝。各子字段的值无需一致。该值必须大于 0 且不超过 `proxy.maxArrayCapacity`（默认 4096）。 |
+| StructArray Field 的 Field 属性受限。 | 对 StructArray Field 或其子字段路径调用 `alter_collection_field()` 仅接受 `mmap.enabled`、`field.description` 和 `warmup`；其他属性（如 `max_capacity`、`max_length`）会被拒绝。 |
+| 仅标量 `VARCHAR` 子字段支持文本匹配。 | 在兼容 Milvus v3.0.x 的集群上，标量 `VARCHAR` 子字段同时设置 `enable_analyzer=True` 和 `enable_match=True` 后，支持 `TEXT_MATCH`、`PHRASE_MATCH` 和 `TEXT_MATCH_FUZZY`。Zilliz Cloud 会自动构建文本索引。 |
 
 </NextChannel>
 
