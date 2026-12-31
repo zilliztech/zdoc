@@ -5,8 +5,8 @@
   "page": "release-notes-221",
   "page_url": "tutorials/get-started/release-notes/release-notes-221",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "5f2bdd1f389b85b903aca5fd8cdb1fdbb75c2f6f",
+    "dev_commit": "fa98770790e06394187adf90147f46e719e3ac13",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52939438846",
   "reference_record_id": "tocc7cf1ccc566db8cfca12e25f"
 }
