@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "update-payment-method",
-  "master_sha": "069a37767c75f57b06005d76c89f7ee1d2a70f8f",
-  "dev_commit": "3b0ae6b0e2d64a019af35584238cad59c9084cfa",
+  "master_sha": "787d3ef586ce908a66e7e3cb91db2dacc4b6f8bf",
+  "dev_commit": "bfa143236c76b06da88fd2d34534bbe35ab37c5d",
   "channel": null,
   "source_sha256": "09e1339452059ce4f3768f1bcdc100e04039426518ecb01e198067f07de87824",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",

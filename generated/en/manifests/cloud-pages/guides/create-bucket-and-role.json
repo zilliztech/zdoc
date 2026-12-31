@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "page_id": "create-bucket-and-role",
-  "master_sha": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-  "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+  "master_sha": "787d3ef586ce908a66e7e3cb91db2dacc4b6f8bf",
+  "dev_commit": "bfa143236c76b06da88fd2d34534bbe35ab37c5d",
   "channel": null,
   "source_sha256": "c67c2e04471242e77a951076636b509b245dec30318061393ff659a329c9a0cb",
   "shared_config_sha256": "80f3e59a6a3ecb1ca035dab43d35e50975199d0b3c89768326c5c950b32baadc",
