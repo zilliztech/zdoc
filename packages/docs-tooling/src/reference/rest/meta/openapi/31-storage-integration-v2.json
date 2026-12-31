@@ -797,7 +797,7 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "x-tab-label": "success",
+                      "x-tab-label": "AWS S3",
                       "description": "A success response.",
                       "x-i18n": {
                         "zh-CN": {
@@ -942,43 +942,164 @@
                                       "description": "ロールを引き受けるときに使用する外部 ID。"
                                     }
                                   }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的外部云凭据。"
                                 },
-                                "accountName": {
-                                  "type": "string",
-                                  "description": "Name of the cloud account.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "云账号的名称。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "クラウドアカウントの名前。"
-                                    }
-                                  }
+                                "ja-JP": {
+                                  "description": "ストレージ統合の外部クラウド認証情報。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "Time when the storage integration was created.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的创建时间。"
                                 },
-                                "clientId": {
-                                  "type": "string",
-                                  "description": "Client ID of the Azure application.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "Azure 应用的客户端 ID。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "Azure アプリケーションのクライアント ID。"
-                                    }
-                                  }
+                                "ja-JP": {
+                                  "description": "ストレージ統合が作成された時刻。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "返回 Storage Integration 详情。"
+                            },
+                            "ja-JP": {
+                              "description": "ストレージ統合の詳細を返します。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "GCP GCS",
+                      "description": "A success response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功レスポンス。"
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Returns the storage integration details.",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "ID of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的 ID。"
                                 },
-                                "tenantId": {
-                                  "type": "string",
-                                  "description": "Tenant ID of the Azure directory.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "Azure 目录的租户 ID。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "Azure ディレクトリのテナント ID。"
-                                    }
-                                  }
+                                "ja-JP": {
+                                  "description": "ストレージ統合の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的名称。"
                                 },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の名前。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Description of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の説明。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "Status of the storage integration.",
+                              "enum": [
+                                "ACTIVE",
+                                "ERROR"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のステータス。"
+                                }
+                              }
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "Status message of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的状态信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のステータスメッセージ。"
+                                }
+                              }
+                            },
+                            "regionId": {
+                              "type": "string",
+                              "description": "ID of the region of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成所在地域的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のリージョンの ID。"
+                                }
+                              }
+                            },
+                            "bucketName": {
+                              "type": "string",
+                              "description": "Name of the integrated storage bucket.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集成的存储桶名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "統合ストレージバケットの名前。"
+                                }
+                              }
+                            },
+                            "externalCred": {
+                              "type": "object",
+                              "description": "External cloud credential of the storage integration.",
+                              "properties": {
                                 "gcpProjectId": {
                                   "type": "string",
                                   "description": "ID of the Google Cloud project.",
@@ -1035,7 +1156,384 @@
                             }
                           }
                         }
-                      }
+                      },
+                      "x-target-lang": "en-US"
+                    },
+                    {
+                      "x-tab-label": "Azure Blob",
+                      "description": "A success response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功レスポンス。"
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Returns the storage integration details.",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "ID of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の名前。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Description of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の説明。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "Status of the storage integration.",
+                              "enum": [
+                                "ACTIVE",
+                                "ERROR"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のステータス。"
+                                }
+                              }
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "Status message of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的状态信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のステータスメッセージ。"
+                                }
+                              }
+                            },
+                            "regionId": {
+                              "type": "string",
+                              "description": "ID of the region of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成所在地域的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のリージョンの ID。"
+                                }
+                              }
+                            },
+                            "bucketName": {
+                              "type": "string",
+                              "description": "Name of the integrated storage bucket.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集成的存储桶名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "統合ストレージバケットの名前。"
+                                }
+                              }
+                            },
+                            "externalCred": {
+                              "type": "object",
+                              "description": "External cloud credential of the storage integration.",
+                              "properties": {
+                                "accountName": {
+                                  "type": "string",
+                                  "description": "Name of the cloud account.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "云账号的名称。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "クラウドアカウントの名前。"
+                                    }
+                                  }
+                                },
+                                "clientId": {
+                                  "type": "string",
+                                  "description": "Client ID of the Azure application.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Azure 应用的客户端 ID。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Azure アプリケーションのクライアント ID。"
+                                    }
+                                  }
+                                },
+                                "tenantId": {
+                                  "type": "string",
+                                  "description": "Tenant ID of the Azure directory.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Azure 目录的租户 ID。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Azure ディレクトリのテナント ID。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的外部云凭据。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の外部クラウド認証情報。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "Time when the storage integration was created.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的创建时间。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合が作成された時刻。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "返回 Storage Integration 详情。"
+                            },
+                            "ja-JP": {
+                              "description": "ストレージ統合の詳細を返します。"
+                            }
+                          }
+                        }
+                      },
+                      "x-target-lang": "en-US"
+                    },
+                    {
+                      "x-tab-label": "Alibaba Cloud OSS",
+                      "description": "A success response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功レスポンス。"
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Returns the storage integration details.",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "ID of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の名前。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Description of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の説明。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "Status of the storage integration.",
+                              "enum": [
+                                "ACTIVE",
+                                "ERROR"
+                              ],
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のステータス。"
+                                }
+                              }
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "Status message of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的状态信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のステータスメッセージ。"
+                                }
+                              }
+                            },
+                            "regionId": {
+                              "type": "string",
+                              "description": "ID of the region of the storage integration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成所在地域的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合のリージョンの ID。"
+                                }
+                              }
+                            },
+                            "bucketName": {
+                              "type": "string",
+                              "description": "Name of the integrated storage bucket.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集成的存储桶名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "統合ストレージバケットの名前。"
+                                }
+                              }
+                            },
+                            "externalCred": {
+                              "type": "object",
+                              "description": "External cloud credential of the storage integration.",
+                              "properties": {
+                                "roleArn": {
+                                  "type": "string",
+                                  "description": "ARN of the IAM role to assume.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "待代入的 IAM 角色的 ARN。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "引き受ける IAM ロールの ARN。"
+                                    }
+                                  }
+                                },
+                                "externalId": {
+                                  "type": "string",
+                                  "description": "External ID used when assuming the role.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "代入角色时使用的外部 ID（External ID）。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "ロールを引き受けるときに使用する外部 ID。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的外部云凭据。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合の外部クラウド認証情報。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "Time when the storage integration was created.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "存储集成的创建时间。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージ統合が作成された時刻。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "返回 Storage Integration 详情。"
+                            },
+                            "ja-JP": {
+                              "description": "ストレージ統合の詳細を返します。"
+                            }
+                          }
+                        }
+                      },
+                      "x-target-lang": "zh-CN"
                     },
                     {
                       "x-tab-label": "failure",
@@ -1091,7 +1589,7 @@
                 },
                 "examples": {
                   "1": {
-                    "summary": "Success",
+                    "summary": "AWS S3",
                     "value": {
                       "code": 0,
                       "data": {
@@ -1109,7 +1607,7 @@
                         "createTime": "2024-07-30T16:49:50Z"
                       }
                     },
-                    "x-target-lang": "en-US"
+                    "x-target-response": "OPTION 1"
                   },
                   "2": {
                     "summary": "Alibaba Cloud OSS",
@@ -1130,14 +1628,61 @@
                         },
                         "createTime": "2024-07-30T16:49:50Z"
                       }
-                    }
+                    },
+                    "x-target-response": "OPTION 4"
                   },
                   "3": {
                     "summary": "failure",
                     "value": {
                       "code": 1800,
                       "message": "User hasn't authenticated"
-                    }
+                    },
+                    "x-target-response": "OPTION 5"
+                  },
+                  "4": {
+                    "summary": "GCP GCS",
+                    "x-target-response": "OPTION 2",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "analytics-gcs",
+                        "description": "GCS bucket for external tables",
+                        "status": "ACTIVE",
+                        "message": "",
+                        "regionId": "gcp-us-west1",
+                        "bucketName": "my-gcs-bucket",
+                        "externalCred": {
+                          "gcpProjectId": "my-gcp-project",
+                          "serviceAccountEmail": "bucket-access@my-gcp-project.iam.gserviceaccount.com"
+                        },
+                        "createTime": "2024-07-30T16:49:50Z"
+                      }
+                    },
+                    "x-target-lang": "en-US"
+                  },
+                  "5": {
+                    "summary": "Azure Blob",
+                    "x-target-response": "OPTION 3",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "analytics-azure",
+                        "description": "Blob container for external tables",
+                        "status": "ACTIVE",
+                        "message": "",
+                        "regionId": "az-westus3",
+                        "bucketName": "my-container",
+                        "externalCred": {
+                          "accountName": "mystorageaccount",
+                          "clientId": "00000000-0000-0000-0000-000000000000",
+                          "tenantId": "11111111-1111-1111-1111-111111111111"
+                        },
+                        "createTime": "2024-07-30T16:49:50Z"
+                      }
+                    },
+                    "x-target-lang": "en-US"
                   }
                 }
               }
@@ -1401,7 +1946,8 @@
                       "externalId": "zilliz-external-AbCdEf12345678"
                     }
                   },
-                  "x-target-lang": "en-US"
+                  "x-target-lang": "en-US",
+                  "x-target-request": "OPTION 1"
                 },
                 "2": {
                   "summary": "Alibaba Cloud OSS",
@@ -1414,7 +1960,37 @@
                       "roleArn": "acs:ram::1234567890123456:role/zilliz-bucket-role",
                       "externalId": "zilliz-external-AbCdEf12345678"
                     }
-                  }
+                  },
+                  "x-target-request": "OPTION 4"
+                },
+                "3": {
+                  "summary": "GCP GCS",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "regionId": "gcp-us-west1",
+                    "bucketName": "my-gcs-bucket",
+                    "externalCred": {
+                      "gcpProjectId": "my-gcp-project",
+                      "serviceAccountEmail": "bucket-access@my-gcp-project.iam.gserviceaccount.com"
+                    }
+                  },
+                  "x-target-lang": "en-US",
+                  "x-target-request": "OPTION 2"
+                },
+                "4": {
+                  "summary": "Azure Blob",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "regionId": "az-westus3",
+                    "bucketName": "my-container",
+                    "externalCred": {
+                      "accountName": "mystorageaccount",
+                      "clientId": "00000000-0000-0000-0000-000000000000",
+                      "tenantId": "11111111-1111-1111-1111-111111111111"
+                    }
+                  },
+                  "x-target-lang": "en-US",
+                  "x-target-request": "OPTION 3"
                 }
               }
             }
@@ -1700,196 +2276,8 @@
                           "example": 0
                         },
                         "data": {
-                          "type": "object",
+                          "$ref": "#/components/schemas/AwsS3AuthorizationMaterialsData",
                           "description": "Returns the AWS S3 authorization materials.",
-                          "properties": {
-                            "readonly": {
-                              "type": "string",
-                              "description": "Read-only access policy document.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "只读访问策略文档。"
-                                },
-                                "ja-JP": {
-                                  "description": "読み取り専用のアクセスポリシードキュメント。"
-                                }
-                              }
-                            },
-                            "readwrite": {
-                              "type": "string",
-                              "description": "Read-write access policy document.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "读写访问策略文档。"
-                                },
-                                "ja-JP": {
-                                  "description": "読み書きアクセスポリシードキュメント。"
-                                }
-                              }
-                            },
-                            "iamPolicy": {
-                              "type": "string",
-                              "description": "IAM policy document for accessing the storage bucket.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "用于访问存储桶的 IAM 策略文档。"
-                                },
-                                "ja-JP": {
-                                  "description": "ストレージバケットにアクセスするための IAM ポリシードキュメント。"
-                                }
-                              }
-                            },
-                            "ramPolicy": {
-                              "type": "string",
-                              "description": "RAM policy document for accessing the storage bucket.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "用于访问存储桶的 RAM 策略文档。"
-                                },
-                                "ja-JP": {
-                                  "description": "ストレージバケットにアクセスするための RAM ポリシードキュメント。"
-                                }
-                              }
-                            },
-                            "camPolicy": {
-                              "type": "string",
-                              "description": "CAM policy document for accessing the storage bucket.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "用于访问存储桶的 CAM 策略文档。"
-                                },
-                                "ja-JP": {
-                                  "description": "ストレージバケットにアクセスするための CAM ポリシードキュメント。"
-                                }
-                              },
-                              "x-next-channel": "include",
-                              "x-include-target": [
-                                "zilliz"
-                              ]
-                            },
-                            "trustPolicy": {
-                              "type": "string",
-                              "description": "Trust policy document for the role to be assumed.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "待代入角色的信任策略文档。"
-                                },
-                                "ja-JP": {
-                                  "description": "引き受けるロールの信頼ポリシードキュメント。"
-                                }
-                              }
-                            },
-                            "zillizAccount": {
-                              "type": "string",
-                              "description": "Zilliz Cloud account that needs to be authorized.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "需要授权的 Zilliz Cloud 账号。"
-                                },
-                                "ja-JP": {
-                                  "description": "認可が必要な Zilliz Cloud アカウント。"
-                                }
-                              }
-                            },
-                            "externalId": {
-                              "type": "string",
-                              "description": "External ID used when assuming the role.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "代入角色时使用的外部 ID（External ID）。"
-                                },
-                                "ja-JP": {
-                                  "description": "ロールを引き受けるときに使用する外部 ID。"
-                                }
-                              }
-                            },
-                            "permission": {
-                              "type": "array",
-                              "description": "Permissions required for the storage integration.",
-                              "items": {
-                                "type": "string",
-                                "description": "A permission to grant on the GCP bucket. The authorization materials produced for the storage integration cover each listed permission.",
-                                "x-i18n": {
-                                  "zh-CN": {
-                                    "description": "要在 GCP 存储桶上授予的权限。为存储集成生成的授权材料涵盖所列的每一项权限。"
-                                  },
-                                  "ja-JP": {
-                                    "description": "GCP バケットに付与する権限。ストレージ統合用に生成された認可マテリアルは、リストされた各権限に対応します。"
-                                  }
-                                }
-                              },
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "存储集成所需的权限列表。"
-                                },
-                                "ja-JP": {
-                                  "description": "ストレージ統合に必要な権限。"
-                                }
-                              }
-                            },
-                            "googleCloudServiceAccount": {
-                              "type": "string",
-                              "description": "Google Cloud service account to be granted access.",
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "需要授予访问权限的 Google Cloud 服务账号。"
-                                },
-                                "ja-JP": {
-                                  "description": "アクセスを付与する Google Cloud サービスアカウント。"
-                                }
-                              }
-                            },
-                            "credential": {
-                              "type": "object",
-                              "description": "Azure credential material for the storage integration.",
-                              "properties": {
-                                "clusterIssuerUrl": {
-                                  "type": "string",
-                                  "description": "OIDC issuer URL of the cluster.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "集群的 OIDC 签发者 URL。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "クラスターの OIDC 発行者 URL。"
-                                    }
-                                  }
-                                },
-                                "namespace": {
-                                  "type": "string",
-                                  "description": "Kubernetes namespace of the service account.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "服务账号所在的 Kubernetes 命名空间。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "サービスアカウントの Kubernetes 名前空間。"
-                                    }
-                                  }
-                                },
-                                "serviceAccountName": {
-                                  "type": "string",
-                                  "description": "Name of the Kubernetes service account.",
-                                  "x-i18n": {
-                                    "zh-CN": {
-                                      "description": "Kubernetes 服务账号的名称。"
-                                    },
-                                    "ja-JP": {
-                                      "description": "Kubernetes サービスアカウントの名前。"
-                                    }
-                                  }
-                                }
-                              },
-                              "x-i18n": {
-                                "zh-CN": {
-                                  "description": "存储集成的 Azure 凭据材料。"
-                                },
-                                "ja-JP": {
-                                  "description": "ストレージ統合用の Azure 認証情報マテリアル。"
-                                }
-                              }
-                            }
-                          },
                           "x-i18n": {
                             "zh-CN": {
                               "description": "返回 AWS S3 授权材料。"
@@ -2329,85 +2717,25 @@
             "properties": {
               "roleArn": {
                 "type": "string",
-                "description": "The AWS IAM role ARN.",
+                "description": "The AWS IAM role ARN or Alibaba Cloud RAM role ARN.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "AWS IAM 角色 ARN。"
+                    "description": "AWS IAM 角色 ARN 或阿里云 RAM 角色 ARN。"
                   },
                   "ja-JP": {
-                    "description": "AWS IAM role の ARN。"
+                    "description": "AWS IAM role ARN または Alibaba Cloud RAM role ARN。"
                   }
                 }
               },
               "externalId": {
                 "type": "string",
-                "description": "The external ID for AWS role assumption.",
+                "description": "The external ID for AWS or Alibaba Cloud role assumption.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "AWS 角色扮演使用的 external ID。"
+                    "description": "AWS 或阿里云角色扮演使用的 external ID。"
                   },
                   "ja-JP": {
-                    "description": "AWS role の引き受けに使用する external ID。"
-                  }
-                }
-              },
-              "accountName": {
-                "type": "string",
-                "description": "The Azure storage account name.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "Azure 存储账号名称。"
-                  },
-                  "ja-JP": {
-                    "description": "Azure ストレージアカウント名。"
-                  }
-                }
-              },
-              "clientId": {
-                "type": "string",
-                "description": "The Azure federated identity client ID.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "Azure 联合身份客户端 ID。"
-                  },
-                  "ja-JP": {
-                    "description": "Azure フェデレーション ID クライアント ID。"
-                  }
-                }
-              },
-              "tenantId": {
-                "type": "string",
-                "description": "The Azure tenant ID.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "Azure 租户 ID。"
-                  },
-                  "ja-JP": {
-                    "description": "Azure テナント ID。"
-                  }
-                }
-              },
-              "gcpProjectId": {
-                "type": "string",
-                "description": "The customer GCP project ID.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "用户侧 GCP 项目 ID。"
-                  },
-                  "ja-JP": {
-                    "description": "顧客の GCP プロジェクト ID。"
-                  }
-                }
-              },
-              "serviceAccountEmail": {
-                "type": "string",
-                "description": "The customer-created GCP service account email that grants bucket access.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "用户创建的 GCP 服务账号邮箱，用于授予 bucket 访问权限。"
-                  },
-                  "ja-JP": {
-                    "description": "バケットへのアクセスを許可する、顧客が作成した GCP サービスアカウントのメールアドレス。"
+                    "description": "AWS または Alibaba Cloud の role assumption 用 external ID。"
                   }
                 }
               }
@@ -2503,66 +2831,6 @@
             "type": "object",
             "description": "Provider-specific credential fields.",
             "properties": {
-              "roleArn": {
-                "type": "string",
-                "description": "The AWS IAM role ARN or Alibaba Cloud RAM role ARN.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "AWS IAM 角色 ARN 或阿里云 RAM 角色 ARN。"
-                  },
-                  "ja-JP": {
-                    "description": "AWS IAM ロール ARN または Alibaba Cloud RAM ロール ARN。"
-                  }
-                }
-              },
-              "externalId": {
-                "type": "string",
-                "description": "The external ID for AWS or Alibaba Cloud role assumption.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "AWS 或阿里云角色扮演使用的 external ID。"
-                  },
-                  "ja-JP": {
-                    "description": "AWS または Alibaba Cloud のロール引き受け用の外部 ID。"
-                  }
-                }
-              },
-              "accountName": {
-                "type": "string",
-                "description": "The Azure storage account name.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "Azure 存储账号名称。"
-                  },
-                  "ja-JP": {
-                    "description": "Azure ストレージアカウント名。"
-                  }
-                }
-              },
-              "clientId": {
-                "type": "string",
-                "description": "The Azure federated identity client ID.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "Azure 联合身份客户端 ID。"
-                  },
-                  "ja-JP": {
-                    "description": "Azure フェデレーション ID のクライアント ID。"
-                  }
-                }
-              },
-              "tenantId": {
-                "type": "string",
-                "description": "The Azure tenant ID.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "Azure 租户 ID。"
-                  },
-                  "ja-JP": {
-                    "description": "Azure テナント ID。"
-                  }
-                }
-              },
               "gcpProjectId": {
                 "type": "string",
                 "description": "The customer GCP project ID.",
@@ -2583,7 +2851,7 @@
                     "description": "用户创建的 GCP 服务账号邮箱，用于授予 bucket 访问权限。"
                   },
                   "ja-JP": {
-                    "description": "bucket へのアクセスを許可する、顧客が作成した GCP service account の email。"
+                    "description": "bucket へのアクセスを許可する、顧客が作成した GCP service account email。"
                   }
                 }
               }
@@ -2679,30 +2947,6 @@
             "type": "object",
             "description": "Provider-specific credential fields.",
             "properties": {
-              "roleArn": {
-                "type": "string",
-                "description": "The AWS IAM role ARN or Alibaba Cloud RAM role ARN.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "AWS IAM 角色 ARN 或阿里云 RAM 角色 ARN。"
-                  },
-                  "ja-JP": {
-                    "description": "AWS IAM ロール ARN または Alibaba Cloud RAM ロール ARN。"
-                  }
-                }
-              },
-              "externalId": {
-                "type": "string",
-                "description": "The external ID for AWS or Alibaba Cloud role assumption.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "AWS 或阿里云角色扮演使用的 external ID。"
-                  },
-                  "ja-JP": {
-                    "description": "AWS または Alibaba Cloud のロール引き受け用の外部 ID。"
-                  }
-                }
-              },
               "accountName": {
                 "type": "string",
                 "description": "The Azure storage account name.",
@@ -2723,43 +2967,19 @@
                     "description": "Azure 联合身份客户端 ID。"
                   },
                   "ja-JP": {
-                    "description": "Azure federated identity の client ID。"
+                    "description": "Azure federated identity client ID。"
                   }
                 }
               },
               "tenantId": {
                 "type": "string",
-                "description": "The Azure federated identity tenant ID.",
+                "description": "The Azure tenant ID.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "Azure 联合身份租户 ID。"
+                    "description": "Azure 租户 ID。"
                   },
                   "ja-JP": {
-                    "description": "Azure federated identity の tenant ID。"
-                  }
-                }
-              },
-              "gcpProjectId": {
-                "type": "string",
-                "description": "The customer GCP project ID.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "用户侧 GCP 项目 ID。"
-                  },
-                  "ja-JP": {
-                    "description": "顧客の GCP プロジェクト ID。"
-                  }
-                }
-              },
-              "serviceAccountEmail": {
-                "type": "string",
-                "description": "The customer-created GCP service account email that grants bucket access.",
-                "x-i18n": {
-                  "zh-CN": {
-                    "description": "用户创建的 GCP 服务账号邮箱，用于授予 bucket 访问权限。"
-                  },
-                  "ja-JP": {
-                    "description": "バケットアクセスを許可する、顧客が作成した GCP サービスアカウントのメールアドレス。"
+                    "description": "Azure tenant ID。"
                   }
                 }
               }
@@ -2785,66 +3005,364 @@
         }
       },
       "ValidateStorageIntegrationRequest": {
-        "type": "object",
-        "required": [
-          "projectId",
-          "regionId",
-          "bucketName"
-        ],
-        "properties": {
-          "projectId": {
-            "type": "string",
-            "description": "The ID of the project.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "项目 ID。"
-              },
-              "ja-JP": {
-                "description": "プロジェクトの ID。"
-              }
-            }
-          },
-          "regionId": {
-            "type": "string",
-            "description": "The ID of the region. The server uses this field to derive the cloud provider.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "地域 ID。服务器会根据该字段推断云厂商。"
-              },
-              "ja-JP": {
-                "description": "リージョンの ID。サーバーはこのフィールドを使用して cloud provider を導出します。"
-              }
-            }
-          },
-          "bucketName": {
-            "type": "string",
-            "description": "The bucket, container, or storage name to validate.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "需要校验的 bucket、容器或存储名称。"
-              },
-              "ja-JP": {
-                "description": "検証する bucket、container、またはストレージ名。"
-              }
-            }
-          },
-          "externalCred": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ExternalCred"
-              }
+        "oneOf": [
+          {
+            "x-tab-label": "AWS S3",
+            "x-target-lang": "en-US",
+            "type": "object",
+            "required": [
+              "projectId",
+              "regionId",
+              "bucketName"
             ],
-            "description": "Provider-specific credential fields.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "云厂商相关的凭证字段。"
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "description": "The ID of the project.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "项目 ID。"
+                  },
+                  "ja-JP": {
+                    "description": "プロジェクトの ID。"
+                  }
+                }
               },
-              "ja-JP": {
-                "description": "provider 固有の認証情報フィールド。"
+              "regionId": {
+                "type": "string",
+                "description": "The ID of the region. The server uses this field to derive the cloud provider.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "地域 ID。服务器会根据该字段推断云厂商。"
+                  },
+                  "ja-JP": {
+                    "description": "リージョンの ID。サーバーはこのフィールドを使用して cloud provider を導出します。"
+                  }
+                }
+              },
+              "bucketName": {
+                "type": "string",
+                "description": "The bucket, container, or storage name to validate.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "需要校验的 bucket、容器或存储名称。"
+                  },
+                  "ja-JP": {
+                    "description": "検証する bucket、container、またはストレージ名。"
+                  }
+                }
+              },
+              "externalCred": {
+                "type": "object",
+                "description": "Provider-specific credential fields.",
+                "properties": {
+                  "roleArn": {
+                    "type": "string",
+                    "description": "The AWS IAM role ARN or Alibaba Cloud RAM role ARN.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "AWS IAM 角色 ARN 或阿里云 RAM 角色 ARN。"
+                      },
+                      "ja-JP": {
+                        "description": "AWS IAM role ARN または Alibaba Cloud RAM role ARN。"
+                      }
+                    }
+                  },
+                  "externalId": {
+                    "type": "string",
+                    "description": "The external ID for AWS or Alibaba Cloud role assumption.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "AWS 或阿里云角色扮演使用的 external ID。"
+                      },
+                      "ja-JP": {
+                        "description": "AWS または Alibaba Cloud の role assumption 用 external ID。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "云厂商相关的凭证字段。"
+                  },
+                  "ja-JP": {
+                    "description": "provider 固有の認証情報フィールド。"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "x-tab-label": "GCP GCS",
+            "x-target-lang": "en-US",
+            "type": "object",
+            "required": [
+              "projectId",
+              "regionId",
+              "bucketName"
+            ],
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "description": "The ID of the project.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "项目 ID。"
+                  },
+                  "ja-JP": {
+                    "description": "プロジェクトの ID。"
+                  }
+                }
+              },
+              "regionId": {
+                "type": "string",
+                "description": "The ID of the region. The server uses this field to derive the cloud provider.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "地域 ID。服务器会根据该字段推断云厂商。"
+                  },
+                  "ja-JP": {
+                    "description": "リージョンの ID。サーバーはこのフィールドを使用して cloud provider を導出します。"
+                  }
+                }
+              },
+              "bucketName": {
+                "type": "string",
+                "description": "The bucket, container, or storage name to validate.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "需要校验的 bucket、容器或存储名称。"
+                  },
+                  "ja-JP": {
+                    "description": "検証する bucket、container、またはストレージ名。"
+                  }
+                }
+              },
+              "externalCred": {
+                "type": "object",
+                "description": "Provider-specific credential fields.",
+                "properties": {
+                  "gcpProjectId": {
+                    "type": "string",
+                    "description": "The customer GCP project ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "用户侧 GCP 项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "顧客の GCP project ID。"
+                      }
+                    }
+                  },
+                  "serviceAccountEmail": {
+                    "type": "string",
+                    "description": "The customer-created GCP service account email that grants bucket access.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "用户创建的 GCP 服务账号邮箱，用于授予 bucket 访问权限。"
+                      },
+                      "ja-JP": {
+                        "description": "bucket へのアクセスを許可する、顧客が作成した GCP service account email。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "云厂商相关的凭证字段。"
+                  },
+                  "ja-JP": {
+                    "description": "provider 固有の認証情報フィールド。"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "x-tab-label": "Azure Blob",
+            "x-target-lang": "en-US",
+            "type": "object",
+            "required": [
+              "projectId",
+              "regionId",
+              "bucketName"
+            ],
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "description": "The ID of the project.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "项目 ID。"
+                  },
+                  "ja-JP": {
+                    "description": "プロジェクトの ID。"
+                  }
+                }
+              },
+              "regionId": {
+                "type": "string",
+                "description": "The ID of the region. The server uses this field to derive the cloud provider.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "地域 ID。服务器会根据该字段推断云厂商。"
+                  },
+                  "ja-JP": {
+                    "description": "リージョンの ID。サーバーはこのフィールドを使用して cloud provider を導出します。"
+                  }
+                }
+              },
+              "bucketName": {
+                "type": "string",
+                "description": "The bucket, container, or storage name to validate.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "需要校验的 bucket、容器或存储名称。"
+                  },
+                  "ja-JP": {
+                    "description": "検証する bucket、container、またはストレージ名。"
+                  }
+                }
+              },
+              "externalCred": {
+                "type": "object",
+                "description": "Provider-specific credential fields.",
+                "properties": {
+                  "accountName": {
+                    "type": "string",
+                    "description": "The Azure storage account name.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Azure 存储账号名称。"
+                      },
+                      "ja-JP": {
+                        "description": "Azure storage account 名。"
+                      }
+                    }
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "description": "The Azure federated identity client ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Azure 联合身份客户端 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "Azure federated identity client ID。"
+                      }
+                    }
+                  },
+                  "tenantId": {
+                    "type": "string",
+                    "description": "The Azure tenant ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Azure 租户 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "Azure tenant ID。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "云厂商相关的凭证字段。"
+                  },
+                  "ja-JP": {
+                    "description": "provider 固有の認証情報フィールド。"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "x-tab-label": "Alibaba Cloud OSS",
+            "x-target-lang": "zh-CN",
+            "type": "object",
+            "required": [
+              "projectId",
+              "regionId",
+              "bucketName"
+            ],
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "description": "The ID of the project.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "项目 ID。"
+                  },
+                  "ja-JP": {
+                    "description": "プロジェクトの ID。"
+                  }
+                }
+              },
+              "regionId": {
+                "type": "string",
+                "description": "The ID of the region. The server uses this field to derive the cloud provider.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "地域 ID。服务器会根据该字段推断云厂商。"
+                  },
+                  "ja-JP": {
+                    "description": "リージョンの ID。サーバーはこのフィールドを使用して cloud provider を導出します。"
+                  }
+                }
+              },
+              "bucketName": {
+                "type": "string",
+                "description": "The bucket, container, or storage name to validate.",
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "需要校验的 bucket、容器或存储名称。"
+                  },
+                  "ja-JP": {
+                    "description": "検証する bucket、container、またはストレージ名。"
+                  }
+                }
+              },
+              "externalCred": {
+                "type": "object",
+                "description": "Provider-specific credential fields.",
+                "properties": {
+                  "roleArn": {
+                    "type": "string",
+                    "description": "The AWS IAM role ARN or Alibaba Cloud RAM role ARN.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "AWS IAM 角色 ARN 或阿里云 RAM 角色 ARN。"
+                      },
+                      "ja-JP": {
+                        "description": "AWS IAM role ARN または Alibaba Cloud RAM role ARN。"
+                      }
+                    }
+                  },
+                  "externalId": {
+                    "type": "string",
+                    "description": "The external ID for AWS or Alibaba Cloud role assumption.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "AWS 或阿里云角色扮演使用的 external ID。"
+                      },
+                      "ja-JP": {
+                        "description": "AWS または Alibaba Cloud の role assumption 用 external ID。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "云厂商相关的凭证字段。"
+                  },
+                  "ja-JP": {
+                    "description": "provider 固有の認証情報フィールド。"
+                  }
+                }
               }
             }
           }
-        },
+        ],
         "description": "Request body for validating a storage integration. It specifies the `projectId`, `regionId`, and `bucketName`.",
         "x-i18n": {
           "zh-CN": {

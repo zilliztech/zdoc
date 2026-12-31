@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "cfe9564ce3102e8eac21dd4cc2c46f02440027da",
+  "sourceCommit": "28b220e84a2351ded4d55b2628eab3c951493721",
   "records": [
     {
       "manual": "cli",
@@ -9310,7 +9310,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/create-customer-managed-encryption-key-configuration-v2.mdx",
-      "sourceHash": "a62f1ba2c1dad0733e3adef0064519c0119fc497aff6edeaa730cc831fc9e807"
+      "sourceHash": "c447d420f8d6978664a95cd1a6f6533051d9b64cbb559a495fb39cd85cdb6f30"
     },
     {
       "manual": "rest",
@@ -9325,22 +9325,22 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/describe-customer-managed-encryption-key-v2.mdx",
-      "sourceHash": "eb53530a604c7387003ce010b2435898e31bfec3e8d6b8c75cca14c2c3eb07c3"
+      "sourceHash": "c2ebd9f2f4d26931b4fe486051b4dc3a990570bf259533c89cee07a0147e32c3"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/list-customer-managed-encryption-keys-v2.mdx",
-      "sourceHash": "462b95d3933b978c3083971d86914fdfdafd0e23606f6c4a88fbdaaeb3209e70"
+      "sourceHash": "1042cc6273a1f8c3ccbaf0fe918a2a30c8fa56e7a9bf57daee42cd9ee8dff5ed"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/prepare-customer-managed-encryption-key-authorization-materials-v2.mdx",
-      "sourceHash": "92b54ad4e7a655fcd1473cea716d150a4d857b900cfbcdcbe034bc4b8c0876c3"
+      "sourceHash": "bf4f4ea0a6c061929632f33f7868b556bd4791734812352280f1c8cee57b31da"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/customer-managed-encryption-key-operations-v2/validate-customer-managed-encryption-key-configuration-v2.mdx",
-      "sourceHash": "33b932adc34492725d1dbd292a7884b08d5aee506e0672548ff37ef0370e2e8c"
+      "sourceHash": "d3e1810958c8214a77d588672f662e57c1faf34416c7cad9ab035f38a7a7990d"
     },
     {
       "manual": "rest",
@@ -9685,7 +9685,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/storage-integration-operations-v2/create-storage-integration-v2.mdx",
-      "sourceHash": "b3e9b52d2ce95a15c44a33dfd5aedcb37acc96b2ce7d3a34291e08877fe73d65"
+      "sourceHash": "ff0ecf49b22f134000b99faa2db5d5f4965d76210c5f526af22f60da77cd1f5a"
     },
     {
       "manual": "rest",
@@ -9695,12 +9695,12 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/storage-integration-operations-v2/describe-storage-integration-v2.mdx",
-      "sourceHash": "567594a486295fe3a3701686749eee9f08ddbc881f99c779db0bd9652517d68f"
+      "sourceHash": "57c001ae59839ba68dcf17cf4ee5992a117eff5628fc4e5d2dbb0dc5ff5fda11"
     },
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/storage-integration-operations-v2/generate-storage-integration-authorization-materials-v2.mdx",
-      "sourceHash": "e514912b07eb21f5c7b51e2fdc3f9d4aa0f750e4a4c208fd6e4e281b08afb687"
+      "sourceHash": "77bed6758cfad7a2e40f2346bdb44ea931f32b3a6523e9aa78119b961c177e2b"
     },
     {
       "manual": "rest",
@@ -9715,7 +9715,7 @@
     {
       "manual": "rest",
       "sourcePath": "content/en/reference/api/restful/restful/v2/control-plane/storage-integration-operations-v2/validate-storage-integration-v2.mdx",
-      "sourceHash": "8931f8c486be855a224b9a2c28fe0902c64a91443785d647ed52583009b5db8a"
+      "sourceHash": "e9e0b3c61bbc1af82b9c3ecbf0f4750657f5c6849ab8c0dcafeca3dfc38a7afe"
     },
     {
       "manual": "rest",

@@ -32,7 +32,7 @@
   "28-usage-v2.json": "728cc5c876ab",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
-  "31-storage-integration-v2.json": "3b2069acf409",
+  "31-storage-integration-v2.json": "2b5cafe76207",
   "32-spark-job-v2.json": "34280ce12cb1",
   "33-on-demand-cluster-operations-v2.json": "f9e936df425d",
   "34-cloud-access-control-operations-v2.json": "bcb5a900abea",
@@ -42,7 +42,7 @@
   "38-snapshot-operations-v2.json": "44edd5414a4f",
   "39-service-account-operations-v2.json": "f86fd7421414",
   "40-model-integration-operations-v2.json": "3db60d0ae709",
-  "41-customer-managed-encryption-keys-v2.json": "3692776839ca",
+  "41-customer-managed-encryption-keys-v2.json": "39a0c0937bca",
   "42-studio-access.json": "948706cb50fe"
  },
  "operationCount": 283,
@@ -41654,25 +41654,54 @@
            "in": "body",
            "type": "string",
            "required": false
-          },
-          {
-           "name": "accountName",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "clientId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "tenantId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
+          }
+         ]
+        }
+       ],
+       "required": [
+        "name",
+        "bucketName"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "name",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "description",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "bucketName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
           {
            "name": "gcpProjectId",
            "in": "body",
@@ -41733,18 +41762,6 @@
          "required": [],
          "fields": [
           {
-           "name": "roleArn",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "externalId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
            "name": "accountName",
            "in": "body",
            "type": "string",
@@ -41758,18 +41775,6 @@
           },
           {
            "name": "tenantId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "gcpProjectId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "serviceAccountEmail",
            "in": "body",
            "type": "string",
            "required": false
@@ -41829,125 +41834,6 @@
           },
           {
            "name": "externalId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "accountName",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "clientId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "tenantId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "gcpProjectId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "serviceAccountEmail",
-           "in": "body",
-           "type": "string",
-           "required": false
-          }
-         ]
-        }
-       ],
-       "required": [
-        "name",
-        "bucketName"
-       ]
-      },
-      {
-       "type": "object",
-       "fields": [
-        {
-         "name": "projectId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "name",
-         "in": "body",
-         "type": "string",
-         "required": true
-        },
-        {
-         "name": "description",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "regionId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "bucketName",
-         "in": "body",
-         "type": "string",
-         "required": true
-        },
-        {
-         "name": "externalCred",
-         "in": "body",
-         "type": "object",
-         "required": [],
-         "fields": [
-          {
-           "name": "roleArn",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "externalId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "accountName",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "clientId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "tenantId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "gcpProjectId",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "serviceAccountEmail",
            "in": "body",
            "type": "string",
            "required": false
@@ -42161,7 +42047,181 @@
              "in": "body",
              "type": "string",
              "required": false
+            }
+           ]
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ACTIVE",
+            "ERROR"
+           ]
+          },
+          {
+           "name": "message",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "bucketName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalCred",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "gcpProjectId",
+             "in": "body",
+             "type": "string",
+             "required": false
             },
+            {
+             "name": "serviceAccountEmail",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ACTIVE",
+            "ERROR"
+           ]
+          },
+          {
+           "name": "message",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "bucketName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalCred",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
             {
              "name": "accountName",
              "in": "body",
@@ -42179,15 +42239,96 @@
              "in": "body",
              "type": "string",
              "required": false
-            },
+            }
+           ]
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "name",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "description",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "ACTIVE",
+            "ERROR"
+           ]
+          },
+          {
+           "name": "message",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "bucketName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalCred",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
             {
-             "name": "gcpProjectId",
+             "name": "roleArn",
              "in": "body",
              "type": "string",
              "required": false
             },
             {
-             "name": "serviceAccountEmail",
+             "name": "externalId",
              "in": "body",
              "type": "string",
              "required": false
@@ -42228,7 +42369,7 @@
     "examples": [
      {
       "key": "1",
-      "summary": "Success",
+      "summary": "AWS S3",
       "value": {
        "code": 0,
        "data": {
@@ -42274,6 +42415,49 @@
       "value": {
        "code": 1800,
        "message": "User hasn't authenticated"
+      }
+     },
+     {
+      "key": "4",
+      "summary": "GCP GCS",
+      "value": {
+       "code": 0,
+       "data": {
+        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+        "name": "analytics-gcs",
+        "description": "GCS bucket for external tables",
+        "status": "ACTIVE",
+        "message": "",
+        "regionId": "gcp-us-west1",
+        "bucketName": "my-gcs-bucket",
+        "externalCred": {
+         "gcpProjectId": "my-gcp-project",
+         "serviceAccountEmail": "bucket-access@my-gcp-project.iam.gserviceaccount.com"
+        },
+        "createTime": "2024-07-30T16:49:50Z"
+       }
+      }
+     },
+     {
+      "key": "5",
+      "summary": "Azure Blob",
+      "value": {
+       "code": 0,
+       "data": {
+        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+        "name": "analytics-azure",
+        "description": "Blob container for external tables",
+        "status": "ACTIVE",
+        "message": "",
+        "regionId": "az-westus3",
+        "bucketName": "my-container",
+        "externalCred": {
+         "accountName": "mystorageaccount",
+         "clientId": "00000000-0000-0000-0000-000000000000",
+         "tenantId": "11111111-1111-1111-1111-111111111111"
+        },
+        "createTime": "2024-07-30T16:49:50Z"
+       }
       }
      }
     ]
@@ -42414,37 +42598,206 @@
    "requestBody": {
     "required": true,
     "shape": {
-     "type": "object",
-     "fields": [
+     "type": "oneOf",
+     "branches": [
       {
-       "name": "projectId",
-       "in": "body",
-       "type": "string",
-       "required": true
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "bucketName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "roleArn",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "projectId",
+        "regionId",
+        "bucketName"
+       ]
       },
       {
-       "name": "regionId",
-       "in": "body",
-       "type": "string",
-       "required": true
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "bucketName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "gcpProjectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountEmail",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "projectId",
+        "regionId",
+        "bucketName"
+       ]
       },
       {
-       "name": "bucketName",
-       "in": "body",
-       "type": "string",
-       "required": true
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "bucketName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "accountName",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "clientId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "tenantId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "projectId",
+        "regionId",
+        "bucketName"
+       ]
       },
       {
-       "name": "externalCred",
-       "in": "body",
-       "type": "ref",
-       "required": false
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "bucketName",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "roleArn",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "projectId",
+        "regionId",
+        "bucketName"
+       ]
       }
-     ],
-     "required": [
-      "projectId",
-      "regionId",
-      "bucketName"
      ]
     }
    },
@@ -42626,18 +42979,6 @@
            "required": false
           },
           {
-           "name": "ramPolicy",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "camPolicy",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
            "name": "trustPolicy",
            "in": "body",
            "type": "string",
@@ -42654,47 +42995,6 @@
            "in": "body",
            "type": "string",
            "required": false
-          },
-          {
-           "name": "permission",
-           "in": "body",
-           "type": "array",
-           "required": false,
-           "items": {
-            "type": "string"
-           }
-          },
-          {
-           "name": "googleCloudServiceAccount",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "credential",
-           "in": "body",
-           "type": "object",
-           "required": [],
-           "fields": [
-            {
-             "name": "clusterIssuerUrl",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "namespace",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "serviceAccountName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            }
-           ]
           }
          ]
         }
@@ -56523,25 +56823,111 @@
                 "in": "body",
                 "type": "string",
                 "required": false
-               },
-               {
-                "name": "accountName",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
-               {
-                "name": "clientId",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
-               {
-                "name": "tenantId",
-                "in": "body",
-                "type": "string",
-                "required": false
-               },
+               }
+              ]
+             },
+             {
+              "name": "status",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "enum": [
+               "AVAILABLE",
+               "UNAVAILABLE",
+               "UNKNOWN"
+              ]
+             },
+             {
+              "name": "message",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "createTime",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "format": "date-time"
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "count",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "currentPage",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "pageSize",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "customerManagedEncryptionKeys",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "integrationId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "regionId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "keyIdentifier",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "externalCred",
+              "in": "body",
+              "type": "object",
+              "required": [],
+              "fields": [
                {
                 "name": "gcpProjectId",
                 "in": "body",
@@ -56550,6 +56936,122 @@
                },
                {
                 "name": "serviceAccountEmail",
+                "in": "body",
+                "type": "string",
+                "required": false
+               }
+              ]
+             },
+             {
+              "name": "status",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "enum": [
+               "AVAILABLE",
+               "UNAVAILABLE",
+               "UNKNOWN"
+              ]
+             },
+             {
+              "name": "message",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "createTime",
+              "in": "body",
+              "type": "string",
+              "required": false,
+              "format": "date-time"
+             }
+            ],
+            "required": []
+           }
+          },
+          {
+           "name": "count",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "currentPage",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          },
+          {
+           "name": "pageSize",
+           "in": "body",
+           "type": "integer",
+           "required": false,
+           "format": "int32"
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "customerManagedEncryptionKeys",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "integrationId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "regionId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "keyIdentifier",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "externalCred",
+              "in": "body",
+              "type": "object",
+              "required": [],
+              "fields": [
+               {
+                "name": "clientId",
+                "in": "body",
+                "type": "string",
+                "required": false
+               },
+               {
+                "name": "tenantId",
                 "in": "body",
                 "type": "string",
                 "required": false
@@ -56743,76 +57245,155 @@
    "requestBody": {
     "required": true,
     "shape": {
-     "type": "object",
-     "fields": [
+     "type": "oneOf",
+     "branches": [
       {
-       "name": "projectId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "regionId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "keyIdentifier",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "externalCred",
-       "in": "body",
        "type": "object",
-       "required": [],
        "fields": [
         {
-         "name": "roleArn",
+         "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
-         "name": "externalId",
+         "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
-         "name": "gcpProjectId",
+         "name": "keyIdentifier",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
-         "name": "serviceAccountEmail",
+         "name": "externalCred",
          "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "clientId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "tenantId",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "roleArn",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
         }
+       ],
+       "required": [
+        "externalCred",
+        "keyIdentifier",
+        "projectId",
+        "regionId"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "gcpProjectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountEmail",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "externalCred",
+        "keyIdentifier",
+        "projectId",
+        "regionId"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clientId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "tenantId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "externalCred",
+        "keyIdentifier",
+        "projectId",
+        "regionId"
        ]
       }
-     ],
-     "required": [
-      "externalCred",
-      "keyIdentifier",
-      "projectId",
-      "regionId"
      ]
     }
    },
@@ -56903,25 +57484,108 @@
              "in": "body",
              "type": "string",
              "required": false
-            },
-            {
-             "name": "accountName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "clientId",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "tenantId",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
+            }
+           ]
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+           ]
+          },
+          {
+           "name": "message",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "relatedClusters",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "clusterId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "clusterName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "keyIdentifier",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalCred",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
             {
              "name": "gcpProjectId",
              "in": "body",
@@ -56930,6 +57594,119 @@
             },
             {
              "name": "serviceAccountEmail",
+             "in": "body",
+             "type": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "status",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+           ]
+          },
+          {
+           "name": "message",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "createTime",
+           "in": "body",
+           "type": "string",
+           "required": false,
+           "format": "date-time"
+          },
+          {
+           "name": "relatedClusters",
+           "in": "body",
+           "type": "array",
+           "required": false,
+           "items": {
+            "type": "object",
+            "fields": [
+             {
+              "name": "clusterId",
+              "in": "body",
+              "type": "string",
+              "required": false
+             },
+             {
+              "name": "clusterName",
+              "in": "body",
+              "type": "string",
+              "required": false
+             }
+            ],
+            "required": []
+           }
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "integrationId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "projectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "regionId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "keyIdentifier",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalCred",
+           "in": "body",
+           "type": "object",
+           "required": [],
+           "fields": [
+            {
+             "name": "clientId",
+             "in": "body",
+             "type": "string",
+             "required": false
+            },
+            {
+             "name": "tenantId",
              "in": "body",
              "type": "string",
              "required": false
@@ -57249,74 +58026,149 @@
    "requestBody": {
     "required": true,
     "shape": {
-     "type": "object",
-     "fields": [
+     "type": "oneOf",
+     "branches": [
       {
-       "name": "projectId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "regionId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "keyIdentifier",
-       "in": "body",
-       "type": "string",
-       "required": false
-      },
-      {
-       "name": "externalCred",
-       "in": "body",
        "type": "object",
-       "required": [],
        "fields": [
         {
-         "name": "roleArn",
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
          "in": "body",
          "type": "string",
          "required": false
         },
         {
-         "name": "externalId",
+         "name": "externalCred",
          "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "gcpProjectId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "serviceAccountEmail",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "clientId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "tenantId",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "roleArn",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
         }
+       ],
+       "required": [
+        "projectId",
+        "regionId"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "gcpProjectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountEmail",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "projectId",
+        "regionId"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
+         "in": "body",
+         "type": "string",
+         "required": false
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clientId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "tenantId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "projectId",
+        "regionId"
        ]
       }
-     ],
-     "required": [
-      "projectId",
-      "regionId"
      ]
     }
    },
@@ -57363,7 +58215,28 @@
            "in": "body",
            "type": "string",
            "required": false
-          },
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
           {
            "name": "recommendedRoles",
            "in": "body",
@@ -57384,7 +58257,28 @@
            "in": "body",
            "type": "string",
            "required": false
-          },
+          }
+         ]
+        }
+       ],
+       "required": []
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "code",
+         "in": "body",
+         "type": "integer",
+         "required": false,
+         "format": "int32"
+        },
+        {
+         "name": "data",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
           {
            "name": "credential",
            "in": "body",
@@ -57512,76 +58406,155 @@
    "requestBody": {
     "required": true,
     "shape": {
-     "type": "object",
-     "fields": [
+     "type": "oneOf",
+     "branches": [
       {
-       "name": "projectId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "regionId",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "keyIdentifier",
-       "in": "body",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "externalCred",
-       "in": "body",
        "type": "object",
-       "required": [],
        "fields": [
         {
-         "name": "roleArn",
+         "name": "projectId",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
-         "name": "externalId",
+         "name": "regionId",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
-         "name": "gcpProjectId",
+         "name": "keyIdentifier",
          "in": "body",
          "type": "string",
-         "required": false
+         "required": true
         },
         {
-         "name": "serviceAccountEmail",
+         "name": "externalCred",
          "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "clientId",
-         "in": "body",
-         "type": "string",
-         "required": false
-        },
-        {
-         "name": "tenantId",
-         "in": "body",
-         "type": "string",
-         "required": false
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "roleArn",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "externalId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
         }
+       ],
+       "required": [
+        "externalCred",
+        "keyIdentifier",
+        "projectId",
+        "regionId"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "gcpProjectId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "serviceAccountEmail",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "externalCred",
+        "keyIdentifier",
+        "projectId",
+        "regionId"
+       ]
+      },
+      {
+       "type": "object",
+       "fields": [
+        {
+         "name": "projectId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "regionId",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "keyIdentifier",
+         "in": "body",
+         "type": "string",
+         "required": true
+        },
+        {
+         "name": "externalCred",
+         "in": "body",
+         "type": "object",
+         "required": [],
+         "fields": [
+          {
+           "name": "clientId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          },
+          {
+           "name": "tenantId",
+           "in": "body",
+           "type": "string",
+           "required": false
+          }
+         ]
+        }
+       ],
+       "required": [
+        "externalCred",
+        "keyIdentifier",
+        "projectId",
+        "regionId"
        ]
       }
-     ],
-     "required": [
-      "externalCred",
-      "keyIdentifier",
-      "projectId",
-      "regionId"
      ]
     }
    },
