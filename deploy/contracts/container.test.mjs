@@ -339,8 +339,10 @@ test('English and Japanese Exact Search Job URLs redirect to KNN Search Job in t
   for (const prefix of ['', '/ja-JP']) {
     const from = `${prefix}/reference/restful/create-exact-search-job-v2`;
     const to = `${prefix}/reference/restful/create-knn-search-job-v2`;
-    assert.match(nginx, new RegExp(`^\\s*location = ${from} \\{\\s*return 301 ${to};\\s*\\}`, 'm'), from);
+    assert.match(nginx, new RegExp(`^\\s*location = ${from} \\{\\s*absolute_redirect off;\\s*return 301 ${to};\\s*\\}`, 'm'), from);
   }
+  // Chinese production still serves the original page at this path.
+  assert.doesNotMatch(read('deploy/zh-CN/nginx.conf'), /location\s+=\s+\/reference\/restful\/create-exact-search-job-v2\s*\{/);
 });
 
 test('English nginx redirect targets resolve to published routes, redirect chains, or the reviewed allowlist', () => {

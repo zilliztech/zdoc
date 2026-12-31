@@ -244,3 +244,15 @@ Body text.
     expect(`${res.doc.frontMatterRaw}${res.doc.leadingRaw}${res.doc.sections.map(s => s.raw).join('')}`).toBe(md)
   })
 })
+
+it('recognizes each separator cell of a pipe table without swallowing nearby prose', () => {
+  const text = [
+    '# Demo', 'Intro.', '| A | B |\n| --- | --- |\n| x | y |',
+    'A | B | C\n:--- | :---: | ---:\nx | y | z', '| A | B |\n| --- | invalid |',
+  ].join('\n\n')
+  const parsed = parseStructuredDocument({ kind: 'en', text, isAlreadyStripped: true })
+  if (!('doc' in parsed)) throw new Error('expected valid markdown')
+  expect(parsed.doc.sections.flatMap(s => s.blocks.map(b => b.kind))).toEqual([
+    'heading', 'paragraph', 'table', 'table', 'paragraph',
+  ])
+})
