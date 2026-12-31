@@ -10,31 +10,53 @@ const {parseArgs} = require('node:util')
 const {firstParentDistance, git, listRunItems, maxBytes, readArchive, repository, requireThat, sha, validateRun} =
   require('./release-sync-evidence')
 const {observeWriter} = require('./release-sync-writers')
+const {RECONCILE_COMMIT_SUBJECT, RECONCILE_DERIVED_PATHS} = require('./regenerate-sync-candidate')
 
 const workflow = '.github/workflows/sync-master-tooling-to-dev.yml'
 const validationWorkflow = '.github/workflows/site-validation.yml'
 
-function branchFor(receipt) {
-  return `automation/master-tooling-sync/${sha(receipt.master_sha).slice(0, 12)}-${receipt.run_id}-1`
+function branchFor(master, runId) {
+  return `automation/master-tooling-sync/${sha(master).slice(0, 12)}-${runId}-1`
 }
 
-function verifyMerge(cwd, run, validation, r) {
-  validateRun(validation, validationWorkflow, branchFor(r), ['workflow_dispatch'])
-  requireThat(validation.workflow_id === 322625928, 'Unexpected site validation workflow ID')
-  if (run.event !== 'workflow_dispatch') git(cwd, 'merge-base', '--is-ancestor', run.head_sha, r.master_sha)
-  git(cwd, 'merge-base', '--is-ancestor', r.master_sha, 'refs/remotes/origin/master')
+function verifyReconciliation(cwd, candidate, merge, base, tooling) {
+  const message = [RECONCILE_COMMIT_SUBJECT, 'Tooling-SHA: ' + tooling,
+    'Dev-Baseline-SHA: ' + base, 'REST-Candidate-SHA: ' + merge].join('\n\n')
+  requireThat(git(cwd, 'show', '-s', '--format=%B', candidate) === message, 'Unexpected reconciliation identity')
 
-  const merge = sha(r.dev_baseline_sha)
-  const parents = commit => git(cwd, 'show', '-s', '--format=%P', sha(commit))
-  const base = sha(parents(merge).split(' ')[0])
-  const candidate = validation.head_sha
-  requireThat(parents(merge) === base + ' ' + candidate && parents(candidate) === base + ' ' + r.master_sha,
+  // Raw records pair modes with NUL-delimited paths. Only regular JSON
+  // files added or updated by the reconciliation phase are eligible.
+  const changes = git(cwd, 'diff', '--raw', '-z', '--no-renames', merge, candidate, '--').split('\0')
+  requireThat(changes.pop() === '' && changes.length > 0 && changes.length % 2 === 0, 'Missing reconciliation paths')
+  for (let i = 0; i < changes.length; i += 2) {
+    requireThat(/^:(000000|100644) 100644 /.test(changes[i]) && RECONCILE_DERIVED_PATHS.includes(changes[i + 1]),
+      'Unexpected reconciliation paths or file modes')
+  }
+}
+
+function verifyMerge(cwd, run, validation, merge) {
+  // Regeneration can append one commit to the tooling merge. Site validation
+  // and the outer dev merge must still match the final PR head.
+  const candidate = sha(validation.head_sha)
+  const parents = commit => git(cwd, 'show', '-s', '--format=%P', sha(commit)).split(' ')
+  const head = parents(candidate)
+  const inputs = head.length === 1 ? parents(head[0]) : head
+  requireThat(inputs.length === 2, 'Expected a two-parent tooling merge')
+  const [base, tooling] = inputs
+  if (head.length === 1) verifyReconciliation(cwd, candidate, head[0], base, tooling)
+
+  validateRun(validation, validationWorkflow, branchFor(tooling, run.id), ['workflow_dispatch'])
+  requireThat(validation.workflow_id === 322625928, 'Unexpected site validation workflow ID')
+  if (run.event !== 'workflow_dispatch') git(cwd, 'merge-base', '--is-ancestor', run.head_sha, tooling)
+  git(cwd, 'merge-base', '--is-ancestor', tooling, 'refs/remotes/origin/master')
+
+  requireThat(git(cwd, 'show', '-s', '--format=%P', sha(merge)) === base + ' ' + candidate,
     'Expected an exact validated tooling merge')
   requireThat(git(cwd, 'rev-parse', merge + '^{tree}') === git(cwd, 'rev-parse', candidate + '^{tree}'),
     'Merge tree differs from validated candidate')
 
   firstParentDistance(cwd, merge, git(cwd, 'rev-parse', 'refs/remotes/origin/dev'))
-  return {runId: run.id, validationId: validation.id, head: run.head_sha, tooling: r.master_sha,
+  return {runId: run.id, validationId: validation.id, head: run.head_sha, tooling,
     base, candidate, merge, final: merge}
 }
 
@@ -51,7 +73,8 @@ function verifyPublication(cwd, {run, validation, receipt: r, stages}) {
     git(cwd, 'merge-base', '--is-ancestor', r.master_sha, start)
     step = {runId: run.id, head: run.head_sha, tooling: r.master_sha, base: start}
   } else {
-    step = verifyMerge(cwd, run, validation, r)
+    step = verifyMerge(cwd, run, validation, start)
+    requireThat(step.tooling === r.master_sha, 'Receipt tooling SHA mismatch')
   }
   let current = start
   for (const commit of [r.en_commit_sha, r.zh_commit_sha]) {
@@ -134,9 +157,8 @@ function githubActions(endpoint, binary = false) {
   return binary ? data : JSON.parse(data)
 }
 
-function siteValidation(get, receipt) {
-  const branch = encodeURIComponent(branchFor(receipt))
-  const validations = get('workflows/site-validation.yml/runs?event=workflow_dispatch&branch=' + branch)
+function siteValidation(get, branch) {
+  const validations = get('workflows/site-validation.yml/runs?event=workflow_dispatch&branch=' + encodeURIComponent(branch))
   requireThat(validations.total_count === 1 && validations.workflow_runs.length === 1, 'Expected one exact site validation')
   return validations.workflow_runs[0]
 }
@@ -184,12 +206,10 @@ function withoutGuides(cwd, run, stages, get, getPull) {
   requireThat(pr.number === Number(number) && pr.merged === true && pr.merge_commit_sha === merge &&
     pr.base?.ref === 'dev' && pr.base.repo?.full_name === repository &&
     pr.head?.ref === branch && pr.head.repo?.full_name === repository, 'Tooling PR identity mismatch')
-  const master = git(cwd, 'rev-parse', sha(pr.head.sha) + '^2')
-  const identity = {master_sha: master, run_id: String(run.id), dev_baseline_sha: merge}
-  requireThat(branchFor(identity) === branch, 'Unexpected tooling PR branch')
-  const validation = siteValidation(get, identity)
-  requireThat(validation.head_sha === pr.head.sha, 'Tooling PR was not validated at this head')
-  return {...verifyMerge(cwd, run, validation, identity), pr: pr.number, stages}
+  const validation = siteValidation(get, branch)
+  requireThat(validation.head_branch === branch && validation.head_sha === pr.head.sha,
+    'Tooling PR was not validated at this head')
+  return {...verifyMerge(cwd, run, validation, merge), pr: pr.number, stages}
 }
 
 async function observe(cwd, id, get = githubActions, getPull = githubPull) {
@@ -208,7 +228,7 @@ async function observe(cwd, id, get = githubActions, getPull = githubPull) {
   requireThat(stages.uploaded && run.event !== 'workflow_dispatch', 'Unexpected Guides artifact')
   const {receipt, artifact} = await readReceipt(id, artifacts, key => get('artifacts/' + key + '/zip', true))
   requireThat(receipt.run_id === String(id), 'Receipt run mismatch')
-  const validation = stages.merged ? siteValidation(get, receipt) : null
+  const validation = stages.merged ? siteValidation(get, branchFor(receipt.master_sha, id)) : null
   const result = verifyPublication(cwd, {run, validation, receipt, stages})
   return {...result, stages, artifactId: artifact.id, digest: artifact.digest}
 }
