@@ -122,6 +122,33 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     ].join('\n\n')
     const title = '# Demo\n\n## Rules\\{#rules}\n\n'
 
+    it.each([
+      ['append', 'Intro.\n\n' + table('old') + '\n\nExtra.'],
+      ['table edit', 'Intro.\n\n' + table('updated')],
+      ['intro edit', 'Changed.\n\n' + table('old')],
+    ])('retains an unmatched Chinese split on a shared English %s', async (_, next) => {
+      const before = title + 'Intro.\n\n' + table('old')
+      const local = title + pair(table('旧版'), table('新版')) + '\n'
+      const { result, units } = await draftChange(before, title + next, local)
+      expect(result.candidateSourceMd).toBe(local)
+      expect(units).toEqual([])
+      expect(result.todos).toMatchObject([{ sectionAnchor: 'rules', review: { origin: 'rule', verdict: 'uncertain' } }])
+      for (const channel of ['current', 'next'] as const) {
+        const view = projectChannelPreview(result.candidateSourceMd, channel)
+        expect(view.match(/\| Item \| Value \|/g)).toHaveLength(1)
+        expect(view).toContain(channel === 'current' ? '旧版' : '新版')
+      }
+    })
+
+    it('does not flag unchanged local splits when a separate gap in the same section changes', async () => {
+      const before = title + table('old') + '\n\n' + tab('run()') + '\n\nTail.'
+      const local = title + pair(table('旧版'), table('新版')) + '\n\n' + tab('run()') + '\n\n结尾。\n'
+      const { result, units } = await draftChange(before, before.replace('Tail.', 'Updated.'), local)
+      expect(result.candidateSourceMd).toBe(local.replace('结尾。', 'Updated.'))
+      expect(units).toEqual(['rules'])
+      expect(result.todos).toEqual([])
+    })
+
     it.each([true, false])('keeps a pre-existing local split when English catches up (edited=%s)', async edited => {
       const before = title + 'Intro.\n\n' + table('old')
       const after = title + 'Intro.\n\n' + pair(table('old'), table('new'))
