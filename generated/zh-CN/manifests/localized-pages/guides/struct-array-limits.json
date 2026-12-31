@@ -5,8 +5,8 @@
   "page": "struct-array-limits",
   "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "1a983c019075fcfabf0309958d89a6cef3c45f3e",
+    "dev_commit": "009300e9095294568a364c1c626b878559a8a52a",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-limits/.baseline.json",
-        "sha256": "4d0e4b263f0e953792278416b0eb280e8ac4a98a97bca2fad1b456dfda342b9e"
+        "sha256": "fd98f635cff7046ecb27573dad6773ee944c38ad4b724b7d334e9bc744ec4f0d"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/struct-array-limits/page.yaml",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52891469574",
   "reference_record_id": "toc5f2a88b69938e4783d4ffebf"
 }

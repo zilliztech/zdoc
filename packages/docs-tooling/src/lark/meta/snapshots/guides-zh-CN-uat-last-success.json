@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-31T03:02:27.173Z",
+  "generated_at": "2026-12-31T03:15:53.450Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -6443,7 +6443,7 @@
         "group": "guides",
         "page": "struct-array-limits",
         "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
-        "inputs_sha256": "2a1ed7d0c38a3f6e5304a21ea72d3f9107fc67e38814e3b4fe5d0386ea6327bd",
+        "inputs_sha256": "b93351f394f5163362d907363535016c660a8dac4a1566e09e8f7a92aef03aca",
         "record": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json"
       }
     },
@@ -6723,7 +6723,7 @@
         "group": "guides",
         "page": "use-array-fields",
         "page_url": "tutorials/development/schema/use-array-fields",
-        "inputs_sha256": "58be74ba513b942c52274b21837a62975ddcedaebbb88e814e1fbe717b80ce76",
+        "inputs_sha256": "f6cad3cd2024f8600e689c34208b92f6defaa1e7e94e67126b6119859b33a363",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json"
       }
     },
@@ -20344,7 +20344,7 @@
         "group": "guides",
         "page": "struct-array-limits",
         "page_url": "tutorials/development/schema/struct-array/struct-array-limits",
-        "inputs_sha256": "2a1ed7d0c38a3f6e5304a21ea72d3f9107fc67e38814e3b4fe5d0386ea6327bd",
+        "inputs_sha256": "b93351f394f5163362d907363535016c660a8dac4a1566e09e8f7a92aef03aca",
         "record": "generated/zh-CN/manifests/localized-pages/guides/struct-array-limits.json"
       }
     },
@@ -22604,7 +22604,7 @@
         "group": "guides",
         "page": "use-array-fields",
         "page_url": "tutorials/development/schema/use-array-fields",
-        "inputs_sha256": "58be74ba513b942c52274b21837a62975ddcedaebbb88e814e1fbe717b80ce76",
+        "inputs_sha256": "f6cad3cd2024f8600e689c34208b92f6defaa1e7e94e67126b6119859b33a363",
         "record": "generated/zh-CN/manifests/localized-pages/guides/use-array-fields.json"
       }
     },
