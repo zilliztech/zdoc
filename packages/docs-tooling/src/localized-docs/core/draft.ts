@@ -25,6 +25,7 @@ import {
   type ParsedDocStructure,
 } from './sections.ts'
 import { planExampleUpdates } from './example-sync.ts'
+import { validListItemDraft } from './list-items.ts'
 import { verifiedAliases } from './translation-evidence.ts'
 import { reviewExamples, type InspectExamples } from './example-review.ts'
 import { reviewContent } from './content-review.ts'
@@ -1047,7 +1048,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
   // 6. Prepare bounded LLM units (ONLY modified/added prose blocks)
   const llmUnits: DraftLlmUnitInput[] = []
   const maskedByBlockId = new Map<string, MaskedBlockResult>()
-  const rawEnByBlockId = new Map<string, string>()
+  const draftInputs = new Map<string, { raw: string; isListItem: boolean }>()
 
   const ELIGIBLE_PROSE_KINDS = new Set<BlockUnitKind>([
     'heading',
@@ -1067,7 +1068,8 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       const newEnBlock = block.newEn
       if (!newEnBlock) continue
 
-      const masked = maskProtectedTokensForLlm(newEnBlock.raw, {
+      const draftRaw = block.listItem?.text ?? newEnBlock.raw
+      const masked = maskProtectedTokensForLlm(draftRaw, {
         file: newEn.provenance.enPath,
         page: pageId,
       })
@@ -1080,7 +1082,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
         }
       }
       maskedByBlockId.set(block.id, masked.result)
-      rawEnByBlockId.set(block.id, newEnBlock.raw)
+      draftInputs.set(block.id, { raw: draftRaw, isListItem: !!block.listItem })
 
       const baseEnText = block.contextBaseEnRaw ?? block.baseEn?.raw
       const curZhText = block.contextCurZhRaw ?? block.curZh?.raw
@@ -1153,9 +1155,13 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
         continue
       }
 
+      const { raw: rawEnText, isListItem } = draftInputs.get(unit.blockId)!
+      if (isListItem && !validListItemDraft(rawEnText, restoreRes.restored)) {
+        gateViolations.push(`[${unit.blockId}] List item structure or link targets changed`)
+        continue
+      }
       restoredByBlockId.set(unit.blockId, restoreRes.restored)
 
-      const rawEnText = rawEnByBlockId.get(unit.blockId)!
       const issues = contractSupport.validateDraft(rawEnText, restoreRes.restored)
       localeWarnings.push(...issues)
 
@@ -1231,6 +1237,7 @@ export async function executeDraftEngine(input: DraftEngineInput): Promise<Draft
       } else if (block.status === 'modified' || block.status === 'added') {
         if (ELIGIBLE_PROSE_KINDS.has(block.kind)) {
           content = restoredByBlockId.get(block.id)!
+          if (block.listItem) content = block.listItem.marker + content
         } else if (block.status === 'added' && block.newEn && redundantHeadingAliases.has(block.newEn)) {
           const previous = redundantHeadingAliases.get(block.newEn)
           if (!previous || sectionOutputs.some(s => s.includes(previous)) || blockParts.includes(previous)) continue

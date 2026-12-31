@@ -167,6 +167,12 @@ async function main() {
   fs.writeFileSync(path.join(workdir, 'html/docs/page.md'), page);
   fs.writeFileSync(path.join(workdir, 'html/404.html'), '<html><body>404</body></html>');
   fs.writeFileSync(path.join(workdir, 'html/index.html'), '<html><body>home</body></html>');
+  const knnPath = '/reference/restful/create-knn-search-job-v2';
+  for (const prefix of ['', '/ja-JP']) {
+    const page = path.join(workdir, 'html', prefix, knnPath + '.html');
+    fs.mkdirSync(path.dirname(page), {recursive: true});
+    fs.writeFileSync(page, prefix + knnPath);
+  }
 
   // stub upstream data
   const stubData = path.join(workdir, 'stub-data');
@@ -231,8 +237,8 @@ server {
     return httpPort;
   }
 
-  function fetch(port, target) {
-    const result = spawnSync('curl', ['-s', '-i', `http://127.0.0.1:${port}${target}`], {encoding: 'utf8', maxBuffer: 16 * 1024 * 1024});
+  function fetch(port, target, ...options) {
+    const result = spawnSync('curl', ['-s', '-i', ...options, `http://127.0.0.1:${port}${target}`], {encoding: 'utf8', maxBuffer: 16 * 1024 * 1024});
     assert.equal(result.status, 0, `curl failed: ${result.stderr}`);
     const separator = result.stdout.indexOf('\r\n\r\n');
     return {head: result.stdout.slice(0, separator), body: result.stdout.slice(separator + 4)};
@@ -263,6 +269,24 @@ server {
   function scenario(name, run) {
     scenarios.push({name, run});
   }
+
+  scenario('Exact Search redirects keep the HTTPS origin and locale in one hop behind TLS termination', () => {
+    const port = runSite('site-8901.conf');
+    waitFor(`${port}|/healthz`, response => response.head.includes('200'));
+    for (const prefix of ['', '/ja-JP']) {
+      const from = new URL(`${prefix}/reference/restful/create-exact-search-job-v2`, 'https://docs.example.test');
+      const headers = ['-H', `Host: ${from.host}`, '-H', 'X-Forwarded-Proto: https'];
+      const redirect = fetch(port, from.pathname, ...headers);
+      assert.match(redirect.head, /^HTTP\/1\.1 301 /);
+      const location = /^Location: ([^\r\n]+)/im.exec(redirect.head)?.[1];
+      assert.equal(location, prefix + knnPath);
+      const target = new URL(location, from);
+      assert.equal(target.origin, from.origin);
+      const page = fetch(port, target.pathname, ...headers);
+      assert.match(page.head, /^HTTP\/1\.1 200 /);
+      assert.equal(page.body, prefix + knnPath);
+    }
+  });
 
   scenario('live path renders the CMS JSON as a live-page-shaped markdown fragment', async () => {
     const port = runSite('site-8901.conf');
