@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-30T14:34:50.805Z",
+  "generated_at": "2026-12-31T02:47:47.271Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -1056,7 +1056,7 @@
         "group": "guides",
         "page": "payment-billing",
         "page_url": "tutorials/management/billing-management/payment-billing",
-        "inputs_sha256": "bcf2d95d46096de4db00255a86631214df824480ba5111869d27f6725da53506",
+        "inputs_sha256": "c9e5219717d9ea4c79227af5c3c1d1e45da9d9a6bfcfcd0af60de1ffdb31198a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/payment-billing.json",
         "publish": [
           {
@@ -5705,7 +5705,7 @@
         "group": "guides",
         "page": "manage-invoice",
         "page_url": "tutorials/management/billing-management/manage-invoice",
-        "inputs_sha256": "0947f9306f8aeba8fb809348523878562ae75195dff5574d657bd8f8a4e82fcf",
+        "inputs_sha256": "b7309f3d04ebe0b85a340000fcbb63058273f0f402a9b662089c8096274f2bec",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
         "publish": [
           {
@@ -13959,7 +13959,7 @@
         "group": "guides",
         "page": "failed-payments-organization-recovery",
         "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
-        "inputs_sha256": "35e0693609e5aa03b8f9d73002129a9d1990dfbbf98719811ccbbcb79d5985e5",
+        "inputs_sha256": "3ce49d0604d5697f1ca9fdd098f16c733754fa8ca33c665185cdba05164363ba",
         "record": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
         "publish": [
           {
@@ -14249,7 +14249,7 @@
         "group": "guides",
         "page": "understand-byoc-billing",
         "page_url": "tutorials/management/billing-management/understand-byoc-billing",
-        "inputs_sha256": "37ea2e63ad1c59990cf1a1698cba2d9204a8e2d3fc81b95974f5fa733f4c0844",
+        "inputs_sha256": "6619856d32942d8fcb0392522075791fd516718b67c81bf6949ebd2dc0d7b87b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
         "publish": [
           {
@@ -15970,7 +15970,7 @@
         "group": "guides",
         "page": "monitor-billing-alerts",
         "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
-        "inputs_sha256": "e9431656dba4ece5d7db4e791903603dc7a8162b03c86f04c4461f2ede6a1d9c",
+        "inputs_sha256": "386cebdc69b2aeeefb76707e68141ff09e5836ed1f7567645ff7ec144caceeba",
         "record": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
         "publish": [
           {
@@ -16156,7 +16156,7 @@
         "group": "guides",
         "page": "faq-payment-and-billing",
         "page_url": "tutorials/get-started/faqs/faq-payment-and-billing",
-        "inputs_sha256": "7a393c39bfa1ccdec48b8e784010349daefeb8029a4a2b9039774fc6a7131165",
+        "inputs_sha256": "2ec70f7cc75065e156d492807c29da53fe7d0c09e3819b65f9c9241c585baf8b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/faq-payment-and-billing.json",
         "publish": [
           {
@@ -16816,7 +16816,7 @@
         "group": "guides",
         "page": "view-invoice",
         "page_url": "tutorials/management/billing-management/view-invoice",
-        "inputs_sha256": "a3f080db26c3cb26f4e77cc3de64be280d454861c1b4edc9d2093d1e3b2c90e1",
+        "inputs_sha256": "5cc0d15b57bc68ed00a5f55f72cc6354c745d9ccc498b67791780430a7aac5b9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
         "publish": [
           {
@@ -17827,7 +17827,7 @@
         "group": "guides",
         "page": "faq-payment-and-billing",
         "page_url": "tutorials/get-started/faqs/faq-payment-and-billing",
-        "inputs_sha256": "7a393c39bfa1ccdec48b8e784010349daefeb8029a4a2b9039774fc6a7131165",
+        "inputs_sha256": "2ec70f7cc75065e156d492807c29da53fe7d0c09e3819b65f9c9241c585baf8b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/faq-payment-and-billing.json",
         "publish": [
           {
@@ -24726,7 +24726,7 @@
         "group": "guides",
         "page": "understand-byoc-billing",
         "page_url": "tutorials/management/billing-management/understand-byoc-billing",
-        "inputs_sha256": "37ea2e63ad1c59990cf1a1698cba2d9204a8e2d3fc81b95974f5fa733f4c0844",
+        "inputs_sha256": "6619856d32942d8fcb0392522075791fd516718b67c81bf6949ebd2dc0d7b87b",
         "record": "generated/zh-CN/manifests/localized-pages/guides/understand-byoc-billing.json",
         "publish": [
           {
@@ -24886,7 +24886,7 @@
         "group": "guides",
         "page": "payment-billing",
         "page_url": "tutorials/management/billing-management/payment-billing",
-        "inputs_sha256": "bcf2d95d46096de4db00255a86631214df824480ba5111869d27f6725da53506",
+        "inputs_sha256": "c9e5219717d9ea4c79227af5c3c1d1e45da9d9a6bfcfcd0af60de1ffdb31198a",
         "record": "generated/zh-CN/manifests/localized-pages/guides/payment-billing.json",
         "publish": [
           {
@@ -27215,7 +27215,7 @@
         "group": "guides",
         "page": "view-invoice",
         "page_url": "tutorials/management/billing-management/view-invoice",
-        "inputs_sha256": "a3f080db26c3cb26f4e77cc3de64be280d454861c1b4edc9d2093d1e3b2c90e1",
+        "inputs_sha256": "5cc0d15b57bc68ed00a5f55f72cc6354c745d9ccc498b67791780430a7aac5b9",
         "record": "generated/zh-CN/manifests/localized-pages/guides/view-invoice.json",
         "publish": [
           {
@@ -27297,7 +27297,7 @@
         "group": "guides",
         "page": "manage-invoice",
         "page_url": "tutorials/management/billing-management/manage-invoice",
-        "inputs_sha256": "0947f9306f8aeba8fb809348523878562ae75195dff5574d657bd8f8a4e82fcf",
+        "inputs_sha256": "b7309f3d04ebe0b85a340000fcbb63058273f0f402a9b662089c8096274f2bec",
         "record": "generated/zh-CN/manifests/localized-pages/guides/manage-invoice.json",
         "publish": [
           {
@@ -27799,7 +27799,7 @@
         "group": "guides",
         "page": "failed-payments-organization-recovery",
         "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
-        "inputs_sha256": "35e0693609e5aa03b8f9d73002129a9d1990dfbbf98719811ccbbcb79d5985e5",
+        "inputs_sha256": "3ce49d0604d5697f1ca9fdd098f16c733754fa8ca33c665185cdba05164363ba",
         "record": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
         "publish": [
           {
@@ -27835,7 +27835,7 @@
         "group": "guides",
         "page": "monitor-billing-alerts",
         "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
-        "inputs_sha256": "e9431656dba4ece5d7db4e791903603dc7a8162b03c86f04c4461f2ede6a1d9c",
+        "inputs_sha256": "386cebdc69b2aeeefb76707e68141ff09e5836ed1f7567645ff7ec144caceeba",
         "record": "generated/zh-CN/manifests/localized-pages/guides/monitor-billing-alerts.json",
         "publish": [
           {

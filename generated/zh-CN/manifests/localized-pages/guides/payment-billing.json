@@ -5,8 +5,8 @@
   "page": "payment-billing",
   "page_url": "tutorials/management/billing-management/payment-billing",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "29153b48c656923c8fd7e5b631ebf8db1f1f8585",
+    "dev_commit": "979334aeb87351bd0f7a7744da11481c5219f4bb",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -18,7 +18,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/payment-billing/page.yaml",
-        "sha256": "d6c205d16332ea4987f2bdcdfeb62fa8e0e5a91f52813e0cff3b15eb4a8bb5c3"
+        "sha256": "c9bf2a458e1189ec44cb0958a0870131d007a54fad27321a43385304089975b0"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/payment-billing/source.md",
@@ -47,6 +47,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52886407508",
   "reference_record_id": "toc0e41617b31123204b8efc1d7"
 }

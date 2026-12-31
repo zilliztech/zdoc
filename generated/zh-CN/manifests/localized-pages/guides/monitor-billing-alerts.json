@@ -5,8 +5,8 @@
   "page": "monitor-billing-alerts",
   "page_url": "tutorials/management/billing-management/monitor-billing-alerts",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "29153b48c656923c8fd7e5b631ebf8db1f1f8585",
+    "dev_commit": "979334aeb87351bd0f7a7744da11481c5219f4bb",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -18,7 +18,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/monitor-billing-alerts/page.yaml",
-        "sha256": "74f905da78cb067a652977cedbf6197ae4f0cbdd7b915b57a59d805e8f1e3a9e"
+        "sha256": "504843cddea9e813d7c3c7ccd837362334f64a39f22becf7ac4cbfdf09767205"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/monitor-billing-alerts/source.md",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52886407508",
   "reference_record_id": "toceda326c88126b4aa3165e0b5"
 }

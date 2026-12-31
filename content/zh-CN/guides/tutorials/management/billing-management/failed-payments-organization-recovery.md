@@ -81,7 +81,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. 前往费用中心页面确认现金充值已到账。
 
-1. 如果现金充值后组织仍处于冻结状态，请[提交工单](http://support.zilliz.com.cn)。
+1. 如果现金充值后组织仍处于冻结状态，请[提交工单](https://support.zilliz.com.cn)。
 
 </Procedures>
 
@@ -95,7 +95,7 @@ import Procedures from '@site/src/components/Procedures';
 
 1. 在费用中心页面的**支付方式**区域验证更新后的云市场订阅。
 
-1. 重试支付。如果您仍无法支付逾期发票，请[提交工单](http://support.zilliz.com.cn)。
+1. 重试支付。如果您仍无法支付逾期发票，请[提交工单](https://support.zilliz.com.cn)。
 
 </Procedures>
 

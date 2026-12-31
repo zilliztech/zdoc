@@ -3,7 +3,7 @@
   "locale": "zh-CN",
   "group": "guides",
   "cache_eligible": true,
-  "effective_sha256": "107d56f9d091dc22dd1bc0b974b7b48eca7dfc263298143f06a1ef0abb3371fe",
+  "effective_sha256": "fd4a4790e47f5dd6689f56ad064b520b1bb2cd58b53bcb75873195cc4e0ef4e0",
   "pages": [
     {
       "page": "access-control-overview",
@@ -597,7 +597,7 @@
       "page": "failed-payments-organization-recovery",
       "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
       "receipt": "generated/zh-CN/manifests/localized-pages/guides/failed-payments-organization-recovery.json",
-      "output_sha256": "a893ae90255c465954e13e6f5b3a48857894d544842eca11835b2f5d5b74fafc"
+      "output_sha256": "c94a397a4938f6cf33850317f3e50d579f74550decaf45a5bec865be2a3fe999"
     },
     {
       "page": "faq-account",

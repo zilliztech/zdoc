@@ -5,8 +5,8 @@
   "page": "failed-payments-organization-recovery",
   "page_url": "tutorials/management/billing-management/failed-payments-organization-recovery",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "29153b48c656923c8fd7e5b631ebf8db1f1f8585",
+    "dev_commit": "979334aeb87351bd0f7a7744da11481c5219f4bb",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -14,15 +14,15 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/.baseline.json",
-        "sha256": "7033b8e597a3993715c829e106a4e8ca99cc37ce8f83c1e567e1f9dca642c50d"
+        "sha256": "d5f5a40a207e9547a530faf4a53cbefdf35a2fcccee68b265f974e0d52791dda"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/page.yaml",
-        "sha256": "86919ea3e3de8d7bea807b98ead3c859126d02fc119a9a324bee85c570b9f8c0"
+        "sha256": "4eae084027806c3be7426db4a657f177ec92b805a4c87f2edea42ed3c76fdf7f"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/failed-payments-organization-recovery/source.md",
-        "sha256": "9867ffe021d0f8227b0239810e039ad5be2445584f8c14496352999810a1fefc"
+        "sha256": "b7e8442e51b26eac5cbb7dcbf50037d663742722ab46c0ee0ea305547150133c"
       }
     ],
     "md2md_version": "1.3.0",
@@ -32,16 +32,16 @@
   },
   "output": {
     "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-    "sha256": "a893ae90255c465954e13e6f5b3a48857894d544842eca11835b2f5d5b74fafc"
+    "sha256": "c94a397a4938f6cf33850317f3e50d579f74550decaf45a5bec865be2a3fe999"
   },
   "outputs": [
     {
       "manual": "guides",
       "path": "content/zh-CN/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
-      "sha256": "a893ae90255c465954e13e6f5b3a48857894d544842eca11835b2f5d5b74fafc"
+      "sha256": "c94a397a4938f6cf33850317f3e50d579f74550decaf45a5bec865be2a3fe999"
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52886407508",
   "reference_record_id": "toccb03e0361eb306224af1e30f"
 }
