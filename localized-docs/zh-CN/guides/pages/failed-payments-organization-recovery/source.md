@@ -19,19 +19,11 @@ description: "支付失败可能会影响您组织的账单状态，以及对 Zi
 
 支付可能因以下原因失败：
 
-- 已保存的信用卡已过期。
-
-- 信用卡被发卡机构拒绝。
-
 - 现金余额不足。
 
 - 优惠券已用完或已过期。
 
-- 云市场公开优惠订阅已过期、已取消，或不再关联到 Zilliz Cloud 组织。
-
-- 云市场私有优惠订阅已过期且未续订。
-
-- AWS Marketplace 免费试用已结束，但没有有效的付费订阅，且组织没有其他支付方式。
+- 云市场订阅已过期、已取消，或不再关联到 Zilliz Cloud 组织。
 
 ## 服务影响\{#service-impact}
 
@@ -73,7 +65,7 @@ description: "支付失败可能会影响您组织的账单状态，以及对 Zi
 
 1. 前往费用中心页面确认现金充值已到账。
 
-1. 如果现金充值后组织仍处于冻结状态，请[提交工单](http://support.zilliz.com.cn)。
+1. 如果现金充值后组织仍处于冻结状态，请[提交工单](https://support.zilliz.com.cn)。
 
 </Procedures>
 
@@ -83,15 +75,11 @@ description: "支付失败可能会影响您组织的账单状态，以及对 Zi
 
 1. 检查您的云市场订阅。
 
-    1. 如果您的 AWS Marketplace **免费试用**已结束，请检查其是否[已自动转换为付费订阅](./subscribe-on-aws-marketplace-free-trial#upgrade-to-paid-subscription)。如果付费订阅处于有效状态，则无需重新订阅。如果您没有有效订阅，请[订阅公开优惠](./subscribe-on-aws-marketplace)或[设置其他支付方式](./update-payment-method)。
-
-    1. 如果您的云市场**公开优惠**订阅已被取消，请重新[订阅](./subscribe-on-aws-marketplace)或[切换到其他支付方式](./update-payment-method)。
-
-    1. 如果您的云市场**私有优惠**订阅已过期，请[续订](./subscribe-on-aws-marketplace-private-offer#renew-your-private-offer)您的私有优惠或联系您的客户经理。
+    如果云市场订阅已被取消，请重新订阅或切换到其他支付方式。
 
 1. 在费用中心页面的**支付方式**区域验证更新后的云市场订阅。
 
-1. [重试](./manage-invoice#pay-invoice)您的支付。如果您仍无法支付逾期发票，请联系 [Zilliz Support](http://support.zilliz.com)。
+1. 重试支付。如果您仍无法支付逾期发票，请[提交工单](https://support.zilliz.com.cn)。
 
 </Procedures>
 
