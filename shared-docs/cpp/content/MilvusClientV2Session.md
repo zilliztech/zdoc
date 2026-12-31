@@ -34,6 +34,10 @@ using MilvusClientV2SessionPtr = std::shared_ptr<MilvusClientV2Session>;
 
     Queries entities on the target cluster with an expression filter.
 
+- `Grep(const GrepRequest& request, QueryResponse& response)`
+
+    Matches a VarChar/Text field using a QueryScan grep chain on the target cluster.
+
 - `Get(const GetRequest& request, GetResponse& response)`
 
     Queries entities by primary key on the target cluster.
