@@ -300,8 +300,9 @@ function isGfmTableStart(lines: readonly string[], maskedLines: readonly string[
   if (idx + 1 >= lines.length) return false
   const line = maskedLines[idx].trim()
   const next = maskedLines[idx + 1].trim()
-  if (!line.includes('|')) return false
-  return /^\|?[\s:]*-{3,}[\s:|]*\|?$/.test(next) && next.includes('|')
+  if (!line.includes('|') || !next.includes('|')) return false
+  const cells = next.replace(/^\||\|$/g, '').split('|')
+  return cells.every(cell => /^:?-{3,}:?$/.test(cell.trim()))
 }
 
 export function parseStructuredDocument(

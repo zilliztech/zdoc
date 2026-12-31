@@ -733,6 +733,11 @@ function localizeSplitTabs(blocks: BlockUnit[], zh: BlockUnit[]): BlockUnit[] {
   return result
 }
 
+function hasIndependentSplit(blocks: readonly BlockUnit[]): boolean {
+  return blocks.some(b => b.kind === 'channel-open') &&
+    blocks.some(b => b.channel !== 'shared' && !isNonProseGapKind(b.kind))
+}
+
 function alignSectionBlocks(options: {
   anchor: string
   baseEnSec: SectionNode
@@ -899,6 +904,29 @@ function alignSectionBlocks(options: {
         if (!isNonProseGapKind(zb.kind)) {
           gapZhProseIndices.push(zi)
         }
+      }
+    }
+
+    // Boundaries with a common ancestor are already matched by the anchor
+    // triples. If both sides introduced channel prose inside the same gap,
+    // there is no common version of that split. Equal block counts cannot
+    // identify the translations (a local table can replace an English intro).
+    if (hasIndependentSplit(zhBlocks.slice(zhPos, sentinel.zhIdx)) &&
+        hasIndependentSplit(newBlocks.slice(newPos, sentinel.newIdx))) {
+      const { start, end, raw } = curZhSec
+      const reason = '中英文分别新增了版本区分，无法可靠对应。已保留本节中文，请分别核对 Current 和 Next。'
+      return {
+        plan: {
+          anchor, status: 'manual-zh-conflict', baseEnSection: baseEnSec, newEnSection: newEnSec,
+          curZhSection: curZhSec, lockedRawSpan: { start, end, raw }, blocks: [],
+        },
+        todos: [{
+          id: `channel-split:${anchor}`, kind: 'manual-zh-conflict', sectionAnchor: anchor,
+          title: '核对本节的版本差异', details: reason,
+          enBefore: baseEnSec.raw, enAfter: newEnSec.raw, zhCurrent: raw,
+          review: { origin: 'rule', verdict: 'uncertain', reason },
+        }],
+        lockedSpans: [{ sectionAnchor: anchor, start, end, raw }],
       }
     }
 
