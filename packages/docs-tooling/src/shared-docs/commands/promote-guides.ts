@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { isEnglishUatBuildIdentity } from '../../../../../deploy/contracts/verify-image.mjs'
 import { readCurrentUat } from '../../../../../scripts/docs-workflow/shared-guides-promote/deployment.mjs'
-import { isJenkinsBuildNumber, openJenkinsUatEvidence, type JenkinsEvidenceReader, type JenkinsPreviewEnvironment } from '../adapters/jenkins-promotion-evidence'
+import { isJenkinsBuildNumber, isReleaseSha, openJenkinsUatEvidence, type JenkinsEvidenceReader, type JenkinsPreviewEnvironment } from '../adapters/jenkins-promotion-evidence'
 import { collectPromotionPreview, prepareJenkinsUatPromotion, preparePromotion, prepareUatEvidencePromotion, previewJenkinsUatEvidence, previewUatEvidence, promotionError, readUatGitDirectories, type UatEvidenceEnvironment } from '../adapters/promotion'
 import { gitMetadataDirectories } from '../adapters/updates/git'
 import { promotionPageId, type GuidesPromotionResult, type PromotionNotice, type PromotionPreview } from '../core/promotion'
@@ -17,8 +17,8 @@ const usage = [
   'shared-docs promote-guides --mode preview --github-uat current [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
   'shared-docs promote-guides --mode prepare --github-uat current --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'GitHub UAT requires GUIDES_UAT_BOT_ID from the trusted runner and the current successful shared-guides-uat-en deployment.',
-  'shared-docs promote-guides --mode preview --jenkins-build NUMBER [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
-  'shared-docs promote-guides --mode prepare --jenkins-build NUMBER --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
+  'shared-docs promote-guides --mode preview --jenkins-build NUMBER [--release-sha FULL_SHA] [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
+  'shared-docs promote-guides --mode prepare --jenkins-build NUMBER [--release-sha FULL_SHA] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'shared-docs promote-guides --mode preview --uat-build vdc-jenkins/english-uat/BUILD [--page ID] --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
   'shared-docs promote-guides --mode prepare --uat-build vdc-jenkins/english-uat/BUILD --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY --preview FILE --pages ID,ID|all-eligible',
   'shared-docs promote-guides --mode preview --uat-record FILE --repo UPSTREAM --dev ZDOC_DEV --out DIRECTORY',
@@ -33,9 +33,9 @@ const usage = [
 
 type Options = { upstream: string; dev: string; out: string } & (
   | { mode: 'preview'; record: string }
-  | { mode: 'preview'; build: string; page?: string; source: 'mount' | 'jenkins' | 'github' }
+  | { mode: 'preview'; build: string; releaseSha?: string; page?: string; source: 'mount' | 'jenkins' | 'github' }
   | { mode: 'prepare'; record: string; preview: string; selection: 'all-eligible' | string[] }
-  | { mode: 'prepare'; build: string; source: 'mount' | 'jenkins' | 'github'; preview: string; selection: 'all-eligible' | string[] }
+  | { mode: 'prepare'; build: string; releaseSha?: string; source: 'mount' | 'jenkins' | 'github'; preview: string; selection: 'all-eligible' | string[] }
 )
 
 function parseSelection(input: string): 'all-eligible' | string[] {
@@ -48,7 +48,7 @@ function parseSelection(input: string): 'all-eligible' | string[] {
 }
 
 function argumentsFor(argv: string[], root: string): Options {
-  const flags = new Set(['--mode', '--uat-record', '--uat-build', '--jenkins-build', '--github-uat', '--page', '--repo', '--dev', '--out', '--preview', '--pages'])
+  const flags = new Set(['--mode', '--uat-record', '--uat-build', '--jenkins-build', '--release-sha', '--github-uat', '--page', '--repo', '--dev', '--out', '--preview', '--pages'])
   const values = new Map<string, string>()
   for (let index = 0; index < argv.length; index += 2) {
     const [flag, value] = argv.slice(index, index + 2)
@@ -70,6 +70,10 @@ function argumentsFor(argv: string[], root: string): Options {
   if (values.has('--github-uat') && (values.has('--uat-build') || values.has('--jenkins-build'))) {
     throw new Error('--github-uat and explicit builds are mutually exclusive')
   }
+  const releaseSha = values.get('--release-sha')
+  if (releaseSha !== undefined && (!values.has('--jenkins-build') || !isReleaseSha(releaseSha))) {
+    throw new Error('--release-sha requires --jenkins-build and the full approved release SHA')
+  }
   const buildFlag = values.has('--github-uat') ? '--github-uat' : values.has('--jenkins-build') ? '--jenkins-build' : '--uat-build'
   if (values.has(buildFlag)) {
     if (values.has('--uat-record')) throw new Error(`${buildFlag} and --uat-record are mutually exclusive`)
@@ -82,10 +86,10 @@ function argumentsFor(argv: string[], root: string): Options {
       if (values.has('--preview') || values.has('--pages')) throw new Error('--preview and --pages are prepare options')
       const page = values.get('--page')
       if (page !== undefined && !promotionPageId(page)) throw new Error('--page requires one Guides page ID')
-      return { mode, ...requestPaths(), build, ...(page !== undefined ? { page } : {}), source }
+      return { mode, ...requestPaths(), build, releaseSha, ...(page !== undefined ? { page } : {}), source }
     }
     if (values.has('--page')) throw new Error('--page is preview only')
-    return { mode, ...requestPaths(), build, source, preview: path('--preview'), selection: parseSelection(required('--pages')) }
+    return { mode, ...requestPaths(), build, releaseSha, source, preview: path('--preview'), selection: parseSelection(required('--pages')) }
   }
   if (values.has('--page')) throw new Error('--page requires --uat-build or --jenkins-build')
   const common = { record: path('--uat-record'), ...requestPaths() }
@@ -164,7 +168,7 @@ export async function runGuidesPromotion(
       options.build = githubUat.record.jenkinsBuildIdentity
       uatEvidenceEnvironment = { ...uatEvidenceEnvironment, githubUat }
     }
-    if ('source' in options && options.source === 'jenkins') readJenkins = openJenkinsUatEvidence(options.build, jenkinsEnvironment)
+    if ('source' in options && options.source === 'jenkins') readJenkins = openJenkinsUatEvidence(options.build, jenkinsEnvironment, options.releaseSha)
     requestDirectories = await reserveOutput(options, master, uatEvidenceEnvironment)
   } catch (error) {
     write(`Guides promotion arguments: ${promotionError(error)}\n`)

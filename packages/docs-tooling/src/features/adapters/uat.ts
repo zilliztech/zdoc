@@ -17,13 +17,17 @@ const check = z.strictObject({
   page: z.string().min(1), manual: z.enum(['guides', 'guides-byoc']), view: z.enum(['next', 'current']),
   expected: z.number().int().nonnegative(), observed: z.number().int().nonnegative(),
 })
+const release = z.strictObject({
+  runId: z.number().int().positive(), imageTag: z.string().regex(/^release-[A-Za-z0-9_.-]{1,120}$/),
+  archiveSha256: z.string().regex(/^[a-f0-9]{64}$/),
+}).optional()
 const observations = z.strictObject({
   feature: z.string().min(1), stage: z.enum(['next', 'current']), sourceSha: z.string().regex(pinned),
-  buildNumber, builtDigest: digest, deployedDigest: digest, checks: z.array(check).min(1),
+  buildNumber, release, builtDigest: digest, deployedDigest: digest, checks: z.array(check).min(1),
 })
 type Deployment = { record: unknown; github?: { deploymentId: number; statusId: number; botId: number } }
   | { jenkins: JenkinsUatDeployment }
-const observed = z.object({ sourceSha: z.string().regex(pinned), finalDeployedDigest: digest, buildNumber })
+const observed = z.object({ sourceSha: z.string().regex(pinned), finalDeployedDigest: digest, buildNumber, release })
 type ReadDeployment = () => Promise<Deployment>
 
 // This is a read-only scheduling decision. A real queue must claim the key
@@ -54,7 +58,7 @@ function checkViews(candidate: Publication['candidate'], deployed: z.infer<typeo
   const data = observations.parse(input)
   if (data.feature !== candidate.id || data.stage !== candidate.stage || data.sourceSha !== deployed.sourceSha ||
       data.buildNumber !== deployed.buildNumber || data.builtDigest !== deployed.finalDeployedDigest ||
-      data.deployedDigest !== deployed.finalDeployedDigest) return 'observation-mismatch'
+      data.deployedDigest !== deployed.finalDeployedDigest || !isDeepStrictEqual(data.release, deployed.release)) return 'observation-mismatch'
   const required = new Map(candidate.targets.flatMap(({ page, manual, applies }) =>
     ['next', 'current'].map(view =>
       [[page, manual, view].join('/'), applies && (view === 'next' || candidate.stage === 'current')] as const)))
@@ -78,7 +82,9 @@ export async function inspectUat(publication: Publication, read: ReadDeployment 
     const first = await read()
     if ('jenkins' in first) {
       // The existing Jenkins reader checks job, stage, artifact and both image digests.
-      deployment = observed.parse({ ...first.jenkins, buildNumber: first.jenkins.number })
+      const { number, sourceSha, finalDeployedDigest, release, archiveSha256 } = first.jenkins
+      deployment = observed.parse({ sourceSha, finalDeployedDigest, buildNumber: number,
+        ...(release && { release: { ...release, archiveSha256 } }) })
     } else {
       requireSuccessfulEnglishUat(first.record)
       const trusted = record.parse(first.record)
@@ -99,12 +105,16 @@ export async function inspectUat(publication: Publication, read: ReadDeployment 
 }
 
 export async function checkRelease(root: string, publication: Publication,
-  options: { build?: string; jenkinsBuild?: string; jenkins: JenkinsPreviewEnvironment; botId?: string;
+  options: { build?: string; jenkinsBuild?: string; releaseSha?: string; jenkins: JenkinsPreviewEnvironment; botId?: string;
     views?: unknown; viewsPath?: string }) {
   let read: ReadDeployment | undefined
   const bot = options.botId
+  if (options.releaseSha !== undefined &&
+      (!options.jenkinsBuild || options.build || options.releaseSha !== publication.candidate.sourceSha)) {
+    throw new Error('Release verification requires a Jenkins build for the exact publication candidate')
+  }
   if (options.jenkinsBuild) {
-    const trusted = openJenkinsUatEvidence(options.jenkinsBuild, options.jenkins)
+    const trusted = openJenkinsUatEvidence(options.jenkinsBuild, options.jenkins, options.releaseSha)
     read = async () => ({ jenkins: await trusted() })
   } else if (options.build) {
     const directories = options.viewsPath ? [root, dirname(resolve(options.viewsPath))] : [root]

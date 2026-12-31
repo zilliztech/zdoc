@@ -167,6 +167,7 @@ export interface JenkinsUatDeployment {
   archiveSha256: string
   buildMetadataSha256: string
   stagesSha256: string
+  release?: { runId: number; imageTag: string }
   sourceSha: string
   finalDeployedDigest: string
 }

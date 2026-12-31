@@ -452,6 +452,124 @@ function assertJenkinsPaused(run: ReturnType<typeof jenkinsCli>, reason: RegExp,
   expect(run.command.stdout + run.command.stderr + JSON.stringify(run.report)).not.toContain(jenkinsCredentials.token)
 }
 
+function releaseBuild(sha: string) {
+  const response = jenkinsResponses(sha)
+  const tag = 'release-20261231-150-' + sha.slice(0, 9)
+  response.archive.images.oversea.source_image = 'registry.example.invalid:5000/docs/site-en:' + tag
+  response.archive.images.oversea.deployments.uat.deployment_image = 'mirror.example.invalid/uat-en:accepted@' + jenkinsDigest
+  return { ...response, archive: { ...response.archive,
+    release_source: 'branch:release@' + sha.slice(0, 9), image_tag: tag,
+    release_sync: { approved_sha: sha, checkout_sha: sha, run_id: 321 },
+  } }
+}
+
+// Exercise the actual --verify-release verifier. Only the read-only gh transport is fake.
+function releaseGitHub(f: Fixture) {
+  const bin = join(f.root, 'release-bin')
+  const repo = { full_name: 'zilliztech/zdoc' }
+  const head = 'b'.repeat(40)
+  const run = { repository: repo, head_repository: repo, head_sha: head, id: 321, run_attempt: 1, workflow_id: 474605024,
+    path: '.github/workflows/sync-dev-to-release.yml', head_branch: 'master', event: 'workflow_run',
+    status: 'completed', conclusion: 'success' }
+  const jobs = { total_count: 1, jobs: [{ id: 25, run_id: 321, name: 'advance ' + f.deployed, head_sha: head,
+    conclusion: 'success', steps: [{ name: 'Verify live controls and advance release once', conclusion: 'success' }] }] }
+  const status = { context: 'zdoc/release-ready', creator: { login: 'github-actions[bot]' }, state: 'success',
+    target_url: 'https://github.com/zilliztech/zdoc/actions/runs/321' }
+  put(bin, 'gh', `#!/bin/sh
+set -eu
+test "$1 $2 $3" = "api --hostname github.com"
+test -z "\${VDC_JENKINS_PREVIEW_API_TOKEN-}"
+case "$*" in *--method*) exit 1;; esac
+case "$4" in
+  repos/zilliztech/zdoc/git/ref/heads/release)
+    echo ref >> "$REF_LOG"
+    if [ "$(wc -l < "$REF_LOG")" -ge "$MOVE_AT" ]; then echo '{}'
+    else echo '{"object":{"sha":"${f.deployed}"}}'; fi ;;
+  'repos/zilliztech/zdoc/commits/${f.deployed}/statuses?per_page=100') echo '${JSON.stringify([status])}' ;;
+  repos/zilliztech/zdoc/actions/runs/321/attempts/1) echo '${JSON.stringify(run)}' ;;
+  'repos/zilliztech/zdoc/compare/${head}...master?per_page=1') echo '{"merge_base_commit":{"sha":"${head}"}}' ;;
+  'repos/zilliztech/zdoc/actions/runs/321/attempts/1/jobs?per_page=100') echo "$WRITER_JOBS" ;;
+  *) exit 1 ;;
+esac
+`)
+  chmodSync(join(bin, 'gh'), 0o755)
+  return { PATH: bin + ':' + process.env.PATH, REF_LOG: join(bin, 'refs'), MOVE_AT: '100', WRITER_JOBS: JSON.stringify(jobs) }
+}
+
+it('rechecks a release writer and both live refs on every Jenkins preview and prepare read', async () => {
+  const f = await fixture()
+  const env = releaseGitHub(f)
+  const data = releaseBuild(f.deployed)
+  const args = ['--release-sha', f.deployed]
+  const replies = [...jenkinsReplies(data), ...jenkinsReplies(data)]
+  const preview = jenkinsCli(f, 'release-preview', replies, { args, env, page: null })
+  expect(preview.command.status, preview.command.stderr || JSON.stringify(preview.report)).toBe(0)
+  const release = { runId: 321, imageTag: data.archive.image_tag }
+  expect(preview.report.deployment).toMatchObject({ sourceSha: f.deployed, release, finalDeployedDigest: jenkinsDigest })
+  const prepare = { mode: 'prepare' as const, page: null, env, args: [...args, '--preview', preview.reportPath, '--pages', 'first'] }
+  const result = jenkinsCli(f, 'release-prepare', replies, prepare)
+  expect(result.command.status, JSON.stringify(result.report)).toBe(0)
+  expect(result.report.deployment.release).toEqual(release)
+  expect(existsSync(result.patch)).toBe(true)
+  expect(readFileSync(env.REF_LOG, 'utf8')).toBe('ref\n'.repeat(8))
+
+  const drift = jenkinsCli(f, 'release-drift', replies, { ...prepare, env: { ...env, MOVE_AT: '12' } })
+  expect(drift.command.status).toBe(1)
+  expect(drift.report.deployment).toMatchObject({ status: 'changed', reason: expect.stringMatching(/live release ref/) })
+  expect(readFileSync(env.REF_LOG, 'utf8')).toBe('ref\n'.repeat(12))
+  expect(existsSync(drift.patch)).toBe(false)
+  delete preview.report.deployment.release
+  writeFileSync(preview.reportPath, json(preview.report))
+  const tampered = jenkinsCli(f, 'release-missing-proof', replies, prepare)
+  expect(tampered.report.reasons.join(' ')).toMatch(/Preview no longer matches/)
+  expect(existsSync(tampered.patch)).toBe(false)
+})
+
+it('rejects a dev build, a release label alone, and mixed or incomplete release identities', async () => {
+  const f = await fixture()
+  const env = releaseGitHub(f)
+  const args = ['--release-sha', f.deployed]
+  const release = releaseBuild(f.deployed)
+  const { release_sync, ...unproved } = release.archive
+  assertJenkinsPaused(jenkinsCli(f, 'dev-for-release', jenkinsReplies(jenkinsResponses(f.deployed)), { args, env }), /successful release rebuild/, 3)
+  assertJenkinsPaused(jenkinsCli(f, 'release-for-dev', jenkinsReplies(release), { env }), /successful dev rebuild/, 3)
+  assertJenkinsPaused(jenkinsCli(f, 'unproved', jenkinsReplies({ ...release, archive: unproved }), { args, env }), /release sync proof/, 3)
+  const other = f.deployed.slice(0, 9) + '0'.repeat(31)
+  assertJenkinsPaused(jenkinsCli(f, 'same-prefix', jenkinsReplies(release), { args: ['--release-sha', other], env }), /successful release rebuild/, 3)
+  for (const sha of [f.deployed.slice(0, 9), '0'.repeat(40)]) {
+    const invalid = jenkinsCli(f, 'invalid-' + sha, [], { args: ['--release-sha', sha], env })
+    expect(invalid.command.status).not.toBe(0)
+    expect(invalid.requests).toHaveLength(0)
+  }
+  const cases: [string, (archive: typeof release.archive) => void, RegExp][] = [
+    ['approval', a => { a.release_sync.approved_sha = other }, /approval/],
+    ['checkout', a => { a.release_sync.checkout_sha = other }, /checkout/],
+    ['run', a => { a.release_sync.run_id = 0 }, /writer run/],
+    ['tag', a => { a.image_tag = 'dev-old' }, /tagged release/],
+    ['image', a => { a.images.oversea.source_image = 'registry.example.invalid/site-en:other' }, /tagged release/],
+    ['no-name', a => { a.images.oversea.source_image = ':' + a.image_tag }, /tagged release/],
+    ['no-path', a => { a.images.oversea.source_image = 'registry.example.invalid/:' + a.image_tag }, /tagged release/],
+    ['source-pin', a => { a.images.oversea.source_image += '@sha256:' + 'a'.repeat(64) }, /tagged release/],
+    ['uat-pin', a => { a.images.oversea.deployments.uat.deployment_image = 'mirror/site@sha256:' + 'b'.repeat(64) }, /UAT image reference/],
+    ['uat-partial', a => { a.images.oversea.deployments.uat.deployment_image = 'mirror/site@sha256:abc' }, /UAT image reference/],
+    ['prod', a => { a.targets.environments.push('prod') }, /English UAT/],
+    ['cn', a => { a.targets.sites = ['cn'] }, /English UAT/],
+    ['digest', a => { a.images.oversea.deployments.uat.deployment_digest = 'sha256:' + 'b'.repeat(64) }, /immutable digest/],
+    ['identity', a => { a.job_name = 'other' }, /identity/],
+    ['reuse', a => { a.build_from_branch = 'false' }, /successful release rebuild/],
+  ]
+  for (const [name, change, reason] of cases) {
+    const data = structuredClone(release)
+    change(data.archive)
+    assertJenkinsPaused(jenkinsCli(f, 'release-' + name, jenkinsReplies(data), { args, env }), reason, 3)
+  }
+  expect(existsSync(env.REF_LOG)).toBe(false)
+  const noWriter = { ...env, WRITER_JOBS: '{"total_count":0,"jobs":[]}' }
+  assertJenkinsPaused(jenkinsCli(f, 'no-writer', jenkinsReplies(release), { args, env: noWriter }), /successful release writer/, 3)
+  release_sync.run_id++
+  assertJenkinsPaused(jenkinsCli(f, 'wrong-writer', jenkinsReplies(release), { args, env }), /does not match GitHub/, 3)
+})
+
 it('previews the two Guides views by rereading one numbered Jenkins build with a read-only credential', async () => {
   const f = await fixture()
   const evidence = jenkinsResponses(f.deployed)
