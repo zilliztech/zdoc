@@ -141,6 +141,49 @@ digest with the UAT record. After acceptance, production must reuse that
 digest. Jenkins and the publish bot still require separate configuration
 to select release and enforce this preflight.
 
+### Verify a release build in English UAT
+
+Use a trusted master checkout and the same read-only GitHub access as the
+preflight. Obtain `EXPECTED_SHA` independently from the release owner's
+approval. Pass `--jenkins-build "$NUMBER" --release-sha "$EXPECTED_SHA"` to
+the [feature check](feature-release.md#check-the-candidate-after-deployment)
+or the [Guides CLI](shared-guides-generation.md#operator-overrides). The
+Jenkins reader checks the live release ref and successful writer again on
+each read. A moved ref, unavailable GitHub history or changed writer stops
+the check. Keep the archived evidence for investigation and obtain a new
+approval for a different commit.
+
+Configure the external systems before using this path.
+
+1. **Jenkins** must pin the approved release commit, record the actual checkout
+   and run the preflight above before building. Use a protected job and archive
+   exactly one root `output.json`. Keep the existing job, build, stage and
+   image fields. Add a `release_sync` object with `approved_sha` from the
+   protected input, `checkout_sha` from the build checkout and numeric
+   `run_id` from the successful verifier's `runId`. Both SHAs, `zdoc_sha`
+   and `images.oversea.revision` must equal the approved 40-character SHA.
+   Set `build_from_branch` to the string `"true"` and `release_source` to
+   `branch:release@` followed by its first nine characters. Retain the
+   existing `branch:dev@` format without `release_sync` for dev builds.
+2. **Jenkins and Harbor** must retain the `release-` tag in `image_tag` and
+   `images.oversea.source_image`. Select `oversea` and only the UAT environment.
+   Require a successful `uat-en` stage and matching source and UAT deployment
+   digests. The source reference needs an image name and the recorded tag.
+   The optional UAT `deployment_image` may use a different repository or tag.
+   Any explicit `@sha256` digest in either reference must match the recorded
+   digest. Leave production unselected with a null deployment digest.
+   Confirm the same immutable digest in Harbor and the live UAT rollout.
+   A pinned archive alone cannot establish what is serving now.
+3. **The publish bot** must preserve the approval, writer run, checkout,
+   Jenkins identity and accepted digest. After separate approval, promote
+   that digest through the existing production checks and compare the
+   deployed digest. Never rebuild from a branch for this step.
+
+These CLI checks do not change the hosted workflow, grant deployment
+authority or verify the Chinese site. Test the external setup with a real
+numbered build before enabling it. Keep dev evidence and release evidence
+separate even when their commits match.
+
 ### Stop and recover
 
 Set the repository mode to `off` to skip new observations. **For an emergency

@@ -23,8 +23,10 @@ const review = z.strictObject({ pr: number })
 const event = z.strictObject({ run: number, feature, stage, claims: z.string().min(1) })
 const uat = z.strictObject({
   run: number, feature, stage, views: z.string().min(1).optional(),
+  'release-sha': sha.optional(),
   'jenkins-build': z.string().regex(/^[1-9]\d{0,9}$/).optional(), 'uat-build': z.string().min(1).optional(),
 }).refine(row => !row['jenkins-build'] || !row['uat-build'], 'Select one deployment evidence source')
+  .refine(row => !row['release-sha'] || !!row['jenkins-build'], '--release-sha requires --jenkins-build')
 
 function readInput(path: string) {
   const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
@@ -38,7 +40,7 @@ function readInput(path: string) {
 }
 
 function options(args: string[]) {
-  const names = ['base', 'head', 'feature', 'to', 'pr', 'run', 'stage', 'claims', 'views', 'jenkins-build', 'uat-build']
+  const names = ['base', 'head', 'feature', 'to', 'pr', 'run', 'stage', 'claims', 'views', 'jenkins-build', 'uat-build', 'release-sha']
   const flags = Object.fromEntries(names.map(name => [name, { type: 'string' as const }]))
   const { values, tokens } = parseArgs({ args, options: {
     ...flags, patch: { type: 'boolean' }, 'inventory-only': { type: 'boolean' },
@@ -88,7 +90,7 @@ export async function runFeatureRelease(root: string, argv: string[], jenkins: J
       const request = uat.parse(flags)
       const publication = await readPublication(root, request.run, request.feature, request.stage)
       const result = await checkRelease(root, publication, {
-        build: request['uat-build'], jenkinsBuild: request['jenkins-build'], jenkins,
+        build: request['uat-build'], jenkinsBuild: request['jenkins-build'], releaseSha: request['release-sha'], jenkins,
         botId: process.env.GUIDES_UAT_BOT_ID, viewsPath: request.views,
         views: request.views ? readInput(request.views) : undefined,
       })

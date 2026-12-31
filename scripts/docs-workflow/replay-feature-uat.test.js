@@ -217,6 +217,20 @@ test('explicit pinned diagnostics retain the independent Jenkins hold', async ()
   assert.throws(() => prepare(request, markers, '25'))
 })
 
+test('only pinned page diagnostics carry a release writer and exact Jenkins archive identity', async () => {
+  const request = held()
+  const release = { runId: 321, imageTag: 'release-uat', archiveSha256: 'c'.repeat(64) }
+  request.deployment.release = release
+  assert.throws(() => prepare(request, markers), /pinned Jenkins build/)
+  request.reasons.unshift('confirm-current-build-in-jenkins')
+  const views = await measure(prepare(request, markers, '25'), async () => 0)
+  assert.deepEqual(views.release, release)
+  for (const invalid of [{ runId: 0 }, { imageTag: 'dev-uat' }, { archiveSha256: 'abc' }]) {
+    request.deployment.release = { ...release, ...invalid }
+    assert.throws(() => prepare(request, markers, '25'))
+  }
+})
+
 test('rendered checks reject a redirect, wrong site, manual, channel, missing body and client failure', async () => {
   const url = 'https://uat.example/docs/limits'
   const row = { page: 'limits', manual: 'guides', view: 'current', marker: 'New content' }

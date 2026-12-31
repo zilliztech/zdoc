@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto'
 import { expect, it, vi } from 'vitest'
+import * as evidence from '../../shared-docs/adapters/jenkins-promotion-evidence.ts'
 import { featureOutputs, readPublication } from '../adapters/github.ts'
-import { inspectEvent, inspectUat, planUat } from '../adapters/uat.ts'
+import { checkRelease, inspectEvent, inspectUat, planUat } from '../adapters/uat.ts'
 import { alpha, beta, pending, repository } from './release-fixture.ts'
 
 const sha = (char: string) => char.repeat(40)
@@ -135,10 +136,46 @@ it('never carries a preview image across promotion or accepts an unconfirmed old
   }
   expect((await inspectUat(next, async () => ({ jenkins }), observations())).reasons)
     .toEqual(['confirm-current-build-in-jenkins'])
+  const release = { runId: 321, imageTag: 'release-uat' }
+  const read = async () => ({ jenkins: { ...jenkins, release } })
+  const measured = { ...observations(), release: { ...release, archiveSha256: jenkins.archiveSha256 } }
+  const credentials = { origin: 'https://jenkins.example.invalid', job: 'docs', user: 'test', token: 'fixture' }
+  const reader = vi.fn(async () => (await read()).jenkins)
+  const open = vi.spyOn(evidence, 'openJenkinsUatEvidence').mockReturnValue(reader)
+  try {
+    const result = await checkRelease('.', next, {
+      jenkins: credentials, jenkinsBuild: '33', releaseSha: next.candidate.sourceSha, views: measured,
+    })
+    expect(open).toHaveBeenCalledWith('33', credentials, next.candidate.sourceSha)
+    expect(reader).toHaveBeenCalledTimes(2)
+    expect(result.deployment?.release).toEqual(measured.release)
+    expect(result.reasons).toEqual(['confirm-current-build-in-jenkins'])
+  } finally {
+    open.mockRestore()
+  }
+  expect((await inspectUat(next, read, observations())).reasons).toContain('observation-mismatch')
+  expect((await inspectUat(next, async () => ({ jenkins }), measured)).reasons).toContain('observation-mismatch')
+  measured.release.archiveSha256 = 'f'.repeat(64)
+  expect((await inspectUat(next, read, measured)).reasons).toContain('observation-mismatch')
   for (const change of [{ finalDeployedDigest: '' }, { status: 'failed' }, { site: 'zh-CN' }, { environment: 'prod' }]) {
     await expect(inspectUat(next, async () => ({ ...old, record: { ...old.record, ...change } }), observations()))
       .rejects.toThrow()
   }
+})
+
+it('requires the exact approved publication and a numbered Jenkins build before reading release evidence', async () => {
+  const next = publication()
+  const jenkins = { origin: undefined, job: undefined, user: undefined, token: undefined }
+  for (const options of [
+    { jenkinsBuild: '33', releaseSha: sha('4') },
+    { botId: '7', releaseSha: next.candidate.sourceSha },
+    { build: 'vdc-jenkins/english-uat/33', releaseSha: next.candidate.sourceSha },
+  ]) {
+    await expect(checkRelease('.', next, { jenkins, ...options })).rejects.toThrow(/exact publication candidate/)
+  }
+  next.tips.dev = sha('4')
+  const result = await checkRelease('.', next, { jenkins, jenkinsBuild: '33', releaseSha: next.candidate.sourceSha })
+  expect(result.reasons).toEqual(['dev-moved'])
 })
 
 it('rejects untrusted workflow and archive metadata without downloading the archive', async () => {

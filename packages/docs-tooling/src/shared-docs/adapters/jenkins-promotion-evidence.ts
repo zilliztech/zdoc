@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
 import { request } from 'node:https'
+import { verifyRelease } from '../../../../../scripts/docs-workflow/release-sync-push.js'
 import type { JenkinsUatDeployment } from '../core/promotion'
 import { parseStrictJson } from '../core/updates/canonical'
 
@@ -27,12 +28,13 @@ export function captureJenkinsPreviewEnvironment() {
 
 export type JenkinsPreviewEnvironment = ReturnType<typeof captureJenkinsPreviewEnvironment>
 
-export function openJenkinsUatEvidence(build: string, environment?: JenkinsPreviewEnvironment): JenkinsEvidenceReader {
+export function openJenkinsUatEvidence(build: string, environment?: JenkinsPreviewEnvironment, releaseSha?: string): JenkinsEvidenceReader {
   const { origin, job, user, token } = environment ?? {}
   // The command import may have supplied a checkout dotenv value with the same key.
   delete process.env[tokenKey]
   return async () => {
     if (!isJenkinsBuildNumber(build)) throw new Error('Expected an exact Jenkins build number')
+    if (releaseSha !== undefined && !isReleaseSha(releaseSha)) throw new Error('Expected a full approved release SHA')
     const configured = origin && URL.canParse(origin) ? new URL(origin) : null
     if (!configured || configured.protocol !== 'https:' || (origin !== configured.origin && origin !== configured.origin + '/')) {
       throw new Error('VDC_JENKINS_PREVIEW_ORIGIN must be an HTTPS origin')
@@ -44,7 +46,7 @@ export function openJenkinsUatEvidence(build: string, environment?: JenkinsPrevi
       throw new Error('The Jenkins preview requires a runner-provided read-only user and API token')
     }
     const authorization = `Basic ${Buffer.from(`${user}:${token}`, 'utf8').toString('base64')}`
-    return observeBuild(configured.origin, job, build, authorization)
+    return observeBuild(configured.origin, job, build, authorization, releaseSha)
   }
 }
 
@@ -134,7 +136,59 @@ function isSelected(values: unknown, target: string, allowed: readonly string[])
     && values.every(value => allowed.includes(value))
 }
 
-async function observeBuild(origin: string, job: string, number: string, authorization: string): Promise<JenkinsUatDeployment> {
+export function isReleaseSha(value: unknown): value is string {
+  return isFullSha(value) && value !== '0'.repeat(40)
+}
+
+// A mirror can rename or retag an image. Validate each reference separately
+// and compare any embedded digest with the immutable digest from that record.
+function matchesImageReference(value: unknown, digest: unknown, requiredTag?: string) {
+  if (typeof value !== 'string' || value.length > 456) return false
+  const [ref, pin, ...extra] = value.split('@')
+  if (extra.length || (pin !== undefined && pin !== digest)) return false
+  const colon = ref.lastIndexOf(':')
+  const tagged = colon > ref.lastIndexOf('/')
+  const tag = tagged ? ref.slice(colon + 1) : undefined
+  if (requiredTag !== undefined && tag !== requiredTag) return false
+  if (tag !== undefined && !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/.test(tag)) return false
+  const name = tagged ? ref.slice(0, colon) : ref
+  if (!name || name.length > 255) return false
+  const parts = name.split('/')
+  if (parts.length > 1 && parts[0].includes(':')) {
+    const [host, port, ...rest] = parts.shift()!.split(':')
+    if (rest.length || !/^[1-9]\d{0,4}$/.test(port) || Number(port) > 65535 ||
+        !host.split('.').every(label => /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label))) return false
+  }
+  return parts.every(part => /^[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*$/.test(part))
+}
+
+// The short source label is descriptive only. Bind the operator's approved
+// commit to the trusted job's checkout and independently authenticate the push.
+function releaseProof(archive: Record<string, unknown>, image: Record<string, unknown>,
+  deployments: Record<string, unknown>, expected: string) {
+  const sync = object(archive.release_sync, 'release sync proof')
+  if (sync.approved_sha !== expected || sync.checkout_sha !== expected ||
+      typeof sync.run_id !== 'number' || !Number.isSafeInteger(sync.run_id) || sync.run_id < 1) {
+    throw new Error('Jenkins release approval, checkout or writer run is missing or inconsistent')
+  }
+  const prod = object(deployments.prod, 'output.json English production deployment')
+  const tag = archive.image_tag
+  if (prod.selected !== false || prod.deployment_digest !== null ||
+      typeof tag !== 'string' || !/^release-[A-Za-z0-9_.-]{1,120}$/.test(tag) ||
+      !matchesImageReference(image.source_image, image.source_digest, tag) ||
+      image.source_digest === 'sha256:' + '0'.repeat(64)) {
+    throw new Error('Expected a tagged release image for English UAT only')
+  }
+  // Run the same read-only check as --verify-release on every observation,
+  // including the second read and any later prepare. Never trust an archive URL.
+  let runId: number
+  try { runId = verifyRelease(expected) }
+  catch { throw new Error('Could not verify the live release ref and successful release writer on GitHub') }
+  if (runId !== sync.run_id) throw new Error('Jenkins release writer run does not match GitHub')
+  return { runId, imageTag: tag }
+}
+
+async function observeBuild(origin: string, job: string, number: string, authorization: string, releaseSha?: string): Promise<JenkinsUatDeployment> {
   const buildUrl = `${origin}/job/${job.split('/').join('/job/')}/${number}/`
   const metadataUrl = new URL('api/json', buildUrl)
   metadataUrl.searchParams.set('tree', metadataTree)
@@ -171,11 +225,14 @@ async function observeBuild(origin: string, job: string, number: string, authori
     throw new Error('Jenkins output.json identity does not match the job, build number and Jenkins build ID')
   }
   const sourceSha = archive.zdoc_sha
-  if (archive.status !== 'SUCCESS' || !isFullSha(sourceSha) || archive.build_from_branch !== 'true' || archive.release_source !== `branch:dev@${sourceSha.slice(0, 9)}`) {
-    throw new Error('Jenkins output.json must record a successful dev rebuild with the full zdoc SHA')
+  const branch = releaseSha === undefined ? 'dev' : 'release'
+  if (archive.status !== 'SUCCESS' || !isFullSha(sourceSha) || archive.build_from_branch !== 'true' ||
+      archive.release_source !== `branch:${branch}@${sourceSha.slice(0, 9)}` ||
+      (releaseSha === undefined ? Object.hasOwn(archive, 'release_sync') : sourceSha !== releaseSha)) {
+    throw new Error(`Jenkins output.json must record a successful ${branch} rebuild with the full zdoc SHA`)
   }
   const targets = object(archive.targets, 'output.json targets')
-  if (!isSelected(targets.sites, 'oversea', ['oversea', 'cn']) || !isSelected(targets.environments, 'uat', ['uat', 'prod'])) {
+  if (!isSelected(targets.sites, 'oversea', ['oversea', 'cn']) || !isSelected(targets.environments, 'uat', releaseSha ? ['uat'] : ['uat', 'prod'])) {
     throw new Error('Jenkins output.json does not select English UAT')
   }
   const images = object(archive.images, 'output.json images')
@@ -187,7 +244,12 @@ async function observeBuild(origin: string, job: string, number: string, authori
   if (!isImageDigest(image.source_digest) || image.source_digest !== deployment.deployment_digest) {
     throw new Error('Jenkins source image and English UAT deployment must have the same immutable digest')
   }
+  if (releaseSha && Object.hasOwn(deployment, 'deployment_image') &&
+      !matchesImageReference(deployment.deployment_image, deployment.deployment_digest)) {
+    throw new Error('Jenkins English UAT image reference is invalid or conflicts with the deployed digest')
+  }
   return { job, number, buildId, stage: { id: stage.id, name: stageName, status: 'SUCCESS' }, archivePath: artifactPath,
     archiveSha256: sha256(archiveBytes), buildMetadataSha256: sha256(metadataBytes), stagesSha256: sha256(stagesBytes),
+    ...(releaseSha && { release: releaseProof(archive, image, deployments, releaseSha) }),
     sourceSha, finalDeployedDigest: image.source_digest }
 }

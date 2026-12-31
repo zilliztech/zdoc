@@ -112,7 +112,11 @@ Omit `--views` to inspect the required targets. Use one trusted read path.
 
 - With `GUIDES_UAT_BOT_ID` set by the operator, the default check reads the latest
   English UAT deployment and status from the dedicated GitHub deployment publisher.
-- `--jenkins-build NUMBER` uses the existing read-only Jenkins preview configuration.
+- `--jenkins-build NUMBER` reads a dev rebuild with the read-only Jenkins
+  preview configuration. For a [verified release rebuild](release-sync.md#verify-a-release-build-in-english-uat),
+  add `--release-sha "$EXPECTED_SHA"` to both checks. The approved SHA must
+  match the publication candidate. The existing master and dev tip checks
+  still apply.
 - `--uat-build vdc-jenkins/english-uat/NUMBER` reads the protected release evidence
   mount. Keep the checkout and the directory containing observations separate from that mount.
 
@@ -194,7 +198,9 @@ For a **diagnostic** on a pinned Jenkins build or historical archive, the first
 check must report exactly `confirm-current-build-in-jenkins` and
 `page-checks-required`. Add `--pinned-build "$NUMBER"` to the collector with
 the same build number. Even a match exits 2. Verify the current deployment
-independently with the release owner.
+independently with the release owner. For release builds the collector
+copies `deployment.release` into `VIEWS` as `release`. Keep the writer run ID,
+image tag and archive hash unchanged. Collect fresh views for a new build.
 
 Return only the observations to the trusted runner. Repeat the original `uat`
 command with `--views "$VIEWS"` and the same evidence source. Never accept
