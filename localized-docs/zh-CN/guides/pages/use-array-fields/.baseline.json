@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "use-array-fields",
-    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+    "dev_commit": "5931cedda15aa30b53e7e2807c44d2de424c700c",
     "en_path": "content/en/guides/tutorials/development/schema/use-array-fields.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/use-array-fields.json",
-    "file_sha256": "d5f77e756561fc2db6c7dbfe027177092b5532d7e79d1be25b50069e9f907107",
+    "file_sha256": "1002c1f6813d601deafbb6df787bc83fcb5675cdb28d9cb129ed2ebc51cda10e",
     "channels": {
       "current_sha256": "fc3de5f962251a7da77edb4de9dd025d6018967c10756b3e0b291630dfc84163",
-      "next_sha256": "4e8f5728e218e9db1c551165f775b786ba2386aa2af866512cad514a3edd1976"
+      "next_sha256": "87d410de7de582596be02cf9a58f4b6dbd79069160ff7dd258799d6fc32b1af7"
     }
   },
   "zh_reviewed": {
     "source_sha256": "dd4c0a37a1946cffea557c3c742011cdad0af4d323d2ae77f4ad6fb6060f6684",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-29T00:11:37.863Z"
+    "updated_at": "2026-12-31T00:10:52.999Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,14 +34,14 @@
     },
     {
       "anchor": "limits",
-      "en_sha256": "b6d6bc92f8b9bae6697294351e822a839156c9da6347b3ab5bb0bf107ab802de",
-      "zh_sha256": "c11d5b496ee26cf6ffc40fb4a684ad9d4ad4e3daf1096c6a090047a79463d03c",
+      "en_sha256": "d840498b4dec2a91316f90efddf408cd83912720de4e070507b1a92bb8bcc889",
+      "zh_sha256": "6e1ab06705014eba7db14bcb6051898f6ae84bded1acfd78a099a7f866537c93",
       "code_blocks": []
     },
     {
       "anchor": "add-array-field",
       "en_sha256": "4b6c743da3fbe59c287827d273ce22440c9fa274f769d47d4b165a8c8cc8407c",
-      "zh_sha256": "401b184e68b3aab125872d5acc986b360779da89f4197f9571923554781c3c12",
+      "zh_sha256": "4eb0df28759534fb6fd3605523f600e845546157b7ff80099196a3e716e6e0b8",
       "code_blocks": [
         {
           "lang": "python",
@@ -132,7 +132,7 @@
     {
       "anchor": "insert-data",
       "en_sha256": "68aa9faa59b443809c8b602601f2589c1cce5326b1a4d9370231ccdec5eb36da",
-      "zh_sha256": "8a0b4aa788861ef796c0703f7925af9894cc876ee36a2ac3cfb0746217adc316",
+      "zh_sha256": "b0284cb10843c0f78ab83d5cb8675630d610df6b979bfa26ad3cb14319a8c6a7",
       "code_blocks": [
         {
           "lang": "python",
@@ -221,7 +221,7 @@
     {
       "anchor": "vector-search-with-filter-expressions",
       "en_sha256": "020c9599630aede294ee9dd3a9c3ce3d2f52c9f46a3592b556fb858d014da85f",
-      "zh_sha256": "8a9d3b074235d06c26322709c7b255aecb6c114ba00bb05cf4aec54489e6fafe",
+      "zh_sha256": "b0210ce20787a720a1aea5a8f4a459d43277d4e60746cad22e0129e77e77fe85",
       "code_blocks": [
         {
           "lang": "python",
@@ -259,7 +259,7 @@
     {
       "anchor": "define-and-insert-nullable-array-elements",
       "en_sha256": "b71964e10b6fc26917bcbcf98b405ff522b71287b1b1c86f2d806edcbfbeac37",
-      "zh_sha256": "7b1ce162c9091e21acab28056423adc1bd1ded1d8c7a1ed9c881d3825fb76310",
+      "zh_sha256": "2c2fd7aea8fee49afb5edce2ed217eb57655df5e8860d196d9ea43a28f3dd68c",
       "code_blocks": [
         {
           "lang": "python",
@@ -291,7 +291,7 @@
     {
       "anchor": "partial-upsert-and-pathreplace",
       "en_sha256": "99625aae0d129f2f3b6c1ea56ce1d10ecd946f362e13af0dbcb9232e00d3d335",
-      "zh_sha256": "1b257181d2248b702e6fb96918aeb2161c110ac98f080b01a3ff4d364137e1cb",
+      "zh_sha256": "e64433de476bd16a62f8cb6872893cfaeb1486508429460f8340f064fe0c70b7",
       "code_blocks": [
         {
           "lang": "python",
@@ -326,5 +326,25 @@
       "zh_sha256": "f53100d58b1d681d6db826303e906fd261bf78232d0e0664fafb09cd113c131e",
       "code_blocks": []
     }
-  ]
+  ],
+  "review_state": {
+    "last_synced_en": {
+      "commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+      "sha256": "d5f77e756561fc2db6c7dbfe027177092b5532d7e79d1be25b50069e9f907107"
+    },
+    "items": [
+      {
+        "id": "e53e3b87dc92",
+        "section": "limits",
+        "verdict": "uncertain",
+        "reason": "Next · 缺少完整、可比对的文字，请核对原文和当前中文。",
+        "observed_en": {
+          "commit": "5931cedda15aa30b53e7e2807c44d2de424c700c",
+          "sha256": "1002c1f6813d601deafbb6df787bc83fcb5675cdb28d9cb129ed2ebc51cda10e"
+        },
+        "origin": "fallback",
+        "zh_section_sha256": "6e1ab06705014eba7db14bcb6051898f6ae84bded1acfd78a099a7f866537c93"
+      }
+    ]
+  }
 }
