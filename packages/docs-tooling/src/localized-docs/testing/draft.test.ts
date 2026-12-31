@@ -296,7 +296,46 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
       expect(result.todos).toMatchObject([{ review: { verdict: 'uncertain' } }])
     })
 
+    const support = '- [Support](https://example.org/help)'
+    const billing = '- [Billing](https://example.org/pay)'
+    const linked = support + '\n' + billing
+    const translated = '- [支持](https://example.org/help)\n- [支付](https://example.org/pay)'
+    const renamed = linked.replace('Support', 'Contact support')
+
     it.each([
+      ['relabel', renamed, translated.replace('支持', 'Contact support')],
+      ['replace a shared destination', linked.replace('/pay', '/billing'), translated.replace('支付', 'Billing').replace('/pay', '/billing')],
+    ])('can %s when unique shared targets identify the items', async (_, after, expected) => {
+      const { result, units } = await draftChange(title + linked, title + after, title + translated)
+      expect(result.candidateSourceMd).toBe(title + expected + '\n')
+      expect(units).toEqual(['rules'])
+      expect(result.todos).toEqual([])
+    })
+
+    it('inserts siblings without changing the parent of any existing child', async () => {
+      const old = '- Pay\n  - Sales\n  - Support\n- Retry'
+      const local = '- 支付\n  - 销售\n  - 支持\n- 重试'
+      for (const [before, zhBefore, insertion] of [
+        ['- Pay', '- 支付', '- Trial\n'],
+        ['  - Support', '  - 支持', '  - Billing\n'],
+        ['- Retry', '- 重试', '- Trial\n'],
+      ]) {
+        const after = old.replace(before, insertion + before)
+        const { result, units } = await draftChange(title + old, title + after, title + local)
+        expect(result.candidateSourceMd).toBe(title + local.replace(zhBefore, insertion + zhBefore) + '\n')
+        expect(units).toEqual(['rules'])
+        expect(result.todos).toEqual([])
+      }
+    })
+
+    it.each([
+      ['an insertion between reordered links', linked, support + '\n- Retry\n' + billing, translated.split('\n').reverse().join('\n')],
+      ['reordered shared links', linked, renamed, translated.split('\n').reverse().join('\n')],
+      ['reordered localized links', linked, renamed, translated.split('\n').reverse().join('\n').replaceAll('.org', '.cn')],
+      ['moved and relabeled targets', linked, billing.replace('Billing', 'Pay') + '\n' + support.replace('Support', 'Help'), translated],
+      ['a duplicate target', linked, linked.replace('/help', '/pay'), translated],
+      ['an inserted parent', '- Pay\n  - Sales\n- Retry', '- Pay\n- Trial\n  - Sales\n- Retry', '- 支付\n  - 销售\n- 重试'],
+      ['a new parent deeper in a numbered list', '1. A\n   - B\n     - C', '1. A\n   - B\n   - New\n     - C', '1. 甲\n   - 乙\n     - 丙'],
       ['an omitted business option', '- Cards\n- Trial', '- Cards\n- Updated trial', '- 试用'],
       ['a flattened procedure', '1. Pay\n    1. Trial', '1. Pay\n    1. Updated', '1. 支付\n1. 试用'],
       ['a reorder', '- One\n- Two', '- Two\n- One', '- 甲\n- 乙'],
