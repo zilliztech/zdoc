@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "shared_page": "struct-array-limits",
-    "dev_commit": "c7532a976142d7387ad025cecd6eb0e20b5aad58",
+    "dev_commit": "5931cedda15aa30b53e7e2807c44d2de424c700c",
     "en_path": "content/en/guides/tutorials/development/schema/struct-array/struct-array-limits.md",
     "manifest_path": "generated/en/manifests/shared-pages/guides/struct-array-limits.json",
-    "file_sha256": "87d31b51ccc9e943a837cbb087c2ab305d59839f34ff66ced3a6478c6659de56",
+    "file_sha256": "e589704ff577cb0c6c753a7e901e4100f00f3ad50b3bd09da09d59b74b356fd0",
     "channels": {
       "current_sha256": "cd26714ceb93d5964dbc014d3f2257a1d1b823841d97b731c376d963d03a0c00",
-      "next_sha256": "7db2b57ea99bc15bab362785c6fe452370997accf090bd1b351c9e7e04f087f7"
+      "next_sha256": "17e2fecc75afce3984cd913d7dbd08bfc86ff43bb966d3a9791c9a883c441829"
     }
   },
   "zh_reviewed": {
     "source_sha256": "0feefac3033993a7fc9d52f31c839a8eb72a51d94903079b5bbde576150290f6",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-29T00:11:37.863Z"
+    "updated_at": "2026-12-31T00:10:52.999Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -34,8 +34,8 @@
     },
     {
       "anchor": "schema-limits",
-      "en_sha256": "fc70f918f5a79c752866de2d295f6d4d61a4d3a140dc982b3d3579404cf9cc39",
-      "zh_sha256": "992a1e86d7b2d59594db88eaab91771b99ae097f7d6430510ee7c3b912e5e240",
+      "en_sha256": "a7eab2b9a2872c234af17bc229939b72fcd75ebb077bc05f2cbc0e664ab7a00c",
+      "zh_sha256": "642eea1c47ed0068fe45e7234c024dd17fb93d6f0eb7589e1f620fef3e1e91d8",
       "code_blocks": []
     },
     {
@@ -70,8 +70,8 @@
     },
     {
       "anchor": "filter-and-operator-limits",
-      "en_sha256": "fcd0a2671c4d6b03737402dba0557d478e24d2b85adf5eb5c03bca94782ad818",
-      "zh_sha256": "99459e2e0c1328ee131da3e532ae0f752858171e5f61d9fa0b9afbfded25237d",
+      "en_sha256": "cd8330926312b7717b83d2c95f95344ed956dfe4e35e8c50c0d6f08d806eea60",
+      "zh_sha256": "1ee1bcc9a62a7016009fbff59960c851e041522448368f004a22bb615e8b396b",
       "code_blocks": []
     },
     {
