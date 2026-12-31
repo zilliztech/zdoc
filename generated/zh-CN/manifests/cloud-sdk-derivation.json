@@ -519,7 +519,7 @@
     "services/volumes/upload.json": "158af59c85a931aabb7d122e91849efd4f80dc6c7440dc835ba27d41a162e61a",
     "services/volumes/write_bytes.json": "4959ad078c6a1b213eabb4740c36f25041c976deff81d00bbe18646ce1810bc5"
   },
-  "generatedAt": "2026-12-31T09:27:31.903Z",
+  "generatedAt": "2026-12-31T10:14:21.523Z",
   "locale": "zh-CN",
   "schemaVersion": 1,
   "toolingSha": "5f2bdd1f389b85b903aca5fd8cdb1fdbb75c2f6f"
