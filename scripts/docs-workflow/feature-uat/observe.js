@@ -13,6 +13,10 @@ const pending = z.strictObject({
     z.tuple([z.literal('confirm-current-build-in-jenkins'), z.literal('page-checks-required')]),
   ]),
   deployment: z.strictObject({
+    release: z.strictObject({
+      runId: z.number().int().positive(), imageTag: z.string().regex(/^release-[A-Za-z0-9_.-]{1,120}$/),
+      archiveSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    }).optional(),
     sourceSha: z.string(), buildNumber: z.string().regex(/^[1-9]\d{0,9}$/), finalDeployedDigest: digest,
   }),
 })
@@ -20,6 +24,7 @@ const pending = z.strictObject({
 function prepare(input, labels, pinnedBuild) {
   const { candidate, key, deployment, reasons } = pending.parse(input)
   const pinned = reasons.includes('confirm-current-build-in-jenkins')
+  if (deployment.release && !pinned) throw new Error('Release observations require a pinned Jenkins build')
   if (pinned ? deployment.buildNumber !== pinnedBuild : pinnedBuild !== undefined) {
     throw new Error('Pinned diagnostics require the exact build and an unresolved Jenkins confirmation')
   }
@@ -46,6 +51,7 @@ async function measure({ candidate, deployment, markers }, read) {
   }
   return {
     feature: candidate.id, stage: candidate.stage, sourceSha: candidate.sourceSha,
+    ...(deployment.release && { release: deployment.release }),
     buildNumber: deployment.buildNumber, builtDigest: deployment.finalDeployedDigest,
     deployedDigest: deployment.finalDeployedDigest, checks,
   }

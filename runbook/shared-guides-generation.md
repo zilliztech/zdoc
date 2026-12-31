@@ -522,6 +522,28 @@ The PR writer rechecks the deployment, status and `dev` before its first write.
 
 Only one override may be supplied. Neither is needed for automatic lookup.
 
+The hosted `jenkins_build` override and CLI `--jenkins-build` alone expect
+a dev rebuild. To check a [verified release rebuild](release-sync.md#verify-a-release-build-in-english-uat),
+use the CLI from trusted master with the read-only Jenkins settings above
+and GitHub read access. Use the same approved full SHA and build in both
+commands. Keep the two output directories separate and review the preview
+before choosing pages.
+
+```bash
+pnpm --silent docs-tooling shared-docs promote-guides --mode preview \
+  --jenkins-build "$NUMBER" --release-sha "$EXPECTED_SHA" \
+  --repo "$UPSTREAM" --dev "$ZDOC_DEV" --out "$PREVIEW_DIR"
+pnpm --silent docs-tooling shared-docs promote-guides --mode prepare \
+  --jenkins-build "$NUMBER" --release-sha "$EXPECTED_SHA" \
+  --repo "$UPSTREAM" --dev "$ZDOC_DEV" --out "$PREPARE_DIR" \
+  --preview "$PREVIEW_DIR/promotion-preview.json" --pages "$PAGE_IDS"
+```
+
+Set `PAGE_IDS` to a comma-separated selection of eligible page IDs.
+Prepare repeats the evidence checks and compares the complete preview
+before producing a local patch. A dev preview cannot stand in for a release
+preview. Neither command publishes the patch.
+
 ## Manual target Check validation and finalization
 
 The single-page target Check path uses two independently dispatched runs on
