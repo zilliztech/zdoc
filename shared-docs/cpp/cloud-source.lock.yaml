@@ -2,13 +2,33 @@ schema_version: 1
 watchers:
   client-session:
     commit: cb20c6fadeee875d12df10396e08c9044679bbd7
+    pending:
+      from: cb20c6fadeee875d12df10396e08c9044679bbd7
+      to: 57707d8166af8b9c00cf46de0a2230dc3cdac3e6
+      reason: "not staged (no_proposal): Client/Session.md"
   cloud-describe-import-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
+    pending:
+      from: 1e84b08f46465f2532f06c2b136cc91143dc642f
+      to: 57707d8166af8b9c00cf46de0a2230dc3cdac3e6
+      reason: "not staged (no_hunks): Milvus/CloudDescribeImportRequest.md"
   cloud-import-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
+    pending:
+      from: 1e84b08f46465f2532f06c2b136cc91143dc642f
+      to: 57707d8166af8b9c00cf46de0a2230dc3cdac3e6
+      reason: "not staged (no_hunks): Milvus/CloudImportRequest.md"
   cloud-list-import-jobs-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
+    pending:
+      from: 1e84b08f46465f2532f06c2b136cc91143dc642f
+      to: 57707d8166af8b9c00cf46de0a2230dc3cdac3e6
+      reason: "not staged (no_hunks): Milvus/CloudListImportJobsRequest.md"
   milvus-client-v2-session:
-    commit: cb20c6fadeee875d12df10396e08c9044679bbd7
+    commit: 57707d8166af8b9c00cf46de0a2230dc3cdac3e6
   volume-import-request:
     commit: 1e84b08f46465f2532f06c2b136cc91143dc642f
+    pending:
+      from: 1e84b08f46465f2532f06c2b136cc91143dc642f
+      to: 57707d8166af8b9c00cf46de0a2230dc3cdac3e6
+      reason: "not staged (no_hunks): Milvus/VolumeImportRequest.md"
