@@ -4,19 +4,19 @@
   "en_baseline": {
     "manual": "guides",
     "cloud_page": "failed-payments-organization-recovery",
-    "dev_commit": "1ccec2a7104421c2d70fc945bdcbe2a2f8b64a0f",
+    "dev_commit": "5931cedda15aa30b53e7e2807c44d2de424c700c",
     "en_path": "content/en/guides/tutorials/management/billing-management/failed-payments-organization-recovery.md",
     "manifest_path": "generated/en/manifests/cloud-pages/guides/failed-payments-organization-recovery.json",
-    "file_sha256": "6070b4b802d8c2a9023648fe488667b142c9fb5c144f27c5ac69786bd56bab73",
+    "file_sha256": "3fb57a9cbd4681c3f6a2b1187d2a5e468bb246f0e05f7fe085633696a505c35c",
     "channels": {
-      "current_sha256": "793560b40c573f632d5eaf8292d7ef5e4fcf817007a357e9b106a977d45a4fcf",
-      "next_sha256": "793560b40c573f632d5eaf8292d7ef5e4fcf817007a357e9b106a977d45a4fcf"
+      "current_sha256": "b5941c3e462714dc7d4b31cb0a0ca3d3592fcfbd29a524dca9e1e3b5a3c36c81",
+      "next_sha256": "b5941c3e462714dc7d4b31cb0a0ca3d3592fcfbd29a524dca9e1e3b5a3c36c81"
     }
   },
   "zh_reviewed": {
-    "source_sha256": "9867ffe021d0f8227b0239810e039ad5be2445584f8c14496352999810a1fefc",
+    "source_sha256": "2bfd321a84567501004a6541a70c41b4e4944dcfc7c29dfdd936946d6b5a0002",
     "reviewed_pr": 1,
-    "updated_at": "2026-12-14T03:52:57.679Z"
+    "updated_at": "2026-12-31T00:10:52.999Z"
   },
   "last_notified_en_sha": null,
   "sections": [
@@ -28,8 +28,8 @@
     },
     {
       "anchor": "common-causes-for-failed-payments",
-      "en_sha256": "cb299e175efa2d00a26d9b75442d04e05a74563c1281a44cfcf7fade2148a982",
-      "zh_sha256": "d1db37a9b70e2c62acd5d41345201308f285ef5654345aacf71168e0ba26b5c2",
+      "en_sha256": "1e23c2aa328578f524ecbab8bdbe738b3766eebe1dc6b85af2335e9d9e9e19cb",
+      "zh_sha256": "4e3f4378d7bdd9efac2f41acbafd7e5a94eeebc96988b953ae42bcd3b77dd374",
       "code_blocks": []
     },
     {
@@ -58,8 +58,8 @@
     },
     {
       "anchor": "if-your-marketplace-subscription-expired-or-was-canceled",
-      "en_sha256": "0278488093ffd74265a93e2fcd1e879aa669f8103f9a9ada00dedb1ff00cca00",
-      "zh_sha256": "bd633a8dd4783270bdf09b75f6ff34fbeba788ffb47ec6c0d1ff30650ae25fbd",
+      "en_sha256": "9d5a5b1bcf5435cad3f7e4805c07f86f011244d3fbc0f4bf31160ec58e12e847",
+      "zh_sha256": "26c0940d8fa18259f4fcc1d68cb3b3423c6c3c0578060c597a42098b0d7c3ccd",
       "code_blocks": []
     },
     {
