@@ -32,7 +32,7 @@
   "28-usage-v2.json": "728cc5c876ab",
   "29-on-demand-compute-v2.json": "e4f24317b5b6",
   "30-global-clusters.json": "9e7a8fde862f",
-  "31-storage-integration-v2.json": "3b2069acf409",
+  "31-storage-integration-v2.json": "04f8dfb56196",
   "32-spark-job-v2.json": "34280ce12cb1",
   "33-on-demand-cluster-operations-v2.json": "f9e936df425d",
   "34-cloud-access-control-operations-v2.json": "bcb5a900abea",
@@ -42626,18 +42626,6 @@
            "required": false
           },
           {
-           "name": "ramPolicy",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "camPolicy",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
            "name": "trustPolicy",
            "in": "body",
            "type": "string",
@@ -42654,47 +42642,6 @@
            "in": "body",
            "type": "string",
            "required": false
-          },
-          {
-           "name": "permission",
-           "in": "body",
-           "type": "array",
-           "required": false,
-           "items": {
-            "type": "string"
-           }
-          },
-          {
-           "name": "googleCloudServiceAccount",
-           "in": "body",
-           "type": "string",
-           "required": false
-          },
-          {
-           "name": "credential",
-           "in": "body",
-           "type": "object",
-           "required": [],
-           "fields": [
-            {
-             "name": "clusterIssuerUrl",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "namespace",
-             "in": "body",
-             "type": "string",
-             "required": false
-            },
-            {
-             "name": "serviceAccountName",
-             "in": "body",
-             "type": "string",
-             "required": false
-            }
-           ]
           }
          ]
         }
