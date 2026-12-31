@@ -327,33 +327,89 @@ function syncJob(run, {merged = true, uploaded = true, guides = 'success'} = {})
     run_id: run.id, run_attempt: 1, id: 101, head_sha: run.head_sha, status: 'completed', conclusion: 'success', steps}]}
 }
 
-test('merge-only sync requires both skipped upload evidence and the exact merged and validated PR', async t => {
-  const {cwd, base, first: {run, validation, receipt}} = fixture(t)
+function mergeOnlyReader({cwd, first: {run, validation, receipt}}) {
   const merge = receipt.dev_baseline_sha
   const pr = {number: 11, merged: true, merge_commit_sha: merge, base: {ref: 'dev', repo: run.repository},
     head: {sha: validation.head_sha, ref: validation.head_branch, repo: run.repository}}
-  let jobs = syncJob(run, {uploaded: false})
-  const get = endpoint => {
+  const read = (jobs = syncJob(run, {uploaded: false})) => observe(cwd, 11, endpoint => {
     if (endpoint === 'runs/11') return run
     if (endpoint === 'runs/11/attempts/1/jobs?per_page=100') return jobs
     if (endpoint === 'runs/11/artifacts?per_page=100') return {total_count: 0, artifacts: []}
     if (endpoint.endsWith(encodeURIComponent(validation.head_branch))) return {total_count: 1, workflow_runs: [validation]}
     assert.fail('Unexpected endpoint ' + endpoint)
-  }
-  const read = () => observe(cwd, 11, get, number => { assert.equal(number, '11'); return pr })
+  }, number => { assert.equal(number, '11'); return pr })
+  return {read, pr, merge}
+}
+
+test('merge-only sync requires both skipped upload evidence and the exact merged and validated PR', async t => {
+  const history = fixture(t)
+  const {cwd, base, first: {run}} = history
+  const {read, pr, merge} = mergeOnlyReader(history)
   assert.equal(plan(cwd, base, [await read()]).target, merge)
   pr.merged = false
   await assert.rejects(read(), /PR identity/)
   pr.merged = true
-  jobs = syncJob(run)
-  await assert.rejects(read(), /Missing required Guides/)
-  jobs = syncJob(run, {uploaded: false, guides: 'failure'})
-  await assert.rejects(read(), /failed sync step/)
-  jobs = syncJob(run, {uploaded: false, merged: false, guides: 'skipped'})
+  await assert.rejects(read(syncJob(run)), /Missing required Guides/)
+  await assert.rejects(read(syncJob(run, {uploaded: false, guides: 'failure'})), /failed sync step/)
+  const skipped = syncJob(run, {uploaded: false, merged: false, guides: 'skipped'})
   // A claimed no-op must not make an unexplained commit eligible for release.
-  assert.equal(plan(cwd, base, [await read()]).target, base)
-  jobs.jobs[0].steps.pop()
-  await assert.rejects(read(), /Missing or failed/)
+  assert.equal(plan(cwd, base, [await read(skipped)]).target, base)
+  skipped.jobs[0].steps.pop()
+  await assert.rejects(read(skipped), /Missing or failed/)
+})
+
+function reconciledFixture(t, {file = 'generated/en/manifests/reference.json', executable, extra, wrongBase, wrongTree} = {}) {
+  const history = fixture(t)
+  const {cwd, git, commit, base, first: {validation, receipt}} = history
+  const parent = validation.head_sha
+  const message = ['chore(dev): reconcile sync candidate derived state', 'Tooling-SHA: ' + receipt.master_sha,
+    'Dev-Baseline-SHA: ' + (wrongBase ? parent : base), 'REST-Candidate-SHA: ' + parent].join('\n\n')
+  if (file) {
+    fs.mkdirSync(path.dirname(path.join(cwd, file)), {recursive: true})
+    fs.writeFileSync(path.join(cwd, file), '{}\n')
+    git('add', '-f', '--', file)
+    if (executable) git('update-index', '--chmod=+x', '--', file)
+  }
+  const tree = git('write-tree')
+  const candidate = git('commit-tree', tree, '-m', message, '-p', parent)
+  validation.head_sha = extra ? git('commit-tree', tree, '-m', 'another commit', '-p', candidate) : candidate
+  const subject = 'Merge pull request #11 from zilliztech/' + validation.head_branch
+  receipt.dev_baseline_sha = wrongTree ? commit(subject, base, candidate) :
+    git('commit-tree', tree, '-m', subject, '-p', base, '-p', validation.head_sha)
+  receipt.en_commit_sha = null
+  receipt.result_sha = receipt.zh_commit_sha = git('commit-tree', tree, '-m', 'Chinese', '-p', receipt.dev_baseline_sha)
+  git('update-ref', 'refs/remotes/origin/dev', receipt.result_sha)
+  return {...history, parent}
+}
+
+test('a reconciled tooling PR uses the final validated tree with or without a Guides publication', async t => {
+  const history = reconciledFixture(t)
+  const {cwd, base, first, check, parent} = history
+  const {read, merge} = mergeOnlyReader(history)
+  const step = await read()
+  assert.equal(step.candidate, first.validation.head_sha)
+  assert.equal(step.tooling, first.receipt.master_sha)
+  assert.equal(plan(cwd, base, [step]).target, merge)
+  assert.equal(plan(cwd, base, [check(first)]).target, first.receipt.result_sha)
+  assert.throws(() => check({...first, receipt: {...first.receipt, master_sha: base}}), /Receipt tooling SHA/)
+  first.validation.head_sha = parent
+  await assert.rejects(read(), /not validated/)
+  assert.throws(() => check(first), /exact validated tooling merge/)
+})
+
+test('reconciliation cannot hide unrelated edits, stale metadata, extra commits or a changed PR tree', async t => {
+  for (const [options, reason] of [
+    [{file: 'content/en/guide.md'}, /reconciliation paths/],
+    [{executable: true}, /file modes/],
+    [{file: null}, /reconciliation paths/],
+    [{wrongBase: true}, /reconciliation identity/],
+    [{extra: true}, /tooling merge/],
+    [{wrongTree: true}, /Merge tree differs/],
+  ]) {
+    const history = reconciledFixture(t, options)
+    await assert.rejects(mergeOnlyReader(history).read(), reason)
+    assert.throws(() => history.check(history.first), reason)
+  }
 })
 
 test('standalone Guides require tooling already reachable from the authenticated baseline', t => {
