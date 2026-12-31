@@ -1,3 +1,4 @@
+import { planListItems } from './list-items.ts'
 import { alreadyListsAlternative, possibleLegacySection } from './translation-evidence.ts'
 import { applyTier2CodeRules } from './code-sync.ts'
 import {
@@ -83,6 +84,7 @@ export interface DiffBlockItem {
   leadingRaw: string
   adjacentZhBefore?: string
   adjacentZhAfter?: string
+  listItem?: { marker: string; text: string }
   contextBaseEnRaw?: string
   contextCurZhRaw?: string
   ambiguousReason?: string
@@ -1432,6 +1434,34 @@ function alignSectionBlocks(options: {
               const nb = newBlocks[ni]
               const zb = zhBlocks[zi]
 
+              if (!zhEdited && bb.kind === 'list' && bb.sha256 !== nb.sha256) {
+                const changes = baselineSec?.en_sha256 === baseEnSec.sha256 && !hasGapChannelBoundary
+                  ? planListItems(bb, nb, zb)
+                  : null
+                const leadingRaw = computeLeadingRaw(zb)
+                if (changes) {
+                  for (const [index, change] of changes.entries()) {
+                    pushEmitted({
+                      ...change, id: nextBlockId(), sectionAnchor: anchor, kind: 'list', channel: nb.channel,
+                      leadingRaw: index === 0 ? leadingRaw : change.leadingRaw,
+                    })
+                  }
+                } else {
+                  const blockId = nextBlockId()
+                  const reason = '无法可靠对应列表项、适用范围或链接目标。已保留中文列表，请核对英文更新及本地入口。'
+                  pushEmitted({
+                    id: blockId, sectionAnchor: anchor, status: 'manual-zh-conflict', kind: 'list',
+                    channel: zb.channel, baseEn: bb, newEn: nb, curZh: zb, leadingRaw,
+                  })
+                  todos.push({
+                    id: `list:${blockId}`, kind: 'manual-zh-conflict', sectionAnchor: anchor, blockId,
+                    title: '核对列表的适用范围和链接', details: reason,
+                    enBefore: bb.raw, enAfter: nb.raw, zhCurrent: zb.raw,
+                    review: { origin: 'rule', verdict: 'uncertain', reason },
+                  })
+                }
+                continue
+              }
               const covered = !zhEdited && !hasGapChannelBoundary && bb.sha256 !== nb.sha256 &&
                 alreadyListsAlternative(bb, nb, zb)
               if (covered) {
@@ -1637,6 +1667,7 @@ function alignSectionBlocks(options: {
             // Compare within this gap so additions elsewhere cannot hide a loss.
             const loss = lossReview(midZhProseIndices.length, midNewProseIndices.length)
             const canAutoDraftRestructure =
+              !midZhProseIndices.some(zi => zhBlocks[zi].kind === 'list') &&
               !loss &&
               !zhEdited &&
               !gapHasExplicitZhOnly &&

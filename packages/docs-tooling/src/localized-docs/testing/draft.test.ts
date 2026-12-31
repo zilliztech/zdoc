@@ -238,6 +238,111 @@ describe('localized-docs core/draft & adapters/contract & adapters/llm', () => {
     await expect(draftChange(before, before + '\n\n' + empty, before)).rejects.toThrow(/Empty TabItem/)
   })
 
+  describe('incremental lists', () => {
+    const title = '# Demo\n\n## Rules\\{#rules}\n\n'
+    const en = title + '1. Check.\n\n1. [Help](https://global.example)\n'
+    const zh = title + '1. 检查。\n\n1. [工单](https://cn.example)\n'
+
+    it('drafts just the changed item and keeps loose spacing and the local support entry', async () => {
+      const sent: string[] = []
+      const { result } = await draftChange(en, en.replace('Check.', 'Retry.'), zh,
+        new FakeDraftLlmProvider({ responder: unit => { sent.push(unit.maskedEnText); return unit.maskedEnText } }))
+      expect(sent).toEqual(['Retry.'])
+      expect(result.candidateSourceMd).toBe(zh.replace('检查。', 'Retry.'))
+    })
+
+    it('protects the reviewed destination when the label changes without changing the English receipt', async () => {
+      const after = en.replace('Help', 'Contact support')
+      const { result } = await draftChange(en, after, zh)
+      expect(result.candidateSourceMd).toBe(zh.replace('工单', 'Contact support'))
+      expect(result.updatedBaseline.en_baseline.file_sha256).toBe(sha256Hex(after))
+      expect(result.todos).toEqual([])
+    })
+
+    it('updates a real English link change when the previous destination was shared', async () => {
+      const shared = zh.replace('cn.example', 'global.example')
+      const { result } = await draftChange(en, en.replace('global.example', 'new.example'), shared)
+      expect(result.candidateSourceMd).toBe(shared.replace('工单', 'Help').replace('global.example', 'new.example'))
+      expect(result.todos).toEqual([])
+    })
+
+    it('preserves unchanged neighbors of a new item in a tight list', async () => {
+      const { result, units } = await draftChange(title + '- A\n- B', title + '- A\n- New\n- B', title + '- 甲\n- 乙')
+      expect(result.candidateSourceMd).toBe(title + '- 甲\n- New\n- 乙\n')
+      expect(units).toEqual(['rules'])
+    })
+
+    it('retains the hierarchy, drafting only the nested body', async () => {
+      const old = title + '1. Pay\n    1. Trial\n    2. Confirm'
+      const local = title + '1. 支付\n    1. 试用\n    2. 确认'
+      const { result } = await draftChange(old, old.replace('Trial', 'Updated'), local,
+        new FakeDraftLlmProvider({ responder: () => '最新说明' }))
+      expect(result.candidateSourceMd).toBe(local.replace('试用', '最新说明') + '\n')
+    })
+
+    it('rejects a missing protected link instead of accepting a free-form replacement', async () => {
+      await expect(draftChange(en, en.replace('Help', 'Support'), zh,
+        new FakeDraftLlmProvider({ responder: () => '[工单](https://cn.example)' })))
+        .rejects.toThrow(/llm-gate-rejected/)
+    })
+
+    it('keeps a conflicting list but drafts a separate paragraph in the section', async () => {
+      const before = title + 'Intro.\n\n- Cards\n- Trial'
+      const after = title + 'Updated.\n\n- Cards\n- Trial extended'
+      const local = title + '简介。\n\n- 试用\n'
+      const { result, units } = await draftChange(before, after, local)
+      expect(result.candidateSourceMd).toBe(local.replace('简介。', 'Updated.'))
+      expect(units).toEqual(['rules'])
+      expect(result.todos).toMatchObject([{ review: { verdict: 'uncertain' } }])
+    })
+
+    it.each([
+      ['an omitted business option', '- Cards\n- Trial', '- Cards\n- Updated trial', '- 试用'],
+      ['a flattened procedure', '1. Pay\n    1. Trial', '1. Pay\n    1. Updated', '1. 支付\n1. 试用'],
+      ['a reorder', '- One\n- Two', '- Two\n- One', '- 甲\n- 乙'],
+      ['a renumbered reorder', '1. One\n2. Two', '1. Two\n2. One', '1. 甲\n2. 乙'],
+      ['an unverified insertion', '- A', '- A\n- [More](/new)', '- 甲'],
+      ['an unverified bare link', '- Go https://a', '- Visit https://a', '- 访问 https://cn'],
+      ['a competing destination', '- [Help](https://a)', '- [Help](https://b)', '- [工单](https://cn)'],
+      ['unmapped links', '- [A](/a) [B](/b)', '- [A](/a) [More](/b)', '- [甲](/local)'],
+    ])('retains the list and records a pending decision for %s', async (_, old, next, local) => {
+      const { result, units } = await draftChange(title + old, title + next, title + local + '\n')
+      expect(result.candidateSourceMd).toBe(title + local + '\n')
+      expect(units).toEqual([])
+      expect(result.todos).toMatchObject([{ kind: 'manual-zh-conflict', enAfter: next,
+        review: { origin: 'rule', verdict: 'uncertain' } }])
+      expect(result.updatedBaseline.review_state?.items[0].verdict).toBe('uncertain')
+    })
+
+    it('asks for review when the English baseline does not authenticate the mapping', async () => {
+      const { result, units } = await draftChange(en, en.replace('Help', 'Support'), zh, undefined, b => {
+        b.sections.find(s => s.anchor === 'rules')!.en_sha256 = '0'.repeat(64)
+      })
+      expect(units).toEqual([])
+      expect(result.candidateSourceMd).toBe(zh)
+      expect(result.todos).toMatchObject([{ review: { origin: 'rule', verdict: 'uncertain' } }])
+    })
+
+    it.each(['\n1. Duplicate', ' [Other](https://global.example)'])('rejects extra item content %s', async extra => {
+      await expect(draftChange(en, en.replace('Help', 'Support'), zh,
+        new FakeDraftLlmProvider({ responder: unit => unit.maskedEnText + extra })))
+        .rejects.toThrow(/llm-gate-rejected/)
+    })
+
+    it('respects keep-local before subdividing a list', async () => {
+      const { result, units } = await draftChange(en, en.replace('Check.', 'Retry.'), zh, undefined, b => {
+        const observed = { commit: b.en_baseline.dev_commit, sha256: b.en_baseline.file_sha256 }
+        b.review_state = { last_synced_en: observed, items: [{
+          id: 'abcdef012345', section: 'rules', origin: 'model', verdict: 'localized',
+          reason: '保留本地流程', observed_en: observed, zh_section_sha256: b.sections[1].zh_sha256,
+          decision: { action: 'keep-local', note: '本地流程' },
+        }] }
+      })
+      expect(result.candidateSourceMd).toBe(zh)
+      expect(units).toEqual([])
+    })
+  })
+
   it('keeps consecutive channel-split Tabs with their own examples and a single shared Chinese tip', async () => {
     const { result, units } = await draftChange(oldExamples, newExamples, localExamples)
     const text = result.candidateSourceMd
