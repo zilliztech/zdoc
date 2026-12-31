@@ -11,7 +11,7 @@
   "source_branch": "dev",
   "publish_url": "https://docs.cloud-uat3.zilliz.com.cn",
   "link_check_remote": "https://docs.zilliz.com.cn",
-  "generated_at": "2026-12-31T02:47:47.271Z",
+  "generated_at": "2026-12-31T03:02:27.173Z",
   "source_dir": "packages/docs-tooling/src/lark/meta/sources/guides-zh-CN",
   "base_app_token": "gittoczh",
   "records": [
@@ -3509,7 +3509,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "0800363a63363b4dedd83a87735c871ae35255467ca4397fb3412553624ccc56",
+        "inputs_sha256": "2461c8a43f26f2b5d0582b2396850e465250d5aedd2f7513b634efdbf9d035e7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -4382,7 +4382,7 @@
         "group": "guides",
         "page": "analyze-cost",
         "page_url": "tutorials/management/cost-management/analyze-cost",
-        "inputs_sha256": "9c486f02cea323389d4bb939e9e2c6b122a5a279b421fd451c492ce7c51127aa",
+        "inputs_sha256": "dbe01f324013ddd0db8c748ad3a2b641bc10659205f698651f541af184e73025",
         "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
         "publish": [
           {
@@ -6173,7 +6173,7 @@
         "group": "guides",
         "page": "cost-optimization",
         "page_url": "tutorials/management/cost-management/cost-optimization",
-        "inputs_sha256": "54bf86c64affe496bcc1704c262731e9a362ccb738d9d87e3e67b3bc37eba8d0",
+        "inputs_sha256": "b08d69129889f80ce62ba3f957c59440cc419789f28b55cd229203259138b98f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/cost-optimization.json",
         "publish": [
           {
@@ -12468,7 +12468,7 @@
         "group": "guides",
         "page": "data-transfer-cost",
         "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
-        "inputs_sha256": "ee37a72f04c764b322e405e1ac4f3387233e4d2eb9fba7119357725f377c8311",
+        "inputs_sha256": "48d817863b54ed69dc7c9216baafb639220326502d99f9c2a9f5e9d14fded4b6",
         "record": "generated/zh-CN/manifests/localized-pages/guides/data-transfer-cost.json",
         "publish": [
           {
@@ -23763,7 +23763,7 @@
         "group": "guides",
         "page": "create-cluster",
         "page_url": "tutorials/management/clusters/dedicated-cluster/create-cluster",
-        "inputs_sha256": "0800363a63363b4dedd83a87735c871ae35255467ca4397fb3412553624ccc56",
+        "inputs_sha256": "2461c8a43f26f2b5d0582b2396850e465250d5aedd2f7513b634efdbf9d035e7",
         "record": "generated/zh-CN/manifests/localized-pages/guides/create-cluster.json",
         "publish": [
           {
@@ -25081,7 +25081,7 @@
         "group": "guides",
         "page": "analyze-cost",
         "page_url": "tutorials/management/cost-management/analyze-cost",
-        "inputs_sha256": "9c486f02cea323389d4bb939e9e2c6b122a5a279b421fd451c492ce7c51127aa",
+        "inputs_sha256": "dbe01f324013ddd0db8c748ad3a2b641bc10659205f698651f541af184e73025",
         "record": "generated/zh-CN/manifests/localized-pages/guides/analyze-cost.json",
         "publish": [
           {
@@ -26116,7 +26116,7 @@
         "group": "guides",
         "page": "cost-optimization",
         "page_url": "tutorials/management/cost-management/cost-optimization",
-        "inputs_sha256": "54bf86c64affe496bcc1704c262731e9a362ccb738d9d87e3e67b3bc37eba8d0",
+        "inputs_sha256": "b08d69129889f80ce62ba3f957c59440cc419789f28b55cd229203259138b98f",
         "record": "generated/zh-CN/manifests/localized-pages/guides/cost-optimization.json",
         "publish": [
           {
@@ -27460,7 +27460,7 @@
         "group": "guides",
         "page": "data-transfer-cost",
         "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
-        "inputs_sha256": "ee37a72f04c764b322e405e1ac4f3387233e4d2eb9fba7119357725f377c8311",
+        "inputs_sha256": "48d817863b54ed69dc7c9216baafb639220326502d99f9c2a9f5e9d14fded4b6",
         "record": "generated/zh-CN/manifests/localized-pages/guides/data-transfer-cost.json",
         "publish": [
           {

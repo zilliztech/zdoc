@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_published_master_sha": "29153b48c656923c8fd7e5b631ebf8db1f1f8585",
-  "dev_baseline_sha": "979334aeb87351bd0f7a7744da11481c5219f4bb",
-  "route": "mixed",
+  "last_published_master_sha": "63e9cb0955bc59362635195c4366464e6ecbb14f",
+  "dev_baseline_sha": "c142a632720cb103b3656090bb5b7cde95791838",
+  "route": "guides-only",
   "sites": {
     "en": {
       "affected": false,
@@ -19,20 +19,17 @@
       "rebuild_all": false,
       "toc_changed": false,
       "localized_pages": [
-        "failed-payments-organization-recovery",
-        "faq-payment-and-billing",
-        "manage-invoice",
-        "monitor-billing-alerts",
-        "payment-billing",
-        "understand-byoc-billing",
-        "view-invoice"
+        "analyze-cost",
+        "cost-optimization",
+        "create-cluster",
+        "data-transfer-cost"
       ],
       "toc_tree_sha256": "f25b7a6f22afd155c36cff0b9c2100f607142cd068b82b13408eddd54344709d",
       "localized_outcomes": {
-        "reused": 360,
-        "success": 7
+        "reused": 363,
+        "success": 4
       }
     }
   },
-  "updated_at": "2026-12-31T02:49:29.911Z"
+  "updated_at": "2026-12-31T03:04:11.712Z"
 }

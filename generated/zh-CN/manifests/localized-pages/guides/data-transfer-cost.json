@@ -5,8 +5,8 @@
   "page": "data-transfer-cost",
   "page_url": "tutorials/management/cost-management/understand-cost/data-transfer-cost",
   "inputs": {
-    "master_commit": "5cd9aa249f300afa6a0b98bd4cd03580f39f7682",
-    "dev_commit": "ab487525b336b9620d2141418f62badb4c5344bb",
+    "master_commit": "63e9cb0955bc59362635195c4366464e6ecbb14f",
+    "dev_commit": "c142a632720cb103b3656090bb5b7cde95791838",
     "source_files": [
       {
         "path": "config/guides/zh-CN/Variables.json",
@@ -18,7 +18,7 @@
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-transfer-cost/page.yaml",
-        "sha256": "5a9e7aef80be32afc22a3344c4aff977f3564f6b5fe726331d1ec5131e7075bf"
+        "sha256": "5da4b180ac3b48b6fc09c82a4dc40c1039187cc47ccef5d113bf59affea78a3a"
       },
       {
         "path": "localized-docs/zh-CN/guides/pages/data-transfer-cost/source.md",
@@ -42,6 +42,6 @@
     }
   ],
   "channel": null,
-  "fetch_run_id": "52713568596",
+  "fetch_run_id": "52889785764",
   "reference_record_id": "tocb8c049d050a3d3d4f49e6817"
 }
