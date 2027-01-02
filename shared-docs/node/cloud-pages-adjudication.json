@@ -4,38 +4,92 @@
   "group": "node",
   "mode": "cloud-pages",
   "staged": true,
-  "pr_head": "e10b538f409318f6289fcd1729d8a7be5ef32fe1",
-  "base_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
-  "head_pin": "b88747dabcc420d9a76a19e3da39bed94079014f",
-  "proposals_sha256": "7d3cf9fac49579b63496af68950a4951f6461b8f613d9356c1e59286c9e2ea4d",
+  "pr_head": "5f2bdd1f389b85b903aca5fd8cdb1fdbb75c2f6f",
+  "base_pin": "multiple",
+  "head_pin": "c736f42daf98ca070f7be67366eb04ed4c2bfd50",
+  "proposals_sha256": "6d3edb8458dc5ad817b49b63397bfaa4ef9ed33e8ccb87e455842f735e017321",
   "decisions": [],
   "items": [
     {
-      "id": "cp-dataimport-formatter-b75fedf1",
-      "page": "DataImport/Formatter.md",
+      "id": "cp-dataimport-bulkwriteroptions-86589f9a",
+      "page": "DataImport/BulkWriterOptions.md",
       "kind": "update_cloud_page",
-      "target_file": "DataImport-Formatter.md",
+      "target_file": "DataImport-BulkWriterOptions.md",
       "channel": "both",
       "new_page": false,
-      "content_sha256": "e503e2c9e7916c0f8ec49d065db240bec1ff2a77111b0ccc5e8bd6911aaa87d8",
-      "matched_by": "path-only",
-      "summary": "Complete DataImport-Formatter.md draft derived from the formatter source change.",
+      "content_sha256": "7d284b929294f9944b659081820c589cef021edab0940f3898494c93f620f315",
+      "matched_by": "semantic:volume @ milvus/bulkwriter/VolumeManager.ts:9",
+      "summary": "Complete DataImport-BulkWriterOptions.md draft derived from the bulkwriter-options source change.",
       "evidence": [],
       "gate": "build-proven (1 build(s))",
       "preservation": {
-        "page": "DataImport/Formatter.md",
-        "file": "DataImport-Formatter.md",
+        "page": "DataImport/BulkWriterOptions.md",
+        "file": "DataImport-BulkWriterOptions.md",
         "headings_before": 2,
         "headings_after": 2,
         "headings_added": [],
         "headings_removed": [],
         "heading_shrinkage": false,
-        "bytes_before": 1191,
-        "bytes_after": 1342,
-        "bytes_delta": 151
+        "bytes_before": 1010,
+        "bytes_after": 1127,
+        "bytes_delta": 117
       },
       "base_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
-      "head_pin": "b88747dabcc420d9a76a19e3da39bed94079014f"
+      "head_pin": "c736f42daf98ca070f7be67366eb04ed4c2bfd50"
+    },
+    {
+      "id": "cp-dataimport-httpimportcreatereq-f0f7b436",
+      "page": "DataImport/HttpImportCreateReq.md",
+      "kind": "update_cloud_page",
+      "target_file": "DataImport-HttpImportCreateReq.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "f11a5c7dfbee2473014749d36ad23f69fcf92ee298a0bbbd6ff0fdf5c44ec511",
+      "matched_by": "semantic:import_job @ milvus/types/Http.ts:755",
+      "summary": "Complete DataImport-HttpImportCreateReq.md draft derived from the http-import-create-req source change.",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "DataImport/HttpImportCreateReq.md",
+        "file": "DataImport-HttpImportCreateReq.md",
+        "headings_before": 2,
+        "headings_after": 2,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 657,
+        "bytes_after": 861,
+        "bytes_delta": 204
+      },
+      "base_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
+      "head_pin": "c736f42daf98ca070f7be67366eb04ed4c2bfd50"
+    },
+    {
+      "id": "cp-dataimport-httpimportprogressreq-5339f1ce",
+      "page": "DataImport/HttpImportProgressReq.md",
+      "kind": "update_cloud_page",
+      "target_file": "DataImport-HttpImportProgressReq.md",
+      "channel": "both",
+      "new_page": false,
+      "content_sha256": "c6c38f11700f40d021e32adf3ee2c866231903d7ed46d36a2d9494617a5006b0",
+      "matched_by": "semantic:import_job @ milvus/types/Http.ts:755",
+      "summary": "Complete DataImport-HttpImportProgressReq.md draft derived from the http-import-progress-req source change.",
+      "evidence": [],
+      "gate": "build-proven (1 build(s))",
+      "preservation": {
+        "page": "DataImport/HttpImportProgressReq.md",
+        "file": "DataImport-HttpImportProgressReq.md",
+        "headings_before": 2,
+        "headings_after": 2,
+        "headings_added": [],
+        "headings_removed": [],
+        "heading_shrinkage": false,
+        "bytes_before": 392,
+        "bytes_after": 584,
+        "bytes_delta": 192
+      },
+      "base_pin": "ef54838d75cc54cb926e06b688ad7850e6857553",
+      "head_pin": "c736f42daf98ca070f7be67366eb04ed4c2bfd50"
     }
   ],
   "advisory": [],
@@ -43,8 +97,7 @@
     {
       "page": "Client/close.md",
       "target_file": "close.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     },
     {
       "page": "Client/getTelemetry.md",
@@ -55,56 +108,37 @@
     {
       "page": "Client/session.md",
       "target_file": "session.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
-    },
-    {
-      "page": "DataImport/BulkWriterOptions.md",
-      "target_file": "DataImport-BulkWriterOptions.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     },
     {
       "page": "DataImport/FlushEvent.md",
       "target_file": "DataImport-FlushEvent.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     },
     {
-      "page": "DataImport/HttpImportCreateReq.md",
-      "target_file": "DataImport-HttpImportCreateReq.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "page": "DataImport/Formatter.md",
+      "target_file": "DataImport-Formatter.md",
+      "status": "no_draft"
     },
     {
       "page": "DataImport/HttpImportCreateResponse.md",
       "target_file": "DataImport-HttpImportCreateResponse.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     },
     {
       "page": "DataImport/HttpImportListResponse.md",
       "target_file": "DataImport-HttpImportListResponse.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
-    },
-    {
-      "page": "DataImport/HttpImportProgressReq.md",
-      "target_file": "DataImport-HttpImportProgressReq.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     },
     {
       "page": "DataImport/HttpImportProgressResponse.md",
       "target_file": "DataImport-HttpImportProgressResponse.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     },
     {
       "page": "Volume/VolumeManager.md",
       "target_file": "VolumeManager.md",
-      "status": "no_hunks",
-      "reason": "attribution_empty"
+      "status": "no_draft"
     }
   ]
 }
