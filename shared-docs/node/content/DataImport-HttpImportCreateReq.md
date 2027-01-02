@@ -28,6 +28,18 @@ interface HttpImportCreateReq
 
     Specifies import options.
 
+- **projectId** (*string*) -
+
+    **[Zilliz Cloud only]**
+
+    Specifies the Zilliz Cloud project ID.
+
+- **regionId** (*string*) -
+
+    **[Zilliz Cloud only]**
+
+    Specifies the Zilliz Cloud region ID.
+
 ## Example\{#example}
 
 ```javascript

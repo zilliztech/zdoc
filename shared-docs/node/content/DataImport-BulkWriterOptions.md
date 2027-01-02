@@ -16,7 +16,7 @@ interface BulkWriterOptions
 
 - **[storage](Storage.md)** (*[Storage](Storage.md)*) -
 
-    Specifies a custom storage adapter. If omitted, `LocalStorage` keeps generated files on disk.
+    Specifies a custom storage adapter. On Zilliz Cloud, use [VolumeManager](VolumeManager.md) to manage Zilliz Cloud volumes through the control-plane API. If omitted, `LocalStorage` keeps generated files on disk.
 
 - **format** (*'json' | 'parquet'*) -
 
